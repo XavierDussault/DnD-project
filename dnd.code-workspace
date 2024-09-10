@@ -1,0 +1,58 @@
+{
+  "folders": [
+    {
+      "path": "backend"
+    },
+    {
+      "path": "frontend"
+    },
+    {
+      "path": "dtos"
+    },
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "[typescript]": {
+      "editor.codeActionsOnSave": {
+        "source.organizeImports": "explicit"
+      }
+    },
+    "[typescriptreact]": {
+      "editor.codeActionsOnSave": {
+        "source.organizeImports": "explicit"
+      }
+    },
+    "[typescript][typescriptreact]": {
+      "editor.codeActionsOnSave": {
+        "source.organizeImports": "explicit"
+      }
+    },
+    "editor.quickSuggestions": {
+      "strings": "on"
+    },
+    "files.exclude": {
+      "backend": true,
+      "frontend": true,
+      "hocuspocus": true,
+      "auth-functions": true
+    },
+    "files.associations": {
+      "*.css": "tailwindcss"
+    },
+    "eslint.workingDirectories": [{ "mode": "auto" }],
+    "cSpell.words": ["dtos"],
+    "cSpell.caseSensitive": false,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "typescript.preferences.autoImportFileExcludePatterns": ["dist"]
+  },
+  "extensions": {
+    "recommendations": [
+      "esbenp.prettier-vscode",
+      "dbaeumer.vscode-eslint",
+      "github.vscode-github-actions",
+      "streetsidesoftware.code-spell-checker"
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+services:
+  nest:
+    image: node:lts-alpine
+    working_dir: /usr/src/app/backend
+    command: npm run start:dev
+    volumes:
+      - ./:/usr/src/app
+    ports:
+      - 3000:3000
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  mongo:
+    build: ./mongodb-replica
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: example
+      MONGO_INITDB_DATABASE: dnd
+      MONGO_REPLICA_HOST: mongo
+      MONGO_REPLICA_PORT: 27017
+      MONGOD_OPTIONS: ${MONGOD_OPTIONS:-}
+    ports:
+      - 27017:27017
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongo", "--eval", "db.runCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mongo-express:
+    image: mongo-express
+    restart: always
+    ports:
+      - 8081:8081
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: root
+      ME_CONFIG_MONGODB_ADMINPASSWORD: example
+      ME_CONFIG_MONGODB_URL: mongodb://root:example@mongo:27017/dnd?authSource=admin
+    depends_on:
+      - mongo
+
+volumes:
+  mongo-data:

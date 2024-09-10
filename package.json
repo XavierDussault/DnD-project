@@ -1,0 +1,20 @@
+{
+  "name": "dnd",
+  "version": "0.0.0",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@tsconfig/strictest": "^2.0.5",
+    "@types/passport-jwt": "^4.0.1",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.47.0",
+    "eslint-config-prettier": "^9.0.0",
+    "prettier": "3.0.2",
+    "typescript": "^5.1.3"
+  },
+  "dependencies": {
+    "dnd": "file:",
+    "DnD": "file:",
+    "passport-jwt": "^4.0.1"
+  }
+}

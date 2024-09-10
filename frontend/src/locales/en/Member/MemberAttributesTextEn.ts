@@ -1,0 +1,28 @@
+import MemberAttributesText from "@/locales/interfaces/Member/MemberAttributesText";
+
+export const MemberAttributesTextEn: MemberAttributesText = {
+  actions: "Actions",
+  name: "Name",
+  firstName: "First name",
+  lastName: "Last name",
+  phone: "Phone",
+  email: "Email",
+  birthday: "Birthday",
+  age: "Age",
+  hireDate: "Hire Date",
+  yearsOfService: "Years of Service",
+  gender: "Gender",
+  nationality: "Nationality",
+  address: "Address",
+  minority: "Visible Minority",
+  emergencyContact: "Emergency Contact",
+  contactName: "Name",
+  contactPhone: "Phone",
+  title: "Title",
+  department: "Department",
+  role: "Role",
+  basicInfos: "Basic Informations",
+  actionItemsCompletion: "Action Items Completion",
+  careerGoals: "Career Goals",
+  certifications: "Certifications",
+};

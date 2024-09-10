@@ -1,0 +1,65 @@
+/*
+   |--------------------------------------------------------------------------
+   | Fonts
+   |--------------------------------------------------------------------------
+   |
+   | Import all fonts used in the template, the font configuration can be
+   | seen in "tailwind.config.js".
+   |
+   | Please check this link for more details:
+   | https://tailwindcss.com/docs/theme
+   |
+   */
+@import "./fonts/_public-sans.css";
+
+/*
+   |--------------------------------------------------------------------------
+   | Components
+   |--------------------------------------------------------------------------
+   |
+   | Import CSS components.
+   |
+   */
+@import "./components/_box.css";
+@import "./components/_global.css";
+@import "./components/_image-fit.css";
+@import "./components/_scrollbar-hidden.css";
+@import "./components/_typing-dots.css";
+@import "./components/_zoom-in.css";
+
+/*
+ |--------------------------------------------------------------------------
+ | TailwindCSS Directives
+ |--------------------------------------------------------------------------
+ |
+ | Import TailwindCSS directives and swipe out at build-time with all of
+ | the styles it generates based on your configured design system.
+ |
+ | Please check this link for more details:
+ | https://tailwindcss.com/docs/installation#include-tailwind-in-your-css
+ |
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+#root {
+  @apply h-screen;
+}
+
+@layer components {
+  .avatar-icon {
+    @apply relative flex items-center justify-center
+        h-10 w-10 mt-2 mb-2 mx-auto
+        bg-gray-500 text-white
+        hover:rounded-2xl hover:bg-gray-700 hover:z-10 rounded-3xl
+        transition-all duration-100 ease-linear
+        cursor-pointer shadow-lg;
+  }
+
+  .avatar-tooltip {
+    @apply absolute w-auto p-2 m-2 min-w-max -top-10 rounded-md shadow-md
+        text-white bg-dark text-xs font-bold
+        transition-all duration-100 scale-0 origin-top-left;
+  }
+}

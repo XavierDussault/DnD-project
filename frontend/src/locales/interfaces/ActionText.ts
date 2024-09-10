@@ -1,0 +1,6 @@
+export default interface ActionText {
+  cancel: string;
+  delete: string;
+  save: string;
+  edit: string;
+}

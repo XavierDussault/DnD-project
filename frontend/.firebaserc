@@ -1,0 +1,23 @@
+{
+  "projects": {
+    "default": "gpteam-130c8",
+    "prod": "prod-gpteam"
+  },
+  "targets": {
+    "gpteam-130c8": {
+      "hosting": {
+        "staging": [
+          "gpteam-130c8"
+        ]
+      }
+    },
+    "prod-gpteam": {
+      "hosting": {
+        "prod": [
+          "prod-gpteam"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

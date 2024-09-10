@@ -1,0 +1,8 @@
+import ActionText from "../interfaces/ActionText";
+
+export const ActionTextFr: ActionText = {
+  cancel: "Annuler",
+  delete: "Supprimer",
+  save: "Sauvegarder",
+  edit: "Modifier",
+};
