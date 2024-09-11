@@ -15,6 +15,15 @@ module.exports = {
     tailwindcss: {
       config: path.join(__dirname, "./tailwind.config.js"),
     },
+    "import/resolver": {
+      alias: {
+        extensions: [".js", ".jsx", ".ts", ".tsx"],
+        map: [
+          ["@/*", "./src/*"],
+          ["~dtos/*", "../dtos/src/*"],
+        ],
+      },
+    },
   },
   overrides: [
     {

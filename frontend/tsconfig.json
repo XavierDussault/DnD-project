@@ -28,6 +28,6 @@
     "noUncheckedIndexedAccess": true
   },
   "include": ["src", "test"],
-  "exclude": ["../node_modules"],
+  "exclude": ["../node_modules", "./node_modules", "src/components/Base"],
   "references": [{ "path": "./tsconfig.node.json" }, { "path": "../dtos" }]
 }
