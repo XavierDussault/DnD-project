@@ -4,7 +4,7 @@ import { AccountTextEn } from "./Account/AccountTextEn";
 import { MenuTextEn } from "./MenuTextEn";
 import { LoginTextEn } from "./LoginTextEn";
 import { ModalsTextEn } from "./Modals/ModalsTextEn";
-import { MemberTextEn } from "./Member/MemberTextEn";
+import { CharacterTextEn } from "./Character/CharacterTextEn";
 import { FormsTextEn } from "./FormsTextEn";
 import { OnboardingTextEn } from "./Onboarding/OnboardingTextEn";
 
@@ -12,7 +12,7 @@ const en: TextTemplate = {
   menu: MenuTextEn,
   login: LoginTextEn,
   accounts: AccountTextEn,
-  characters: MemberTextEn,
+  characters: CharacterTextEn,
   onboarding: OnboardingTextEn,
   errors: BackendErrorsEn,
   modals: ModalsTextEn,

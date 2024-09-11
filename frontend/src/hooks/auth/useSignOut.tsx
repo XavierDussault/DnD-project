@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import { removeCookie } from "typescript-cookie";
 import { MY_ACCOUNT_KEY } from "@/utils/query-keys";
@@ -9,21 +9,19 @@ function useSignOut() {
   const queryClient = useQueryClient();
   const { displayError } = useDisplayError();
 
-  const { mutate } = useMutation({
-    mutationFn: () => {
-      removeCookie("jwt");
-      navigate("/");
-      queryClient
-        .invalidateQueries({
-          queryKey: MY_ACCOUNT_KEY,
-          exact: true,
-        })
-        .then(() => {})
-        .catch((error: Error) => displayError(error));
-    },
-  });
+  function signOut() {
+    removeCookie("jwt");
+    navigate("/");
+    queryClient
+      .invalidateQueries({
+        queryKey: MY_ACCOUNT_KEY,
+        exact: true,
+      })
+      .then(() => {})
+      .catch((error: Error) => displayError(error));
+  }
 
-  return { signOut: mutate };
+  return { signOut };
 }
 
 export default useSignOut;

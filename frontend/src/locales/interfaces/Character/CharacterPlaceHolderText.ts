@@ -1,4 +1,4 @@
-export default interface MemberPlaceHolderText {
+export default interface CharacterPlaceHolderText {
   firstNamePlaceholder: string;
   lastNamePlaceholder: string;
   phonePlaceholder: string;

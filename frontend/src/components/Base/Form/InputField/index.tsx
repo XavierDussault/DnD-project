@@ -14,6 +14,7 @@ interface Props {
   readonly step?: number;
   readonly startText?: string;
   readonly endText?: string;
+  readonly onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
 export function InputField({

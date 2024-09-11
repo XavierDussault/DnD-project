@@ -1,7 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { Location, useLocation, useNavigate } from "react-router-dom";
 import { googleLogout } from "@react-oauth/google";
-import { setCookie } from "typescript-cookie";
 import { signIn } from "../services/auth-service";
 
 // eslint-disable-next-line react-refresh/only-export-components

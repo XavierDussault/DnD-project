@@ -2,13 +2,13 @@ import clsx from "clsx";
 import { useTranslation } from "react-i18next";
 import { GoogleLogin } from "@react-oauth/google";
 import { setCookie } from "typescript-cookie";
+import { useState } from "react";
 import Lucide from "@/components/Base/Lucide";
 import useRedirectLoggedInUser from "@/hooks/auth/useRedirectLoggedInUser";
 import useAuthHandler from "./hooks/useAuthHandler";
 import Alert from "@/components/Base/Alert";
 import Loading from "@/components/Loading";
 import icon from "@/assets/images/favicon.svg";
-import { useState } from "react";
 
 function Main() {
   const { t } = useTranslation("login");
@@ -77,7 +77,6 @@ function Main() {
                       handleAuthSuccess(credentialResponse.credential ?? "");
                     }}
                     onError={() => {
-                      console.log("Login Failed");
                       setloginError(true);
                     }}
                   />

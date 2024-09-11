@@ -1,6 +1,6 @@
-import MemberRulesText from "@/locales/interfaces/Member/MemberRulesText";
+import CharacterRulesText from "@/locales/interfaces/Character/CharacterRulesText";
 
-export const MemberRulesTextFr: MemberRulesText = {
+export const CharacterRulesTextFr: CharacterRulesText = {
   firstNameRules: "Le prénom est obligatoire",
   lastNameRules: "Le nom de famille est obligatoire",
   emailRules: "Le courriel est obligatoire",

@@ -1,6 +1,6 @@
-import MemberPlaceHolderText from "@/locales/interfaces/Member/MemberPlaceHolderText";
+import CharacterPlaceHolderText from "@/locales/interfaces/Character/CharacterPlaceHolderText";
 
-export const MemberPlaceHolderTextEn: MemberPlaceHolderText = {
+export const CharacterPlaceHolderTextEn: CharacterPlaceHolderText = {
   firstNamePlaceholder: "Enter first name",
   lastNamePlaceholder: "Enter last name ",
   phonePlaceholder: "Enter phone number",

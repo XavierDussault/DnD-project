@@ -1,4 +1,4 @@
-export default interface MemberRulesText {
+export default interface CharacterRulesText {
   firstNameRules: string;
   lastNameRules: string;
   emailRules: string;

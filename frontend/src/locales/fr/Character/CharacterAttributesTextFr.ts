@@ -1,6 +1,6 @@
-import MemberAttributesText from "@/locales/interfaces/Member/MemberAttributesText";
+import CharacterAttributesText from "@/locales/interfaces/Character/CharacterAttributesText";
 
-export const MemberAttributesTextFr: MemberAttributesText = {
+export const CharacterAttributesTextFr: CharacterAttributesText = {
   actions: "Actions",
   name: "Nom",
   firstName: "Prénom",

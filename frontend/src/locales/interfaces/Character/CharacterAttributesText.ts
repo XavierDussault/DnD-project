@@ -1,4 +1,4 @@
-export default interface MemberAttributesText {
+export default interface CharacterAttributesText {
   actions: string;
   name: string;
   firstName: string;

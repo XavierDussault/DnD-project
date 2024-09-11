@@ -13,7 +13,7 @@ function Welcome() {
           {t("message")}
         </h2>
         <h3 className="mb-2 text-center text-2xl font-bold italic text-secondary">
-          {t("hello")}, {user.displayName}
+          {t("hello")}, {user?.displayName}
         </h3>
         <p className="text-center text-xl text-white">{t("description")}</p>
       </div>

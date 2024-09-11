@@ -5,6 +5,7 @@ import Dashboard from "../pages/dashboard/Home";
 import Characters from "../pages/dashboard/Characters";
 import Layout from "../themes";
 import Onboarding from "@/pages/dashboard/Onboarding";
+import CreateCharacter from "@/pages/dashboard/CreateCharacter";
 
 function Router() {
   const routes = [
@@ -27,6 +28,10 @@ function Router() {
             {
               path: "/characters",
               element: <Characters />,
+            },
+            {
+              path: "/characters/new",
+              element: <CreateCharacter />,
             },
           ],
         },

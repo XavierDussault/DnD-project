@@ -42,7 +42,7 @@ function SideBar({
   const { i18n } = useTranslation("menu");
 
   const compactMenuState = useAppSelector(selectCompactMenu);
-  const compactMenu = !onboarded ?? compactMenuState;
+  const compactMenu = !onboarded ? !onboarded : compactMenuState;
 
   const setCompactMenu = (val: boolean) => {
     dispatch(setCompactMenuStore(val));
@@ -90,7 +90,7 @@ function SideBar({
   const toggleCompactMenu = (event: React.MouseEvent) => {
     event.preventDefault();
     localStorage.setItem("compactMenu", (!compactMenuState).toString());
-    setCompactMenu(!compactMenuState);
+    setCompactMenu(!compactMenu);
   };
 
   useEffect(() => {

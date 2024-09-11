@@ -28,7 +28,7 @@ describe('AccountController (e2e)', () => {
     findSubscribedAccounts: jest.fn(),
     save: jest.fn(),
     findById: jest.fn(),
-    findByMemberId: jest.fn(),
+    findByCharacterId: jest.fn(),
   };
   const customerRepository = {
     findByOrgId: jest.fn(),

@@ -37,17 +37,21 @@ type AlertProps<C extends React.ElementType> = PolymorphicComponentPropWithRef<
     onShown?: () => void;
     onHide?: () => void;
     onHidden?: () => void;
+    className?: string;
   }
 >;
 
-type AlertComponent = <C extends React.ElementType = "div">(
-  props: AlertProps<C>,
-) => React.ReactElement | null | React.ReactNode;
-
-const Alert: AlertComponent = forwardRef(
-  <C extends React.ElementType>(
-    { as, dismissible, variant, ...props }: AlertProps<C>,
-    ref?: PolymorphicRef<C>,
+type PolymorphicComponentPropWithRef<
+  C extends React.ElementType,
+  Props,
+> = Props & {
+  as?: C;
+  ref?: React.Ref<React.ElementRef<C>>;
+};
+const Alert = forwardRef(
+  <C extends React.ElementType = "div">(
+    { as, dismissible, variant, className, ...props }: AlertProps<C>,
+    ref?: PolymorphicRef<C>
   ) => {
     const [show, setShow] = useState<boolean>(true);
     const Component = as ?? "div";
@@ -181,7 +185,7 @@ const Alert: AlertComponent = forwardRef(
             variant === "soft-danger" && softDanger,
             variant === "soft-dark" && softDark,
             dismissible && "pl-5 pr-16",
-            props.className,
+            className,
           ])}
         >
           {typeof props.children === "function"
@@ -194,7 +198,7 @@ const Alert: AlertComponent = forwardRef(
         </Component>
       </Transition>
     );
-  },
+  }
 );
 
 type DismissButtonProps<C extends React.ElementType> = PolymorphicComponentProp<
