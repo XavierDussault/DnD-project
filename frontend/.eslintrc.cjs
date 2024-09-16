@@ -19,8 +19,8 @@ module.exports = {
       alias: {
         extensions: [".js", ".jsx", ".ts", ".tsx"],
         map: [
-          ["@/*", "./src/*"],
-          ["~dtos/*", "../dtos/src/*"],
+          ["@", "./src"],
+          ["~dtos", "../dtos/src"],
         ],
       },
     },

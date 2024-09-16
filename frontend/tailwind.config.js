@@ -47,10 +47,18 @@ module.exports = {
         },
       },
       fontFamily: {
-        roboto: ["Roboto"],
+        roboto: ["Roboto, Helvetica, sans-serif"],
+        "roboto-condensed": [" Roboto Condensed,Roboto,Helvetica,sans-serif"],
         "public-sans": ["Public Sans"],
       },
       backgroundImage: {
+        help: "url('https://www.dndbeyond.com/Content/Skins/Waterdeep/images/character-sheet/help-active.svg')",
+        "help-disabled":
+          "url('	https://www.dndbeyond.com/Content/Skins/Waterdeep/images/character-sheet/help-inactive.svg')",
+        settings:
+          "url('	https://www.dndbeyond.com/Content/Skins/Waterdeep/images/icons/cog.svg')",
+        sheet:
+          "url('https://www.dndbeyond.com/Content/Skins/Waterdeep/images/character-sheet/sheet-active.svg')",
         "texture-black":
           "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2346.899' height='1200.894' viewBox='0 0 2346.899 1200.894'%3E%3Cg id='Group_369' data-name='Group 369' transform='translate(-33.74 508.575)'%3E%3Cg id='Group_366' data-name='Group 366' transform='translate(33.74 -458.541)'%3E%3Crect id='Rectangle_492' data-name='Rectangle 492' width='745.289' height='650.113' transform='matrix(0.978, 0.208, -0.208, 0.978, 296.729, 261.648)' fill='rgba(30,41,59,0.01)'/%3E%3Crect id='Rectangle_491' data-name='Rectangle 491' width='1335.276' height='650.113' transform='translate(0 543.106) rotate(-24)' fill='rgba(30,41,59,0.01)'/%3E%3C/g%3E%3Cg id='Group_367' data-name='Group 367' transform='translate(1647.456 1026.688) rotate(-128)'%3E%3Crect id='Rectangle_492-2' data-name='Rectangle 492' width='745.289' height='650.113' transform='matrix(0.978, 0.208, -0.208, 0.978, 296.729, 261.648)' fill='rgba(30,41,59,0.01)'/%3E%3Crect id='Rectangle_491-2' data-name='Rectangle 491' width='1335.276' height='650.113' transform='translate(0 543.106) rotate(-24)' fill='rgba(30,41,59,0.01)'/%3E%3C/g%3E%3Cg id='Group_368' data-name='Group 368' transform='matrix(-0.656, -0.755, 0.755, -0.656, 1017.824, 1042.94)'%3E%3Crect id='Rectangle_492-3' data-name='Rectangle 492' width='745.289' height='650.113' transform='matrix(0.978, 0.208, -0.208, 0.978, 296.729, 261.648)' fill='rgba(30,41,59,0.01)'/%3E%3Crect id='Rectangle_491-3' data-name='Rectangle 491' width='1335.276' height='650.113' transform='translate(0 543.106) rotate(-24)' fill='rgba(30,41,59,0.01)'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E%0A\")",
         "texture-white":
