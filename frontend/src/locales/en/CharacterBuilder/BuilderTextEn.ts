@@ -1,6 +1,11 @@
 import BuilderText from "@/locales/interfaces/CharacterBuilder/BuilderText";
 import { BuilderHomeTextEn } from "./BuilderHomeTextEn";
 import { BuilderMenuTextEn } from "./BuilderMenuTextEn";
+import { BuilderClassNameTextEn } from "./BuilderClassNameTextEn";
+import { BuilderBackgroundTextEn } from "./BuilderBackgroundTextEn";
+import { BuilderSpeciesTextEn } from "./BuilderSpeciesTextEn";
+import { BuilderEquipmentTextEn } from "./BuilderEquipmentTextEn";
+import { BuilderAbilityScoresTextEn } from "./BuilderAbilityScoresTextEn";
 
 export const BuilderTextEn: BuilderText = {
   characterName: {
@@ -11,4 +16,9 @@ export const BuilderTextEn: BuilderText = {
   next: "Next",
   menu: BuilderMenuTextEn,
   home: BuilderHomeTextEn,
+  className: BuilderClassNameTextEn,
+  background: BuilderBackgroundTextEn,
+  species: BuilderSpeciesTextEn,
+  "ability-scores": BuilderAbilityScoresTextEn,
+  equipment: BuilderEquipmentTextEn,
 };

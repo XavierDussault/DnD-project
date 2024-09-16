@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import ExplanationSectionText from "@/locales/interfaces/ExplanationSectionText";
 import { useLocation } from "react-router-dom";
 
@@ -17,16 +17,23 @@ function HelpPage() {
     <>
       {PAGE_TEXT.map((section) => (
         <div key={`help-header-${section.title}`}>
-          <div className="my-3.5 text-center text-2xl leading-4 first:mt-0 md:text-left">
+          <div className="my-3.5 text-2xl leading-4 first:mt-0 md:text-left">
             {section.title}
           </div>
           {section.paragraphs.map((paragraph) => (
-            <p
-              key={`help-header-${paragraph.charAt(0)}`}
-              className="mx-0 mb-3.5 font-roboto font-normal"
-            >
-              {paragraph}
-            </p>
+            <>
+              {paragraph.title && (
+                <strong className="text-lg">{paragraph.title}</strong>
+              )}
+              <Trans>
+                <p
+                  key={`help-paragraph-${paragraph.content[0]?.charAt(0)}`}
+                  className="mx-0 mb-3.5 font-roboto font-normal"
+                >
+                  {paragraph.content}
+                </p>
+              </Trans>
+            </>
           ))}
         </div>
       ))}

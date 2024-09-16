@@ -7,7 +7,7 @@ import Layout from "../themes";
 import Onboarding from "@/pages/dashboard/Onboarding";
 import CharacterBuilder from "@/pages/dashboard/CharacterBuilder";
 import CharacterPreferenceForm from "@/pages/dashboard/CharacterBuilder/components/Home/CharacterPreferencesForm";
-import HelpPage from "@/pages/dashboard/CharacterBuilder/components/Home/HelpPage";
+import HelpPage from "@/pages/dashboard/CharacterBuilder/components/HelpPage";
 import { BUILDER_ROUTES } from "@/pages/dashboard/CharacterBuilder/components/Menu/utils/builder-menu-routes";
 
 function Router() {

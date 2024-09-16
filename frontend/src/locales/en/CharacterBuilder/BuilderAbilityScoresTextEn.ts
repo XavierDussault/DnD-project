@@ -1,0 +1,49 @@
+import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/BuilderAbilityScoresText";
+
+export const BuilderAbilityScoresTextEn: BuilderAbilityScoresText = {
+  explanations: [
+    {
+      title: "Déterminer les scores d'aptitudes",
+      paragraphs: [
+        {
+          content: [
+            "Much of what your character does in the game depends on their six abilities: <strong>Strength, Dexterity, Constitution, Intelligence, Wisdom,</strong> and <strong>Charisma</strong>. Each ability has a score, which is a number you record for use during play.",
+          ],
+        },
+      ],
+    },
+    {
+      title: "Generation Method",
+      paragraphs: [
+        {
+          content: [
+            "You can determine ability scores in one of three ways, chosen in the next step:",
+          ],
+        },
+        {
+          title: "Standard Array",
+          content: [
+            "If you want to save time or don't like the idea of randomly determining ability scores, you can choose from a fixed list (15, 14, 13, 12, 10, 8).",
+          ],
+        },
+        {
+          title: "Manual or Random Generation",
+          content: [
+            "Manually enter your ability scores. If you roll to randomly determine scores, choose this option to record your results. The standard method is to roll 4d6 and drop the lowest dice roll for each score. This system is used when you select Roll in the Manual category.",
+          ],
+        },
+        {
+          title: "Point Cost",
+          content: [
+            "Manually enter your ability scores. If you roll to randomly determine scores, choose this option to record your results. The standard method is to roll 4d6 and drop the lowest dice roll for each score. This system is used when you select Roll in the Manual category.",
+          ],
+        },
+      ],
+    },
+  ],
+  pointsTable: {
+    title: "Ability Score Point Costs",
+    scoreHeader: "Score",
+    costHeader: "Cost",
+  },
+};

@@ -1,4 +1,4 @@
 export default interface ExplanationSectionText {
   title: string;
-  paragraphs: string[];
+  paragraphs: { title?: string; content: string[] }[];
 }
