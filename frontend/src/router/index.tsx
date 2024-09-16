@@ -5,9 +5,17 @@ import Dashboard from "../pages/dashboard/Home";
 import Characters from "../pages/dashboard/Characters";
 import Layout from "../themes";
 import Onboarding from "@/pages/dashboard/Onboarding";
-import CreateCharacter from "@/pages/dashboard/CreateCharacter";
+import CharacterBuilder from "@/pages/dashboard/CharacterBuilder";
+import CharacterPreferenceForm from "@/pages/dashboard/CharacterBuilder/components/Home/CharacterPreferencesForm";
+import HelpPage from "@/pages/dashboard/CharacterBuilder/components/Home/HelpPage";
+import { BUILDER_ROUTES } from "@/pages/dashboard/CharacterBuilder/components/Menu/utils/builder-menu-routes";
 
 function Router() {
+  const helpRoutes = BUILDER_ROUTES.map((route) => ({
+    path: `${route}-help`,
+    element: <HelpPage />,
+  }));
+
   const routes = [
     {
       path: "/",
@@ -30,8 +38,15 @@ function Router() {
               element: <Characters />,
             },
             {
-              path: "/characters/new",
-              element: <CreateCharacter />,
+              path: "/characters/builder",
+              element: <CharacterBuilder />,
+              children: [
+                {
+                  path: "home-manage",
+                  element: <CharacterPreferenceForm />,
+                },
+                ...helpRoutes,
+              ],
             },
           ],
         },

@@ -1,7 +1,7 @@
 import { getCookie } from "typescript-cookie";
 import { build } from "@/utils/url-builder";
 import axiosInstance from "@/utils/AxiosSetup";
-import { AuthUser } from "@/hooks/auth/useRequireAuth";
+import { AuthUser } from "@/hooks/auth/useCurrentUser";
 
 const API_ENDPOINT = "/auth";
 
