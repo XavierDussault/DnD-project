@@ -3,8 +3,6 @@ import { randomUUID } from 'crypto';
 import { Account } from 'src/account/domain/account';
 import { AccountRepository } from 'src/account/domain/account-repository';
 import { RequestLogger } from 'src/logging';
-import { GooglePeopleRepository } from 'src/organization/infrastructure/persistence/google-people-repository';
-import { Credentials } from 'google-auth-library';
 import * as jwksClient from 'jwks-rsa';
 import { promisify } from 'util';
 import * as jwt from 'jsonwebtoken';

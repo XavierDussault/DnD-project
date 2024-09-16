@@ -13,8 +13,6 @@ import {
 import { AccountRepository } from 'src/account/domain/account-repository';
 import { AuthUser } from 'src/auth/domain/auth-user';
 import { MockUserMiddleware } from 'test/mock-user-middleware';
-import { UpdateAccountRequest } from 'src/account/api/requests/update-account-request';
-import { APP_GUARD } from '@nestjs/core';
 import { AccountAssembler } from 'src/account/application/assemblers/account-assemblers';
 
 import { createAccount } from '../domain/account.fixture';
@@ -28,13 +26,7 @@ describe('AccountController (e2e)', () => {
     findSubscribedAccounts: jest.fn(),
     save: jest.fn(),
     findById: jest.fn(),
-    findByCharacterId: jest.fn(),
   };
-  const customerRepository = {
-    findByOrgId: jest.fn(),
-  };
-
-  const billingService = { getTotalSubscriptionAmount: jest.fn() };
 
   beforeAll(async () => {
     const moduleSetup = Test.createTestingModule({
