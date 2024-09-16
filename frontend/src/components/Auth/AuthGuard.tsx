@@ -1,5 +1,6 @@
 import { Outlet } from "react-router-dom";
-import { AuthUser, useRequireAuth } from "@/hooks/auth/useRequireAuth";
+import { useRequireAuth } from "@/hooks/auth/useRequireAuth";
+import { AuthUser } from "@/hooks/auth/useCurrentUser";
 
 export interface AuthUserContext {
   user: AuthUser;

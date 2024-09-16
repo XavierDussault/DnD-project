@@ -7,9 +7,10 @@ import Lucide from "./Base/Lucide";
 import SimpleBar from "simplebar";
 
 interface Props {
-  readonly label?: string;
   readonly name: string;
   readonly id: string;
+  readonly label?: string;
+  readonly description?: string;
   readonly options: { value: string; text: string }[];
   readonly control?: Control<any, any>;
   readonly value?: string | null;
@@ -20,9 +21,10 @@ interface Props {
 }
 
 function CustomSelect({
-  label = undefined,
   name,
   id,
+  label = undefined,
+  description = undefined,
   options,
   control = undefined,
   value = undefined,
@@ -101,7 +103,13 @@ function CustomSelect({
             className,
           ])}`}
         >
-          {label && <FormLabel>{label}</FormLabel>}
+          {label && (
+            <FormLabel className="font-roboto-condensed text-base mb-1">
+              {label}
+            </FormLabel>
+          )}
+
+          {description && <p className="text-sm mb-1">{description}</p>}
           <div
             className={`flex rounded-md ${
               openDirection === "up" ? "flex-col-reverse" : "flex-col"
