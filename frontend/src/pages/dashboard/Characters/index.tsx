@@ -17,7 +17,7 @@ function Main() {
             <Button
               variant="primary"
               onClick={() => {
-                navigate("new", { relative: "path" });
+                navigate("builder/home-manage", { relative: "route" });
               }}
               className="group-[.mode--light]:!border-transparent group-[.mode--light]:!bg-white/[0.12] group-[.mode--light]:!text-slate-200"
             >
