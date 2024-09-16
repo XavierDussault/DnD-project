@@ -96,18 +96,21 @@ function Main({ myAccount = undefined }: LayoutProps) {
                 group-[.top-bar--active]:bg-gradient-to-r group-[.top-bar--active]:from-theme-1 group-[.top-bar--active]:to-theme-2 group-[.top-bar--active]:px-5
               "
             >
-              <div className="flex items-center gap-1 xl:hidden">
-                <a
-                  href=""
-                  onClick={(event) => {
-                    event.preventDefault();
-                    setActiveMobileMenu(true);
-                  }}
-                  className="rounded-full p-2 text-white hover:bg-white/5"
-                >
-                  <Lucide icon="AlignJustify" className="size-[18px]" />
-                </a>
-              </div>
+              {myAccount && (
+                <div className="flex items-center gap-1 xl:hidden">
+                  <a
+                    href=""
+                    onClick={(event) => {
+                      event.preventDefault();
+                      setActiveMobileMenu(true);
+                    }}
+                    className="rounded-full p-2 text-white hover:bg-white/5"
+                  >
+                    <Lucide icon="AlignJustify" className="size-[18px]" />
+                  </a>
+                </div>
+              )}
+
               <Breadcrumb light className="hidden flex-1 xl:block">
                 <Breadcrumb.Link to="/">{t("home")}</Breadcrumb.Link>
               </Breadcrumb>
