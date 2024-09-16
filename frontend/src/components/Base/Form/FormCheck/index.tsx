@@ -38,7 +38,7 @@ FormCheck.Input = function (props: InputProps) {
 
   const customRegister = (
     name: string,
-    options: RegisterOptions | undefined,
+    options: RegisterOptions | undefined
   ) => {
     const { ref, ...field } = register(name, options);
 
@@ -67,12 +67,13 @@ FormCheck.Input = function (props: InputProps) {
 
         // Input type checkbox
         props.type == "checkbox" &&
-          "shadow-sm border-slate-300/80 cursor-pointer rounded focus:ring-4 focus:ring-offset-0 focus:ring-primary focus:ring-opacity-20 dark:bg-darkmode-800 dark:border-transparent dark:focus:ring-slate-700 dark:focus:ring-opacity-50",
-
+          "shadow-sm border-slate-300/80 cursor-pointer rounded focus:ring-4 focus:ring-offset-0 focus:ring-theme-1  focus:ring-opacity-20 dark:bg-darkmode-800 dark:border-transparent dark:focus:ring-slate-700 dark:focus:ring-opacity-50",
+        "[&[type='checkbox']]:bg-[#C7CDD1]/60 [&[type='checkbox']]:border-[#C7CDD1]-1/50 [&[type='checkbox']]:border-opacity-10",
+        ,
         // On checked
-        "[&[type='radio']]:checked:bg-primary/60 [&[type='radio']]:checked:border-primary/50 [&[type='radio']]:checked:border-opacity-10",
-        "[&[type='radio']]:checked:bg-primary/60 [&[type='radio']]:checked:border-primary/50 [&[type='radio']]:checked:border-opacity-10",
-        "[&[type='checkbox']]:checked:bg-primary/60 [&[type='checkbox']]:checked:border-primary/50 [&[type='checkbox']]:checked:border-opacity-10",
+        "[&[type='radio']]:checked:bg-theme-1/60 [&[type='radio']]:checked:border-theme-1/50 [&[type='radio']]:checked:border-opacity-10",
+        "[&[type='radio']]:checked:bg-theme-1/60 [&[type='radio']]:checked:border-theme-1/50 [&[type='radio']]:checked:border-opacity-10",
+        "[&[type='checkbox']]:checked:bg-theme-1/60 [&[type='checkbox']]:checked:border-theme-1/50 [&[type='checkbox']]:checked:border-opacity-10",
 
         // On checked and not disabled
         "[&:disabled:not(:checked)]:bg-slate-100 [&:disabled:not(:checked)]:cursor-not-allowed [&:disabled:not(:checked)]:dark:bg-darkmode-800/50",

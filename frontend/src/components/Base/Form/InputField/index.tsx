@@ -1,6 +1,6 @@
 import { RegisterOptions } from "react-hook-form";
 import FormLabel from "../FormLabel";
-import { useFormContext } from "../../../../hooks/useFormContext";
+import { useFormContext } from "@/hooks/useFormContext";
 import FormInput from "../FormInput";
 import InputGroup from "../InputGroup";
 
@@ -33,7 +33,7 @@ export function InputField({
 
   return (
     <div className="mb-4">
-      <FormLabel> {label}</FormLabel>
+      <FormLabel htmlFor={name}> {label}</FormLabel>
       <InputGroup>
         {startText && <InputGroup.Text>{startText}</InputGroup.Text>}
         <FormInput
