@@ -7,7 +7,7 @@ export const BuilderSpeciesTextEn: BuilderSpeciesText = {
       paragraphs: [
         {
           content: [
-            "Choose a species in the next step. Your choice of species affects many different aspects of your character. It establishes fundamental qualities that exist throughout your character's adventuring career. When making this decision, keep in mind the kind of character you want to play.",
+            "Choose a species in the next step. Your choice of species affects many different aspects of your character. It establishes fundamental qualities that exist throughout your character’s adventuring career. When making this decision, keep in mind the kind of character you want to play.",
           ],
         },
         {
@@ -17,12 +17,12 @@ export const BuilderSpeciesTextEn: BuilderSpeciesText = {
         },
         {
           content: [
-            "Your character species not only affects your ability scores and traits but also provides the cues for building your character's story. Each species' description includes information to help you roleplay a character of that species, including personality, physical appearance, features of society, and alignment tendencies.",
+            "Your character species not only affects your ability scores and traits but also provides the cues for building your character’s story. Each species’ description includes information to help you roleplay a character of that species, including personality, physical appearance, features of society, and alignment tendencies.",
           ],
         },
         {
           content: [
-            "These details are suggestions to help you think about your character; adventurers can deviate widely from the norm for their species. It's worthwhile to consider why your character is different, as a helpful way to think about your character's background and personality.",
+            "These details are suggestions to help you think about your character; adventurers can deviate widely from the norm for their species. It’s worthwhile to consider why your character is different, as a helpful way to think about your character’s background and personality.",
           ],
         },
       ],
@@ -38,7 +38,7 @@ export const BuilderSpeciesTextEn: BuilderSpeciesText = {
         {
           title: "Age",
           content: [
-            "The age entry notes the age when a member of the species is considered an adult, as well as the species' expected lifespan. This information can help you decide how old your character is at the start of the game. You can choose any age for your character, which could provide an explanation for some of your ability scores.",
+            "The age entry notes the age when a member of the species is considered an adult, as well as the species’ expected lifespan. This information can help you decide how old your character is at the start of the game. You can choose any age for your character, which could provide an explanation for some of your ability scores.",
             "For example, if you play a young or very old character, your age could explain a particularly low Strength or Constitution score, while advanced age could account for a high Intelligence or Wisdom.",
           ],
         },

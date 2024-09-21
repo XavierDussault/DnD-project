@@ -7,7 +7,7 @@ export const BuilderSpeciesTextFr: BuilderSpeciesText = {
       paragraphs: [
         {
           content: [
-            "À l'étape suivante, sélectionnez une espèce. Votre choix d'espèces affecte de nombreux aspects différents de votre personnage. Il établit les qualités fondamentales qui existent tout au long de la carrière d'aventurier de votre personnage. Lorsque vous prenez cette décision, gardez à l'esprit le type de personnage que vous voulez jouer.",
+            "À l’étape suivante, sélectionnez une espèce. Votre choix d’espèces affecte de nombreux aspects différents de votre personnage. Il établit les qualités fondamentales qui existent tout au long de la carrière d’aventurier de votre personnage. Lorsque vous prenez cette décision, gardez à l’esprit le type de personnage que vous voulez jouer.",
           ],
         },
         {
@@ -17,12 +17,12 @@ export const BuilderSpeciesTextFr: BuilderSpeciesText = {
         },
         {
           content: [
-            "Votre espèce de personnage affecte non seulement vos scores d'aptitudes et les traits, mais fournit également les indices pour la construction de l'histoire de votre personnage. La description de chaque espèce comprend des informations pour vous aider à jouer un personnage de cette espèce, y compris la personnalité, l'apparence physique, les caractéristiques de la société et les tendances d'alignement.",
+            "Votre espèce de personnage affecte non seulement vos scores d’aptitudes et les traits, mais fournit également les indices pour la construction de l’histoire de votre personnage. La description de chaque espèce comprend des informations pour vous aider à jouer un personnage de cette espèce, y compris la personnalité, l’apparence physique, les caractéristiques de la société et les tendances d’alignement.",
           ],
         },
         {
           content: [
-            "Ces détails sont des suggestions pour vous aider à réfléchir à votre personnage; les aventuriers peuvent s'écarter largement de la norme pour leur espèce. Il est utile de considérer pourquoi votre personnage est différent, comme une façon utile de penser au passé et la personnalité de votre personnage.",
+            "Ces détails sont des suggestions pour vous aider à réfléchir à votre personnage; les aventuriers peuvent s’écarter largement de la norme pour leur espèce. Il est utile de considérer pourquoi votre personnage est différent, comme une façon utile de penser au passé et la personnalité de votre personnage.",
           ],
         },
       ],
@@ -38,8 +38,8 @@ export const BuilderSpeciesTextFr: BuilderSpeciesText = {
         {
           title: "Âge",
           content: [
-            "L'âge indiqué indique l'âge auquel un membre de l'espèce est considéré comme adulte, ainsi que la durée de vie prévue de l'espèce. Ces informations peuvent vous aider à décider de l'âge de votre personnage au début du jeu. Vous pouvez choisir n'importe quel âge pour votre personnage, ce qui pourrait fournir une explication pour certains de vos scores d'aptitudes.",
-            "Par exemple, si vous jouez un personnage jeune ou très âgé, votre âge pourrait expliquer un pointage de force ou de constitution particulièrement faible, tandis que l'âge avancé pourrait expliquer une intelligence ou une sagesse élevée.",
+            "L’âge indiqué indique l’âge auquel un membre de l’espèce est considéré comme adulte, ainsi que la durée de vie prévue de l’espèce. Ces informations peuvent vous aider à décider de l’âge de votre personnage au début du jeu. Vous pouvez choisir n’importe quel âge pour votre personnage, ce qui pourrait fournir une explication pour certains de vos scores d’aptitudes.",
+            "Par exemple, si vous jouez un personnage jeune ou très âgé, votre âge pourrait expliquer un pointage de force ou de constitution particulièrement faible, tandis que l’âge avancé pourrait expliquer une intelligence ou une sagesse élevée.",
           ],
         },
         {

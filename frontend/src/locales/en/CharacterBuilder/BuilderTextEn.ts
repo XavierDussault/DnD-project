@@ -9,8 +9,8 @@ import { BuilderAbilityScoresTextEn } from "./BuilderAbilityScoresTextEn";
 
 export const BuilderTextEn: BuilderText = {
   characterName: {
-    label: "Character's Name",
-    default: "{{userName}}'s Character",
+    label: "Character’s Name",
+    default: "{{userName}}’s Character",
   },
   previous: "Prev",
   next: "Next",

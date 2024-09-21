@@ -7,7 +7,7 @@ export const BuilderClassNameTextEn: BuilderClassNameText = {
       paragraphs: [
         {
           content: [
-            "In the first step, choose a class for your character. Every adventurer is a member of a class. Class broadly describes a character's vocation, what special talents they possess, and the tactics they are most likely to employ when exploring a dungeon, fighting monsters, or engaging in a tense negotiation.",
+            "In the first step, choose a class for your character. Every adventurer is a member of a class. Class broadly describes a character’s vocation, what special talents they possess, and the tactics they are most likely to employ when exploring a dungeon, fighting monsters, or engaging in a tense negotiation.",
           ],
         },
         {

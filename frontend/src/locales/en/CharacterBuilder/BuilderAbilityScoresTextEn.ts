@@ -3,7 +3,7 @@ import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/Buil
 export const BuilderAbilityScoresTextEn: BuilderAbilityScoresText = {
   explanations: [
     {
-      title: "Déterminer les scores d'aptitudes",
+      title: "Déterminer les scores d’aptitudes",
       paragraphs: [
         {
           content: [
@@ -23,7 +23,7 @@ export const BuilderAbilityScoresTextEn: BuilderAbilityScoresText = {
         {
           title: "Standard Array",
           content: [
-            "If you want to save time or don't like the idea of randomly determining ability scores, you can choose from a fixed list (15, 14, 13, 12, 10, 8).",
+            "If you want to save time or don’t like the idea of randomly determining ability scores, you can choose from a fixed list (15, 14, 13, 12, 10, 8).",
           ],
         },
         {

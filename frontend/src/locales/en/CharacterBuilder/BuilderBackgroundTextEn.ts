@@ -7,7 +7,7 @@ export const BuilderBackgroundTextEn: BuilderBackgroundText = {
       paragraphs: [
         {
           content: [
-            "Your character's background describes where they came from, their original occupation, and their place in the D&D world.",
+            "Your character’s background describes where they came from, their original occupation, and their place in the D&D world.",
           ],
         },
         {
@@ -32,7 +32,7 @@ export const BuilderBackgroundTextEn: BuilderBackgroundText = {
         },
         {
           content: [
-            "You'll need to decide your character's appearance and personality. Choose your character's alignment (the moral compass that guides his or her decisions) and ideals. Identify the things your character holds most dear, called bonds, and the flaws that could one day undermine them.",
+            "You’ll need to decide your character’s appearance and personality. Choose your character’s alignment (the moral compass that guides his or her decisions) and ideals. Identify the things your character holds most dear, called bonds, and the flaws that could one day undermine them.",
           ],
         },
       ],

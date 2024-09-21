@@ -8,5 +8,5 @@ export const BuilderMenuTextEn: BuilderMenuText = {
   species: "Species",
   "ability-scores": "Abilities",
   equipment: "Equipment",
-  next: "What's Next",
+  next: "What’s Next",
 };

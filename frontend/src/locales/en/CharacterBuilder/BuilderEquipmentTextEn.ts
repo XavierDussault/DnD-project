@@ -13,7 +13,7 @@ export const BuilderEquipmentTextEn: BuilderEquipmentText = {
         {
           title: "Starting Equipment",
           content: [
-            "Your starting equipment options will be displayed on the next screen. Your class and background determine your character's starting equipment. Review the options and add the appropriate items using Manage Equipment.",
+            "Your starting equipment options will be displayed on the next screen. Your class and background determine your character’s starting equipment. Review the options and add the appropriate items using Manage Equipment.",
           ],
         },
         {
