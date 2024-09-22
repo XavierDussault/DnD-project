@@ -1,6 +1,6 @@
 import { Money } from "~dtos/dto/money";
 import { ToolCategory } from "./tool-category";
-import { MoneyType } from "./money-type";
+import { MoneyType } from "../money-type";
 
 export interface Tool {
   name: string;

@@ -1,20 +1,17 @@
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassName } from "~dtos/enums/class-name";
-import { Tool } from "~dtos/enums/tool";
-import { WeaponCategory } from "~dtos/enums/weapon-classification";
+import { Tool } from "~dtos/enums/tools/tool";
 import {
-  ANIMAL_HANDLING,
-  ATHLETICS,
-  INTIMIDATION,
-  NATURE,
-  PERCEPTION,
-  Skill,
-  SURVIVAL,
-} from "./skills";
+  WeaponCategory,
+  WeaponGroup,
+} from "~dtos/enums/weapons/weapon-classification";
+import { Skill } from "../skills";
 import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { Source } from "~dtos/enums/source";
+import { BARBARIAN_2014 } from "./Barbarian";
+import { BARD_2014 } from "./Bard";
 
 export const MULTICLASS_ABILITY_MINIMUM = 13;
 
@@ -46,8 +43,8 @@ export interface CharacterClass extends Class {
   proficiencies: {
     saves: Ability[];
     armor: ArmorType[];
-    weapons: WeaponCategory[];
-    tools: Tool[];
+    weapons: (WeaponCategory | WeaponGroup)[];
+    tools: Tool[] | { types: Tool[]; maxOptions: number };
     skillsOptions: { types: Skill[]; maxOptions: number };
   };
   // startingEquipement:???
@@ -55,3 +52,5 @@ export interface CharacterClass extends Class {
   multiclassRequirements: Ability[];
   //   Voir pour ajouté le nombre de rages/rage damage + spells slots, etc...
 }
+
+export const CLASSES = [BARBARIAN_2014, BARD_2014];

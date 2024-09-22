@@ -21,7 +21,7 @@ export enum ClassFeatureName {
   BARDIC_INSPIRATION = "Bardic Inspiration",
   JACK_OF_ALL_TRADES = "Jack of All Trades",
   SONG_OF_REST = "Song of Rest",
-  FONT_OF_INSPOIRATION = "Font of Inspiration",
+  FONT_OF_INSPIRATION = "Font of Inspiration",
   COUNTERCHARM = "Countercharm",
   MAGICAL_SECRETS = "Magical Secrets",
   SUPERIOR_INSPIRATION = "Superior Inspiration",
