@@ -1,5 +1,5 @@
 import { Trans, useTranslation } from "react-i18next";
-import ExplanationSectionText from "@/locales/interfaces/ExplanationSectionText";
+import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
 import { useLocation } from "react-router-dom";
 import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/BuilderAbilityScoresText";
 import AbilityScoresTable from "./AbilityScores/AbilityScoresTable";
@@ -31,7 +31,7 @@ function HelpPage() {
           </div>
           {section.paragraphs.map((paragraph) => (
             <>
-              {paragraph.title && (
+              {paragraph?.title && (
                 <strong className="text-lg">{paragraph.title}</strong>
               )}
               <Trans>

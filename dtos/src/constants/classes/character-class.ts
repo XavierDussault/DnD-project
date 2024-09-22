@@ -38,6 +38,7 @@ export interface Feature {
 export interface CharacterClass extends Class {
   type: ClassName;
   description: string; //string || HTML
+  imgaeUrl: string;
   hitDie: 6 | 8 | 10 | 12;
   primaryAbility: Ability;
   proficiencies: {

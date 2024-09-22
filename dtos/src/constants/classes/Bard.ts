@@ -15,6 +15,8 @@ import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 export const BARD_2014: CharacterClass = {
   type: ClassName.BARD,
   description: "An inspiring magician whose power echoes the music of creation",
+  imgaeUrl:
+    "https://www.dndbeyond.com/avatars/10/1/636336416923635770.jpeg?width=1000&height=1000&fit=bounds&quality=95&auto=webp",
   hitDie: 8,
   primaryAbility: Ability.CHARISMA,
   proficiencies: {

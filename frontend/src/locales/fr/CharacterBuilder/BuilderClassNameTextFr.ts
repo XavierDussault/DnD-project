@@ -1,6 +1,7 @@
 import BuilderClassNameText from "@/locales/interfaces/CharacterBuilder/BuilderClassNameText";
 
 export const BuilderClassNameTextFr: BuilderClassNameText = {
+  title: "Choisir une classe",
   explanations: [
     {
       title: "Choisissez votre classe",

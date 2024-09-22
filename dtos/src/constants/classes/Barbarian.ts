@@ -17,6 +17,8 @@ import { CharacterClass } from "./character-class";
 export const BARBARIAN_2014: CharacterClass = {
   type: ClassName.BARBARIAN,
   description: "A fierce warrior who can enter a battle rage",
+  imgaeUrl:
+    "https://www.dndbeyond.com/avatars/10/0/636336416778392507.jpeg?width=1000&height=1000&fit=bounds&quality=95&auto=webp",
   hitDie: 12,
   primaryAbility: Ability.STRENGTH,
   proficiencies: {
