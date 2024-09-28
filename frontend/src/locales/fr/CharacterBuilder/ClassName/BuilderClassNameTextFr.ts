@@ -1,7 +1,11 @@
-import BuilderClassNameText from "@/locales/interfaces/CharacterBuilder/BuilderClassNameText";
+import BuilderClassNameText from "@/locales/interfaces/CharacterBuilder/ClassName/BuilderClassNameText";
+import { ClassModalTextFr } from "./ClassModalTextFr";
+import { CharacterClassTextFr } from "../../Character/CharacterClassTextFr";
 
 export const BuilderClassNameTextFr: BuilderClassNameText = {
   title: "Choisir une classe",
+  modal: ClassModalTextFr,
+  classNames: CharacterClassTextFr,
   explanations: [
     {
       title: "Choisissez votre classe",
@@ -13,7 +17,7 @@ export const BuilderClassNameTextFr: BuilderClassNameText = {
         },
         {
           content: [
-            "Votre personnage reçoit un certain nombre d’avantages de la classe choisie. Ces fonctionnalités sont des capacités (comme lancer des sorts) qui distinguent votre personnage des membres d’autres classes. Vous gagnez également un certain nombre de compétences: armes, habiletés, jet de sauvetage, et parfois des outils. Vos compétences définissent beaucoup de choses que votre personnage peut faire particulièrement bien, de l’utilisation de certaines armes à la déclaration d’un mensonge convaincant.",
+            "Votre personnage reçoit un certain nombre d’avantages de la classe choisie. Ces fonctionnalités sont des capacités (comme lancer des sorts) qui distinguent votre personnage des membres d’autres classes. Vous gagnez également un certain nombre de compétences: armes, habiletés, jet de sauvegarde, et parfois des outils. Vos compétences définissent beaucoup de choses que votre personnage peut faire particulièrement bien, de l’utilisation de certaines armes à la déclaration d’un mensonge convaincant.",
           ],
         },
       ],

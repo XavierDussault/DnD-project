@@ -1,8 +1,9 @@
-import { Trans, useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
 import { useLocation } from "react-router-dom";
 import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/BuilderAbilityScoresText";
 import AbilityScoresTable from "./AbilityScores/AbilityScoresTable";
+import Paragraph from "./Paragraph";
 
 function HelpPage() {
   const { pathname } = useLocation();
@@ -30,19 +31,10 @@ function HelpPage() {
             {section.title}
           </div>
           {section.paragraphs.map((paragraph) => (
-            <>
-              {paragraph?.title && (
-                <strong className="text-lg">{paragraph.title}</strong>
-              )}
-              <Trans>
-                <p
-                  key={`help-paragraph-${paragraph.content[0]?.charAt(0)}`}
-                  className="mx-0 mb-3.5 font-roboto font-normal"
-                >
-                  {paragraph.content}
-                </p>
-              </Trans>
-            </>
+            <Paragraph
+              key={`help-paragraph-${paragraph.content[0]?.charAt(0)}`}
+              paragraph={paragraph}
+            />
           ))}
         </div>
       ))}

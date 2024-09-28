@@ -27,7 +27,6 @@ export enum ClassFeatureName {
   SUPERIOR_INSPIRATION = "Superior Inspiration",
 
   // Cleric Features
-  DIVINE_DOMAIN = "Divine Domain",
   CHANNEL_DIVINITY = "Channel Divinity",
   TURN_UNDEAD = "Turn Undead",
   DESTROY_UNDEAD = "Destroy Undead",
@@ -49,7 +48,7 @@ export enum ClassFeatureName {
   KI = "Ki",
   UNARMORED_MOVEMENT = "Unarmored Movement",
   FLURRY_OF_BLOWS = "Flurry of Blows",
-  PATIENCE_DEFENSE = "Patient Defense",
+  PATIENT_DEFENSE = "Patient Defense",
   STEP_OF_THE_WIND = "Step of the Wind",
   DEFLECT_MISSILES = "Deflect Missiles",
   SLOW_FALL = "Slow Fall",

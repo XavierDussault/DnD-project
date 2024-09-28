@@ -1,7 +1,11 @@
-import BuilderClassNameText from "@/locales/interfaces/CharacterBuilder/BuilderClassNameText";
+import BuilderClassNameText from "@/locales/interfaces/CharacterBuilder/ClassName/BuilderClassNameText";
+import { ClassModalTextEn } from "./ClassModalTextEn";
+import { CharacterClassTextEn } from "../../Character/CharacterClassTextEn";
 
 export const BuilderClassNameTextEn: BuilderClassNameText = {
   title: "Choose a Class",
+  modal: ClassModalTextEn,
+  classNames: CharacterClassTextEn,
   explanations: [
     {
       title: "Choose your Class",

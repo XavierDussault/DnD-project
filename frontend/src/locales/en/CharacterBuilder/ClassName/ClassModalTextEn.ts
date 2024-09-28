@@ -1,0 +1,18 @@
+import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
+import { AbilityTextEn } from "../../Character/AbilityTextEn";
+import { CharacterFeatureTextEn } from "../../Character/CharacterFeatureTextEn";
+
+export const ClassModalTextEn: ClassModalText = {
+  title: "Confirm Add Class",
+  description: {
+    hitDie: "Hit Die",
+    primaryAbility: "Primary Ability",
+    saves: "Saves",
+    abilities: AbilityTextEn,
+  },
+  features: CharacterFeatureTextEn,
+  buttons: {
+    cancelButton: "Cancel",
+    confirmButton: "Add Class",
+  },
+};

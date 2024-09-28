@@ -1,6 +1,6 @@
 import BuilderAbilityScoresText from "./BuilderAbilityScoresText";
 import BuilderBackgroundText from "./BuilderBackgroundText";
-import BuilderClassNameText from "./BuilderClassNameText";
+import BuilderClassNameText from "./ClassName/BuilderClassNameText";
 import BuilderEquipmentText from "./BuilderEquipmentText";
 import BuilderHomeText from "./BuilderHomeText";
 import BuilderMenuText from "./BuilderMenuText";

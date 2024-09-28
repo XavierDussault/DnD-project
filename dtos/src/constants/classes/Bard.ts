@@ -14,8 +14,11 @@ import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 
 export const BARD_2014: CharacterClass = {
   type: ClassName.BARD,
-  description: "An inspiring magician whose power echoes the music of creation",
-  imgaeUrl:
+  descriptionEn:
+    "An inspiring magician whose power echoes the music of creation",
+  descriptionFr:
+    "Un magicien inspirant dont la puissance reflète la musique de la création",
+  imageUrl:
     "https://www.dndbeyond.com/avatars/10/1/636336416923635770.jpeg?width=1000&height=1000&fit=bounds&quality=95&auto=webp",
   hitDie: 8,
   primaryAbility: Ability.CHARISMA,
@@ -121,8 +124,8 @@ export const BARD_2014: CharacterClass = {
         paragraphs: [
           {
             content: [
-              "Vous pouvez inspirer les autres par des paroles ou une musique envoûtante. Pour ce faire, vous utilisez une action bonus pendant votre tour pour choisir une créature autre que vous-même, située à moins de 18 mètres et pouvant vous entendre. Cette créature reçoit un dé d'Inspiration Bardique, un d6.",
-              "Pendant les 10 minutes qui suivent, la créature peut lancer ce dé et ajouter le résultat à un test de caractéristique, un jet d'attaque ou un jet de sauvegarde qu'elle effectue. La créature peut attendre d'avoir lancé son d20 avant de décider d'utiliser le dé d'Inspiration Bardique, mais doit le faire avant que le MJ ne dise si le jet est réussi ou échoué. Une fois le dé lancé, il est perdu. Une créature ne peut avoir qu'un seul dé d'Inspiration Bardique à la fois.",
+              "Vous pouvez inspirer les autres par des paroles ou une musique envoûtante. Pour ce faire, vous utilisez une action bonus pendant votre tour pour choisir une créature autre que vous-même, située à moins de 60 pieds et pouvant vous entendre. Cette créature reçoit un dé d'Inspiration Bardique, un d6.",
+              "Pendant les 10 minutes qui suivent, la créature peut lancer ce dé et ajouter le résultat à un lancer d'aptitude, un jet d'attaque ou un jet de sauvegarde qu'elle effectue. La créature peut attendre d'avoir lancé son d20 avant de décider d'utiliser le dé d'Inspiration Bardique, mais doit le faire avant que le DM ne dise si le jet est réussi ou échoué. Une fois le dé lancé, il est perdu. Une créature ne peut avoir qu'un seul dé d'Inspiration Bardique à la fois.",
               "Vous pouvez utiliser cette capacité un nombre de fois égal à votre modificateur de Charisme (au moins une fois). Vous regagnez toutes vos utilisations dépensées après un repos long.",
               "Votre dé d'Inspiration Bardique évolue avec certains niveaux de cette classe. Il devient un d8 au niveau 5, un d10 au niveau 10, et un d12 au niveau 15.",
             ],
@@ -146,7 +149,7 @@ export const BARD_2014: CharacterClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 2, vous pouvez ajouter la moitié de votre bonus de maîtrise, arrondi à l'inférieur, à tout test de caractéristique que vous effectuez et qui n'inclut pas déjà votre bonus de maîtrise.",
+              "À partir du niveau 2, vous pouvez ajouter la moitié de votre bonus de maîtrise, arrondi à la baisse, à tout lancer d'aptitude que vous effectuez et qui n'inclut pas déjà votre bonus de maîtrise.",
             ],
           },
         ],
@@ -284,7 +287,7 @@ export const BARD_2014: CharacterClass = {
         paragraphs: [
           {
             content: [
-              "Au niveau 6, vous gagnez la capacité d'utiliser des notes musicales ou des paroles de pouvoir pour perturber les effets influençant l'esprit. En tant qu'action, vous pouvez commencer une performance qui dure jusqu'à la fin de votre prochain tour. Pendant ce temps, vous et toutes les créatures amies dans un rayon de 9 mètres bénéficiez d'un avantage aux jets de sauvegarde contre la peur ou le charme. Une créature doit pouvoir vous entendre pour bénéficier de cet avantage. La performance prend fin prématurément si vous êtes incapacité ou réduit au silence, ou si vous choisissez d'y mettre fin (aucune action requise).",
+              "Au niveau 6, vous gagnez la capacité d'utiliser des notes musicales ou des paroles de pouvoir pour perturber les effets influençant l'esprit. En tant qu'action, vous pouvez commencer une performance qui dure jusqu'à la fin de votre prochain tour. Pendant ce temps, vous et toutes les créatures amies dans un rayon de 30 pieds bénéficiez d'un avantage aux jets de sauvegarde contre la peur ou le charme. Une créature doit pouvoir vous entendre pour bénéficier de cet avantage. La performance prend fin prématurément si vous êtes incapacité ou réduit au silence, ou si vous choisissez d'y mettre fin (aucune action requise).",
             ],
           },
         ],

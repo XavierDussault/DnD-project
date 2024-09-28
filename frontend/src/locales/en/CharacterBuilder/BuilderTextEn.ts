@@ -1,7 +1,7 @@
 import BuilderText from "@/locales/interfaces/CharacterBuilder/BuilderText";
 import { BuilderHomeTextEn } from "./BuilderHomeTextEn";
 import { BuilderMenuTextEn } from "./BuilderMenuTextEn";
-import { BuilderClassNameTextEn } from "./BuilderClassNameTextEn";
+import { BuilderClassNameTextEn } from "./ClassName/BuilderClassNameTextEn";
 import { BuilderBackgroundTextEn } from "./BuilderBackgroundTextEn";
 import { BuilderSpeciesTextEn } from "./BuilderSpeciesTextEn";
 import { BuilderEquipmentTextEn } from "./BuilderEquipmentTextEn";

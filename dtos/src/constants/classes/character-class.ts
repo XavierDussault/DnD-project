@@ -21,7 +21,7 @@ interface Class {
   features: ClassFeature[];
 }
 
-interface ClassFeature {
+export interface ClassFeature {
   name: ClassFeatureName;
   descriptionFr?: ExplanationSectionText;
   descriptionEn?: ExplanationSectionText;
@@ -30,15 +30,16 @@ interface ClassFeature {
 
 export interface Feature {
   name: ClassFeatureName;
-  descriptionFr: ExplanationSectionText;
-  descriptionEn: ExplanationSectionText;
-  levels: number;
+  descriptionFr?: ExplanationSectionText;
+  descriptionEn?: ExplanationSectionText;
+  level: number;
 }
 
 export interface CharacterClass extends Class {
   type: ClassName;
-  description: string; //string || HTML
-  imgaeUrl: string;
+  descriptionEn: string; //string || HTML
+  descriptionFr: string; //string || HTML
+  imageUrl: string;
   hitDie: 6 | 8 | 10 | 12;
   primaryAbility: Ability;
   proficiencies: {

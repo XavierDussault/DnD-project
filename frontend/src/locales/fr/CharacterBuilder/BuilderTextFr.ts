@@ -2,7 +2,7 @@ import BuilderText from "@/locales/interfaces/CharacterBuilder/BuilderText";
 import { BuilderHomeTextFr } from "./BuilderHomeTextFr";
 import { BuilderMenuTextFr } from "./BuilderMenuTextFr";
 import { BuilderBackgroundTextFr } from "./BuilderBackgroundTextFr";
-import { BuilderClassNameTextFr } from "./BuilderClassNameTextFr";
+import { BuilderClassNameTextFr } from "./ClassName/BuilderClassNameTextFr";
 import { BuilderSpeciesTextFr } from "./BuilderSpeciesTextFr";
 import { BuilderEquipmentTextFr } from "./BuilderEquipmentTextFr";
 import { BuilderAbilityScoresTextFr } from "./BuilderAbilityScoresTextFr";
