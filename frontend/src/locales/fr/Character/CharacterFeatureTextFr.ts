@@ -32,7 +32,7 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
 
   // Cleric Features
   [ClassFeatureName.CHANNEL_DIVINITY]: "Canaliser la divinité",
-  [ClassFeatureName.TURN_UNDEAD]: "repousser les morts-vivants",
+  [ClassFeatureName.TURN_UNDEAD]: "Repousser les morts-vivants",
   [ClassFeatureName.DESTROY_UNDEAD]: "Détruire les morts-vivants",
   [ClassFeatureName.DIVINE_INTERVENTION]: "Intervention divine",
 

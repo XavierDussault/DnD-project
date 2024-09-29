@@ -12,6 +12,7 @@ import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { Source } from "~dtos/enums/source";
 import { BARBARIAN_2014 } from "./Barbarian";
 import { BARD_2014 } from "./Bard";
+import { CLERIC_2014 } from "./Cleric";
 
 export const MULTICLASS_ABILITY_MINIMUM = 13;
 
@@ -55,4 +56,4 @@ export interface CharacterClass extends Class {
   //   Voir pour ajouté le nombre de rages/rage damage + spells slots, etc...
 }
 
-export const CLASSES = [BARBARIAN_2014, BARD_2014];
+export const CLASSES = [BARBARIAN_2014, BARD_2014, CLERIC_2014];

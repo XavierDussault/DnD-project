@@ -72,7 +72,29 @@ export const BARD_2014: CharacterClass = {
           {
             title: "Spells Known of 1st Level and Higher",
             content: [
-              "You know four 1st-level spells of your choice from the bard spell list. The Spells Known column of the Bard table shows when you learn more bard spells of your choice. Each of these spells must be of a level for which you have spell slots.",
+              "You know four 1st-level spells of your choice from the bard spell list.",
+              "The Spells Known column of the Bard table shows when you learn more bard spells of your choice. Each of these spells must be of a level for which you have spell slots. For instance, when you reach 3rd level in this class, you can learn one new spell of 1st or 2nd level.",
+              "Additionally, when you gain a level in this class, you can choose one of the bard spells you know and replace it with another spell from the bard spell list, which also must be of a level for which you have spell slots.",
+            ],
+          },
+          {
+            title: "Spellcasting Ability",
+            content: [
+              "Charisma is your spellcasting ability for your bard spells. Your magic comes from the heart and soul you pour into the performance of your music or oration. You use your Charisma whenever a spell refers to your spellcasting ability. In addition, you use your Charisma modifier when setting the saving throw DC for a bard spell you cast and when making an attack roll with one.",
+              "<strong>Spell save DC</strong> = 8 + your proficiency bonus + your Charisma modifier",
+              "<strong>Spell attack modifier</strong> = your proficiency bonus + your Charisma modifier",
+            ],
+          },
+          {
+            title: "Ritual Casting",
+            content: [
+              "You can cast any bard spell you know as a ritual if that spell has the ritual tag.",
+            ],
+          },
+          {
+            title: "Spellcasting Focus",
+            content: [
+              "You can use a musical instrument as a spellcasting focus for your bard spells.",
             ],
           },
         ],
@@ -99,7 +121,29 @@ export const BARD_2014: CharacterClass = {
           {
             title: "Sorts connus de niveau 1 ou plus",
             content: [
-              "Vous connaissez quatre sorts de niveau 1 de votre choix dans la liste des sorts de barde. La colonne Sorts connus du tableau du barde montre quand vous apprenez des sorts de barde supplémentaires de votre choix. Chacun de ces sorts doit être d'un niveau pour lequel vous avez des emplacements de sorts.",
+              "Vous connaissez quatre sorts de niveau 1 de votre choix dans la liste des sorts de barde.",
+              "La colonne Sorts connus du tableau du barde montre quand vous apprenez des sorts de barde supplémentaires de votre choix. Chacun de ces sorts doit être d'un niveau pour lequel vous avez des emplacements de sorts. Par exemple, lorsque vous atteignez le niveau 3 dans cette classe, vous pouvez apprendre un nouveau sort de niveau 1 ou 2.",
+              "De plus, lorsque vous gagnez un niveau dans cette classe, vous pouvez choisir l'un des sorts de barde que vous connaissez et le remplacer par un autre sort de la liste des sorts de barde, qui doit également être d'un niveau pour lequel vous disposez d'emplacements de sorts.",
+            ],
+          },
+          {
+            title: "Aptitude de lancement de sorts",
+            content: [
+              "Le Charisme est votre capacité de lancement de sorts pour vos sorts de barde. Votre magie vient du cœur et de l’âme que vous consacrez à l’interprétation de votre musique ou de votre discours. Vous utilisez votre Charisme chaque fois qu'un sort fait référence à votre capacité de lancer des sorts. De plus, vous utilisez votre modificateur de Charisme lorsque vous définissez le DC du jet de sauvegarde d'un sort de barde que vous lancez et lorsque vous effectuez un jet d'attaque avec celui-ci.",
+              "<strong>DC sauvetage de sorts</strong> = 8 + bonus de maîtrise + modificateur de Charisme",
+              "<strong>Modificateur attaque de sorts</strong> = bonus de maîtrise + modificateur de Charisme",
+            ],
+          },
+          {
+            title: "Lancement de rituel",
+            content: [
+              "Vous pouvez lancer n'importe quel sort de barde que vous connaissez comme rituel si ce sort porte l'étiquette rituel.",
+            ],
+          },
+          {
+            title: "Concentration pour lancer des sorts",
+            content: [
+              "Vous pouvez utiliser un instrument de musique comme foyer de lancement de sorts pour vos sorts de barde.",
             ],
           },
         ],

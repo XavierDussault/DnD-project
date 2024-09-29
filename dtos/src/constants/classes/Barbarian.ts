@@ -142,7 +142,30 @@ export const BARBARIAN_2014: CharacterClass = {
         ],
       },
     },
-    { name: ClassFeatureName.SUBCLASS, levels: [3, 6, 10, 14] },
+    {
+      name: ClassFeatureName.SUBCLASS,
+      levels: [3, 6, 10, 14],
+      descriptionEn: {
+        paragraphs: [
+          {
+            content: [
+              "At 3rd level, you choose a path that shapes the nature of your rage.",
+              "Your choice grants you features at 3rd level and again at 6th, 10th and 14th level.",
+            ],
+          },
+        ],
+      },
+      descriptionFr: {
+        paragraphs: [
+          {
+            content: [
+              "Au niveau 3, vous choisissez un chemin qui façonne la nature de votre rage.",
+              "Votre choix vous octroie des capacités supplémentaires aux niveaux 3, 6, 10 et 14.",
+            ],
+          },
+        ],
+      },
+    },
     {
       name: ClassFeatureName.ABILITY_SCORE_IMPROVEMENT,
       levels: [4, 8, 12, 16, 19],
@@ -159,7 +182,7 @@ export const BARBARIAN_2014: CharacterClass = {
         paragraphs: [
           {
             content: [
-              "Augmente un score d'aptitude de votre choix de 2 points, ou augmente deux scores d'aptitudes de 1 point chacun. Cette habilité ne peux augmenter un aptitude  au-dessus de 20.",
+              "Augmente un score d'aptitude de votre choix de 2 points, ou augmente deux scores d'aptitudes de 1 point chacun. Cette habilité ne peux augmenter un aptitude au-dessus de 20.",
             ],
           },
         ],
