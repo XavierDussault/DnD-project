@@ -7,9 +7,10 @@ interface Props {
   readonly feature: Feature;
   readonly lang: string;
   readonly featureText: string;
+  readonly levelText: string;
 }
 
-function ClassModalFeature({ feature, lang, featureText }: Props) {
+function ClassModalFeature({ feature, lang, featureText, levelText }: Props) {
   const [isOpen, setIsOpen] = useState(true);
   return (
     <div>
@@ -28,7 +29,9 @@ function ClassModalFeature({ feature, lang, featureText }: Props) {
                 {featureText}
               </div>
               <div className="mt-[3px] flex flex-wrap overflow-hidden text-ellipsis font-roboto text-[11px] leading-none text-[#12181ca3] ">
-                <span>Level {feature.level}</span>
+                <span>
+                  {levelText} {feature.level}
+                </span>
               </div>
             </div>
           </div>

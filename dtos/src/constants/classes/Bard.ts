@@ -43,7 +43,7 @@ export const BARD_2014: CharacterClass = {
       maxOptions: 3,
     },
   },
-  multiclassRequirements: [Ability.CHARISMA],
+  multiclassRequirements: Ability.CHARISMA,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   features: [
@@ -130,8 +130,8 @@ export const BARD_2014: CharacterClass = {
             title: "Aptitude de lancement de sorts",
             content: [
               "Le Charisme est votre capacité de lancement de sorts pour vos sorts de barde. Votre magie vient du cœur et de l’âme que vous consacrez à l’interprétation de votre musique ou de votre discours. Vous utilisez votre Charisme chaque fois qu'un sort fait référence à votre capacité de lancer des sorts. De plus, vous utilisez votre modificateur de Charisme lorsque vous définissez le DC du jet de sauvegarde d'un sort de barde que vous lancez et lorsque vous effectuez un jet d'attaque avec celui-ci.",
-              "<strong>DC sauvetage de sorts</strong> = 8 + bonus de maîtrise + modificateur de Charisme",
-              "<strong>Modificateur attaque de sorts</strong> = bonus de maîtrise + modificateur de Charisme",
+              "<strong>DC sauvetage de sorts</strong> = 8 + bonus de compétence + modificateur de Charisme",
+              "<strong>Modificateur attaque de sorts</strong> = bonus de compétence + modificateur de Charisme",
             ],
           },
           {
@@ -143,7 +143,7 @@ export const BARD_2014: CharacterClass = {
           {
             title: "Concentration pour lancer des sorts",
             content: [
-              "Vous pouvez utiliser un instrument de musique comme foyer de lancement de sorts pour vos sorts de barde.",
+              "Vous pouvez utiliser un instrument de musique comme focus de lancement de sorts pour vos sorts de barde.",
             ],
           },
         ],
@@ -193,7 +193,7 @@ export const BARD_2014: CharacterClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 2, vous pouvez ajouter la moitié de votre bonus de maîtrise, arrondi à la baisse, à tout lancer d'aptitude que vous effectuez et qui n'inclut pas déjà votre bonus de maîtrise.",
+              "À partir du niveau 2, vous pouvez ajouter la moitié de votre bonus de compétence, arrondi à la baisse, à tout lancer d'aptitude que vous effectuez et qui n'inclut pas déjà votre bonus de compétence.",
             ],
           },
         ],
@@ -264,7 +264,7 @@ export const BARD_2014: CharacterClass = {
         paragraphs: [
           {
             content: [
-              "Au niveau 3, choisissez deux de vos compétences maîtrisées. Votre bonus de maîtrise est doublé pour tout test de caractéristique utilisant l'une des compétences choisies.",
+              "Au niveau 3, choisissez deux de vos compétences maîtrisées. Votre bonus de compétence est doublé pour tout test de caractéristique utilisant l'une des compétences choisies.",
               "Au niveau 10, vous pouvez choisir deux autres compétences pour bénéficier de cet avantage.",
             ],
           },
@@ -287,7 +287,7 @@ export const BARD_2014: CharacterClass = {
         paragraphs: [
           {
             content: [
-              "Augmente un score d'aptitude de votre choix de 2 points, ou augmente deux scores d'aptitudes de 1 point chacun. Cette habilité ne peux augmenter un aptitude  au-dessus de 20.",
+              "Augmente un score d'aptitude de votre choix de 2 points, ou augmente deux scores d'aptitudes de 1 point chacun. Cette habilité ne peux augmenter un aptitude au-dessus de 20.",
             ],
           },
         ],

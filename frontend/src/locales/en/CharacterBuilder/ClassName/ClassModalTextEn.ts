@@ -10,7 +10,7 @@ export const ClassModalTextEn: ClassModalText = {
     saves: "Saves",
     abilities: AbilityTextEn,
   },
-  features: CharacterFeatureTextEn,
+  features: { level: "Level", feats: CharacterFeatureTextEn },
   buttons: {
     cancelButton: "Cancel",
     confirmButton: "Add Class",

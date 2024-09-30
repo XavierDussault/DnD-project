@@ -13,6 +13,9 @@ import { Source } from "~dtos/enums/source";
 import { BARBARIAN_2014 } from "./Barbarian";
 import { BARD_2014 } from "./Bard";
 import { CLERIC_2014 } from "./Cleric";
+import { DRUID_2014 } from "./Druid";
+import { FIGHTER_2014 } from "./Fighter";
+import { MONK_2014 } from "./Monk";
 
 export const MULTICLASS_ABILITY_MINIMUM = 13;
 
@@ -42,7 +45,7 @@ export interface CharacterClass extends Class {
   descriptionFr: string; //string || HTML
   imageUrl: string;
   hitDie: 6 | 8 | 10 | 12;
-  primaryAbility: Ability;
+  primaryAbility: Ability | Ability[] | { or: Ability[] };
   proficiencies: {
     saves: Ability[];
     armor: ArmorType[];
@@ -52,8 +55,15 @@ export interface CharacterClass extends Class {
   };
   // startingEquipement:???
   /* subclasses:SubClass[]*/
-  multiclassRequirements: Ability[];
+  multiclassRequirements: Ability | Ability[] | { or: Ability[] };
   //   Voir pour ajouté le nombre de rages/rage damage + spells slots, etc...
 }
 
-export const CLASSES = [BARBARIAN_2014, BARD_2014, CLERIC_2014];
+export const CLASSES = [
+  BARBARIAN_2014,
+  BARD_2014,
+  CLERIC_2014,
+  DRUID_2014,
+  FIGHTER_2014,
+  MONK_2014,
+];

@@ -17,7 +17,7 @@ export const BuilderBackgroundTextFr: BuilderBackgroundText = {
         },
         {
           content: [
-            "Les passés provenant d’autres sources donnent à votre personnage une caractéristique dupplémentaire (un avantage général) et la maîtrise de deux habiletés, et il pourrait également vous donner des langues supplémentaires ou la compétence avec certains types d’outils.",
+            "Les passés provenant d’autres sources donnent à votre personnage une caractéristique supplémentaire (un avantage général) et la maîtrise de deux habiletés, et il pourrait également vous donner des langues supplémentaires ou la compétence avec certains types d’outils.",
           ],
         },
       ],

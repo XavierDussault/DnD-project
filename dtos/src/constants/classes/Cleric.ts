@@ -27,7 +27,7 @@ export const CLERIC_2014: CharacterClass = {
       maxOptions: 2,
     },
   },
-  multiclassRequirements: [],
+  multiclassRequirements: Ability.WISDOM,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   features: [
@@ -43,21 +43,21 @@ export const CLERIC_2014: CharacterClass = {
           {
             title: "Tours de magie",
             content: [
-              "Au niveau 1, vous connaissez trois tours de magie au choix de la liste de sorts de prêtre. Vous en apprenez des tours supplémentaires au fur et à mesure que vous gagnez des niveaux, comme indiqué dans la colonne Tours de magie connus du tableau de prêtre.",
+              "Au niveau 1, vous connaissez trois tours de magie au choix de la liste de sorts de clerc. Vous en apprenez des tours supplémentaires au fur et à mesure que vous gagnez des niveaux, comme indiqué dans la colonne Tours de magie connus du tableau de clerc.",
             ],
           },
           {
             title: "Préparer et lancer des sorts",
             content: [
-              "Le tableau de prêtre montre combien d'emplacements de sorts vous avez pour lancer vos sorts de niveau 1 et plus. Vous devez expirer et méditer chaque jour pour regagner vos emplacements de sorts.",
+              "Le tableau de clerc montre combien d'emplacements de sorts vous avez pour lancer vos sorts de niveau 1 et plus. Vous devez expirer et méditer chaque jour pour regagner vos emplacements de sorts.",
             ],
           },
           {
             title: "Aptitude de lancement de sorts",
             content: [
               "La Sagesse est votre capacité de lancement de sorts pour vos sorts de clerc. Le pouvoir de vos sorts vient de votre dévotion envers votre divinité. Vous utilisez votre Sagesse chaque fois qu'un sort de clerc fait référence à votre capacité de lancement de sorts. De plus, vous utilisez votre modificateur de Sagesse  chaque fois qu'un sort fait référence à votre capacité de lancer des sorts. De plus, vous utilisez votre modificateur de Charisme lorsque vous définissez le DC du jet de sauvegarde d'un sort de barde que vous lancez et lorsque vous effectuez un jet d'attaque avec celui-ci.",
-              "<strong>DC sauvetage de sorts</strong> = 8 + bonus de maîtrise + modificateur de Sagesse",
-              "<strong>Modificateur attaque de sorts</strong> = bonus de maîtrise + modificateur de Sagesse",
+              "<strong>DC sauvetage de sorts</strong> = 8 + bonus de compétence + modificateur de Sagesse",
+              "<strong>Modificateur attaque de sorts</strong> = bonus de compétence + modificateur de Sagesse",
             ],
           },
           {
@@ -69,13 +69,12 @@ export const CLERIC_2014: CharacterClass = {
           {
             title: "Concentration pour lancer des sorts",
             content: [
-              "Vous pouvez utiliser un instrument de musique comme foyer de lancement de sorts pour vos sorts de barde.",
+              "Vous pouvez utiliser un symbole sacré de musique comme focus de lancement de sorts pour vos sorts de clerc.",
             ],
           },
         ],
       },
       descriptionEn: {
-        title: "Spellcasting",
         paragraphs: [
           {
             content: [
@@ -108,13 +107,13 @@ export const CLERIC_2014: CharacterClass = {
           {
             title: "Ritual Casting",
             content: [
-              "You can cast any bard spell you know as a ritual if that spell has the ritual tag.",
+              "You can cast any cleric spell you know as a ritual if that spell has the ritual tag.",
             ],
           },
           {
             title: "Spellcasting Focus",
             content: [
-              "You can use a holy symbol as a spellcasting focus for your bard spells.",
+              "You can use a holy symbol as a spellcasting focus for your cleric spells.",
             ],
           },
         ],
@@ -229,7 +228,7 @@ export const CLERIC_2014: CharacterClass = {
           {
             content: [
               "Starting at 5th level, when an undead fails its saving throw against your Turn Undead feature, the creature is instantly destroyed if its challenge rating is at or below a certain threshold, as shown in the Destroy Undead table.",
-              "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-[3px] border-b-[#d0cac5] '><tr h-[45px] ><th className='py-3 px-5 border border-b-slate-300'>Cleric Level</th><th className='py-3 px-5 border border-b-slate-300'>Destroys Undead of CR . . .</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>5th</td><td className='py-1 px-5 border border-b-slate-300'>1/2 or lower</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>8th</td><td className='py-1 px-5 border border-b-slate-300'>1 or lower</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>11th</td><td className='py-1 px-5 border border-b-slate-300'>2 or lower</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>14th</td><td className='py-1 px-5 border border-b-slate-300'>3 or lower</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>17th</td><td className='py-1 px-5 border border-b-slate-300'>4 or lower</td></tr></tbody></table></div>",
+              "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px] ><th className='py-3 px-5 border border-b-slate-300'>Cleric Level</th><th className='py-3 px-5 border border-b-slate-300'>Destroys Undead of CR . . .</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>5th</td><td className='py-1 px-5 border border-b-slate-300'>1/2 or lower</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>8th</td><td className='py-1 px-5 border border-b-slate-300'>1 or lower</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>11th</td><td className='py-1 px-5 border border-b-slate-300'>2 or lower</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>14th</td><td className='py-1 px-5 border border-b-slate-300'>3 or lower</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>17th</td><td className='py-1 px-5 border border-b-slate-300'>4 or lower</td></tr></tbody></table></div>",
             ],
           },
         ],

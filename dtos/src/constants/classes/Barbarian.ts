@@ -41,7 +41,7 @@ export const BARBARIAN_2014: CharacterClass = {
   },
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  multiclassRequirements: [Ability.STRENGTH],
+  multiclassRequirements: Ability.STRENGTH,
   features: [
     {
       name: ClassFeatureName.RAGE,

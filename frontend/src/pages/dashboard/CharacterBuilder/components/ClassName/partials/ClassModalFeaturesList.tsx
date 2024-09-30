@@ -1,11 +1,11 @@
 import { ClassFeature, Feature } from "~dtos/constants/classes/character-class";
 import ClassModalFeature from "./ClassModalFeature";
-import CharacterFeatureText from "@/locales/interfaces/Character/CharacterFeatureText";
+import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
 
 interface Props {
   readonly classFeatures?: ClassFeature[];
   readonly lang: string;
-  readonly featuresText: CharacterFeatureText;
+  readonly featuresText: ClassModalText["features"];
 }
 
 function ClassModalFeaturesList({ classFeatures, lang, featuresText }: Props) {
@@ -36,7 +36,8 @@ function ClassModalFeaturesList({ classFeatures, lang, featuresText }: Props) {
       key={`${feat.level}.${feat.name}`}
       feature={feat}
       lang={lang}
-      featureText={featuresText[feat.name]}
+      featureText={featuresText.feats[feat.name]}
+      levelText={featuresText.level}
     />
   ));
 }

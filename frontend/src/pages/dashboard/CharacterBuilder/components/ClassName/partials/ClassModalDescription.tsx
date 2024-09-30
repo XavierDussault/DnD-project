@@ -17,6 +17,22 @@ function ClassModalDescription({
   classNames,
   lang,
 }: Props) {
+  function displayPrimaryAbility(
+    primaryAbility: Ability | Ability[] | { or: Ability[] }
+  ): string {
+    if (Array.isArray(primaryAbility)) {
+      return primaryAbility
+        .map((ability) => [text.abilities[ability]])
+        .join(" & ");
+    }
+    if (typeof primaryAbility === "object" && "or" in primaryAbility) {
+      return primaryAbility.or
+        .map((ability) => [text.abilities[ability]])
+        .join(" ou ");
+    }
+    return text.abilities[primaryAbility];
+  }
+
   const savingThrowsText: string[] =
     characterClass?.proficiencies.saves.map(
       (ability) => text.abilities[ability]
@@ -47,7 +63,8 @@ function ClassModalDescription({
           {characterClass?.hitDie}
           <br />
           <strong>{text.primaryAbility}:</strong>{" "}
-          {text.abilities[characterClass?.primaryAbility ?? Ability.STRENGTH]}
+          {characterClass?.primaryAbility &&
+            displayPrimaryAbility(characterClass.primaryAbility)}
           <br />
           <strong>{text.saves}:</strong> {savingThrowsText.join(" & ")}
         </p>
