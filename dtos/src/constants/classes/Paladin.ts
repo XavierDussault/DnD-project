@@ -1,0 +1,451 @@
+import { ClassName } from "~dtos/enums/class-name";
+import { CharacterClass } from "./character-class";
+import { Ability } from "~dtos/enums/ability";
+import { ArmorType } from "~dtos/enums/armor-type";
+import { WeaponCategory } from "~dtos/enums/weapons/weapon-classification";
+import {
+  ATHLETICS,
+  INSIGHT,
+  INTIMIDATION,
+  MEDICINE,
+  PERSUASION,
+  RELIGION,
+} from "../skills";
+import { Source } from "~dtos/enums/source";
+import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+
+export const PALADIN_2014: CharacterClass = {
+  type: ClassName.PALADIN,
+  descriptionEn: "A holy warrior bound to a sacred oath",
+  descriptionFr: "Un saint guerrier lié par un serment sacré",
+  imageUrl:
+    "https://www.dndbeyond.com/avatars/10/6/636336417477714942.jpeg?width=1000&amp;height=1000&amp;fit=bounds&amp;quality=95&amp;auto=webp",
+  hitDie: 10,
+  primaryAbility: [Ability.STRENGTH, Ability.CHARISMA],
+  proficiencies: {
+    saves: [Ability.WISDOM, Ability.CHARISMA],
+    armor: [
+      ArmorType.LIGHT,
+      ArmorType.MEDIUM,
+      ArmorType.HEAVY,
+      ArmorType.SHIELDS,
+    ],
+    weapons: [WeaponCategory.SIMPLE, WeaponCategory.MARTIAL],
+    tools: [],
+    skillsOptions: {
+      types: [ATHLETICS, INSIGHT, INTIMIDATION, MEDICINE, PERSUASION, RELIGION],
+      maxOptions: 2,
+    },
+  },
+  multiclassRequirements: [Ability.STRENGTH, Ability.CHARISMA],
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  features: [
+    {
+      name: ClassFeatureName.DIVINE_SENSE,
+      levels: [1],
+      descriptionEn: {
+        paragraphs: [
+          {
+            content: [
+              "The presence of strong evil registers on your senses like a noxious odor, and powerful good rings like heavenly music in your ears. As an action, you can open your awareness to detect such forces. Until the end of your next turn, you know the location of any celestial, fiend, or undead within 60 feet of you that is not behind total cover. You know the type (celestial, fiend, or undead) of any being whose presence you sense, but not its identity (the vampire Count Strahd von Zarovich, for instance). Within the same radius, you also detect the presence of any place or object that has been consecrated or desecrated, as with the hallow spell.",
+              "You can use this feature a number of times equal to 1 + your Charisma modifier. When you finish a long rest, you regain all expended uses.",
+            ],
+          },
+        ],
+      },
+      descriptionFr: {
+        paragraphs: [
+          {
+            content: [
+              "La présence d’un mal puissant s’enregistre sur vos sens comme une odeur nauséabonde, et un bien puissant résonne comme une musique céleste dans vos oreilles. Par une action, vous pouvez ouvrir votre conscience pour détecter de telles forces. Jusqu'à la fin de votre prochain tour, vous connaissez l'emplacement de tout être céleste, démon ou mort-vivant dans un rayon de 60 pieds autour de vous et qui n'est pas à couvert. Vous connaissez le type (céleste, démon ou mort-vivant) de tout être dont vous ressentez la présence, mais pas son identité (le comte vampire Strahd von Zarovich, par exemple). Dans le même rayon, vous détectez également la présence de tout lieu ou objet consacré ou profané, comme avec le sort de sanctification.",
+              "Vous pouvez utiliser cette fonctionnalité un nombre de fois égal à 1 + votre modificateur de Charisme. Lorsque vous terminez un long repos, vous récupérez toutes les utilisations dépensées.",
+            ],
+          },
+        ],
+      },
+    },
+    {
+      name: ClassFeatureName.LAY_ON_HANDS,
+      levels: [2],
+      descriptionEn: {
+        paragraphs: [
+          {
+            content: [
+              "Your blessed touch can heal wounds. You have a pool of healing power that replenishes when you take a long rest. With that pool, you can restore a total number of hit points equal to your paladin level × 5.",
+              "As an action, you can touch a creature and draw power from the pool to restore a number of hit points to that creature, up to the maximum amount remaining in your pool.",
+              "Alternatively, you can expend 5 hit points from your pool of healing to cure the target of one disease or neutralize one poison affecting it. You can cure multiple diseases and neutralize multiple poisons with a single use of Lay on Hands, expending hit points separately for each one.",
+              "This feature has no effect on undead and constructs.",
+            ],
+          },
+        ],
+      },
+      descriptionFr: {
+        paragraphs: [
+          {
+            content: [
+              "Votre contact béni peut guérir les blessures. Vous disposez d’une réserve de pouvoir de guérison qui se reconstitue lorsque vous prenez un long repos. Avec cette réserve, vous pouvez restaurer un nombre total de points de vie égal à votre niveau de paladin × 5.",
+              "Par une action, vous pouvez toucher une créature et tirer de la puissance de la réserve pour redonner un certain nombre de points de vie à cette créature, jusqu'à concurrence du montant maximum restant dans votre réserve.",
+              "Alternativement, vous pouvez dépenser 5 points de vie de votre réserve de soins pour guérir la cible d'une maladie ou neutraliser un poison qui l'affecte. Vous pouvez guérir plusieurs maladies et neutraliser plusieurs poisons avec une seule utilisation d’Imposition des mains, en dépensant des points de vie séparément pour chacune.",
+              "Cette fonctionnalité n'a aucun effet sur les morts-vivants et les constructions.",
+            ],
+          },
+        ],
+      },
+    },
+    {
+      name: ClassFeatureName.FIGHTING_STYLE,
+      levels: [2],
+      descriptionEn: {
+        paragraphs: [
+          {
+            content: [
+              "You adopt a particular style of fighting as your specialty. Choose one of the following options. You can’t take a Fighting Style option more than once, even if you later get to choose again.",
+            ],
+          },
+          {
+            title: "Defense",
+            content: [
+              "While you are wearing armor, you gain a +1 bonus to AC.",
+            ],
+          },
+          {
+            title: "Dueling",
+            content: [
+              "When you are wielding a melee weapon in one hand and no other weapons, you gain a +2 bonus to damage rolls with that weapon.",
+            ],
+          },
+          {
+            title: "Great Weapon Fighting",
+            content: [
+              "When you roll a 1 or 2 on a damage die for an attack you make with a melee weapon that you are wielding with two hands, you can reroll the die and must use the new roll, even if the new roll is a 1 or a 2. The weapon must have the two-handed or versatile property for you to gain this benefit.",
+            ],
+          },
+          {
+            title: "Protection",
+            content: [
+              "When a creature you can see attacks a target other than you that is within 5 feet of you, you can use your reaction to impose disadvantage on the attack roll. You must be wielding a shield.",
+            ],
+          },
+        ],
+      },
+      descriptionFr: {
+        paragraphs: [
+          {
+            content: [
+              "Vous adoptez un style de combat particulier comme spécialité. Choisissez l'une des options suivantes. Vous ne pouvez pas choisir une option de style de combat plus d’une fois, même si vous devez ensuite choisir à nouveau.",
+            ],
+          },
+          {
+            title: "Défense",
+            content: [
+              "Tant que vous portez une armure, vous gagnez un bonus de +1 sur votre AC.",
+            ],
+          },
+          {
+            title: "Duel",
+            content: [
+              "Lorsque vous maniez une arme de mêlée dans une main et aucune autre arme, vous gagnez un bonus de +2 aux jets de dégâts avec cette arme.",
+            ],
+          },
+          {
+            title: "Combat à grande armes",
+            content: [
+              "Lorsque vous obtenez un 1 ou un 2 sur un dé de dégât pour une attaque que vous effectuez avec une arme de mêlée que vous maniez à deux mains, vous pouvez relancer le dé et devez utiliser le nouveau jet, même si le nouveau jet est un 1 ou un 2. L'arme doit avoir la propriété à deux mains ou polyvalente pour que vous puissiez bénéficier de cet avantage.",
+            ],
+          },
+          {
+            title: "Protection",
+            content: [
+              "Lorsqu'une créature que vous pouvez voir attaque une cible autre que vous qui se trouve à moins de 5 pieds de vous, vous pouvez utiliser votre réaction pour imposer un désavantage au jet d'attaque. Vous devez porter un bouclier.",
+            ],
+          },
+        ],
+      },
+    },
+    {
+      name: ClassFeatureName.SPELLCASTING,
+      levels: [2],
+      descriptionEn: {
+        paragraphs: [
+          {
+            content: [
+              "By 2nd level, you have learned to draw on divine magic through meditation and prayer to cast spells as a paladin does.",
+            ],
+          },
+          {
+            title: "Preparing and Casting Spells",
+            content: [
+              "The Paladin table shows how many spell slots you have to cast your paladin spells of 1st level and higher. To cast one of these spells, you must expend a slot of the spell’s level or higher. You regain all expended spell slots when you finish a long rest.",
+              "You prepare the list of paladin spells that are available for you to cast, choosing from the paladin spell list. When you do so, choose a number of paladin spells equal to your Charisma modifier + your paladin level (minimum of one spell). The spells must be of a level for which you have spell slots.",
+              "For example, if you are a 5th-level paladin, you have four 1st-level and two 2nd-level spell slots. With a Charisma of 16, your list of prepared spells can include six spells of 1st or 2nd level, in any combination. If you prepare the 1st-level spell cure wounds, you can cast it using a 1st-level or 2nd-level slot. Casting the spell doesn’t remove it from your list of prepared spells.",
+              "You can change your list of prepared spells when you finish a long rest. Preparing a new list of paladin spells requires time spent in prayer and meditation: at least 1 minute per spell level for each spell on your list.",
+            ],
+          },
+          {
+            title: "Spellcasting Ability",
+            content: [
+              "Charisma is your spellcasting ability for your paladin spells, since their power derives from the strength of your convictions. You use your Charisma whenever a spell refers to your spellcasting ability. In addition, you use your Charisma modifier when setting the saving throw DC for a paladin spell you cast and when making an attack roll with one.",
+              "<strong>Spell save DC</strong> = 8 + your proficiency bonus + your Charisma modifier",
+              "<strong>Spell attack modifier</strong> = your proficiency bonus + your Charisma modifier",
+            ],
+          },
+          {
+            title: "Spellcasting Focus",
+            content: [
+              "You can use a holy symbol as a spellcasting focus for your paladin spells.",
+            ],
+          },
+        ],
+      },
+      descriptionFr: {
+        paragraphs: [
+          {
+            content: [
+              "Au niveau 2, vous avez appris à faire appel à la magie divine par la méditation et la prière pour lancer des sorts comme le fait un paladin.",
+            ],
+          },
+          {
+            title: "Preparing and Casting Spells",
+            content: [
+              "Le tableau Paladin indique le nombre d'emplacements de sorts dont vous disposez pour lancer vos sorts de paladin de niveau 1 et supérieur. Pour lancer l'un de ces sorts, vous devez dépenser un emplacement du niveau du sort ou supérieur. Vous récupérez tous les emplacements de sorts dépensés lorsque vous avez terminé. un long repos.",
+              "Vous préparez la liste des sorts de paladin que vous pouvez lancer, en choisissant dans la liste des sorts de paladin. Ce faisant, choisissez un nombre de sorts de paladin égal à votre modificateur de Charisme + votre niveau de paladin (minimum d'un sort). Les sorts doivent être d'un niveau pour lequel vous disposez d'emplacements de sorts.",
+              "Par exemple, si vous êtes un paladin de niveau 5, vous disposez de quatre emplacements de sorts de niveau 1 et de deux emplacements de sorts de niveau 2. Avec un Charisme de 16, votre liste de sorts préparés peut inclure six sorts de niveau 1 ou 2, dans n'importe quel Si vous préparez le sort de soin de niveau 1, vous pouvez le lancer en utilisant un emplacement de niveau 1 ou 2. Lancer le sort ne le supprime pas de votre liste de sorts préparés.",
+              "Vous pouvez modifier votre liste de sorts préparés lorsque vous terminez un long repos. Préparer une nouvelle liste de sorts de paladin nécessite du temps passé en prière et en méditation : au moins 1 minute par niveau de sort pour chaque sort de votre liste.",
+            ],
+          },
+          {
+            title: "Spellcasting Ability",
+            content: [
+              "Le Charisme est votre capacité de lancement de sorts pour vos sorts de paladin, puisque leur pouvoir dérive de la force de vos convictions. Vous utilisez votre Charisme chaque fois qu'un sort fait référence à votre capacité de lancement de sorts. De plus, vous utilisez votre modificateur de Charisme lors de la définition du DC du jet de sauvegarde pour un sort de paladin que vous lancez et lorsque vous effectuez un jet d'attaque avec un.",
+              "<strong>DC sauvetage de sorts</strong> = 8 + bonus de compétence + modificateur de Charisme",
+              "<strong>Modificateur attaque de sorts</strong> = bonus de compétence + modificateur de Charisme",
+            ],
+          },
+          {
+            title: "Spellcasting Focus",
+            content: [
+              "Vous pouvez utiliser un symbole sacré de musique comme focus de lancement de sorts pour vos sorts de paladin.",
+            ],
+          },
+        ],
+      },
+    },
+    {
+      name: ClassFeatureName.DIVINE_SMITE,
+      levels: [2, 11],
+      descriptionEn: {
+        paragraphs: [
+          {
+            content: [
+              "Starting at 2nd level, when you hit a creature with a melee weapon attack, you can expend one spell slot to deal radiant damage to the target, in addition to the weapon’s damage. The extra damage is 2d8 for a 1st-level spell slot, plus 1d8 for each spell level higher than 1st, to a maximum of 5d8. The damage increases by 1d8 if the target is an undead or a fiend, to a maximum of 6d8.",
+              "By 11th level, you are so suffused with righteous might that all your melee weapon strikes carry divine power with them. Whenever you hit a creature with a melee weapon, the creature takes an extra 1d8 radiant damage.",
+            ],
+          },
+        ],
+      },
+      descriptionFr: {
+        paragraphs: [
+          {
+            content: [
+              "À partir du niveau 2, lorsque vous touchez une créature avec une attaque au corps à corps avec une arme, vous pouvez dépenser un emplacement de sort pour infliger des dégâts radiants à la cible, en plus des dégâts de l'arme. Les dégâts supplémentaires sont de 2d8 pour un emplacement de sort de niveau 1. , plus 1d8 pour chaque niveau de sort supérieur au 1er, jusqu'à un maximum de 5d8. Les dégâts augmentent de 1d8 si la cible est un mort-vivant ou un démon, jusqu'à un maximum de 6d8.",
+              "Au niveau 11, vous êtes tellement imprégné d'une puissance vertueuse que toutes vos frappes avec des armes de mêlée transportent avec elles un pouvoir divin. Chaque fois que vous touchez une créature avec une arme de mêlée, la créature subit 1d8 dégâts radiants supplémentaires.",
+            ],
+          },
+        ],
+      },
+    },
+    {
+      name: ClassFeatureName.DIVINE_HEALTH,
+      levels: [3],
+      descriptionEn: {
+        paragraphs: [
+          {
+            content: [
+              "By 3rd level, the divine magic flowing through you makes you immune to disease.",
+            ],
+          },
+        ],
+      },
+      descriptionFr: {
+        paragraphs: [
+          {
+            content: [
+              "Au niveau 3, la magie divine qui vous traverse vous rend immunisé contre les maladies.",
+            ],
+          },
+        ],
+      },
+    },
+    {
+      name: ClassFeatureName.SUBCLASS,
+      levels: [3, 7, 15, 20],
+      descriptionEn: {
+        paragraphs: [
+          {
+            content: [
+              "When you reach 3rd level, you swear the oath that binds you as a paladin forever. Up to this time you have been in a preparatory stage, committed to the path but not yet sworn to it.",
+              "Your choice grants you features at 3rd level and again at 7th, 15th, and 20th level. Those features include oath spells and the Channel Divinity feature.",
+            ],
+          },
+          {
+            title: "Oath Spells",
+            content: [
+              "Each oath has a list of associated spells. You gain access to these spells at the levels specified in the oath description. Once you gain access to an oath spell, you always have it prepared. Oath spells don’t count against the number of spells you can prepare each day.",
+              "If you gain an oath spell that doesn’t appear on the paladin spell list, the spell is nonetheless a paladin spell for you.",
+            ],
+          },
+          {
+            title: "Channel Divinity",
+            content: [
+              "Your oath allows you to channel divine energy to fuel magical effects. Each Channel Divinity option provided by your oath explains how to use it.",
+              "When you use your Channel Divinity, you choose which option to use. You must then finish a short or long rest to use your Channel Divinity again.",
+              "Some Channel Divinity effects require saving throws. When you use such an effect from this class, the DC equals your paladin spell save DC.",
+            ],
+          },
+        ],
+      },
+      descriptionFr: {
+        paragraphs: [
+          {
+            content: [
+              "Lorsque vous atteignez le niveau 3, vous prêtez le serment qui vous lie pour toujours en tant que paladin. Jusqu'à présent, vous étiez dans une étape préparatoire, engagé dans la voie mais pas encore juré.",
+              "Votre choix vous accorde des fonctionnalités au niveau 3, puis aux niveaux 7, 15 et 20. Ces fonctionnalités incluent des sorts de serment et la fonctionnalité Channel Divinity.",
+            ],
+          },
+          {
+            title: "Sorts de serment",
+            content: [
+              "Chaque serment a une liste de sorts associés. Vous avez accès à ces sorts aux niveaux spécifiés dans la description du serment. Une fois que vous avez accès à un sort de serment, vous l'avez toujours préparé. Les sorts de serment ne comptent pas dans le nombre de sorts. des sorts que vous pouvez préparer chaque jour.",
+              "Si vous gagnez un sort de serment qui n'apparaît pas dans la liste des sorts de paladin, le sort est néanmoins un sort de paladin pour vous.",
+            ],
+          },
+          {
+            title: "Canaliser la divinité",
+            content: [
+              "Votre serment vous permet de canaliser l'énergie divine pour alimenter des effets magiques. Chaque option Channel Divinity fournie par votre serment explique comment l'utiliser.",
+              "Lorsque vous utilisez votre Channel Divinity, vous choisissez quelle option utiliser. Vous devez ensuite terminer un repos court ou long pour utiliser à nouveau votre Channel Divinity.",
+              "Certains effets Channel Divinity nécessitent des jets de sauvegarde. Lorsque vous utilisez un tel effet de cette classe, le DD est égal à votre DD de sauvegarde des sorts de paladin.",
+            ],
+          },
+        ],
+      },
+    },
+    {
+      name: ClassFeatureName.ABILITY_SCORE_IMPROVEMENT,
+      levels: [4, 8, 12, 16, 19],
+      descriptionEn: {
+        paragraphs: [
+          {
+            content: [
+              "Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can’t increase an ability score above 20.",
+            ],
+          },
+        ],
+      },
+      descriptionFr: {
+        paragraphs: [
+          {
+            content: [
+              "Augmente un score d'aptitude de votre choix de 2 points, ou augmente deux scores d'aptitudes de 1 point chacun. Cette habilité ne peux augmenter un aptitude au-dessus de 20.",
+            ],
+          },
+        ],
+      },
+    },
+    {
+      name: ClassFeatureName.EXTRA_ATTACK,
+      levels: [5],
+      descriptionEn: {
+        paragraphs: [
+          {
+            content: [
+              "Beginning at 5th level, you can attack twice, instead of once, whenever you take the Attack action on your turn.",
+            ],
+          },
+        ],
+      },
+      descriptionFr: {
+        paragraphs: [
+          {
+            content: [
+              "À partir du niveau 5, vous pouvez attaquer deux fois, au lieu d'une, chaque fois que vous effectuez l'action Attaque pendant votre tour.",
+            ],
+          },
+        ],
+      },
+    },
+    {
+      name: ClassFeatureName.AURA_OF_PROTECTION,
+      levels: [6, 18],
+      descriptionEn: {
+        paragraphs: [
+          {
+            content: [
+              "Starting at 6th level, whenever you or a friendly creature within 10 feet of you must make a saving throw, the creature gains a bonus to the saving throw equal to your Charisma modifier (with a minimum bonus of +1). You must be conscious to grant this bonus.",
+              "At 18th level, the range of this aura increases to 30 feet.",
+            ],
+          },
+        ],
+      },
+      descriptionFr: {
+        paragraphs: [
+          {
+            content: [
+              "À partir du niveau 6, chaque fois que vous ou une créature amie à moins de 10 pieds de vous devez effectuer un jet de sauvegarde, la créature gagne un bonus au jet de sauvegarde égal à votre modificateur de Charisme (avec un bonus minimum de +1). Vous devez être conscient d'accorder ce bonus.",
+              "Au niveau 18, la portée de cette aura augmente jusqu'à 30 pieds.",
+            ],
+          },
+        ],
+      },
+    },
+    {
+      name: ClassFeatureName.AURA_OF_COURAGE,
+      levels: [10, 18],
+      descriptionEn: {
+        paragraphs: [
+          {
+            content: [
+              "Starting at 10th level, you and friendly creatures within 10 feet of you can’t be frightened while you are conscious.",
+              "At 18th level, the range of this aura increases to 30 feet.",
+            ],
+          },
+        ],
+      },
+      descriptionFr: {
+        paragraphs: [
+          {
+            content: [
+              "À partir du niveau 10, vous et les créatures amies situées à moins de 10 pieds de vous ne pouvez plus être effrayés tant que vous êtes conscient.",
+              "Au niveau 18, la portée de cette aura augmente jusqu'à 30 pieds.",
+            ],
+          },
+        ],
+      },
+    },
+    {
+      name: ClassFeatureName.CLEANSING_TOUCH,
+      levels: [14],
+      descriptionEn: {
+        paragraphs: [
+          {
+            content: [
+              "Beginning at 14th level, you can use your action to end one spell on yourself or on one willing creature that you touch.",
+              "You can use this feature a number of times equal to your Charisma modifier (a minimum of once). You regain expended uses when you finish a long rest.",
+            ],
+          },
+        ],
+      },
+      descriptionFr: {
+        paragraphs: [
+          {
+            content: [
+              "À partir du niveau 14, vous pouvez utiliser votre action pour mettre fin à un sort sur vous-même ou sur une créature volontaire que vous touchez.",
+              "Vous pouvez utiliser cette fonctionnalité un nombre de fois égal à votre modificateur de Charisme (au minimum une fois). Vous récupérez les utilisations dépensées lorsque vous terminez un long repos.",
+            ],
+          },
+        ],
+      },
+    },
+  ],
+};

@@ -170,7 +170,7 @@ export const FIGHTER_2014: CharacterClass = {
       },
     },
     {
-      name: ClassFeatureName.SECOND_WIND,
+      name: ClassFeatureName.ACTION_SURGE,
       levels: [2, 17],
       descriptionEn: {
         paragraphs: [
