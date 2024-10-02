@@ -19,6 +19,9 @@ import { MONK_2014 } from "./Monk";
 import { PALADIN_2014 } from "./Paladin";
 import { RANGER_2014 } from "./Ranger";
 import { ROGUE_2014 } from "./Rogue";
+import { SORCERER_2014 } from "./Sorcerer";
+import { WARLOCK_2014 } from "./Warlock";
+import { WIZARD_2014 } from "./Wizard";
 
 export const MULTICLASS_ABILITY_MINIMUM = 13;
 
@@ -72,4 +75,7 @@ export const CLASSES = [
   PALADIN_2014,
   RANGER_2014,
   ROGUE_2014,
+  SORCERER_2014,
+  WARLOCK_2014,
+  WIZARD_2014,
 ];

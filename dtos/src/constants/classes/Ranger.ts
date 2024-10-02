@@ -203,7 +203,7 @@ export const RANGER_2014: CharacterClass = {
             ],
           },
           {
-            title: "Spellcasting Ability",
+            title: "Aptitude de lancement de sorts",
             content: [
               "Wisdom is your spellcasting ability for your ranger spells, since your magic draws on your attunement to nature. You use your Wisdom whenever a spell refers to your spellcasting ability. In addition, you use your Wisdom modifier when setting the saving throw DC for a ranger spell you cast and when making an attack roll with one.",
               "<strong>Spell save DC</strong> = 8 + your proficiency bonus + your Wisdom modifier",
@@ -220,14 +220,14 @@ export const RANGER_2014: CharacterClass = {
             ],
           },
           {
-            title: "Spells Slots",
+            title: "Aptitude de lancement de sorts",
             content: [
               "Le tableau des Rôdeurs indique le nombre d'emplacements de sorts dont vous disposez pour lancer vos sorts de Rôdeur de niveau 1 et supérieur. Pour lancer l'un de ces sorts, vous devez dépenser un emplacement du niveau du sort ou supérieur. Vous récupérez tous les emplacements de sorts dépensés lorsque vous avez terminé. un long repos.",
               "Par exemple, si vous connaissez le sort amitié animale de niveau 1 et que vous disposez d'un emplacement de sort de niveau 1 et d'un emplacement de niveau 2, vous pouvez lancer amitié animale en utilisant l'un ou l'autre emplacement.",
             ],
           },
           {
-            title: "Spells Known of 1st Level and Higher",
+            title: "Sorts connus de niveau 1 ou plus",
             content: [
               "Vous connaissez deux sorts de niveau 1 de votre choix dans la liste des sorts du rôdeur.",
               "La colonne Sorts connus du tableau des Rôdeurs indique à quel moment vous apprenez davantage de sorts de Rôdeur de votre choix. Chacun de ces sorts doit être d'un niveau pour lequel vous disposez d'emplacements de sorts. Par exemple, lorsque vous atteignez le niveau 5 dans cette classe, vous pouvez apprenez un nouveau sort de niveau 1 ou 2.",

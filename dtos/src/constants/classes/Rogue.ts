@@ -108,7 +108,7 @@ export const ROGUE_2014: CharacterClass = {
           {
             content: [
               "À partir du niveau 1, vous savez comment frapper subtilement et exploiter la distraction d'un ennemi. Une fois par tour, vous pouvez infliger 1d6 dégâts supplémentaires à une créature que vous touchez avec une attaque si vous avez l'avantage au jet d'attaque. L'attaque doit utiliser une finesse ou une arme à distance.",
-              "Vous n'avez pas besoin d'un avantage au jet d'attaque si un autre ennemi de la cible se trouve à moins de 1,50 mètre de celle-ci, cet ennemi n'est pas incapable d'agir et vous n'avez pas de désavantage au jet d'attaque.",
+              "Vous n'avez pas besoin d'un avantage au jet d'attaque si un autre ennemi de la cible se trouve à moins de 5 pieds de celle-ci, cet ennemi n'est pas incapable d'agir et vous n'avez pas de désavantage au jet d'attaque.",
               "Le montant des dégâts supplémentaires augmente à mesure que vous gagnez des niveaux dans cette classe, comme indiqué dans la colonne Attaque sournoise du tableau des Voleurs.",
             ],
           },
@@ -287,7 +287,7 @@ export const ROGUE_2014: CharacterClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 14, si vous êtes capable d'entendre, vous connaissez l'emplacement de toute créature cachée ou invisible dans un rayon de 3 mètres autour de vous.",
+              "À partir du niveau 14, si vous êtes capable d'entendre, vous connaissez l'emplacement de toute créature cachée ou invisible dans un rayon de 10 pieds autour de vous.",
             ],
           },
         ],

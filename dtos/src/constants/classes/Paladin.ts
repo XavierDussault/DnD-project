@@ -206,7 +206,7 @@ export const PALADIN_2014: CharacterClass = {
             ],
           },
           {
-            title: "Preparing and Casting Spells",
+            title: "Préparer et lancer des sorts",
             content: [
               "Le tableau Paladin indique le nombre d'emplacements de sorts dont vous disposez pour lancer vos sorts de paladin de niveau 1 et supérieur. Pour lancer l'un de ces sorts, vous devez dépenser un emplacement du niveau du sort ou supérieur. Vous récupérez tous les emplacements de sorts dépensés lorsque vous avez terminé. un long repos.",
               "Vous préparez la liste des sorts de paladin que vous pouvez lancer, en choisissant dans la liste des sorts de paladin. Ce faisant, choisissez un nombre de sorts de paladin égal à votre modificateur de Charisme + votre niveau de paladin (minimum d'un sort). Les sorts doivent être d'un niveau pour lequel vous disposez d'emplacements de sorts.",
@@ -215,7 +215,7 @@ export const PALADIN_2014: CharacterClass = {
             ],
           },
           {
-            title: "Spellcasting Ability",
+            title: "Aptitude de lancement de sorts",
             content: [
               "Le Charisme est votre capacité de lancement de sorts pour vos sorts de paladin, puisque leur pouvoir dérive de la force de vos convictions. Vous utilisez votre Charisme chaque fois qu'un sort fait référence à votre capacité de lancement de sorts. De plus, vous utilisez votre modificateur de Charisme lors de la définition du DC du jet de sauvegarde pour un sort de paladin que vous lancez et lorsque vous effectuez un jet d'attaque avec un.",
               "<strong>DC sauvetage de sorts</strong> = 8 + bonus de compétence + modificateur de Charisme",
@@ -223,7 +223,7 @@ export const PALADIN_2014: CharacterClass = {
             ],
           },
           {
-            title: "Spellcasting Focus",
+            title: "Concentration pour lancer des sorts",
             content: [
               "Vous pouvez utiliser un symbole sacré de musique comme focus de lancement de sorts pour vos sorts de paladin.",
             ],

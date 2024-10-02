@@ -278,8 +278,8 @@ export const FIGHTER_2014: CharacterClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 9, vous pouvez relancer un jet de sauvegarde que vous échouez. Si vous le faites, vous devez utiliser le nouveau jet et vous ne pourrez plus utiliser cette fonctionnalité tant que vous n’aurez pas terminé un repos long.",
-              "Vous pouvez utiliser cette fonctionnalité deux fois entre des repos longs à partir du niveau 13 et trois fois entre des repos longs à partir du niveau 17.",
+              "À partir du niveau 9, vous pouvez relancer un jet de sauvegarde que vous échouez. Si vous le faites, vous devez utiliser le nouveau jet et vous ne pourrez plus utiliser cette fonctionnalité tant que vous n’aurez pas terminé un long repos.",
+              "Vous pouvez utiliser cette fonctionnalité deux fois entre des longs repos à partir du niveau 13 et trois fois entre des longs repos à partir du niveau 17.",
             ],
           },
         ],

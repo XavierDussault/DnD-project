@@ -115,7 +115,7 @@ export const BARD_2014: CharacterClass = {
           {
             title: "Emplacements de sorts",
             content: [
-              "Le tableau du barde montre combien d'emplacements de sorts vous avez pour lancer des sorts de barde de niveau 1 ou plus. Pour lancer un de ces sorts, vous devez dépenser un emplacement du niveau du sort ou plus. Vous récupérez tous vos emplacements de sorts dépensés après un repos long.",
+              "Le tableau du barde montre combien d'emplacements de sorts vous avez pour lancer des sorts de barde de niveau 1 ou plus. Pour lancer un de ces sorts, vous devez dépenser un emplacement du niveau du sort ou plus. Vous récupérez tous vos emplacements de sorts dépensés après un long repos.",
             ],
           },
           {
@@ -170,7 +170,7 @@ export const BARD_2014: CharacterClass = {
             content: [
               "Vous pouvez inspirer les autres par des paroles ou une musique envoûtante. Pour ce faire, vous utilisez une action bonus pendant votre tour pour choisir une créature autre que vous-même, située à moins de 60 pieds et pouvant vous entendre. Cette créature reçoit un dé d'Inspiration Bardique, un d6.",
               "Pendant les 10 minutes qui suivent, la créature peut lancer ce dé et ajouter le résultat à un lancer d'aptitude, un jet d'attaque ou un jet de sauvegarde qu'elle effectue. La créature peut attendre d'avoir lancé son d20 avant de décider d'utiliser le dé d'Inspiration Bardique, mais doit le faire avant que le DM ne dise si le jet est réussi ou échoué. Une fois le dé lancé, il est perdu. Une créature ne peut avoir qu'un seul dé d'Inspiration Bardique à la fois.",
-              "Vous pouvez utiliser cette capacité un nombre de fois égal à votre modificateur de Charisme (au moins une fois). Vous regagnez toutes vos utilisations dépensées après un repos long.",
+              "Vous pouvez utiliser cette capacité un nombre de fois égal à votre modificateur de Charisme (au moins une fois). Vous regagnez toutes vos utilisations dépensées après un long repos.",
               "Votre dé d'Inspiration Bardique évolue avec certains niveaux de cette classe. Il devient un d8 au niveau 5, un d10 au niveau 10, et un d12 au niveau 15.",
             ],
           },

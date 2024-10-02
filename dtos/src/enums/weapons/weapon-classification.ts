@@ -39,7 +39,6 @@ export enum WeaponGroup {
   HANDAXE = "Handaxe",
   JAVELIN = "Javelin",
   LANCE = "Lance",
-  LIGHTCROSSBOW = "Light crossbow",
   LIGHTHAMMER = "Light hammer",
   LONGSWORD = "Longsword",
   MACE = "Mace",
