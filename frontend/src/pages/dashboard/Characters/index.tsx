@@ -1,11 +1,22 @@
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
 import Button from "@/components/Base/Button";
 import Lucide from "@/components/Base/Lucide";
+import Loading from "@/components/Loading";
+import useMyCharacters from "./hooks/useMyCharacters";
+import CharacterTableList from "./components/CharacterTableList";
+import CharacterAttributesText from "@/locales/interfaces/Character/CharacterAttributesText";
 
 function Main() {
   const { t } = useTranslation("characters");
-  const navigate = useNavigate();
+  const { characters, create, isPending } = useMyCharacters();
+  if (isPending) {
+    return <Loading />;
+  }
+
+  const ATTRIBUTE_TEXT: CharacterAttributesText = t("attributes", {
+    returnObjects: true,
+  });
+
   return (
     <div className="grid grid-cols-12 gap-x-6 gap-y-10">
       <div className="col-span-12">
@@ -17,7 +28,7 @@ function Main() {
             <Button
               variant="primary"
               onClick={() => {
-                navigate("builder/home-manage", { relative: "route" });
+                create();
               }}
               className="group-[.mode--light]:!border-transparent group-[.mode--light]:!bg-white/[0.12] group-[.mode--light]:!text-slate-200"
             >
@@ -26,7 +37,12 @@ function Main() {
             </Button>
           </div>
         </div>
-        <div className="mt-3.5 flex flex-col gap-8">Test</div>
+        <div className="mt-3.5 flex flex-col gap-8">
+          <CharacterTableList
+            characters={characters}
+            text={ATTRIBUTE_TEXT}
+          ></CharacterTableList>
+        </div>
       </div>
     </div>
   );

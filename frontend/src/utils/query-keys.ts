@@ -1,1 +1,6 @@
 export const MY_ACCOUNT_KEY = ["accounts", "me"];
+export const MY_CHARACTERS_KEY = ["characters"];
+export const CHARACTER_KEY = (characterId: string) => [
+  "characters",
+  characterId,
+];

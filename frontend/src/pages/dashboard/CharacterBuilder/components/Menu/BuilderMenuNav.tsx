@@ -23,8 +23,6 @@ function BuilderMenuNav({ page }: Props) {
           "inset-y-0 left-0 flex cursor-pointer items-center md:left-auto md:right-full md:p-0",
         ])}
         onClick={() => {
-          console.log("click parent");
-
           const location = isHelpActive
             ? pathname.replace("help", "manage")
             : pathname.replace("manage", "help");

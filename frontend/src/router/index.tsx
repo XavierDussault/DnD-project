@@ -39,7 +39,7 @@ function Router() {
               element: <Characters />,
             },
             {
-              path: "/characters/builder",
+              path: "/characters/builder/:characterId",
               element: <CharacterBuilder />,
               children: [
                 {

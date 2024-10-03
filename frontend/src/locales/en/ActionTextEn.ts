@@ -5,4 +5,5 @@ export const ActionTextEn: ActionText = {
   delete: "Delete",
   save: "Save",
   edit: "Edit",
+  view: "View",
 };

@@ -11,7 +11,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
   constructor() {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
-      ignoreExpiration: false,
+      ignoreExpiration: true,
       algorithms: ['RS256'],
       secretOrKeyProvider: async (_request, rawJwtToken, done) => {
         const client = jwksClient({
@@ -20,7 +20,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
 
         const decodedHeader = jwt.decode(rawJwtToken, { complete: true });
         const getSigningKey = promisify(client.getSigningKey.bind(client));
-        const key = await getSigningKey(decodedHeader.header.kid);
+        const key = await getSigningKey(decodedHeader.header?.kid);
         const signingKey = key.getPublicKey();
 
         done(null, signingKey);

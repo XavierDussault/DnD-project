@@ -15,6 +15,7 @@ interface Props {
   readonly startText?: string;
   readonly endText?: string;
   readonly onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  readonly onBlur?: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
 export function InputField({

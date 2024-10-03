@@ -5,4 +5,5 @@ export default interface BackendErrorsText {
   expected: ErrorContent;
   Forbidden: ErrorContent;
   AccountNotFoundException: ErrorContent;
+  CharacterNotFoundException: ErrorContent;
 }

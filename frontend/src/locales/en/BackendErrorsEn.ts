@@ -17,4 +17,7 @@ export const BackendErrorsEn: BackendErrorsText = {
   AccountNotFoundException: {
     title: "Account not found",
   },
+  CharacterNotFoundException: {
+    title: "Character not found",
+  },
 };

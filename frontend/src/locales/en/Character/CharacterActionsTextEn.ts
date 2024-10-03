@@ -14,4 +14,5 @@ export const CharacterActionsTextEn: CharacterActionsText = {
   detailCharacter: "Character's Details",
   confirmDeleteTitle: "Delete Character",
   confirmDeleteMessage: "Are you sure you want to delete {{name}}?",
+  view: ActionTextEn.view,
 };

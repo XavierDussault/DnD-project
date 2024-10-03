@@ -13,6 +13,7 @@ import { AppExceptionFilter } from './errors/api/app.exception-filter';
 import { cloudConfig } from './config/cloud.config';
 import { AuthModule } from './auth/auth.module';
 import { AccountModule } from './account/account.module';
+import { CharacterModule } from './character/character.module';
 
 @Module({
   imports: [
@@ -30,6 +31,7 @@ import { AccountModule } from './account/account.module';
     PrismaModule,
     HealthModule,
     AccountModule,
+    CharacterModule,
   ],
   controllers: [AppController],
   providers: [

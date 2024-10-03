@@ -14,4 +14,5 @@ export const CharacterActionsTextFr: CharacterActionsText = {
   detailCharacter: "Détails du personnage",
   confirmDeleteTitle: "Supprimer le personnage",
   confirmDeleteMessage: "Êtes-vous sûr de vouloir supprimer {{name}}?",
+  view: ActionTextFr.view,
 };

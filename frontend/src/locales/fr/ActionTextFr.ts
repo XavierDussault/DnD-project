@@ -5,4 +5,5 @@ export const ActionTextFr: ActionText = {
   delete: "Supprimer",
   save: "Sauvegarder",
   edit: "Modifier",
+  view: "Visualiser",
 };

@@ -162,7 +162,7 @@ export const WEAPONS: Weapon[] = [
     properties: [WeaponProperty.REACH, WeaponProperty.SPECIAL],
   },
   {
-    group: WeaponGroup.LIGHTCROSSBOW,
+    group: WeaponGroup.CROSSBOW_LIGHT,
     type: WeaponType.RANGED,
     category: WeaponCategory.SIMPLE,
     cost: { value: 25, currency: MoneyType.GOLD },

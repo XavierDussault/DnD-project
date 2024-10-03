@@ -4,7 +4,7 @@ import { AuthUser } from 'src/auth/domain/auth-user';
 import { PrismaModule } from 'src/prisma/prisma.module';
 import { AccountController } from './api/account.controller';
 import { AccountService } from './application/account.service';
-import { AccountAssembler } from './application/assemblers/account-assemblers';
+import { AccountAssembler } from './application/assemblers/account.assembler';
 import { FindAccountModule } from './find-account.module';
 
 @Module({

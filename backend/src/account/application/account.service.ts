@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { AccountRepository } from 'src/account/domain/account-repository';
 import { AuthUser } from 'src/auth/domain/auth-user';
-import { AccountAssembler } from './assemblers/account-assemblers';
+import { AccountAssembler } from './assemblers/account.assembler';
 import { UpdateAccountRequest } from '../api/requests/update-account-request';
 
 @Injectable()

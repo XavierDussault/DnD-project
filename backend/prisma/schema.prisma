@@ -13,11 +13,30 @@ datasource db {
 }
 
 model Account {
-  id         String   @id @map("_id") 
-  userId     String   @unique
-  userName   String   @unique
-  email      String   @unique
-  onboarded  Boolean  
-  createdAt  DateTime @default(now())
+  id           String      @id @map("_id")
+  userId       String      @unique
+  userName     String      @unique
+  email        String      @unique
+  onboarded    Boolean
+  createdAt    DateTime    @default(now())
+  characterIds String[]
+  Character    Character[]
 }
 
+model Character {
+  id          String      @id @map("_id")
+  accountId   String
+  name        String
+  xp          Int
+  classNames  String[]
+  species     String?
+  preferences Preferences
+  Account     Account     @relation(fields: [accountId], references: [id])
+}
+
+type Preferences {
+  advancementType String
+  hitPointType    String
+  encumbranceType String
+  coinWeight      Boolean
+}

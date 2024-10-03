@@ -5,12 +5,20 @@ import BuilderMenu from "./components/Menu/BuilderMenu";
 import { InputField } from "@/components/Base/Form/InputField";
 import { FormProvider } from "@/components/Base/Form";
 import { BUILDER_ROUTES } from "./components/Menu/utils/builder-menu-routes";
+import { Character } from "~dtos/dto/character-dto";
+import useCharacter from "../Characters/hooks/useCharacter";
+import Loading from "@/components/Loading";
+import { useErrorBoundary } from "@/hooks/useErrorBoundary";
+import { AdvancementType } from "~dtos/enums/advancement-type";
+import { HitPointsManagement } from "~dtos/enums/hit-points-management";
+import { EncumbraceType } from "~dtos/enums/encumbrance-type";
 
 function Main() {
   const { pathname } = useLocation();
   const splittedPath = pathname.split("/");
 
   const page = splittedPath[splittedPath.length - 1];
+  const characterId = splittedPath[splittedPath.length - 2];
 
   const pageIndex = BUILDER_ROUTES.indexOf(
     page?.replace("-manage", "").replace("-help", "") ?? "home"
@@ -18,9 +26,51 @@ function Main() {
   const previousPage = BUILDER_ROUTES[pageIndex - 1];
   const nextPage = BUILDER_ROUTES[pageIndex + 1];
 
-  const formProps = useForm();
+  const { showBoundary } = useErrorBoundary();
+  const {
+    character,
+    updateName: update,
+    isPending,
+    error,
+  } = useCharacter(characterId);
+
+  const formProps = useForm<Character>({
+    values: character
+      ? { ...character }
+      : {
+          id: "",
+          name: "",
+          level: 0,
+          species: "",
+          classNames: [],
+          preferences: {
+            advancementType: AdvancementType.XP,
+            hitPointType: HitPointsManagement.FIXED,
+            encumbranceType: EncumbraceType.USE,
+            coinWeight: false,
+          },
+        },
+  });
 
   const { t } = useTranslation("characterBuilder");
+
+  function updateName(value: string) {
+    const name = value.trim();
+    if (name !== character?.name && name.length) {
+      update({ name });
+    }
+    if (!name.length) {
+      formProps.setValue("name", character?.name ?? "New Character");
+    }
+  }
+
+  if (isPending) {
+    return <Loading />;
+  }
+
+  if (error) {
+    showBoundary(error);
+  }
 
   return (
     <div className="relative z-0">
@@ -39,7 +89,7 @@ function Main() {
                 href={
                   previousPage &&
                   `/characters/builder/${previousPage}-${
-                    previousPage?.includes("manage") ? "manage" : "help"
+                    page?.includes("manage") ? "manage" : "help"
                   }`
                 }
               >
@@ -72,7 +122,7 @@ function Main() {
               href={
                 nextPage &&
                 `/characters/builder/${nextPage}-${
-                  nextPage?.includes("manage") ? "manage" : "help"
+                  page?.includes("manage") ? "manage" : "help"
                 }`
               }
             >
@@ -113,6 +163,7 @@ function Main() {
                           <InputField
                             label={t("characterName.label")}
                             name="name"
+                            onBlur={(e) => updateName(e.currentTarget.value)}
                           />
                         </FormProvider>
                       </div>

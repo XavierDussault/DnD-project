@@ -11,4 +11,5 @@ export default interface CharacterActionsText {
   delete: string;
   confirmDeleteTitle: string;
   confirmDeleteMessage: string;
+  view: string;
 }

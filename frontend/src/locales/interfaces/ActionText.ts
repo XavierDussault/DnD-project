@@ -3,4 +3,5 @@ export default interface ActionText {
   delete: string;
   save: string;
   edit: string;
+  view: string;
 }

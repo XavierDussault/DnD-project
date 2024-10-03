@@ -17,4 +17,7 @@ export const BackendErrorsFr: BackendErrorsText = {
   AccountNotFoundException: {
     title: "Compte introuvable",
   },
+  CharacterNotFoundException: {
+    title: "Personnage introuvable",
+  },
 };

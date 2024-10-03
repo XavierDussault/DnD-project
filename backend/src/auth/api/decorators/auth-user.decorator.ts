@@ -3,12 +3,7 @@ import type { AuthUser } from '../../domain/auth-user';
 
 export const User = createParamDecorator(
   (_data: unknown, ctx: ExecutionContext): AuthUser => {
-    return getCurrentAuthUser(ctx);
+    const request = ctx.switchToHttp().getRequest();
+    return request.user;
   },
 );
-
-export const getCurrentAuthUser = (ctx: ExecutionContext): AuthUser => {
-  const request = ctx.switchToHttp().getRequest();
-
-  return request.user;
-};
