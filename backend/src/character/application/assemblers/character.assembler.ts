@@ -1,7 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { CharacterDto } from '../dtos/character.dto';
-import { Character } from 'src/character/domain/character';
+import { Character, ClassLevel } from 'src/character/domain/character';
 import { PreferenceOptions } from '~dtos/dto/character-dto';
+import { CLASSES } from '~dtos/constants/classes/character-class';
+import { xpTable } from '~dtos/constants/xp-table';
 
 @Injectable()
 export class CharacterAssembler {
@@ -11,9 +13,14 @@ export class CharacterAssembler {
     return new CharacterDto(
       character.id,
       character.name,
+      character.xp,
       levelInfo.level,
-      character.classNames,
+      character.classes.map((classLevel) => ({
+        ...classLevel,
+      })),
       this.mapPreferences(character.preferences),
+      character.healthPoints,
+      this.getHitDice(character.classes),
       character.species,
     );
   }
@@ -32,20 +39,27 @@ export class CharacterAssembler {
   }
 
   getLevelInfo(xp: number) {
-    const xpTable = [
-      0, 300, 900, 2700, 6500, 14000, 23000, 34000, 48000, 64000, 85000, 100000,
-      120000, 140000, 165000, 195000, 225000, 265000, 305000, 355000,
-    ];
+    let level = 20;
 
-    let level = 20; // Niveau maximum par défaut
-    for (let i = 0; i < xpTable.length; i++) {
+    for (let i = 0; i < xpTable.length; i += 1) {
       if (xp >= xpTable[i]) {
         level = i + 1;
-        break;
       }
     }
 
     const proficiencyBonus = Math.ceil(level / 4) + 1;
     return { level, proficiencyBonus };
+  }
+
+  private getHitDice(classes: ClassLevel[]): string[] {
+    return classes.map((classLevel) => {
+      return `${classLevel.level}d${this.findMatchingClass(classLevel).hitDie}`;
+    });
+  }
+
+  private findMatchingClass(classLevel: ClassLevel) {
+    return CLASSES.find(
+      (characterClass) => characterClass.type === classLevel.name,
+    );
   }
 }

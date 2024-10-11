@@ -3,13 +3,19 @@ import { ClassName } from "~dtos/enums/class-name";
 import { EncumbraceType } from "~dtos/enums/encumbrance-type";
 import { HitPointsManagement } from "~dtos/enums/hit-points-management";
 
-export interface Character {
-  id: string;
+export interface CharacterUpdatable {
   name: string;
-  level: number;
-  classNames: ClassName[];
+  xp: number;
   species?: string;
   preferences: PreferenceOptions;
+  healthPoints: HealthPoints;
+}
+
+export interface Character extends CharacterUpdatable {
+  id: string;
+  level: number;
+  classes: ClassLevel[];
+  hitDice: string[];
 }
 
 export interface PreferenceOptions {
@@ -17,4 +23,15 @@ export interface PreferenceOptions {
   hitPointType: HitPointsManagement;
   encumbranceType: EncumbraceType;
   coinWeight: boolean;
+}
+
+export interface ClassLevel {
+  name: ClassName;
+  level: number;
+}
+
+export interface HealthPoints {
+  rolledHp: number;
+  hpModifier?: number;
+  overrideHp?: number;
 }

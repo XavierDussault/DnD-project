@@ -1,6 +1,6 @@
 import { ClassFeature, Feature } from "~dtos/constants/classes/character-class";
-import ClassModalFeature from "./ClassModalFeature";
 import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
+import ClassModalFeature from "./ClassModal/ClassModalFeature";
 
 interface Props {
   readonly classFeatures?: ClassFeature[];
@@ -10,7 +10,7 @@ interface Props {
 
 function ClassModalFeaturesList({ classFeatures, lang, featuresText }: Props) {
   const mapAndSortClassFeatures: (featuresList: ClassFeature[]) => Feature[] = (
-    featuresList: ClassFeature[]
+    featuresList: ClassFeature[],
   ) => {
     const features: Feature[] = featuresList
       ? featuresList.flatMap((cf) =>
@@ -19,7 +19,7 @@ function ClassModalFeaturesList({ classFeatures, lang, featuresText }: Props) {
             descriptionFr: cf.descriptionFr,
             descriptionEn: cf.descriptionEn,
             level,
-          }))
+          })),
         )
       : [];
 

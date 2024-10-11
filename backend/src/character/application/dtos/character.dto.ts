@@ -1,13 +1,20 @@
-import { Character, PreferenceOptions } from '~dtos/dto/character-dto';
-import { ClassName } from '~dtos/enums/class-name';
+import {
+  Character,
+  PreferenceOptions,
+  ClassLevel,
+  HealthPoints,
+} from '~dtos/dto/character-dto';
 
 export class CharacterDto implements Character {
   constructor(
     public id: string,
     public name: string,
+    public xp: number,
     public level: number,
-    public classNames: ClassName[],
+    public classes: ClassLevel[],
     public preferences: PreferenceOptions,
+    public healthPoints: HealthPoints,
+    public hitDice: string[],
     public species?: string,
   ) {}
 }

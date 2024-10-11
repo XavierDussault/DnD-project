@@ -4,6 +4,9 @@ import { build } from "@/utils/url-builder";
 import { Character } from "~dtos/dto/character-dto";
 import { UpdateNameRequest } from "~dtos/requests/character/update-name-request";
 import { UpdatePreferencesRequest } from "~dtos/requests/character/update-preferences-request";
+import { AddClassRequest } from "~dtos/requests/character/add-class-request";
+import { UpdateXpRequest } from "~dtos/requests/character/update-xp-request";
+import { UpdateHpRequest } from "~dtos/requests/character/update-hp-request";
 
 const API_ENDPOINT = "/characters";
 
@@ -33,14 +36,14 @@ export async function createCharacter() {
     {},
     {
       headers: { Authorization: `Bearer ${jwt}` },
-    }
+    },
   );
   return response.data;
 }
 
 export async function updateCharacterName(
   characterId: string,
-  updateNameRequest: UpdateNameRequest
+  updateNameRequest: UpdateNameRequest,
 ) {
   const jwt = getCookie("jwt");
   const url = build(`${API_ENDPOINT}/${characterId}/name`);
@@ -49,14 +52,14 @@ export async function updateCharacterName(
     updateNameRequest,
     {
       headers: { Authorization: `Bearer ${jwt}` },
-    }
+    },
   );
   return response.data;
 }
 
 export async function updateCharacterPreferences(
   characterId: string,
-  updatePreferencesRequest: UpdatePreferencesRequest
+  updatePreferencesRequest: UpdatePreferencesRequest,
 ): Promise<Character> {
   const jwt = getCookie("jwt");
   const url = build(`${API_ENDPOINT}/${characterId}/preferences`);
@@ -65,8 +68,44 @@ export async function updateCharacterPreferences(
     updatePreferencesRequest,
     {
       headers: { Authorization: `Bearer ${jwt}` },
-    }
+    },
   );
+  return response.data;
+}
+
+export async function addClassToCharacter(
+  characterId: string,
+  addClassRequest: AddClassRequest,
+) {
+  const jwt = getCookie("jwt");
+  const url = build(`${API_ENDPOINT}/${characterId}/add-class`);
+  const response = await axiosInstance.patch<Character>(url, addClassRequest, {
+    headers: { Authorization: `Bearer ${jwt}` },
+  });
+  return response.data;
+}
+
+export async function updateCharacterXp(
+  characterId: string,
+  addClassRequest: UpdateXpRequest,
+) {
+  const jwt = getCookie("jwt");
+  const url = build(`${API_ENDPOINT}/${characterId}/xp`);
+  const response = await axiosInstance.patch<Character>(url, addClassRequest, {
+    headers: { Authorization: `Bearer ${jwt}` },
+  });
+  return response.data;
+}
+
+export async function updateCharacterHp(
+  characterId: string,
+  addClassRequest: UpdateHpRequest,
+) {
+  const jwt = getCookie("jwt");
+  const url = build(`${API_ENDPOINT}/${characterId}/hp`);
+  const response = await axiosInstance.patch<Character>(url, addClassRequest, {
+    headers: { Authorization: `Bearer ${jwt}` },
+  });
   return response.data;
 }
 

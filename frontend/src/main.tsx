@@ -7,7 +7,7 @@ import { Provider } from "react-redux";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import Fallback from "./Fallback";
 import { store } from "./stores/store";
-import Router from "./router";
+import Main from "./router";
 import "./assets/css/app.css";
 import "./utils/translator";
 
@@ -22,11 +22,11 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
         <CookiesProvider>
           <ErrorBoundary FallbackComponent={Fallback}>
             <Provider store={store}>
-              <Router />
+              <Main />
             </Provider>
           </ErrorBoundary>
         </CookiesProvider>
       </QueryClientProvider>
     </BrowserRouter>
-  </GoogleOAuthProvider>
+  </GoogleOAuthProvider>,
 );

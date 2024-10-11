@@ -8,6 +8,8 @@ import { AdvancementType } from '~dtos/enums/advancement-type';
 import { HitPointsManagement } from '~dtos/enums/hit-points-management';
 import { EncumbraceType } from '~dtos/enums/encumbrance-type';
 import { UpdatePreferencesRequest } from '../api/requests/update-preferences-request';
+import { ClassName } from '~dtos/enums/class-name';
+import { UpdateHpRequest } from '../api/requests/update-hp-request';
 
 @Injectable()
 export class CharacterService {
@@ -27,13 +29,14 @@ export class CharacterService {
       accountId: account.id,
       name: `${account.userName}'s character`,
       xp: 0,
-      classNames: [],
+      classes: [],
       preferences: {
         advancementType: AdvancementType.XP,
         hitPointType: HitPointsManagement.FIXED,
         encumbranceType: EncumbraceType.USE,
         coinWeight: false,
       },
+      healthPoints: { rolledHp: 1 },
     };
 
     const createdCharacter = await this.characterRepository.save(newCharacter);
@@ -63,9 +66,7 @@ export class CharacterService {
     character.name =
       name.trim().length !== 0 ? name : `${account.userName}'s character`;
 
-    const updatedCharacter = await this.characterRepository.save(character);
-
-    return this.characterAssembler.toDto(updatedCharacter);
+    return this.updateCharacter(character);
   }
 
   async updateCharacterPreferences(
@@ -79,6 +80,36 @@ export class CharacterService {
     character.preferences.encumbranceType = request.encumbranceType;
     character.preferences.coinWeight = request.coinWeight;
 
+    return this.updateCharacter(character);
+  }
+
+  async addCharacterClass(characterId: string, className: ClassName) {
+    const character = await this.characterRepository.findById(characterId);
+
+    character.classes = [...character.classes, { name: className, level: 1 }];
+
+    return this.updateCharacter(character);
+  }
+
+  async updateCharacterXp(characterId: string, xp: number) {
+    const character = await this.characterRepository.findById(characterId);
+
+    character.xp = xp;
+
+    return this.updateCharacter(character);
+  }
+
+  async updateCharacterHp(characterId: string, request: UpdateHpRequest) {
+    const character = await this.characterRepository.findById(characterId);
+
+    character.healthPoints.rolledHp = request.rolledHp;
+    character.healthPoints.hpModifier = request.hpModifier ?? null;
+    character.healthPoints.overrideHp = request.overrideHp ?? null;
+
+    return this.updateCharacter(character);
+  }
+
+  private async updateCharacter(character: Character) {
     const updatedCharacter = await this.characterRepository.save(character);
 
     return this.characterAssembler.toDto(updatedCharacter);

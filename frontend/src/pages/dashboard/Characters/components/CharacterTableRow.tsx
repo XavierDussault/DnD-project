@@ -24,7 +24,7 @@ export function CharacterTableRow({
   });
   const menuButtonRef = createRef<HTMLDivElement>();
   const [menuPlacement, setMenuPlacement] = useState<"top-end" | "bottom-end">(
-    "bottom-end"
+    "bottom-end",
   );
 
   useEffect(() => {
@@ -100,9 +100,9 @@ export function CharacterTableRow({
         <div className="mt-0.5 whitespace-nowrap text-xs text-slate-500" />
       </Table.Td>
       <Table.Td className="border-dashed py-4 dark:bg-darkmode-600">
-        {character.classNames.length
-          ? character.classNames
-              .map((className) => classNames[className])
+        {character.classes.length
+          ? character.classes
+              .map((className) => classNames[className.name])
               .join("/")
           : t("attributes.noClass")}
         <div className="mt-0.5 whitespace-nowrap text-xs text-slate-500" />

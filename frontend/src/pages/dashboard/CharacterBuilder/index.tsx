@@ -5,7 +5,7 @@ import BuilderMenu from "./components/Menu/BuilderMenu";
 import { InputField } from "@/components/Base/Form/InputField";
 import { FormProvider } from "@/components/Base/Form";
 import { BUILDER_ROUTES } from "./components/Menu/utils/builder-menu-routes";
-import { Character } from "~dtos/dto/character-dto";
+import { CharacterUpdatable } from "~dtos/dto/character-dto";
 import useCharacter from "../Characters/hooks/useCharacter";
 import Loading from "@/components/Loading";
 import { useErrorBoundary } from "@/hooks/useErrorBoundary";
@@ -21,43 +21,48 @@ function Main() {
   const characterId = splittedPath[splittedPath.length - 2];
 
   const pageIndex = BUILDER_ROUTES.indexOf(
-    page?.replace("-manage", "").replace("-help", "") ?? "home"
+    page?.replace("-manage", "").replace("-help", "") ?? "home",
   );
   const previousPage = BUILDER_ROUTES[pageIndex - 1];
   const nextPage = BUILDER_ROUTES[pageIndex + 1];
 
   const { showBoundary } = useErrorBoundary();
-  const {
-    character,
-    updateName: update,
-    isPending,
-    error,
-  } = useCharacter(characterId);
+  const { character, updateName, updatePreferences, isPending, error } =
+    useCharacter(characterId);
 
-  const formProps = useForm<Character>({
+  const formProps = useForm<CharacterUpdatable>({
     values: character
-      ? { ...character }
+      ? {
+          ...character,
+        }
       : {
-          id: "",
           name: "",
-          level: 0,
+          xp: 0,
           species: "",
-          classNames: [],
           preferences: {
             advancementType: AdvancementType.XP,
             hitPointType: HitPointsManagement.FIXED,
             encumbranceType: EncumbraceType.USE,
             coinWeight: false,
           },
+          healthPoints: { rolledHp: 1, hpModifier: 2, overrideHp: 0 },
         },
   });
 
   const { t } = useTranslation("characterBuilder");
 
-  function updateName(value: string) {
+  function updateCharacter() {
+    // TODO make update work on nav Change
+
+    if (formProps.formState.dirtyFields.preferences) {
+      updatePreferences({ ...formProps.getValues().preferences });
+    }
+  }
+
+  function updateCharacterName(value: string) {
     const name = value.trim();
-    if (name !== character?.name && name.length) {
-      update({ name });
+    if (name !== character?.name) {
+      updateName({ name });
     }
     if (!name.length) {
       formProps.setValue("name", character?.name ?? "New Character");
@@ -78,7 +83,7 @@ function Main() {
         <div className="relative inset-x-auto inset-y-0 mx-auto my-0">
           <BuilderMenu
             page={page}
-            characterName="testsssssssssssssss ssssss ssssssssss"
+            characterName={character?.name}
             navTitle={t("menu.title")}
           />
           {/* TODO gestion des hover, mobile*/}
@@ -88,10 +93,13 @@ function Main() {
                 className="builder-navigation-large-link"
                 href={
                   previousPage &&
-                  `/characters/builder/${previousPage}-${
+                  `/characters/builder/${characterId}/${previousPage}-${
                     page?.includes("manage") ? "manage" : "help"
                   }`
                 }
+                onClick={() => {
+                  updateCharacter();
+                }}
               >
                 <div
                   className={`fixed right-1/2  top-[245px] mr-[340px] flex cursor-pointer items-center rounded-[3px] bg-[#1c9aef] text-white opacity-40 transition-all duration-200 hover:opacity-100 ${
@@ -121,10 +129,13 @@ function Main() {
               className="builder-navigation-large-link"
               href={
                 nextPage &&
-                `/characters/builder/${nextPage}-${
+                `/characters/builder/${characterId}/${nextPage}-${
                   page?.includes("manage") ? "manage" : "help"
                 }`
               }
+              onClick={() => {
+                updateCharacter();
+              }}
             >
               <div
                 className={`fixed left-1/2  top-[245px] ml-[340px] flex cursor-pointer items-center rounded-[3px] bg-[#1c9aef] text-white opacity-40 transition-all duration-200 hover:opacity-100 ${
@@ -163,7 +174,9 @@ function Main() {
                           <InputField
                             label={t("characterName.label")}
                             name="name"
-                            onBlur={(e) => updateName(e.currentTarget.value)}
+                            onBlur={(e) =>
+                              updateCharacterName(e.currentTarget.value)
+                            }
                           />
                         </FormProvider>
                       </div>

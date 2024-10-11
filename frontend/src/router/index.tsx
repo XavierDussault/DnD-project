@@ -6,10 +6,10 @@ import Characters from "../pages/dashboard/Characters";
 import Layout from "../themes";
 import Onboarding from "@/pages/dashboard/Onboarding";
 import CharacterBuilder from "@/pages/dashboard/CharacterBuilder";
-import CharacterPreferenceForm from "@/pages/dashboard/CharacterBuilder/components/Home/CharacterPreferencesForm";
+import CharacterPreferenceForm from "@/pages/dashboard/CharacterBuilder/components/Home/CharacterPreferenceForm";
 import HelpPage from "@/pages/dashboard/CharacterBuilder/components/HelpPage";
 import { BUILDER_ROUTES } from "@/pages/dashboard/CharacterBuilder/components/Menu/utils/builder-menu-routes";
-import ClassSelectionPage from "@/pages/dashboard/CharacterBuilder/components/ClassName/ClassSelectionPage";
+import ClassName from "@/pages/dashboard/CharacterBuilder/components/ClassName";
 
 function Router() {
   const helpRoutes = BUILDER_ROUTES.map((route) => ({
@@ -48,7 +48,7 @@ function Router() {
                 },
                 {
                   path: "className-manage",
-                  element: <ClassSelectionPage />,
+                  element: <ClassName />,
                 },
                 ...helpRoutes,
               ],

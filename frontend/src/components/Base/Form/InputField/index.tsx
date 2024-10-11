@@ -5,7 +5,7 @@ import FormInput from "../FormInput";
 import InputGroup from "../InputGroup";
 
 interface Props {
-  readonly label: string;
+  readonly label?: string;
   readonly name: string;
   readonly placeholder?: string;
   readonly rules?: RegisterOptions;
@@ -19,7 +19,7 @@ interface Props {
 }
 
 export function InputField({
-  label,
+  label = undefined,
   name,
   placeholder = undefined,
   rules = {},
@@ -34,7 +34,7 @@ export function InputField({
 
   return (
     <div className="mb-4">
-      <FormLabel htmlFor={name}> {label}</FormLabel>
+      {label && <FormLabel htmlFor={name}> {label}</FormLabel>}
       <InputGroup>
         {startText && <InputGroup.Text>{startText}</InputGroup.Text>}
         <FormInput

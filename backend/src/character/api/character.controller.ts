@@ -14,6 +14,9 @@ import { User } from 'src/auth/api/decorators/auth-user.decorator';
 import { AuthUser } from 'src/auth/domain/auth-user';
 import { UpdateNameRequest } from './requests/update-name-request';
 import { UpdatePreferencesRequest } from './requests/update-preferences-request';
+import { AddClassRequest } from './requests/add-class-request';
+import { UpdateXpRequest } from './requests/update-xp-request';
+import { UpdateHpRequest } from './requests/update-hp-request';
 
 @Controller('characters')
 export class CharacterController {
@@ -38,6 +41,7 @@ export class CharacterController {
   ) {
     const character =
       await this.characterService.findCharacterById(characterId);
+
     return res.status(HttpStatus.OK).json(character);
   }
 
@@ -63,6 +67,45 @@ export class CharacterController {
     @Res() res: Response,
   ) {
     const character = await this.characterService.updateCharacterPreferences(
+      characterId,
+      request,
+    );
+    return res.status(HttpStatus.OK).json(character);
+  }
+
+  @Patch(':characterId/add-class')
+  async addCharacterClass(
+    @Param('characterId') characterId: string,
+    @Body() { className }: AddClassRequest,
+    @Res() res: Response,
+  ) {
+    const character = await this.characterService.addCharacterClass(
+      characterId,
+      className,
+    );
+    return res.status(HttpStatus.OK).json(character);
+  }
+
+  @Patch(':characterId/xp')
+  async updateCharacterXp(
+    @Param('characterId') characterId: string,
+    @Body() { xp }: UpdateXpRequest,
+    @Res() res: Response,
+  ) {
+    const character = await this.characterService.updateCharacterXp(
+      characterId,
+      xp,
+    );
+    return res.status(HttpStatus.OK).json(character);
+  }
+
+  @Patch(':characterId/hp')
+  async updateCharacterHp(
+    @Param('characterId') characterId: string,
+    @Body() request: UpdateHpRequest,
+    @Res() res: Response,
+  ) {
+    const character = await this.characterService.updateCharacterHp(
       characterId,
       request,
     );

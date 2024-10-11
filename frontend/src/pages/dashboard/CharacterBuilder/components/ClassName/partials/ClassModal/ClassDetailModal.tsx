@@ -2,10 +2,10 @@ import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/Clas
 import { Dialog as HeadlessDialog, Transition } from "@headlessui/react";
 import { Fragment } from "react/jsx-runtime";
 import { CharacterClass } from "~dtos/constants/classes/character-class";
-import ClassModalHeader from "./ClassModalHeader";
+import ModalHeader from "@/components/Modal/ModalHeader";
 import ClassModalDescription from "./ClassModalDescription";
 import ClassModalFeaturesList from "./ClassModalFeaturesList";
-import ClassModalButtons from "./ClassModalButtons";
+import ModalButtons from "@/components/Modal/ModalButtons";
 import CharacterClassText from "@/locales/interfaces/Character/CharacterClassText";
 
 interface Props {
@@ -15,6 +15,7 @@ interface Props {
   readonly text: ClassModalText;
   readonly classNames: CharacterClassText;
   readonly setSelectedClass: (val: CharacterClass | undefined) => void;
+  readonly onChooseClass: () => void;
   readonly lang: string;
 }
 
@@ -25,8 +26,9 @@ function ClassDetailModal({
   text,
   classNames,
   setSelectedClass,
+  onChooseClass,
   lang,
-}: Readonly<Props>) {
+}: Props) {
   const onModalClose = () => {
     setShowChooseClassModal(false);
     setSelectedClass(undefined);
@@ -62,11 +64,7 @@ function ClassDetailModal({
               leaveTo="opacity-0 scale-95"
             >
               <HeadlessDialog.Panel className="relative mx-auto w-[95%] transition-transform sm:w-[500px] lg:w-[500px]">
-                <ClassModalHeader
-                  title={text.title}
-                  setSelectedClass={setSelectedClass}
-                  setShowChooseClassModal={setShowChooseClassModal}
-                />
+                <ModalHeader title={text.title} onClose={onModalClose} />
                 <div className=" max-h-[550px] overflow-y-auto left-0 bg-white p-5">
                   <div>
                     <ClassModalDescription
@@ -82,7 +80,14 @@ function ClassDetailModal({
                     />
                   </div>
                 </div>
-                <ClassModalButtons onClose={onModalClose} text={text.buttons} />
+                <ModalButtons
+                  onClose={onModalClose}
+                  onConfirm={() => {
+                    onChooseClass();
+                    onModalClose();
+                  }}
+                  text={text.buttons}
+                />
               </HeadlessDialog.Panel>
             </Transition.Child>
           </div>

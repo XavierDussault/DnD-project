@@ -7,32 +7,46 @@ import ClassList from "./ClassList";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
-import ClassDetailModal from "./partials/ClassDetailModal";
+import ClassDetailModal from "./partials/ClassModal/ClassDetailModal";
 import CharacterClassText from "@/locales/interfaces/Character/CharacterClassText";
+import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
 
-function ClassSelectionPage() {
+interface Props {
+  readonly characterId?: string;
+}
+
+function ClassSelection({ characterId = "" }: Props) {
   const { t, i18n } = useTranslation("characterBuilder", {
     keyPrefix: "className",
   });
-  const MODAL_TEXT: ClassModalText = t("modal", { returnObjects: true });
+  const MODAL_TEXT: ClassModalText = t("classModal", { returnObjects: true });
   const CLASSNAMES: CharacterClassText = t("classNames", {
     returnObjects: true,
   });
+
+  const { addClass } = useCharacter(characterId);
+
   const [selectedClass, setSelectedClass] = useState<CharacterClass>();
   const [showChooseClassModal, setShowChooseClassModal] = useState(false);
   const actualClasses = CLASSES.filter(
-    (characterClass) => characterClass.edition === 2024
+    (characterClass) => characterClass.edition === 2024,
   );
   const legacyClasses = CLASSES.filter(
-    (characterClass) => characterClass.edition === 2014
+    (characterClass) => characterClass.edition === 2014,
   );
   const otherSourcesClasses = CLASSES.filter(
-    (characterClass) => characterClass.source !== Source.PLAYER_HANDBOOK
+    (characterClass) => characterClass.source !== Source.PLAYER_HANDBOOK,
   );
 
   useEffect(() => {
     setShowChooseClassModal(selectedClass !== undefined);
   }, [selectedClass]);
+
+  function onChooseClass() {
+    if (selectedClass) {
+      addClass({ className: selectedClass?.type });
+    }
+  }
 
   return (
     <>
@@ -40,21 +54,21 @@ function ClassSelectionPage() {
       {actualClasses.length > 0 && (
         <ClassList
           classList={actualClasses}
-          title="Core Rules"
+          title={t("coreRules")}
           setSelectedClass={setSelectedClass}
         ></ClassList>
       )}
       {legacyClasses.length > 0 && (
         <ClassList
           classList={legacyClasses}
-          title="Legacy (includes 2014 rules)"
+          title={t("legacy")}
           setSelectedClass={setSelectedClass}
         ></ClassList>
       )}
       {otherSourcesClasses.length > 0 && (
         <ClassList
           classList={otherSourcesClasses}
-          title="Critical Role"
+          title={t("Other Sources")}
           setSelectedClass={setSelectedClass}
         ></ClassList>
       )}
@@ -65,9 +79,10 @@ function ClassSelectionPage() {
         classNames={CLASSNAMES}
         showChooseClassModal={showChooseClassModal}
         setSelectedClass={setSelectedClass}
+        onChooseClass={() => onChooseClass()}
         lang={i18n.language}
       ></ClassDetailModal>
     </>
   );
 }
-export default ClassSelectionPage;
+export default ClassSelection;

@@ -1,10 +1,23 @@
 import BuilderClassNameText from "@/locales/interfaces/CharacterBuilder/ClassName/BuilderClassNameText";
 import { ClassModalTextEn } from "./ClassModalTextEn";
 import { CharacterClassTextEn } from "../../Character/CharacterClassTextEn";
+import { ManageXpModalTextEn } from "./ManageXpModalTextEn";
+import { ManageHpModalTextEn } from "./ManageHpModalTextEn";
 
 export const BuilderClassNameTextEn: BuilderClassNameText = {
   title: "Choose a Class",
-  modal: ClassModalTextEn,
+  coreRules: "Core Rules",
+  legacy: "Legacy (includes 2014 rules)",
+  otherSource: "Other Source",
+  characterLevel: "Character Level",
+  manageXp: "Manage XP",
+  milestoneAdvancement: "Milestone Advancement",
+  maxHitPoints: "Max Hit Points",
+  hitDice: "Hit Dice",
+  manageHp: "Manage HP",
+  classModal: ClassModalTextEn,
+  xpModal: ManageXpModalTextEn,
+  hpModal: ManageHpModalTextEn,
   classNames: CharacterClassTextEn,
   explanations: [
     {

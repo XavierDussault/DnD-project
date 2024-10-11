@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { Character } from 'src/character/domain/character';
-import { Character as CharacterModel } from '@prisma/client';
+import { Character as CharacterModel, ClassLevel } from '@prisma/client';
 import { CharacterRepository } from 'src/character/domain/character-repository';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { AdvancementType } from '~dtos/enums/advancement-type';
@@ -20,15 +20,19 @@ export class MongoCharacterRepository implements CharacterRepository {
         update: {
           name: character.name,
           preferences: character.preferences,
+          classes: character.classes,
+          xp: character.xp,
+          healthPoints: character.healthPoints,
         },
         create: {
           id: character.id,
           name: character.name,
           xp: character.xp,
-          classNames: character.classNames,
+          classes: character.classes,
           species: character.species,
           accountId: character.accountId,
           preferences: character.preferences,
+          healthPoints: character.healthPoints,
         },
       });
       return this.mapToCharacter(savedValue);
@@ -59,14 +63,16 @@ export class MongoCharacterRepository implements CharacterRepository {
     return this.mapToCharacter(character);
   }
 
-  mapToCharacter(character: CharacterModel): Character {
+  private mapToCharacter(character: CharacterModel): Character {
     return {
       ...character,
-      classNames: character.classNames.map(
-        (className) => ClassName[className.toUpperCase()],
-      ),
+      classes: character.classes.map((classLevel) => ({
+        name: ClassName[classLevel.name.toUpperCase()],
+        level: classLevel.level,
+      })),
       preferences: {
-        advancementType: AdvancementType[character.preferences.advancementType],
+        advancementType:
+          AdvancementType[character.preferences.advancementType.toUpperCase()],
         hitPointType:
           HitPointsManagement[character.preferences.hitPointType.toUpperCase()],
         encumbranceType:

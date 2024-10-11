@@ -1,0 +1,97 @@
+import { InputField } from "@/components/Base/Form/InputField";
+import { useFormContext } from "@/hooks/useFormContext";
+import ManageHpModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ManageHpModalText";
+import { getFixedHp } from "@/pages/dashboard/Characters/utils/utils";
+import { Character } from "~dtos/dto/character-dto";
+import { HitPointsManagement } from "~dtos/enums/hit-points-management";
+
+interface Props {
+  readonly text: ManageHpModalText["form"];
+  readonly character?: Character;
+  readonly onValueChanged: (character: Character) => void;
+}
+
+function HpModalForm({ text, character = undefined, onValueChanged }: Props) {
+  const { getValues, setValue } = useFormContext<Character>();
+  const characterValues = getValues();
+  return (
+    <div className="mx-auto mb-5 mt-0 flex">
+      <div className="w-1/3 px-[5px] py-0 pl-0">
+        {character?.preferences.hitPointType === HitPointsManagement.FIXED ? (
+          <div>
+            <div className=" mb-2 text-center font-bold leading-normal">
+              {text.fixedHp}
+            </div>
+            <div className="text-center text-[20px] leading-10">
+              {getFixedHp(character)}
+            </div>
+          </div>
+        ) : (
+          <div className="m-0">
+            <InputField
+              name="healthPoints.rolledHp"
+              label={text.rolledHp}
+              type="number"
+              onBlur={(e) => {
+                const { value } = e.currentTarget;
+                const numericValue = value.length
+                  ? parseInt(value, 10)
+                  : undefined;
+                setValue(
+                  "healthPoints.rolledHp",
+                  numericValue && numericValue > 0 ? numericValue : 1,
+                );
+                onValueChanged(characterValues);
+              }}
+            />
+          </div>
+        )}
+      </div>
+
+      <div className="w-1/3 px-[5px] py-0 pl-0">
+        <div className="m-0">
+          <InputField
+            name="healthPoints.hpModifier"
+            label={text.hpModifier}
+            type="number"
+            onBlur={(e) => {
+              const { value } = e.currentTarget;
+              const numericValue = value.length
+                ? parseInt(value, 10)
+                : undefined;
+              setValue(
+                "healthPoints.hpModifier",
+                numericValue !== 0 ? numericValue : undefined,
+              );
+              onValueChanged(characterValues);
+            }}
+          />
+        </div>
+      </div>
+      <div className="w-1/3 px-[5px] py-0 pl-0">
+        <div className="m-0">
+          <InputField
+            name="healthPoints.overrideHp"
+            label={text.overrideHp}
+            type="number"
+            onBlur={(e) => {
+              const { value } = e.currentTarget;
+              const numericValue = value.length
+                ? parseInt(value, 10)
+                : undefined;
+              const fieldValue =
+                numericValue && numericValue > 0 ? numericValue : 1;
+              setValue(
+                "healthPoints.overrideHp",
+                numericValue ? fieldValue : numericValue,
+              );
+
+              onValueChanged(characterValues);
+            }}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+export default HpModalForm;

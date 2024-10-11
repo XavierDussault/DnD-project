@@ -8,9 +8,10 @@ export interface Character {
   name?: string;
   accountId: string;
   xp: number;
-  classNames: ClassName[];
+  classes: ClassLevel[];
   species?: string; //enum
   preferences: PreferencesOptions;
+  healthPoints: HeathPoints;
 }
 
 export interface PreferencesOptions {
@@ -18,4 +19,15 @@ export interface PreferencesOptions {
   hitPointType: HitPointsManagement;
   encumbranceType: EncumbraceType;
   coinWeight: boolean;
+}
+
+export interface ClassLevel {
+  name: ClassName;
+  level: number;
+}
+
+export interface HeathPoints {
+  rolledHp: number;
+  hpModifier?: number;
+  overrideHp?: number;
 }

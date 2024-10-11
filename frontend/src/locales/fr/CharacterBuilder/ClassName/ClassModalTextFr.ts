@@ -13,6 +13,6 @@ export const ClassModalTextFr: ClassModalText = {
   features: { level: "Niveau", feats: CharacterFeatureTextFr },
   buttons: {
     cancelButton: "Annuler",
-    confirmButton: "Ajouter la classes",
+    confirmButton: "Ajouter la classe",
   },
 };

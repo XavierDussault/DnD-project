@@ -1,0 +1,109 @@
+import { useState } from "react";
+import clsx from "clsx";
+import { SelectField } from "@/components/SelectField";
+import ManageXpModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ManageXpModalText";
+import { FormInput } from "@/components/Base/Form";
+import { useFormContext } from "@/hooks/useFormContext";
+import { xpTable } from "~dtos/constants/xp-table";
+
+interface Props {
+  readonly text: ManageXpModalText["form"];
+  readonly currentXp: number;
+  readonly setNewXpTotal: (value: number) => void;
+}
+
+function XPModalForm({ text, currentXp, setNewXpTotal }: Props) {
+  const levelOptions = Array.from({ length: 20 }, (_, i) => {
+    const value = i + 1;
+    return { value: value.toString(), text: value.toString() };
+  });
+  const tabNames: (keyof ManageXpModalText["form"]["tabs"])[] = Object.keys(
+    text.tabs,
+  ) as (keyof ManageXpModalText["form"]["tabs"])[];
+
+  const [selectedTab, setSelectedTab] = useState(tabNames[0]);
+
+  const { setValue } = useFormContext();
+
+  return (
+    <div className="mx-auto my-0 flex max-w-[350px] flex-wrap">
+      <div className="mb-2.5 flex w-1/2 items-center">
+        <div className="font-roboto-condensed text-sm font-bold">
+          <SelectField
+            label={text.setLevel}
+            id="setLevel"
+            options={levelOptions}
+            placeHolder={{ value: "", label: "--" }}
+            onChange={(e) => {
+              const value = e.currentTarget.value;
+
+              setValue("setLevel", value);
+              setValue("setXp", "");
+              setValue("changeXp", "");
+              setNewXpTotal(xpTable[parseInt(value) - 1] ?? 1);
+            }}
+          />
+        </div>
+      </div>
+      <div className="mb-2.5 flex w-1/2 items-center justify-end">
+        <div className="font-roboto-condensed text-sm font-bold">
+          <FormInput
+            name="setXP"
+            type="number"
+            onChange={(e) => {
+              const value = e.currentTarget.value;
+              const numericValue = parseInt(value);
+
+              setValue("setLevel", "--");
+              setValue("setXP", value);
+              setValue("changeXp", "");
+              setNewXpTotal(numericValue > 0 ? numericValue : 0);
+            }}
+          />
+        </div>
+      </div>
+      <div className="mt-[15px] w-full">
+        <div className=" mb-[15px] flex ">
+          {tabNames.map((tab) => (
+            <div
+              key={tab}
+              className={clsx(
+                [
+                  "border-b-2 text-[#aab0b7] border-b-transparent cursor-pointer font-roboto-condensed text-xs mr-5 py-[3px] px-0 uppercase whitespace-nowrap  xp-manager-change-type-active",
+                  "text-black [&.active]:border-b-[#96bf6b]",
+                ],
+                { active: tab === selectedTab },
+              )}
+              onClick={() => setSelectedTab(tab)}
+            >
+              {text.tabs[tab]}
+            </div>
+          ))}
+        </div>
+        <div>
+          <FormInput
+            name={"changeXp"}
+            type="number"
+            placeholder={text.xpPlaceholder}
+            min={0}
+            onChange={(e) => {
+              const value = e.currentTarget.value;
+              const numericValue = parseInt(value);
+              setValue("setLevel", "--");
+              setValue("setXP", "");
+              setValue("changeXp", value);
+              setNewXpTotal(
+                selectedTab === "addXp"
+                  ? currentXp + numericValue
+                  : currentXp - numericValue > 0
+                  ? currentXp - numericValue
+                  : 0,
+              );
+            }}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+export default XPModalForm;

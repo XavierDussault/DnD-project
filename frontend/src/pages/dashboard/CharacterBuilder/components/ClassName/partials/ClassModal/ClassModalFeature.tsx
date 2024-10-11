@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Feature } from "~dtos/constants/classes/character-class";
-import Paragraph from "../../Paragraph";
+import Paragraph from "../../../Paragraph";
 import clsx from "clsx";
 
 interface Props {

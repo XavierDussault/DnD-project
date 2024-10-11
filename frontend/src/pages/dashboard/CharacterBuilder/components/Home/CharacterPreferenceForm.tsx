@@ -8,40 +8,28 @@ import {
 } from "./utils/constants";
 import { FormSwitch } from "@/components/Base/Form";
 import { useFormContext } from "react-hook-form";
-import { Character } from "~dtos/dto/character-dto";
+import { CharacterUpdatable } from "~dtos/dto/character-dto";
 import { useEffect, useState } from "react";
-import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
-import { useLocation } from "react-router-dom";
 
 function CharacterPreferenceForm() {
   const { t, i18n } = useTranslation("characterBuilder");
 
   const PAGE_TEXT: BuilderHomeText = t("home", { returnObjects: true });
-  const { updatePreferences } = useCharacter();
-  const { getValues, control } = useFormContext<Character>();
+  const { getValues, control } = useFormContext<CharacterUpdatable>();
+
   const characterPreferences = getValues().preferences;
 
-  const [selectedAdvancement, setSelectedAdvancement] = useState<string>(
-    characterPreferences.advancementType
-  );
-  const [selectedHitPoints, setSelectedHitPoints] = useState<string>(
-    characterPreferences.hitPointType
-  );
+  const [selectedAdvancement, setSelectedAdvancement] = useState<string>();
+  const [selectedHitPoints, setSelectedHitPoints] = useState<string>();
+  const [selectedEncumbrance, setSelectedEncumbrance] = useState<string>();
+  const [checkedCoinWeight, setCheckedCoinWeight] = useState<boolean>();
 
-  const [selectedEncumbrance, setSelectedEncumbrance] = useState<string>(
-    characterPreferences.encumbranceType
-  );
-
-  const [checkedCoinWeight, setCheckedCoinWeight] = useState<boolean>(
-    characterPreferences.coinWeight
-  );
-
-  /* updatePreferences({
-    advancementType: selectedAdvancement,
-    hitPointType: selectedHitPoints,
-    encumbranceType: selectedEncumbrance,
-    coinWeight: checkedCoinWeight,
-  }); */
+  useEffect(() => {
+    setSelectedAdvancement(characterPreferences.advancementType);
+    setSelectedHitPoints(characterPreferences.hitPointType);
+    setSelectedEncumbrance(characterPreferences.encumbranceType);
+    setCheckedCoinWeight(characterPreferences.coinWeight);
+  }, [characterPreferences]);
 
   return (
     <>
@@ -88,7 +76,7 @@ function CharacterPreferenceForm() {
           <FormSwitch.Input
             name="preferences.coinWeight"
             type="checkbox"
-            checked={characterPreferences.coinWeight}
+            checked={checkedCoinWeight}
             onClick={() => {
               setCheckedCoinWeight(!checkedCoinWeight);
             }}
