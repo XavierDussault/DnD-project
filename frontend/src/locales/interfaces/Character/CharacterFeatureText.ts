@@ -2,6 +2,8 @@ import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 
 export default interface CharacterFeatureText {
   // General Features
+  [ClassFeatureName.HIT_POINTS]: string;
+  [ClassFeatureName.PROFICIENCIES]: string;
   [ClassFeatureName.ABILITY_SCORE_IMPROVEMENT]: string;
   [ClassFeatureName.EXTRA_ATTACK]: string;
   [ClassFeatureName.FIGHTING_STYLE]: string;

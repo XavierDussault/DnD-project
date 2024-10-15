@@ -10,7 +10,18 @@ export const ClassModalTextFr: ClassModalText = {
     saves: "Sauvetages",
     abilities: AbilityTextFr,
   },
-  features: { level: "Niveau", feats: CharacterFeatureTextFr },
+  features: {
+    level: "Niveau",
+    feats: CharacterFeatureTextFr,
+    choices: "choix",
+    placeholder: (value: string) => `Choisir ${value}`,
+    placeholdersValues: {
+      skills: "une habileté",
+      tools: "un outil",
+      abilityScores: "un score d'aptitude",
+      fightingStyle: "un style de combat",
+    },
+  },
   buttons: {
     cancelButton: "Annuler",
     confirmButton: "Ajouter la classe",

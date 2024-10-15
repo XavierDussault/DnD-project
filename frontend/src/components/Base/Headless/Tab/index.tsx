@@ -90,7 +90,7 @@ Tab.Button = function <C extends React.ElementType = "a">({
           "border-b-2 border-transparent dark:border-transparent",
         list.variant == "link-tabs" &&
           tab.selected &&
-          "border-b-primary font-medium dark:border-b-primary",
+          "border-b-[#96bf6b] font-medium dark:border-b-[#96bf6b]",
 
         className,
       ])}

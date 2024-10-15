@@ -12,6 +12,7 @@ import {
 } from "../skills";
 import { Source } from "~dtos/enums/source";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { getAbilityScoresImprovementInformations } from "./utils/utils";
 
 export const SORCERER_2014: CharacterClass = {
   type: ClassName.SORCERER,
@@ -350,26 +351,8 @@ export const SORCERER_2014: CharacterClass = {
       },
     },
     {
-      name: ClassFeatureName.ABILITY_SCORE_IMPROVEMENT,
       levels: [4, 8, 12, 16, 19],
-      descriptionEn: {
-        paragraphs: [
-          {
-            content: [
-              "Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can’t increase an ability score above 20.",
-            ],
-          },
-        ],
-      },
-      descriptionFr: {
-        paragraphs: [
-          {
-            content: [
-              "Augmente un score d'aptitude de votre choix de 2 points, ou augmente deux scores d'aptitudes de 1 point chacun. Cette habilité ne peux augmenter un aptitude au-dessus de 20.",
-            ],
-          },
-        ],
-      },
+      ...getAbilityScoresImprovementInformations(),
     },
     {
       name: ClassFeatureName.SORCEROUS_RESTORATION,

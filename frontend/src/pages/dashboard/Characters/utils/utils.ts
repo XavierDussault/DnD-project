@@ -20,20 +20,6 @@ export function getAverageHitDieValue(hitDie: number) {
   return hitDie / 2 + 0.5;
 }
 
-export function getMaxHitPoints(character?: Character): number {
-
-  if (character?.healthPoints.overrideHp) {
-    return character?.healthPoints.overrideHp;
-  }
-  const hpModifierValue = character?.healthPoints.hpModifier ?? 0;
-
-const maxValue = (character?.preferences.hitPointType === HitPointsManagement.MANUAL
-      ? character.healthPoints.rolledHp
-      : getFixedHp(character)) + hpModifierValue
-
-  return maxValue>0 ?maxValue?1:
-}
-
 export function getFixedHp(character?: Character) {
   if (!character?.classes) {
     return 0;
@@ -65,6 +51,20 @@ export function getFixedHp(character?: Character) {
   });
 
   return firstLevelHp + firstClassBonusHp + multiClassBonusHp;
+}
+
+export function getMaxHitPoints(character?: Character): number {
+  if (character?.healthPoints.overrideHp) {
+    return character?.healthPoints.overrideHp;
+  }
+  const hpModifierValue = character?.healthPoints.hpModifier ?? 0;
+
+  const maxValue =
+    (character?.preferences.hitPointType === HitPointsManagement.MANUAL
+      ? character.healthPoints.rolledHp
+      : getFixedHp(character)) + hpModifierValue;
+
+  return maxValue > 0 ? maxValue : 1;
 }
 
 export function getTotalAverageHp(character?: Character) {

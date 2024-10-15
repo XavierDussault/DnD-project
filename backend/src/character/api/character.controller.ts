@@ -14,9 +14,11 @@ import { User } from 'src/auth/api/decorators/auth-user.decorator';
 import { AuthUser } from 'src/auth/domain/auth-user';
 import { UpdateNameRequest } from './requests/update-name-request';
 import { UpdatePreferencesRequest } from './requests/update-preferences-request';
-import { AddClassRequest } from './requests/add-class-request';
+import { ChangeClassRequest } from './requests/change-class-request';
 import { UpdateXpRequest } from './requests/update-xp-request';
 import { UpdateHpRequest } from './requests/update-hp-request';
+import { UpdateClassLevelRequest } from './requests/update-class-level-request';
+import { UpdateChoiceRequest } from './requests/update-choice-request';
 
 @Controller('characters')
 export class CharacterController {
@@ -76,12 +78,13 @@ export class CharacterController {
   @Patch(':characterId/add-class')
   async addCharacterClass(
     @Param('characterId') characterId: string,
-    @Body() { className }: AddClassRequest,
+    @Body() { className, edition }: ChangeClassRequest,
     @Res() res: Response,
   ) {
     const character = await this.characterService.addCharacterClass(
       characterId,
       className,
+      edition,
     );
     return res.status(HttpStatus.OK).json(character);
   }
@@ -106,6 +109,46 @@ export class CharacterController {
     @Res() res: Response,
   ) {
     const character = await this.characterService.updateCharacterHp(
+      characterId,
+      request,
+    );
+    return res.status(HttpStatus.OK).json(character);
+  }
+
+  @Patch(':characterId/class-level')
+  async updateCharacterClassLevel(
+    @Param('characterId') characterId: string,
+    @Body() { className, level }: UpdateClassLevelRequest,
+    @Res() res: Response,
+  ) {
+    const character = await this.characterService.updateCharacterClassLevel(
+      characterId,
+      className,
+      level,
+    );
+    return res.status(HttpStatus.OK).json(character);
+  }
+
+  @Patch(':characterId/remove-class')
+  async removeCharacterClass(
+    @Param('characterId') characterId: string,
+    @Body() { className }: ChangeClassRequest,
+    @Res() res: Response,
+  ) {
+    const character = await this.characterService.removeCharacterClass(
+      characterId,
+      className,
+    );
+    return res.status(HttpStatus.OK).json(character);
+  }
+
+  @Patch(':characterId/choice')
+  async updateCharacterChoice(
+    @Param('characterId') characterId: string,
+    @Body() request: UpdateChoiceRequest,
+    @Res() res: Response,
+  ) {
+    const character = await this.characterService.updateCharacterChoice(
       characterId,
       request,
     );

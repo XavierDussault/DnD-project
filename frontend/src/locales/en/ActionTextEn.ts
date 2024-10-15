@@ -6,4 +6,5 @@ export const ActionTextEn: ActionText = {
   save: "Save",
   edit: "Edit",
   view: "View",
+  confirm: "Confirm",
 };

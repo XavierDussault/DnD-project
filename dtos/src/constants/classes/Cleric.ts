@@ -6,6 +6,7 @@ import { WeaponCategory } from "~dtos/enums/weapons/weapon-classification";
 import { HISTORY, INSIGHT, MEDICINE, PERSUASION, RELIGION } from "../skills";
 import { Source } from "~dtos/enums/source";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { getAbilityScoresImprovementInformations } from "./utils/utils";
 
 export const CLERIC_2014: CharacterClass = {
   type: ClassName.CLERIC,
@@ -199,26 +200,8 @@ export const CLERIC_2014: CharacterClass = {
       },
     },
     {
-      name: ClassFeatureName.ABILITY_SCORE_IMPROVEMENT,
       levels: [4, 8, 12, 16, 19],
-      descriptionEn: {
-        paragraphs: [
-          {
-            content: [
-              "When you reach 4th level, and again at 8th, 12th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can’t increase an ability score above 20 using this feature.",
-            ],
-          },
-        ],
-      },
-      descriptionFr: {
-        paragraphs: [
-          {
-            content: [
-              "Augmente un score d'aptitude de votre choix de 2 points, ou augmente deux scores d'aptitudes de 1 point chacun. Cette habilité ne peux augmenter un aptitude au-dessus de 20.",
-            ],
-          },
-        ],
-      },
+      ...getAbilityScoresImprovementInformations(),
     },
     {
       name: ClassFeatureName.DESTROY_UNDEAD,

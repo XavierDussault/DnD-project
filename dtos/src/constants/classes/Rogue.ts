@@ -22,6 +22,7 @@ import {
   STEALTH,
 } from "../skills";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { getAbilityScoresImprovementInformations } from "./utils/utils";
 
 export const ROGUE_2014: CharacterClass = {
   type: ClassName.ROGUE,
@@ -82,8 +83,8 @@ export const ROGUE_2014: CharacterClass = {
         paragraphs: [
           {
             content: [
-              "Au niveau 1, choisissez deux de vos compétences, ou une de vos compétences et votre maîtrise des outils de voleur. Votre bonus de maîtrise est doublé pour tout test de capacité que vous effectuez qui utilise l'une ou l'autre des compétences choisies.",
-              "Au niveau 6, vous pouvez choisir deux autres de vos compétences (en compétences ou en outils de voleur) pour bénéficier de cet avantage.",
+              "Au niveau 1, choisissez deux de vos habiletés, ou une de vos habileté et votre maîtrise des outils de voleur. Votre bonus de maîtrise est doublé pour tout test de capacité que vous effectuez qui utilise l'une ou l'autre des habiletés choisies.",
+              "Au niveau 6, vous pouvez choisir deux autres de vos habiletés (en habileté ou en outils de voleur) pour bénéficier de cet avantage.",
             ],
           },
         ],
@@ -184,26 +185,8 @@ export const ROGUE_2014: CharacterClass = {
       },
     },
     {
-      name: ClassFeatureName.ABILITY_SCORE_IMPROVEMENT,
       levels: [4, 8, 12, 16, 19],
-      descriptionEn: {
-        paragraphs: [
-          {
-            content: [
-              "Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can’t increase an ability score above 20.",
-            ],
-          },
-        ],
-      },
-      descriptionFr: {
-        paragraphs: [
-          {
-            content: [
-              "Augmente un score d'aptitude de votre choix de 2 points, ou augmente deux scores d'aptitudes de 1 point chacun. Cette habilité ne peux augmenter un aptitude au-dessus de 20.",
-            ],
-          },
-        ],
-      },
+      ...getAbilityScoresImprovementInformations(),
     },
     {
       name: ClassFeatureName.UNCANNY_DODGE,
@@ -265,7 +248,7 @@ export const ROGUE_2014: CharacterClass = {
         paragraphs: [
           {
             content: [
-              "Au niveau 11, vous avez affiné les compétences que vous avez choisies jusqu'à ce qu'elles s'approchent de la perfection. Chaque fois que vous effectuez un test de capacité qui vous permet d'ajouter votre bonus de maîtrise, vous pouvez traiter un jet de d20 de 9 ou moins comme un 10.",
+              "Au niveau 11, vous avez affiné les habiletés que vous avez choisies jusqu'à ce qu'elles s'approchent de la perfection. Chaque fois que vous effectuez un test de capacité qui vous permet d'ajouter votre bonus de maîtrise, vous pouvez traiter un jet de d20 de 9 ou moins comme un 10.",
             ],
           },
         ],

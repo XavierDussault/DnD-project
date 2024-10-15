@@ -15,6 +15,10 @@ import {
 } from "../skills";
 import { Source } from "~dtos/enums/source";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import {
+  getAbilityScoresImprovementInformations,
+  getFightingStyleInformations,
+} from "./utils/utils";
 
 export const RANGER_2014: CharacterClass = {
   type: ClassName.RANGER,
@@ -108,74 +112,8 @@ export const RANGER_2014: CharacterClass = {
       },
     },
     {
-      name: ClassFeatureName.FIGHTING_STYLE,
       levels: [2],
-      descriptionEn: {
-        paragraphs: [
-          {
-            content: [
-              "You adopt a particular style of fighting as your specialty. Choose one of the following options. You can’t take a Fighting Style option more than once, even if you later get to choose again.",
-            ],
-          },
-          {
-            title: "Archery",
-            content: [
-              "You gain a +2 bonus to attack rolls you make with ranged weapons.",
-            ],
-          },
-          {
-            title: "Defense",
-            content: [
-              "While you are wearing armor, you gain a +1 bonus to AC.",
-            ],
-          },
-          {
-            title: "Dueling",
-            content: [
-              "When you are wielding a melee weapon in one hand and no other weapons, you gain a +2 bonus to damage rolls with that weapon.",
-            ],
-          },
-          {
-            title: "Two-Weapon Fighting",
-            content: [
-              "When you engage in two-weapon fighting, you can add your ability modifier to the damage of the second attack.",
-            ],
-          },
-        ],
-      },
-      descriptionFr: {
-        paragraphs: [
-          {
-            content: [
-              "Vous adoptez un style de combat particulier comme spécialité. Choisissez l'une des options suivantes. Vous ne pouvez pas choisir une option de style de combat plus d’une fois, même si vous devez ensuite choisir à nouveau.",
-            ],
-          },
-          {
-            title: "Tir à l'arc",
-            content: [
-              "Vous bénéficiez d'un bonus de +2 aux jets d'attaque que vous effectuez avec des armes à distance.",
-            ],
-          },
-          {
-            title: "Défense",
-            content: [
-              "Tant que vous portez une armure, vous gagnez un bonus de +1 sur votre AC.",
-            ],
-          },
-          {
-            title: "Duel",
-            content: [
-              "Lorsque vous maniez une arme de mêlée dans une main et aucune autre arme, vous gagnez un bonus de +2 aux jets de dégâts avec cette arme.",
-            ],
-          },
-          {
-            title: "Combat à deux armes",
-            content: [
-              "Lorsque vous engagez un combat à deux armes, vous pouvez ajouter votre modificateur de capacité aux dégâts de la deuxième attaque.",
-            ],
-          },
-        ],
-      },
+      ...getFightingStyleInformations(ClassName.RANGER),
     },
     {
       name: ClassFeatureName.SPELLCASTING,
@@ -290,48 +228,8 @@ export const RANGER_2014: CharacterClass = {
       },
     },
     {
-      name: ClassFeatureName.PRIMEVAL_AWARENESS,
-      levels: [3],
-      descriptionEn: {
-        paragraphs: [
-          {
-            content: [
-              "Beginning at 3rd level, you can use your action and expend one ranger spell slot to focus your awareness on the region around you. For 1 minute per level of the spell slot you expend, you can sense whether the following types of creatures are present within 1 mile of you (or within up to 6 miles if you are in your favored terrain): aberrations, celestials, dragons, elementals, fey, fiends, and undead. This feature doesn’t reveal the creatures’ location or number.",
-            ],
-          },
-        ],
-      },
-      descriptionFr: {
-        paragraphs: [
-          {
-            content: [
-              "À partir du niveau 3, vous pouvez utiliser votre action et dépenser un emplacement de sort de rôdeur pour concentrer votre attention sur la région qui vous entoure. Pendant 1 minute par niveau d'emplacement de sort que vous dépensez, vous pouvez sentir si les types de créatures suivants sont présents. à moins de 1 mile de vous (ou jusqu'à 6 miles si vous êtes dans votre terrain préféré) : aberrations, célestes, dragons, élémentaires, fées, démons et morts-vivants. Cette fonctionnalité ne révèle pas l'emplacement ni le nombre des créatures.",
-            ],
-          },
-        ],
-      },
-    },
-    {
-      name: ClassFeatureName.ABILITY_SCORE_IMPROVEMENT,
       levels: [4, 8, 12, 16, 19],
-      descriptionEn: {
-        paragraphs: [
-          {
-            content: [
-              "Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can’t increase an ability score above 20.",
-            ],
-          },
-        ],
-      },
-      descriptionFr: {
-        paragraphs: [
-          {
-            content: [
-              "Augmente un score d'aptitude de votre choix de 2 points, ou augmente deux scores d'aptitudes de 1 point chacun. Cette habilité ne peux augmenter un aptitude au-dessus de 20.",
-            ],
-          },
-        ],
-      },
+      ...getAbilityScoresImprovementInformations(),
     },
     {
       name: ClassFeatureName.EXTRA_ATTACK,

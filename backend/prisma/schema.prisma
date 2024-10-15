@@ -24,15 +24,17 @@ model Account {
 }
 
 model Character {
-  id           String       @id @map("_id")
-  accountId    String
-  Account      Account      @relation(fields: [accountId], references: [id])
-  name         String
-  xp           Int
-  classes      ClassLevel[]
-  species      String?
-  preferences  Preferences
-  healthPoints HeathPoints
+  id            String        @id @map("_id")
+  accountId     String
+  Account       Account       @relation(fields: [accountId], references: [id])
+  name          String
+  xp            Int
+  classes       ClassLevel[]
+  species       String?
+  preferences   Preferences
+  healthPoints  HeathPoints
+  choices       Choices
+  proficiencies Proficiencies
 }
 
 type ClassLevel {
@@ -51,4 +53,23 @@ type HeathPoints {
   rolledHp   Int
   hpModifier Int?
   overrideHp Int?
+}
+
+type Choices {
+  classSelection Choice[]
+  background     Choice[]
+  species        Choice[]
+}
+
+type Choice {
+  id    String
+  value String
+}
+
+type Proficiencies {
+  armor        String[]
+  weapons      String[]
+  tools        String[]
+  skills       String[]
+  savingThrows String[]
 }

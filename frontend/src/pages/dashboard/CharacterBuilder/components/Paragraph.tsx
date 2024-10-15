@@ -12,7 +12,7 @@ function Paragraph({ paragraph }: Props) {
         <strong className="text-lg">{paragraph.title}</strong>
       )}
       {paragraph.content.map((block) => (
-        <Trans key={block.charAt(0) + block.charAt(1) + block.charAt(2)}>
+        <Trans key={block.length + block.substring(0, 10)}>
           <p className="mx-0 mb-3.5 list-disc font-roboto font-normal">
             {parse(block)}
           </p>

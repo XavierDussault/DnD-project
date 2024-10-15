@@ -16,6 +16,7 @@ import {
 } from "../skills";
 import { Source } from "~dtos/enums/source";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { getAbilityScoresImprovementInformations } from "./utils/utils";
 
 export const DRUID_2014: CharacterClass = {
   type: ClassName.DRUID,
@@ -208,7 +209,7 @@ export const DRUID_2014: CharacterClass = {
               "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px] ><th className='py-3 px-5 border border-b-slate-300'>Niveau</th><th className='py-3 px-5 border border-b-slate-300'>CR Max</th><th className='py-3 px-5 border border-b-slate-300'>Limitations</th><th className='py-3 px-5 border border-b-slate-300'>Exemple</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>2</td><td className='py-1 px-5 border border-b-slate-300'>1/4</td><td className='py-1 px-5 border border-b-slate-300'>Pas de vitesse de vol ou de nage</td><td className='py-1 px-5 border border-b-slate-300'>Loup</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>4</td><td className='py-1 px-5 border border-b-slate-300'>1/2</td><td className='py-1 px-5 border border-b-slate-300'>Pas de vitesse de vol</td><td className='py-1 px-5 border border-b-slate-300'>Crocodile</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>8</td><td className='py-1 px-5 border border-b-slate-300'>1</td><td className='py-1 px-5 border border-b-slate-300'>—</td><td className='py-1 px-5 border border-b-slate-300'>Aigle géant</td></tr></tbody></table></div>",
               "Vous pouvez rester sous forme de bête pendant un nombre d'heures égal à la moitié de votre niveau de druide (arrondi à la baisse). Vous revenez ensuite à votre forme normale, sauf si vous utilisez à nouveau cette fonctionnalité. Vous pouvez revenir à votre forme normale plus tôt en utilisant une action bonus pendant votre tour. Vous revenez automatiquement si vous tombez inconscient, tombez à 0 point de vie ou mourez.",
               "Pendant que vous êtes transformé, les règles suivantes s'appliquent :",
-              "<ul className='list-disc my-2.5 ml-5'><li>Vos statistiques de jeu sont remplacées par celles de la bête, mais vous conservez vos scores d'alignement, de personnalité et d'Intelligence, de Sagesse et de Charisme. Vous conservez également toutes vos compétences et compétences en matière de jet de sauvegarde, en plus de gagner celles de la créature. Si la créature a la même compétence que vous et que le bonus de son bloc de statistiques est supérieur au vôtre, utilisez le bonus de la créature au lieu du vôtre. Si la créature possède des actions légendaires ou de repaire, vous ne pouvez pas les utiliser.</li><li>Lorsque vous vous transformez, vous obtenez les points de vie et les dés de vie de la bête. Lorsque vous revenez à votre forme normale, vous retrouvez le nombre de points de vie que vous aviez avant votre transformation. Cependant, si vous revenez à la suite d'une chute à 0 point de vie, tout excès de dégâts sera répercuté sur votre forme normale. Par exemple, si vous subissez 10 dégâts sous forme animale et qu'il ne vous reste plus qu'un point de vie, vous revenez en arrière et subissez 9 dégâts. Tant que les dégâts excessifs ne réduisent pas votre forme normale à 0 point de vie, vous ne perdez pas connaissance.</li><li>Vous ne pouvez pas lancer de sorts et votre capacité à parler ou à entreprendre toute action nécessitant des mains est limitée aux capacités de votre forme de bête. Cependant, la transformation ne brise pas votre concentration sur un sort que vous avez déjà lancé et ne vous empêche pas d'effectuer des actions qui font partie d'un sort, comme appeler la foudre, que vous avez déjà lancé.</li><li>Vous conservez le bénéfice de toutes les fonctionnalités de votre classe, race ou autre source et pouvez les utiliser si la nouvelle forme est physiquement capable de le faire. Cependant, vous ne pouvez utiliser aucun de vos sens spéciaux, comme la vision dans le noir, à moins que votre nouvelle forme n’ait également ce sens.</li><li>Vous choisissez si votre équipement tombe au sol dans votre espace, se fond dans votre nouvelle forme ou est porté par celui-ci. L'équipement usé fonctionne normalement, mais le DM décide s'il est pratique pour la nouvelle forme de porter une pièce d'équipement, en fonction de la forme et de la taille de la créature. Votre équipement ne change pas de taille ou de forme pour correspondre à la nouvelle forme, et tout équipement que la nouvelle forme ne peut pas porter doit soit tomber au sol, soit fusionner avec lui. L'équipement qui fusionne avec le formulaire n'a aucun effet jusqu'à ce que vous quittiez le formulaire.</li></ul>",
+              "<ul className='list-disc my-2.5 ml-5'><li>Vos statistiques de jeu sont remplacées par celles de la bête, mais vous conservez vos scores d'alignement, de personnalité et d'Intelligence, de Sagesse et de Charisme. Vous conservez également toutes vos habiletés et compétences en matière de jet de sauvegarde, en plus de gagner celles de la créature. Si la créature a la même compétence que vous et que le bonus de son bloc de statistiques est supérieur au vôtre, utilisez le bonus de la créature au lieu du vôtre. Si la créature possède des actions légendaires ou de repaire, vous ne pouvez pas les utiliser.</li><li>Lorsque vous vous transformez, vous obtenez les points de vie et les dés de vie de la bête. Lorsque vous revenez à votre forme normale, vous retrouvez le nombre de points de vie que vous aviez avant votre transformation. Cependant, si vous revenez à la suite d'une chute à 0 point de vie, tout excès de dégâts sera répercuté sur votre forme normale. Par exemple, si vous subissez 10 dégâts sous forme animale et qu'il ne vous reste plus qu'un point de vie, vous revenez en arrière et subissez 9 dégâts. Tant que les dégâts excessifs ne réduisent pas votre forme normale à 0 point de vie, vous ne perdez pas connaissance.</li><li>Vous ne pouvez pas lancer de sorts et votre capacité à parler ou à entreprendre toute action nécessitant des mains est limitée aux capacités de votre forme de bête. Cependant, la transformation ne brise pas votre concentration sur un sort que vous avez déjà lancé et ne vous empêche pas d'effectuer des actions qui font partie d'un sort, comme appeler la foudre, que vous avez déjà lancé.</li><li>Vous conservez le bénéfice de toutes les fonctionnalités de votre classe, race ou autre source et pouvez les utiliser si la nouvelle forme est physiquement capable de le faire. Cependant, vous ne pouvez utiliser aucun de vos sens spéciaux, comme la vision dans le noir, à moins que votre nouvelle forme n’ait également ce sens.</li><li>Vous choisissez si votre équipement tombe au sol dans votre espace, se fond dans votre nouvelle forme ou est porté par celui-ci. L'équipement usé fonctionne normalement, mais le DM décide s'il est pratique pour la nouvelle forme de porter une pièce d'équipement, en fonction de la forme et de la taille de la créature. Votre équipement ne change pas de taille ou de forme pour correspondre à la nouvelle forme, et tout équipement que la nouvelle forme ne peut pas porter doit soit tomber au sol, soit fusionner avec lui. L'équipement qui fusionne avec le formulaire n'a aucun effet jusqu'à ce que vous quittiez le formulaire.</li></ul>",
             ],
           },
         ],
@@ -237,26 +238,8 @@ export const DRUID_2014: CharacterClass = {
       },
     },
     {
-      name: ClassFeatureName.ABILITY_SCORE_IMPROVEMENT,
       levels: [4, 8, 12, 16, 19],
-      descriptionEn: {
-        paragraphs: [
-          {
-            content: [
-              "Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can’t increase an ability score above 20.",
-            ],
-          },
-        ],
-      },
-      descriptionFr: {
-        paragraphs: [
-          {
-            content: [
-              "Augmente un score d'aptitude de votre choix de 2 points, ou augmente deux scores d'aptitudes de 1 point chacun. Cette habilité ne peux augmenter un aptitude au-dessus de 20.",
-            ],
-          },
-        ],
-      },
+      ...getAbilityScoresImprovementInformations(),
     },
     {
       name: ClassFeatureName.TIMELESS_BODY,

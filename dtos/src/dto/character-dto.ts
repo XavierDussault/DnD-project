@@ -9,6 +9,7 @@ export interface CharacterUpdatable {
   species?: string;
   preferences: PreferenceOptions;
   healthPoints: HealthPoints;
+  choices: Choices;
 }
 
 export interface Character extends CharacterUpdatable {
@@ -34,4 +35,15 @@ export interface HealthPoints {
   rolledHp: number;
   hpModifier?: number;
   overrideHp?: number;
+}
+
+export interface Choices {
+  classSelection: Choice[];
+  background: Choice[];
+  species: Choice[];
+}
+
+export interface Choice {
+  id: string;
+  value: string;
 }

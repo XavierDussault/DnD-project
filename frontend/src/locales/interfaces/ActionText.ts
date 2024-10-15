@@ -4,4 +4,5 @@ export default interface ActionText {
   save: string;
   edit: string;
   view: string;
+  confirm: string;
 }

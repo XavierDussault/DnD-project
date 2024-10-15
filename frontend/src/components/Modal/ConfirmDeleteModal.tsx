@@ -4,10 +4,11 @@ import Dialog from "@/components/Base/Headless/Dialog";
 import Lucide from "@/components/Base/Lucide";
 import Button from "@/components/Base/Button";
 import LoadingIcon from "@/components/Base/LoadingIcon";
+import Paragraph from "@/pages/dashboard/CharacterBuilder/components/Paragraph";
+import ConfirmDeleteModalText from "@/locales/interfaces/Modals/ConfirmDeleteModalText";
 
 interface ConfirmDeleteModalProps {
-  readonly title: string;
-  readonly message: string;
+  readonly text: ConfirmDeleteModalText;
   readonly deleteIsPending?: boolean;
   readonly showDeleteModal: boolean;
   readonly setConfirmDelete: (val: boolean) => void;
@@ -16,8 +17,7 @@ interface ConfirmDeleteModalProps {
 }
 
 function ConfirmDeleteModal({
-  title,
-  message,
+  text,
   deleteIsPending,
   setShowDeleteModal,
   showDeleteModal,
@@ -42,8 +42,14 @@ function ConfirmDeleteModal({
             icon="XCircle"
             className="mx-auto mt-3 h-16 w-16 text-danger"
           />
-          <div className="mt-3 text-2xl">{title ?? t("title")}</div>
-          <div className="mt-2 text-slate-500">{message ?? t("message")}</div>
+          <div className="mt-3 text-2xl">{text.title}</div>
+          <div className="mt-2 text-slate-500 text-left px-8">
+            <Paragraph
+              paragraph={{
+                content: text.message,
+              }}
+            />
+          </div>
         </div>
         <div className="px-5 pb-8 text-center">
           <Button

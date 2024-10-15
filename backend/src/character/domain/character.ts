@@ -1,7 +1,15 @@
+import { Skill } from '~dtos/constants/skills';
+import { Ability } from '~dtos/enums/ability';
 import { AdvancementType } from '~dtos/enums/advancement-type';
+import { ArmorType } from '~dtos/enums/armor-type';
 import { ClassName } from '~dtos/enums/class-name';
 import { EncumbraceType } from '~dtos/enums/encumbrance-type';
 import { HitPointsManagement } from '~dtos/enums/hit-points-management';
+import { Tool } from '~dtos/enums/tools/tool';
+import {
+  WeaponCategory,
+  WeaponGroup,
+} from '~dtos/enums/weapons/weapon-classification';
 
 export interface Character {
   id: string;
@@ -12,6 +20,8 @@ export interface Character {
   species?: string; //enum
   preferences: PreferencesOptions;
   healthPoints: HeathPoints;
+  choices: Choices;
+  proficiencies: Proficiencies;
 }
 
 export interface PreferencesOptions {
@@ -30,4 +40,23 @@ export interface HeathPoints {
   rolledHp: number;
   hpModifier?: number;
   overrideHp?: number;
+}
+
+export interface Choices {
+  classSelection: Choice[];
+  background: Choice[];
+  species: Choice[];
+}
+
+export interface Choice {
+  id: string;
+  value: string;
+}
+
+export interface Proficiencies {
+  armor: ArmorType[];
+  weapons: (WeaponCategory | WeaponGroup)[];
+  tools: Tool[];
+  skills: Skill[];
+  savingThrows: Ability[];
 }

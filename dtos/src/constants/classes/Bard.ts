@@ -11,6 +11,7 @@ import { Source } from "~dtos/enums/source";
 import { ALL_TOOLS } from "~dtos/enums/tools/tool";
 import { ToolCategory } from "~dtos/enums/tools/tool-category";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { getAbilityScoresImprovementInformations } from "./utils/utils";
 
 export const BARD_2014: CharacterClass = {
   type: ClassName.BARD,
@@ -264,34 +265,16 @@ export const BARD_2014: CharacterClass = {
         paragraphs: [
           {
             content: [
-              "Au niveau 3, choisissez deux de vos compétences maîtrisées. Votre bonus de compétence est doublé pour tout test de caractéristique utilisant l'une des compétences choisies.",
-              "Au niveau 10, vous pouvez choisir deux autres compétences pour bénéficier de cet avantage.",
+              "Au niveau 3, choisissez deux de vos habiletés maîtrisées. Votre bonus de compétence est doublé pour tout test de caractéristique utilisant l'une des habiletés choisies.",
+              "Au niveau 10, vous pouvez choisir deux autres habiletés pour bénéficier de cet avantage.",
             ],
           },
         ],
       },
     },
     {
-      name: ClassFeatureName.ABILITY_SCORE_IMPROVEMENT,
       levels: [4, 8, 12, 16, 19],
-      descriptionEn: {
-        paragraphs: [
-          {
-            content: [
-              "Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can’t increase an ability score above 20.",
-            ],
-          },
-        ],
-      },
-      descriptionFr: {
-        paragraphs: [
-          {
-            content: [
-              "Augmente un score d'aptitude de votre choix de 2 points, ou augmente deux scores d'aptitudes de 1 point chacun. Cette habilité ne peux augmenter un aptitude au-dessus de 20.",
-            ],
-          },
-        ],
-      },
+      ...getAbilityScoresImprovementInformations(),
     },
     {
       name: ClassFeatureName.FONT_OF_INSPIRATION,

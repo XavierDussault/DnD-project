@@ -8,6 +8,14 @@ import { HitPointsManagement } from '~dtos/enums/hit-points-management';
 import { EncumbraceType } from '~dtos/enums/encumbrance-type';
 import { ClassName } from '~dtos/enums/class-name';
 import { CharacterNotFoundExcption } from 'src/character/domain/exceptions/character-not-found-exception';
+import { ArmorType } from '~dtos/enums/armor-type';
+import {
+  WeaponCategory,
+  WeaponGroup,
+} from '~dtos/enums/weapons/weapon-classification';
+import { ALL_TOOLS } from '~dtos/enums/tools/tool';
+import { Ability } from '~dtos/enums/ability';
+import { SKILLS } from '~dtos/constants/skills';
 
 @Injectable()
 export class MongoCharacterRepository implements CharacterRepository {
@@ -23,6 +31,12 @@ export class MongoCharacterRepository implements CharacterRepository {
           classes: character.classes,
           xp: character.xp,
           healthPoints: character.healthPoints,
+          choices: character.choices,
+          proficiencies: {
+            ...character.proficiencies,
+            tools: character.proficiencies.tools.map((tool) => tool.name),
+            skills: character.proficiencies.skills.map((skill) => skill.name),
+          },
         },
         create: {
           id: character.id,
@@ -33,6 +47,12 @@ export class MongoCharacterRepository implements CharacterRepository {
           accountId: character.accountId,
           preferences: character.preferences,
           healthPoints: character.healthPoints,
+          choices: character.choices,
+          proficiencies: {
+            ...character.proficiencies,
+            tools: character.proficiencies.tools.map((tool) => tool.name),
+            skills: character.proficiencies.skills.map((skill) => skill.name),
+          },
         },
       });
       return this.mapToCharacter(savedValue);
@@ -78,6 +98,25 @@ export class MongoCharacterRepository implements CharacterRepository {
         encumbranceType:
           EncumbraceType[character.preferences.encumbranceType.toUpperCase()],
         coinWeight: character.preferences.coinWeight,
+      },
+      proficiencies: {
+        armor: character.proficiencies.armor.map(
+          (proficiency) => ArmorType[proficiency.toUpperCase()],
+        ),
+        weapons: character.proficiencies.weapons.map(
+          (proficiency) =>
+            WeaponGroup[proficiency.toUpperCase()] ||
+            WeaponCategory[proficiency.toUpperCase()],
+        ),
+        tools: character.proficiencies.tools.map((proficiency) =>
+          ALL_TOOLS.find((tool) => tool.name === proficiency),
+        ),
+        savingThrows: character.proficiencies.savingThrows.map(
+          (proficiency) => Ability[proficiency.toUpperCase()],
+        ),
+        skills: character.proficiencies.skills.map((proficiency) =>
+          SKILLS.find((skill) => skill.name === proficiency),
+        ),
       },
     };
   }

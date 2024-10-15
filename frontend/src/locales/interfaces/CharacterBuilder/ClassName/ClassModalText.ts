@@ -9,6 +9,17 @@ export default interface ClassModalText {
     saves: string;
     abilities: AbilityText;
   };
-  features: { level: string; feats: CharacterFeatureText };
+  features: {
+    level: string;
+    feats: CharacterFeatureText;
+    choices: string;
+    placeholder: (value: string) => string;
+    placeholdersValues: {
+      skills: string;
+      tools: string;
+      abilityScores: string;
+      fightingStyle: string;
+    };
+  };
   buttons: { cancelButton: string; confirmButton: string };
 }

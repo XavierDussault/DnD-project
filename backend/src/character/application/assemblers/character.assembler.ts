@@ -21,6 +21,7 @@ export class CharacterAssembler {
       this.mapPreferences(character.preferences),
       character.healthPoints,
       this.getHitDice(character.classes),
+      character.choices,
       character.species,
     );
   }

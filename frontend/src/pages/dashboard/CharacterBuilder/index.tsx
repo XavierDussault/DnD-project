@@ -138,7 +138,7 @@ function Main() {
               }}
             >
               <div
-                className={`fixed left-1/2  top-[245px] ml-[340px] flex cursor-pointer items-center rounded-[3px] bg-[#1c9aef] text-white opacity-40 transition-all duration-200 hover:opacity-100 ${
+                className={`fixed left-1/2  top-[245px] ml-[340px]  xl:ml-[420px] flex cursor-pointer items-center rounded-[3px] bg-[#1c9aef] text-white opacity-40 transition-all duration-200 hover:opacity-100 ${
                   nextPage ? "" : "bg-[#eaeaea] text-[#777777]"
                 }`}
               >

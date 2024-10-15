@@ -1,8 +1,3 @@
 export default interface ModalsText {
-  confirmDelete: {
-    title: string;
-    message: string;
-    delete: string;
-    cancel: string;
-  };
+  confirmDelete: { delete: string; cancel: string };
 }

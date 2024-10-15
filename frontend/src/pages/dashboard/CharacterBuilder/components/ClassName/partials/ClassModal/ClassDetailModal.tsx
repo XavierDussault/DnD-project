@@ -4,7 +4,7 @@ import { Fragment } from "react/jsx-runtime";
 import { CharacterClass } from "~dtos/constants/classes/character-class";
 import ModalHeader from "@/components/Modal/ModalHeader";
 import ClassModalDescription from "./ClassModalDescription";
-import ClassModalFeaturesList from "./ClassModalFeaturesList";
+import ClassFeaturesList from "../../ClassFeaturesList";
 import ModalButtons from "@/components/Modal/ModalButtons";
 import CharacterClassText from "@/locales/interfaces/Character/CharacterClassText";
 
@@ -73,7 +73,7 @@ function ClassDetailModal({
                       characterClass={characterClass}
                       lang={lang}
                     />
-                    <ClassModalFeaturesList
+                    <ClassFeaturesList
                       classFeatures={characterClass?.features}
                       lang={lang}
                       featuresText={text.features}

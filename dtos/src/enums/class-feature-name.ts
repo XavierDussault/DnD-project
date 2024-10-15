@@ -1,5 +1,7 @@
 export enum ClassFeatureName {
   // General Features
+  HIT_POINTS = "Hit Points",
+  PROFICIENCIES = "Proficiencies",
   ABILITY_SCORE_IMPROVEMENT = "Ability Score Improvement",
   EXTRA_ATTACK = "Extra Attack",
   FIGHTING_STYLE = "Fighting Style",

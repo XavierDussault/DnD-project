@@ -13,6 +13,10 @@ import {
 } from "../skills";
 import { Source } from "~dtos/enums/source";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import {
+  getAbilityScoresImprovementInformations,
+  getFightingStyleInformations,
+} from "./utils/utils";
 
 export const PALADIN_2014: CharacterClass = {
   type: ClassName.PALADIN,
@@ -94,74 +98,8 @@ export const PALADIN_2014: CharacterClass = {
       },
     },
     {
-      name: ClassFeatureName.FIGHTING_STYLE,
       levels: [2],
-      descriptionEn: {
-        paragraphs: [
-          {
-            content: [
-              "You adopt a particular style of fighting as your specialty. Choose one of the following options. You can’t take a Fighting Style option more than once, even if you later get to choose again.",
-            ],
-          },
-          {
-            title: "Defense",
-            content: [
-              "While you are wearing armor, you gain a +1 bonus to AC.",
-            ],
-          },
-          {
-            title: "Dueling",
-            content: [
-              "When you are wielding a melee weapon in one hand and no other weapons, you gain a +2 bonus to damage rolls with that weapon.",
-            ],
-          },
-          {
-            title: "Great Weapon Fighting",
-            content: [
-              "When you roll a 1 or 2 on a damage die for an attack you make with a melee weapon that you are wielding with two hands, you can reroll the die and must use the new roll, even if the new roll is a 1 or a 2. The weapon must have the two-handed or versatile property for you to gain this benefit.",
-            ],
-          },
-          {
-            title: "Protection",
-            content: [
-              "When a creature you can see attacks a target other than you that is within 5 feet of you, you can use your reaction to impose disadvantage on the attack roll. You must be wielding a shield.",
-            ],
-          },
-        ],
-      },
-      descriptionFr: {
-        paragraphs: [
-          {
-            content: [
-              "Vous adoptez un style de combat particulier comme spécialité. Choisissez l'une des options suivantes. Vous ne pouvez pas choisir une option de style de combat plus d’une fois, même si vous devez ensuite choisir à nouveau.",
-            ],
-          },
-          {
-            title: "Défense",
-            content: [
-              "Tant que vous portez une armure, vous gagnez un bonus de +1 sur votre AC.",
-            ],
-          },
-          {
-            title: "Duel",
-            content: [
-              "Lorsque vous maniez une arme de mêlée dans une main et aucune autre arme, vous gagnez un bonus de +2 aux jets de dégâts avec cette arme.",
-            ],
-          },
-          {
-            title: "Combat à grande armes",
-            content: [
-              "Lorsque vous obtenez un 1 ou un 2 sur un dé de dégât pour une attaque que vous effectuez avec une arme de mêlée que vous maniez à deux mains, vous pouvez relancer le dé et devez utiliser le nouveau jet, même si le nouveau jet est un 1 ou un 2. L'arme doit avoir la propriété à deux mains ou polyvalente pour que vous puissiez bénéficier de cet avantage.",
-            ],
-          },
-          {
-            title: "Protection",
-            content: [
-              "Lorsqu'une créature que vous pouvez voir attaque une cible autre que vous qui se trouve à moins de 5 pieds de vous, vous pouvez utiliser votre réaction pour imposer un désavantage au jet d'attaque. Vous devez porter un bouclier.",
-            ],
-          },
-        ],
-      },
+      ...getFightingStyleInformations(ClassName.PALADIN),
     },
     {
       name: ClassFeatureName.SPELLCASTING,
@@ -332,26 +270,8 @@ export const PALADIN_2014: CharacterClass = {
       },
     },
     {
-      name: ClassFeatureName.ABILITY_SCORE_IMPROVEMENT,
       levels: [4, 8, 12, 16, 19],
-      descriptionEn: {
-        paragraphs: [
-          {
-            content: [
-              "Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can’t increase an ability score above 20.",
-            ],
-          },
-        ],
-      },
-      descriptionFr: {
-        paragraphs: [
-          {
-            content: [
-              "Augmente un score d'aptitude de votre choix de 2 points, ou augmente deux scores d'aptitudes de 1 point chacun. Cette habilité ne peux augmenter un aptitude au-dessus de 20.",
-            ],
-          },
-        ],
-      },
+      ...getAbilityScoresImprovementInformations(),
     },
     {
       name: ClassFeatureName.EXTRA_ATTACK,

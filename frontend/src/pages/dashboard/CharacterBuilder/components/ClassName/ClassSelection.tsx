@@ -10,6 +10,7 @@ import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/Clas
 import ClassDetailModal from "./partials/ClassModal/ClassDetailModal";
 import CharacterClassText from "@/locales/interfaces/Character/CharacterClassText";
 import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
+import Loading from "@/components/Loading";
 
 interface Props {
   readonly characterId?: string;
@@ -24,7 +25,7 @@ function ClassSelection({ characterId = "" }: Props) {
     returnObjects: true,
   });
 
-  const { addClass } = useCharacter(characterId);
+  const { addClass, isPending } = useCharacter(characterId);
 
   const [selectedClass, setSelectedClass] = useState<CharacterClass>();
   const [showChooseClassModal, setShowChooseClassModal] = useState(false);
@@ -44,8 +45,15 @@ function ClassSelection({ characterId = "" }: Props) {
 
   function onChooseClass() {
     if (selectedClass) {
-      addClass({ className: selectedClass?.type });
+      addClass({
+        className: selectedClass?.type,
+        edition: selectedClass.edition,
+      });
     }
+  }
+
+  if (isPending) {
+    return <Loading />;
   }
 
   return (

@@ -3,6 +3,8 @@ import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 
 export const CharacterFeatureTextEn: CharacterFeatureText = {
   // General Features
+  [ClassFeatureName.HIT_POINTS]: ClassFeatureName.HIT_POINTS,
+  [ClassFeatureName.PROFICIENCIES]: ClassFeatureName.PROFICIENCIES,
   [ClassFeatureName.ABILITY_SCORE_IMPROVEMENT]:
     ClassFeatureName.ABILITY_SCORE_IMPROVEMENT,
   [ClassFeatureName.EXTRA_ATTACK]: ClassFeatureName.EXTRA_ATTACK,

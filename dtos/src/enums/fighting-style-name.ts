@@ -1,0 +1,15 @@
+export enum FightingStyleName {
+  ARCHERY = "Archery",
+  BLESSED_WARRIOR = "Blessed Warrior",
+  BLIND_FIGHTING = "Blind Fighting",
+  DEFENSE = "Defense",
+  DRUIDIC_WARRIOR = "Druidic Warrior",
+  DUELING = "Dueling",
+  GREAT_WEAPON_FIGHTING = "Great Weapon Fighting",
+  INTERCEPTION = "Interception",
+  PROTECTION = "Protection",
+  SUPERIOR_TECHNIQUE = "Superior Technique",
+  THROWN_WEAPON_FIGHTING = "Thrown Weapon Fighting",
+  TWO_WEAPON_FIGHTING = "Two-Weapon Fighting",
+  UNARMED_FIGHTING = "Unarmed Fighting",
+}

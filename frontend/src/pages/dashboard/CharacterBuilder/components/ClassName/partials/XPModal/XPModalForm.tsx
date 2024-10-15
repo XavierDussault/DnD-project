@@ -35,7 +35,7 @@ function XPModalForm({ text, currentXp, setNewXpTotal }: Props) {
             options={levelOptions}
             placeHolder={{ value: "", label: "--" }}
             onChange={(e) => {
-              const value = e.currentTarget.value;
+              const { value } = e.currentTarget;
 
               setValue("setLevel", value);
               setValue("setXp", "");
@@ -51,7 +51,7 @@ function XPModalForm({ text, currentXp, setNewXpTotal }: Props) {
             name="setXP"
             type="number"
             onChange={(e) => {
-              const value = e.currentTarget.value;
+              const { value } = e.currentTarget;
               const numericValue = parseInt(value);
 
               setValue("setLevel", "--");
@@ -87,7 +87,7 @@ function XPModalForm({ text, currentXp, setNewXpTotal }: Props) {
             placeholder={text.xpPlaceholder}
             min={0}
             onChange={(e) => {
-              const value = e.currentTarget.value;
+              const { value } = e.currentTarget;
               const numericValue = parseInt(value);
               setValue("setLevel", "--");
               setValue("setXP", "");

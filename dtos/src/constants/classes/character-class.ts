@@ -31,11 +31,20 @@ interface Class {
   features: ClassFeature[];
 }
 
+export interface ChoiceGroup {
+  section: string;
+  type: string;
+  isInfinite: boolean;
+  options: { value: string; text: string }[];
+  updgrades: { level: number; times: number };
+}
+
 export interface ClassFeature {
   name: ClassFeatureName;
   descriptionFr?: ExplanationSectionText;
   descriptionEn?: ExplanationSectionText;
   levels: number[];
+  choices?: ChoiceGroup[];
 }
 
 export interface Feature {
@@ -43,6 +52,7 @@ export interface Feature {
   descriptionFr?: ExplanationSectionText;
   descriptionEn?: ExplanationSectionText;
   level: number;
+  choices?: ChoiceGroup[];
 }
 
 export interface CharacterClass extends Class {

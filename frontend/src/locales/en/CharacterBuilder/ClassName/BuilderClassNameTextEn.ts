@@ -3,6 +3,11 @@ import { ClassModalTextEn } from "./ClassModalTextEn";
 import { CharacterClassTextEn } from "../../Character/CharacterClassTextEn";
 import { ManageXpModalTextEn } from "./ManageXpModalTextEn";
 import { ManageHpModalTextEn } from "./ManageHpModalTextEn";
+import { SkillsTextEn } from "../../Character/SkillsTextEn";
+import { AbilityTextEn } from "../../Character/AbilityTextEn";
+import { ToolsTextEn } from "../../Character/ToolsTextEn";
+import { WeaponsTextEn } from "../../Character/WeaponsTextEn";
+import { ArmorTextEn } from "../../Character/ArmorTextEn";
 
 export const BuilderClassNameTextEn: BuilderClassNameText = {
   title: "Choose a Class",
@@ -15,9 +20,27 @@ export const BuilderClassNameTextEn: BuilderClassNameText = {
   maxHitPoints: "Max Hit Points",
   hitDice: "Hit Dice",
   manageHp: "Manage HP",
+  tabs: { classFeatures: "Class Features", spells: "Spells" },
+  level: "Level",
+  availableLater: "Available at Higher Levels",
+  proficiencies: {
+    armor: ArmorTextEn,
+    weapons: WeaponsTextEn,
+    tools: ToolsTextEn,
+    ability: AbilityTextEn,
+    skills: SkillsTextEn,
+  },
   classModal: ClassModalTextEn,
   xpModal: ManageXpModalTextEn,
   hpModal: ManageHpModalTextEn,
+  removeClassModal: {
+    title: "Remove Class",
+    message: [
+      "Are you sure you want to remove all your levels in this class?",
+      "Your hit points will be reduced by the fixed amount and class feature choices you have made for the higher levels will be lost.",
+      "Your XP total will be decreased to match your new level.",
+    ],
+  },
   classNames: CharacterClassTextEn,
   explanations: [
     {

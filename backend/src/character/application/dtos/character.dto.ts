@@ -1,3 +1,4 @@
+import { Choices } from 'src/character/domain/character';
 import {
   Character,
   PreferenceOptions,
@@ -15,6 +16,7 @@ export class CharacterDto implements Character {
     public preferences: PreferenceOptions,
     public healthPoints: HealthPoints,
     public hitDice: string[],
+    public choices: Choices,
     public species?: string,
   ) {}
 }

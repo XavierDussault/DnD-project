@@ -1,0 +1,82 @@
+import { ALL_FIGHTING_STYLES } from "~dtos/constants/fighting-style";
+import { Ability } from "~dtos/enums/ability";
+import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { ClassName } from "~dtos/enums/class-name";
+
+const getAbilityOptions: { value: string; text: string }[] = Object.values(
+  Ability
+).map((ability) => ({ value: ability, text: ability }));
+
+export function getAbilityScoresImprovementInformations() {
+  return {
+    name: ClassFeatureName.ABILITY_SCORE_IMPROVEMENT,
+    descriptionEn: {
+      paragraphs: [
+        {
+          content: [
+            "Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can’t increase an ability score above 20.",
+          ],
+        },
+      ],
+    },
+    descriptionFr: {
+      paragraphs: [
+        {
+          content: [
+            "Augmente un score d'aptitude de votre choix de 2 points, ou augmente deux scores d'aptitudes de 1 point chacun. Cette abilité ne peux augmenter un aptitude au-dessus de 20.",
+          ],
+        },
+      ],
+    },
+    choices: [
+      {
+        section: "classSelection",
+        type: "abilityScores",
+        isInfinite: true,
+        updgrades: { level: 0, times: 2 },
+        options: getAbilityOptions,
+      },
+    ],
+  };
+}
+export function getFightingStyleInformations(className: ClassName) {
+  const availbleStyles = ALL_FIGHTING_STYLES.filter((style) =>
+    style.classes.includes(className)
+  );
+  const availableOptions = availbleStyles.map((style) => ({
+    value: style.name,
+    text: style.name,
+  }));
+  return {
+    name: ClassFeatureName.FIGHTING_STYLE,
+    choices: [
+      {
+        section: "classSelection",
+        type: "fightingStyle",
+        isInfinite: false,
+        updgrades: { level: 0, times: 1 },
+        options: availableOptions,
+      },
+    ],
+    descriptionEn: {
+      paragraphs: [
+        {
+          content: [
+            "You adopt a particular style of fighting as your specialty. Choose one of the following options. You can’t take a Fighting Style option more than once, even if you later get to choose again.",
+          ],
+        },
+        ...availbleStyles.map((style) => style.descriptionEn),
+      ],
+    },
+    descriptionFr: {
+      paragraphs: [
+        {
+          content: [
+            "Vous adoptez un style de combat particulier comme spécialité. Choisissez l'une des options suivantes. Vous ne pouvez pas choisir une option de style de combat plus d’une fois, même si vous devez ensuite choisir à nouveau.",
+          ],
+        },
+        ...availbleStyles.map((style) => style.descriptionFr),
+      ],
+    },
+  };
+}

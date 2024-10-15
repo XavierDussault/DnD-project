@@ -3,6 +3,11 @@ import { ClassModalTextFr } from "./ClassModalTextFr";
 import { CharacterClassTextFr } from "../../Character/CharacterClassTextFr";
 import { ManageXpModalTextFr } from "./ManageXpModalTextFr";
 import { ManageHpModalTextFr } from "./ManageHpModalTextFr";
+import { AbilityTextFr } from "../../Character/AbilityTextFr";
+import { ArmorTextFr } from "../../Character/ArmorTextFr";
+import { SkillsTextFr } from "../../Character/SkillsTextFr";
+import { ToolsTextFr } from "../../Character/ToolsTextFr";
+import { WeaponsTextFr } from "../../Character/WeaponsTextFr";
 
 export const BuilderClassNameTextFr: BuilderClassNameText = {
   title: "Choisir une classe",
@@ -15,9 +20,28 @@ export const BuilderClassNameTextFr: BuilderClassNameText = {
   maxHitPoints: "Max points vie",
   hitDice: "Dés de vie",
   manageHp: "Gérer les PVs",
+  tabs: { classFeatures: "Abilités de classe", spells: "Sorts" },
+  level: "Niveau",
+  availableLater: "Disponible à plus haut niveaux",
+  proficiencies: {
+    armor: ArmorTextFr,
+    weapons: WeaponsTextFr,
+    tools: ToolsTextFr,
+    ability: AbilityTextFr,
+    skills: SkillsTextFr,
+  },
   classModal: ClassModalTextFr,
   xpModal: ManageXpModalTextFr,
   hpModal: ManageHpModalTextFr,
+  removeClassModal: {
+    title: "Retirer la classe",
+    message: [
+      "Êtes-vous sûr de vouloir supprimer tous vos niveaux dans cette classe?",
+      "Vos points de vie seront réduits du montant fixe et les choix de caractéristiques de classe que vous avez faits pour les niveaux supérieurs seront perdus.",
+      "Votre total d'XP sera diminué pour correspondre à votre nouveau niveau.",
+    ],
+  },
+
   classNames: CharacterClassTextFr,
   explanations: [
     {

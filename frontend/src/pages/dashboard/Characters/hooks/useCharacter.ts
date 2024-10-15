@@ -3,6 +3,9 @@ import { CHARACTER_KEY } from "@/utils/query-keys";
 import {
   addClassToCharacter,
   getCharacter,
+  removeCharacterClass,
+  updateCharacterChoice,
+  updateCharacterClassLevel,
   updateCharacterHp,
   updateCharacterName,
   updateCharacterPreferences,
@@ -13,10 +16,12 @@ import { UpdateNameRequest } from "~dtos/requests/character/update-name-request"
 import { UpdatePreferencesRequest } from "~dtos/requests/character/update-preferences-request";
 
 import useDisplayError from "@/hooks/useDisplayError";
-import { AddClassRequest } from "~dtos/requests/character/add-class-request";
+import { ChangeClassRequest } from "~dtos/requests/character/change-class-request";
 import { UpdateXpRequest } from "~dtos/requests/character/update-xp-request";
 import { AxiosError } from "axios";
 import { UpdateHpRequest } from "~dtos/requests/character/update-hp-request";
+import { UpdateClassLevelRequest } from "~dtos/requests/character/update-class-level-request";
+import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
 
 function useCharacter(characterId = "") {
   const QUERY_KEY = CHARACTER_KEY(characterId);
@@ -67,7 +72,7 @@ function useCharacter(characterId = "") {
     isPending: addClassPending,
   } = useMutation({
     mutationKey: QUERY_KEY,
-    mutationFn: (addClassRequest: AddClassRequest) =>
+    mutationFn: (addClassRequest: ChangeClassRequest) =>
       addClassToCharacter(characterId, addClassRequest),
     onSuccess: onHandleSuccess,
     onError: onHandleError,
@@ -84,6 +89,7 @@ function useCharacter(characterId = "") {
     onSuccess: onHandleSuccess,
     onError: onHandleError,
   });
+
   const {
     mutate: updateHp,
     error: updateHpError,
@@ -96,27 +102,76 @@ function useCharacter(characterId = "") {
     onError: onHandleError,
   });
 
+  const {
+    mutate: updateClassLevel,
+    error: updateClassLevelError,
+    isPending: updateClassLevelPending,
+  } = useMutation({
+    mutationKey: QUERY_KEY,
+    mutationFn: (updateClassLevelRequest: UpdateClassLevelRequest) =>
+      updateCharacterClassLevel(characterId, updateClassLevelRequest),
+    onSuccess: onHandleSuccess,
+    onError: onHandleError,
+  });
+
+  const {
+    mutate: removeClass,
+    error: removeCharacterClassError,
+    isPending: removeCharacterClassPending,
+  } = useMutation({
+    mutationKey: QUERY_KEY,
+    mutationFn: (removeClassRequest: ChangeClassRequest) =>
+      removeCharacterClass(characterId, removeClassRequest),
+    onSuccess: onHandleSuccess,
+    onError: onHandleError,
+  });
+
+  const {
+    mutate: updateChoice,
+    error: updateChoiceError,
+    isPending: updateChoicePending,
+  } = useMutation({
+    mutationKey: QUERY_KEY,
+    mutationFn: (updateChoiceRequest: UpdateChoiceRequest) =>
+      updateCharacterChoice(characterId, updateChoiceRequest),
+    onSuccess: onHandleSuccess,
+    onError: onHandleError,
+  });
+
+  const isCharacterPending =
+    fetchCharacterPending ??
+    updateNamePending ??
+    updatePreferencesPending ??
+    addClassPending ??
+    updateXpPending ??
+    updateHpPending ??
+    updateClassLevelPending ??
+    removeCharacterClassPending ??
+    updateChoicePending;
+
+  const characterError =
+    fetchCharacterError ??
+    updateNameError ??
+    updatePreferencesError ??
+    addClassError ??
+    updateXpError ??
+    updateHpError ??
+    updateClassLevelError ??
+    removeCharacterClassError ??
+    updateChoiceError;
+
   return {
     updateName,
     updatePreferences,
     addClass,
     updateXp,
     updateHp,
+    updateClassLevel,
+    removeClass,
+    updateChoice,
     character: data,
-    isPending:
-      fetchCharacterPending ??
-      updateNamePending ??
-      updatePreferencesPending ??
-      addClassPending ??
-      updateXpPending ??
-      updateHpError,
-    error:
-      fetchCharacterError ??
-      updateNameError ??
-      updatePreferencesError ??
-      addClassError ??
-      updateXpError ??
-      updateHpPending,
+    isPending: isCharacterPending,
+    error: characterError,
   };
 }
 

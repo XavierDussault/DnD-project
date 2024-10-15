@@ -104,12 +104,12 @@ function CustomSelect({
           ])}`}
         >
           {label && (
-            <FormLabel className="font-roboto-condensed text-base mb-1">
+            <FormLabel className="mb-1 font-roboto-condensed text-base">
               {label}
             </FormLabel>
           )}
 
-          {description && <p className="text-sm mb-1">{description}</p>}
+          {description && <p className="mb-1 text-sm">{description}</p>}
           <div
             className={`flex rounded-md ${
               openDirection === "up" ? "flex-col-reverse" : "flex-col"
@@ -117,7 +117,9 @@ function CustomSelect({
           >
             <button
               type="button"
-              className="inline-flex w-full justify-between gap-0.5 rounded-md border bg-white px-3 py-2.5 text-left"
+              className={`inline-flex w-full justify-between gap-0.5 rounded-md border bg-white px-3 py-2.5 text-left ${
+                !value || value === "" ? " border-[#1c9aef]" : ""
+              }`}
               onClick={toggleDropdown}
             >
               <span className="overflow-hidden text-nowrap">

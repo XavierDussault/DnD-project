@@ -3,6 +3,12 @@ import ClassModalText from "./ClassModalText";
 import CharacterClassText from "../../Character/CharacterClassText";
 import ManageXpModalText from "./ManageXpModalText";
 import ManageHpModalText from "./ManageHpModalText";
+import AbilityText from "../../Character/AbilityText";
+import ArmorText from "../../Character/ArmorText";
+import SkillsText from "../../Character/SkillsText";
+import WeaponsText from "../../Character/WeaponsText";
+import ToolsText from "../../Character/ToolsText";
+import ConfirmDeleteModalText from "../../Modals/ConfirmDeleteModalText";
 
 export default interface BuilderClassNameText {
   title: string;
@@ -15,9 +21,20 @@ export default interface BuilderClassNameText {
   maxHitPoints: string;
   hitDice: string;
   manageHp: string;
+  tabs: { classFeatures: string; spells: string };
+  level: string;
+  availableLater: string;
+  proficiencies: {
+    armor: ArmorText;
+    weapons: WeaponsText;
+    tools: ToolsText;
+    ability: AbilityText;
+    skills: SkillsText;
+  };
   classModal: ClassModalText;
   xpModal: ManageXpModalText;
   hpModal: ManageHpModalText;
+  removeClassModal: ConfirmDeleteModalText;
   classNames: CharacterClassText;
   explanations: ExplanationSectionText[];
 }
