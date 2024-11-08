@@ -1,5 +1,5 @@
 import { SpellName } from "~dtos/enums/spell-name";
-import Spell, { SpellComponent, SpellTag, SpellType } from "./spell";
+import Spell, { SpellComponent, SpellTag, SpellType } from "../spell";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import {
   ABJURATION,
@@ -10,12 +10,12 @@ import {
   ILLUSION,
   NECROMANCY,
   TRANSMUTATION,
-} from "./school-of-magic";
+} from "../school-of-magic";
 import { Source } from "~dtos/enums/source";
 import { ClassName } from "~dtos/enums/class-name";
 import { Ability } from "~dtos/enums/ability";
 import { DamageType } from "~dtos/enums/damage-type";
-import { CUBE, SPHERE } from "./area-shape";
+import { CUBE, SPHERE } from "../area-shape";
 
 export const ACID_SPLASH: Spell = {
   name: SpellName.ACID_SPLASH,
@@ -1051,7 +1051,7 @@ export const VICIOUS_MOCKERY: Spell = {
   },
 };
 
-export const CANTRIPS: Spell[] = [
+export const CANTRIPS_2014: Spell[] = [
   ACID_SPLASH,
   CHILL_TOUCH,
   DANCING_LIGHTS,

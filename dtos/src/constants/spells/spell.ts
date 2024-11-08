@@ -28,12 +28,14 @@ export enum SpellTag {
   CREATION = "Creation",
   DAMAGE = "Damage",
   DEBUFF = "Debuff",
+  DECEPTION = "Deception",
   DETECTION = "Detection",
   ENVIRONMENT = "Environment",
   EXPLORATION = "Exploration",
   FOREKNOWLEDGE = "Foreknowledge",
   HEALING = "Healing",
   MOVEMENT = "Movement",
+  TELEPORTATION = "Teleprtation",
   SHAPECHANGING = "Shapechanging",
   SOCIAL = "Social",
   SUMMONING = "Summoning",
@@ -63,7 +65,7 @@ export default interface Spell {
   attack?: SpellType;
   save?: Ability;
   damage?: DamageType;
-  condition?: Condition;
+  condition?: Condition | Condition[] | { or: Condition[] };
   tags: SpellTag[];
   source: Source;
   edition: 2014 | 2024;

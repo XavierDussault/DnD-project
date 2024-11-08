@@ -1,5 +1,5 @@
 import { SpellName } from "~dtos/enums/spell-name";
-import Spell, { SpellComponent, SpellTag, SpellType } from "./spell";
+import Spell, { SpellComponent, SpellTag, SpellType } from "../spell";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import { ClassName } from "~dtos/enums/class-name";
 import { Source } from "~dtos/enums/source";
@@ -12,11 +12,11 @@ import {
   ILLUSION,
   NECROMANCY,
   TRANSMUTATION,
-} from "./school-of-magic";
+} from "../school-of-magic";
 import { SubClassName } from "~dtos/enums/subclass-name";
 import { Condition } from "~dtos/enums/conditions";
 import { Ability } from "~dtos/enums/ability";
-import { CONE, CUBE, SPHERE, SQUARE } from "./area-shape";
+import { CONE, CUBE, SPHERE, SQUARE } from "../area-shape";
 import { DamageType } from "~dtos/enums/damage-type";
 
 export const ALARM: Spell = {
@@ -634,7 +634,7 @@ export const DETECT_EVIL_AND_GOOD: Spell = {
       {
         content: [
           "Pendant toute la durée du sort, vous savez s'il y a une aberration, un être céleste, un élémental, une fée, un démon ou un mort-vivant à moins de 30 pieds de vous, ainsi que l'endroit où se trouve la créature. De même, vous savez s'il y a un lieu ou un objet à moins de 30 pieds de vous qui a été consacré ou profané par magie.",
-          "Le sort peut pénétrer la plupart des barrières, mais il est bloqué par 1 pied centimètres de pierre, 1 pouce centimètres de métal commun, une fine feuille de plomb ou 3 pieds de bois ou de terre.",
+          "Le sort peut pénétrer la plupart des barrières, mais il est bloqué par 1 pied de pierre, 1 pouce de métal commun, une fine feuille de plomb ou 3 pieds de bois ou de terre.",
         ],
       },
     ],
@@ -684,7 +684,7 @@ export const DETECT_MAGIC: Spell = {
       {
         content: [
           "Pendant la durée, vous ressentez la présence de magie dans un rayon de 30 pieds autour de vous. Si vous ressentez de la magie de cette manière, vous pouvez utiliser votre action pour voir une faible aura autour de toute créature ou objet visible dans la zone qui porte de la magie, et vous apprenez son école de magie, le cas échéant.",
-          "Le sort peut pénétrer la plupart des barrières, mais il est bloqué par 1 pied centimètres de pierre, 1 pouce centimètres de métal commun, une fine feuille de plomb ou 3 pieds de bois ou de terre.",
+          "Le sort peut pénétrer la plupart des barrières, mais il est bloqué par 1 pied de pierre, 1 pouce de métal commun, une fine feuille de plomb ou 3 pieds de bois ou de terre.",
         ],
       },
     ],
@@ -737,7 +737,7 @@ export const DETECT_POISON_AND_DISEASE: Spell = {
       {
         content: [
           "Pendant toute la durée de l'expérience, vous pouvez détecter la présence et l'emplacement des poisons, des créatures venimeuses et des maladies dans un rayon de 30 pieds de vous. Vous pouvez également identifier le type de poison, de créature venimeuse ou de maladie dans chaque cas.",
-          "Le sort peut pénétrer la plupart des barrières, mais il est bloqué par 1 pied centimètres de pierre, 1 pouce centimètres de métal commun, une fine feuille de plomb ou 3 pieds de bois ou de terre.",
+          "Le sort peut pénétrer la plupart des barrières, mais il est bloqué par 1 pied de pierre, 1 pouce de métal commun, une fine feuille de plomb ou 3 pieds de bois ou de terre.",
         ],
       },
     ],
@@ -781,7 +781,7 @@ export const DISGUISE_SELF: Spell = {
     paragraphs: [
       {
         content: [
-          "Vous vous faites paraître différent, y compris vos vêtements, votre armure, vos armes et vos autres effets personnels, jusqu'à ce que le sort se termine ou jusqu'à ce que vous utilisiez votre action pour le faire disparaître. Vous pouvez sembler plus petit ou plus grand de 30 centimètres et paraître mince, gros ou entre les deux. Vous ne pouvez pas changer votre type de corps, vous devez donc adopter une forme qui a la même disposition de base des membres. Sinon, l'étendue de l'illusion dépend de vous.",
+          "Vous vous faites paraître différent, y compris vos vêtements, votre armure, vos armes et vos autres effets personnels, jusqu'à ce que le sort se termine ou jusqu'à ce que vous utilisiez votre action pour le faire disparaître. Vous pouvez sembler plus petit ou plus grand de 1 pied et paraître mince, gros ou entre les deux. Vous ne pouvez pas changer votre type de corps, vous devez donc adopter une forme qui a la même disposition de base des membres. Sinon, l'étendue de l'illusion dépend de vous.",
           "Les changements apportés par ce sort ne résistent pas à une inspection physique. Par exemple, si vous utilisez ce sort pour ajouter un chapeau à votre tenue, les objets passent à travers le chapeau et quiconque le touche ne sentira rien ou sentira votre tête et vos cheveux. Si vous utilisez ce sort pour paraître plus mince que vous ne l'êtes, la main de quelqu'un qui vous touche vous heurtera alors qu'elle semble toujours en l'air.",
           "Pour discerner que vous êtes déguisé, une créature peut utiliser son action pour inspecter votre apparence et doit réussir un test d'Intelligence (Investigation) contre le DC de sauvegarde de votre sort.",
         ],
@@ -2307,7 +2307,7 @@ export const UNSEEN_SERVANT: Spell = {
   },
 };
 
-export const FIRST_LEVEL_SPELLS: Spell[] = [
+export const FIRST_LEVEL_SPELLS_2014: Spell[] = [
   ALARM,
   ANIMAL_FRIENDSHIP,
   BANE,
