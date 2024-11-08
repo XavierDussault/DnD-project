@@ -25,7 +25,7 @@ function calculateDurationInMinutes(
   return dayjs.duration(diff).asMinutes();
 }
 
-const formatDate = (date: string | Date, format = "DD-MM-YYYY") =>
+const formatDate = (date: string | Date, format = "DC-MM-YYYY") =>
   dayjs(date).format(format);
 
 const formatLongDate = (date: Date) =>
@@ -84,7 +84,7 @@ const timeAgo = (time: string) => {
   const dayDiff = Math.floor(diff / 86400);
 
   if (isNaN(dayDiff) || dayDiff < 0 || dayDiff >= 31) {
-    return dayjs(time).format("MMMM DD, YYYY");
+    return dayjs(time).format("MMMM DC, YYYY");
   }
 
   return (
@@ -101,8 +101,8 @@ const timeAgo = (time: string) => {
 };
 
 const diffTimeByNow = (time: string) => {
-  const startDate = dayjs(dayjs().format("YYYY-MM-DD HH:mm:ss").toString());
-  const endDate = dayjs(dayjs(time).format("YYYY-MM-DD HH:mm:ss").toString());
+  const startDate = dayjs(dayjs().format("YYYY-MM-DC HH:mm:ss").toString());
+  const endDate = dayjs(dayjs(time).format("YYYY-MM-DC HH:mm:ss").toString());
 
   const duration = dayjs.duration(endDate.diff(startDate));
   const milliseconds = Math.floor(duration.asMilliseconds());

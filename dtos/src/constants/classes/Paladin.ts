@@ -263,7 +263,7 @@ export const PALADIN_2014: CharacterClass = {
             content: [
               "Votre serment vous permet de canaliser l'énergie divine pour alimenter des effets magiques. Chaque option Channel Divinity fournie par votre serment explique comment l'utiliser.",
               "Lorsque vous utilisez votre Channel Divinity, vous choisissez quelle option utiliser. Vous devez ensuite terminer un repos court ou long pour utiliser à nouveau votre Channel Divinity.",
-              "Certains effets Channel Divinity nécessitent des jets de sauvegarde. Lorsque vous utilisez un tel effet de cette classe, le DD est égal à votre DD de sauvegarde des sorts de paladin.",
+              "Certains effets Channel Divinity nécessitent des jets de sauvegarde. Lorsque vous utilisez un tel effet de cette classe, le DC est égal à votre DC de sauvegarde des sorts de paladin.",
             ],
           },
         ],

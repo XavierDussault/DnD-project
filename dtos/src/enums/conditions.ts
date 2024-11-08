@@ -1,0 +1,16 @@
+export enum Condition {
+  BLINDED = "Blinded",
+  CHARMED = "CHarmed",
+  DEAFENED = "Deafened",
+  FRIGHTENED = "Frightened",
+  GRAPPLED = "Grappled",
+  INCAPACITATED = "Incapacitated",
+  INVISIBLE = "Invisible",
+  PARALYZED = "Paralyzed",
+  PETRIFIED = "Petrified",
+  POISENED = "Poisend",
+  PRONE = "Prone",
+  RESTRAINED = "Restrained",
+  STUNNED = "Stunned",
+  UNCONSCIOUS = "Unconscious",
+}

@@ -134,7 +134,7 @@ export const WIZARD_2014: CharacterClass = {
           {
             title: "Aptitude de lancement de sorts",
             content: [
-              "L'Intelligence est votre capacité de lancement de sorts pour vos sorts de sorcier, puisque vous apprenez vos sorts grâce à une étude et une mémorisation dédiées. Vous utilisez votre Intelligence chaque fois qu'un sort fait référence à votre capacité de lancement de sorts. De plus, vous utilisez votre modificateur d'Intelligence lors de la définition du DD du jet de sauvegarde pour un sort de sorcier que vous lancez et lorsque vous effectuez un jet d'attaque avec un sort.",
+              "L'Intelligence est votre capacité de lancement de sorts pour vos sorts de sorcier, puisque vous apprenez vos sorts grâce à une étude et une mémorisation dédiées. Vous utilisez votre Intelligence chaque fois qu'un sort fait référence à votre capacité de lancement de sorts. De plus, vous utilisez votre modificateur d'Intelligence lors de la définition du DC du jet de sauvegarde pour un sort de sorcier que vous lancez et lorsque vous effectuez un jet d'attaque avec un sort.",
               "<strong>DC sauvetage de sorts</strong> = 8 + bonus de compétence + modificateur d'Intelligence",
               "<strong>Modificateur attaque de sorts</strong> = bonus de compétence + modificateur d'Intelligence",
             ],

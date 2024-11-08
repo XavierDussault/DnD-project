@@ -1,4 +1,5 @@
 export enum ClassName {
+  ARTIFICER = "Artificer",
   BARBARIAN = "Barbarian",
   BARD = "Bard",
   CLERIC = "Cleric",

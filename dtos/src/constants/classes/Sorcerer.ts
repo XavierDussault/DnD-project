@@ -122,7 +122,7 @@ export const SORCERER_2014: CharacterClass = {
           {
             title: "Aptitude de lancement de sorts",
             content: [
-              "Le Charisme est votre capacité de lancement de sorts pour vos sorts de sorcier, puisque la puissance de votre magie repose sur votre capacité à projeter votre volonté dans le monde. Vous utilisez votre Charisme chaque fois qu'un sort fait référence à votre capacité de lancement de sorts. De plus, vous utilisez votre modificateur de Charisme. lorsque vous définissez le DD du jet de sauvegarde d'un sort de sorcier que vous lancez et lorsque vous effectuez un jet d'attaque avec un sort.",
+              "Le Charisme est votre capacité de lancement de sorts pour vos sorts de sorcier, puisque la puissance de votre magie repose sur votre capacité à projeter votre volonté dans le monde. Vous utilisez votre Charisme chaque fois qu'un sort fait référence à votre capacité de lancement de sorts. De plus, vous utilisez votre modificateur de Charisme. lorsque vous définissez le DC du jet de sauvegarde d'un sort de sorcier que vous lancez et lorsque vous effectuez un jet d'attaque avec un sort.",
               "<strong>DC sauvetage de sorts</strong> = 8 + bonus de compétence + modificateur de Charisme",
               "<strong>Modificateur attaque de sorts</strong> = bonus de compétence + modificateur de Charisme",
             ],
