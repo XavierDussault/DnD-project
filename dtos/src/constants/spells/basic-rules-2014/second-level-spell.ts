@@ -2358,7 +2358,7 @@ export const SPIKE_GROWTH: Spell = {
       {
         content: [
           "Le sol dans un rayon de 20 pieds centré sur un point à portée se tord et fait pousser des pointes et des épines dures. La zone devient un terrain difficile pendant la durée du sort. Lorsqu'une créature se déplace dans ou à l'intérieur de la zone, elle subit 2d4 dégâts perforants pour chaque 5 pieds parcouru.",
-          "La transformation du sol est camouflée pour paraître naturelle. Toute créature qui ne peut pas voir la zone au moment où le sort est lancé doit faire un test de Sagesse (Perception) contre le DD de sauvegarde de votre sort pour reconnaître le terrain comme dangereux avant d'y entrer.",
+          "La transformation du sol est camouflée pour paraître naturelle. Toute créature qui ne peut pas voir la zone au moment où le sort est lancé doit faire un test de Sagesse (Perception) contre le DC de sauvegarde de votre sort pour reconnaître le terrain comme dangereux avant d'y entrer.",
         ],
       },
     ],
@@ -2571,7 +2571,7 @@ export const WEB: Spell = {
           "Ce sort protège une créature consentante que vous touchez et crée une connexion mystique entre vous et la cible jusqu'à la fin du sort. Tant que la cible est à 60 pieds ou moins de vous, elle gagne un bonus de +1 à la AC et aux jets de sauvegarde, et elle a une résistance à tous les dégâts. De plus, chaque fois qu'elle subit des dégâts, vous subissez la même quantité de dégâts.",
           "Si les toiles ne sont pas ancrées entre deux masses solides (comme des murs ou des arbres) ou superposées sur un sol, un mur ou un plafond, la toile invoquée s'effondre sur elle-même et le sort se termine au début de votre prochain tour. Les toiles superposées sur une surface plane ont une profondeur de 5 pieds.",
           "Chaque créature qui commence son tour dans les toiles ou qui y entre pendant son tour doit effectuer un jet de sauvegarde de Dextérité. En cas d'échec, la créature est entravée tant qu'elle reste dans les toiles ou jusqu'à ce qu'elle se libère.",
-          "Une créature entravée par les toiles peut utiliser son action pour faire un jet de Force contre le DD de sauvegarde de votre sort. Si elle réussit, elle n'est  plus retenues.",
+          "Une créature entravée par les toiles peut utiliser son action pour faire un jet de Force contre le DC de sauvegarde de votre sort. Si elle réussit, elle n'est  plus retenues.",
           "Les toiles sont inflammables. Tout cube de 5 pieds de toiles exposé au feu brûle en 1 tour, infligeant 2d4 dégâts de feu à toute créature qui commence son tour dans le feu.",
         ],
       },
@@ -2597,10 +2597,12 @@ export const ZONE_OF_THRUTH: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
-    ClassName.SORCERER,
-    ClassName.WIZARD,
-    ClassName.ARTIFICER,
-    SubClassName.CIRCLE_OF_THE_LAND_UNDERDARK,
+    ClassName.BARD,
+    ClassName.CLERIC,
+    ClassName.PALADIN,
+    SubClassName.OATH_OF_DEVOTION,
+    SubClassName.OATH_OF_THE_CROWN,
+    SubClassName.ORDER_DOMAIN,
   ],
   descriptionEn: {
     paragraphs: [

@@ -129,7 +129,7 @@ export enum SpellName {
   GIANT_INSECT = "Giant Insect",
   GLIBNESS = "Glibness",
   GLOBE_OF_INVULNERABILITY = "Globe of Invulnerability",
-  GLYPH_OF_WARDENING = "Glyph of Warding",
+  GLYPH_OF_WARDING = "Glyph of Warding",
   GOODBERRY = "Goodberry",
   GREASE = "Grease",
   GREATER_INVISIBILITY = "Greater Invisibility",

@@ -35,10 +35,12 @@ export enum SpellTag {
   FOREKNOWLEDGE = "Foreknowledge",
   HEALING = "Healing",
   MOVEMENT = "Movement",
-  TELEPORTATION = "Teleprtation",
+  NEGATION = "Negation",
+  SCRYING = "Scrying",
   SHAPECHANGING = "Shapechanging",
   SOCIAL = "Social",
   SUMMONING = "Summoning",
+  TELEPORTATION = "Teleprtation",
   UTILITY = "Utility",
   WARDING = "Warding",
 }
