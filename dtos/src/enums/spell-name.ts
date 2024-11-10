@@ -75,7 +75,7 @@ export enum SpellName {
   DETECT_MAGIC = "Detect Magic",
   DETECT_POISON_AND_DISEASE = "Detect Poison and Disease",
   DETECT_THOUGHTS = "Detect Thoughts",
-  DEIMENSION_DOOR = "Dimension Door",
+  DIMENSION_DOOR = "Dimension Door",
   DISGUISE_SELF = "Disguise Self",
   DISINTEGRATE = "Disintegrate",
   DISPEL_EVIL_AND_GOOD = "Dispel Evil and Good",

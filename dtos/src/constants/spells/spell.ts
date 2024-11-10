@@ -22,6 +22,7 @@ export enum SpellComponent {
 }
 
 export enum SpellTag {
+  BANISHMENT = "Banishment",
   BUFF = "Buff",
   COMMUNICATION = "Communication",
   CONTROL = "Control",
