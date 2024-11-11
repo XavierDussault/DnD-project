@@ -49,7 +49,7 @@ export const ACID_SPLASH: Spell = {
     paragraphs: [
       {
         content: [
-          "Vous lancez une bulle d'acide. Choisissez une ou deux créatures que vous pouvez voir à portée. Si vous en choisissez deux, elles doivent être à moins de 1,50 mètre l'une de l'autre. Une cible doit réussir un jet de sauvegarde de Dextérité ou subir 1d6 dégâts d'acide.",
+          "Vous lancez une bulle d'acide. Choisissez une ou deux créatures que vous pouvez voir à portée. Si vous en choisissez deux, elles doivent être à moins de 5 pieds l'une de l'autre. Une cible doit réussir un jet de sauvegarde de Dextérité ou subir 1d6 dégâts d'acide.",
           "Les dégâts de ce sort augmentent de 1d6 lorsque vous atteignez le niveau 5 (2d6), le niveau 11 (3d6) et le niveau 17 (4d6).",
         ],
       },

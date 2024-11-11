@@ -1657,7 +1657,7 @@ export const SLOW: Spell = {
       {
         content: [
           "Vous modifiez le temps autour de six créatures de votre choix dans un cube de 40 pieds à portée. Chaque cible doit réussir un jet de sauvegarde de Sagesse ou être affectée par ce sort pendant la durée.",
-          "La vitesse d'une cible affectée est divisée par deux, elle subit une pénalité de -2 aux jets de sauvegarde de CA et de Dextérité, et elle ne peut pas utiliser de réactions. À son tour, elle peut utiliser soit une action, soit une action bonus, mais pas les deux. Quelles que soient les capacités ou les objets magiques de la créature, elle ne peut pas effectuer plus d'une attaque au corps à corps ou à distance pendant son tour.",
+          "La vitesse d'une cible affectée est divisée par deux, elle subit une pénalité de -2 aux jets de sauvegarde de AC et de Dextérité, et elle ne peut pas utiliser de réactions. À son tour, elle peut utiliser soit une action, soit une action bonus, mais pas les deux. Quelles que soient les capacités ou les objets magiques de la créature, elle ne peut pas effectuer plus d'une attaque au corps à corps ou à distance pendant son tour.",
           "Si la créature tente de lancer un sort avec un temps d'incantation de 1 action, lancez un d20. Sur un résultat de 11 ou plus, le sort ne prend effet qu'au prochain tour de la créature, et la créature doit utiliser son action à ce tour pour terminer le sort. Si elle ne le peut pas, le sort est gaspillé.",
           "Une créature affectée par ce sort effectue un autre jet de sauvegarde de Sagesse à la fin de chacun de ses tours. En cas de réussite, l'effet prend fin pour cela.",
         ],

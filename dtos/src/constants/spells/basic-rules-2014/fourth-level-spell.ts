@@ -281,7 +281,7 @@ export const CONFUSION: Spell = {
           "Une cible affectée ne peut pas prendre de réactions et doit lancer un d10 au début de chacun de ses tours pour déterminer son comportement pour ce tour.",
           "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px] ><th className='py-3 px-5 border border-b-slate-300'>d10</th><th className='py-3 px-5 border border-b-slate-300'>Comportement</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1</td><td className='py-1 px-5 border border-b-slate-300'>La créature utilise tous ses mouvements pour se déplacer dans une direction aléatoire. Pour déterminer la direction, lancez un d8 et attribuez une direction à chaque face du dé. La créature n'effectue aucune action ce tour-ci.</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>2-6</td><td className='py-1 px-5 border border-b-slate-300'>La créature ne bouge pas et n'effectue aucune action ce tour-ci.</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>7-8</td><td className='py-1 px-5 border border-b-slate-300'> La créature utilise son action pour effectuer une attaque au corps à corps contre une créature déterminée aléatoirement à sa portée. Si aucune créature n'est à sa portée, la créature ne fait rien ce tour-ci.</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>9-10</td><td className='py-1 px-5 border border-b-slate-300'>La créature peut agir et se déplacer normalement.</td></tr></tbody></table></div>",
           "À la fin de chacun de ses tours, une cible affectée peut effectuer un jet de sauvegarde de Sagesse. Si elle réussit, cet effet prend fin pour cette cible.",
-          "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 5 ou supérieur, le rayon de la sphère augmente de 1,50 mètre pour chaque niveau d'emplacement au-dessus du niveau 4.",
+          "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 5 ou supérieur, le rayon de la sphère augmente de 5 pieds pour chaque niveau d'emplacement au-dessus du niveau 4.",
         ],
       },
     ],
@@ -329,7 +329,7 @@ export const CONJURE_MINOR_ELEMENTALS: Spell = {
           "Un élémentaire invoqué par ce sort disparaît lorsqu'il tombe à 0 point de vie ou lorsque le sort se termine.",
           "Les créatures invoquées sont amicales envers vous et vos compagnons. Lancez l'initiative pour les créatures invoquées en tant que groupe, qui a ses propres tours. Elles obéissent à tous les ordres verbaux que vous leur donnez (aucune action requise de votre part). Si vous ne leur donnez aucun ordre, elles se défendent contre les créatures hostiles, mais sinon, elles n'entreprennent aucune action.",
           "Le DM a le statistiques des créatures.",
-          "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 5 ou supérieur, le rayon de la sphère augmente de 1,50 mètre pour chaque niveau d'emplacement au-dessus du niveau 4.",
+          "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 5 ou supérieur, le rayon de la sphère augmente de 5 pieds pour chaque niveau d'emplacement au-dessus du niveau 4.",
           "<strong>Échantillons d'élémentaires</strong>",
           "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px] ><th className='py-3 px-5 border border-b-slate-300'>CR</th><th className='py-3 px-5 border border-b-slate-300'>Monstre</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border 1/4</td><td className='py-1 px-5 border border-b-slate-300'>Méphite de vapeur</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1/2</td><td className='py-1 px-5 border border-b-slate-300'>Méphite de poussière, Méphite de glace, Méphite de magma, Magmin</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>2</td><td className='py-1 px-5 border border-b-slate-300'>Azer, Gargouille</td></tr></tbody></table></div>",
         ],
@@ -458,7 +458,7 @@ export const CONTROL_WATER: Spell = {
           "Le niveau de l'eau reste élevé jusqu'à la fin du sort ou jusqu'à ce que vous choisissiez un effet différent. Si cet effet a produit une vague, la vague se répète au début de votre prochain sort. tourner tant que dure l'effet d'inondation.",
           "<strong>Eau séparée.</strong> Vous faites en sorte que l'eau de la zone se sépare et crée une tranchée. La tranchée s'étend sur toute la zone du sort, et l'eau séparée forme un mur de chaque côté. La tranchée reste en place jusqu'à la fin du sort ou jusqu'à ce que vous choisissiez un effet différent. L'eau remplit ensuite lentement la tranchée au cours du tour suivant jusqu'à ce que le niveau d'eau normal soit rétabli.",
           "<strong>Redirect Flow.</strong> Vous faites en sorte que l'eau qui coule dans la zone se déplace dans la direction que vous choisissez, même si l'eau doit s'écouler par-dessus des obstacles, sur des murs ou dans d'autres directions improbables. L'eau de la zone se déplace selon vos instructions, mais une fois qu'elle dépasse la zone du sort, elle reprend son écoulement en fonction des conditions du terrain. L'eau continue de se déplacer dans la direction que vous avez choisie jusqu'à la fin du sort ou jusqu'à ce que vous choisissiez un effet différent.",
-          "<strong>Whirlpool.</strong> Cet effet nécessite une étendue d'eau d'au moins 50 pieds carrés et 25 pieds de profondeur. Vous faites en sorte qu'un tourbillon se forme au centre de la zone. Le tourbillon forme un vortex de 1,50 m de large à la base, jusqu'à 15 m de large au sommet et 7,50 m de haut. Toute créature ou objet dans l'eau et à moins de 7,50 m du vortex est attiré de 3 m vers lui. Une créature peut s'éloigner du vortex en faisant un jet de Force (Athlétisme) contre le DD de sauvegarde de votre sort.",
+          "<strong>Whirlpool.</strong> Cet effet nécessite une étendue d'eau d'au moins 50 pieds carrés et 25 pieds de profondeur. Vous faites en sorte qu'un tourbillon se forme au centre de la zone. Le tourbillon forme un vortex de 1,50 m de large à la base, jusqu'à 15 m de large au sommet et 7,50 m de haut. Toute créature ou objet dans l'eau et à moins de 7,50 m du vortex est attiré de 3 m vers lui. Une créature peut s'éloigner du vortex en faisant un jet de Force (Athlétisme) contre le DC de sauvegarde de votre sort.",
           "Lorsqu'une créature entre dans le vortex pour la première fois au cours d'un tour ou commence son tour là-bas, elle doit faire un jet de sauvegarde de Force. En cas d'échec, la créature subit 2d8 dégâts contondants et est prise dans le vortex jusqu'à la fin du sort. En cas de réussite, la créature subit la moitié des dégâts et n'est pas prise dans le vortex. Une créature prise dans le vortex peut utiliser son action pour essayer de s'éloigner du vortex comme décrit ci-dessus, mais elle a un désavantage sur le test de Force (Athlétisme) pour le faire.",
           "La première fois à chaque tour où un objet entre dans le vortex, l'objet subit 2d8 dégâts contondants ; ces dégâts se produisent à chaque tour où il reste dans le vortex.",
         ],
@@ -760,7 +760,7 @@ export const FIRE_SHIELD: Spell = {
         content: [
           "Des flammes fines et vaporeuses encerclent votre corps pendant toute la durée du sort, répandant une lumière vive dans un rayon de 10 pieds et une lumière tamisée sur 10 pieds supplémentaires. Vous pouvez mettre fin au sort plus tôt que prévu en utilisant une action pour le dissiper.",
           "Les flammes vous fournissent un bouclier chaud ou un bouclier glacial, selon votre choix. Le bouclier chaud vous confère une résistance aux dégâts de froid, et le bouclier glacial vous confère une résistance aux dégâts de feu.",
-          "De plus, chaque fois qu'une créature à moins de 1,5 mètre de vous vous frappe avec une attaque au corps à corps, le bouclier explose de flammes. L'attaquant subit 2d8 dégâts de feu d'un bouclier chaud, ou 2d8 dégâts de froid d'un bouclier glacial.",
+          "De plus, chaque fois qu'une créature à moins de 5 piedse de vous vous frappe avec une attaque au corps à corps, le bouclier explose de flammes. L'attaquant subit 2d8 dégâts de feu d'un bouclier chaud, ou 2d8 dégâts de froid d'un bouclier glacial.",
         ],
       },
     ],
@@ -821,7 +821,7 @@ export const FREEDOM_OF_MOVEMENT: Spell = {
       {
         content: [
           "Vous touchez une créature consentante. Pendant la durée de l'effet, le mouvement de la cible n'est pas affecté par les obstacles, et les sorts et autres effets magiques ne peuvent ni réduire la vitesse de la cible ni provoquer sa paralysie ou son entrave.",
-          "La cible peut également dépenser 5 pieds mètre de mouvement pour s'échapper automatiquement des entraves non magiques, telles que des menottes ou une créature qui l'agrippe. Enfin, être sous l'eau n'impose aucune pénalité au mouvement ou aux attaques de la cible.",
+          "La cible peut également dépenser 5 pieds de mouvement pour s'échapper automatiquement des entraves non magiques, telles que des menottes ou une créature qui l'agrippe. Enfin, être sous l'eau n'impose aucune pénalité au mouvement ou aux attaques de la cible.",
         ],
       },
     ],
@@ -849,7 +849,7 @@ export const GIANT_INSECT: Spell = {
       {
         content: [
           "You transform up to ten centipedes, three spiders, five wasps, or one scorpion within range into giant versions of their natural forms for the duration. A centipede becomes a giant centipede, a spider becomes a giant spider, a wasp becomes a giant wasp, and a scorpion becomes a giant scorpion.",
-          "Each creature obeys your verbal commands, and in combat, they act on your turn each round. The GM has the statistics for these creatures and resolves their actions and movement.",
+          "Each creature obeys your verbal commands, and in combat, they act on your turn each round. The DM has the statistics for these creatures and resolves their actions and movement.",
           "A creature remains in its giant size for the duration, until it drops to 0 hit points, or until you use an action to dismiss the effect on it.",
           "The DM might allow you to choose different targets. For example, if you transform a bee, its giant version might have the same statistics as a giant wasp.",
         ],
@@ -1016,7 +1016,7 @@ export const HALLUCINATORY_TERRAIN: Spell = {
       {
         content: [
           "Vous faites en sorte que le terrain naturel dans un cube de 150 pieds de portée ressemble, émette et sente comme un autre type de terrain naturel. Ainsi, des champs ouverts ou une route peuvent être transformés en marais, colline, crevasse ou tout autre terrain difficile ou impraticable. Un étang peut être transformé en prairie herbeuse, un précipice en pente douce ou un ravin jonché de rochers en route large et lisse. Les structures, équipements et créatures fabriqués dans la zone ne changent pas d'apparence.",
-          "Les caractéristiques tactiles du terrain sont inchangées, donc les créatures entrant dans la zone sont susceptibles de voir à travers l'illusion. Si la différence n'est pas évidente au toucher, une créature examinant attentivement l'illusion peut tenter un test d'Intelligence (Investigation) contre le DD de sauvegarde de votre sort pour ne pas y croire. Une créature qui discerne l'illusion pour ce qu'elle est, la voit comme une image vague superposée sur le terrain.",
+          "Les caractéristiques tactiles du terrain sont inchangées, donc les créatures entrant dans la zone sont susceptibles de voir à travers l'illusion. Si la différence n'est pas évidente au toucher, une créature examinant attentivement l'illusion peut tenter un test d'Intelligence (Investigation) contre le DC de sauvegarde de votre sort pour ne pas y croire. Une créature qui discerne l'illusion pour ce qu'elle est, la voit comme une image vague superposée sur le terrain.",
         ],
       },
     ],
@@ -1289,7 +1289,7 @@ export const STONE_SHAPE: Spell = {
     paragraphs: [
       {
         content: [
-          "Vous touchez un objet en pierre de taille moyenne ou plus petit ou une section de pierre ne dépassant pas 1,50 mètre dans n'importe quelle dimension et lui donnez la forme qui convient à votre objectif. Ainsi, par exemple, vous pouvez façonner un gros rocher en une arme, une idole ou un coffre, ou faire un petit passage à travers un mur, à condition que le mur ait moins de 1,50 mètre d'épaisseur. Vous pouvez également façonner une porte en pierre ou son cadre pour sceller la porte. L'objet que vous créez peut avoir jusqu'à deux charnières et un loquet, mais des détails mécaniques plus fins ne sont pas possibles.",
+          "Vous touchez un objet en pierre de taille moyenne ou plus petit ou une section de pierre ne dépassant pas 5 pieds dans n'importe quelle dimension et lui donnez la forme qui convient à votre objectif. Ainsi, par exemple, vous pouvez façonner un gros rocher en une arme, une idole ou un coffre, ou faire un petit passage à travers un mur, à condition que le mur ait moins de 5 pieds d'épaisseur. Vous pouvez également façonner une porte en pierre ou son cadre pour sceller la porte. L'objet que vous créez peut avoir jusqu'à deux charnières et un loquet, mais des détails mécaniques plus fins ne sont pas possibles.",
         ],
       },
     ],

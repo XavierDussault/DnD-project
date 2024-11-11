@@ -439,7 +439,7 @@ export const BRANDING_SMITE: Spell = {
     paragraphs: [
       {
         content: [
-          "La prochaine fois que vous frappez une créature avec une attaque d'arme avant la fin de ce sort, l'arme brille d'un éclat astral lorsque vous frappez. L'attaque inflige 2d6 dégâts radiants supplémentaires à la cible, qui deviennent visibles si elle est invisible, et la cible projette une faible lumière dans un rayon de 1,50 mètre et ne peut pas devenir invisible avant la fin du sort.",
+          "La prochaine fois que vous frappez une créature avec une attaque d'arme avant la fin de ce sort, l'arme brille d'un éclat astral lorsque vous frappez. L'attaque inflige 2d6 dégâts radiants supplémentaires à la cible, qui deviennent visibles si elle est invisible, et la cible projette une faible lumière dans un rayon de 5 pieds et ne peut pas devenir invisible avant la fin du sort.",
           "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 3 ou supérieur, les dégâts supplémentaires augmentent de 1d6 pour chaque niveau d'emplacement au-dessus du niveau 2.",
         ],
       },
