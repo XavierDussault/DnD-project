@@ -1,4 +1,4 @@
-import { SpellName } from "~dtos/enums/spell-name";
+import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import Spell, { SpellComponent } from "../spell";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import {
@@ -1046,7 +1046,7 @@ export const THORN_WHIP: Spell = {
     paragraphs: [
       {
         content: [
-          "Vous créez un long fouet semblable à une vigne, couvert d'épines, qui frappe votre commandant et une créature à portée. Lancez une attaque de mêlée contre la cible. Si l'attaque touche, la créature subit 1d6 dégâts perforants, et si la créature est de taille G ou plus petite, vous attirez la créature jusqu'à 3 mètres plus près de vous.",
+          "Vous créez un long fouet semblable à une vigne, couvert d'épines, qui frappe votre commandant et une créature à portée. Lancez une attaque de mêlée contre la cible. Si l'attaque touche, la créature subit 1d6 dégâts perforants, et si la créature est de taille G ou plus petite, vous attirez la créature jusqu'à 10 pieds plus près de vous.",
           "Les dégâts de ce sort augmentent de 1d6 lorsque vous atteignez le niveau 5 (2d6), le niveau 11 (3d6) et le niveau 17 (4d6).",
         ],
       },

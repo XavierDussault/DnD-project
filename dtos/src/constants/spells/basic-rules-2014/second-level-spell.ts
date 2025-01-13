@@ -1,7 +1,7 @@
 import { Ability } from "~dtos/enums/ability";
 import { ClassName } from "~dtos/enums/class-name";
 import { Source } from "~dtos/enums/source";
-import { SpellName } from "~dtos/enums/spell-name";
+import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import {

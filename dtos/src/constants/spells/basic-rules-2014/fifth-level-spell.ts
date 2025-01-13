@@ -1,7 +1,7 @@
 import { Ability } from "~dtos/enums/ability";
 import { ClassName } from "~dtos/enums/class-name";
 import { Source } from "~dtos/enums/source";
-import { SpellName } from "~dtos/enums/spell-name";
+import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import {
@@ -247,11 +247,11 @@ export const BIGBYS_HAND: Spell = {
       {
         content: [
           "Vous créez une grande main de force translucide et chatoyante dans un espace inoccupé que vous pouvez voir à portée. La main dure toute la durée du sort et se déplace à votre commande, imitant les mouvements de votre propre main.",
-          "La main est un objet qui a une CA de 20 et des points de vie égaux à votre maximum de points de vie. Si elle tombe à 0 point de vie, le sort se termine. Elle a une Force de 26 (+8) et une Dextérité de 10 (+0). La main ne remplit pas son espace.",
+          "La main est un objet qui a une AC de 20 et des points de vie égaux à votre maximum de points de vie. Si elle tombe à 0 point de vie, le sort se termine. Elle a une Force de 26 (+8) et une Dextérité de 10 (+0). La main ne remplit pas son espace.",
           "Lorsque vous lancez le sort et en tant qu'action bonus lors de vos tours suivants, vous pouvez déplacer la main jusqu'à 60 pieds et provoquer l'un des effets suivants avec elle.",
-          "<strong>Poing fermé.</strong> La main frappe une créature ou un objet à 1,5 mètre d'elle. Lancez une attaque de sort au corps à corps pour la main en utilisant vos statistiques de jeu. En cas de succès, la cible subit 4d8 dégâts de force.",
-          "<strong>Main puissante.</strong> La main tente de pousser une créature à 1,50 mètre d'elle dans une direction que vous choisissez. Effectuez un test avec la Force de la main contestée par le test de Force (Athlétisme) de la cible. Si la cible est de taille M ou plus petite, vous avez l'avantage sur le test. Si vous réussissez, la main pousse la cible jusqu'à 1,50 mètre plus un nombre de mètres égal à cinq fois votre modificateur de capacité de lancement de sorts. La main se déplace avec la cible pour rester à 1,50 mètre d'elle.",
-          "<strong>Main saisissante.</strong> La main tente d'agripper une créature de taille G ou plus petite à 1,50 mètre d'elle. Vous utilisez la valeur de Force de la main pour résoudre le test. Si la cible est de taille M ou plus petite, vous avez l'avantage sur le test. Pendant que la main agrippe la cible, vous pouvez utiliser une action bonus pour que la main l'écrase. Lorsque vous faites cela, la cible subit des dégâts contondants égaux à 2d6 + votre modificateur de caractéristique d'incantation.",
+          "<strong>Poing fermé.</strong> La main frappe une créature ou un objet à 5 pieds d'elle. Lancez une attaque de sort au corps à corps pour la main en utilisant vos statistiques de jeu. En cas de succès, la cible subit 4d8 dégâts de force.",
+          "<strong>Main puissante.</strong> La main tente de pousser une créature à 5 pieds d'elle dans une direction que vous choisissez. Effectuez un test avec la Force de la main contestée par le test de Force (Athlétisme) de la cible. Si la cible est de taille M ou plus petite, vous avez l'avantage sur le test. Si vous réussissez, la main pousse la cible jusqu'à 5 pieds plus un nombre de pieds égal à cinq fois votre modificateur de capacité de lancement de sorts. La main se déplace avec la cible pour rester à 5 pieds d'elle.",
+          "<strong>Main saisissante.</strong> La main tente d'agripper une créature de taille G ou plus petite à 5 pieds d'elle. Vous utilisez la valeur de Force de la main pour résoudre le test. Si la cible est de taille M ou plus petite, vous avez l'avantage sur le test. Pendant que la main agrippe la cible, vous pouvez utiliser une action bonus pour que la main l'écrase. Lorsque vous faites cela, la cible subit des dégâts contondants égaux à 2d6 + votre modificateur de caractéristique d'incantation.",
           "<strong>Main interposée.</strong> La main s'interpose entre vous et une créature de votre choix jusqu'à ce que vous donniez à la main un ordre différent. La main se déplace pour rester entre vous et la cible, vous fournissant une demi-couverture contre la cible. La cible ne peut pas se déplacer à travers l'espace de la main si sa valeur de Force est inférieure ou égale à la valeur de Force de la main. Si sa valeur de Force est supérieure à la valeur de Force de la main, la cible peut se déplacer vers vous à travers l'espace de la main, mais cet espace est un terrain difficile pour la cible.",
           "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 6 ou supérieur, les dégâts de l'option poing serré augmentent de 2d8 et les dégâts de la main saisissante augmentent de 2d6 pour chaque niveau d'emplacement au-dessus du niveau 5.",
         ],
@@ -607,7 +607,7 @@ export const CONJURE_VOLLEY: Spell = {
     paragraphs: [
       {
         content: [
-          "Vous tirez une munition non magique avec une arme à distance ou vous lancez une arme non magique en l'air et vous choisissez un point à portée. Des centaines de copies de la munition ou de l'arme tombent en volée d'en haut puis disparaissent. Chaque créature dans un cylindre de 12 mètres de rayon et de 6 mètres de haut centré sur ce point doit effectuer un jet de sauvegarde de Dextérité. Une créature subit 8d8 dégâts en cas d'échec, ou la moitié de ces dégâts en cas de réussite. Le type de dégâts est le même que celui de la munition ou de l'arme.",
+          "Vous tirez une munition non magique avec une arme à distance ou vous lancez une arme non magique en l'air et vous choisissez un point à portée. Des centaines de copies de la munition ou de l'arme tombent en volée d'en haut puis disparaissent. Chaque créature dans un cylindre de 40 pieds de rayon et de 20 pieds de haut centré sur ce point doit effectuer un jet de sauvegarde de Dextérité. Une créature subit 8d8 dégâts en cas d'échec, ou la moitié de ces dégâts en cas de réussite. Le type de dégâts est le même que celui de la munition ou de l'arme.",
         ],
       },
     ],
@@ -2013,7 +2013,7 @@ export const TREE_STRIDE: Spell = {
     paragraphs: [
       {
         content: [
-          "Vous obtenez la capacité d'entrer dans un arbre et de vous déplacer de l'intérieur vers un autre arbre du même type dans un rayon de 500 pieds. Les deux arbres doivent être vivants et au moins de la même taille que vous. Vous devez utiliser 5 pieds de mouvement pour entrer dans un arbre. Vous connaissez instantanément l'emplacement de tous les autres arbres du même type dans un rayon de 150 mètres et, dans le cadre du mouvement utilisé pour entrer dans l'arbre, vous pouvez soit passer dans l'un de ces arbres, soit sortir de l'arbre dans lequel vous vous trouvez. Vous apparaissez à l'endroit de votre choix dans un rayon de 1,5 mètre de l'arbre de destination, en utilisant 1,5 mètre de mouvement supplémentaire. Si vous n'avez plus de mouvement, vous apparaissez dans un rayon de 1,5 mètre de l'arbre dans lequel vous êtes entré.",
+          "Vous obtenez la capacité d'entrer dans un arbre et de vous déplacer de l'intérieur vers un autre arbre du même type dans un rayon de 500 pieds. Les deux arbres doivent être vivants et au moins de la même taille que vous. Vous devez utiliser 5 pieds de mouvement pour entrer dans un arbre. Vous connaissez instantanément l'emplacement de tous les autres arbres du même type dans un rayon de 500 pieds et, dans le cadre du mouvement utilisé pour entrer dans l'arbre, vous pouvez soit passer dans l'un de ces arbres, soit sortir de l'arbre dans lequel vous vous trouvez. Vous apparaissez à l'endroit de votre choix dans un rayon de 5 pieds de l'arbre de destination, en utilisant 5 pieds de mouvement supplémentaire. Si vous n'avez plus de mouvement, vous apparaissez dans un rayon de 5 pieds de l'arbre dans lequel vous êtes entré.",
           "Vous pouvez utiliser cette capacité de transport une fois par tour pendant toute la durée. Vous devez terminer chaque tour à l'extérieur d'un arbre.",
         ],
       },
@@ -2132,7 +2132,7 @@ export const WALL_OF_STONE: Spell = {
   },
 };
 
-export const THIRD_LEVEL_SPELLS_2014: Spell[] = [
+export const FIFTH_LEVEL_SPELLS_2014: Spell[] = [
   ANIMATE_OBJECTS,
   ANTILIFE_SHELL,
   AWAKEN,

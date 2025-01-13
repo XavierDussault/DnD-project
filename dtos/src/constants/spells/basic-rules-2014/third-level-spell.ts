@@ -1,6 +1,6 @@
 import { ClassName } from "~dtos/enums/class-name";
 import { Source } from "~dtos/enums/source";
-import { SpellName } from "~dtos/enums/spell-name";
+import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import {
@@ -1299,7 +1299,7 @@ export const LIGHTNING_ARROW: Spell = {
       {
         content: [
           "La prochaine fois que vous effectuez une attaque d'arme à distance pendant la durée du sort, les munitions de l'arme, ou l'arme elle-même s'il s'agit d'une arme de jet, se transforment en éclair. Effectuez le jet d'attaque normalement. La cible subit 4d8 dégâts de foudre en cas de réussite, ou la moitié de ces dégâts en cas d'échec, au lieu des dégâts normaux de l'arme.",
-          "Que vous réussissiez ou non, chaque créature à 3 mètres ou moins de la cible doit effectuer un jet de sauvegarde de Dextérité. Chacune de ces créatures subit 2d8 dégâts de foudre en cas d'échec, ou la moitié de ces dégâts en cas de réussite.",
+          "Que vous réussissiez ou non, chaque créature à 10 pieds ou moins de la cible doit effectuer un jet de sauvegarde de Dextérité. Chacune de ces créatures subit 2d8 dégâts de foudre en cas d'échec, ou la moitié de ces dégâts en cas de réussite.",
           "La munition ou l'arme reprend alors sa forme normale.",
           "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 4 ou supérieur, les dégâts des deux effets du sort augmentent de 1d8 pour chaque niveau d'emplacement au-dessus du niveau 3.",
         ],

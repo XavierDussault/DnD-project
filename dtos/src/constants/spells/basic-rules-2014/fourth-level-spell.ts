@@ -1,7 +1,7 @@
 import { Ability } from "~dtos/enums/ability";
 import { ClassName } from "~dtos/enums/class-name";
 import { Source } from "~dtos/enums/source";
-import { SpellName } from "~dtos/enums/spell-name";
+import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import {
@@ -766,7 +766,7 @@ export const EVARDS_BLACK_TENTACLES: Spell = {
         content: [
           "Des tentacules d'ébène se tortillant remplissent une zone de 20 pieds sur le sol que vous pouvez voir à portée. Pendant la durée du sort, ces tentacules transforment le sol de la zone en terrain difficile.",
           "Lorsqu'une créature entre dans la zone affectée pour la première fois au cours d'un tour ou commence son tour là-bas, la créature doit réussir un jet de sauvegarde de Dextérité ou subir 3d6 dégâts contondants et être entravée par les tentacules jusqu'à la fin du sort. Une créature qui commence son tour dans la zone et est déjà entravée par les tentacules subit 3d6 dégâts contondants.",
-          "Une créature entravée par les tentacules peut utiliser son action pour faire un test de Force ou de Dextérité (au choix) contre le DD de sauvegarde de votre sort. En cas de réussite, elle se libère.",
+          "Une créature entravée par les tentacules peut utiliser son action pour faire un test de Force ou de Dextérité (au choix) contre le DC de sauvegarde de votre sort. En cas de réussite, elle se libère.",
         ],
       },
     ],
@@ -997,7 +997,7 @@ export const GRASPING_VINE: Spell = {
     paragraphs: [
       {
         content: [
-          "Vous invoquez une vigne qui pousse du sol dans un espace inoccupé de votre choix que vous pouvez voir à portée. Lorsque vous lancez ce sort, vous pouvez ordonner à la vigne de s'en prendre à une créature à moins de 9 mètres d'elle que vous pouvez voir. Cette créature doit réussir un jet de sauvegarde de Dextérité ou être tirée à 6 mètres directement vers la vigne.",
+          "Vous invoquez une vigne qui pousse du sol dans un espace inoccupé de votre choix que vous pouvez voir à portée. Lorsque vous lancez ce sort, vous pouvez ordonner à la vigne de s'en prendre à une créature à moins de 30 pieds d'elle que vous pouvez voir. Cette créature doit réussir un jet de sauvegarde de Dextérité ou être tirée à 20 pieds directement vers la vigne.",
           "Jusqu'à la fin du sort, vous pouvez ordonner à la vigne de s'en prendre à la même créature ou à une autre en tant qu'action bonus à chacun de vos tours.",
         ],
       },
@@ -1766,7 +1766,7 @@ export const WALL_OF_FIRE: Spell = {
   },
 };
 
-export const THIRD_LEVEL_SPELLS_2014: Spell[] = [
+export const FOURTH_LEVEL_SPELLS_2014: Spell[] = [
   ARCANE_EYE,
   AURA_OF_LIFE,
   AURA_OF_PURITY,

@@ -1,4 +1,4 @@
-import { SpellName } from "~dtos/enums/spell-name";
+import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import Spell, { SpellComponent } from "../spell";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import { ClassName } from "~dtos/enums/class-name";
@@ -196,7 +196,7 @@ export const ARMS_OF_HADAR: Spell = {
     paragraphs: [
       {
         content: [
-          "Vous invoquez le pouvoir de Hadar, la Faim Obscure. Des vrilles d'énergie noire jaillissent de vous et frappent toutes les créatures à moins de 3 mètres de vous. Chaque créature dans cette zone doit effectuer un jet de sauvegarde de Force. En cas d'échec, une cible subit 2d6 dégâts nécrotiques et ne peut pas prendre de réactions jusqu'à son prochain tour. En cas de réussite, la créature subit la moitié des dégâts, mais ne subit aucun autre effet",
+          "Vous invoquez le pouvoir de Hadar, la Faim Obscure. Des vrilles d'énergie noire jaillissent de vous et frappent toutes les créatures à moins de 10 pieds de vous. Chaque créature dans cette zone doit effectuer un jet de sauvegarde de Force. En cas d'échec, une cible subit 2d6 dégâts nécrotiques et ne peut pas prendre de réactions jusqu'à son prochain tour. En cas de réussite, la créature subit la moitié des dégâts, mais ne subit aucun autre effet",
           "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 2 ou supérieur, les dégâts augmentent de 1d6 pour chaque niveau d'emplacement au-dessus du 1er",
         ],
       },
@@ -585,7 +585,7 @@ export const COMPELLED_DUEL: Spell = {
     paragraphs: [
       {
         content: [
-          "Vous tentez de contraindre une créature à un duel. Une créature que vous pouvez voir à portée doit faire un jet de sauvegarde de Sagesse. En cas d'échec, la créature est attirée vers vous, forcée par votre demande divine. Pendant la durée du sort, elle a un désavantage sur les jets d'attaque contre les créatures autres que vous, et doit faire un jet de sauvegarde de Sagesse chaque fois qu'elle tente de se déplacer dans un espace situé à plus de 9 mètres de vous ; si elle réussit ce jet de sauvegarde, le sort ne restreint pas le mouvement de la cible pour ce tour.",
+          "Vous tentez de contraindre une créature à un duel. Une créature que vous pouvez voir à portée doit faire un jet de sauvegarde de Sagesse. En cas d'échec, la créature est attirée vers vous, forcée par votre demande divine. Pendant la durée du sort, elle a un désavantage sur les jets d'attaque contre les créatures autres que vous, et doit faire un jet de sauvegarde de Sagesse chaque fois qu'elle tente de se déplacer dans un espace situé à plus de 30 pieds de vous ; si elle réussit ce jet de sauvegarde, le sort ne restreint pas le mouvement de la cible pour ce tour.",
           "Le sort prend fin si vous attaquez une autre créature, si vous lancez un sort qui cible une créature hostile autre que la cible, si une créature amie envers vous blesse la cible ou lui lance un sort nuisible, ou si vous terminez votre tour à plus de 30 pieds de la cible.",
         ],
       },
@@ -1041,7 +1041,7 @@ export const ENSNARING_STRIKE: Spell = {
       {
         content: [
           "La prochaine fois que vous frappez une créature avec une attaque d'arme avant la fin de ce sort, une masse ondulante de vignes épineuses apparaît au point d'impact, et la cible doit réussir un jet de sauvegarde de Force ou être entravée par les vignes magiques jusqu'à la fin du sort. Une créature de taille G ou plus a l'avantage sur ce jet de sauvegarde. Si la cible réussit son jet de sauvegarde, les vignes se dessèchent.",
-          "Tant qu'elle est entravée par ce sort, la cible subit 1d6 dégâts perforants au début de chacun de ses tours. Une créature entravée par les vignes ou qui peut toucher une créature peut utiliser son action pour effectuer un test de Force contre le DD de sauvegarde de votre sort. En cas de réussite, la cible est libérée.",
+          "Tant qu'elle est entravée par ce sort, la cible subit 1d6 dégâts perforants au début de chacun de ses tours. Une créature entravée par les vignes ou qui peut toucher une créature peut utiliser son action pour effectuer un test de Force contre le DC de sauvegarde de votre sort. En cas de réussite, la cible est libérée.",
           "<strong>Aux niveaux supérieurs.</strong> Si vous lancez ce sort en utilisant un emplacement de sort de niveau 2 ou supérieur, les dégâts augmentent de 1d6 pour chaque niveau d'emplacement au-dessus du 1er.",
         ],
       },
@@ -2306,7 +2306,7 @@ export const SEARING_SMITE: Spell = {
     paragraphs: [
       {
         content: [
-          "La prochaine fois que vous frappez une créature avec une attaque d'arme de mêlée pendant la durée du sort, votre arme s'embrase d'une intensité blanche et l'attaque inflige 1d6 dégâts de feu supplémentaires à la cible et la fait s'enflammer. Au début de chacun de ses tours jusqu'à la fin du sort, la cible doit effectuer un jet de sauvegarde de Constitution. En cas d'échec, elle subit 1d6 dégâts de feu. En cas de réussite, le sort prend fin. Si la cible ou une créature à 1,50 mètre d'elle utilise une action pour éteindre les flammes, ou si un autre effet éteint les flammes (comme la cible submergée dans l'eau), le sort prend fin.",
+          "La prochaine fois que vous frappez une créature avec une attaque d'arme de mêlée pendant la durée du sort, votre arme s'embrase d'une intensité blanche et l'attaque inflige 1d6 dégâts de feu supplémentaires à la cible et la fait s'enflammer. Au début de chacun de ses tours jusqu'à la fin du sort, la cible doit effectuer un jet de sauvegarde de Constitution. En cas d'échec, elle subit 1d6 dégâts de feu. En cas de réussite, le sort prend fin. Si la cible ou une créature à 5 pieds d'elle utilise une action pour éteindre les flammes, ou si un autre effet éteint les flammes (comme la cible submergée dans l'eau), le sort prend fin.",
           "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 2 ou supérieur, les dégâts supplémentaires initiaux infligés par l'attaque augmentent de 1d6 pour chaque niveau d'emplacement au-dessus du 1er.",
         ],
       },
@@ -2852,7 +2852,7 @@ export const WRATHFUL_SMITE: Spell = {
     paragraphs: [
       {
         content: [
-          "La prochaine fois que vous touchez avec une attaque d'arme de mêlée pendant la durée de ce sort, votre attaque inflige 1d6 dégâts psychiques supplémentaires. De plus, si la cible est une créature, elle doit réussir un jet de sauvegarde de Sagesse ou avoir peur de vous jusqu'à la fin du sort. En tant qu'action, la créature peut faire un jet de Sagesse contre le DD de sauvegarde de votre sort pour renforcer sa détermination et mettre fin à ce sort.",
+          "La prochaine fois que vous touchez avec une attaque d'arme de mêlée pendant la durée de ce sort, votre attaque inflige 1d6 dégâts psychiques supplémentaires. De plus, si la cible est une créature, elle doit réussir un jet de sauvegarde de Sagesse ou avoir peur de vous jusqu'à la fin du sort. En tant qu'action, la créature peut faire un jet de Sagesse contre le DC de sauvegarde de votre sort pour renforcer sa détermination et mettre fin à ce sort.",
         ],
       },
     ],
