@@ -1,6 +1,5 @@
 import { Ability } from "~dtos/enums/ability";
 import { ClassName } from "~dtos/enums/class-name";
-import { Condition } from "~dtos/enums/conditions";
 import { Source } from "~dtos/enums/source";
 import { SpellName } from "~dtos/enums/spell-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
@@ -15,8 +14,7 @@ import {
   NECROMANCY,
   TRANSMUTATION,
 } from "../school-of-magic";
-import Spell, { SpellComponent, SpellTag, SpellType } from "../spell";
-import { DamageType } from "~dtos/enums/damage-type";
+import Spell, { SpellComponent } from "../spell";
 import { CUBE, CYLINDER, SPHERE } from "../area-shape";
 
 export const AID: Spell = {
@@ -39,7 +37,6 @@ export const AID: Spell = {
   duration: { value: 8, unit: TimeUnit.HOUR },
   concentration: false,
   school: ABJURATION,
-  tags: [SpellTag.BUFF],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -83,7 +80,6 @@ export const ALTER_SELF: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: true,
   school: TRANSMUTATION,
-  tags: [SpellTag.SHAPECHANGING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WIZARD, ClassName.ARTIFICER],
@@ -133,7 +129,6 @@ export const ANIMAL_MESSENGER: Spell = {
   duration: { value: 1, unit: TimeUnit.DAY },
   concentration: false,
   school: ENCHANTMENT,
-  tags: [SpellTag.COMMUNICATION, SpellTag.SOCIAL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.BARD, ClassName.DRUID, ClassName.RANGER],
@@ -181,7 +176,6 @@ export const ARCANE_LOCK: Spell = {
   duration: { value: -1 },
   concentration: false,
   school: ABJURATION,
-  tags: [SpellTag.UTILITY, SpellTag.WARDING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.WIZARD, ClassName.ARTIFICER],
@@ -227,7 +221,6 @@ export const AUGURY: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: DIVINATION,
-  tags: [SpellTag.FOREKNOWLEDGE],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -281,7 +274,6 @@ export const BARKSKIN: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: false,
   school: TRANSMUTATION,
-  tags: [SpellTag.BUFF, SpellTag.WARDING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -310,6 +302,41 @@ export const BARKSKIN: Spell = {
   },
 };
 
+export const BEAST_SENSE: Spell = {
+  name: SpellName.BEAST_SENSE,
+  level: 2,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: true,
+  range: 0,
+  components: {
+    values: [SpellComponent.SOMMATIC],
+  },
+  duration: { value: 1, unit: TimeUnit.HOUR },
+  concentration: true,
+  school: DIVINATION,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.DRUID, ClassName.RANGER],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "You touch a willing beast. For the duration of the spell, you can use your action to see through the beast’s eyes and hear what it hears, and continue to do so until you use your action to return to your normal senses.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Vous touchez une bête consentante. Pendant la durée du sort, vous pouvez utiliser votre action pour voir à travers les yeux de la bête et entendre ce qu'elle entend, et continuer à le faire jusqu'à ce que vous utilisiez votre action pour retrouver vos sens normaux.",
+        ],
+      },
+    ],
+  },
+};
+
 export const BLIDNESS_DEAFNESS: Spell = {
   name: SpellName.BLIDNESS_DEAFNESS,
   level: 2,
@@ -323,8 +350,6 @@ export const BLIDNESS_DEAFNESS: Spell = {
   concentration: false,
   school: NECROMANCY,
   save: Ability.CONSTITUTION,
-  condition: { or: [Condition.BLINDED, Condition.DEAFENED] },
-  tags: [SpellTag.DEBUFF],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -373,7 +398,6 @@ export const BLUR: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: true,
   school: ILLUSION,
-  tags: [SpellTag.DECEPTION, SpellTag.WARDING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -416,8 +440,6 @@ export const BRANDING_SMITE: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: true,
   school: EVOCATION,
-  damage: DamageType.RADIANT,
-  tags: [SpellTag.DAMAGE, SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -464,8 +486,6 @@ export const CALM_EMOTIONS: Spell = {
   concentration: true,
   school: ENCHANTMENT,
   save: Ability.CHARISMA,
-  condition: { or: [Condition.CHARMED, Condition.FRIGHTENED] },
-  tags: [SpellTag.SOCIAL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -519,7 +539,6 @@ export const CONTINUAL_FLAME: Spell = {
   duration: { value: -1 },
   concentration: false,
   school: EVOCATION,
-  tags: [SpellTag.CREATION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.CLERIC, ClassName.WIZARD, ClassName.ARTIFICER],
@@ -537,6 +556,98 @@ export const CONTINUAL_FLAME: Spell = {
       {
         content: [
           "Une flamme, d'une luminosité équivalente à celle d'une torche, jaillit d'un objet que vous touchez. L'effet ressemble à une flamme ordinaire, mais elle ne crée pas de chaleur et n'utilise pas d'oxygène. Une flamme continue peut être recouverte ou cachée, mais pas étouffée ou éteinte.",
+        ],
+      },
+    ],
+  },
+};
+
+export const CORDON_OF_ARROWS: Spell = {
+  name: SpellName.CORDON_OF_ARROWS,
+  level: 2,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: false,
+  range: 5,
+  components: {
+    values: [
+      SpellComponent.VERBAL,
+      SpellComponent.SOMMATIC,
+      SpellComponent.MATERIAL,
+    ],
+    material: {
+      en: "Four or more arrows or bolts",
+      fr: "Au moins quatre flèches ou carreaux d'arbalète",
+    },
+  },
+  duration: { value: 8, unit: TimeUnit.HOUR },
+  concentration: false,
+  school: TRANSMUTATION,
+  save: Ability.DEXTERITY,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.RANGER],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "You plant four pieces of nonmagical ammunition – arrows or crossbow bolts – in the ground within range and lay magic upon them to protect an area. Until the spell ends, whenever a creature other than you comes within 30 feet of the ammunition for the first time on a turn or ends its turn there, one piece of ammunition flies up to strike it. The creature must succeed on a Dexterity saving throw or take 1d6 piercing damage. The piece of ammunition is then destroyed. The spell ends when no ammunition remains.",
+          "When you cast this spell, you can designate any creatures you choose, and the spell ignores them.",
+          "<strong>At Higher Levels.</strong>When you cast this spell using a spell slot of 3rd level or higher, the amount of ammunition that can be affected increases by two for each slot level above 2nd.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Vous plantez quatre munitions non magiques – des flèches ou des carreaux d’arbalète – dans le sol à portée et vous les recouvrez de magie pour protéger une zone. Jusqu’à la fin du sort, chaque fois qu’une créature autre que vous s’approche à moins de 30 pieds des munitions pour la première fois au cours d’un tour ou termine son tour à cet endroit, une munition s’envole pour la frapper. La créature doit réussir un jet de sauvegarde de Dextérité ou subir 1d6 dégâts perforants. La munition est alors détruite. Le sort prend fin lorsqu’il ne reste plus de munitions.",
+          "Lorsque vous lancez ce sort, vous pouvez désigner les créatures de votre choix et le sort les ignore.",
+          "<strong>Aux niveaux supérieurs.</strong>Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 3 ou supérieur, la quantité de munitions pouvant être affectée augmente de deux pour chaque niveau d'emplacement au-dessus du niveau 2.",
+        ],
+      },
+    ],
+  },
+};
+
+export const CROWN_OF_MADNESS: Spell = {
+  name: SpellName.CROWN_OF_MADNESS,
+  level: 2,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: false,
+  range: 120,
+  components: {
+    values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
+  },
+  duration: { value: 1, unit: TimeUnit.MINUTE },
+  concentration: true,
+  school: ENCHANTMENT,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [
+    ClassName.BARD,
+    ClassName.SORCERER,
+    ClassName.WARLOCK,
+    ClassName.WIZARD,
+  ],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "One humanoid of your choice that you can see within range must succeed on a Wisdom saving throw or become charmed by you for the duration. While the target is charmed in this way, a twisted crown of jagged iron appears on its head, and a madness glows in its eyes.",
+          "The charmed target must use its action before moving on each of its turns to make a melee attack against a creature other than itself that you mentally choose. The target can act normally on its turn if you choose no creature or if none are within its reach.",
+          "On your subsequent turns, you must use your action to maintain control over the target, or the spell ends. Also, the target can make a Wisdom saving throw at the end of each of its turns. On a success, the spell ends.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Un humanoïde de votre choix que vous pouvez voir à portée doit réussir un jet de sauvegarde de Sagesse ou être charmé par vous pendant la durée du sort. Tant que la cible est charmée de cette manière, une couronne tordue de fer déchiqueté apparaît sur sa tête et une folie brille dans ses yeux.",
+          "La cible charmée doit utiliser son action avant de se déplacer à chacun de ses tours pour effectuer une attaque au corps à corps contre une créature autre qu'elle-même que vous choisissez mentalement. La cible peut agir normalement à son tour si vous ne choisissez aucune créature ou si aucune n'est à sa portée.",
+          "Lors de vos tours suivants, vous devez utiliser votre action pour garder le contrôle sur la cible, sinon le sort se termine. De plus, la cible peut effectuer un jet de sauvegarde de Sagesse à la fin de chacun de ses tours. En cas de réussite, le sort se termine.",
         ],
       },
     ],
@@ -563,7 +674,6 @@ export const DARKNESS: Spell = {
   duration: { value: 10, unit: TimeUnit.MINUTE },
   concentration: true,
   school: EVOCATION,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -620,7 +730,6 @@ export const DARKVISION: Spell = {
   duration: { value: 8, unit: TimeUnit.HOUR },
   concentration: false,
   school: TRANSMUTATION,
-  tags: [SpellTag.BUFF],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -672,7 +781,6 @@ export const DETECT_THOUGHTS: Spell = {
   concentration: true,
   school: DIVINATION,
   save: Ability.WISDOM,
-  tags: [SpellTag.SOCIAL, SpellTag.DETECTION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -731,7 +839,6 @@ export const ENHANCE_ABILITY: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: true,
   school: TRANSMUTATION,
-  tags: [SpellTag.BUFF],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -797,7 +904,6 @@ export const ENLARGE_REDUCE: Spell = {
   concentration: true,
   school: TRANSMUTATION,
   save: Ability.CONSTITUTION,
-  tags: [SpellTag.BUFF],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WIZARD, ClassName.ARTIFICER],
@@ -840,7 +946,6 @@ export const ENTHRALL: Spell = {
   concentration: false,
   school: ENCHANTMENT,
   save: Ability.WISDOM,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.BARD, ClassName.WARLOCK],
@@ -876,7 +981,6 @@ export const FIND_STEED: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: CONJURATION,
-  tags: [SpellTag.SUMMONING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.PALADIN],
@@ -920,7 +1024,6 @@ export const FIND_TRAPS: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: DIVINATION,
-  tags: [SpellTag.DETECTION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.CLERIC, ClassName.DRUID, ClassName.RANGER],
@@ -966,9 +1069,6 @@ export const FLAME_BLADE: Spell = {
   duration: { value: 10, unit: TimeUnit.MINUTE },
   concentration: true,
   school: EVOCATION,
-  attack: SpellType.MELEE,
-  damage: DamageType.FIRE,
-  tags: [SpellTag.DAMAGE],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.DRUID],
@@ -1019,9 +1119,7 @@ export const FLAMING_SPHERE: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: true,
   school: CONJURATION,
-  damage: DamageType.FIRE,
   save: Ability.DEXTERITY,
-  tags: [SpellTag.DAMAGE],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1078,7 +1176,6 @@ export const GENTLE_REPOSE: Spell = {
   duration: { value: 10, unit: TimeUnit.DAY },
   concentration: false,
   school: NECROMANCY,
-  tags: [SpellTag.WARDING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1130,7 +1227,6 @@ export const GUST_OF_WIND: Spell = {
   concentration: true,
   school: EVOCATION,
   save: Ability.STRENGTH,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1187,8 +1283,6 @@ export const HEAT_METAL: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: true,
   school: TRANSMUTATION,
-  damage: DamageType.FIRE,
-  tags: [SpellTag.DAMAGE, SpellTag.DEBUFF],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1242,8 +1336,6 @@ export const HOLD_PERSON: Spell = {
   concentration: true,
   school: ENCHANTMENT,
   save: Ability.WISDOM,
-  condition: Condition.PARALYZED,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1301,8 +1393,6 @@ export const INVISIBILITY: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: true,
   school: ILLUSION,
-  condition: Condition.INVISIBLE,
-  tags: [SpellTag.BUFF],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1348,7 +1438,6 @@ export const KNOCK: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: TRANSMUTATION,
-  tags: [SpellTag.UTILITY],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1395,7 +1484,6 @@ export const LESSER_RESTORATION: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: ABJURATION,
-  tags: [SpellTag.HEALING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1450,7 +1538,6 @@ export const LEVITATE: Spell = {
   concentration: true,
   school: TRANSMUTATION,
   save: Ability.CONSTITUTION,
-  tags: [SpellTag.MOVEMENT],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WIZARD, ClassName.ARTIFICER],
@@ -1498,7 +1585,6 @@ export const LOCATE_ANIMALS_OR_PLANTS: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: DIVINATION,
-  tags: [SpellTag.DETECTION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.BARD, ClassName.DRUID, ClassName.RANGER],
@@ -1542,7 +1628,6 @@ export const LOCATE_OBJECT: Spell = {
   duration: { value: 10, unit: TimeUnit.MINUTE },
   concentration: true,
   school: DIVINATION,
-  tags: [SpellTag.DETECTION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1597,7 +1682,6 @@ export const MAGIC_MOUTH: Spell = {
   duration: { value: -1 },
   concentration: false,
   school: ILLUSION,
-  tags: [SpellTag.COMMUNICATION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.BARD, ClassName.WIZARD, ClassName.ARTIFICER],
@@ -1637,8 +1721,6 @@ export const MAGIC_WEAPON: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: true,
   school: TRANSMUTATION,
-  damage: DamageType.BLUDGEONING,
-  tags: [SpellTag.BUFF],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1672,6 +1754,51 @@ export const MAGIC_WEAPON: Spell = {
   },
 };
 
+export const MELFS_ACID_ARROW: Spell = {
+  name: SpellName.MELFS_ACID_ARROW,
+  level: 2,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: false,
+  range: 0,
+  components: {
+    values: [
+      SpellComponent.VERBAL,
+      SpellComponent.SOMMATIC,
+      SpellComponent.MATERIAL,
+    ],
+    material: {
+      en: "Powdered rhubarb leaf and an adder’s stomach",
+      fr: "Feuille de rhubarbe en poudre et estomac de vipère",
+    },
+  },
+  duration: { value: 0 },
+  concentration: true,
+  school: TRANSMUTATION,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.WIZARD],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "A shimmering green arrow streaks toward a target within range and bursts in a spray of acid. Make a ranged spell attack against the target. On a hit, the target takes 4d4 acid damage immediately and 2d4 acid damage at the end of its next turn. On a miss, the arrow splashes the target with acid for half as much of the initial damage and no damage at the end of its next turn.",
+          "<strong>At Higher Levels.</strong> When you cast this spell using a spell slot of 3rd level or higher, the damage (both initial and later) increases by 1d4 for each slot level above 2nd.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Une flèche verte scintillante fonce vers une cible à portée et explose dans un jet d'acide. Lancez une attaque de sort à distance contre la cible. En cas de succès, la cible subit immédiatement 4d4 dégâts d'acide et 2d4 dégâts d'acide à la fin de son prochain tour. En cas d'échec, la flèche éclabousse la cible d'acide pour la moitié des dégâts initiaux et aucun dégât à la fin de son prochain tour.",
+          "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 3 ou supérieur, les dégâts (initial et ultérieur) augmentent de 1d4 pour chaque niveau d'emplacement au-dessus du niveau 2.",
+        ],
+      },
+    ],
+  },
+};
+
 export const MIRROR_IMAGE: Spell = {
   name: SpellName.MIRROR_IMAGE,
   level: 2,
@@ -1684,7 +1811,6 @@ export const MIRROR_IMAGE: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: false,
   school: ILLUSION,
-  tags: [SpellTag.DECEPTION, SpellTag.WARDING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1735,7 +1861,6 @@ export const MISTY_STEP: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: CONJURATION,
-  tags: [SpellTag.TELEPORTATION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1792,8 +1917,6 @@ export const MOONBEAM: Spell = {
   concentration: true,
   school: EVOCATION,
   save: Ability.CONSTITUTION,
-  damage: DamageType.RADIANT,
-  tags: [SpellTag.DAMAGE, SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1832,6 +1955,55 @@ export const MOONBEAM: Spell = {
   },
 };
 
+export const NYSTULS_MAGIC_AURA: Spell = {
+  name: SpellName.NYSTULS_MAGIC_AURA,
+  level: 2,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: false,
+  range: 0,
+  components: {
+    values: [
+      SpellComponent.VERBAL,
+      SpellComponent.SOMMATIC,
+      SpellComponent.MATERIAL,
+    ],
+    material: {
+      en: "A small square of silk",
+      fr: "Un petit carré de soie",
+    },
+  },
+  duration: { value: 1, unit: TimeUnit.DAY },
+  concentration: false,
+  school: ILLUSION,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.WIZARD],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "You place an illusion on a creature or an object you touch so that divination spells reveal false information about it. The target can be a willing creature or an object that isn’t being carried or worn by another creature.",
+          "When you cast the spell, choose one or both of the following effects. The effect lasts for the duration. If you cast this spell on the same creature or object every day for 30 days, placing the same effect on it each time, the illusion lasts until it is dispelled.",
+          "<strong>False Aura.</strong> You change the way the target appears to spells and magical effects, such as Detect Magic, that detect magical auras. You can make a nonmagical object appear magical, a magical object appear nonmagical, or change the object’s magical aura so that it appears to belong to a specific school of magic that you choose. When you use this effect on an object, you can make the false magic apparent to any creature that handles the item.",
+          "<strong>Mask.</strong> You change the way the target appears to spells and magical effects that detect creature types, such as a paladin’s Divine Sense or the trigger of a symbol spell. You choose a creature type and other spells and magical effects treat the target as if it were a creature of that type or of that alignment.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Vous placez une illusion sur une créature ou un objet que vous touchez afin que les sorts de divination révèlent de fausses informations à son sujet. La cible peut être une créature consentante ou un objet qui n'est pas porté par une autre créature.",
+          "Lorsque vous lancez le sort, choisissez l'un ou les deux effets suivants. L'effet dure pendant toute la durée. Si vous lancez ce sort sur la même créature ou le même objet tous les jours pendant 30 jours, en lui appliquant le même effet à chaque fois, l'illusion dure jusqu'à ce qu'elle soit dissipée.",
+          "<strong>Fausse aura.</strong> Vous modifiez la façon dont la cible apparaît aux sorts et aux effets magiques, tels que Détection de la magie, qui détectent les auras magiques. Vous pouvez faire en sorte qu'un objet non magique paraisse magique, qu'un objet magique paraisse non magique ou que l'aura magique de l'objet paraisse appartenir à une école de magie spécifique de votre choix. Lorsque vous utilisez cet effet sur un objet, vous pouvez rendre la fausse magie apparente à toute créature qui manipule l'objet.",
+          "<strong>Masque.</strong> Vous modifiez la façon dont la cible apparaît aux sorts et effets magiques qui détectent les types de créatures, comme le Sens divin d'un paladin ou le déclenchement d'un sort symbole. Vous choisissez un type de créature et les autres sorts et effets magiques traitent la cible comme s'il s'agissait d'une créature de ce type ou de cet alignement.",
+        ],
+      },
+    ],
+  },
+};
+
 export const PASS_WITHOUT_TRACE: Spell = {
   name: SpellName.PASS_WITHOUT_TRACE,
   level: 2,
@@ -1852,7 +2024,6 @@ export const PASS_WITHOUT_TRACE: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: true,
   school: ABJURATION,
-  tags: [SpellTag.BUFF, SpellTag.EXPLORATION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1893,7 +2064,6 @@ export const PRAYER_OF_HEALING: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: ABJURATION,
-  tags: [SpellTag.HEALING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.CLERIC],
@@ -1931,7 +2101,6 @@ export const PROTECTION_FROM_POISON: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: false,
   school: ABJURATION,
-  tags: [SpellTag.BUFF, SpellTag.WARDING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1976,7 +2145,6 @@ export const RAY_OF_ENFEEBLEMENT: Spell = {
   concentration: true,
   school: NECROMANCY,
   save: Ability.CONSTITUTION,
-  tags: [SpellTag.DEBUFF],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.WARLOCK, ClassName.ARTIFICER],
@@ -2022,7 +2190,6 @@ export const ROPE_TRICK: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: false,
   school: TRANSMUTATION,
-  tags: [SpellTag.UTILITY],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.WIZARD, ClassName.ARTIFICER],
@@ -2064,9 +2231,6 @@ export const SCORCHING_RAY: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: EVOCATION,
-  attack: SpellType.RANGED,
-  damage: DamageType.FIRE,
-  tags: [SpellTag.DAMAGE],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -2122,7 +2286,6 @@ export const SEE_INVISIBILITY: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: false,
   school: DIVINATION,
-  tags: [SpellTag.DETECTION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -2176,8 +2339,6 @@ export const SHATTER: Spell = {
   concentration: false,
   school: EVOCATION,
   save: Ability.CONSTITUTION,
-  damage: DamageType.THUNDER,
-  tags: [SpellTag.DETECTION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -2226,7 +2387,6 @@ export const SILENCE: Spell = {
   duration: { value: 10, unit: TimeUnit.MINUTE },
   concentration: true,
   school: ILLUSION,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -2279,7 +2439,6 @@ export const SPIDER_CLIMB: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: true,
   school: TRANSMUTATION,
-  tags: [SpellTag.BUFF, SpellTag.MOVEMENT],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -2332,7 +2491,6 @@ export const SPIKE_GROWTH: Spell = {
   duration: { value: 10, unit: TimeUnit.MINUTE },
   concentration: true,
   school: TRANSMUTATION,
-  tags: [SpellTag.DAMAGE, SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -2377,9 +2535,6 @@ export const SPIRITUAL_WEAPON: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: false,
   school: EVOCATION,
-  attack: SpellType.MELEE,
-  damage: DamageType.FORCE,
-  tags: [SpellTag.DAMAGE],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -2431,7 +2586,6 @@ export const SUGGESTION: Spell = {
   concentration: true,
   school: ENCHANTMENT,
   save: Ability.WISDOM,
-  tags: [SpellTag.CONTROL, SpellTag.SOCIAL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -2487,7 +2641,6 @@ export const WARDING_BOND: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: true,
   school: ABJURATION,
-  tags: [SpellTag.BUFF, SpellTag.WARDING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -2541,8 +2694,6 @@ export const WEB: Spell = {
   concentration: true,
   school: CONJURATION,
   save: Ability.DEXTERITY,
-  condition: Condition.RESTRAINED,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -2593,7 +2744,6 @@ export const ZONE_OF_THRUTH: Spell = {
   concentration: false,
   school: ENCHANTMENT,
   save: Ability.CHARISMA,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -2633,11 +2783,14 @@ export const SECOND_LEVEL_SPELLS_2014: Spell[] = [
   ARCANE_LOCK,
   AUGURY,
   BARKSKIN,
+  BEAST_SENSE,
   BLIDNESS_DEAFNESS,
   BLUR,
   BRANDING_SMITE,
   CALM_EMOTIONS,
   CONTINUAL_FLAME,
+  CORDON_OF_ARROWS,
+  CROWN_OF_MADNESS,
   DARKNESS,
   DARKVISION,
   DETECT_THOUGHTS,
@@ -2660,9 +2813,11 @@ export const SECOND_LEVEL_SPELLS_2014: Spell[] = [
   LOCATE_OBJECT,
   MAGIC_MOUTH,
   MAGIC_WEAPON,
+  MELFS_ACID_ARROW,
   MIRROR_IMAGE,
   MISTY_STEP,
   MOONBEAM,
+  NYSTULS_MAGIC_AURA,
   PASS_WITHOUT_TRACE,
   PRAYER_OF_HEALING,
   PROTECTION_FROM_POISON,

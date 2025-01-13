@@ -1,5 +1,5 @@
 import { SpellName } from "~dtos/enums/spell-name";
-import Spell, { SpellComponent, SpellTag, SpellType } from "../spell";
+import Spell, { SpellComponent } from "../spell";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import {
   ABJURATION,
@@ -14,7 +14,6 @@ import {
 import { Source } from "~dtos/enums/source";
 import { ClassName } from "~dtos/enums/class-name";
 import { Ability } from "~dtos/enums/ability";
-import { DamageType } from "~dtos/enums/damage-type";
 import { CUBE, SPHERE } from "../area-shape";
 
 export const ACID_SPLASH: Spell = {
@@ -30,8 +29,6 @@ export const ACID_SPLASH: Spell = {
   concentration: false,
   school: CONJURATION,
   save: Ability.DEXTERITY,
-  damage: DamageType.ACID,
-  tags: [SpellTag.DAMAGE],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WIZARD, ClassName.ARTIFICER],
@@ -57,6 +54,41 @@ export const ACID_SPLASH: Spell = {
   },
 };
 
+export const BLADE_WARD: Spell = {
+  name: SpellName.BLADE_WARD,
+  level: 0,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: false,
+  range: -1,
+  components: {
+    values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
+  },
+  duration: { value: 1, unit: TimeUnit.ROUND },
+  concentration: false,
+  school: ABJURATION,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.BARD, ClassName.SORCERER, ClassName.WARLOCK],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "You extend your hand and trace a sigil of warding in the air. Until the end of your next turn, you have resistance against bludgeoning, piercing, and slashing damage dealt by weapon attacks",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Vous étendez votre main et tracez un sceau de protection dans l'air. Jusqu'à la fin de votre prochain tour, vous avez une résistance contre les dégâts contondants, perforants et tranchants infligés par les attaques d'armes",
+        ],
+      },
+    ],
+  },
+};
+
 export const CHILL_TOUCH: Spell = {
   name: SpellName.CHILL_TOUCH,
   level: 0,
@@ -69,9 +101,6 @@ export const CHILL_TOUCH: Spell = {
   duration: { value: 1, unit: TimeUnit.ROUND },
   concentration: false,
   school: NECROMANCY,
-  attack: SpellType.RANGED,
-  damage: DamageType.NECROTIC,
-  tags: [SpellTag.DAMAGE],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WARLOCK, ClassName.WIZARD],
@@ -119,7 +148,6 @@ export const DANCING_LIGHTS: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: true,
   school: EVOCATION,
-  tags: [SpellTag.UTILITY],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -162,7 +190,6 @@ export const DRUIDCRAFT: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: TRANSMUTATION,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.DRUID],
@@ -200,9 +227,6 @@ export const ELDRITCH_BLAST: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: EVOCATION,
-  tags: [SpellTag.DAMAGE],
-  attack: SpellType.RANGED,
-  damage: DamageType.FORCE,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.WARLOCK],
@@ -228,6 +252,50 @@ export const ELDRITCH_BLAST: Spell = {
   },
 };
 
+export const FRIENDS: Spell = {
+  name: SpellName.FRIENDS,
+  level: 0,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: false,
+  range: -1,
+  components: {
+    values: [SpellComponent.SOMMATIC, SpellComponent.MATERIAL],
+    material: {
+      en: "A small amount of makeup appliedto the face as this spell is cast",
+      fr: "Une petite quantité de maquillage est appliquée sur le visage pendant que ce sort est lancé.",
+    },
+  },
+  duration: { value: 1, unit: TimeUnit.MINUTE },
+  concentration: true,
+  school: ENCHANTMENT,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [
+    ClassName.BARD,
+    ClassName.SORCERER,
+    ClassName.WARLOCK,
+    ClassName.WIZARD,
+  ],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "For the duration, you have advantage on all Charisma checks directed at one creature of your choice that isn’t hostile toward you. W hen the spell ends, the creature realizes that you used magic to influence its mood and becomes hostile towards you. A creature proneto violence might attack you. Another creature might seek retribution in other ways (at the DM ’s discretion),depending on the nature of your interaction with it",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Pendant toute la durée du sort, vous bénéficiez d'un avantage sur tous les tests de Charisme dirigés contre une créature de votre choix qui n'est pas hostile envers vous. Lorsque le sort se termine, la créature réalise que vous avez utilisé la magie pour influencer son humeur et devient hostile envers vous. Une créature encline à la violence peut vous attaquer. Une autre créature peut chercher à se venger d'une autre manière (à la discrétion du DM), en fonction de la nature de votre interaction avec elle",
+        ],
+      },
+    ],
+  },
+};
+
 export const FIRE_BOLT: Spell = {
   name: SpellName.FIRE_BOLT,
   level: 0,
@@ -240,9 +308,6 @@ export const FIRE_BOLT: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: EVOCATION,
-  tags: [SpellTag.DAMAGE],
-  attack: SpellType.RANGED,
-  damage: DamageType.FIRE,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WIZARD, ClassName.ARTIFICER],
@@ -280,7 +345,6 @@ export const GUIDANCE: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: true,
   school: DIVINATION,
-  tags: [SpellTag.BUFF],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.CLERIC, ClassName.DRUID, ClassName.ARTIFICER],
@@ -322,7 +386,6 @@ export const LIGHT: Spell = {
   concentration: false,
   school: EVOCATION,
   save: Ability.DEXTERITY,
-  tags: [SpellTag.CREATION, SpellTag.UTILITY],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -366,7 +429,6 @@ export const MAGE_HAND: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: false,
   school: CONJURATION,
-  tags: [SpellTag.UTILITY],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -417,7 +479,6 @@ export const MENDING: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: TRANSMUTATION,
-  tags: [SpellTag.UTILITY],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -470,7 +531,6 @@ export const MESSAGE: Spell = {
   duration: { value: 1, unit: TimeUnit.ROUND },
   concentration: false,
   school: TRANSMUTATION,
-  tags: [SpellTag.COMMUNICATION, SpellTag.SOCIAL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -518,7 +578,6 @@ export const MINOR_ILLUSION: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: false,
   school: ILLUSION,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -566,8 +625,6 @@ export const POISON_SPRAY: Spell = {
   concentration: false,
   school: CONJURATION,
   save: Ability.CONSTITUTION,
-  damage: DamageType.POISON,
-  tags: [SpellTag.DAMAGE],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -611,7 +668,6 @@ export const PRESTIGITATION: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: false,
   school: TRANSMUTATION,
-  tags: [SpellTag.UTILITY],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -657,9 +713,6 @@ export const PRODUCE_FLAME: Spell = {
   duration: { value: 10, unit: TimeUnit.MINUTE },
   concentration: false,
   school: CONJURATION,
-  attack: SpellType.RANGED,
-  damage: DamageType.FIRE,
-  tags: [SpellTag.CREATION, SpellTag.DAMAGE],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.DRUID],
@@ -699,9 +752,6 @@ export const RAY_OF_FROST: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: EVOCATION,
-  attack: SpellType.RANGED,
-  damage: DamageType.COLD,
-  tags: [SpellTag.DAMAGE],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WIZARD, ClassName.ARTIFICER],
@@ -744,7 +794,6 @@ export const RESISTANCE: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: true,
   school: ABJURATION,
-  tags: [SpellTag.BUFF],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.CLERIC, ClassName.DRUID, ClassName.ARTIFICER],
@@ -781,8 +830,6 @@ export const SACRED_FLAME: Spell = {
   concentration: false,
   school: EVOCATION,
   save: Ability.DEXTERITY,
-  damage: DamageType.RADIANT,
-  tags: [SpellTag.DAMAGE],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.CLERIC],
@@ -828,9 +875,6 @@ export const SHILLELAGH: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: false,
   school: TRANSMUTATION,
-  attack: SpellType.MELEE,
-  damage: DamageType.BLUDGEONING,
-  tags: [SpellTag.DAMAGE, SpellTag.BUFF],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.DRUID],
@@ -866,9 +910,6 @@ export const SHOCKING_GRASP: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: EVOCATION,
-  attack: SpellType.MELEE,
-  damage: DamageType.LIGHTNING,
-  tags: [SpellTag.DAMAGE],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WIZARD, ClassName.ARTIFICER],
@@ -906,7 +947,6 @@ export const SPARE_THE_DYING: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: NECROMANCY,
-  tags: [SpellTag.HEALING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.CLERIC, ClassName.ARTIFICER],
@@ -942,7 +982,6 @@ export const THAUMATURGY: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: false,
   school: TRANSMUTATION,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.CLERIC],
@@ -970,6 +1009,51 @@ export const THAUMATURGY: Spell = {
   },
 };
 
+export const THORN_WHIP: Spell = {
+  name: SpellName.THORN_WHIP,
+  level: 0,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: false,
+  range: 30,
+  components: {
+    values: [
+      SpellComponent.VERBAL,
+      SpellComponent.SOMMATIC,
+      SpellComponent.MATERIAL,
+    ],
+    material: {
+      en: "The stem o f a plant with thorns",
+      fr: "La tige d'une plante avec des épines",
+    },
+  },
+  duration: { value: 0 },
+  concentration: false,
+  school: TRANSMUTATION,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.DRUID, ClassName.ARTIFICER],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "You create a long, vine-like whip covered in thorns that lashes out at your com m and toward a creature in range. Make a m elee spell attack against the target. If the attack hits, the creature takes 1d6 piercing damage, and if the creature is Large or smaller, you pull the creature up to 10 feet closer to you.",
+          "This spell’s damage increases by 1d6 w hen you reach 5th level (2d6), 11th level (3d6), and 17th level (4d6).",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Vous créez un long fouet semblable à une vigne, couvert d'épines, qui frappe votre commandant et une créature à portée. Lancez une attaque de mêlée contre la cible. Si l'attaque touche, la créature subit 1d6 dégâts perforants, et si la créature est de taille G ou plus petite, vous attirez la créature jusqu'à 3 mètres plus près de vous.",
+          "Les dégâts de ce sort augmentent de 1d6 lorsque vous atteignez le niveau 5 (2d6), le niveau 11 (3d6) et le niveau 17 (4d6).",
+        ],
+      },
+    ],
+  },
+};
+
 export const TRUE_STRIKE: Spell = {
   name: SpellName.TRUE_STRIKE,
   level: 0,
@@ -982,7 +1066,6 @@ export const TRUE_STRIKE: Spell = {
   duration: { value: 1, unit: TimeUnit.ROUND },
   concentration: true,
   school: DIVINATION,
-  tags: [SpellTag.FOREKNOWLEDGE],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1024,8 +1107,6 @@ export const VICIOUS_MOCKERY: Spell = {
   concentration: false,
   school: ENCHANTMENT,
   save: Ability.WISDOM,
-  damage: DamageType.PSYCHIC,
-  tags: [SpellTag.DAMAGE, SpellTag.DEBUFF],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.BARD],
@@ -1053,11 +1134,13 @@ export const VICIOUS_MOCKERY: Spell = {
 
 export const CANTRIPS_2014: Spell[] = [
   ACID_SPLASH,
+  BLADE_WARD,
   CHILL_TOUCH,
   DANCING_LIGHTS,
   DRUIDCRAFT,
   ELDRITCH_BLAST,
   FIRE_BOLT,
+  FRIENDS,
   GUIDANCE,
   LIGHT,
   MAGE_HAND,
@@ -1074,6 +1157,7 @@ export const CANTRIPS_2014: Spell[] = [
   SHOCKING_GRASP,
   SPARE_THE_DYING,
   THAUMATURGY,
+  THORN_WHIP,
   TRUE_STRIKE,
   VICIOUS_MOCKERY,
 ];

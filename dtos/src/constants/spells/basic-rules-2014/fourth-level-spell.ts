@@ -1,6 +1,5 @@
 import { Ability } from "~dtos/enums/ability";
 import { ClassName } from "~dtos/enums/class-name";
-import { DamageType } from "~dtos/enums/damage-type";
 import { Source } from "~dtos/enums/source";
 import { SpellName } from "~dtos/enums/spell-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
@@ -15,9 +14,8 @@ import {
   NECROMANCY,
   TRANSMUTATION,
 } from "../school-of-magic";
-import Spell, { SpellComponent, SpellTag } from "../spell";
+import Spell, { SpellComponent } from "../spell";
 import { CUBE, CYLINDER, SPHERE } from "../area-shape";
-import { Condition } from "~dtos/enums/conditions";
 
 export const ARCANE_EYE: Spell = {
   name: SpellName.ARCANE_EYE,
@@ -39,7 +37,6 @@ export const ARCANE_EYE: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: true,
   school: DIVINATION,
-  tags: [SpellTag.DETECTION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -73,6 +70,78 @@ export const ARCANE_EYE: Spell = {
   },
 };
 
+export const AURA_OF_LIFE: Spell = {
+  name: SpellName.AURA_OF_LIFE,
+  level: 4,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: false,
+  range: 30,
+  area: { distance: 30, type: SPHERE },
+  components: {
+    values: [SpellComponent.VERBAL],
+  },
+  duration: { value: 10, unit: TimeUnit.MINUTE },
+  concentration: true,
+  school: ABJURATION,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.CLERIC, ClassName.PALADIN],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "Life-preserving energy radiates from you in an aura with a 30-foot radius. Until the spell ends, the aura moves with you, centered on you. Each non-hostile creature in the aura (including you) has resistance to necrotic damage, and its hit point maximum can’t be reduced. In addition, a non-hostile, living creature regains 1 hit point when it starts its turn in the aura with 0 hit points.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Une énergie vitale émane de vous dans une aura d'un rayon de 30 pieds. Jusqu'à la fin du sort, l'aura se déplace avec vous, centrée sur vous. Chaque créature non hostile dans l'aura (y compris vous) a une résistance aux dégâts nécrotiques, et son maximum de points de vie ne peut pas être réduit. De plus, une créature vivante non hostile récupère 1 point de vie lorsqu'elle commence son tour dans l'aura avec 0 point de vie.",
+        ],
+      },
+    ],
+  },
+};
+
+export const AURA_OF_PURITY: Spell = {
+  name: SpellName.AURA_OF_PURITY,
+  level: 4,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: false,
+  range: 30,
+  area: { distance: 30, type: SPHERE },
+  components: {
+    values: [SpellComponent.VERBAL],
+  },
+  duration: { value: 10, unit: TimeUnit.MINUTE },
+  concentration: true,
+  school: ABJURATION,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.CLERIC, ClassName.PALADIN],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "Purifying energy radiates from you in an aura with a 30-foot radius. Until the spell ends, the aura moves with you, centered on you. Each non-hostile creature in the aura (including you) can’t become diseased, has resistance to poison damage, and has advantage on saving throws against effects that cause any of the following conditions: blinded, charmed, deafened, frightened, paralyzed, poisoned, and stunned.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Une énergie purificatrice émane de vous dans une aura d'un rayon de 30 pieds. Jusqu'à la fin du sort, l'aura se déplace avec vous, centrée sur vous. Chaque créature non hostile dans l'aura (y compris vous) ne peut pas être malade, a une résistance aux dégâts de poison et a un avantage aux jets de sauvegarde contre les effets qui provoquent l'une des conditions suivantes : aveuglement, charme, assourdissement, effroi, paralysie, empoisonnement et étourdissement.",
+        ],
+      },
+    ],
+  },
+};
+
 export const BANISHMENT: Spell = {
   name: SpellName.BANISHMENT,
   level: 4,
@@ -94,7 +163,6 @@ export const BANISHMENT: Spell = {
   concentration: true,
   school: ABJURATION,
   save: Ability.CHARISMA,
-  tags: [SpellTag.CONTROL, SpellTag.BANISHMENT],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -143,8 +211,6 @@ export const BLIGHT: Spell = {
   concentration: false,
   school: NECROMANCY,
   save: Ability.CONSTITUTION,
-  damage: DamageType.NECROTIC,
-  tags: [SpellTag.DAMAGE],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -198,7 +264,6 @@ export const COMPULSION: Spell = {
   concentration: true,
   school: ENCHANTMENT,
   save: Ability.WISDOM,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -252,7 +317,6 @@ export const CONFUSION: Spell = {
   concentration: true,
   school: ENCHANTMENT,
   save: Ability.WISDOM,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -300,7 +364,6 @@ export const CONJURE_MINOR_ELEMENTALS: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: true,
   school: CONJURATION,
-  tags: [SpellTag.SUMMONING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.DRUID, ClassName.WIZARD],
@@ -358,7 +421,6 @@ export const CONJURE_WOODLAND_BEINGS: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: true,
   school: CONJURATION,
-  tags: [SpellTag.SUMMONING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.DRUID, ClassName.RANGER],
@@ -417,8 +479,6 @@ export const CONTROL_WATER: Spell = {
   concentration: true,
   school: TRANSMUTATION,
   save: Ability.STRENGTH,
-  damage: DamageType.BLUDGEONING,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -479,7 +539,6 @@ export const DEATH_WARD: Spell = {
   duration: { value: 8, unit: TimeUnit.HOUR },
   concentration: false,
   school: ABJURATION,
-  tags: [SpellTag.BUFF, SpellTag.WARDING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -529,7 +588,6 @@ export const DIMENSION_DOOR: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: CONJURATION,
-  tags: [SpellTag.TELEPORTATION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -584,7 +642,6 @@ export const DIVINATION_SPELL: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: DIVINATION,
-  tags: [SpellTag.FOREKNOWLEDGE],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -630,8 +687,6 @@ export const DOMINATE_BEAST: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: true,
   school: ENCHANTMENT,
-  condition: Condition.CHARMED,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -670,6 +725,54 @@ export const DOMINATE_BEAST: Spell = {
   },
 };
 
+export const EVARDS_BLACK_TENTACLES: Spell = {
+  name: SpellName.EVARDS_BLACK_TENTACLES,
+  level: 4,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: false,
+  range: 90,
+  components: {
+    values: [
+      SpellComponent.VERBAL,
+      SpellComponent.SOMMATIC,
+      SpellComponent.MATERIAL,
+    ],
+    material: {
+      en: "A piece of tentacle from a giant octopus or a giant squid",
+      fr: "Un morceau de tentacule d'une pieuvre géante ou d'un calmar géant",
+    },
+  },
+  duration: { value: 1, unit: TimeUnit.MINUTE },
+  concentration: true,
+  school: CONJURATION,
+  save: Ability.DEXTERITY,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.WIZARD],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "Squirming, ebony tentacles fill a 20-foot square on ground that you can see within range. For the duration, these tentacles turn the ground in the area into difficult terrain.",
+          "When a creature enters the affected area for the first time on a turn or starts its turn there, the creature must succeed on a Dexterity saving throw or take 3d6 bludgeoning damage and be restrained by the tentacles until the spell ends. A creature that starts its turn in the area and is already restrained by the tentacles takes 3d6 bludgeoning damage.",
+          "A creature restrained by the tentacles can use its action to make a Strength or Dexterity check (its choice) against your spell save DC. On a success, it frees itself.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Des tentacules d'ébène se tortillant remplissent une zone de 20 pieds sur le sol que vous pouvez voir à portée. Pendant la durée du sort, ces tentacules transforment le sol de la zone en terrain difficile.",
+          "Lorsqu'une créature entre dans la zone affectée pour la première fois au cours d'un tour ou commence son tour là-bas, la créature doit réussir un jet de sauvegarde de Dextérité ou subir 3d6 dégâts contondants et être entravée par les tentacules jusqu'à la fin du sort. Une créature qui commence son tour dans la zone et est déjà entravée par les tentacules subit 3d6 dégâts contondants.",
+          "Une créature entravée par les tentacules peut utiliser son action pour faire un test de Force ou de Dextérité (au choix) contre le DD de sauvegarde de votre sort. En cas de réussite, elle se libère.",
+        ],
+      },
+    ],
+  },
+};
+
 export const FABRICATE: Spell = {
   name: SpellName.FABRICATE,
   level: 4,
@@ -683,7 +786,6 @@ export const FABRICATE: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: TRANSMUTATION,
-  tags: [SpellTag.CREATION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.WIZARD, ClassName.ARTIFICER, SubClassName.FORGE_DOMAIN],
@@ -731,8 +833,6 @@ export const FIRE_SHIELD: Spell = {
   duration: { value: 10, unit: TimeUnit.MINUTE },
   concentration: false,
   school: EVOCATION,
-  damage: DamageType.FIRE,
-  tags: [SpellTag.DAMAGE, SpellTag.BUFF],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -787,8 +887,6 @@ export const FREEDOM_OF_MOVEMENT: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: false,
   school: ABJURATION,
-  damage: DamageType.FIRE,
-  tags: [SpellTag.BUFF, SpellTag.MOVEMENT],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -840,7 +938,6 @@ export const GIANT_INSECT: Spell = {
   duration: { value: 10, unit: TimeUnit.MINUTE },
   concentration: true,
   school: TRANSMUTATION,
-  tags: [SpellTag.SUMMONING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.DRUID],
@@ -870,6 +967,44 @@ export const GIANT_INSECT: Spell = {
   },
 };
 
+export const GRASPING_VINE: Spell = {
+  name: SpellName.GRASPING_VINE,
+  level: 4,
+  castingTime: { value: 1, unit: TimeUnit.BONUS_ACTION },
+  ritual: false,
+  range: 30,
+  components: {
+    values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
+  },
+  duration: { value: 1, unit: TimeUnit.MINUTE },
+  concentration: true,
+  school: CONJURATION,
+  save: Ability.DEXTERITY,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.DRUID, ClassName.RANGER],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "You conjure a vine that sprouts from the ground in an unoccupied space of your choice that you can see within range. When you cast this spell, you can direct the vine to lash out at a creature within 30 feet of it that you can see. That creature must succeed on a Dexterity saving throw or be pulled 20 feet directly toward the vine.",
+          "Until the spell ends, you can direct the vine to lash out at the same creature or another one as a bonus action on each of your turns.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Vous invoquez une vigne qui pousse du sol dans un espace inoccupé de votre choix que vous pouvez voir à portée. Lorsque vous lancez ce sort, vous pouvez ordonner à la vigne de s'en prendre à une créature à moins de 9 mètres d'elle que vous pouvez voir. Cette créature doit réussir un jet de sauvegarde de Dextérité ou être tirée à 6 mètres directement vers la vigne.",
+          "Jusqu'à la fin du sort, vous pouvez ordonner à la vigne de s'en prendre à la même créature ou à une autre en tant qu'action bonus à chacun de vos tours.",
+        ],
+      },
+    ],
+  },
+};
+
 export const GREATER_INVISIBILITY: Spell = {
   name: SpellName.GREATER_INVISIBILITY,
   level: 4,
@@ -882,8 +1017,6 @@ export const GREATER_INVISIBILITY: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: true,
   school: ILLUSION,
-  condition: Condition.INVISIBLE,
-  tags: [SpellTag.BUFF],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -934,8 +1067,6 @@ export const GUARDIAN_OF_FAITH: Spell = {
   concentration: false,
   school: CONJURATION,
   save: Ability.DEXTERITY,
-  damage: DamageType.RADIANT,
-  tags: [SpellTag.SUMMONING, SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -990,7 +1121,6 @@ export const HALLUCINATORY_TERRAIN: Spell = {
   duration: { value: 1, unit: TimeUnit.DAY },
   concentration: false,
   school: ILLUSION,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1045,8 +1175,6 @@ export const ICE_STORM: Spell = {
   concentration: false,
   school: EVOCATION,
   save: Ability.DEXTERITY,
-  damage: DamageType.BLUDGEONING,
-  tags: [SpellTag.DAMAGE, SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1082,6 +1210,53 @@ export const ICE_STORM: Spell = {
   },
 };
 
+export const LEOMUNDS_SECRET_CHEST: Spell = {
+  name: SpellName.LEOMUNDS_SECRET_CHEST,
+  level: 4,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: false,
+  range: 0,
+  components: {
+    values: [
+      SpellComponent.VERBAL,
+      SpellComponent.SOMMATIC,
+      SpellComponent.MATERIAL,
+    ],
+    material: {
+      en: "An exquisite chest, 3 feet by 2 feet by 2 feet, constructed from rare materials worth at least 5,000 gp, and a Tiny replica made from the same materials worth at least 50 gp",
+      fr: "Un coffre exquis, mesurant 3 pieds sur 2 pieds sur 2 pieds, construit à partir de matériaux rares valant au moins 5 000 po, et une réplique minuscule fabriquée à partir des mêmes matériaux valant au moins 50 po",
+    },
+  },
+  duration: { value: 0 },
+  concentration: true,
+  school: CONJURATION,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.WIZARD, ClassName.ARTIFICER],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "You hide a chest, and all its contents, on the Ethereal Plane. You must touch the chest and the miniature replica that serves as a material component for the spell. The chest can contain up to 12 cubic feet of nonliving material (3 feet by 2 feet by 2 feet).",
+          "While the chest remains on the Ethereal Plane, you can use an action and touch the replica to recall the chest. It appears in an unoccupied space on the ground within 5 feet of you. You can send the chest back to the Ethereal Plane by using an action and touching both the chest and the replica.",
+          "After 60 days, there is a cumulative 5 percent chance per day that the spell’s effect ends. This effect ends if you cast this spell again, if the smaller replica chest is destroyed, or if you choose to end the spell as an action. If the spell ends and the larger chest is on the Ethereal Plane, it is irretrievably lost.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Vous cachez un coffre et tout son contenu sur le plan éthéré. Vous devez toucher le coffre et la réplique miniature qui sert de composant matériel pour le sort. Le coffre peut contenir jusqu'à 12 pieds cubes de matière non vivante (3 pieds sur 2 pieds sur 2 pieds).",
+          "Tant que le coffre reste sur le plan éthéré, vous pouvez utiliser une action et toucher la réplique pour rappeler le coffre. Il apparaît dans un espace inoccupé au sol à moins de 5 pieds de vous. Vous pouvez renvoyer le coffre sur le plan éthéré en utilisant une action et en touchant à la fois le coffre et la réplique.",
+          "Après 60 jours, il y a 5 pour cent de chances cumulatives par jour que l'effet du sort prenne fin. Cet effet prend fin si vous lancez à nouveau ce sort, si la réplique plus petite du coffre est détruite ou si vous choisissez de mettre fin au sort par une action. Si le sort prend fin et que le plus grand coffre se trouve sur le plan éthéré, il est irrémédiablement perdu.",
+        ],
+      },
+    ],
+  },
+};
+
 export const LOCATE_CREATURE: Spell = {
   name: SpellName.LOCATE_CREATURE,
   level: 4,
@@ -1102,7 +1277,6 @@ export const LOCATE_CREATURE: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: true,
   school: DIVINATION,
-  tags: [SpellTag.DETECTION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1141,6 +1315,156 @@ export const LOCATE_CREATURE: Spell = {
   },
 };
 
+export const MORDENKAINENS_FAITHFUL_HOUND: Spell = {
+  name: SpellName.MORDENKAINENS_FAITHFUL_HOUND,
+  level: 4,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: false,
+  range: 30,
+  components: {
+    values: [
+      SpellComponent.VERBAL,
+      SpellComponent.SOMMATIC,
+      SpellComponent.MATERIAL,
+    ],
+    material: {
+      en: "A tiny silver whistle, a piece of bone, and a thread",
+      fr: "Un petit sifflet en argent, un morceau d'os et un fil",
+    },
+  },
+  duration: { value: 8, unit: TimeUnit.HOUR },
+  concentration: false,
+  school: CONJURATION,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.WIZARD, ClassName.ARTIFICER],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "You conjure a phantom watchdog in an unoccupied space that you can see within range, where it remains for the duration, until you dismiss it as an action, or until you move more than 100 feet away from it.",
+          "The hound is invisible to all creatures except you and can’t be harmed. When a Small or larger creature comes within 30 feet of it without first speaking the password that you specify when you cast this spell, the hound starts barking loudly. The hound sees invisible creatures and can see into the Ethereal Plane. It ignores illusions.",
+          "At the start of each of your turns, the hound attempts to bite one creature within 5 feet of it that is hostile to you. The hound’s attack bonus is equal to your spellcasting ability modifier + your proficiency bonus. On a hit, it deals 4d8 piercing damage.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Vous invoquez un chien de garde fantôme dans un espace inoccupé que vous pouvez voir à portée, où il reste pendant toute la durée, jusqu'à ce que vous le renvoyiez par une action, ou jusqu'à ce que vous vous éloigniez de plus de 100 pieds de lui.",
+          "Le chien est invisible pour toutes les créatures sauf vous et ne peut pas être blessé. Lorsqu'une créature de petite taille ou plus s'approche à moins de 30 pieds de lui sans avoir d'abord prononcé le mot de passe que vous avez spécifié lorsque vous avez lancé ce sort, le chien commence à aboyer bruyamment. Le chien voit les créatures invisibles et peut voir dans le plan éthéré. Il ignore les illusions.",
+          "Au début de chacun de vos tours, le chien tente de mordre une créature à 5 pieds de lui ou moins qui vous est hostile. Le bonus d'attaque du chien est égal à votre modificateur de capacité d'incantation + votre bonus de maîtrise. Sur un coup, il inflige 4d8 dégâts perforants.",
+        ],
+      },
+    ],
+  },
+};
+
+export const MORDENKAINENS_PRIVATE_SANCTUM: Spell = {
+  name: SpellName.MORDENKAINENS_PRIVATE_SANCTUM,
+  level: 4,
+  castingTime: { value: 10, unit: TimeUnit.MINUTE },
+  ritual: false,
+  range: 120,
+  area: { distance: 0, type: CUBE },
+  components: {
+    values: [
+      SpellComponent.VERBAL,
+      SpellComponent.SOMMATIC,
+      SpellComponent.MATERIAL,
+    ],
+    material: {
+      en: "A thin sheet of lead, a piece of opaque glass, a wad of cotton or cloth, and powdered chrysolite",
+      fr: "Une fine feuille de plomb, un morceau de verre opaque, une boule de coton ou de tissu et de la chrysolite en poudre",
+    },
+  },
+  duration: { value: 1, unit: TimeUnit.DAY },
+  concentration: false,
+  school: ABJURATION,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.WIZARD],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "You make an area within range magically secure. The area is a cube that can be as small as 5 feet to as large as 100 feet on each side. The spell lasts for the duration or until you use an action to dismiss it.",
+          "When you cast the spell, you decide what sort of security the spell provides, choosing any or all of the following properties:",
+          "<ul className='list-disc  my-2.5 ml-5'><li>Sound can't pass through the barrier at the edge of the warded area.</li><li>The barrier of the warded area appears dark and foggy, preventing vision (including darkvision) through it.</li><li>Sensors created by divination spells can't appear inside the protected area or pass through the barrier at its perimeter.</li><li>Creatures in the area can't be targeted by divination spells.</li><li>Nothing can teleport into or out of the warded area.</li><li>Planar travel is blocked within the warded area.</li></ul>",
+          "Casting this spell on the same spot every day for a year makes this effect permanent.",
+          "<strong>At Higher Levels.</strong> When you cast this spell using a spell slot of 5th level or higher, you can increase the size of the cube by 100 feet for each slot level beyond 4th. Thus you could protect a cube that can be up to 200 feet on one side by using a spell slot of 5th level.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Vous créez une zone à portée de protection magique. La zone est un cube qui peut mesurer entre 5 pieds et 100 pieds de côté. Le sort dure pendant toute la durée du sort ou jusqu'à ce que vous utilisiez une action pour le désactiver.",
+          "Lorsque vous lancez le sort, vous décidez du type de sécurité qu'il offre, en choisissant l'une ou l'ensemble des propriétés suivantes :",
+          "<ul className='list-disc my-2.5 ml-5'><li>Le son ne peut pas traverser la barrière au bord de la zone protégée.</li><li>La barrière de la zone protégée semble sombre et brumeuse, empêchant la vision (y compris la vision dans le noir) à travers elle.</li><li>Les capteurs créés par les sorts de divination ne peuvent pas apparaître à l'intérieur de la zone protégée ni traverser la barrière à son périmètre.</li><li>Les créatures dans la zone ne peuvent pas être ciblées par des sorts de divination.</li><li>Rien ne peut se téléporter dans ou hors de la zone protégée.</li><li>Les déplacements planaires sont bloqués dans la zone protégée.</li></ul>",
+          "Lancer ce sort au même endroit tous les jours pendant un an rend cet effet permanent.",
+          "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 5 ou supérieur, vous pouvez augmenter la taille du cube de 100 pieds pour chaque niveau d'emplacement au-delà du 4. Ainsi, vous pouvez protéger un cube pouvant mesurer jusqu'à 200 pieds d'un côté en utilisant un emplacement de sort de niveau 5.",
+        ],
+      },
+    ],
+  },
+};
+
+export const OTILUKES_RESILIENT_SPHERE: Spell = {
+  name: SpellName.OTILUKES_RESILIENT_SPHERE,
+  level: 4,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: false,
+  range: 30,
+  area: { distance: 0, type: SPHERE },
+  components: {
+    values: [
+      SpellComponent.VERBAL,
+      SpellComponent.SOMMATIC,
+      SpellComponent.MATERIAL,
+    ],
+    material: {
+      en: "A hemispherical piece of clear crystal and a matching hemispherical piece of gum arabic",
+      fr: "Un morceau hémisphérique de cristal clair et un morceau hémisphérique assorti de gomme arabique",
+    },
+  },
+  duration: { value: 1, unit: TimeUnit.MINUTE },
+  concentration: true,
+  school: EVOCATION,
+  save: Ability.DEXTERITY,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.WIZARD, SubClassName.OATH_OF_REDEMPTION],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "A sphere of shimmering force encloses a creature or object of Large size or smaller within range. An unwilling creature must make a Dexterity saving throw. On a failed save, the creature is enclosed for the duration.",
+          "Nothing--not physical objects, energy, or other spell effects--can pass through the barrier, in or out, though a creature in the sphere can breathe there. The sphere is immune to all damage, and a creature or object inside can't be damaged by attacks or effects originating from outside, nor can a creature inside the sphere damage anything outside it.",
+          "The sphere is weightless and just large enough to contain the creature or object inside. An enclosed creature can use its action to push against the sphere's walls and thus roll the sphere at up to half the creature's speed. Similarly, the globe can be picked up and moved by other creatures.",
+          "A disintegrate spell targeting the globe destroys it without harming anything inside it.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Une sphère de force chatoyante enferme une créature ou un objet de grande taille ou plus petit à portée. Une créature non consentante doit effectuer un jet de sauvegarde de Dextérité. En cas d'échec, la créature est enfermée pour la durée de l'enfermement.",
+          "Rien - ni les objets physiques, ni l'énergie, ni les autres effets de sorts - ne peut traverser la barrière, ni à l'intérieur ni à l'extérieur, bien qu'une créature dans la sphère puisse y respirer. La sphère est immunisée contre tous les dégâts, et une créature ou un objet à l'intérieur ne peut pas être endommagé par des attaques ou des effets provenant de l'extérieur, et une créature à l'intérieur de la sphère ne peut pas non plus endommager quoi que ce soit à l'extérieur.",
+          "La sphère est sans poids et juste assez grande pour contenir la créature ou l'objet à l'intérieur. Une créature enfermée peut utiliser son action pour pousser contre les parois de la sphère et ainsi faire rouler la sphère à une vitesse allant jusqu'à la moitié de la vitesse de la créature. De même, le globe peut être ramassé et déplacé par d'autres créatures.",
+          "Un sort de désintégration ciblant le globe le détruit sans rien blesser à l'intérieur.",
+        ],
+      },
+    ],
+  },
+};
+
 export const PHANTASMAL_KILLER: Spell = {
   name: SpellName.PHANTASMAL_KILLER,
   level: 4,
@@ -1154,8 +1478,6 @@ export const PHANTASMAL_KILLER: Spell = {
   concentration: true,
   school: ILLUSION,
   save: Ability.WISDOM,
-  damage: DamageType.PSYCHIC,
-  tags: [SpellTag.DAMAGE, SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1206,7 +1528,6 @@ export const POLYMORPH: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: true,
   school: TRANSMUTATION,
-  tags: [SpellTag.CONTROL, SpellTag.SHAPECHANGING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1244,6 +1565,42 @@ export const POLYMORPH: Spell = {
   },
 };
 
+export const STAGGERING_SMITE: Spell = {
+  name: SpellName.STAGGERING_SMITE,
+  level: 4,
+  castingTime: { value: 1, unit: TimeUnit.BONUS_ACTION },
+  ritual: false,
+  range: -1,
+  components: {
+    values: [SpellComponent.VERBAL],
+  },
+  duration: { value: 1, unit: TimeUnit.MINUTE },
+  concentration: true,
+  school: EVOCATION,
+  save: Ability.WISDOM,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.PALADIN],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "The next time you hit a creature with a melee weapon attack during this spell’s duration, your weapon pierces both body and mind, and the attack deals an extra 4d6 psychic damage to the target. The target must make a Wisdom saving throw. On a failed save, it has disadvantage on attack rolls and ability checks, and can’t take reactions, until the end of its next turn.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "La prochaine fois que vous frappez une créature avec une attaque d'arme de mêlée pendant la durée de ce sort, votre arme transperce à la fois le corps et l'esprit, et l'attaque inflige 4d6 dégâts psychiques supplémentaires à la cible. La cible doit faire un jet de sauvegarde de Sagesse. En cas d'échec, elle subit un désavantage aux jets d'attaque et de caractéristique, et ne peut pas prendre de réactions, jusqu'à la fin de son prochain tour.",
+        ],
+      },
+    ],
+  },
+};
+
 export const STONE_SHAPE: Spell = {
   name: SpellName.STONE_SHAPE,
   level: 4,
@@ -1264,7 +1621,6 @@ export const STONE_SHAPE: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: TRANSMUTATION,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1316,7 +1672,6 @@ export const STONESKIN: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: true,
   school: ABJURATION,
-  tags: [SpellTag.BUFF],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1373,8 +1728,6 @@ export const WALL_OF_FIRE: Spell = {
   concentration: true,
   school: EVOCATION,
   save: Ability.DEXTERITY,
-  damage: DamageType.FIRE,
-  tags: [SpellTag.DAMAGE, SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1415,6 +1768,8 @@ export const WALL_OF_FIRE: Spell = {
 
 export const THIRD_LEVEL_SPELLS_2014: Spell[] = [
   ARCANE_EYE,
+  AURA_OF_LIFE,
+  AURA_OF_PURITY,
   BANISHMENT,
   BLIGHT,
   COMPULSION,
@@ -1426,17 +1781,24 @@ export const THIRD_LEVEL_SPELLS_2014: Spell[] = [
   DIMENSION_DOOR,
   DIVINATION_SPELL,
   DOMINATE_BEAST,
+  EVARDS_BLACK_TENTACLES,
   FABRICATE,
   FIRE_SHIELD,
   FREEDOM_OF_MOVEMENT,
   GIANT_INSECT,
+  GRASPING_VINE,
   GREATER_INVISIBILITY,
   GUARDIAN_OF_FAITH,
   HALLUCINATORY_TERRAIN,
   ICE_STORM,
+  LEOMUNDS_SECRET_CHEST,
   LOCATE_CREATURE,
+  MORDENKAINENS_FAITHFUL_HOUND,
+  MORDENKAINENS_PRIVATE_SANCTUM,
+  OTILUKES_RESILIENT_SPHERE,
   PHANTASMAL_KILLER,
   POLYMORPH,
+  STAGGERING_SMITE,
   STONE_SHAPE,
   STONESKIN,
   WALL_OF_FIRE,

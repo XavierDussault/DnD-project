@@ -1,6 +1,5 @@
 import { Ability } from "~dtos/enums/ability";
 import { ClassName } from "~dtos/enums/class-name";
-import { DamageType } from "~dtos/enums/damage-type";
 import { Source } from "~dtos/enums/source";
 import { SpellName } from "~dtos/enums/spell-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
@@ -15,9 +14,8 @@ import {
   NECROMANCY,
   TRANSMUTATION,
 } from "../school-of-magic";
-import Spell, { SpellComponent, SpellTag } from "../spell";
+import Spell, { SpellComponent } from "../spell";
 import { CONE, CUBE, CYLINDER, SPHERE } from "../area-shape";
-import { Condition } from "~dtos/enums/conditions";
 
 export const ANIMATE_OBJECTS: Spell = {
   name: SpellName.ANIMATE_OBJECTS,
@@ -31,7 +29,6 @@ export const ANIMATE_OBJECTS: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: true,
   school: TRANSMUTATION,
-  tags: [SpellTag.CREATION, SpellTag.DAMAGE],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -94,7 +91,6 @@ export const ANTILIFE_SHELL: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: true,
   school: ABJURATION,
-  tags: [SpellTag.CONTROL, SpellTag.WARDING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -147,8 +143,6 @@ export const AWAKEN: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: TRANSMUTATION,
-  condition: Condition.CHARMED,
-  tags: [SpellTag.CREATION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.BARD, ClassName.DRUID],
@@ -174,6 +168,137 @@ export const AWAKEN: Spell = {
   },
 };
 
+export const BANISHING_SMITE: Spell = {
+  name: SpellName.BANISHING_SMITE,
+  level: 5,
+  castingTime: { value: 1, unit: TimeUnit.BONUS_ACTION },
+  ritual: false,
+  range: -1,
+  components: {
+    values: [SpellComponent.VERBAL],
+  },
+  duration: { value: 1, unit: TimeUnit.MINUTE },
+  concentration: true,
+  school: ABJURATION,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.PALADIN],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "The next time you hit a creature with a weapon attack before this spell ends, your weapon crackles with force, and the attack deals an extra 5d10 force damage to the target. Additionally, if this attack reduces the target to 50 hit points of fewer, you banish it. If the target is native to a different plane of existence than the one you’re on, the target disappears, returning to its home plane. If the target is native to the plane you’re on, the creature vanishes into a harmless demiplane. While there, the target is incapacitated. It remains there until the spell ends, at which point the target reappears in the space it left or in the nearest unoccupied space if that space is occupied.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "La prochaine fois que vous frappez une créature avec une attaque d'arme avant la fin de ce sort, votre arme crépite de force et l'attaque inflige 5d10 dégâts de force supplémentaires à la cible. De plus, si cette attaque réduit la cible à 50 points de vie ou moins, vous la bannissez. Si la cible est originaire d'un plan d'existence différent de celui sur lequel vous vous trouvez, elle disparaît et retourne sur son plan d'origine. Si la cible est originaire du plan sur lequel vous vous trouvez, la créature disparaît dans un demi-plan inoffensif. Pendant qu'elle s'y trouve, la cible est neutralisée. Elle y reste jusqu'à la fin du sort, après quoi elle réapparaît dans l'espace qu'elle a quitté ou dans l'espace inoccupé le plus proche si cet espace est occupé.",
+        ],
+      },
+    ],
+  },
+};
+
+export const BIGBYS_HAND: Spell = {
+  name: SpellName.BIGBYS_HAND,
+  level: 5,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: false,
+  range: 120,
+  components: {
+    values: [
+      SpellComponent.VERBAL,
+      SpellComponent.SOMMATIC,
+      SpellComponent.MATERIAL,
+    ],
+    material: {
+      en: "An eggshell and a snakeskin glove",
+      fr: "Une coquille d'œuf et un gant en peau de serpent",
+    },
+  },
+  duration: { value: 1, unit: TimeUnit.MINUTE },
+  concentration: true,
+  school: EVOCATION,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.SORCERER, ClassName.WIZARD, ClassName.ARTIFICER],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "You create a Large hand of shimmering, translucent force in an unoccupied space that you can see within range. The hand lasts for the spell's duration, and it moves at your command, mimicking the movements of your own hand.",
+          "The hand is an object that has AC 20 and hit points equal to your hit point maximum. If it drops to 0 hit points, the spell ends. It has a Strength of 26 (+8) and a Dexterity of 10 (+0). The hand doesn't fill its space.",
+          "When you cast the spell and as a bonus action on your subsequent turns, you can move the hand up to 60 feet and then cause one of the following effects with it.",
+          "<strong>Clenched Fist.</strong> The hand strikes one creature or object within 5 feet of it. Make a melee spell attack for the hand using your game statistics. On a hit, the target takes 4d8 force damage.",
+          "<strong>Forceful Hand.</strong> The hand attempts to push a creature within 5 feet of it in a direction you choose. Make a check with the hand's Strength contested by the Strength (Athletics) check of the target. If the target is Medium or smaller, you have advantage on the check. If you succeed, the hand pushes the target up to 5 feet plus a number of feet equal to five times your spellcasting ability modifier. The hand moves with the target to remain within 5 feet of it.",
+          "<strong>Grasping Hand.</strong> The hand attempts to grapple a Huge or smaller creature within 5 feet of it. You use the hand's Strength score to resolve the grapple. If the target is Medium or smaller, you have advantage on the check. While the hand is grappling the target, you can use a bonus action to have the hand crush it. When you do so, the target takes bludgeoning damage equal to 2d6 + your spellcasting ability modifier.",
+          "<strong>Interposing Hand.</strong> The hand interposes itself between you and a creature you choose until you give the hand a different command. The hand moves to stay between you and the target, providing you with half cover against the target. The target can't move through the hand's space if its Strength score is less than or equal to the hand's Strength score. If its Strength score is higher than the hand's Strength score, the target can move toward you through the hand's space, but that space is difficult terrain for the target.",
+          "<strong>At Higher Levels.</strong> When you cast this spell using a spell slot of 6th level or higher, the damage from the clenched fist option increases by 2d8 and the damage from the grasping hand increases by 2d6 for each slot level above 5th.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Vous créez une grande main de force translucide et chatoyante dans un espace inoccupé que vous pouvez voir à portée. La main dure toute la durée du sort et se déplace à votre commande, imitant les mouvements de votre propre main.",
+          "La main est un objet qui a une CA de 20 et des points de vie égaux à votre maximum de points de vie. Si elle tombe à 0 point de vie, le sort se termine. Elle a une Force de 26 (+8) et une Dextérité de 10 (+0). La main ne remplit pas son espace.",
+          "Lorsque vous lancez le sort et en tant qu'action bonus lors de vos tours suivants, vous pouvez déplacer la main jusqu'à 60 pieds et provoquer l'un des effets suivants avec elle.",
+          "<strong>Poing fermé.</strong> La main frappe une créature ou un objet à 1,5 mètre d'elle. Lancez une attaque de sort au corps à corps pour la main en utilisant vos statistiques de jeu. En cas de succès, la cible subit 4d8 dégâts de force.",
+          "<strong>Main puissante.</strong> La main tente de pousser une créature à 1,50 mètre d'elle dans une direction que vous choisissez. Effectuez un test avec la Force de la main contestée par le test de Force (Athlétisme) de la cible. Si la cible est de taille M ou plus petite, vous avez l'avantage sur le test. Si vous réussissez, la main pousse la cible jusqu'à 1,50 mètre plus un nombre de mètres égal à cinq fois votre modificateur de capacité de lancement de sorts. La main se déplace avec la cible pour rester à 1,50 mètre d'elle.",
+          "<strong>Main saisissante.</strong> La main tente d'agripper une créature de taille G ou plus petite à 1,50 mètre d'elle. Vous utilisez la valeur de Force de la main pour résoudre le test. Si la cible est de taille M ou plus petite, vous avez l'avantage sur le test. Pendant que la main agrippe la cible, vous pouvez utiliser une action bonus pour que la main l'écrase. Lorsque vous faites cela, la cible subit des dégâts contondants égaux à 2d6 + votre modificateur de caractéristique d'incantation.",
+          "<strong>Main interposée.</strong> La main s'interpose entre vous et une créature de votre choix jusqu'à ce que vous donniez à la main un ordre différent. La main se déplace pour rester entre vous et la cible, vous fournissant une demi-couverture contre la cible. La cible ne peut pas se déplacer à travers l'espace de la main si sa valeur de Force est inférieure ou égale à la valeur de Force de la main. Si sa valeur de Force est supérieure à la valeur de Force de la main, la cible peut se déplacer vers vous à travers l'espace de la main, mais cet espace est un terrain difficile pour la cible.",
+          "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 6 ou supérieur, les dégâts de l'option poing serré augmentent de 2d8 et les dégâts de la main saisissante augmentent de 2d6 pour chaque niveau d'emplacement au-dessus du niveau 5.",
+        ],
+      },
+    ],
+  },
+};
+
+export const CIRCLE_OF_POWER: Spell = {
+  name: SpellName.CIRCLE_OF_POWER,
+  level: 5,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: false,
+  range: -1,
+  area: { distance: 30, type: SPHERE },
+  components: {
+    values: [SpellComponent.VERBAL],
+  },
+  duration: { value: 10, unit: TimeUnit.MINUTE },
+  concentration: true,
+  school: ABJURATION,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.PALADIN],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "Divine energy radiates from you, distorting and diffusing magical energy within 30 feet of you. Until the spell ends, the sphere moves with you, centered on you. For the duration, each friendly creature in the area (including you) has advantage on saving throws against spells and other magical effects. Additionally, when an affected creature succeeds on a saving throw made against a spell or magical effect that allows it to make a saving throw to take only half damage, it instead takes no damage if it succeeds on the saving throws.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Vous créez une sphère de 20 pieds de rayon de brouillard toxique jaune-vert centrée sur un point que vous choisissez à portée. Le brouillard se répand dans les coins. Il dure pendant toute la durée du sort ou jusqu'à ce qu'un vent fort le disperse, mettant fin au sort. Sa zone est fortement obscurcie.",
+          "Lorsqu'une créature entre dans la zone du sort pour la première fois au cours d'un tour ou commence son tour là-bas, cette créature doit effectuer un jet de sauvegarde de Constitution. La créature subit 5d8 dégâts de poison en cas d'échec, ou la moitié de ces dégâts en cas de réussite. Les créatures sont affectées même si elles retiennent leur souffle ou n'ont pas besoin de respirer.",
+          "Le brouillard s'éloigne de 10 pieds de vous au début de chacun de vos tours, roulant sur la surface du sol. Les vapeurs, plus lourdes que l'air, s'enfoncent jusqu'au niveau le plus bas du terrain, se déversant même dans les ouvertures.",
+          "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 6 ou supérieur, les dégâts augmentent de 1d8 pour chaque niveau d'emplacement supérieur au 5ème.",
+        ],
+      },
+    ],
+  },
+};
+
 export const CLOUDKILL: Spell = {
   name: SpellName.CLOUDKILL,
   level: 5,
@@ -188,8 +313,6 @@ export const CLOUDKILL: Spell = {
   concentration: true,
   school: CONJURATION,
   save: Ability.CONSTITUTION,
-  damage: DamageType.POISON,
-  tags: [SpellTag.DAMAGE],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -249,7 +372,6 @@ export const COMMUNE: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: false,
   school: DIVINATION,
-  tags: [SpellTag.FOREKNOWLEDGE],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -294,12 +416,6 @@ export const COMMUNE_WITH_NATURE: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: DIVINATION,
-  tags: [
-    SpellTag.UTILITY,
-    SpellTag.ENVIRONMENT,
-    SpellTag.EXPLORATION,
-    SpellTag.FOREKNOWLEDGE,
-  ],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -358,8 +474,6 @@ export const CONE_OF_COLD: Spell = {
   concentration: false,
   school: EVOCATION,
   save: Ability.CONSTITUTION,
-  damage: DamageType.COLD,
-  tags: [SpellTag.DAMAGE],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -417,7 +531,6 @@ export const CONJURE_ELEMENTAL: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: true,
   school: CONJURATION,
-  tags: [SpellTag.SUMMONING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -457,6 +570,50 @@ export const CONJURE_ELEMENTAL: Spell = {
   },
 };
 
+export const CONJURE_VOLLEY: Spell = {
+  name: SpellName.CONJURE_VOLLEY,
+  level: 5,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: false,
+  range: 150,
+  components: {
+    values: [
+      SpellComponent.VERBAL,
+      SpellComponent.SOMMATIC,
+      SpellComponent.MATERIAL,
+    ],
+    material: {
+      en: "One piece of ammunition or one thrown weapon",
+      fr: "Une munition ou une arme de jet",
+    },
+  },
+  duration: { value: 0 },
+  concentration: false,
+  school: CONJURATION,
+  save: Ability.DEXTERITY,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.RANGER],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "You fire a piece of nonmagical ammunition from a ranged weapon or throw a nonmagical weapon into the air and choose a point within range. Hundreds of duplicates of the ammunition or weapon fall in a volley from above and then disappear. Each creature in a 40-foot-radius, 20-foot-high cylinder centered on that point must make a Dexterity saving throw. A creature takes 8d8 damage on a failed save, or half as much damage on a successful one. The damage type is the same as that of the ammunition or weapon.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Vous tirez une munition non magique avec une arme à distance ou vous lancez une arme non magique en l'air et vous choisissez un point à portée. Des centaines de copies de la munition ou de l'arme tombent en volée d'en haut puis disparaissent. Chaque créature dans un cylindre de 12 mètres de rayon et de 6 mètres de haut centré sur ce point doit effectuer un jet de sauvegarde de Dextérité. Une créature subit 8d8 dégâts en cas d'échec, ou la moitié de ces dégâts en cas de réussite. Le type de dégâts est le même que celui de la munition ou de l'arme.",
+        ],
+      },
+    ],
+  },
+};
+
 export const CONTACT_OTHER_PLANE: Spell = {
   name: SpellName.CONTACT_OTHER_PLANE,
   level: 5,
@@ -469,7 +626,6 @@ export const CONTACT_OTHER_PLANE: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: false,
   school: DIVINATION,
-  tags: [SpellTag.COMMUNICATION, SpellTag.FOREKNOWLEDGE],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.WARLOCK, ClassName.WIZARD],
@@ -508,8 +664,6 @@ export const CONTAGION: Spell = {
   concentration: false,
   school: NECROMANCY,
   save: Ability.CONSTITUTION,
-  condition: { or: [Condition.BLINDED, Condition.STUNNED, Condition.POISENED] },
-  tags: [SpellTag.COMMUNICATION, SpellTag.FOREKNOWLEDGE],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -580,7 +734,6 @@ export const CREATION: Spell = {
   duration: { value: 1, unit: TimeUnit.SPECIAL },
   concentration: false,
   school: ILLUSION,
-  tags: [SpellTag.CREATION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -640,8 +793,6 @@ export const DISPEL_EVIL_AND_GOOD: Spell = {
   concentration: true,
   school: ABJURATION,
   save: Ability.CHARISMA,
-  condition: [Condition.CHARMED, Condition.FRIGHTENED],
-  tags: [SpellTag.CONTROL, SpellTag.DEBUFF],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.CLERIC, ClassName.PALADIN],
@@ -684,8 +835,6 @@ export const DOMINATE_PERSON: Spell = {
   concentration: true,
   school: ENCHANTMENT,
   save: Ability.WISDOM,
-  condition: Condition.CHARMED,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -748,7 +897,6 @@ export const DREAM: Spell = {
   concentration: false,
   school: ILLUSION,
   save: Ability.WISDOM,
-  tags: [SpellTag.DAMAGE, SpellTag.COMMUNICATION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -809,8 +957,6 @@ export const FLAME_STRIKE: Spell = {
   concentration: false,
   school: EVOCATION,
   save: Ability.DEXTERITY,
-  damage: DamageType.FIRE,
-  tags: [SpellTag.DAMAGE],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -859,8 +1005,6 @@ export const GEAS: Spell = {
   concentration: false,
   school: ENCHANTMENT,
   save: Ability.WISDOM,
-  condition: Condition.CHARMED,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -917,7 +1061,6 @@ export const GREATER_RESTORATION: Spell = {
   duration: { value: 30, unit: TimeUnit.DAY },
   concentration: false,
   school: ABJURATION,
-  tags: [SpellTag.HEALING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -972,12 +1115,6 @@ export const HALLOW: Spell = {
   concentration: false,
   school: EVOCATION,
   save: Ability.CHARISMA,
-  tags: [
-    SpellTag.CONTROL,
-    SpellTag.BUFF,
-    SpellTag.DEBUFF,
-    SpellTag.ENVIRONMENT,
-  ],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1051,8 +1188,6 @@ export const HOLD_MONSTER: Spell = {
   concentration: true,
   school: ENCHANTMENT,
   save: Ability.WISDOM,
-  condition: Condition.PARALYZED,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1110,8 +1245,6 @@ export const INSECT_PLAGUE: Spell = {
   concentration: true,
   school: CONJURATION,
   save: Ability.CONSTITUTION,
-  damage: DamageType.PIERCING,
-  tags: [SpellTag.DAMAGE, SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1170,7 +1303,6 @@ export const LEGEND_LORE: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: DIVINATION,
-  tags: [SpellTag.UTILITY],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1215,7 +1347,6 @@ export const MASS_CURE_WOUNDS: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: EVOCATION,
-  tags: [SpellTag.HEALING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1261,7 +1392,6 @@ export const MISLEAD: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: true,
   school: ILLUSION,
-  tags: [SpellTag.DECEPTION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.BARD, ClassName.WIZARD, SubClassName.TWILIGHT_DOMAIN],
@@ -1302,8 +1432,6 @@ export const MODIFY_MEMORY: Spell = {
   concentration: true,
   school: ENCHANTMENT,
   save: Ability.WISDOM,
-  condition: Condition.CHARMED,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.BARD, ClassName.WIZARD, SubClassName.TRICKERY_DOMAIN],
@@ -1357,7 +1485,6 @@ export const PASSWALL: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: false,
   school: TRANSMUTATION,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1409,7 +1536,6 @@ export const PLANAR_BINDING: Spell = {
   concentration: false,
   school: ABJURATION,
   save: Ability.CHARISMA,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1463,7 +1589,6 @@ export const RAISE_DEAD: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: NECROMANCY,
-  tags: [SpellTag.HEALING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1500,6 +1625,51 @@ export const RAISE_DEAD: Spell = {
   },
 };
 
+export const RARYS_TELEPTHIC_BOND: Spell = {
+  name: SpellName.RARYS_TELEPTHIC_BOND,
+  level: 5,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: true,
+  range: 30,
+  components: {
+    values: [
+      SpellComponent.VERBAL,
+      SpellComponent.SOMMATIC,
+      SpellComponent.MATERIAL,
+    ],
+    material: {
+      en: "Pieces of eggshell from two different kinds of creatures",
+      fr: "Morceaux de coquille d'œuf provenant de deux espèces différentes de créatures",
+    },
+  },
+  duration: { value: 1, unit: TimeUnit.HOUR },
+  concentration: false,
+  school: DIVINATION,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.BARD, ClassName.WIZARD],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "You forge a telepathic link among up to eight willing creatures of your choice within range, psychically linking each creature to all the others for the duration. Creatures with Intelligence scores of 2 or less aren’t affected by this spell.",
+          "Until the spell ends, the targets can communicate telepathically through the bond whether or not they have a common language. The communication is possible over any distance, though it can’t extend to other planes of existence.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Vous créez un lien télépathique entre huit créatures consentantes de votre choix à portée, reliant psychiquement chaque créature à toutes les autres pendant la durée du sort. Les créatures avec des scores d'intelligence de 2 ou moins ne sont pas affectées par ce sort.",
+          "Jusqu'à la fin du sort, les cibles peuvent communiquer par télépathie grâce au lien, qu'elles aient ou non une langue commune. La communication est possible sur n'importe quelle distance, bien qu'elle ne puisse pas s'étendre à d'autres plans d'existence.",
+        ],
+      },
+    ],
+  },
+};
+
 export const REINCARNATE: Spell = {
   name: SpellName.REINCARNATE,
   level: 5,
@@ -1520,7 +1690,6 @@ export const REINCARNATE: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: TRANSMUTATION,
-  tags: [SpellTag.HEALING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.DRUID],
@@ -1571,7 +1740,6 @@ export const SCRYING: Spell = {
   concentration: true,
   school: DIVINATION,
   save: Ability.WISDOM,
-  tags: [SpellTag.DETECTION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1631,7 +1799,6 @@ export const SEEMING: Spell = {
   concentration: false,
   school: ILLUSION,
   save: Ability.CHARISMA,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1668,6 +1835,52 @@ export const SEEMING: Spell = {
   },
 };
 
+export const SWIFT_QUIVER: Spell = {
+  name: SpellName.SWIFT_QUIVER,
+  level: 5,
+  castingTime: { value: 1, unit: TimeUnit.BONUS_ACTION },
+  ritual: false,
+  range: 0,
+  components: {
+    values: [
+      SpellComponent.VERBAL,
+      SpellComponent.SOMMATIC,
+      SpellComponent.MATERIAL,
+    ],
+    material: {
+      en: "A quiver containing at least one piece of ammunition",
+      fr: "Un carquois contenant au moins une munition",
+    },
+  },
+  duration: { value: 1, unit: TimeUnit.MINUTE },
+  concentration: true,
+  school: ILLUSION,
+  save: Ability.CHARISMA,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.RANGER],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "You transmute your quiver so it produces an endless supply of nonmagical ammunition, which seems to leap into your hand when you reach for it.",
+          "On each of your turns until the spell ends, you can use a bonus action to make two attacks with a weapon that uses ammunition from the quiver. Each time you make such a ranged attack, your quiver magically replaces the piece of ammunition you used with a similar piece of nonmagical ammunition. Any pieces of ammunition created by this spell disintegrate when the spell ends. If the quiver leaves your possession, the spell ends.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Vous transmutez votre carquois pour qu'il produise une réserve infinie de munitions non magiques, qui semblent sauter dans votre main lorsque vous les attrapez.",
+          "À chacun de vos tours jusqu'à la fin du sort, vous pouvez utiliser une action bonus pour effectuer deux attaques avec une arme qui utilise des munitions du carquois. Chaque fois que vous effectuez une telle attaque à distance, votre carquois remplace magiquement la munition que vous avez utilisée par une munition non magique similaire. Toutes les munitions créées par ce sort se désintègrent lorsque le sort se termine. Si le carquois quitte votre possession, le sort prend fin.",
+        ],
+      },
+    ],
+  },
+};
+
 export const TELEKINESIS: Spell = {
   name: SpellName.TELEKINESIS,
   level: 5,
@@ -1680,7 +1893,6 @@ export const TELEKINESIS: Spell = {
   duration: { value: 10, unit: TimeUnit.MINUTE },
   concentration: true,
   school: TRANSMUTATION,
-  tags: [SpellTag.CONTROL, SpellTag.MOVEMENT],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1734,7 +1946,6 @@ export const TELEPORTATION_CIRCLE: Spell = {
   duration: { value: 1, unit: TimeUnit.ROUND },
   concentration: false,
   school: CONJURATION,
-  tags: [SpellTag.TELEPORTATION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1779,7 +1990,6 @@ export const TREE_STRIDE: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: true,
   school: CONJURATION,
-  tags: [SpellTag.TELEPORTATION, SpellTag.MOVEMENT],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1831,7 +2041,6 @@ export const WALL_OF_FORCE: Spell = {
   duration: { value: 10, unit: TimeUnit.MINUTE },
   concentration: true,
   school: EVOCATION,
-  tags: [SpellTag.CONTROL, SpellTag.WARDING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1882,7 +2091,6 @@ export const WALL_OF_STONE: Spell = {
   duration: { value: 10, unit: TimeUnit.MINUTE },
   concentration: true,
   school: EVOCATION,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1928,11 +2136,15 @@ export const THIRD_LEVEL_SPELLS_2014: Spell[] = [
   ANIMATE_OBJECTS,
   ANTILIFE_SHELL,
   AWAKEN,
+  BANISHING_SMITE,
+  BIGBYS_HAND,
+  CIRCLE_OF_POWER,
   CLOUDKILL,
   COMMUNE,
   COMMUNE_WITH_NATURE,
   CONE_OF_COLD,
   CONJURE_ELEMENTAL,
+  CONJURE_VOLLEY,
   CONTACT_OTHER_PLANE,
   CONTAGION,
   CREATION,
@@ -1952,11 +2164,14 @@ export const THIRD_LEVEL_SPELLS_2014: Spell[] = [
   PASSWALL,
   PLANAR_BINDING,
   RAISE_DEAD,
+  RARYS_TELEPTHIC_BOND,
   REINCARNATE,
   SCRYING,
   SEEMING,
+  SWIFT_QUIVER,
   TELEKINESIS,
   TELEPORTATION_CIRCLE,
   TREE_STRIDE,
   WALL_OF_FORCE,
+  WALL_OF_STONE,
 ];

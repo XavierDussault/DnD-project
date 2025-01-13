@@ -1,5 +1,5 @@
 import { SpellName } from "~dtos/enums/spell-name";
-import Spell, { SpellComponent, SpellTag, SpellType } from "../spell";
+import Spell, { SpellComponent } from "../spell";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import { ClassName } from "~dtos/enums/class-name";
 import { Source } from "~dtos/enums/source";
@@ -14,10 +14,8 @@ import {
   TRANSMUTATION,
 } from "../school-of-magic";
 import { SubClassName } from "~dtos/enums/subclass-name";
-import { Condition } from "~dtos/enums/conditions";
 import { Ability } from "~dtos/enums/ability";
 import { CONE, CUBE, SPHERE, SQUARE } from "../area-shape";
-import { DamageType } from "~dtos/enums/damage-type";
 
 export const ALARM: Spell = {
   name: SpellName.ALARM,
@@ -39,7 +37,6 @@ export const ALARM: Spell = {
   duration: { value: 8, unit: TimeUnit.HOUR },
   concentration: false,
   school: ABJURATION,
-  tags: [SpellTag.DETECTION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -93,8 +90,6 @@ export const ANIMAL_FRIENDSHIP: Spell = {
   concentration: false,
   school: ENCHANTMENT,
   save: Ability.WISDOM,
-  condition: Condition.CHARMED,
-  tags: [SpellTag.DETECTION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -125,6 +120,90 @@ export const ANIMAL_FRIENDSHIP: Spell = {
   },
 };
 
+export const ARMOR_OF_AGATHYS: Spell = {
+  name: SpellName.ARMOR_OF_AGATHYS,
+  level: 1,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: false,
+  range: -1,
+  components: {
+    values: [
+      SpellComponent.VERBAL,
+      SpellComponent.SOMMATIC,
+      SpellComponent.MATERIAL,
+    ],
+    material: {
+      en: "A cup of water",
+      fr: "Une tasse d'eau",
+    },
+  },
+  duration: { value: 1, unit: TimeUnit.HOUR },
+  concentration: false,
+  school: ABJURATION,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.WARLOCK],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "A protective magical force surrounds you, manifesting as a spectral frost that covers you and your gear. You gain 5 temporary hit points for the duration. If a creature hits you with a melee attack while you have these hit points, the creature takes 5 cold damage.",
+          "<strong>At Higher Levels.</strong> When you cast this spell using a spell slot of 2nd level or higher, both the tem porary hit points and the cold damage increase by 5 for each slot level above 1st.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Une force magique protectrice vous entoure, se manifestant par un givre spectral qui vous recouvre, vous et votre équipement. Vous gagnez 5 points de vie temporaires pendant la durée de l'effet. Si une créature vous touche avec une attaque au corps à corps alors que vous avez ces points de vie, la créature subit 5 dégâts de froid.",
+          "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 2 ou supérieur, les points de vie temporaires et les dégâts de froid augmentent de 5 pour chaque niveau d'emplacement au-dessus du 1er.",
+        ],
+      },
+    ],
+  },
+};
+
+export const ARMS_OF_HADAR: Spell = {
+  name: SpellName.ARMS_OF_HADAR,
+  level: 1,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: false,
+  range: -1,
+  area: { distance: 10, type: SPHERE },
+  components: {
+    values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
+  },
+  duration: { value: 0 },
+  concentration: false,
+  school: CONJURATION,
+  save: Ability.STRENGTH,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.WARLOCK],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "You invoke the power of Hadar, the Dark Hunger. Tendrils of dark energy erupt from you and batter all creatures within 10 feet of you. Each creature in that area must make a Strength saving throw. On a failed save, a target takes 2d6 necrotic damage and can’t take reactions until its next turn. On a successful save, the creature takes half damage, but suffers no other effect",
+          "<strong>At Higher Levels.</strong> When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d6 for each slot level above 1st",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Vous invoquez le pouvoir de Hadar, la Faim Obscure. Des vrilles d'énergie noire jaillissent de vous et frappent toutes les créatures à moins de 3 mètres de vous. Chaque créature dans cette zone doit effectuer un jet de sauvegarde de Force. En cas d'échec, une cible subit 2d6 dégâts nécrotiques et ne peut pas prendre de réactions jusqu'à son prochain tour. En cas de réussite, la créature subit la moitié des dégâts, mais ne subit aucun autre effet",
+          "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 2 ou supérieur, les dégâts augmentent de 1d6 pour chaque niveau d'emplacement au-dessus du 1er",
+        ],
+      },
+    ],
+  },
+};
+
 export const BANE: Spell = {
   name: SpellName.BANE,
   level: 1,
@@ -146,7 +225,6 @@ export const BANE: Spell = {
   concentration: true,
   school: ENCHANTMENT,
   save: Ability.CHARISMA,
-  tags: [SpellTag.DEBUFF],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -200,7 +278,6 @@ export const BLESS: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: true,
   school: ENCHANTMENT,
-  tags: [SpellTag.BUFF],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -245,9 +322,7 @@ export const BURNING_HANDS: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: EVOCATION,
-  damage: DamageType.FIRE,
   save: Ability.DEXTERITY,
-  tags: [SpellTag.DAMAGE],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -294,9 +369,7 @@ export const CHARM_PERSON: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: false,
   school: ENCHANTMENT,
-  condition: Condition.CHARMED,
   save: Ability.WISDOM,
-  tags: [SpellTag.CONTROL, SpellTag.SOCIAL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -329,6 +402,52 @@ export const CHARM_PERSON: Spell = {
   },
 };
 
+export const CHROMATIC_ORB: Spell = {
+  name: SpellName.CHROMATIC_ORB,
+  level: 1,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: false,
+  range: 90,
+  components: {
+    values: [
+      SpellComponent.VERBAL,
+      SpellComponent.SOMMATIC,
+      SpellComponent.MATERIAL,
+    ],
+    material: {
+      en: "A diamond worth at least 50gp",
+      fr: "Un diamant d'une valeur d'au moins 50gp",
+    },
+  },
+  duration: { value: 0 },
+  concentration: false,
+  school: EVOCATION,
+  save: Ability.WISDOM,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.SORCERER, ClassName.WIZARD],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "You hurl a 4-inch-diameter sphere of energy at a creature that you can see within range. You choose acid, cold, fire, lightning, poison, or thunder for the type of orb you create, and then make a ranged spell attack against the target. If the attack hits, the creature takes 3d8 of the type you chose.",
+          "<strong>At Higher Levels.</strong> When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d8 for each slot level above 1st.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Vous lancez une sphère d'énergie de 4 pouces de diamètre sur une créature que vous pouvez voir à portée. Vous choisissez l'acide, le froid, le feu, la foudre, le poison ou le tonnerre comme type d'orbe que vous créez, puis effectuez une attaque de sort à distance contre la cible. Si l'attaque touche, la créature subit 3d8 du type que vous avez choisi.",
+          "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 2 ou supérieur, les dégâts augmentent de 1d8 pour chaque niveau d'emplacement au-dessus du 1er.",
+        ],
+      },
+    ],
+  },
+};
+
 export const COLOR_SPRAY: Spell = {
   name: SpellName.COLOR_SPRAY,
   level: 1,
@@ -350,8 +469,6 @@ export const COLOR_SPRAY: Spell = {
   duration: { value: 1, unit: TimeUnit.ROUND },
   concentration: false,
   school: ILLUSION,
-  condition: Condition.BLINDED,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WIZARD],
@@ -392,8 +509,6 @@ export const COMMAND: Spell = {
   concentration: false,
   school: ENCHANTMENT,
   save: Ability.WISDOM,
-  condition: Condition.PRONE,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -440,6 +555,44 @@ export const COMMAND: Spell = {
   },
 };
 
+export const COMPELLED_DUEL: Spell = {
+  name: SpellName.COMPELLED_DUEL,
+  level: 1,
+  castingTime: { value: 1, unit: TimeUnit.BONUS_ACTION },
+  ritual: false,
+  range: 60,
+  components: {
+    values: [SpellComponent.VERBAL],
+  },
+  duration: { value: 1, unit: TimeUnit.MINUTE },
+  concentration: true,
+  school: ENCHANTMENT,
+  save: Ability.WISDOM,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.PALADIN],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "You attempt to compel a creature into a duel. One creature that you can see within range must make a Wisdom saving throw. On a failed save, the creature is drawn to you, compelled by your divine demand. For the duration, it has disadvantage on attack rolls against creatures other than you, and must make a Wisdom saving throw each time it attempts to move into a space that is more than 30 feet away from you; if it succeeds on this saving throw, the spell doesn't restrict the target's movement for that turn.",
+          "The spell ends if you attack any other creature, if you cast a spell that targets a hostile creature other than the target, if a creature friendly to you damages the target or casts a harmful spell on it, or if you end your turn more than 30 feet away from the target.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Vous tentez de contraindre une créature à un duel. Une créature que vous pouvez voir à portée doit faire un jet de sauvegarde de Sagesse. En cas d'échec, la créature est attirée vers vous, forcée par votre demande divine. Pendant la durée du sort, elle a un désavantage sur les jets d'attaque contre les créatures autres que vous, et doit faire un jet de sauvegarde de Sagesse chaque fois qu'elle tente de se déplacer dans un espace situé à plus de 9 mètres de vous ; si elle réussit ce jet de sauvegarde, le sort ne restreint pas le mouvement de la cible pour ce tour.",
+          "Le sort prend fin si vous attaquez une autre créature, si vous lancez un sort qui cible une créature hostile autre que la cible, si une créature amie envers vous blesse la cible ou lui lance un sort nuisible, ou si vous terminez votre tour à plus de 30 pieds de la cible.",
+        ],
+      },
+    ],
+  },
+};
+
 export const COMPREHEND_LANGUAGES: Spell = {
   name: SpellName.COMPREHEND_LANGUAGES,
   level: 1,
@@ -460,7 +613,6 @@ export const COMPREHEND_LANGUAGES: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: false,
   school: DIVINATION,
-  tags: [SpellTag.SOCIAL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -512,7 +664,6 @@ export const CREATE_OR_DESTROY_WATER: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: TRANSMUTATION,
-  tags: [SpellTag.CREATION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -561,7 +712,6 @@ export const CURE_WOUNDS: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: EVOCATION,
-  tags: [SpellTag.HEALING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -610,7 +760,6 @@ export const DETECT_EVIL_AND_GOOD: Spell = {
   duration: { value: 0 },
   concentration: true,
   school: DIVINATION,
-  tags: [SpellTag.DETECTION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -654,7 +803,6 @@ export const DETECT_MAGIC: Spell = {
   duration: { value: 0 },
   concentration: true,
   school: DIVINATION,
-  tags: [SpellTag.DETECTION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -712,7 +860,6 @@ export const DETECT_POISON_AND_DISEASE: Spell = {
   duration: { value: 0 },
   concentration: true,
   school: DIVINATION,
-  tags: [SpellTag.DETECTION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -756,7 +903,6 @@ export const DISGUISE_SELF: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: false,
   school: ILLUSION,
-  tags: [SpellTag.SHAPECHANGING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -790,6 +936,44 @@ export const DISGUISE_SELF: Spell = {
   },
 };
 
+export const DISSONANT_WHISPERS: Spell = {
+  name: SpellName.DISSONANT_WHISPERS,
+  level: 1,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: false,
+  range: 60,
+  components: {
+    values: [SpellComponent.VERBAL],
+  },
+  duration: { value: 0 },
+  concentration: false,
+  school: ENCHANTMENT,
+  save: Ability.WISDOM,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.BARD],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "You whisper a discordant melody that only one creature of your choice within range can hear, wracking it with terrible pain. The target must make a Wisdom saving throw. On a failed save, it takes 3d6 psychic damage and must immediately use its reaction, if available, to move as far as its speed allows away from you. The creature doesn't move into obviously dangerous ground, such as a fire or a pit. On a successful save, the target takes half as much damage and doesn't have to move away. A deafened creature automatically succeeds on the save.",
+          "<strong>At Higher Levels.</strong> When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d6 for each slot level above 1st.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Vous murmurez une mélodie discordante que seule une créature de votre choix à portée peut entendre, la secouant d'une douleur terrible. La cible doit réussir un jet de sauvegarde de Sagesse. En cas d'échec, elle subit 3d6 dégâts psychiques et doit immédiatement utiliser sa réaction, si elle en a la possibilité, pour s'éloigner de vous aussi loin que sa vitesse le lui permet. La créature ne se déplace pas sur un terrain manifestement dangereux, comme un feu ou une fosse. En cas de réussite, la cible subit la moitié des dégâts et n'a pas à s'éloigner. Une créature assourdie réussit automatiquement son jet de sauvegarde.",
+          "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 2 ou supérieur, les dégâts augmentent de 1d6 pour chaque niveau d'emplacement au-dessus du 1er.",
+        ],
+      },
+    ],
+  },
+};
+
 export const DIVINE_FAVOR: Spell = {
   name: SpellName.DIVINE_FAVOR,
   level: 1,
@@ -802,8 +986,6 @@ export const DIVINE_FAVOR: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: true,
   school: EVOCATION,
-  tags: [SpellTag.DAMAGE],
-  damage: DamageType.RADIANT,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.PALADIN, SubClassName.WAR_DOMAIN],
@@ -827,6 +1009,46 @@ export const DIVINE_FAVOR: Spell = {
   },
 };
 
+export const ENSNARING_STRIKE: Spell = {
+  name: SpellName.ENSNARING_STRIKE,
+  level: 1,
+  castingTime: { value: 1, unit: TimeUnit.BONUS_ACTION },
+  ritual: false,
+  range: -1,
+  components: {
+    values: [SpellComponent.VERBAL],
+  },
+  duration: { value: 1, unit: TimeUnit.MINUTE },
+  concentration: true,
+  school: CONJURATION,
+  save: Ability.STRENGTH,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.RANGER],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "The next time you hit a creature with a weapon attack before this spell ends, a writhing mass of thorny vines appears at the point of impact, and the target must succeed on a Strength saving throw or be restrained by the magical vines until the spell ends. A Large or larger creature has advantage on this saving throw. If the target succeeds on the save, the vines shrivel away.",
+          "While restrained by this spell, the target takes 1d6 piercing damage at the start of each of its turns. A creature restrained by the vines or one that can touch a creature can use its action to make a Strength check against your spell save DC. On a success, the target is freed.",
+          "<strong>At Higher Levels.</strong> If you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d6 for each slot level above 1st.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "La prochaine fois que vous frappez une créature avec une attaque d'arme avant la fin de ce sort, une masse ondulante de vignes épineuses apparaît au point d'impact, et la cible doit réussir un jet de sauvegarde de Force ou être entravée par les vignes magiques jusqu'à la fin du sort. Une créature de taille G ou plus a l'avantage sur ce jet de sauvegarde. Si la cible réussit son jet de sauvegarde, les vignes se dessèchent.",
+          "Tant qu'elle est entravée par ce sort, la cible subit 1d6 dégâts perforants au début de chacun de ses tours. Une créature entravée par les vignes ou qui peut toucher une créature peut utiliser son action pour effectuer un test de Force contre le DD de sauvegarde de votre sort. En cas de réussite, la cible est libérée.",
+          "<strong>Aux niveaux supérieurs.</strong> Si vous lancez ce sort en utilisant un emplacement de sort de niveau 2 ou supérieur, les dégâts augmentent de 1d6 pour chaque niveau d'emplacement au-dessus du 1er.",
+        ],
+      },
+    ],
+  },
+};
+
 export const ENTANGLE: Spell = {
   name: SpellName.ENTANGLE,
   level: 1,
@@ -840,10 +1062,7 @@ export const ENTANGLE: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: true,
   save: Ability.STRENGTH,
-  condition: Condition.RESTRAINED,
   school: CONJURATION,
-  tags: [SpellTag.DAMAGE],
-  damage: DamageType.RADIANT,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.DRUID],
@@ -883,7 +1102,6 @@ export const EXPEDITIOUS_RETREAT: Spell = {
   duration: { value: 10, unit: TimeUnit.MINUTE },
   concentration: true,
   school: CONJURATION,
-  tags: [SpellTag.MOVEMENT],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -927,7 +1145,6 @@ export const FAERIE_FIRE: Spell = {
   concentration: true,
   school: EVOCATION,
   save: Ability.DEXTERITY,
-  tags: [SpellTag.DEBUFF],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -981,7 +1198,6 @@ export const FALSE_LIFE: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: false,
   school: NECROMANCY,
-  tags: [SpellTag.BUFF],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1038,7 +1254,6 @@ export const FEATHER_FALL: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: false,
   school: TRANSMUTATION,
-  tags: [SpellTag.UTILITY, SpellTag.EXPLORATION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1087,7 +1302,6 @@ export const FIND_FAMILIAR: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: CONJURATION,
-  tags: [SpellTag.SUMMONING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.WIZARD],
@@ -1134,7 +1348,6 @@ export const FOG_CLOUD: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: true,
   school: CONJURATION,
-  tags: [SpellTag.CONTROL, SpellTag.ENVIRONMENT],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1187,7 +1400,6 @@ export const GOODBERRY: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: TRANSMUTATION,
-  tags: [SpellTag.HEALING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.DRUID, ClassName.RANGER, SubClassName.COMMUNITY_DOMAIN],
@@ -1234,9 +1446,7 @@ export const GREASE: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: false,
   school: CONJURATION,
-  condition: Condition.PRONE,
   save: Ability.DEXTERITY,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.WIZARD, ClassName.ARTIFICER],
@@ -1274,9 +1484,6 @@ export const GUIDING_BOLT: Spell = {
   duration: { value: 1, unit: TimeUnit.ROUND },
   concentration: false,
   school: EVOCATION,
-  attack: SpellType.RANGED,
-  damage: DamageType.RADIANT,
-  tags: [SpellTag.DAMAGE, SpellTag.BUFF],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1306,6 +1513,44 @@ export const GUIDING_BOLT: Spell = {
   },
 };
 
+export const HAIL_OF_THORNS: Spell = {
+  name: SpellName.HAIL_OF_THORNS,
+  level: 1,
+  castingTime: { value: 1, unit: TimeUnit.BONUS_ACTION },
+  ritual: false,
+  range: -1,
+  components: {
+    values: [SpellComponent.VERBAL],
+  },
+  duration: { value: 1, unit: TimeUnit.MINUTE },
+  concentration: true,
+  school: CONJURATION,
+  save: Ability.DEXTERITY,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.RANGER],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "The next time you hit a creature with a ranged weapon attack before this spell ends, this spell creates a rain of thorns that sprouts from your ranged weapon or ammunition. In addition to the normal effects of the attack, the target of the attack and each creature within 5 feet of it must make a Dexterity saving throw. A creature takes 1d10 piercing damage on a failed save, or half as much damage on a successful one.",
+          "<strong>At Higher Levels.</strong> If you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d10 for each slot level above 1st (to a maximum of 6d10).",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "La prochaine fois que vous touchez une créature avec une attaque d'arme à distance avant la fin de ce sort, ce sort crée une pluie d'épines qui jaillit de votre arme à distance ou de vos munitions. En plus des effets normaux de l'attaque, la cible de l'attaque et chaque créature à 5 pieds d'elle doivent effectuer un jet de sauvegarde de Dextérité. Une créature subit 1d10 dégâts perforants en cas d'échec, ou la moitié de ces dégâts en cas de réussite.",
+          "<strong>Aux niveaux supérieurs.</strong> Si vous lancez ce sort en utilisant un emplacement de sort de niveau 2 ou supérieur, les dégâts augmentent de 1d10 pour chaque niveau d'emplacement au-dessus du 1er (jusqu'à un maximum de 6d10).",
+        ],
+      },
+    ],
+  },
+};
+
 export const HEALING_WORD: Spell = {
   name: SpellName.HEALING_WORD,
   level: 1,
@@ -1318,7 +1563,6 @@ export const HEALING_WORD: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: EVOCATION,
-  tags: [SpellTag.HEALING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1362,8 +1606,6 @@ export const HELLISH_REBUKE: Spell = {
   concentration: false,
   school: EVOCATION,
   save: Ability.DEXTERITY,
-  damage: DamageType.FIRE,
-  tags: [SpellTag.DAMAGE],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.WARLOCK, SubClassName.OATHBREAKER],
@@ -1401,7 +1643,6 @@ export const HEROISM: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: true,
   school: ENCHANTMENT,
-  tags: [SpellTag.BUFF],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1434,6 +1675,55 @@ export const HEROISM: Spell = {
   },
 };
 
+export const HEX: Spell = {
+  name: SpellName.HEX,
+  level: 1,
+  castingTime: { value: 1, unit: TimeUnit.BONUS_ACTION },
+  ritual: false,
+  range: 90,
+  components: {
+    values: [
+      SpellComponent.VERBAL,
+      SpellComponent.SOMMATIC,
+      SpellComponent.MATERIAL,
+    ],
+    material: {
+      en: "The petrified eye of a newt",
+      fr: "L'œil pétrifié d'un triton",
+    },
+  },
+  duration: { value: 1, unit: TimeUnit.HOUR },
+  concentration: true,
+  school: ENCHANTMENT,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.WARLOCK],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "You place a curse on a creature that you can see within range. Until the spell ends, you deal an extra 1d6 necrotic damage to the target whenever you hit it with an attack. Also choose one ability when you cast the spell. The target has disadvantage on ability checks made with the chosen ability.",
+          "If the target drops to 0 hit points before this spell ends, you can use a bonus action on a subsequent turn of yours to curse a new creature.",
+          `A Remove Curse cast on the target ends this spell early.`,
+          "<strong>At Higher Levels.</strong> When you cast this spell using a spell slot of 3rd or 4th level, you can maintain your concentration on the spell for up to 8 hours. When you use a spell slot of 5th level or higher, you can maintain your concentration on the spell for up to 24 hours.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Vous jetez une malédiction sur une créature que vous pouvez voir à portée. Jusqu'à la fin du sort, vous infligez 1d6 dégâts nécrotiques supplémentaires à la cible chaque fois que vous la touchez avec une attaque. Choisissez également une capacité lorsque vous lancez le sort. La cible a un désavantage sur les tests de capacité effectués avec la capacité choisie.",
+          "Si la cible tombe à 0 point de vie avant la fin de ce sort, vous pouvez utiliser une action bonus lors d'un tour ultérieur pour maudire une nouvelle créature.",
+          `Un sort de suppression de malédiction lancé sur la cible met fin à ce sort plus tôt que prévu.`,
+          "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 3 ou 4, vous pouvez maintenir votre concentration sur le sort pendant 8 heures maximum. Lorsque vous utilisez un emplacement de sort de niveau 5 ou supérieur, vous pouvez maintenir votre concentration sur le sort pendant 24 heures maximum.",
+        ],
+      },
+    ],
+  },
+};
+
 export const HUNTERS_MARK: Spell = {
   name: SpellName.HUNTERS_MARK,
   level: 1,
@@ -1446,8 +1736,6 @@ export const HUNTERS_MARK: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: true,
   school: DIVINATION,
-  damage: DamageType.BLUDGEONING,
-  tags: [SpellTag.DAMAGE, SpellTag.DEBUFF],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1498,7 +1786,6 @@ export const IDENTIFY: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: DIVINATION,
-  tags: [SpellTag.DETECTION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1551,7 +1838,6 @@ export const ILLUSORY_SRCIPT: Spell = {
   duration: { value: 10, unit: TimeUnit.DAY },
   concentration: false,
   school: ILLUSION,
-  tags: [SpellTag.COMMUNICATION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.BARD, ClassName.WARLOCK, ClassName.WIZARD],
@@ -1592,10 +1878,7 @@ export const INFLICT_WOUNDS: Spell = {
   },
   duration: { value: 0 },
   concentration: false,
-  attack: SpellType.MELEE,
-  damage: DamageType.NECROTIC,
   school: NECROMANCY,
-  tags: [SpellTag.DAMAGE],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1645,7 +1928,6 @@ export const JUMP: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: false,
   school: TRANSMUTATION,
-  tags: [SpellTag.MOVEMENT],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1695,7 +1977,6 @@ export const LONGSTRIDER: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: false,
   school: TRANSMUTATION,
-  tags: [SpellTag.BUFF, SpellTag.MOVEMENT],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1747,7 +2028,6 @@ export const MAGE_ARMOR: Spell = {
   duration: { value: 8, unit: TimeUnit.HOUR },
   concentration: false,
   school: ABJURATION,
-  tags: [SpellTag.BUFF, SpellTag.WARDING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WIZARD],
@@ -1783,8 +2063,6 @@ export const MAGIC_MISSILE: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: EVOCATION,
-  damage: DamageType.FORCE,
-  tags: [SpellTag.DAMAGE],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1835,7 +2113,6 @@ export const PROTECTION_FROM_EVIL_AND_GOOD: Spell = {
   duration: { value: 10, unit: TimeUnit.MINUTE },
   concentration: true,
   school: ABJURATION,
-  tags: [SpellTag.BUFF, SpellTag.DEBUFF, SpellTag.WARDING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1880,7 +2157,6 @@ export const PURIFY_FOOD_AND_DRINK: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: TRANSMUTATION,
-  tags: [SpellTag.UTILITY],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1909,6 +2185,44 @@ export const PURIFY_FOOD_AND_DRINK: Spell = {
   },
 };
 
+export const RAY_OF_SICKNESS: Spell = {
+  name: SpellName.RAY_OF_SICKNESS,
+  level: 1,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: true,
+  range: 60,
+  components: {
+    values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
+  },
+  duration: { value: 0 },
+  concentration: false,
+  school: NECROMANCY,
+  save: Ability.CONSTITUTION,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.SORCERER, ClassName.WIZARD],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "A ray of sickening greenish energy lashes out toward a creature within range. Make a ranged spell attack against the target. On a hit, the target takes 2d8 poison damage and must make a Constitution saving throw. On a failed save, it is also poisoned until the end of your next turn.",
+          "<strong>At Higher Levels.</strong> When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d8 for each slot level above 1st.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Un rayon d'énergie verdâtre écœurante se dirige vers une créature à portée. Lancez une attaque de sort à distance contre la cible. En cas de succès, la cible subit 2d8 dégâts de poison et doit effectuer un jet de sauvegarde de Constitution. En cas d'échec, elle est également empoisonnée jusqu'à la fin de votre prochain tour.",
+          "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 2 ou supérieur, les dégâts augmentent de 1d8 pour chaque niveau d'emplacement au-dessus du 1er.",
+        ],
+      },
+    ],
+  },
+};
+
 export const SANCTUARY: Spell = {
   name: SpellName.SANCTUARY,
   level: 1,
@@ -1930,7 +2244,6 @@ export const SANCTUARY: Spell = {
   concentration: false,
   school: ABJURATION,
   save: Ability.WISDOM,
-  tags: [SpellTag.BUFF, SpellTag.WARDING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1963,6 +2276,44 @@ export const SANCTUARY: Spell = {
   },
 };
 
+export const SEARING_SMITE: Spell = {
+  name: SpellName.SEARING_SMITE,
+  level: 1,
+  castingTime: { value: 1, unit: TimeUnit.BONUS_ACTION },
+  ritual: false,
+  range: -1,
+  components: {
+    values: [SpellComponent.VERBAL],
+  },
+  duration: { value: 1, unit: TimeUnit.MINUTE },
+  concentration: true,
+  school: EVOCATION,
+  save: Ability.CONSTITUTION,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.PALADIN],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "The next time you hit a creature wiht a melee weapon attack during the spell's duration, your weapon flares with white-hot intensity, and the attack deals an extra 1d6 fire damage to the target and causes the target to ignite in flames. At the start of each of its turns until the spell ends, the target must make a Constitution saving throw. On a failed save, it takes 1d6 fire damage. On a successful save, the spell ends. If the target or a creature within 5 feet of it uses an action to put out the flames, or if some other effect douses the flames (such as the target being submerged in water), the spell ends.",
+          "<strong>At Higher Levels.</strong> When you cast this spell using a spell slot of 2nd level or higher, the initial extra damage dealt by the attack increases by 1d6 for each slot level above 1st.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "La prochaine fois que vous frappez une créature avec une attaque d'arme de mêlée pendant la durée du sort, votre arme s'embrase d'une intensité blanche et l'attaque inflige 1d6 dégâts de feu supplémentaires à la cible et la fait s'enflammer. Au début de chacun de ses tours jusqu'à la fin du sort, la cible doit effectuer un jet de sauvegarde de Constitution. En cas d'échec, elle subit 1d6 dégâts de feu. En cas de réussite, le sort prend fin. Si la cible ou une créature à 1,50 mètre d'elle utilise une action pour éteindre les flammes, ou si un autre effet éteint les flammes (comme la cible submergée dans l'eau), le sort prend fin.",
+          "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 2 ou supérieur, les dégâts supplémentaires initiaux infligés par l'attaque augmentent de 1d6 pour chaque niveau d'emplacement au-dessus du 1er.",
+        ],
+      },
+    ],
+  },
+};
+
 export const SHIELD: Spell = {
   name: SpellName.SHIELD,
   level: 1,
@@ -1975,7 +2326,6 @@ export const SHIELD: Spell = {
   duration: { value: 1, unit: TimeUnit.ROUND },
   concentration: false,
   school: ABJURATION,
-  tags: [SpellTag.WARDING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -2025,7 +2375,6 @@ export const SHIELD_OF_FAITH: Spell = {
   duration: { value: 10, unit: TimeUnit.MINUTE },
   concentration: true,
   school: ABJURATION,
-  tags: [SpellTag.BUFF, SpellTag.WARDING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.CLERIC, ClassName.PALADIN, SubClassName.WAR_DOMAIN],
@@ -2070,7 +2419,6 @@ export const SILENT_IMAGE: Spell = {
   duration: { value: 10, unit: TimeUnit.MINUTE },
   concentration: true,
   school: ILLUSION,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -2124,8 +2472,6 @@ export const SLEEP: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: false,
   school: ENCHANTMENT,
-  condition: Condition.UNCONSCIOUS,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -2176,7 +2522,6 @@ export const SPEAK_WITH_ANIMALS: Spell = {
   duration: { value: 10, unit: TimeUnit.MINUTE },
   concentration: false,
   school: DIVINATION,
-  tags: [SpellTag.COMMUNICATION, SpellTag.SOCIAL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -2206,6 +2551,135 @@ export const SPEAK_WITH_ANIMALS: Spell = {
   },
 };
 
+export const TASHAS_HIDEOUS_LAUGHTER: Spell = {
+  name: SpellName.TASHAS_HIDEOUS_LAUGHTER,
+  level: 1,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: false,
+  range: 30,
+  components: {
+    values: [
+      SpellComponent.VERBAL,
+      SpellComponent.SOMMATIC,
+      SpellComponent.MATERIAL,
+    ],
+    material: {
+      en: "Tiny tarts and a feather that is waved in the air",
+      fr: "Des petites tartelettes et une plume qui flotte dans l'air",
+    },
+  },
+  duration: { value: 1, unit: TimeUnit.MINUTE },
+  concentration: true,
+  school: ENCHANTMENT,
+  save: Ability.WISDOM,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.BARD, ClassName.WIZARD],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "A creature of your choice that you can see within range perceives everything as hilariously funny and falls into fits of laugher if this spell affects it. The target must succeed on a Wisdom saving throw of fall prone, becoming incapacitated and unable to stand up for the duration. A creature with an Intelligence score of 4 or less isn't affected.",
+          "At the end of each of its turns, and each time it takes damage, the target can make another Wisdom saving throw. The target has advantage on the saving throw if it's triggered by damage. On a success, the spell ends.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Une créature de votre choix que vous pouvez voir à portée perçoit tout comme hilarant et tombe dans des crises de rire si ce sort l'affecte. La cible doit réussir un jet de sauvegarde de Sagesse de chute à terre, devenant incapable de se relever pendant la durée du sort. Une créature avec une valeur d'Intelligence de 4 ou moins n'est pas affectée.",
+          "A la fin de chacun de ses tours, et chaque fois qu'elle subit des dégâts, la cible peut effectuer un autre jet de sauvegarde de Sagesse. La cible a l'avantage sur le jet de sauvegarde s'il est déclenché par des dégâts. En cas de réussite, le sort prend fin.",
+        ],
+      },
+    ],
+  },
+};
+
+export const TENSERS_FLOATING_DISK: Spell = {
+  name: SpellName.TENSERS_FLOATING_DISK,
+  level: 1,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: true,
+  range: 30,
+  components: {
+    values: [
+      SpellComponent.VERBAL,
+      SpellComponent.SOMMATIC,
+      SpellComponent.MATERIAL,
+    ],
+    material: {
+      en: "A drop of mercury",
+      fr: "Une goutte de mercure",
+    },
+  },
+  duration: { value: 1, unit: TimeUnit.HOUR },
+  concentration: false,
+  school: CONJURATION,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.WIZARD],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "This spell creates a circular, horizontal plane of force, 3 feet in diameter and 1 inch thick, that floats 3 feet above the ground in an unoccupied space of your choice that you can see within range. The disk remains for the duration, and can hold up to 500 pounds. If more weight is placed on it, the spell ends, and everything on the disk falls to the ground.",
+          "The disk is immobile while you are within 20 feet of it. If you move more than 20 feet away from it, the disk follows you so that it remains within 20 feet of you. It can more across uneven terrain, up or down stairs, slopes and the like, but it can't cross an elevation change of 10 feet or more. For example, the disk can't move across a 10-foot-deep pit, nor could it leave such a pit if it was created at the bottom.",
+          "If you move more than 100 feet from the disk (typically because it can't move around an obstacle to follow you), the spell ends.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Ce sort crée un plan de force circulaire et horizontal, de 3 pieds de diamètre et 1 pouce d'épaisseur, qui flotte à 3 pieds au-dessus du sol dans un espace inoccupé de votre choix que vous pouvez voir à portée. Le disque reste pendant toute la durée et peut supporter jusqu'à 500 livres. Si plus de poids est placé dessus, le sort se termine et tout ce qui se trouve sur le disque tombe au sol.",
+          "Le disque est immobile tant que vous êtes à moins de 20 pieds de lui. Si vous vous éloignez de plus de 20 pieds de lui, le disque vous suit de sorte qu'il reste à moins de 20 pieds de vous. Il peut traverser un terrain accidenté, monter ou descendre des escaliers, des pentes et autres, mais il ne peut pas franchir un changement d'élévation de 10 pieds ou plus. Par exemple, le disque ne peut pas traverser une fosse de 10 pieds de profondeur, ni quitter une telle fosse s'il a été créé au fond.",
+          "Si vous vous éloignez de plus de 100 pieds du disque (généralement parce qu'il ne peut pas contourner un obstacle pour vous suivre), le sort se termine.",
+        ],
+      },
+    ],
+  },
+};
+
+export const THUNDEROUS_SMITE: Spell = {
+  name: SpellName.THUNDEROUS_SMITE,
+  level: 1,
+  castingTime: { value: 1, unit: TimeUnit.BONUS_ACTION },
+  ritual: false,
+  range: -1,
+  components: {
+    values: [SpellComponent.VERBAL],
+  },
+  duration: { value: 1, unit: TimeUnit.MINUTE },
+  concentration: true,
+  school: EVOCATION,
+  save: Ability.STRENGTH,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.PALADIN],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "The first time you hit with a melee weapon attack during this spell's duration, your weapon rings with thunder that is audible within 300 feet of you, and the attack deals an extra 2d6 thunder damage to the target. Additionally, if the target is a creature, it must succeed on a Strength saving throw or be pushed 10 feet away from you and knocked prone.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "La première fois que vous touchez avec une attaque d'arme de mêlée pendant la durée de ce sort, votre arme résonne d'un tonnerre audible à 300 pieds de vous et l'attaque inflige 2d6 dégâts de tonnerre supplémentaires à la cible. De plus, si la cible est une créature, elle doit réussir un jet de sauvegarde de Force ou être poussée à 10 pieds de vous et mise à terre.",
+        ],
+      },
+    ],
+  },
+};
+
 export const THUNDERWAVE: Spell = {
   name: SpellName.THUNDERWAVE,
   level: 1,
@@ -2220,8 +2694,6 @@ export const THUNDERWAVE: Spell = {
   concentration: false,
   school: EVOCATION,
   save: Ability.CONSTITUTION,
-  damage: DamageType.THUNDER,
-  tags: [SpellTag.DAMAGE, SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -2279,7 +2751,6 @@ export const UNSEEN_SERVANT: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: false,
   school: CONJURATION,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.BARD, ClassName.WARLOCK, ClassName.WIZARD],
@@ -2307,15 +2778,100 @@ export const UNSEEN_SERVANT: Spell = {
   },
 };
 
+export const WITCH_BOLT: Spell = {
+  name: SpellName.WITCH_BOLT,
+  level: 1,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: false,
+  range: 30,
+  components: {
+    values: [
+      SpellComponent.VERBAL,
+      SpellComponent.SOMMATIC,
+      SpellComponent.MATERIAL,
+    ],
+    material: {
+      en: "A twig from a tree that has been struck by lightning",
+      fr: "Une brindille d'un arbre frappé par la foudre",
+    },
+  },
+  duration: { value: 1, unit: TimeUnit.MINUTE },
+  concentration: true,
+  school: EVOCATION,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.SORCERER, ClassName.WARLOCK, ClassName.WIZARD],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "A beam of crackling, blue energy lances out toward a creature within range, forming a sustained arc of lightning between you and the target. Make a ranged spell attack against that creature. On a hit, the target takes 1d12 lightning damage, and on each of your turns for the duration, you can use your action to deal 1d12 lightning damage to the target automatically. The spell ends if you use your action to do anything else. The spell also ends if the target is ever outside the spell's range or if it has total cover from you.",
+          "<strong>At Higher Levels.</strong> When you cast this spell using a spell slot of 2nd level or higher, the damage increases by 1d12 for each slot level above 1st.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Un rayon d'énergie bleue crépitante se dirige vers une créature à portée, formant un arc de foudre soutenu entre vous et la cible. Lancez une attaque de sort à distance contre cette créature. En cas de succès, la cible subit 1d12 dégâts de foudre, et à chacun de vos tours pendant la durée du sort, vous pouvez utiliser votre action pour infliger automatiquement 1d12 dégâts de foudre à la cible. Le sort prend fin si vous utilisez votre action pour faire autre chose. Le sort prend également fin si la cible se trouve hors de portée du sort ou si elle est totalement à l'abri de vous.",
+          "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 2 ou supérieur, les dégâts augmentent de 1d12 pour chaque niveau d'emplacement au-dessus du 1er.",
+        ],
+      },
+    ],
+  },
+};
+
+export const WRATHFUL_SMITE: Spell = {
+  name: SpellName.WRATHFUL_SMITE,
+  level: 1,
+  castingTime: { value: 1, unit: TimeUnit.BONUS_ACTION },
+  ritual: false,
+  range: -1,
+  components: {
+    values: [SpellComponent.VERBAL],
+  },
+  duration: { value: 1, unit: TimeUnit.MINUTE },
+  concentration: true,
+  school: EVOCATION,
+  save: Ability.WISDOM,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.PALADIN],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "The next time you hit with a melee weapon attack during this spell's duration, your attack deals an extra 1d6 psychic damage. Additionally, if the target is a creature, it must make a Wisdom saving throw or be frightened of you until the spell ends. As an action, the creature can make a Wisdom check against your spell save DC to steel its resolve and end this spell.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "La prochaine fois que vous touchez avec une attaque d'arme de mêlée pendant la durée de ce sort, votre attaque inflige 1d6 dégâts psychiques supplémentaires. De plus, si la cible est une créature, elle doit réussir un jet de sauvegarde de Sagesse ou avoir peur de vous jusqu'à la fin du sort. En tant qu'action, la créature peut faire un jet de Sagesse contre le DD de sauvegarde de votre sort pour renforcer sa détermination et mettre fin à ce sort.",
+        ],
+      },
+    ],
+  },
+};
+
 export const FIRST_LEVEL_SPELLS_2014: Spell[] = [
   ALARM,
   ANIMAL_FRIENDSHIP,
+  ARMOR_OF_AGATHYS,
+  ARMS_OF_HADAR,
   BANE,
   BLESS,
   BURNING_HANDS,
   CHARM_PERSON,
+  CHROMATIC_ORB,
   COLOR_SPRAY,
   COMMAND,
+  COMPELLED_DUEL,
   COMPREHEND_LANGUAGES,
   CREATE_OR_DESTROY_WATER,
   CURE_WOUNDS,
@@ -2323,7 +2879,9 @@ export const FIRST_LEVEL_SPELLS_2014: Spell[] = [
   DETECT_MAGIC,
   DETECT_POISON_AND_DISEASE,
   DISGUISE_SELF,
+  DISSONANT_WHISPERS,
   DIVINE_FAVOR,
+  ENSNARING_STRIKE,
   ENTANGLE,
   EXPEDITIOUS_RETREAT,
   FAERIE_FIRE,
@@ -2334,9 +2892,11 @@ export const FIRST_LEVEL_SPELLS_2014: Spell[] = [
   GOODBERRY,
   GREASE,
   GUIDING_BOLT,
+  HAIL_OF_THORNS,
   HEALING_WORD,
   HELLISH_REBUKE,
   HEROISM,
+  HEX,
   HUNTERS_MARK,
   IDENTIFY,
   ILLUSORY_SRCIPT,
@@ -2347,12 +2907,19 @@ export const FIRST_LEVEL_SPELLS_2014: Spell[] = [
   MAGIC_MISSILE,
   PROTECTION_FROM_EVIL_AND_GOOD,
   PURIFY_FOOD_AND_DRINK,
+  RAY_OF_SICKNESS,
   SANCTUARY,
+  SEARING_SMITE,
   SHIELD,
   SHIELD_OF_FAITH,
   SILENT_IMAGE,
   SLEEP,
   SPEAK_WITH_ANIMALS,
+  TASHAS_HIDEOUS_LAUGHTER,
+  TENSERS_FLOATING_DISK,
+  THUNDEROUS_SMITE,
   THUNDERWAVE,
   UNSEEN_SERVANT,
+  WITCH_BOLT,
+  WRATHFUL_SMITE,
 ];

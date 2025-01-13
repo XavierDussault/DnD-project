@@ -1,5 +1,4 @@
 import { ClassName } from "~dtos/enums/class-name";
-import { DamageType } from "~dtos/enums/damage-type";
 import { Source } from "~dtos/enums/source";
 import { SpellName } from "~dtos/enums/spell-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
@@ -13,10 +12,9 @@ import {
   NECROMANCY,
   TRANSMUTATION,
 } from "../school-of-magic";
-import Spell, { SpellComponent, SpellTag, SpellType } from "../spell";
+import Spell, { SpellComponent } from "../spell";
 import { Ability } from "~dtos/enums/ability";
 import { CONE, CUBE, CYLINDER, LINE, SPHERE } from "../area-shape";
-import { Condition } from "~dtos/enums/conditions";
 
 export const ANIMATE_DEAD: Spell = {
   name: SpellName.ANIMATE_DEAD,
@@ -38,7 +36,6 @@ export const ANIMATE_DEAD: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: NECROMANCY,
-  tags: [SpellTag.CREATION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -74,6 +71,42 @@ export const ANIMATE_DEAD: Spell = {
   },
 };
 
+export const AURA_OF_VITALITY: Spell = {
+  name: SpellName.AURA_OF_VITALITY,
+  level: 3,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: false,
+  range: -1,
+  area: { distance: 30, type: SPHERE },
+  components: {
+    values: [SpellComponent.VERBAL],
+  },
+  duration: { value: 1, unit: TimeUnit.MINUTE },
+  concentration: true,
+  school: EVOCATION,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.CLERIC, ClassName.DRUID, ClassName.PALADIN],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "Healing energy radiates from you in an aura with a 30-foot radius. Until the spell ends, the aura moves with you, centered on you. You can use a bonus action to cause one creature in the aura (including you) to regain 2d6 hit points.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "L'énergie de guérison rayonne de vous dans une aura d'un rayon de 30 pieds. Jusqu'à la fin du sort, l'aura se déplace avec vous, centrée sur vous. Vous pouvez utiliser une action bonus pour faire qu'une créature dans l'aura (y compris vous) récupère 2d6 points de vie.",
+        ],
+      },
+    ],
+  },
+};
+
 export const BEACON_OF_HOPE: Spell = {
   name: SpellName.BEACON_OF_HOPE,
   level: 3,
@@ -86,7 +119,6 @@ export const BEACON_OF_HOPE: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: true,
   school: ABJURATION,
-  tags: [SpellTag.BUFF],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -130,7 +162,6 @@ export const BESTOW_CURSE: Spell = {
   concentration: true,
   school: NECROMANCY,
   save: Ability.WISDOM,
-  tags: [SpellTag.DEBUFF],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -166,6 +197,44 @@ export const BESTOW_CURSE: Spell = {
   },
 };
 
+export const BLINDING_SMITE: Spell = {
+  name: SpellName.BLINDING_SMITE,
+  level: 3,
+  castingTime: { value: 1, unit: TimeUnit.BONUS_ACTION },
+  ritual: false,
+  range: -1,
+  components: {
+    values: [SpellComponent.VERBAL],
+  },
+  duration: { value: 1, unit: TimeUnit.MINUTE },
+  concentration: true,
+  school: EVOCATION,
+  save: Ability.CONSTITUTION,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.PALADIN],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "The next time you hit a creature with a melee weapon attack during this spell’s duration, you weapon flares with a bright light, and the attack deals an extra 3d8 radiant damage to the target. Additionally, the target must succeed on a Constitution saving throw or be blinded until the spell ends.",
+          "A creature blinded by this spell makes another Constitution saving throw at the end of each of its turns. On a successful save, it is no longer blinded.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "La prochaine fois que vous frappez une créature avec une attaque d'arme de mêlée pendant la durée de ce sort, votre arme s'illumine d'une lumière vive et l'attaque inflige 3d8 dégâts radiants supplémentaires à la cible. De plus, la cible doit réussir un jet de sauvegarde de Constitution ou être aveuglée jusqu'à la fin du sort.",
+          "Une créature aveuglée par ce sort effectue un autre jet de sauvegarde de Constitution à la fin de chacun de ses tours. En cas de réussite, elle n'est plus aveuglée.",
+        ],
+      },
+    ],
+  },
+};
+
 export const BLINK: Spell = {
   name: SpellName.BLINK,
   level: 3,
@@ -178,7 +247,6 @@ export const BLINK: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: false,
   school: TRANSMUTATION,
-  tags: [SpellTag.UTILITY],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -227,8 +295,6 @@ export const CALL_LIGHTNING: Spell = {
   concentration: true,
   school: CONJURATION,
   save: Ability.DEXTERITY,
-  damage: DamageType.LIGHTNING,
-  tags: [SpellTag.DAMAGE],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -283,7 +349,6 @@ export const CLAIRVOYANCE: Spell = {
   duration: { value: 10, unit: TimeUnit.MINUTE },
   concentration: true,
   school: DIVINATION,
-  tags: [SpellTag.SCRYING, SpellTag.DETECTION, SpellTag.UTILITY],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -329,7 +394,6 @@ export const CONJURE_ANIMALS: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: true,
   school: CONJURATION,
-  tags: [SpellTag.SUMMONING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.DRUID, ClassName.RANGER],
@@ -367,6 +431,50 @@ export const CONJURE_ANIMALS: Spell = {
   },
 };
 
+export const CONJURE_BARRAGE: Spell = {
+  name: SpellName.CONJURE_BARRAGE,
+  level: 3,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: false,
+  range: -1,
+  area: { distance: 60, type: CONE },
+  components: {
+    values: [
+      SpellComponent.VERBAL,
+      SpellComponent.SOMMATIC,
+      SpellComponent.MATERIAL,
+    ],
+    material: {
+      en: "One piece of ammunition or a thrown weapon",
+      fr: "Une munition ou une arme de jet",
+    },
+  },
+  duration: { value: 0 },
+  concentration: false,
+  school: CONJURATION,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.RANGER],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "You throw a nonmagical weapon or fire a piece of nonmagical ammunition into the air to create a cone of identical weapons that shoot forward and then disappear. Each creature in a 60-foot cone must succeed on a Dexterity saving throw. A creature takes 3d8 damage on a failed save, or half as much damage on a successful one. The damage type is the same as that of the weapon or ammunition used as a component.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Vous lancez une arme non magique ou tirez une munition non magique dans les airs pour créer un cône d'armes identiques qui tirent vers l'avant puis disparaissent. Chaque créature dans un cône de 60 pieds doit réussir un jet de sauvegarde de Dextérité. Une créature subit 3d8 dégâts en cas d'échec, ou la moitié de ces dégâts en cas de réussite. Le type de dégâts est le même que celui de l'arme ou de la munition utilisée comme composant.",
+        ],
+      },
+    ],
+  },
+};
+
 export const COUNTERSPELL: Spell = {
   name: SpellName.COUNTERSPELL,
   level: 3,
@@ -379,7 +487,6 @@ export const COUNTERSPELL: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: ABJURATION,
-  tags: [SpellTag.NEGATION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -423,7 +530,6 @@ export const CREATE_FOOD_AND_WATER: Spell = {
   duration: { value: 0 },
   concentration: true,
   school: CONJURATION,
-  tags: [SpellTag.CREATION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -453,6 +559,41 @@ export const CREATE_FOOD_AND_WATER: Spell = {
   },
 };
 
+export const CRUSADERS_MANTLE: Spell = {
+  name: SpellName.CRUSADERS_MANTLE,
+  level: 3,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: false,
+  range: -1,
+  components: {
+    values: [SpellComponent.VERBAL],
+  },
+  duration: { value: 1, unit: TimeUnit.MINUTE },
+  concentration: true,
+  school: EVOCATION,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.PALADIN],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "Holy power radiates from you in an aura with a 30-foot radius, awakening boldness in friendly creatures. Until the spell ends, the aura moves with you, centered on you. While in the aura, each non-hostile creature in the aura (including you) deals an extra 1d4 radiant damage when it hits with a weapon attack.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Votre pouvoir sacré rayonne dans une aura d'un rayon de 30 pieds, éveillant l'audace chez les créatures amies. Jusqu'à la fin du sort, l'aura se déplace avec vous, centrée sur vous. Tant que vous êtes dans l'aura, chaque créature non hostile (y compris vous) inflige 1d4 points de dégâts radiants supplémentaires lorsqu'elle touche un personnage avec une arme.",
+        ],
+      },
+    ],
+  },
+};
+
 export const DAYLIGHT: Spell = {
   name: SpellName.DAYLIGHT,
   level: 3,
@@ -466,7 +607,6 @@ export const DAYLIGHT: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: false,
   school: EVOCATION,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -515,17 +655,12 @@ export const DISPEL_MAGIC: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: ABJURATION,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
-    ClassName.BARD,
-    ClassName.CLERIC,
     ClassName.DRUID,
     ClassName.PALADIN,
-    ClassName.SORCERER,
-    ClassName.WARLOCK,
-    ClassName.WIZARD,
+    ClassName.RANGER,
     ClassName.ARTIFICER,
     SubClassName.OATH_OF_DEVOTION,
     SubClassName.TRICKERY_DOMAIN,
@@ -548,6 +683,48 @@ export const DISPEL_MAGIC: Spell = {
         content: [
           "Choisissez une créature, un objet ou un effet magique à portée. Tout sort de niveau 3 ou inférieur sur la cible prend fin. Pour chaque sort de niveau 4 ou supérieur sur la cible, effectuez un test de caractéristique en utilisant votre capacité de lancement de sorts. Le DC est égal à 10 + le niveau du sort. En cas de test réussi, le sort prend fin.",
           "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 4 ou supérieur, vous mettez automatiquement fin aux effets d'un sort sur la cible si le niveau du sort est égal ou inférieur au niveau de l'emplacement de sort que vous avez utilisé.",
+        ],
+      },
+    ],
+  },
+};
+
+export const ELEMENTAL_WEAPON: Spell = {
+  name: SpellName.ELEMENTAL_WEAPON,
+  level: 3,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: false,
+  range: 0,
+  components: {
+    values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
+  },
+  duration: { value: 1, unit: TimeUnit.HOUR },
+  concentration: true,
+  school: TRANSMUTATION,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [
+    ClassName.DRUID,
+    ClassName.PALADIN,
+    ClassName.RANGER,
+    ClassName.ARTIFICER,
+  ],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "A nonmagical weapon you touch becomes a magic weapon. Choose one of the following damage types: acid, cold, fire, lightning, or thunder. For the duration, the weapon has a +1 bonus to attack rolls and deals an extra 1d4 damage of the chosen type when it hits.",
+          "<strong>At Higher Levels.</strong> When you cast this spell using a spell slot of 5th or 6th level, the bonus to attack rolls increases to +2 and the extra damage increases to 2d4. When you use a spell slot of 7th level or higher, the bonus increases to +3 and the extra damage increases to 3d4.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Une arme non magique que vous touchez devient une arme magique. Choisissez l'un des types de dégâts suivants : acide, froid, feu, foudre ou tonnerre. Pendant la durée de l'effet, l'arme a un bonus de +1 aux jets d'attaque et inflige 1d4 dégâts supplémentaires du type choisi lorsqu'elle touche.",
+          "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 5 ou 6, le bonus aux jets d'attaque augmente à +2 et les dégâts supplémentaires augmentent à 2d4. Lorsque vous utilisez un emplacement de sort de niveau 7 ou supérieur, le bonus augmente à +3 et les dégâts supplémentaires augmentent à 3d4.",
         ],
       },
     ],
@@ -579,8 +756,6 @@ export const FEAR: Spell = {
   concentration: true,
   school: ILLUSION,
   save: Ability.WISDOM,
-  condition: Condition.FRIGHTENED,
-  tags: [SpellTag.CONTROL, SpellTag.DEBUFF],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -615,6 +790,56 @@ export const FEAR: Spell = {
   },
 };
 
+export const FEIGN_DEATH: Spell = {
+  name: SpellName.FEIGN_DEATH,
+  level: 3,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: true,
+  range: -1,
+  components: {
+    values: [
+      SpellComponent.VERBAL,
+      SpellComponent.SOMMATIC,
+      SpellComponent.MATERIAL,
+    ],
+    material: {
+      en: "A pinch of graveyard dirt",
+      fr: "Une pincée de terre de cimetière",
+    },
+  },
+  duration: { value: 1, unit: TimeUnit.HOUR },
+  concentration: false,
+  school: NECROMANCY,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [
+    ClassName.BARD,
+    ClassName.CLERIC,
+    ClassName.DRUID,
+    ClassName.WIZARD,
+  ],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "You touch a willing creature and put it into a cataleptic state that is indistinguishable from death.",
+          "For the spell’s duration, or until you use an action to touch the target and dismiss the spell, the target appears dead to all outward inspection and to spells used to determine the target’s status. The target is blinded and incapacitated, and its speed drops to 0. The target has resistance to all damage except psychic damage. If the target is diseased or poisoned when you cast the spell, or becomes diseased or poisoned while under the spell’s effect, the disease and poison have no effect until the spell ends.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Vous touchez une créature consentante et la mettez dans un état cataleptique qui est impossible à distinguer de la mort.",
+          "Pendant la durée du sort, ou jusqu'à ce que vous utilisiez une action pour toucher la cible et annuler le sort, la cible semble morte à toute inspection extérieure et aux sorts utilisés pour déterminer l'état de la cible. La cible est aveuglée et neutralisée, et sa vitesse tombe à 0. La cible a une résistance à tous les dégâts sauf les dégâts psychiques. Si la cible est malade ou empoisonnée lorsque vous lancez le sort, ou devient malade ou empoisonnée alors qu'elle est sous l'effet du sort, la maladie et le poison n'ont aucun effet jusqu'à la fin du sort.",
+        ],
+      },
+    ],
+  },
+};
+
 export const FIREBALL: Spell = {
   name: SpellName.FIREBALL,
   level: 3,
@@ -640,8 +865,6 @@ export const FIREBALL: Spell = {
   concentration: false,
   school: EVOCATION,
   save: Ability.DEXTERITY,
-  damage: DamageType.FIRE,
-  tags: [SpellTag.DAMAGE],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -696,7 +919,6 @@ export const FLY: Spell = {
   duration: { value: 10, unit: TimeUnit.MINUTE },
   concentration: true,
   school: TRANSMUTATION,
-  tags: [SpellTag.MOVEMENT],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -747,7 +969,6 @@ export const GASEOUS_FORM: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: true,
   school: TRANSMUTATION,
-  tags: [SpellTag.BUFF, SpellTag.MOVEMENT],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -803,8 +1024,6 @@ export const GLYPH_OF_WARDING: Spell = {
   concentration: false,
   school: ABJURATION,
   save: Ability.DEXTERITY,
-  damage: DamageType.ACID,
-  tags: [SpellTag.DAMAGE, SpellTag.CONTROL, SpellTag.WARDING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -867,7 +1086,6 @@ export const HASTE: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: true,
   school: TRANSMUTATION,
-  tags: [SpellTag.BUFF],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -901,6 +1119,52 @@ export const HASTE: Spell = {
   },
 };
 
+export const HUNGER_OF_HADAR: Spell = {
+  name: SpellName.HUNGER_OF_HADAR,
+  level: 3,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: false,
+  range: 150,
+  components: {
+    values: [
+      SpellComponent.VERBAL,
+      SpellComponent.SOMMATIC,
+      SpellComponent.MATERIAL,
+    ],
+    material: {
+      en: "A pickled octopus tentacle",
+      fr: "Un tentacule de poulpe mariné",
+    },
+  },
+  duration: { value: 1, unit: TimeUnit.MINUTE },
+  concentration: true,
+  school: CONJURATION,
+  save: Ability.DEXTERITY,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.WARLOCK],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "You open a gateway to the dark between the stars, a region infested with unknown horrors. A 20-foot-radius sphere of blackness and bitter cold appears, centered on a point within range and lasting for the duration. This void is filled with a cacophony of soft whispers and slurping noises that can be heard up to 30 feet away. No light, magical or otherwise, can illuminate the area, and creatures fully within the area are blinded.",
+          "The void creates a warp in the fabric of space, and the area is difficult terrain. Any creature that starts its turn in the area takes 2d6 cold damage. Any creature that ends its turn in the area must succeed on a Dexterity saving throw or take 2d6 acid damage as milky, otherworldly tentacles rub against it.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Vous ouvrez un portail vers l'obscurité entre les étoiles, une région infestée d'horreurs inconnues. Une sphère de 20 pieds de rayon de noirceur et de froid glacial apparaît, centrée sur un point à portée et qui dure toute la durée de l'effet. Ce vide est rempli d'une cacophonie de doux murmures et de bruits de succion qui peuvent être entendus jusqu'à 30 pieds de distance. Aucune lumière, magique ou autre, ne peut éclairer la zone, et les créatures entièrement présentes dans la zone sont aveuglées.",
+          "Le vide crée une déformation dans la structure de l'espace, et la zone est un terrain difficile. Toute créature qui commence son tour dans la zone subit 2d6 dégâts de froid. Toute créature qui termine son tour dans la zone doit réussir un jet de sauvegarde de Dextérité ou subir 2d6 dégâts d'acide lorsque des tentacules laiteux d'un autre monde se frottent contre elle.",
+        ],
+      },
+    ],
+  },
+};
+
 export const HYPNOTIC_PATTERN: Spell = {
   name: SpellName.HYPNOTIC_PATTERN,
   level: 3,
@@ -919,8 +1183,6 @@ export const HYPNOTIC_PATTERN: Spell = {
   concentration: true,
   school: ILLUSION,
   save: Ability.WISDOM,
-  condition: Condition.CHARMED,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -954,6 +1216,98 @@ export const HYPNOTIC_PATTERN: Spell = {
   },
 };
 
+export const LEOMUNDS_TINY_HUT: Spell = {
+  name: SpellName.LEOMUNDS_TINY_HUT,
+  level: 3,
+  castingTime: { value: 1, unit: TimeUnit.MINUTE },
+  ritual: true,
+  range: -1,
+  area: { distance: 10, type: SPHERE },
+  components: {
+    values: [
+      SpellComponent.VERBAL,
+      SpellComponent.SOMMATIC,
+      SpellComponent.MATERIAL,
+    ],
+    material: {
+      en: "A crystal bead",
+      fr: "Une perle de cristal",
+    },
+  },
+  duration: { value: 8, unit: TimeUnit.HOUR },
+  concentration: false,
+  school: EVOCATION,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.BARD, ClassName.WIZARD, SubClassName.TWILIGHT_DOMAIN],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "A 10-foot Emanation springs into existence around you and remains stationary for the duration. The spell fails when you cast it if the Emanation isn’t big enough to fully encapsulate all creatures in its area.",
+          "Creatures and objects within the Emanation when you cast the spell can move through it freely. All other creatures and objects are barred from passing through it. Spells of level 3 or lower can’t be cast through it, and the effects of such spells can’t extend into it.",
+          "The atmosphere inside the Emanation is comfortable and dry, regardless of the weather outside. Until the spell ends, you can command the interior to have Dim Light or Darkness (no action required). The Emanation is opaque from the outside and of any color you choose, but it’s transparent from the inside.",
+          "The spell ends early if you leave the Emanation or if you cast it again.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Une émanation de 10 pieds de diamètre apparaît autour de vous et reste immobile pendant toute la durée du sort. Le sort échoue lorsque vous le lancez si l'émanation n'est pas assez grande pour encapsuler complètement toutes les créatures dans sa zone.",
+          "Les créatures et objets à l'intérieur de l'émanation lorsque vous lancez le sort peuvent la traverser librement. Toutes les autres créatures et objets ne peuvent pas la traverser. Les sorts de niveau 3 ou inférieur ne peuvent pas être lancés à travers elle, et les effets de tels sorts ne peuvent pas s'y étendre.",
+          "L'atmosphère à l'intérieur de l'émanation est confortable et sèche, quel que soit le temps qu'il fait à l'extérieur. Jusqu'à la fin du sort, vous pouvez ordonner à l'intérieur d'avoir une lumière tamisée ou des ténèbres (aucune action requise). L'émanation est opaque de l'extérieur et de la couleur de votre choix, mais elle est transparente de l'intérieur.",
+          "Le sort se termine plus tôt si vous quittez l'émanation ou si vous la relancez.",
+        ],
+      },
+    ],
+  },
+};
+
+export const LIGHTNING_ARROW: Spell = {
+  name: SpellName.LIGHTNING_ARROW,
+  level: 3,
+  castingTime: { value: 1, unit: TimeUnit.BONUS_ACTION },
+  ritual: false,
+  range: -1,
+  components: {
+    values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
+  },
+  duration: { value: 1, unit: TimeUnit.MINUTE },
+  concentration: true,
+  school: TRANSMUTATION,
+  save: Ability.DEXTERITY,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.RANGER],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "The next time you make a ranged weapon attack during the spell’s duration, the weapon’s ammunition, or the weapon itself if it’s a thrown weapon, transforms into a bolt of lightning. Make the attack roll as normal. The target takes 4d8 lightning damage on a hit, or half as much damage on a miss, instead of the weapon’s normal damage.",
+          "Whether you hit or miss, each creature within 10 feet of the target must make a Dexterity saving throw. Each of these creatures takes 2d8 lightning damage on a failed save, or half as much damage on a successful one.",
+          "The piece of ammunition or weapon then returns to its normal form.",
+          "<strong>At Higher Levels.</strong> When you cast this spell using a spell slot of 4th level or higher, the damage for both effects of the spell increases by 1d8 for each slot level above 3rd.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "La prochaine fois que vous effectuez une attaque d'arme à distance pendant la durée du sort, les munitions de l'arme, ou l'arme elle-même s'il s'agit d'une arme de jet, se transforment en éclair. Effectuez le jet d'attaque normalement. La cible subit 4d8 dégâts de foudre en cas de réussite, ou la moitié de ces dégâts en cas d'échec, au lieu des dégâts normaux de l'arme.",
+          "Que vous réussissiez ou non, chaque créature à 3 mètres ou moins de la cible doit effectuer un jet de sauvegarde de Dextérité. Chacune de ces créatures subit 2d8 dégâts de foudre en cas d'échec, ou la moitié de ces dégâts en cas de réussite.",
+          "La munition ou l'arme reprend alors sa forme normale.",
+          "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 4 ou supérieur, les dégâts des deux effets du sort augmentent de 1d8 pour chaque niveau d'emplacement au-dessus du niveau 3.",
+        ],
+      },
+    ],
+  },
+};
+
 export const LIGHTNING_BOLT: Spell = {
   name: SpellName.LIGHTNING_BOLT,
   level: 3,
@@ -976,8 +1330,6 @@ export const LIGHTNING_BOLT: Spell = {
   concentration: false,
   school: EVOCATION,
   save: Ability.DEXTERITY,
-  damage: DamageType.LIGHTNING,
-  tags: [SpellTag.DAMAGE],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1033,7 +1385,6 @@ export const MAGIC_CIRCLE: Spell = {
   concentration: false,
   school: ABJURATION,
   save: Ability.CHARISMA,
-  tags: [SpellTag.CONTROL, SpellTag.DEBUFF],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1092,7 +1443,6 @@ export const MAJOR_IMAGE: Spell = {
   duration: { value: 10, unit: TimeUnit.MINUTE },
   concentration: true,
   school: ILLUSION,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1140,7 +1490,6 @@ export const MASS_HEALING_WORD: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: EVOCATION,
-  tags: [SpellTag.HEALING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1182,7 +1531,6 @@ export const MELD_INTO_STONE: Spell = {
   duration: { value: 8, unit: TimeUnit.HOUR },
   concentration: false,
   school: TRANSMUTATION,
-  tags: [SpellTag.MOVEMENT],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1235,7 +1583,6 @@ export const NONDETECTION: Spell = {
   duration: { value: 8, unit: TimeUnit.HOUR },
   concentration: false,
   school: ABJURATION,
-  tags: [SpellTag.DECEPTION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1278,7 +1625,6 @@ export const PHANTOM_STEED: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: false,
   school: ILLUSION,
-  tags: [SpellTag.MOVEMENT],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.WIZARD, SubClassName.THE_UNDEAD],
@@ -1316,7 +1662,6 @@ export const PLANT_GROWTH: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: TRANSMUTATION,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1366,7 +1711,6 @@ export const PROTECTION_FROM_ENERGY: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: true,
   school: ABJURATION,
-  tags: [SpellTag.BUFF, SpellTag.WARDING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1414,7 +1758,6 @@ export const REMOVE_CURSE: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: ABJURATION,
-  tags: [SpellTag.BUFF],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1465,7 +1808,6 @@ export const REVIVIFY: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: NECROMANCY,
-  tags: [SpellTag.HEALING],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1517,7 +1859,6 @@ export const SENDING: Spell = {
   duration: { value: 1, unit: TimeUnit.ROUND },
   concentration: false,
   school: EVOCATION,
-  tags: [SpellTag.COMMUNICATION],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1571,8 +1912,6 @@ export const SLEET_STORM: Spell = {
   concentration: true,
   school: CONJURATION,
   save: Ability.DEXTERITY,
-  condition: Condition.PRONE,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1630,7 +1969,6 @@ export const SLOW: Spell = {
   concentration: true,
   school: TRANSMUTATION,
   save: Ability.WISDOM,
-  tags: [SpellTag.CONTROL, SpellTag.DEBUFF],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1686,7 +2024,6 @@ export const SPEAK_WITH_DEAD: Spell = {
   duration: { value: 10, unit: TimeUnit.MINUTE },
   concentration: false,
   school: NECROMANCY,
-  tags: [SpellTag.COMMUNICATION, SpellTag.SOCIAL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1730,7 +2067,6 @@ export const SPEAK_WITH_PLANTS: Spell = {
   duration: { value: 10, unit: TimeUnit.MINUTE },
   concentration: false,
   school: TRANSMUTATION,
-  tags: [SpellTag.COMMUNICATION, SpellTag.SOCIAL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.BARD, ClassName.CLERIC, ClassName.RANGER],
@@ -1787,8 +2123,6 @@ export const SPIRIT_GUARDIANS: Spell = {
   concentration: true,
   school: CONJURATION,
   save: Ability.WISDOM,
-  damage: DamageType.RADIANT,
-  tags: [SpellTag.DAMAGE, SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1847,7 +2181,6 @@ export const STINKING_CLOUD: Spell = {
   concentration: true,
   school: CONJURATION,
   save: Ability.CONSTITUTION,
-  tags: [SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1899,7 +2232,6 @@ export const TONGUES: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: false,
   school: DIVINATION,
-  tags: [SpellTag.COMMUNICATION, SpellTag.SOCIAL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1942,9 +2274,6 @@ export const VAMPIRIC_TOUCH: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: true,
   school: NECROMANCY,
-  attack: SpellType.MELEE,
-  damage: DamageType.NECROTIC,
-  tags: [SpellTag.HEALING, SpellTag.DAMAGE],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -1995,7 +2324,6 @@ export const WATER_BREATING: Spell = {
   duration: { value: 1, unit: TimeUnit.DAY },
   concentration: false,
   school: TRANSMUTATION,
-  tags: [SpellTag.BUFF],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -2046,7 +2374,6 @@ export const WATER_WALK: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: false,
   school: TRANSMUTATION,
-  tags: [SpellTag.MOVEMENT],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -2101,8 +2428,6 @@ export const WIND_WALL: Spell = {
   concentration: true,
   school: EVOCATION,
   save: Ability.STRENGTH,
-  damage: DamageType.BLUDGEONING,
-  tags: [SpellTag.DAMAGE, SpellTag.CONTROL],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -2138,23 +2463,32 @@ export const WIND_WALL: Spell = {
 
 export const THIRD_LEVEL_SPELLS_2014: Spell[] = [
   ANIMATE_DEAD,
+  AURA_OF_VITALITY,
   BEACON_OF_HOPE,
   BESTOW_CURSE,
+  BLINDING_SMITE,
   BLINK,
   CALL_LIGHTNING,
   CLAIRVOYANCE,
   CONJURE_ANIMALS,
+  CONJURE_BARRAGE,
   COUNTERSPELL,
   CREATE_FOOD_AND_WATER,
+  CRUSADERS_MANTLE,
   DAYLIGHT,
   DISPEL_MAGIC,
+  ELEMENTAL_WEAPON,
   FEAR,
+  FEIGN_DEATH,
   FIREBALL,
   FLY,
   GASEOUS_FORM,
   GLYPH_OF_WARDING,
   HASTE,
+  HUNGER_OF_HADAR,
   HYPNOTIC_PATTERN,
+  LEOMUNDS_TINY_HUT,
+  LIGHTNING_ARROW,
   LIGHTNING_BOLT,
   MAGIC_CIRCLE,
   MAJOR_IMAGE,
