@@ -233,6 +233,7 @@ export enum SpellName {
   MODIFY_MEMORY = "Modify Memory",
   MOONBEAM = "Moonbeam",
   MORDENKAINENS_FAITHFUL_HOUND = "Mordenkainen’s Faithful Hound",
+  MORDENKAINENS_MAGNIFICIENT_MANSION = "Mordenkainen’s Magnificien Mansion",
   MORDENKAINENS_PRIVATE_SANCTUM = "Mordenkainen’s Private Sanctum",
   MORDENKAINENS_SWORD = "Mordenkainen’s Sword",
   MOVE_EARTH = "Move Earth",
