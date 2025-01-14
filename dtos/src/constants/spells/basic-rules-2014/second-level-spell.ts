@@ -244,7 +244,7 @@ export const AUGURY: Spell = {
     paragraphs: [
       {
         content: [
-          "En jetant des bâtons incrustés de pierres précieuses, en roulant des os de dragon, en disposant des cartes ornées ou en utilisant un autre outil de divination, vous recevez un présage d'une entité d'un autre monde concernant les résultats d'une ligne de conduite spécifique que vous prévoyez de prendre dans les 30 prochaines minutes. Le MD choisit parmi les présages possibles suivants :",
+          "En jetant des bâtons incrustés de pierres précieuses, en roulant des os de dragon, en disposant des cartes ornées ou en utilisant un autre outil de divination, vous recevez un présage d'une entité d'un autre monde concernant les résultats d'une ligne de conduite spécifique que vous prévoyez de prendre dans les 30 prochaines minutes. Le DM choisit parmi les présages possibles suivants :",
           "<ul className='list-disc my-2.5 ml-5'> <li><strong>Bien-être</strong> pour de bons résultats</li><li><strong>Malheur</strong> pour de mauvais résultats</li><li><strong>Bien-être et malheur</strong> pour de bons et de mauvais résultats</li><li><strong>Rien</strong> pour des résultats qui ne sont pas particulièrement bons ou mauvais</li></ul>",
           "Le sort ne prend pas en compte les circonstances possibles qui pourraient changer le résultat, comme le lancement de sorts supplémentaires ou la perte ou le gain d'un compagnon.",
           "Si vous lancez le sort deux fois ou plus avant de terminer votre prochain repos long, il y a une chance cumulative de 25 pour cent pour chaque lancement après le premier que vous obteniez une lecture aléatoire. Le DM fait ce jet en secret.",

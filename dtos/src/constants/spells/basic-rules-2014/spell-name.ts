@@ -252,6 +252,7 @@ export enum SpellName {
   PLANT_GROWTH = "Plant Growth",
   POISON_SPRAY = "Poison Spray",
   POLYMORPH = "Polymorph",
+  POWER_WORD_HEAL = "Power Word Heal",
   POWER_WORD_KILL = "Power Word Kill",
   POWER_WORD_STUN = "Power Word Stun",
   PRAYER_OF_HEALING = "Prayer of Healing",

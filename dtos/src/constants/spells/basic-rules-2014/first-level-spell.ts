@@ -542,7 +542,7 @@ export const COMMAND: Spell = {
       {
         content: [
           "Vous donnez un ordre d'un seul mot à une créature que vous pouvez voir à portée. La cible doit réussir un jet de sauvegarde de Sagesse ou suivre l'ordre à son prochain tour. Le sort n'a aucun effet si la cible est morte-vivante, si elle ne comprend pas votre langue ou si votre ordre lui est directement nuisible.",
-          "Voici quelques ordres typiques et leurs effets. Vous pouvez donner un ordre autre que celui décrit ici. Si vous le faites, le MD détermine comment la cible se comporte. Si la cible ne peut pas suivre votre ordre, le sort prend fin.",
+          "Voici quelques ordres typiques et leurs effets. Vous pouvez donner un ordre autre que celui décrit ici. Si vous le faites, le DM détermine comment la cible se comporte. Si la cible ne peut pas suivre votre ordre, le sort prend fin.",
           "<strong>Approche.</strong> La cible se déplace vers vous par le chemin le plus court et le plus direct, mettant fin à son tour si elle se déplace à moins de 5 pieds de vous.",
           "<strong>Laisser tomber.</strong> La cible se déplace vers vous par le chemin le plus court et le plus direct, mettant fin à son tour si elle se déplace à moins de 5 pieds de vous.",
           "<strong>Fuyez.</strong> La cible passe son tour à s'éloigner de vous par le moyen le plus rapide disponible.",
@@ -690,7 +690,7 @@ export const CREATE_OR_DESTROY_WATER: Spell = {
       {
         content: [
           "Vous créez ou détruisez de l'eau.",
-          "Voici quelques commandes typiques et leurs effets. Vous pouvez émettre une commande autre que celle décrite ici. Si vous le faites, le MD détermine le comportement de la cible. Si la cible ne peut pas suivre votre commande, le sort prend fin.",
+          "Voici quelques commandes typiques et leurs effets. Vous pouvez émettre une commande autre que celle décrite ici. Si vous le faites, le DM détermine le comportement de la cible. Si la cible ne peut pas suivre votre commande, le sort prend fin.",
           "<strong>Créer de l'eau.</strong> Vous créez jusqu'à 10 gallons d'eau propre à portée dans un récipient ouvert. Alternativement, l'eau tombe sous forme de pluie dans un cube de 30 pieds à portée, éteignant les flammes exposées dans la zone.",
           "<strong>Détruire de l'eau.</strong> Vous détruisez jusqu'à 10 gallons d'eau dans un récipient ouvert à portée. Alternativement, vous détruisez le brouillard dans un cube de 30 pieds à portée.",
           "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 2 ou supérieur, vous créez ou détruisez 10 gallons d'eau supplémentaires, ou la taille du cube augmente de 5 pieds, pour chaque niveau d'emplacement au-dessus du 1er.",
