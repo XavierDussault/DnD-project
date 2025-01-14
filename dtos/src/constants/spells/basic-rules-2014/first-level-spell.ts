@@ -1040,7 +1040,7 @@ export const ENSNARING_STRIKE: Spell = {
     paragraphs: [
       {
         content: [
-          "La prochaine fois que vous frappez une créature avec une attaque d'arme avant la fin de ce sort, une masse ondulante de vignes épineuses apparaît au point d'impact, et la cible doit réussir un jet de sauvegarde de Force ou être entravée par les vignes magiques jusqu'à la fin du sort. Une créature de taille G ou plus a l'avantage sur ce jet de sauvegarde. Si la cible réussit son jet de sauvegarde, les vignes se dessèchent.",
+          "La prochaine fois que vous frappez une créature avec une attaque d'arme avant la fin de ce sort, une masse ondulante de vignes épineuses apparaît au point d'impact, et la cible doit réussir un jet de sauvegarde de Force ou être entravée par les vignes magiques jusqu'à la fin du sort. Une créature de taille Grande ou plus a l'avantage sur ce jet de sauvegarde. Si la cible réussit son jet de sauvegarde, les vignes se dessèchent.",
           "Tant qu'elle est entravée par ce sort, la cible subit 1d6 dégâts perforants au début de chacun de ses tours. Une créature entravée par les vignes ou qui peut toucher une créature peut utiliser son action pour effectuer un test de Force contre le DC de sauvegarde de votre sort. En cas de réussite, la cible est libérée.",
           "<strong>Aux niveaux supérieurs.</strong> Si vous lancez ce sort en utilisant un emplacement de sort de niveau 2 ou supérieur, les dégâts augmentent de 1d6 pour chaque niveau d'emplacement au-dessus du 1er.",
         ],
