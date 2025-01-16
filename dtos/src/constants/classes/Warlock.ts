@@ -262,7 +262,7 @@ export const WARLOCK_2014: CharacterClass = {
     },
     {
       name: ClassFeatureName.MYSTIC_ARCANUM,
-      levels: [11, 15, 17],
+      levels: [11],
       descriptionEn: {
         paragraphs: [
           {
@@ -280,7 +280,85 @@ export const WARLOCK_2014: CharacterClass = {
             content: [
               "Au niveau 11, votre patron vous confère un secret magique appelé arcane. Choisissez un sort de niveau 6 dans la liste des sorts du démoniste comme arcane.",
               "Vous pouvez lancer votre sort d'arcane une fois sans dépenser d'emplacement de sort. Vous devez terminer un long repos avant de pouvoir le refaire.",
-              " Aux niveaux supérieurs, vous gagnez davantage de sorts de démoniste de votre choix qui peuvent être lancés de cette manière : un sort de niveau 7 au niveau 13, un sort de niveau 8 au niveau 15 et un sort de niveau 9 au niveau 17. Vous retrouvez toutes les utilisations de votre Arcane Mystique lorsque vous terminez un long repos.",
+              "Aux niveaux supérieurs, vous gagnez davantage de sorts de démoniste de votre choix qui peuvent être lancés de cette manière : un sort de niveau 7 au niveau 13, un sort de niveau 8 au niveau 15 et un sort de niveau 9 au niveau 17. Vous retrouvez toutes les utilisations de votre Arcane Mystique lorsque vous terminez un long repos.",
+            ],
+          },
+        ],
+      },
+    },
+    {
+      name: ClassFeatureName.MYSTIC_ARCANUM,
+      levels: [13],
+      descriptionEn: {
+        paragraphs: [
+          {
+            content: [
+              "At 13th level, your patron bestows upon you a magical secret called an arcanum. Choose one 7th-level spell from the warlock spell list as this arcanum.",
+              "You can cast your arcanum spell once without expending a spell slot. You must finish a long rest before you can do so again.",
+              "At higher levels, you gain more warlock spells of your choice that can be cast in this way: one 8th-level spell at 15th level, and one 9th-level spell at 17th level. You regain all uses of your Mystic Arcanum when you finish a long rest.",
+            ],
+          },
+        ],
+      },
+      descriptionFr: {
+        paragraphs: [
+          {
+            content: [
+              "Au niveau 13, votre patron vous confère un secret magique appelé arcane. Choisissez un sort de niveau 7 dans la liste des sorts du démoniste comme arcane.",
+              "Vous pouvez lancer votre sort d'arcane une fois sans dépenser d'emplacement de sort. Vous devez terminer un long repos avant de pouvoir le refaire.",
+              "Aux niveaux supérieurs, vous gagnez plus de sorts de sorcier de votre choix qui peuvent être lancés de cette manière : un sort de niveau 8 au niveau 15 et un sort de niveau 9 au niveau 17. Vous récupérez toutes les utilisations de votre Arcane Mystique lorsque vous terminez un long repos.",
+            ],
+          },
+        ],
+      },
+    },
+    {
+      name: ClassFeatureName.MYSTIC_ARCANUM,
+      levels: [15],
+      descriptionEn: {
+        paragraphs: [
+          {
+            content: [
+              "At 15th level, your patron bestows upon you a magical secret called an arcanum. Choose one 8th-level spell from the warlock spell list as this arcanum.",
+              "You can cast your arcanum spell once without expending a spell slot. You must finish a long rest before you can do so again.",
+              "At 17th level, you gain a 9th-level warlock spell of your choice that can be cast in this way. You regain all uses of your Mystic Arcanum when you finish a long rest.",
+            ],
+          },
+        ],
+      },
+      descriptionFr: {
+        paragraphs: [
+          {
+            content: [
+              "Au niveau 15, votre patron vous confère un secret magique appelé arcane. Choisissez un sort de niveau 8 dans la liste des sorts du démoniste comme arcane.",
+              "Vous pouvez lancer votre sort d'arcane une fois sans dépenser d'emplacement de sort. Vous devez terminer un long repos avant de pouvoir le refaire.",
+              "Au niveau 17, vous obtenez un sort de sorcier de niveau 9 de votre choix qui peut être lancé de cette manière. Vous récupérez toutes les utilisations de votre Arcane mystique lorsque vous terminez un long repos.",
+            ],
+          },
+        ],
+      },
+    },
+    {
+      name: ClassFeatureName.MYSTIC_ARCANUM,
+      levels: [17],
+      descriptionEn: {
+        paragraphs: [
+          {
+            content: [
+              "At 17th level, your patron bestows upon you a magical secret called an arcanum. Choose one 9th-level spell from the warlock spell list as this arcanum.",
+              "You can cast your arcanum spell once without expending a spell slot. You must finish a long rest before you can do so again.",
+              "You regain all uses of your Mystic Arcanum when you finish a long rest.",
+            ],
+          },
+        ],
+      },
+      descriptionFr: {
+        paragraphs: [
+          {
+            content: [
+              "Au niveau 17, votre patron vous confère un secret magique appelé arcane. Choisissez un sort de niveau 9 dans la liste des sorts du démoniste comme arcane.",
+              "Vous pouvez lancer votre sort d'arcane une fois sans dépenser d'emplacement de sort. Vous devez terminer un long repos avant de pouvoir le refaire.",
+              "Vous récupérez toutes les utilisations de votre Arcane Mystique lorsque vous terminez un long repos.",
             ],
           },
         ],

@@ -668,7 +668,7 @@ export const DIVINATION_SPELL: Spell = {
         content: [
           "Votre magie et une offrande vous mettent en contact avec un dieu ou ses serviteurs. Vous posez une question unique concernant un objectif, un événement ou une activité spécifique qui doit se produire dans les 7 jours. Le DM vous offre une réponse honnête. La réponse peut être une courte phrase, une rime cryptique ou un présage.",
           "Le sort ne prend pas en compte les circonstances possibles qui pourraient changer le résultat, comme le lancement de sorts supplémentaires ou la perte ou le gain d'un compagnon.",
-          "Si vous lancez le sort deux fois ou plus avant de terminer votre prochain repos long, il y a 25% de chances cumulatives pour chaque lancement après le premier que vous obteniez une lecture aléatoire. Le DM fait ce jet en secret.",
+          "Si vous lancez le sort deux fois ou plus avant de terminer votre prochain long repos, il y a 25% de chances cumulatives pour chaque lancement après le premier que vous obteniez une lecture aléatoire. Le DM fait ce jet en secret.",
         ],
       },
     ],

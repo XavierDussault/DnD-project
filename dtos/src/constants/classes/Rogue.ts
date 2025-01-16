@@ -39,7 +39,7 @@ export const ROGUE_2014: CharacterClass = {
     armor: [ArmorType.LIGHT],
     weapons: [
       WeaponCategory.SIMPLE,
-      WeaponGroup.CROSSBOW_HAND,
+      WeaponGroup.HAND_CROSSBOW,
       WeaponGroup.LONGSWORD,
       WeaponGroup.RAPIER,
       WeaponGroup.SHORTSWORD,

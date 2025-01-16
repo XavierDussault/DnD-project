@@ -1,0 +1,16 @@
+export enum EnnemyType {
+  ABERRATION = "Aberration",
+  BEAST = "Beast",
+  CELESTIAL = "Celestail",
+  CONSTRUCT = "Construcy",
+  DRAGON = "Dragon",
+  ELEMENTAL = "Elemental",
+  FEY = "Fey",
+  FIEND = "Fiend",
+  GIANT = "Giant",
+  HUMANOID = "Humanoid",
+  MONSTROSITY = "Monstrosity",
+  OOZE = "Ooze",
+  PLANT = "Plant",
+  UNDEAD = "Undead",
+}

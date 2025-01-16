@@ -32,7 +32,7 @@ export const WIZARD_2014: CharacterClass = {
       WeaponGroup.DART,
       WeaponGroup.SLING,
       WeaponGroup.QUARTERSTAFF,
-      WeaponGroup.CROSSBOW_LIGHT,
+      WeaponGroup.LIGHT_CROSSBOW,
     ],
     tools: [],
     skillsOptions: {

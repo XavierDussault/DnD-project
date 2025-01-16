@@ -7,13 +7,16 @@ import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/Clas
 import { useFormContext } from "@/hooks/useFormContext";
 import { getAvailableOptions } from "./utils";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
-import { Choice } from "~dtos/dto/character-dto";
+import { Choice, Choices } from "~dtos/dto/character-dto";
+import { ClassName } from "~dtos/enums/class-name";
 
 interface Props {
   readonly feature: Feature;
+  readonly characterClassName?: ClassName;
   readonly lang: string;
   readonly text: ClassModalText["features"];
   readonly choices?: ChoiceGroup[];
+  readonly selectedChoices?: Choices;
   readonly onSelectionChange?: (
     updateChoiceRequest: UpdateChoiceRequest,
   ) => void;
@@ -21,9 +24,11 @@ interface Props {
 
 function ClassFeature({
   feature,
+  characterClassName,
   lang,
   text,
   choices = [],
+  selectedChoices = undefined,
   onSelectionChange,
 }: Props) {
   const { getValues, control } = useFormContext();
@@ -35,7 +40,7 @@ function ClassFeature({
 
   const initializeFieldsValues = () => {
     const ititialValues = choices.map((choicesGroup, groupIndex) => {
-      const existingValues = [];
+      const existingValues: string[] = [];
       for (let i = 0; i < choicesGroup.updgrades.times; i += 1) {
         if (values?.choices) {
           existingValues.push(
@@ -43,7 +48,7 @@ function ClassFeature({
               (choice: Choice) =>
                 choice &&
                 choice.id ===
-                  `${choicesGroup.section}.${choices[groupIndex]?.type}${i}`,
+                  `${choices[groupIndex]?.type}.${characterClassName}.lv${feature.level}.${i}`,
             )?.value,
           );
         }
@@ -54,6 +59,7 @@ function ClassFeature({
 
     setSelectedValues(ititialValues);
   };
+
   useEffect(() => {
     initializeFieldsValues();
   }, [isOpen]);
@@ -77,7 +83,7 @@ function ClassFeature({
 
     if (onSelectionChange !== undefined) {
       onSelectionChange({
-        id: `${section}.${choices[groupIndex]?.type}${choiceIndex}`,
+        id: `${choices[groupIndex]?.type}.${characterClassName}.lv${feature.level}.${choiceIndex}`,
         section,
         type,
         value,
@@ -168,7 +174,7 @@ function ClassFeature({
                         id={id}
                         options={getAvailableOptions(
                           choicesGroup,
-                          choiceGroup,
+                          selectedChoices,
                           choiceGroup[i],
                         )}
                         className="mt-2.5"

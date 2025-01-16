@@ -8,6 +8,7 @@ import { AbilityTextEn } from "../../Character/AbilityTextEn";
 import { ToolsTextEn } from "../../Character/ToolsTextEn";
 import { WeaponsTextEn } from "../../Character/WeaponsTextEn";
 import { ArmorTextEn } from "../../Character/ArmorTextEn";
+import { TerrainTextEn } from "../../Character/TerrainTextEn";
 
 export const BuilderClassNameTextEn: BuilderClassNameText = {
   title: "Choose a Class",
@@ -42,6 +43,7 @@ export const BuilderClassNameTextEn: BuilderClassNameText = {
     ],
   },
   classNames: CharacterClassTextEn,
+  terrains: TerrainTextEn,
   explanations: [
     {
       title: "Choose your Class",

@@ -9,6 +9,7 @@ import SkillsText from "../../Character/SkillsText";
 import WeaponsText from "../../Character/WeaponsText";
 import ToolsText from "../../Character/ToolsText";
 import ConfirmDeleteModalText from "../../Modals/ConfirmDeleteModalText";
+import TerrainText from "../../Character/TerrainText";
 
 export default interface BuilderClassNameText {
   title: string;
@@ -36,5 +37,6 @@ export default interface BuilderClassNameText {
   hpModal: ManageHpModalText;
   removeClassModal: ConfirmDeleteModalText;
   classNames: CharacterClassText;
+  terrains: TerrainText;
   explanations: ExplanationSectionText[];
 }

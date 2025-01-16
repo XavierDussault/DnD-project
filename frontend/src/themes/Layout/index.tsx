@@ -92,9 +92,7 @@ function Main({ myAccount = undefined }: LayoutProps) {
             <div
               className="
                 box group-[.top-bar--active]:box container flex size-full items-center border-transparent bg-transparent shadow-none transition-[padding,background-color,border-color] duration-300 ease-in-out
-                group-[.top-bar--active]:border-transparent group-[.top-bar--active]:bg-transparent
-                group-[.top-bar--active]:bg-gradient-to-r group-[.top-bar--active]:from-theme-1 group-[.top-bar--active]:to-theme-2 group-[.top-bar--active]:px-5
-              "
+                group-[.top-bar--active]:bg-gradient-to-r group-[.top-bar--active]:from-theme-1 group-[.top-bar--active]:to-theme-2 group-[.top-bar--active]:px-5"
             >
               {myAccount && (
                 <div className="flex items-center gap-1 xl:hidden">

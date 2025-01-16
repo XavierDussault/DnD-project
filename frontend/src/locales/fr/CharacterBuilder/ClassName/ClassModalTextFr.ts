@@ -20,6 +20,7 @@ export const ClassModalTextFr: ClassModalText = {
       tools: "un outil",
       abilityScores: "un score d'aptitude",
       fightingStyle: "un style de combat",
+      favoredTerrain: "un type de terrain",
     },
   },
   buttons: {

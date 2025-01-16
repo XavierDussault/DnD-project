@@ -14,4 +14,5 @@ export const CharacterClassTextFr: CharacterClassText = {
   [ClassName.SORCERER]: "Sorcier",
   [ClassName.WARLOCK]: "Démoniste",
   [ClassName.WIZARD]: "Magicien",
+  [ClassName.ARTIFICER]: "Artificier",
 };

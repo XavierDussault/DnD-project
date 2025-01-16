@@ -19,6 +19,7 @@ import {
   getAbilityScoresImprovementInformations,
   getFightingStyleInformations,
 } from "./utils/utils";
+import { Terrain } from "~dtos/enums/terrains";
 
 export const RANGER_2014: CharacterClass = {
   type: ClassName.RANGER,
@@ -86,6 +87,18 @@ export const RANGER_2014: CharacterClass = {
     {
       name: ClassFeatureName.NATURAL_EXPLORER,
       levels: [1, 6, 10],
+      choices: [
+        {
+          section: "classSelection",
+          type: "favoredTerrain",
+          isInfinite: false,
+          updgrades: { level: 0, times: 1 },
+          options: Object.values(Terrain).map((terrain) => ({
+            value: terrain,
+            text: terrain,
+          })),
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {

@@ -40,8 +40,8 @@ export default interface WeaponsText {
   [WeaponGroup.RAPIER]: string;
   [WeaponGroup.SHORTBOW]: string;
   [WeaponGroup.SLING]: string;
-  [WeaponGroup.CROSSBOW_LIGHT]: string;
-  [WeaponGroup.CROSSBOW_HAND]: string;
-  [WeaponGroup.CROSSBOW_HEAVY]: string;
+  [WeaponGroup.LIGHT_CROSSBOW]: string;
+  [WeaponGroup.HAND_CROSSBOW]: string;
+  [WeaponGroup.HEAVY_CROSSBOW]: string;
   [WeaponGroup.NET]: string;
 }

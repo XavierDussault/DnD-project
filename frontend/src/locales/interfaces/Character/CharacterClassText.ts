@@ -13,4 +13,5 @@ export default interface CharacterClassText {
   [ClassName.SORCERER]: string;
   [ClassName.WARLOCK]: string;
   [ClassName.WIZARD]: string;
+  [ClassName.ARTIFICER]: string;
 }

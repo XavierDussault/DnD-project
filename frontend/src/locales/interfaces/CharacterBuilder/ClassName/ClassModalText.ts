@@ -19,6 +19,7 @@ export default interface ClassModalText {
       tools: string;
       abilityScores: string;
       fightingStyle: string;
+      favoredTerrain: string;
     };
   };
   buttons: { cancelButton: string; confirmButton: string };

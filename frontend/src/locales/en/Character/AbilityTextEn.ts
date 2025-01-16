@@ -3,7 +3,7 @@ import { Ability } from "~dtos/enums/ability";
 
 export const AbilityTextEn: AbilityText = {
   [Ability.STRENGTH]: Ability.STRENGTH,
-  [Ability.DEXTERITY]: Ability.STRENGTH,
+  [Ability.DEXTERITY]: Ability.DEXTERITY,
   [Ability.CONSTITUTION]: Ability.CONSTITUTION,
   [Ability.INTELLIGENCE]: Ability.INTELLIGENCE,
   [Ability.WISDOM]: Ability.WISDOM,

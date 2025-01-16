@@ -173,11 +173,38 @@ export class CharacterService {
   async removeCharacterClass(characterId: string, className: ClassName) {
     const character = await this.characterRepository.findById(characterId);
 
+    // TODO vérifier la version de la classe à la suppression
+    const matchingClass = CLASSES.find(
+      (characterClass) => characterClass.type === className,
+    );
+
     character.classes = character.classes.filter(
       (characterClass) => characterClass.name !== className,
     );
     character.choices = { classSelection: [], background: [], species: [] };
-
+    character.proficiencies.armor = character.proficiencies.armor.filter(
+      (armor) => !matchingClass.proficiencies.armor.includes(armor),
+    );
+    character.proficiencies.weapons = character.proficiencies.weapons.filter(
+      (weapons) => !matchingClass.proficiencies.weapons.includes(weapons),
+    );
+    character.proficiencies.tools = character.proficiencies.tools.filter(
+      (tools) => {
+        if (Array.isArray(matchingClass.proficiencies.tools)) {
+          return !matchingClass.proficiencies.tools.includes(tools);
+        }
+        return matchingClass.proficiencies.tools.types.includes(tools);
+      },
+    );
+    character.proficiencies.savingThrows =
+      character.proficiencies.savingThrows.filter(
+        (savingThrows) =>
+          !matchingClass.proficiencies.saves.includes(savingThrows),
+      );
+    character.proficiencies.skills = character.proficiencies.skills.filter(
+      (skills) =>
+        !matchingClass.proficiencies.skillsOptions.types.includes(skills),
+    );
     return this.updateCharacter(character);
   }
 

@@ -162,7 +162,7 @@ export const WEAPONS: Weapon[] = [
     properties: [WeaponProperty.REACH, WeaponProperty.SPECIAL],
   },
   {
-    group: WeaponGroup.CROSSBOW_LIGHT,
+    group: WeaponGroup.LIGHT_CROSSBOW,
     type: WeaponType.RANGED,
     category: WeaponCategory.SIMPLE,
     cost: { value: 25, currency: MoneyType.GOLD },
@@ -350,7 +350,7 @@ export const WEAPONS: Weapon[] = [
     properties: [WeaponProperty.AMMUNITION],
   },
   {
-    group: WeaponGroup.CROSSBOW_LIGHT,
+    group: WeaponGroup.LIGHT_CROSSBOW,
     type: WeaponType.RANGED,
     category: WeaponCategory.SIMPLE,
     cost: { value: 25, currency: MoneyType.GOLD },
@@ -363,7 +363,7 @@ export const WEAPONS: Weapon[] = [
     ],
   },
   {
-    group: WeaponGroup.CROSSBOW_HAND,
+    group: WeaponGroup.HAND_CROSSBOW,
     type: WeaponType.RANGED,
     category: WeaponCategory.MARTIAL,
     cost: { value: 75, currency: MoneyType.GOLD },
@@ -376,7 +376,7 @@ export const WEAPONS: Weapon[] = [
     ],
   },
   {
-    group: WeaponGroup.CROSSBOW_HEAVY,
+    group: WeaponGroup.HEAVY_CROSSBOW,
     type: WeaponType.RANGED,
     category: WeaponCategory.MARTIAL,
     cost: { value: 50, currency: MoneyType.GOLD },

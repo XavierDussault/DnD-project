@@ -2,6 +2,7 @@ import AbilityText from "@/locales/interfaces/Character/AbilityText";
 import ArmorText from "@/locales/interfaces/Character/ArmorText";
 import CharacterClassText from "@/locales/interfaces/Character/CharacterClassText";
 import SkillsText from "@/locales/interfaces/Character/SkillsText";
+import TerrainText from "@/locales/interfaces/Character/TerrainText";
 import ToolsText from "@/locales/interfaces/Character/ToolsText";
 import WeaponsText from "@/locales/interfaces/Character/WeaponsText";
 import BuilderClassNameText from "@/locales/interfaces/CharacterBuilder/ClassName/BuilderClassNameText";
@@ -16,6 +17,7 @@ import {
 import { ALL_FIGHTING_STYLES } from "~dtos/constants/fighting-style";
 import { Skill, SKILLS } from "~dtos/constants/skills";
 import { xpTable } from "~dtos/constants/xp-table";
+import { Choices } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
@@ -82,6 +84,14 @@ function translateOptionText(type: string, option: string) {
         ? matchingStyle.descriptionEn.title
         : matchingStyle.descriptionFr.title;
     }
+  }
+
+  if (type === "favoredTerrain") {
+    const text: TerrainText = i18next.t("characterBuilder:className.terrains", {
+      returnObjects: true,
+    });
+
+    return text[option as keyof TerrainText];
   }
 
   return option;
@@ -264,7 +274,7 @@ function formatSkills(
       : `Choisissez-en ${skills.maxOptions}`;
   }
   return `${skills.maxOptions} ${
-    lang === "en" ? "from" : "parmi"
+    lang === "en" ? "from: " : "parmi: "
   } ${skillNames}`;
 }
 
@@ -404,7 +414,7 @@ export function buildProficiencyFeature(
 
 export function getAvailableOptions(
   choice?: ChoiceGroup,
-  selectedOptions: string[] = [],
+  selectedOptions?: Choices,
   currentValue = "",
 ) {
   if (choice?.isInfinite) {
@@ -412,11 +422,20 @@ export function getAvailableOptions(
   }
   // TODO ajouter une condition sur AbilityScoreImprovement
 
+  const allSelectedValues = new Set(
+    selectedOptions
+      ? [
+          ...selectedOptions.classSelection,
+          ...selectedOptions.background,
+          ...selectedOptions.species,
+        ].map((selectedOption) => selectedOption.value)
+      : [],
+  );
+
   return (
     choice?.options.filter(
       (option) =>
-        !selectedOptions.includes(option.value) ||
-        option.value === currentValue,
+        !allSelectedValues.has(option.value) || option.value === currentValue,
     ) ?? []
   );
 }

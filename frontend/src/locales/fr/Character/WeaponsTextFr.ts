@@ -40,8 +40,8 @@ export const WeaponsTextFr: WeaponsText = {
   [WeaponGroup.RAPIER]: "Rapière",
   [WeaponGroup.SHORTBOW]: "Arc cout",
   [WeaponGroup.SLING]: "Fronde",
-  [WeaponGroup.CROSSBOW_LIGHT]: "Arbalète légère",
-  [WeaponGroup.CROSSBOW_HAND]: "Arbalète de poing",
-  [WeaponGroup.CROSSBOW_HEAVY]: "Arbalète lourde",
+  [WeaponGroup.LIGHT_CROSSBOW]: "Arbalète légère",
+  [WeaponGroup.HAND_CROSSBOW]: "Arbalète de poing",
+  [WeaponGroup.HEAVY_CROSSBOW]: "Arbalète lourde",
   [WeaponGroup.NET]: "FIlet",
 };

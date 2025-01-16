@@ -397,7 +397,7 @@ export const COMMUNE: Spell = {
         content: [
           "Vous contactez votre divinité ou un mandataire divin et posez jusqu'à trois questions auxquelles vous pouvez répondre par oui ou par non. Vous devez poser vos questions avant la fin du sort. Vous recevez une réponse correcte pour chaque question.",
           `Les êtres divins ne sont pas nécessairement omniscients, vous pourriez donc recevoir "imprécis" comme réponse si une question concerne des informations qui dépassent les connaissances de la divinité. Dans le cas où une réponse d'un seul mot pourrait être trompeuse ou contraire aux intérêts de la divinité, le DM peut proposer une courte phrase en guise de réponse.`,
-          "Si vous lancez le sort deux fois ou plus avant de terminer votre prochain repos long, il y a 25 pour cent de chances cumulatives pour chaque lancement après le premier que vous n'obteniez aucune réponse. Le DM fait ce jet en secret.",
+          "Si vous lancez le sort deux fois ou plus avant de terminer votre prochain long repos, il y a 25 pour cent de chances cumulatives pour chaque lancement après le premier que vous n'obteniez aucune réponse. Le DM fait ce jet en secret.",
         ],
       },
     ],
@@ -643,7 +643,7 @@ export const CONTACT_OTHER_PLANE: Spell = {
     paragraphs: [
       {
         content: [
-          "Vous contactez mentalement un demi-dieu, l'esprit d'un sage mort depuis longtemps ou une autre entité mystérieuse d'un autre plan. Contacter cette intelligence extraplanaire peut mettre à rude épreuve, voire briser votre esprit. Lorsque vous lancez ce sort, effectuez un jet de sauvegarde d'Intelligence DC 15. En cas d'échec, vous subissez 6d6 dégâts psychiques et êtes fou jusqu'à la fin d'un repos long. Tant que vous êtes fou, vous ne pouvez pas agir, ne pouvez pas comprendre ce que disent les autres créatures, ne pouvez pas lire et ne parlez qu'en charabia. Un sort de restauration supérieure lancé sur vous met fin à cet effet.",
+          "Vous contactez mentalement un demi-dieu, l'esprit d'un sage mort depuis longtemps ou une autre entité mystérieuse d'un autre plan. Contacter cette intelligence extraplanaire peut mettre à rude épreuve, voire briser votre esprit. Lorsque vous lancez ce sort, effectuez un jet de sauvegarde d'Intelligence DC 15. En cas d'échec, vous subissez 6d6 dégâts psychiques et êtes fou jusqu'à la fin d'un long repos. Tant que vous êtes fou, vous ne pouvez pas agir, ne pouvez pas comprendre ce que disent les autres créatures, ne pouvez pas lire et ne parlez qu'en charabia. Un sort de restauration supérieure lancé sur vous met fin à cet effet.",
           `En cas de sauvegarde réussie, vous pouvez poser jusqu'à cinq questions à l'entité. Vous devez poser vos questions avant la fin du sort. Le DM répond à chaque question par un mot, comme "oui", "non", "peut-être", "jamais", "hors sujet" ou "peu clair" (si l'entité ne connaît pas la réponse à la question). Si une réponse en un seul mot s'avère trompeuse, le DM peut à la place proposer une courte phrase en guise de réponse.`,
         ],
       },
@@ -1618,7 +1618,7 @@ export const RAISE_DEAD: Spell = {
           "Vous redonnez la vie à une créature morte que vous touchez, à condition qu'elle ne soit pas morte depuis plus de 10 jours. Si l'âme de la créature est à la fois désireuse et libre de rejoindre le corps, la créature revient à la vie avec 1 point de vie.",
           "Ce sort neutralise également tous les poisons et guérit les maladies non magiques qui affectaient la créature au moment de sa mort. Ce sort ne supprime cependant pas les maladies magiques, les malédictions ou les effets similaires ; si ceux-ci ne sont pas d'abord supprimés avant de lancer le sort, ils prennent effet lorsque la créature revient à la vie. Le sort ne peut pas ramener à la vie une créature morte-vivante.",
           "Ce sort ferme toutes les blessures mortelles, mais il ne restaure pas les parties du corps manquantes. Si la créature manque de parties du corps ou d'organes essentiels à sa survie (sa tête, par exemple), le sort échoue automatiquement.",
-          "Revenir d'entre les morts est une épreuve. La cible subit une pénalité de -4 à tous les jets d'attaque, de sauvegarde et de caractéristique. Chaque fois que la cible termine un repos long, la pénalité est réduit de 1 jusqu'à ce qu'il disparaisse.",
+          "Revenir d'entre les morts est une épreuve. La cible subit une pénalité de -4 à tous les jets d'attaque, de sauvegarde et de caractéristique. Chaque fois que la cible termine un long repos, la pénalité est réduit de 1 jusqu'à ce qu'il disparaisse.",
         ],
       },
     ],

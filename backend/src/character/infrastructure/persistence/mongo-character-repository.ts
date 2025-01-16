@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { Character } from 'src/character/domain/character';
-import { Character as CharacterModel, ClassLevel } from '@prisma/client';
+import { Character as CharacterModel } from '@prisma/client';
 import { CharacterRepository } from 'src/character/domain/character-repository';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { AdvancementType } from '~dtos/enums/advancement-type';
@@ -103,11 +103,16 @@ export class MongoCharacterRepository implements CharacterRepository {
         armor: character.proficiencies.armor.map(
           (proficiency) => ArmorType[proficiency.toUpperCase()],
         ),
-        weapons: character.proficiencies.weapons.map(
-          (proficiency) =>
-            WeaponGroup[proficiency.toUpperCase()] ||
-            WeaponCategory[proficiency.toUpperCase()],
-        ),
+        weapons: character.proficiencies.weapons.map((proficiency) => {
+          const formattedProficiency = proficiency
+            .toUpperCase()
+            .replace(' ', '_');
+
+          return (
+            WeaponGroup[formattedProficiency] ||
+            WeaponCategory[formattedProficiency]
+          );
+        }),
         tools: character.proficiencies.tools.map((proficiency) =>
           ALL_TOOLS.find((tool) => tool.name === proficiency),
         ),

@@ -58,8 +58,8 @@ export enum WeaponGroup {
   RAPIER = "Rapier",
   SHORTBOW = "Shortbow",
   SLING = "Sling",
-  CROSSBOW_LIGHT = "Light Crossbow",
-  CROSSBOW_HAND = "Hand Crossbow",
-  CROSSBOW_HEAVY = "Heavy Crossbow",
+  LIGHT_CROSSBOW = "Light Crossbow",
+  HAND_CROSSBOW = "Hand Crossbow",
+  HEAVY_CROSSBOW = "Heavy Crossbow",
   NET = "Net",
 }

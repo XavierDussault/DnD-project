@@ -31,7 +31,7 @@ function Main() {
         <div
           className={clsx([
             "relative z-50 col-span-12 h-full rounded-2xl bg-white p-7 sm:p-14 lg:col-span-5 lg:bg-transparent lg:p-0 lg:pr-10 xl:pr-24 2xl:col-span-4",
-            "before:absolute before:inset-0 before:mx-5 before:-mb-3.5 before:rounded-2xl before:bg-white/40 before:content-['']",
+            "before:absolute before:inset-0 before:mx-5 before:rounded-2xl before:bg-white/40 before:content-['']",
           ])}
         >
           <div className="relative z-10 flex size-full flex-col justify-center py-2 lg:py-32">

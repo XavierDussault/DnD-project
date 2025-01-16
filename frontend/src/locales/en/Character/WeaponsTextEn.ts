@@ -40,8 +40,8 @@ export const WeaponsTextEn: WeaponsText = {
   [WeaponGroup.RAPIER]: WeaponGroup.RAPIER,
   [WeaponGroup.SHORTBOW]: WeaponGroup.SHORTBOW,
   [WeaponGroup.SLING]: WeaponGroup.SLING,
-  [WeaponGroup.CROSSBOW_LIGHT]: WeaponGroup.CROSSBOW_LIGHT,
-  [WeaponGroup.CROSSBOW_HAND]: WeaponGroup.CROSSBOW_HAND,
-  [WeaponGroup.CROSSBOW_HEAVY]: WeaponGroup.CROSSBOW_HEAVY,
+  [WeaponGroup.LIGHT_CROSSBOW]: WeaponGroup.LIGHT_CROSSBOW,
+  [WeaponGroup.HAND_CROSSBOW]: WeaponGroup.HAND_CROSSBOW,
+  [WeaponGroup.HEAVY_CROSSBOW]: WeaponGroup.HEAVY_CROSSBOW,
   [WeaponGroup.NET]: WeaponGroup.NET,
 };

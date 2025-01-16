@@ -222,10 +222,12 @@ function FeatureSelection({ characterId = "" }: Props) {
                           )}
                           {proficiencyfeature && (
                             <ClassFeature
+                              characterClassName={characterClass?.type}
                               lang={i18n.language}
                               text={CLASS_MODAL_FEATURES_TEXT}
                               feature={proficiencyfeature}
                               choices={proficiencyfeature.choices}
+                              selectedChoices={character.choices}
                               onSelectionChange={(
                                 updateChoiceRequest: UpdateChoiceRequest,
                               ) => updateChoice(updateChoiceRequest)}
@@ -233,11 +235,13 @@ function FeatureSelection({ characterId = "" }: Props) {
                           )}
                           {unlockedFeatures?.map((feature) => (
                             <ClassFeature
+                              characterClassName={characterClass?.type}
                               key={`${feature.name}${feature.level}`}
                               lang={i18n.language}
                               text={CLASS_MODAL_FEATURES_TEXT}
                               feature={feature}
                               choices={feature.choices}
+                              selectedChoices={character.choices}
                               onSelectionChange={(
                                 updateChoiceRequest: UpdateChoiceRequest,
                               ) => updateChoice(updateChoiceRequest)}
