@@ -7,7 +7,7 @@ import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/Clas
 import { useFormContext } from "@/hooks/useFormContext";
 import { getAvailableOptions } from "./utils";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
-import { Choice, Choices } from "~dtos/dto/character-dto";
+import { Choice, Choices, Proficiencies } from "~dtos/dto/character-dto";
 import { ClassName } from "~dtos/enums/class-name";
 
 interface Props {
@@ -17,6 +17,7 @@ interface Props {
   readonly text: ClassModalText["features"];
   readonly choices?: ChoiceGroup[];
   readonly selectedChoices?: Choices;
+  readonly proficiencies?: Proficiencies;
   readonly onSelectionChange?: (
     updateChoiceRequest: UpdateChoiceRequest,
   ) => void;
@@ -29,6 +30,7 @@ function ClassFeature({
   text,
   choices = [],
   selectedChoices = undefined,
+  proficiencies = undefined,
   onSelectionChange,
 }: Props) {
   const { getValues, control } = useFormContext();
@@ -176,6 +178,7 @@ function ClassFeature({
                           choicesGroup,
                           selectedChoices,
                           choiceGroup[i],
+                          proficiencies,
                         )}
                         className="mt-2.5"
                         allowEmpty

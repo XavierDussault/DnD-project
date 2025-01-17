@@ -241,6 +241,7 @@ function FeatureSelection({ characterId = "" }: Props) {
                               text={CLASS_MODAL_FEATURES_TEXT}
                               feature={feature}
                               choices={feature.choices}
+                              proficiencies={character.proficiencies}
                               selectedChoices={character.choices}
                               onSelectionChange={(
                                 updateChoiceRequest: UpdateChoiceRequest,

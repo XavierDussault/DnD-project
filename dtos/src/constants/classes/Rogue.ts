@@ -22,7 +22,10 @@ import {
   STEALTH,
 } from "../skills";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
-import { getAbilityScoresImprovementInformations } from "./utils/utils";
+import {
+  getAbilityScoresImprovementInformations,
+  getExpertiseChoices,
+} from "./utils/utils";
 
 export const ROGUE_2014: CharacterClass = {
   type: ClassName.ROGUE,
@@ -69,6 +72,7 @@ export const ROGUE_2014: CharacterClass = {
     {
       name: ClassFeatureName.EXPERTISE,
       levels: [1, 6],
+      choices: getExpertiseChoices(ClassName.ROGUE),
       descriptionEn: {
         paragraphs: [
           {

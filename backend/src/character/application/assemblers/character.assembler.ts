@@ -22,6 +22,7 @@ export class CharacterAssembler {
       character.healthPoints,
       this.getHitDice(character.classes),
       character.choices,
+      character.proficiencies,
       character.species,
     );
   }

@@ -12,6 +12,15 @@ import { ClassName } from '~dtos/enums/class-name';
 import { UpdateHpRequest } from '../api/requests/update-hp-request';
 import { UpdateChoiceRequest } from '../api/requests/update-choice-request';
 import { CLASSES } from '~dtos/constants/classes/character-class';
+import { Proficiencies } from '~dtos/dto/character-dto';
+import { Skill, SKILLS } from '~dtos/constants/skills';
+import {
+  WeaponCategory,
+  WeaponGroup,
+} from '~dtos/enums/weapons/weapon-classification';
+import { ALL_TOOLS, Tool } from '~dtos/enums/tools/tool';
+import { Ability } from '~dtos/enums/ability';
+import { ArmorType } from '~dtos/enums/armor-type';
 
 @Injectable()
 export class CharacterService {
@@ -215,19 +224,27 @@ export class CharacterService {
     const character = await this.characterRepository.findById(characterId);
 
     const newChoice = { id: request.id, value: request.value };
+    const proficiencyKey = this.findProficiencyKey(request.id);
 
-    if (
-      character.choices[request.section].find(
-        (choice: Choice) => choice.id === newChoice.id,
-      )
-    ) {
-      character.choices[request.section] = character.choices[
-        request.section
-      ].map((choice: Choice) =>
-        choice.id === request.id ? newChoice : choice,
-      );
+    const existingChoice: Choice | undefined = character.choices[
+      request.section
+    ].find((choice: Choice) => choice.id === newChoice.id);
+
+    if (existingChoice) {
+      this.updateChoices(character, request.section, request.id, request.value);
+      if (proficiencyKey) {
+        this.updateProficiencies(
+          character,
+          proficiencyKey,
+          existingChoice.value,
+          request.value,
+        );
+      }
     } else {
       character.choices[request.section].push(newChoice);
+      if (proficiencyKey) {
+        this.addProficiency(character, proficiencyKey, newChoice.value);
+      }
     }
 
     return this.updateCharacter(character);
@@ -237,5 +254,77 @@ export class CharacterService {
     const updatedCharacter = await this.characterRepository.save(character);
 
     return this.characterAssembler.toDto(updatedCharacter);
+  }
+
+  private findProficiencyKey(input: string) {
+    const keys = Object.keys({
+      armor: [],
+      savingThrows: [],
+      skills: [],
+      tools: [],
+      weapons: [],
+    } as Proficiencies) as (keyof Proficiencies)[];
+
+    return keys.find((key) => input.includes(key));
+  }
+
+  private updateProficiencies(
+    character: Character,
+    key: string,
+    oldValue: string,
+    newValue?: string,
+  ) {
+    const sources = { tools: ALL_TOOLS, skills: SKILLS };
+    const source = sources[key] || null;
+
+    const proficiencyList = character.proficiencies[key];
+
+    if (source) {
+      character.proficiencies[key] = newValue
+        ? proficiencyList.map((item: Skill | Tool) =>
+            item.name === oldValue
+              ? source.find(
+                  (proficiency: Skill | Tool) => proficiency.name === newValue,
+                )
+              : item,
+          )
+        : proficiencyList.filter(
+            (item: Skill | Tool) => item.name !== oldValue,
+          );
+    } else {
+      character.proficiencies[key] = newValue
+        ? proficiencyList.map((item) => (item === oldValue ? newValue : item))
+        : proficiencyList.filter((item) => item !== oldValue);
+    }
+  }
+
+  private addProficiency(character: Character, key: string, value: string) {
+    const sources = { tools: ALL_TOOLS, skills: SKILLS };
+    const source = sources[key] || null;
+
+    if (source) {
+      const proficiency = source.find((item) => item.name === value);
+      if (proficiency) {
+        character.proficiencies[key].push(proficiency);
+      }
+    } else {
+      character.proficiencies[key].push(
+        value as ArmorType | Ability | WeaponCategory | WeaponGroup,
+      );
+    }
+  }
+
+  private updateChoices(
+    character: Character,
+    section: string,
+    id: string,
+    newValue?: string,
+  ) {
+    const choices = character.choices[section];
+    character.choices[section] = newValue
+      ? choices.map((choice: Choice) =>
+          choice.id === id ? { ...choice, value: newValue } : choice,
+        )
+      : choices.filter((choice: Choice) => choice.id !== id);
   }
 }

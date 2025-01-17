@@ -2,6 +2,9 @@ import { ALL_FIGHTING_STYLES } from "~dtos/constants/fighting-style";
 import { Ability } from "~dtos/enums/ability";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
+import { ChoiceGroup } from "../character-class";
+import { SKILLS } from "~dtos/constants/skills";
+import { THIEVES_TOOLS } from "~dtos/enums/tools/tool";
 
 const getAbilityOptions: { value: string; text: string }[] = Object.values(
   Ability
@@ -79,4 +82,32 @@ export function getFightingStyleInformations(className: ClassName) {
       ],
     },
   };
+}
+
+export function getExpertiseChoices(className: ClassName): ChoiceGroup[] {
+  const thievesToolsChoice =
+    className === ClassName.ROGUE
+      ? [
+          {
+            value: THIEVES_TOOLS.name,
+            text: THIEVES_TOOLS.name,
+          },
+        ]
+      : [];
+
+  return [
+    {
+      section: "classSelection",
+      type: "expertise",
+      isInfinite: false,
+      updgrades: { level: 0, times: 2 },
+      options: [
+        ...SKILLS.map((skill) => ({
+          value: skill.name,
+          text: skill.name,
+        })),
+        ...thievesToolsChoice,
+      ],
+    },
+  ];
 }

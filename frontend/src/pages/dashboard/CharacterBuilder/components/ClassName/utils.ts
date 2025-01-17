@@ -17,12 +17,12 @@ import {
 import { ALL_FIGHTING_STYLES } from "~dtos/constants/fighting-style";
 import { Skill, SKILLS } from "~dtos/constants/skills";
 import { xpTable } from "~dtos/constants/xp-table";
-import { Choices } from "~dtos/dto/character-dto";
+import { Choices, Proficiencies } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { FightingStyleName } from "~dtos/enums/fighting-style-name";
-import { ALL_TOOLS, Tool } from "~dtos/enums/tools/tool";
+import { ALL_TOOLS, THIEVES_TOOLS, Tool } from "~dtos/enums/tools/tool";
 import {
   WeaponCategory,
   WeaponGroup,
@@ -90,10 +90,27 @@ function translateOptionText(type: string, option: string) {
     const text: TerrainText = i18next.t("characterBuilder:className.terrains", {
       returnObjects: true,
     });
-
     return text[option as keyof TerrainText];
   }
 
+  if (type === "expertise" || type === "skills") {
+    const skillText: SkillsText = i18next.t(
+      "characterBuilder:className.proficiencies.skills",
+      {
+        returnObjects: true,
+      },
+    );
+    const toolText: ToolsText = i18next.t(
+      "characterBuilder:className.proficiencies.tools",
+      {
+        returnObjects: true,
+      },
+    );
+    const skillTranslation = skillText[option as keyof SkillsText];
+    const toolTranslation = toolText[option as keyof ToolsText];
+
+    return skillTranslation ?? toolTranslation;
+  }
   return option;
 }
 
@@ -416,6 +433,7 @@ export function getAvailableOptions(
   choice?: ChoiceGroup,
   selectedOptions?: Choices,
   currentValue = "",
+  proficiencies?: Proficiencies,
 ) {
   if (choice?.isInfinite) {
     return choice.options;
@@ -432,10 +450,26 @@ export function getAvailableOptions(
       : [],
   );
 
-  return (
-    choice?.options.filter(
+  if (choice?.type === "expertise") {
+    const skillOptions = choice.options.filter(
       (option) =>
-        !allSelectedValues.has(option.value) || option.value === currentValue,
-    ) ?? []
+        proficiencies?.skills.find((skill) => skill.name === option.value) ||
+        option.value === currentValue,
+    );
+    console.log(choice.options);
+
+    const thievesToolOption = choice.options.find(
+      (option) => option.value === THIEVES_TOOLS.name,
+    );
+
+    return [
+      ...skillOptions,
+      ...(allSelectedValues.has(THIEVES_TOOLS.name) ? [] : [thievesToolOption]),
+    ];
+  }
+
+  return choice?.options.filter(
+    (option) =>
+      !allSelectedValues.has(option.value) || option.value === currentValue,
   );
 }

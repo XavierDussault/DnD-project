@@ -4,6 +4,7 @@ import {
   PreferenceOptions,
   ClassLevel,
   HealthPoints,
+  Proficiencies,
 } from '~dtos/dto/character-dto';
 
 export class CharacterDto implements Character {
@@ -17,6 +18,7 @@ export class CharacterDto implements Character {
     public healthPoints: HealthPoints,
     public hitDice: string[],
     public choices: Choices,
+    public proficiencies: Proficiencies,
     public species?: string,
   ) {}
 }

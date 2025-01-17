@@ -1,7 +1,15 @@
+import { Skill } from "~dtos/constants/skills";
+import { Ability } from "~dtos/enums/ability";
 import { AdvancementType } from "~dtos/enums/advancement-type";
+import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassName } from "~dtos/enums/class-name";
 import { EncumbraceType } from "~dtos/enums/encumbrance-type";
 import { HitPointsManagement } from "~dtos/enums/hit-points-management";
+import { Tool } from "~dtos/enums/tools/tool";
+import {
+  WeaponCategory,
+  WeaponGroup,
+} from "~dtos/enums/weapons/weapon-classification";
 
 export interface CharacterUpdatable {
   name: string;
@@ -17,6 +25,7 @@ export interface Character extends CharacterUpdatable {
   level: number;
   classes: ClassLevel[];
   hitDice: string[];
+  proficiencies: Proficiencies;
 }
 
 export interface PreferenceOptions {
@@ -46,4 +55,12 @@ export interface Choices {
 export interface Choice {
   id: string;
   value: string;
+}
+
+export interface Proficiencies {
+  armor: ArmorType[];
+  weapons: (WeaponCategory | WeaponGroup)[];
+  tools: Tool[];
+  skills: Skill[];
+  savingThrows: Ability[];
 }

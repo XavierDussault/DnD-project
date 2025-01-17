@@ -46,6 +46,7 @@ function Main() {
             coinWeight: false,
           },
           healthPoints: { rolledHp: 1, hpModifier: 2, overrideHp: 0 },
+          choices: { classSelection: [], background: [], species: [] },
         },
   });
 

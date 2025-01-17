@@ -11,7 +11,10 @@ import { Source } from "~dtos/enums/source";
 import { ALL_TOOLS } from "~dtos/enums/tools/tool";
 import { ToolCategory } from "~dtos/enums/tools/tool-category";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
-import { getAbilityScoresImprovementInformations } from "./utils/utils";
+import {
+  getAbilityScoresImprovementInformations,
+  getExpertiseChoices,
+} from "./utils/utils";
 
 export const BARD_2014: CharacterClass = {
   type: ClassName.BARD,
@@ -250,7 +253,8 @@ export const BARD_2014: CharacterClass = {
     },
     {
       name: ClassFeatureName.EXPERTISE,
-      levels: [3],
+      levels: [3, 10],
+      choices: getExpertiseChoices(ClassName.BARD),
       descriptionEn: {
         paragraphs: [
           {

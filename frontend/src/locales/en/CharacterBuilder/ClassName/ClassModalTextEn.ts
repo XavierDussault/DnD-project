@@ -21,6 +21,7 @@ export const ClassModalTextEn: ClassModalText = {
       abilityScores: "an Ability Score",
       fightingStyle: "a Fighting Style",
       favoredTerrain: "a Favored Terrain",
+      expertise: "an Expertise",
     },
   },
   buttons: {
