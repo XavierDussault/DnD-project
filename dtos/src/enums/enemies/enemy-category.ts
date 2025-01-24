@@ -1,14 +1,12 @@
-import { EnnemyType } from "~dtos/enums/ennemies/ennemy-type";
-import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
+import { EnemyType } from "~dtos/enums/enemies/enemy-type";
+import DescriptionText from "~dtos/utils/DescriptionText";
 
-export interface EnnemyCategory {
-  name: EnnemyType;
-  descriptionEn: ExplanationSectionText;
-  descriptionFr: ExplanationSectionText;
+export interface EnemyCategory extends DescriptionText {
+  name: EnemyType;
 }
 
-export const ABERRATION: EnnemyCategory = {
-  name: EnnemyType.ABERRATION,
+export const ABERRATION: EnemyCategory = {
+  name: EnemyType.ABERRATION,
   descriptionEn: {
     paragraphs: [
       {
@@ -29,8 +27,8 @@ export const ABERRATION: EnnemyCategory = {
   },
 };
 
-export const BEAST: EnnemyCategory = {
-  name: EnnemyType.BEAST,
+export const BEAST: EnemyCategory = {
+  name: EnemyType.BEAST,
   descriptionEn: {
     paragraphs: [
       {
@@ -44,15 +42,15 @@ export const BEAST: EnnemyCategory = {
     paragraphs: [
       {
         content: [
-          "Les <strong>aberrations</strong> sont des créatures non humanoïdes qui font partie intégrante de l'écologie fantastique. Certaines d'entre elles ont des pouvoirs magiques, mais la plupart sont inintelligentes et n'ont ni société ni langage. Les bêtes comprennent toutes les variétés d'animaux ordinaires, les dinosaures et les versions géantes d'animaux.",
+          "Les <strong>bêtes</strong> sont des créatures non humanoïdes qui font partie intégrante de l'écologie fantastique. Certaines d'entre elles ont des pouvoirs magiques, mais la plupart sont inintelligentes et n'ont ni société ni langage. Les bêtes comprennent toutes les variétés d'animaux ordinaires, les dinosaures et les versions géantes d'animaux.",
         ],
       },
     ],
   },
 };
 
-export const CELESTIAL: EnnemyCategory = {
-  name: EnnemyType.CELESTIAL,
+export const CELESTIAL: EnemyCategory = {
+  name: EnemyType.CELESTIAL,
   descriptionEn: {
     paragraphs: [
       {
@@ -73,8 +71,8 @@ export const CELESTIAL: EnnemyCategory = {
   },
 };
 
-export const CONSTRUCT: EnnemyCategory = {
-  name: EnnemyType.CONSTRUCT,
+export const CONSTRUCT: EnemyCategory = {
+  name: EnemyType.CONSTRUCT,
   descriptionEn: {
     paragraphs: [
       {
@@ -95,8 +93,8 @@ export const CONSTRUCT: EnnemyCategory = {
   },
 };
 
-export const DRAGON: EnnemyCategory = {
-  name: EnnemyType.DRAGON,
+export const DRAGON: EnemyCategory = {
+  name: EnemyType.DRAGON,
   descriptionEn: {
     paragraphs: [
       {
@@ -117,8 +115,8 @@ export const DRAGON: EnnemyCategory = {
   },
 };
 
-export const ELEMENTAL: EnnemyCategory = {
-  name: EnnemyType.ELEMENTAL,
+export const ELEMENTAL: EnemyCategory = {
+  name: EnemyType.ELEMENTAL,
   descriptionEn: {
     paragraphs: [
       {
@@ -139,8 +137,8 @@ export const ELEMENTAL: EnnemyCategory = {
   },
 };
 
-export const FEY: EnnemyCategory = {
-  name: EnnemyType.FEY,
+export const FEY: EnemyCategory = {
+  name: EnemyType.FEY,
   descriptionEn: {
     paragraphs: [
       {
@@ -161,8 +159,8 @@ export const FEY: EnnemyCategory = {
   },
 };
 
-export const FIEND: EnnemyCategory = {
-  name: EnnemyType.FIEND,
+export const FIEND: EnemyCategory = {
+  name: EnemyType.FIEND,
   descriptionEn: {
     paragraphs: [
       {
@@ -183,8 +181,8 @@ export const FIEND: EnnemyCategory = {
   },
 };
 
-export const GIANT: EnnemyCategory = {
-  name: EnnemyType.GIANT,
+export const GIANT: EnemyCategory = {
+  name: EnemyType.GIANT,
   descriptionEn: {
     paragraphs: [
       {
@@ -205,8 +203,8 @@ export const GIANT: EnnemyCategory = {
   },
 };
 
-export const HUMANOID: EnnemyCategory = {
-  name: EnnemyType.HUMANOID,
+export const HUMANOID: EnemyCategory = {
+  name: EnemyType.HUMANOID,
   descriptionEn: {
     paragraphs: [
       {
@@ -227,8 +225,8 @@ export const HUMANOID: EnnemyCategory = {
   },
 };
 
-export const MONSTROSITY: EnnemyCategory = {
-  name: EnnemyType.MONSTROSITY,
+export const MONSTROSITY: EnemyCategory = {
+  name: EnemyType.MONSTROSITY,
   descriptionEn: {
     paragraphs: [
       {
@@ -249,8 +247,8 @@ export const MONSTROSITY: EnnemyCategory = {
   },
 };
 
-export const OOZE: EnnemyCategory = {
-  name: EnnemyType.OOZE,
+export const OOZE: EnemyCategory = {
+  name: EnemyType.OOZE,
   descriptionEn: {
     paragraphs: [
       {
@@ -271,8 +269,8 @@ export const OOZE: EnnemyCategory = {
   },
 };
 
-export const PLANT: EnnemyCategory = {
-  name: EnnemyType.PLANT,
+export const PLANT: EnemyCategory = {
+  name: EnemyType.PLANT,
   descriptionEn: {
     paragraphs: [
       {
@@ -293,8 +291,8 @@ export const PLANT: EnnemyCategory = {
   },
 };
 
-export const UNDEAD: EnnemyCategory = {
-  name: EnnemyType.UNDEAD,
+export const UNDEAD: EnemyCategory = {
+  name: EnemyType.UNDEAD,
   descriptionEn: {
     paragraphs: [
       {
@@ -315,7 +313,7 @@ export const UNDEAD: EnnemyCategory = {
   },
 };
 
-export const ENNEMY_CATEGORIES: EnnemyCategory[] = [
+export const ENEMY_CATEGORIES: EnemyCategory[] = [
   ABERRATION,
   BEAST,
   CELESTIAL,

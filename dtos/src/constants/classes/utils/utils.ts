@@ -2,9 +2,10 @@ import { ALL_FIGHTING_STYLES } from "~dtos/constants/fighting-style";
 import { Ability } from "~dtos/enums/ability";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
-import { ChoiceGroup } from "../character-class";
+import { OptionGroup, Option } from "../character-class";
 import { SKILLS } from "~dtos/constants/skills";
 import { THIEVES_TOOLS } from "~dtos/enums/tools/tool";
+import { CHOOSABLE_LANGUAGES } from "~dtos/enums/languages/languages";
 
 const getAbilityOptions: { value: string; text: string }[] = Object.values(
   Ability
@@ -52,7 +53,7 @@ export function getFightingStyleInformations(className: ClassName) {
   }));
   return {
     name: ClassFeatureName.FIGHTING_STYLE,
-    choices: [
+    options: [
       {
         section: "classSelection",
         type: "fightingStyle",
@@ -84,8 +85,8 @@ export function getFightingStyleInformations(className: ClassName) {
   };
 }
 
-export function getExpertiseChoices(className: ClassName): ChoiceGroup[] {
-  const thievesToolsChoice =
+export function getExpertiseChoices(className: ClassName): OptionGroup[] {
+  const thievesToolsChoice: Option[] =
     className === ClassName.ROGUE
       ? [
           {
@@ -110,4 +111,19 @@ export function getExpertiseChoices(className: ClassName): ChoiceGroup[] {
       ],
     },
   ];
+}
+
+export function getLanguagesChoices(): OptionGroup {
+  return {
+    section: "classSelection",
+    type: "languages",
+    isInfinite: false,
+    updgrades: { level: 0, times: 1 },
+    options: [
+      ...CHOOSABLE_LANGUAGES.map((language) => ({
+        value: language.name,
+        text: language.name,
+      })),
+    ],
+  };
 }

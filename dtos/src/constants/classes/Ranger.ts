@@ -18,8 +18,10 @@ import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import {
   getAbilityScoresImprovementInformations,
   getFightingStyleInformations,
+  getLanguagesChoices,
 } from "./utils/utils";
 import { Terrain } from "~dtos/enums/terrains";
+import { ENEMY_CATEGORIES } from "../../enums/enemies/enemy-category";
 
 export const RANGER_2014: CharacterClass = {
   type: ClassName.RANGER,
@@ -57,6 +59,21 @@ export const RANGER_2014: CharacterClass = {
     {
       name: ClassFeatureName.FAVORED_ENEMY,
       levels: [1, 6, 14],
+      options: [
+        {
+          section: "classSelection",
+          type: "favoredEnemy",
+          isInfinite: false,
+          options: ENEMY_CATEGORIES.map((ennemyCategory) => ({
+            ...ennemyCategory,
+            text: ennemyCategory.name,
+            value: ennemyCategory.name,
+          })),
+          updgrades: { level: 0, times: 1 },
+        },
+        getLanguagesChoices(),
+      ],
+
       descriptionEn: {
         paragraphs: [
           {
@@ -75,7 +92,7 @@ export const RANGER_2014: CharacterClass = {
           {
             content: [
               "À partir du niveau 1, vous avez une expérience significative dans l'étude, le traçage, la chasse et même la conversation avec un certain type d'ennemi.",
-              "Choisissez un type d'ennemi préféré : aberrations, bêtes, célestes, constructions, dragons, élémentaires, fées, démons, géants, monstruosités, limons, plantes ou morts-vivants. Alternativement, vous pouvez sélectionner deux races d'humanoïdes (comme les gnolls et les orcs). ) comme ennemis privilégiés.",
+              "Choisissez un type d'ennemi préféré : aberrations, bêtes, célestes, constructions, dragons, élémentaires, fées, démons, géants, monstruosités, limons, plantes ou morts-vivants. Alternativement, vous pouvez sélectionner deux races d'humanoïdes (comme les gnolls et les orcs) comme ennemis privilégiés.",
               "Vous avez un avantage aux tests de Sagesse (Survie) pour suivre vos ennemis préférés, ainsi qu'aux tests d'Intelligence pour rappeler des informations à leur sujet.",
               "Lorsque vous obtenez cette fonctionnalité, vous apprenez également une langue de votre choix qui est parlée par vos ennemis préférés, s'ils en parlent une.",
               "Vous choisissez un ennemi favori supplémentaire, ainsi qu'une langue associée, aux niveaux 6 et 14. Au fur et à mesure que vous gagnez des niveaux, vos choix doivent refléter les types de monstres que vous avez rencontrés au cours de vos aventures.",
@@ -87,7 +104,7 @@ export const RANGER_2014: CharacterClass = {
     {
       name: ClassFeatureName.NATURAL_EXPLORER,
       levels: [1, 6, 10],
-      choices: [
+      options: [
         {
           section: "classSelection",
           type: "favoredTerrain",

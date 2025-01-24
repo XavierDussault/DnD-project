@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { ChoiceGroup, Feature } from "~dtos/constants/classes/character-class";
 import Paragraph from "../Paragraph";
 import clsx from "clsx";
 import CustomSelect from "@/components/CustomSelect";
@@ -7,17 +6,22 @@ import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/Clas
 import { useFormContext } from "@/hooks/useFormContext";
 import { getAvailableOptions } from "./utils";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
-import { Choice, Choices, Proficiencies } from "~dtos/dto/character-dto";
+import {
+  Character,
+  Choice,
+  Choices,
+  Proficiencies,
+} from "~dtos/dto/character-dto";
 import { ClassName } from "~dtos/enums/class-name";
+import { Feature, OptionGroup } from "~dtos/constants/classes/character-class";
 
 interface Props {
   readonly feature: Feature;
   readonly characterClassName?: ClassName;
   readonly lang: string;
   readonly text: ClassModalText["features"];
-  readonly choices?: ChoiceGroup[];
-  readonly selectedChoices?: Choices;
-  readonly proficiencies?: Proficiencies;
+  readonly optionsGroup?: OptionGroup[];
+  readonly character?: Character;
   readonly onSelectionChange?: (
     updateChoiceRequest: UpdateChoiceRequest,
   ) => void;
@@ -28,9 +32,8 @@ function ClassFeature({
   characterClassName,
   lang,
   text,
-  choices = [],
-  selectedChoices = undefined,
-  proficiencies = undefined,
+  optionsGroup = [],
+  character = undefined,
   onSelectionChange,
 }: Props) {
   const { getValues, control } = useFormContext();
@@ -41,7 +44,7 @@ function ClassFeature({
   const [selectedValues, setSelectedValues] = useState<string[][]>([[]]);
 
   const initializeFieldsValues = () => {
-    const ititialValues = choices.map((choicesGroup, groupIndex) => {
+    const ititialValues = optionsGroup.map((choicesGroup, groupIndex) => {
       const existingValues: string[] = [];
       for (let i = 0; i < choicesGroup.updgrades.times; i += 1) {
         if (values?.choices) {
@@ -50,7 +53,7 @@ function ClassFeature({
               (choice: Choice) =>
                 choice &&
                 choice.id ===
-                  `${choices[groupIndex]?.type}.${characterClassName}.lv${feature.level}.${i}`,
+                  `${optionsGroup[groupIndex]?.type}.${characterClassName}.lv${feature.level}.${i}`,
             )?.value,
           );
         }
@@ -67,7 +70,7 @@ function ClassFeature({
   }, [isOpen]);
 
   let choicesAmount = 0;
-  choices.forEach((choice) => {
+  optionsGroup.forEach((choice) => {
     choicesAmount += choice.updgrades.times;
   });
 
@@ -81,17 +84,21 @@ function ClassFeature({
     const updatedValues = selectedValues.map((group) => [...group]);
     const updatedGroup = updatedValues[groupIndex] ?? [];
     updatedGroup[choiceIndex] = value;
-    setSelectedValues(updatedValues);
 
     if (onSelectionChange !== undefined) {
       onSelectionChange({
-        id: `${choices[groupIndex]?.type}.${characterClassName}.lv${feature.level}.${choiceIndex}`,
+        id: `${optionsGroup[groupIndex]?.type}.${characterClassName}.lv${feature.level}.${choiceIndex}`,
         section,
         type,
         value,
+        level: feature.level,
       });
     }
+    setSelectedValues(updatedValues);
   };
+
+  const descriptions =
+    lang === "en" ? feature.descriptionEn : feature.descriptionFr;
 
   return (
     <div>
@@ -139,60 +146,77 @@ function ClassFeature({
         <div className="relative top-[-10px] mx-0.5 block border-x-2 border-x-[#ece9e9] bg-white px-[15px] py-5 text-sm leading-[1.7] after:absolute after:inset-x-[-2px] after:bottom-[-8px] after:h-[28px] after:bg-paper-bottom after:bg-[length:100%_28px] after:bg-no-repeat after:content-[''] ">
           <div>
             <div>
-              {lang === "en"
-                ? feature.descriptionEn?.paragraphs.map((paragraph) => (
-                    <Paragraph
-                      key={`feat-paragraph--${paragraph.content[0]?.length}`}
-                      paragraph={paragraph}
-                    />
-                  ))
-                : feature.descriptionFr?.paragraphs.map((paragraph) => (
-                    <Paragraph
-                      key={`feat-paragraph-${paragraph.content[0]?.length}`}
-                      paragraph={paragraph}
-                    />
-                  ))}
+              {descriptions.paragraphs.map((paragraph, index) => (
+                <Paragraph
+                  key={`feat-paragraph-${lang}-${index}`}
+                  paragraph={paragraph}
+                />
+              ))}
             </div>
           </div>
-          {choices.map((choicesGroup, groupIndex) => {
-            const choiceGroup = selectedValues[groupIndex] ?? [];
+          {optionsGroup.map((optionGroup, groupIndex) => {
+            const selectedOptionGroup = selectedValues[groupIndex] ?? [];
             return (
-              <div key={groupIndex}>
-                {Array(choicesGroup.updgrades.times)
+              <div key={`${optionGroup.section}-${optionGroup.type}`}>
+                {Array(optionGroup.updgrades.times)
                   .fill(null)
                   .map((_, i) => {
-                    const id = `choices.${choicesGroup.section}.[${i}]`;
+                    const id = `choices.${optionGroup.section}.[${i}]`;
+                    const selectedOption = optionGroup.options.find(
+                      (option) => selectedOptionGroup[i] === option.value,
+                    );
+
+                    const isDescribed =
+                      selectedOption && "descriptionEn" in selectedOption;
+                    const optionDescription = isDescribed
+                      ? lang === "en"
+                        ? selectedOption.descriptionEn
+                        : selectedOption.descriptionFr
+                      : undefined;
 
                     return (
-                      <CustomSelect
-                        key={`${choicesGroup.section}[${i}]`}
-                        control={control}
-                        placeholder={text.placeholder(
-                          text.placeholdersValues[
-                            choicesGroup.type as keyof ClassModalText["features"]["placeholdersValues"]
-                          ],
+                      <div key={`${optionGroup.section}[${i}]`}>
+                        <CustomSelect
+                          control={control}
+                          placeholder={text.placeholder(
+                            text.placeholdersValues[
+                              optionGroup.type as keyof ClassModalText["features"]["placeholdersValues"]
+                            ],
+                          )}
+                          name={id}
+                          id={id}
+                          options={getAvailableOptions(
+                            optionGroup,
+                            character?.choices,
+                            selectedOptionGroup[i],
+                            character?.proficiencies,
+                          )}
+                          className="mt-2.5"
+                          allowEmpty
+                          value={selectedOptionGroup[i]}
+                          onChange={(value) =>
+                            handleSelectChange(
+                              value,
+                              groupIndex,
+                              i,
+                              optionGroup.section,
+                              optionGroup.type,
+                            )
+                          }
+                        />
+                        {optionDescription && (
+                          <div className="mt-3.5">
+                            {optionDescription?.paragraphs.map(
+                              (paragraph, index) => (
+                                <Paragraph
+                                  key={`feat-paragraph-${lang}${index}`}
+                                  paragraph={paragraph}
+                                />
+                              ),
+                            )}
+                          </div>
                         )}
-                        name={id}
-                        id={id}
-                        options={getAvailableOptions(
-                          choicesGroup,
-                          selectedChoices,
-                          choiceGroup[i],
-                          proficiencies,
-                        )}
-                        className="mt-2.5"
-                        allowEmpty
-                        value={choiceGroup[i]}
-                        onChange={(value) =>
-                          handleSelectChange(
-                            value,
-                            groupIndex,
-                            i,
-                            choicesGroup.section,
-                            choicesGroup.type,
-                          )
-                        }
-                      />
+                      </div>
                     );
                   })}
               </div>

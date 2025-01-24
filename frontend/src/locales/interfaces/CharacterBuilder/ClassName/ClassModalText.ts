@@ -20,6 +20,9 @@ export default interface ClassModalText {
       abilityScores: string;
       fightingStyle: string;
       favoredTerrain: string;
+      favoredEnemy: string;
+      languages: string;
+      humanoid: string;
       expertise: string;
     };
   };

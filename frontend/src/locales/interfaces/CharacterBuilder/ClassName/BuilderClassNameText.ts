@@ -10,6 +10,9 @@ import WeaponsText from "../../Character/WeaponsText";
 import ToolsText from "../../Character/ToolsText";
 import ConfirmDeleteModalText from "../../Modals/ConfirmDeleteModalText";
 import TerrainText from "../../Character/TerrainText";
+import EnemyTypeText from "../../Enemy/EnemyTypeText";
+import LanguageText from "../../Character/LanguageText";
+import HumanoidRaceText from "../../Enemy/HumanoidRaceText";
 
 export default interface BuilderClassNameText {
   title: string;
@@ -38,5 +41,8 @@ export default interface BuilderClassNameText {
   removeClassModal: ConfirmDeleteModalText;
   classNames: CharacterClassText;
   terrains: TerrainText;
+  favoredEnemy: EnemyTypeText;
+  languages: LanguageText;
+  humanoid: HumanoidRaceText;
   explanations: ExplanationSectionText[];
 }

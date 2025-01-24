@@ -9,6 +9,9 @@ import { ToolsTextEn } from "../../Character/ToolsTextEn";
 import { WeaponsTextEn } from "../../Character/WeaponsTextEn";
 import { ArmorTextEn } from "../../Character/ArmorTextEn";
 import { TerrainTextEn } from "../../Character/TerrainTextEn";
+import { EnemyTypeTextEn } from "../../Enemy/EnemyTypeTextEn";
+import { LanguageTextEn } from "../../Character/LanguageTextEn";
+import { HumanoidRaceTextEn } from "../../Enemy/HumanoidRaceTextEn";
 
 export const BuilderClassNameTextEn: BuilderClassNameText = {
   title: "Choose a Class",
@@ -44,6 +47,9 @@ export const BuilderClassNameTextEn: BuilderClassNameText = {
   },
   classNames: CharacterClassTextEn,
   terrains: TerrainTextEn,
+  favoredEnemy: EnemyTypeTextEn,
+  languages: LanguageTextEn,
+  humanoid: HumanoidRaceTextEn,
   explanations: [
     {
       title: "Choose your Class",

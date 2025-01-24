@@ -64,6 +64,7 @@ type Choices {
 type Choice {
   id    String
   value String
+  level Int
 }
 
 type Proficiencies {
@@ -72,4 +73,5 @@ type Proficiencies {
   tools        String[]
   skills       String[]
   savingThrows String[]
+  languages    String[]
 }

@@ -7,7 +7,6 @@ import {
   WeaponGroup,
 } from "~dtos/enums/weapons/weapon-classification";
 import { Skill } from "../skills";
-import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { Source } from "~dtos/enums/source";
 import { BARBARIAN_2014 } from "./Barbarian";
@@ -22,6 +21,7 @@ import { ROGUE_2014 } from "./Rogue";
 import { SORCERER_2014 } from "./Sorcerer";
 import { WARLOCK_2014 } from "./Warlock";
 import { WIZARD_2014 } from "./Wizard";
+import DescriptionText from "~dtos/utils/DescriptionText";
 
 export const MULTICLASS_ABILITY_MINIMUM = 13;
 
@@ -31,28 +31,36 @@ interface Class {
   features: ClassFeature[];
 }
 
-export interface ChoiceGroup {
+export interface OptionGroup {
   section: string;
   type: string;
   isInfinite: boolean;
-  options: { value: string; text: string }[];
+  options: (Option | DescribedOption)[];
   updgrades: { level: number; times: number };
 }
 
-export interface ClassFeature {
-  name: ClassFeatureName;
-  descriptionFr?: ExplanationSectionText;
-  descriptionEn?: ExplanationSectionText;
-  levels: number[];
-  choices?: ChoiceGroup[];
+export interface Option {
+  value: string;
+  text: string;
 }
 
-export interface Feature {
+export interface SectionedOptions {
+  section: string;
+  options: Option[];
+}
+
+export interface DescribedOption extends Option, DescriptionText {}
+
+export interface ClassFeature extends DescriptionText {
   name: ClassFeatureName;
-  descriptionFr?: ExplanationSectionText;
-  descriptionEn?: ExplanationSectionText;
+  levels: number[];
+  options?: OptionGroup[];
+}
+
+export interface Feature extends DescriptionText {
+  name: ClassFeatureName;
   level: number;
-  choices?: ChoiceGroup[];
+  options?: OptionGroup[];
 }
 
 export interface CharacterClass extends Class {

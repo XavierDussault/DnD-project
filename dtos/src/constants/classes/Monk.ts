@@ -273,6 +273,15 @@ export const MONK_2014: CharacterClass = {
           },
         ],
       },
+      descriptionFr: {
+        paragraphs: [
+          {
+            content: [
+              "À partir du niveau 4, vous pouvez utiliser votre réaction lorsque vous tombez pour réduire les dégâts de chute que vous subissez d'un montant égal à cinq fois votre niveau de moine.",
+            ],
+          },
+        ],
+      },
     },
     {
       name: ClassFeatureName.EXTRA_ATTACK,

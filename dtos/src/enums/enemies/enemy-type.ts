@@ -1,8 +1,8 @@
-export enum EnnemyType {
+export enum EnemyType {
   ABERRATION = "Aberration",
   BEAST = "Beast",
-  CELESTIAL = "Celestail",
-  CONSTRUCT = "Construcy",
+  CELESTIAL = "Celestial",
+  CONSTRUCT = "Construct",
   DRAGON = "Dragon",
   ELEMENTAL = "Elemental",
   FEY = "Fey",

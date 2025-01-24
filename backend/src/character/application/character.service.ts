@@ -21,6 +21,7 @@ import {
 import { ALL_TOOLS, Tool } from '~dtos/enums/tools/tool';
 import { Ability } from '~dtos/enums/ability';
 import { ArmorType } from '~dtos/enums/armor-type';
+import { ALL_LANGUAGES, Language } from '~dtos/enums/languages/languages';
 
 @Injectable()
 export class CharacterService {
@@ -59,6 +60,7 @@ export class CharacterService {
         tools: [],
         savingThrows: [],
         skills: [],
+        languages: [],
       },
     };
 
@@ -121,6 +123,7 @@ export class CharacterService {
     character.classes = [...character.classes, { name: className, level: 1 }];
     // TODO comprendre la logique de multiclass
     character.proficiencies = {
+      ...character.proficiencies,
       armor: [
         ...character.proficiencies.armor,
         ...matchingClass.proficiencies.armor,
@@ -169,6 +172,8 @@ export class CharacterService {
     level: number,
   ) {
     const character = await this.characterRepository.findById(characterId);
+
+    // TODO retirer les choix / proficiencies associées si le niveau est plus petit que l'ancien
 
     character.classes = character.classes.map((characterClass) =>
       characterClass.name === className
@@ -223,7 +228,11 @@ export class CharacterService {
   ) {
     const character = await this.characterRepository.findById(characterId);
 
-    const newChoice = { id: request.id, value: request.value };
+    const newChoice = {
+      id: request.id,
+      value: request.value,
+      level: request.level,
+    };
     const proficiencyKey = this.findProficiencyKey(request.id);
 
     const existingChoice: Choice | undefined = character.choices[
@@ -263,6 +272,7 @@ export class CharacterService {
       skills: [],
       tools: [],
       weapons: [],
+      languages: [],
     } as Proficiencies) as (keyof Proficiencies)[];
 
     return keys.find((key) => input.includes(key));
@@ -274,23 +284,26 @@ export class CharacterService {
     oldValue: string,
     newValue?: string,
   ) {
-    const sources = { tools: ALL_TOOLS, skills: SKILLS };
+    const sources = {
+      tools: ALL_TOOLS,
+      skills: SKILLS,
+      languages: ALL_LANGUAGES,
+    };
     const source = sources[key] || null;
 
     const proficiencyList = character.proficiencies[key];
 
     if (source) {
       character.proficiencies[key] = newValue
-        ? proficiencyList.map((item: Skill | Tool) =>
+        ? proficiencyList.map((item) =>
             item.name === oldValue
               ? source.find(
-                  (proficiency: Skill | Tool) => proficiency.name === newValue,
+                  (proficiency: Skill | Tool | Language) =>
+                    proficiency.name === newValue,
                 )
               : item,
           )
-        : proficiencyList.filter(
-            (item: Skill | Tool) => item.name !== oldValue,
-          );
+        : proficiencyList.filter((item) => item.name !== oldValue);
     } else {
       character.proficiencies[key] = newValue
         ? proficiencyList.map((item) => (item === oldValue ? newValue : item))
@@ -299,7 +312,11 @@ export class CharacterService {
   }
 
   private addProficiency(character: Character, key: string, value: string) {
-    const sources = { tools: ALL_TOOLS, skills: SKILLS };
+    const sources = {
+      tools: ALL_TOOLS,
+      skills: SKILLS,
+      languages: ALL_LANGUAGES,
+    };
     const source = sources[key] || null;
 
     if (source) {

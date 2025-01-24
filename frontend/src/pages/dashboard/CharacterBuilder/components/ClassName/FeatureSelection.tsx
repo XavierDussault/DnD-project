@@ -17,6 +17,7 @@ import {
   buildHpFeature,
   buildProficiencyFeature,
   mapAndSortClassFeatures,
+  recalculateOptions,
 } from "./utils";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
@@ -28,6 +29,7 @@ import { ClassName } from "~dtos/enums/class-name";
 import ConfirmDeleteModal from "@/components/Modal/ConfirmDeleteModal";
 import ConfirmDeleteModalText from "@/locales/interfaces/Modals/ConfirmDeleteModalText";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
+import { Feature } from "~dtos/constants/classes/character-class";
 
 interface Props {
   readonly characterId?: string;
@@ -226,28 +228,35 @@ function FeatureSelection({ characterId = "" }: Props) {
                               lang={i18n.language}
                               text={CLASS_MODAL_FEATURES_TEXT}
                               feature={proficiencyfeature}
-                              choices={proficiencyfeature.choices}
-                              selectedChoices={character.choices}
+                              optionsGroup={proficiencyfeature.options}
+                              character={character}
                               onSelectionChange={(
                                 updateChoiceRequest: UpdateChoiceRequest,
                               ) => updateChoice(updateChoiceRequest)}
                             />
                           )}
-                          {unlockedFeatures?.map((feature) => (
-                            <ClassFeature
-                              characterClassName={characterClass?.type}
-                              key={`${feature.name}${feature.level}`}
-                              lang={i18n.language}
-                              text={CLASS_MODAL_FEATURES_TEXT}
-                              feature={feature}
-                              choices={feature.choices}
-                              proficiencies={character.proficiencies}
-                              selectedChoices={character.choices}
-                              onSelectionChange={(
-                                updateChoiceRequest: UpdateChoiceRequest,
-                              ) => updateChoice(updateChoiceRequest)}
-                            />
-                          ))}
+                          {unlockedFeatures?.map((feature: Feature) => {
+                            const recalculatedOptions = recalculateOptions(
+                              feature.name,
+                              feature.options,
+                              character.choices,
+                            );
+
+                            return (
+                              <ClassFeature
+                                characterClassName={characterClass?.type}
+                                key={`${feature.name}${feature.level}`}
+                                lang={i18n.language}
+                                text={CLASS_MODAL_FEATURES_TEXT}
+                                feature={feature}
+                                optionsGroup={recalculatedOptions}
+                                character={character}
+                                onSelectionChange={(
+                                  updateChoiceRequest: UpdateChoiceRequest,
+                                ) => updateChoice(updateChoiceRequest)}
+                              />
+                            );
+                          })}
 
                           <div className="mt-[15px] ">
                             <div className="items-center flex font-bold my-[5px] mx-0">

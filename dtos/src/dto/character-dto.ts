@@ -1,3 +1,4 @@
+import { Language } from "~dtos/enums/languages/languages";
 import { Skill } from "~dtos/constants/skills";
 import { Ability } from "~dtos/enums/ability";
 import { AdvancementType } from "~dtos/enums/advancement-type";
@@ -55,6 +56,7 @@ export interface Choices {
 export interface Choice {
   id: string;
   value: string;
+  level: number;
 }
 
 export interface Proficiencies {
@@ -63,4 +65,5 @@ export interface Proficiencies {
   tools: Tool[];
   skills: Skill[];
   savingThrows: Ability[];
+  languages: Language[];
 }

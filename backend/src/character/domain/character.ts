@@ -5,6 +5,7 @@ import { ArmorType } from '~dtos/enums/armor-type';
 import { ClassName } from '~dtos/enums/class-name';
 import { EncumbraceType } from '~dtos/enums/encumbrance-type';
 import { HitPointsManagement } from '~dtos/enums/hit-points-management';
+import { Language } from '~dtos/enums/languages/languages';
 import { Tool } from '~dtos/enums/tools/tool';
 import {
   WeaponCategory,
@@ -51,6 +52,7 @@ export interface Choices {
 export interface Choice {
   id: string;
   value: string;
+  level: number;
 }
 
 export interface Proficiencies {
@@ -59,4 +61,5 @@ export interface Proficiencies {
   tools: Tool[];
   skills: Skill[];
   savingThrows: Ability[];
+  languages: Language[];
 }

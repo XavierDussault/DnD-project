@@ -254,7 +254,7 @@ export const BARD_2014: CharacterClass = {
     {
       name: ClassFeatureName.EXPERTISE,
       levels: [3, 10],
-      choices: getExpertiseChoices(ClassName.BARD),
+      options: getExpertiseChoices(ClassName.BARD),
       descriptionEn: {
         paragraphs: [
           {

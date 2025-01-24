@@ -1,10 +1,11 @@
 import { useController } from "react-hook-form";
 import { FormLabel } from "./Base/Form";
+import { Option } from "~dtos/constants/classes/character-class";
 
 interface Props {
   label: string;
   id: string;
-  options: { value: string; text: string }[];
+  options: Option[];
   autoComplete?: string | undefined;
   rules?: Parameters<typeof useController>[0]["rules"];
   value?: string | undefined;

@@ -5,8 +5,8 @@ import { TimeUnit } from "~dtos/enums/time-unit";
 import { AreaShape } from "./area-shape";
 import { Source } from "~dtos/enums/source";
 import { SchoolOfMagic } from "./school-of-magic";
-import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import DescriptionText from "~dtos/utils/DescriptionText";
 
 export interface SpellDuration {
   value: number;
@@ -19,7 +19,7 @@ export enum SpellComponent {
   MATERIAL = "Material",
 }
 
-export default interface Spell {
+export default interface Spell extends DescriptionText {
   name: SpellName;
   level: number;
   castingTime: SpellDuration;
@@ -37,6 +37,4 @@ export default interface Spell {
   source: Source;
   edition?: 2014 | 2024;
   available: (ClassName | SubClassName)[];
-  descriptionEn: ExplanationSectionText;
-  descriptionFr: ExplanationSectionText;
 }

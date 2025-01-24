@@ -1,17 +1,22 @@
 import { useEffect, useRef, useState } from "react";
 import { twMerge } from "tailwind-merge";
-import { Control, Controller } from "react-hook-form";
+import { Control, Controller, ControllerRenderProps } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { FormLabel } from "./Base/Form";
 import Lucide from "./Base/Lucide";
 import SimpleBar from "simplebar";
+import {
+  Option,
+  SectionedOptions,
+} from "~dtos/constants/classes/character-class";
+import SectionText from "@/locales/interfaces/SectionText";
 
 interface Props {
   readonly name: string;
   readonly id: string;
   readonly label?: string;
   readonly description?: string;
-  readonly options: { value: string; text: string }[];
+  readonly options: Option[] | SectionedOptions[];
   readonly control?: Control<any, any>;
   readonly value?: string | null;
   readonly placeholder?: string;
@@ -48,6 +53,8 @@ function CustomSelect({
         name: label ? label.toLowerCase() : id.toLowerCase(),
       }),
   };
+
+  const sectionsText: SectionText = t("sections", { returnObjects: true });
 
   const toggleDropdown = () => {
     setIsOpen(!isOpen);
@@ -88,6 +95,57 @@ function CustomSelect({
     };
   }, []);
 
+  const renderOptions = (field: ControllerRenderProps<any, string>) => {
+    if (options[0] && "section" in options[0]) {
+      return (options as SectionedOptions[]).map((section, sectionIndex) => (
+        <div key={sectionIndex}>
+          <li className="px-3 py-1 font-bold">
+            {sectionsText[section.section as keyof SectionText]}
+          </li>
+          {section.options.map((option, index) => (
+            <li
+              key={`${sectionIndex}_${index}_${option.value}`}
+              className={`cursor-pointer px-3 py-2.5 hover:bg-[#f1f5f9] ${
+                option.value === value
+                  ? "bg-primary text-white hover:bg-primary"
+                  : ""
+              }`}
+              onClick={() => {
+                if (onChange) {
+                  onChange(option.value);
+                }
+                field?.onChange(option.value);
+                setIsOpen(false);
+              }}
+            >
+              {option.text}
+            </li>
+          ))}
+        </div>
+      ));
+    } else {
+      return (options as Option[]).map((option, index) => (
+        <li
+          key={`${index}_${option.value}`}
+          className={`cursor-pointer px-3 py-2.5 hover:bg-[#f1f5f9] ${
+            option.value === value
+              ? "bg-primary text-white hover:bg-primary"
+              : ""
+          }`}
+          onClick={() => {
+            if (onChange) {
+              onChange(option.value);
+            }
+            field?.onChange(option.value);
+            setIsOpen(false);
+          }}
+        >
+          {option.text}
+        </li>
+      ));
+    }
+  };
+
   return (
     <Controller
       control={control}
@@ -123,7 +181,9 @@ function CustomSelect({
               onClick={toggleDropdown}
             >
               <span className="overflow-hidden text-nowrap">
-                {options.find((option) => option.value === value)?.text ??
+                {options
+                  .flatMap((opt) => ("options" in opt ? opt.options : [opt]))
+                  .find((option: Option) => option.value === value)?.text ??
                   emptyOption.text}
               </span>
 
@@ -161,25 +221,7 @@ function CustomSelect({
                         {emptyOption.text}
                       </li>
                     )}
-                    {options.map((option, index) => (
-                      <li
-                        key={`${index}_${option.value}`}
-                        className={`cursor-pointer px-3 py-2.5 hover:bg-[#f1f5f9] ${
-                          option.value === value
-                            ? "bg-primary text-white hover:bg-primary"
-                            : ""
-                        }`}
-                        onClick={() => {
-                          if (onChange) {
-                            onChange(option.value);
-                          }
-                          field?.onChange(option.value);
-                          setIsOpen(false);
-                        }}
-                      >
-                        {option.text}
-                      </li>
-                    ))}
+                    {renderOptions(field)}
                   </div>
                 </ul>
               </div>
