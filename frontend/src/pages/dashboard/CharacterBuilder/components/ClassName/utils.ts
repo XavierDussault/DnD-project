@@ -35,6 +35,8 @@ import {
 } from "~dtos/enums/weapons/weapon-classification";
 import { HumanoidRace } from "~dtos/enums/enemies/humanoid-race";
 import HumanoidRaceText from "@/locales/interfaces/Enemy/HumanoidRaceText";
+import MetamagicText from "@/locales/interfaces/Character/MetamagicText";
+import PactBoonText from "@/locales/interfaces/Character/PactBoonText";
 
 function getSelectedChoices(selectedOptions?: Choices) {
   return new Set(
@@ -143,6 +145,26 @@ function translateOptionText(type: string, option: string) {
     return text[option as keyof HumanoidRaceText];
   }
 
+  if (type === "metamagic") {
+    const text: MetamagicText = i18next.t(
+      "characterBuilder:className.metamagic",
+      {
+        returnObjects: true,
+      },
+    );
+    return text[option as keyof MetamagicText];
+  }
+
+  if (type === "pactBoon") {
+    const text: PactBoonText = i18next.t(
+      "characterBuilder:className.pactBoon",
+      {
+        returnObjects: true,
+      },
+    );
+    return text[option as keyof PactBoonText];
+  }
+
   if (type === "expertise" || type === "skills") {
     const skillText: SkillsText = i18next.t(
       "characterBuilder:className.proficiencies.skills",
@@ -182,7 +204,11 @@ export function mapAndSortClassFeatures(
               value: option.value,
               text: translateOptionText(choice.type, option.text),
             })),
-            updgrades: { level, times: choice.updgrades.times },
+            updgrades: {
+              level:
+                choice.updgrades.level !== 0 ? choice.updgrades.level : level,
+              times: choice.updgrades.times,
+            },
           })),
         })),
       )
@@ -353,7 +379,7 @@ export function buildProficiencyFeature(
   characterClass?: CharacterClass,
 ): Feature | undefined {
   if (!characterClass) {
-    return undefined;
+    return characterClass;
   }
 
   const notProficient = lang === "en" ? "None" : "Aucun";

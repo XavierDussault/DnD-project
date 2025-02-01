@@ -54,6 +54,8 @@ function CustomSelect({
       }),
   };
 
+  console.log(emptyOption);
+
   const sectionsText: SectionText = t("sections", { returnObjects: true });
 
   const toggleDropdown = () => {

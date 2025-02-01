@@ -15,6 +15,7 @@ import {
 import { Source } from "~dtos/enums/source";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { getAbilityScoresImprovementInformations } from "./utils/utils";
+import { PactBoon } from "~dtos/enums/pact-boon";
 
 export const WARLOCK_2014: CharacterClass = {
   type: ClassName.WARLOCK,
@@ -191,6 +192,18 @@ export const WARLOCK_2014: CharacterClass = {
     {
       name: ClassFeatureName.PACT_BOON,
       levels: [3],
+      options: [
+        {
+          section: "classSelection",
+          type: "pactBoon",
+          isInfinite: false,
+          options: Object.values(PactBoon).map((boon) => ({
+            text: boon,
+            value: boon,
+          })),
+          updgrades: { level: 0, times: 2 },
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -207,7 +220,7 @@ export const WARLOCK_2014: CharacterClass = {
             ],
           },
           {
-            title: "Pact of the Blase",
+            title: "Pact of the Blade",
             content: [
               "You can use your action to create a pact weapon in your empty hand. You can choose the form that this melee weapon takes each time you create it (see chapter 5 for weapon options). You are proficient with it while you wield it. This weapon counts as magical for the purpose of overcoming resistance and immunity to nonmagical attacks and damage.",
               "Your pact weapon disappears if it is more than 5 feet away from you for 1 minute or more. It also disappears if you use this feature again, if you dismiss the weapon (no action required), or if you die.",
@@ -231,7 +244,7 @@ export const WARLOCK_2014: CharacterClass = {
             ],
           },
           {
-            title: "Pact of the Chain",
+            title: "Pacte de la chaîne",
             content: [
               "Vous apprenez le sort de recherche de familier et pouvez le lancer comme un rituel. Le sort ne compte pas dans votre nombre de sorts connus.",
               "Lorsque vous lancez le sort, vous pouvez choisir l'une des formes normales de votre familier ou l'une des formes spéciales suivantes : diablotin, pseudodragon, quasit ou sprite.",
@@ -239,7 +252,7 @@ export const WARLOCK_2014: CharacterClass = {
             ],
           },
           {
-            title: "Pact of the Blase",
+            title: "Pacte de la lame",
             content: [
               "Vous pouvez utiliser votre action pour créer une arme du pacte dans votre main vide. Vous pouvez choisir la forme que prend cette arme de mêlée à chaque fois que vous la créez (voir le chapitre 5 pour les options d'armes). Vous la maîtrisez pendant que vous la maniez. Cette arme est considérée comme magique dans le but de vaincre la résistance et l'immunité aux attaques et dégâts non magiques.",
               "Votre arme de pacte disparaît si elle se trouve à plus de 5 pieds de vous pendant 1 minute ou plus. Elle disparaît également si vous utilisez à nouveau cette fonctionnalité, si vous rejetez l'arme (aucune action requise) ou si vous mourez.",
@@ -247,7 +260,7 @@ export const WARLOCK_2014: CharacterClass = {
             ],
           },
           {
-            title: "Pact of the Tome",
+            title: "Pacte du tome",
             content: [
               "Votre patron vous donne un grimoire appelé Livre des Ombres. Lorsque vous obtenez cette fonctionnalité, choisissez trois sorts mineurs dans la liste de sorts de n'importe quelle classe (les trois ne doivent pas nécessairement provenir de la même liste). Tant que le livre est sur vous, vous pouvez lancez ces sorts mineurs à volonté. Ils ne comptent pas dans votre nombre de sorts mineurs connus. S'ils n'apparaissent pas dans la liste des sorts de démoniste, ce sont néanmoins des sorts de démoniste pour vous.",
               "Si vous perdez votre Livre des Ombres, vous pouvez effectuer une cérémonie d'une heure pour recevoir un remplaçant de votre mécène. Cette cérémonie peut être effectuée pendant un repos court ou long, et elle détruit le livre précédent. Le livre se transforme en cendres lorsque vous mourez.",

@@ -24,6 +24,8 @@ export default interface ClassModalText {
       languages: string;
       humanoid: string;
       expertise: string;
+      metamagic: string;
+      defaultOption: string;
     };
   };
   buttons: { cancelButton: string; confirmButton: string };

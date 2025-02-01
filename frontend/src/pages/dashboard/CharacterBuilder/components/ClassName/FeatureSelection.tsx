@@ -162,7 +162,9 @@ function FeatureSelection({ characterId = "" }: Props) {
         );
 
         const hasSpellCasting = unlockedFeatures.find(
-          (feature) => feature.name === ClassFeatureName.SPELLCASTING,
+          (feature) =>
+            feature.name === ClassFeatureName.SPELLCASTING ||
+            feature.name === ClassFeatureName.PACT_MAGIC,
         );
 
         const hpfeature = buildHpFeature(CLASSNAMES, characterClass);
@@ -241,7 +243,6 @@ function FeatureSelection({ characterId = "" }: Props) {
                               feature.options,
                               character.choices,
                             );
-
                             return (
                               <ClassFeature
                                 characterClassName={characterClass?.type}

@@ -13,6 +13,8 @@ import TerrainText from "../../Character/TerrainText";
 import EnemyTypeText from "../../Enemy/EnemyTypeText";
 import LanguageText from "../../Character/LanguageText";
 import HumanoidRaceText from "../../Enemy/HumanoidRaceText";
+import MetamagicText from "../../Character/MetamagicText";
+import PactBoonText from "../../Character/PactBoonText";
 
 export default interface BuilderClassNameText {
   title: string;
@@ -44,5 +46,7 @@ export default interface BuilderClassNameText {
   favoredEnemy: EnemyTypeText;
   languages: LanguageText;
   humanoid: HumanoidRaceText;
+  metamagic: MetamagicText;
+  pactBoon: PactBoonText;
   explanations: ExplanationSectionText[];
 }

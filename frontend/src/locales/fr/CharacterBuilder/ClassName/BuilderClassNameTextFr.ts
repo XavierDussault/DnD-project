@@ -12,6 +12,8 @@ import { TerrainTextFr } from "../../Character/TerrainTextFr";
 import { EnemyTypeTextFr } from "../../Enemy/EnemyTypeTextFr";
 import { LanguageTextFr } from "../../Character/LanguageTextFr";
 import { HumanoidRaceTextFr } from "../../Enemy/HumanoidRaceTextFr";
+import { MetamagicTextFr } from "../../Character/MetamagicTextFr";
+import { PactBoonTextFr } from "../../Character/PactBoonTextFr";
 
 export const BuilderClassNameTextFr: BuilderClassNameText = {
   title: "Choisir une classe",
@@ -51,6 +53,8 @@ export const BuilderClassNameTextFr: BuilderClassNameText = {
   favoredEnemy: EnemyTypeTextFr,
   languages: LanguageTextFr,
   humanoid: HumanoidRaceTextFr,
+  metamagic: MetamagicTextFr,
+  pactBoon: PactBoonTextFr,
   explanations: [
     {
       title: "Choisissez votre classe",

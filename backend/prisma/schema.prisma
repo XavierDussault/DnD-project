@@ -38,8 +38,9 @@ model Character {
 }
 
 type ClassLevel {
-  name  String
-  level Int
+  name    String
+  level   Int
+  edition Int
 }
 
 type Preferences {

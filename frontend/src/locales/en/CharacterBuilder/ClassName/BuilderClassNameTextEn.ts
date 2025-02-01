@@ -12,6 +12,8 @@ import { TerrainTextEn } from "../../Character/TerrainTextEn";
 import { EnemyTypeTextEn } from "../../Enemy/EnemyTypeTextEn";
 import { LanguageTextEn } from "../../Character/LanguageTextEn";
 import { HumanoidRaceTextEn } from "../../Enemy/HumanoidRaceTextEn";
+import { MetamagicTextEn } from "../../Character/MetamagicTextEn";
+import { PactBoonTextEn } from "../../Character/PactBoonTextEn";
 
 export const BuilderClassNameTextEn: BuilderClassNameText = {
   title: "Choose a Class",
@@ -50,6 +52,8 @@ export const BuilderClassNameTextEn: BuilderClassNameText = {
   favoredEnemy: EnemyTypeTextEn,
   languages: LanguageTextEn,
   humanoid: HumanoidRaceTextEn,
+  metamagic: MetamagicTextEn,
+  pactBoon: PactBoonTextEn,
   explanations: [
     {
       title: "Choose your Class",

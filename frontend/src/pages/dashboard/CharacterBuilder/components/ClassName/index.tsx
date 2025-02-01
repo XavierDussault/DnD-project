@@ -10,6 +10,7 @@ function Main() {
 
   const characterId = splittedPath[splittedPath.length - 2];
   const { character, isPending, error } = useCharacter(characterId);
+
   if (isPending) {
     return <Loading />;
   }

@@ -1,0 +1,111 @@
+import CustomSelect from "@/components/CustomSelect";
+import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
+import { useFormContext } from "react-hook-form";
+import { Feature, OptionGroup } from "~dtos/constants/classes/character-class";
+import { Character } from "~dtos/dto/character-dto";
+import { ClassName } from "~dtos/enums/class-name";
+import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
+import Paragraph from "../../../Paragraph";
+import { getAvailableOptions } from "../../utils";
+
+interface Props {
+  readonly feature: Feature;
+  readonly characterClassName?: ClassName;
+  readonly lang: string;
+  readonly text: ClassModalText["features"];
+  readonly optionGroup: OptionGroup;
+  readonly choiceIndex: number;
+  readonly character?: Character;
+  readonly onSelectionChange?: (
+    updateChoiceRequest: UpdateChoiceRequest,
+  ) => void;
+}
+
+function ClassFeatureSelect({
+  feature,
+  characterClassName = undefined,
+  lang,
+  text,
+  optionGroup,
+  choiceIndex,
+  character = undefined,
+  onSelectionChange = undefined,
+}: Props) {
+  const { getValues, control } = useFormContext<Character>();
+
+  const values = getValues().choices.classSelection;
+
+  const id = `${optionGroup?.type}.${characterClassName}.lv${optionGroup.updgrades.level}.${choiceIndex}`;
+
+  const currentValue = values.find((choice) => choice.id === id)?.value;
+
+  const selectedOption = optionGroup.options.find(
+    (option) => currentValue === option.value,
+  );
+
+  const handleSelectChange = (
+    newValue: string,
+    section: string,
+    type: string,
+  ) => {
+    if (onSelectionChange !== undefined) {
+      onSelectionChange({
+        id,
+        section,
+        type,
+        value: newValue,
+        level: feature.level,
+      });
+    }
+  };
+
+  const isDescribed = selectedOption && "descriptionEn" in selectedOption;
+  const optionDescription = isDescribed
+    ? lang === "en"
+      ? selectedOption.descriptionEn
+      : selectedOption.descriptionFr
+    : undefined;
+
+  const placeholdersValues =
+    optionGroup.type in text.placeholdersValues
+      ? optionGroup.type
+      : "defaultOption";
+
+  return (
+    <div>
+      <CustomSelect
+        control={control}
+        placeholder={text.placeholder(
+          text.placeholdersValues[
+            placeholdersValues as keyof ClassModalText["features"]["placeholdersValues"]
+          ],
+        )}
+        name={id}
+        id={id}
+        options={getAvailableOptions(
+          optionGroup,
+          character?.choices,
+          currentValue,
+          character?.proficiencies,
+        )}
+        className="mt-2.5"
+        allowEmpty
+        value={currentValue}
+        onChange={(newValue) =>
+          handleSelectChange(newValue, optionGroup.section, optionGroup.type)
+        }
+      />
+      {optionDescription && (
+        <div className="mt-3.5">
+          {optionDescription?.paragraphs.map((paragraph, index) => (
+            <Paragraph
+              key={`feat-paragraph-${lang}${index}`}
+              paragraph={paragraph}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+export default ClassFeatureSelect;

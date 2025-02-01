@@ -12,7 +12,10 @@ import {
 } from "../skills";
 import { Source } from "~dtos/enums/source";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
-import { getAbilityScoresImprovementInformations } from "./utils/utils";
+import {
+  getAbilityScoresImprovementInformations,
+  mapMetamagic,
+} from "./utils/utils";
 
 export const SORCERER_2014: CharacterClass = {
   type: ClassName.SORCERER,
@@ -227,6 +230,29 @@ export const SORCERER_2014: CharacterClass = {
     {
       name: ClassFeatureName.METAMAGIC,
       levels: [3, 10, 17],
+      options: [
+        {
+          section: "classSelection",
+          type: "metamagic",
+          isInfinite: false,
+          updgrades: { level: 3, times: 2 },
+          options: mapMetamagic(),
+        },
+        {
+          section: "classSelection",
+          type: "metamagic",
+          isInfinite: false,
+          updgrades: { level: 10, times: 1 },
+          options: mapMetamagic(),
+        },
+        {
+          section: "classSelection",
+          type: "metamagic",
+          isInfinite: false,
+          updgrades: { level: 13, times: 1 },
+          options: mapMetamagic(),
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -341,7 +367,7 @@ export const SORCERER_2014: CharacterClass = {
             ],
           },
           {
-            title: "Sor jumelé",
+            title: "Sort jumelé",
             content: [
               "Lorsque vous lancez un sort qui cible une seule créature et n'a pas de portée, vous pouvez dépenser un nombre de points de sorcellerie égal au niveau du sort pour cibler une deuxième créature à portée avec le même sort (1 point de sorcellerie si le sort est un cantrip).",
               "Pour être éligible, un sort doit être incapable de cibler plus d'une créature au niveau actuel du sort. Par exemple, le missile magique et le rayon brûlant ne sont pas éligibles, mais le rayon de givre et l'orbe chromatique le sont.",

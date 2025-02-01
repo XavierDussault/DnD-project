@@ -25,6 +25,8 @@ export const ClassModalTextFr: ClassModalText = {
       languages: "une langue",
       humanoid: "une race humanoïde",
       expertise: "une expertise",
+      metamagic: "une option de métamagie",
+      defaultOption: "une option",
     },
   },
   buttons: {

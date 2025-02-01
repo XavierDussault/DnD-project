@@ -96,6 +96,7 @@ export class MongoCharacterRepository implements CharacterRepository {
       classes: character.classes.map((classLevel) => ({
         name: ClassName[classLevel.name.toUpperCase()],
         level: classLevel.level,
+        edition: classLevel.edition,
       })),
       preferences: {
         advancementType:

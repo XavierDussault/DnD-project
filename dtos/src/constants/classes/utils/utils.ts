@@ -6,6 +6,7 @@ import { OptionGroup, Option } from "../character-class";
 import { SKILLS } from "~dtos/constants/skills";
 import { THIEVES_TOOLS } from "~dtos/enums/tools/tool";
 import { CHOOSABLE_LANGUAGES } from "~dtos/enums/languages/languages";
+import { Metamagic } from "~dtos/enums/metamagic";
 
 const getAbilityOptions: { value: string; text: string }[] = Object.values(
   Ability
@@ -111,6 +112,13 @@ export function getExpertiseChoices(className: ClassName): OptionGroup[] {
       ],
     },
   ];
+}
+
+export function mapMetamagic() {
+  return Object.values(Metamagic).map((magic) => ({
+    text: magic,
+    value: magic,
+  }));
 }
 
 export function getLanguagesChoices(): OptionGroup {

@@ -120,7 +120,10 @@ export class CharacterService {
         characterClass.type === className && characterClass.edition === edition,
     );
 
-    character.classes = [...character.classes, { name: className, level: 1 }];
+    character.classes = [
+      ...character.classes,
+      { name: className, level: 1, edition },
+    ];
     // TODO comprendre la logique de multiclass
     character.proficiencies = {
       ...character.proficiencies,
@@ -177,7 +180,7 @@ export class CharacterService {
 
     character.classes = character.classes.map((characterClass) =>
       characterClass.name === className
-        ? { name: className, level }
+        ? { name: className, level, edition: characterClass.edition }
         : characterClass,
     );
 
@@ -187,15 +190,17 @@ export class CharacterService {
   async removeCharacterClass(characterId: string, className: ClassName) {
     const character = await this.characterRepository.findById(characterId);
 
-    // TODO vérifier la version de la classe à la suppression
     const matchingClass = CLASSES.find(
-      (characterClass) => characterClass.type === className,
+      (characterClass) =>
+        characterClass.type === className &&
+        character.classes.find(
+          (classLevel) => classLevel.edition === characterClass.edition,
+        ),
     );
 
     character.classes = character.classes.filter(
       (characterClass) => characterClass.name !== className,
     );
-    character.choices = { classSelection: [], background: [], species: [] };
     character.proficiencies.armor = character.proficiencies.armor.filter(
       (armor) => !matchingClass.proficiencies.armor.includes(armor),
     );
@@ -219,6 +224,15 @@ export class CharacterService {
       (skills) =>
         !matchingClass.proficiencies.skillsOptions.types.includes(skills),
     );
+
+    character.choices.classSelection.forEach((choice) => {
+      const proficiencyKey = this.findProficiencyKey(choice.id);
+      if (proficiencyKey) {
+        this.updateProficiencies(character, proficiencyKey, choice.value);
+      }
+    });
+    character.choices = { classSelection: [], background: [], species: [] };
+
     return this.updateCharacter(character);
   }
 
@@ -337,11 +351,25 @@ export class CharacterService {
     id: string,
     newValue?: string,
   ) {
-    const choices = character.choices[section];
+    const choices: Choice[] = character.choices[section];
+    const oldValue = choices.find((choice) => choice.id === id)?.value;
     character.choices[section] = newValue
       ? choices.map((choice: Choice) =>
           choice.id === id ? { ...choice, value: newValue } : choice,
         )
-      : choices.filter((choice: Choice) => choice.id !== id);
+      : this.removeChildrenChoices(id, choices, oldValue);
+  }
+
+  private removeChildrenChoices(
+    id: string,
+    choices: Choice[],
+    oldValue?: string,
+  ) {
+    if (oldValue === 'Humanoid') {
+      return choices.filter(
+        (choice) => !choice.id.includes('humanoid') && choice.id !== id,
+      );
+    }
+    return choices.filter((choice: Choice) => choice.id !== id);
   }
 }
