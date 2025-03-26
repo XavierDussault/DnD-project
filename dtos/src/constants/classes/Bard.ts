@@ -38,7 +38,7 @@ export const BARD_2014: CharacterClass = {
     ],
     tools: {
       types: ALL_TOOLS.filter(
-        (tool) => tool.category === ToolCategory.INSTRUMENTS
+        (tool) => tool.category === ToolCategory.INSTRUMENTS,
       ),
       maxOptions: 3,
     },

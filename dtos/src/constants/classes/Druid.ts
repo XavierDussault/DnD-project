@@ -30,7 +30,7 @@ export const DRUID_2014: CharacterClass = {
   primaryAbility: Ability.WISDOM,
   proficiencies: {
     saves: [Ability.INTELLIGENCE, Ability.WISDOM],
-    armor: [ArmorType.LIGHT, ArmorType.MEDIUM, ArmorType.SHIELDS], // remove metal armor/shields???
+    armor: [ArmorType.LIGHT, ArmorType.MEDIUM, ArmorType.SHIELDS],
     weapons: [
       WeaponGroup.CLUB,
       WeaponGroup.DAGGER,

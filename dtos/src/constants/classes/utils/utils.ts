@@ -9,7 +9,7 @@ import { CHOOSABLE_LANGUAGES } from "~dtos/enums/languages/languages";
 import { Metamagic } from "~dtos/enums/metamagic";
 
 const getAbilityOptions: { value: string; text: string }[] = Object.values(
-  Ability
+  Ability,
 ).map((ability) => ({ value: ability, text: ability }));
 
 export function getAbilityScoresImprovementInformations() {
@@ -46,7 +46,7 @@ export function getAbilityScoresImprovementInformations() {
 }
 export function getFightingStyleInformations(className: ClassName) {
   const availbleStyles = ALL_FIGHTING_STYLES.filter((style) =>
-    style.classes.includes(className)
+    style.classes.includes(className),
   );
   const availableOptions = availbleStyles.map((style) => ({
     value: style.name,

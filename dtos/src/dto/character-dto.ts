@@ -39,6 +39,7 @@ export interface PreferenceOptions {
 export interface ClassLevel {
   name: ClassName;
   level: number;
+  edition: number;
 }
 
 export interface HealthPoints {

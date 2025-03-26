@@ -35,7 +35,9 @@ export const MONK_2014: CharacterClass = {
     weapons: [WeaponCategory.SIMPLE, WeaponGroup.SHORTSWORD],
     tools: {
       types: ALL_TOOLS.filter((tool) =>
-        [ToolCategory.INSTRUMENTS, ToolCategory.ARTISAN].includes(tool.category)
+        [ToolCategory.INSTRUMENTS, ToolCategory.ARTISAN].includes(
+          tool.category,
+        ),
       ),
       maxOptions: 1,
     },

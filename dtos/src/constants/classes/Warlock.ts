@@ -201,7 +201,7 @@ export const WARLOCK_2014: CharacterClass = {
             text: boon,
             value: boon,
           })),
-          updgrades: { level: 0, times: 2 },
+          updgrades: { level: 0, times: 1 },
         },
       ],
       descriptionEn: {
@@ -260,7 +260,7 @@ export const WARLOCK_2014: CharacterClass = {
             ],
           },
           {
-            title: "Pacte du tome",
+            title: "Pacte du grimoire",
             content: [
               "Votre patron vous donne un grimoire appelé Livre des Ombres. Lorsque vous obtenez cette fonctionnalité, choisissez trois sorts mineurs dans la liste de sorts de n'importe quelle classe (les trois ne doivent pas nécessairement provenir de la même liste). Tant que le livre est sur vous, vous pouvez lancez ces sorts mineurs à volonté. Ils ne comptent pas dans votre nombre de sorts mineurs connus. S'ils n'apparaissent pas dans la liste des sorts de démoniste, ce sont néanmoins des sorts de démoniste pour vous.",
               "Si vous perdez votre Livre des Ombres, vous pouvez effectuer une cérémonie d'une heure pour recevoir un remplaçant de votre mécène. Cette cérémonie peut être effectuée pendant un repos court ou long, et elle détruit le livre précédent. Le livre se transforme en cendres lorsque vous mourez.",
