@@ -1,30 +1,25 @@
+import i18next from "i18next";
 import AbilityText from "@/locales/interfaces/Character/AbilityText";
 import ArmorText from "@/locales/interfaces/Character/ArmorText";
 import CharacterClassText from "@/locales/interfaces/Character/CharacterClassText";
-import EnemyTypeText from "@/locales/interfaces/Enemy/EnemyTypeText";
-import LanguageText from "@/locales/interfaces/Character/LanguageText";
 import SkillsText from "@/locales/interfaces/Character/SkillsText";
-import TerrainText from "@/locales/interfaces/Character/TerrainText";
 import ToolsText from "@/locales/interfaces/Character/ToolsText";
 import WeaponsText from "@/locales/interfaces/Character/WeaponsText";
 import BuilderClassNameText from "@/locales/interfaces/CharacterBuilder/ClassName/BuilderClassNameText";
 import { getAverageHitDieValue } from "@/pages/dashboard/Characters/utils/utils";
-import i18next from "i18next";
 import {
   CharacterClass,
   OptionGroup,
   ClassFeature,
   Feature,
-  Option,
 } from "~dtos/constants/classes/character-class";
 import { ALL_FIGHTING_STYLES } from "~dtos/constants/fighting-style";
 import { Skill, SKILLS } from "~dtos/constants/skills";
 import { xpTable } from "~dtos/constants/xp-table";
-import { Choices, Proficiencies } from "~dtos/dto/character-dto";
+import { Character, Choices, Proficiencies } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
-import { FightingStyleName } from "~dtos/enums/fighting-style-name";
 import { LanguageName } from "~dtos/enums/languages/language-name";
 import { CHOOSABLE_LANGUAGES } from "~dtos/enums/languages/languages";
 import { SourceCategory } from "~dtos/enums/source-category";
@@ -34,9 +29,13 @@ import {
   WeaponGroup,
 } from "~dtos/enums/weapons/weapon-classification";
 import { HumanoidRace } from "~dtos/enums/enemies/humanoid-race";
-import HumanoidRaceText from "@/locales/interfaces/Enemy/HumanoidRaceText";
-import MetamagicText from "@/locales/interfaces/Character/MetamagicText";
-import PactBoonText from "@/locales/interfaces/Character/PactBoonText";
+import { ClassName } from "~dtos/enums/class-name";
+import {
+  ELDRITCH_INVOCATIONS,
+  EldritchInvocation,
+} from "~dtos/enums/eldritch-invocation/eldritch-invocation";
+import { PactBoon } from "~dtos/enums/pact-boon";
+import { FightingStyleName } from "~dtos/enums/fighting-style-name";
 
 function getSelectedChoices(selectedOptions?: Choices) {
   return new Set(
@@ -51,22 +50,16 @@ function getSelectedChoices(selectedOptions?: Choices) {
 }
 
 export function getCurrentLevel(currentXp: number) {
-  let level = 20;
-
-  for (let i = 0; i < xpTable.length; i += 1) {
-    const requiredXP = xpTable[i];
-    if (requiredXP && currentXp >= requiredXP) {
-      level = i + 1;
-    }
-  }
-  return level;
+  return xpTable.reduce(
+    (level, requiredXP, i) => (currentXp >= requiredXP ? i + 1 : level),
+    20,
+  );
 }
 
 export function getLevelProgression(currentXp: number) {
   const level = getCurrentLevel(currentXp);
-
-  const previousLevelXp = xpTable[level - 1];
-  const currentLevelXp = xpTable[level];
+  const previousLevelXp = xpTable[level - 1] ?? 0;
+  const currentLevelXp = xpTable[level] ?? 0;
 
   const progression =
     previousLevelXp && currentLevelXp
@@ -86,17 +79,6 @@ export function getLevelProgression(currentXp: number) {
 }
 
 function translateOptionText(type: string, option: string) {
-  if (type === "abilityScores") {
-    const text: AbilityText = i18next.t(
-      "characterBuilder:className.proficiencies.ability",
-      {
-        returnObjects: true,
-      },
-    );
-
-    return text[option as keyof AbilityText];
-  }
-
   if (type === "fightingStyle") {
     const matchingStyle = ALL_FIGHTING_STYLES.find(
       (style) => style.name === (option as FightingStyleName),
@@ -108,83 +90,10 @@ function translateOptionText(type: string, option: string) {
     }
   }
 
-  if (type === "favoredTerrain") {
-    const text: TerrainText = i18next.t("characterBuilder:className.terrains", {
-      returnObjects: true,
-    });
-    return text[option as keyof TerrainText];
-  }
-
-  if (type === "favoredEnemy") {
-    const text: EnemyTypeText = i18next.t(
-      "characterBuilder:className.favoredEnemy",
-      {
-        returnObjects: true,
-      },
-    );
-    return text[option as keyof EnemyTypeText];
-  }
-
-  if (type === "languages") {
-    const text: LanguageText = i18next.t(
-      "characterBuilder:className.languages",
-      {
-        returnObjects: true,
-      },
-    );
-    return text[option as keyof LanguageText];
-  }
-
-  if (type === "humanoid") {
-    const text: HumanoidRaceText = i18next.t(
-      "characterBuilder:className.humanoid",
-      {
-        returnObjects: true,
-      },
-    );
-    return text[option as keyof HumanoidRaceText];
-  }
-
-  if (type === "metamagic") {
-    const text: MetamagicText = i18next.t(
-      "characterBuilder:className.metamagic",
-      {
-        returnObjects: true,
-      },
-    );
-    return text[option as keyof MetamagicText];
-  }
-
-  if (type === "pactBoon") {
-    const text: PactBoonText = i18next.t(
-      "characterBuilder:className.pactBoon",
-      {
-        returnObjects: true,
-      },
-    );
-    return text[option as keyof PactBoonText];
-  }
-
-  if (type === "expertise" || type === "skills") {
-    const skillText: SkillsText = i18next.t(
-      "characterBuilder:className.proficiencies.skills",
-      {
-        returnObjects: true,
-      },
-    );
-    const toolText: ToolsText = i18next.t(
-      "characterBuilder:className.proficiencies.tools",
-      {
-        returnObjects: true,
-      },
-    );
-    const skillTranslation = skillText[option as keyof SkillsText];
-    const toolTranslation = toolText[option as keyof ToolsText];
-
-    return skillTranslation ?? toolTranslation;
-  }
-
-  return option;
+  const text: unknown = i18next.t(`characterBuilder:className.${type}`, {
+    returnObjects: true,
+  });
+  return (text[option] as string) ?? option;
 }
 
 export function mapAndSortClassFeatures(
@@ -233,7 +142,7 @@ export function buildHpFeature(
   const { hitDie } = characterClass;
   const averageRoll = Math.ceil(getAverageHitDieValue(hitDie));
 
-  const feature: Feature = {
+  return {
     name: ClassFeatureName.HIT_POINTS,
     level: 1,
     descriptionEn: {
@@ -253,14 +162,12 @@ export function buildHpFeature(
           content: [
             `<strong>Dés de vie:</strong> 1d${hitDie} par niveau de ${className}`,
             `<strong>Points de vie au niveau 1:</strong> ${hitDie} + votre modificateur de Constitution`,
-            `<strong>Points de vie à plus hauts niveaux:</strong> 1d${hitDie} (ou ${averageRoll}) + votre modificateur de Constitution par niveau  de ${className} après le niveau 1`,
+            `<strong>Points de vie à plus hauts niveaux:</strong> 1d${hitDie} (ou ${averageRoll}) + votre modificateur de Constitution par niveau de ${className} après le niveau 1`,
           ],
         },
       ],
     },
   };
-
-  return feature;
 }
 
 function allSameCategory(tools: Tool[]): boolean {
@@ -508,19 +415,19 @@ export function buildProficiencyFeature(
 }
 
 export function getAvailableOptions(
-  optionGroup?: OptionGroup,
+  optionGroup: OptionGroup,
   selectedOptions?: Choices,
   currentValue = "",
   proficiencies?: Proficiencies,
 ) {
-  if (optionGroup?.isInfinite) {
+  if (optionGroup.isInfinite) {
     return optionGroup.options;
   }
   // TODO ajouter une condition sur AbilityScoreImprovement
 
   const allSelectedValues = getSelectedChoices(selectedOptions);
 
-  if (optionGroup?.type === "expertise") {
+  if (optionGroup.type === "expertise") {
     const skillOptions = optionGroup.options.filter(
       (option) =>
         proficiencies?.skills.find((skill) => skill.name === option.value) ??
@@ -530,78 +437,119 @@ export function getAvailableOptions(
     const thievesToolOption = optionGroup.options.find(
       (option) => option.value === THIEVES_TOOLS.name,
     );
-    if (thievesToolOption) {
-      return [
-        ...skillOptions,
-        ...(allSelectedValues.has(THIEVES_TOOLS.name)
-          ? []
-          : [thievesToolOption]),
-      ];
-    }
-    return skillOptions;
+
+    return thievesToolOption && !allSelectedValues.has(THIEVES_TOOLS.name)
+      ? [...skillOptions, thievesToolOption]
+      : skillOptions;
   }
 
-  if (optionGroup?.type === "languages") {
-    const availableOptions = optionGroup?.options.filter(
+  if (optionGroup.type === "languages") {
+    const availableOptions = optionGroup.options.filter(
       (option) =>
         !allSelectedValues.has(option.value) || option.value === currentValue,
     );
 
-    return Object.values(SourceCategory).map((source) => {
-      const sectionOptions: Option[] = [];
-      availableOptions.forEach((option) => {
-        const matchingLanguage = CHOOSABLE_LANGUAGES.find(
-          (language) => language.name === (option.value as LanguageName),
-        );
-        if (matchingLanguage && source === matchingLanguage.source) {
-          sectionOptions.push(option);
-        }
-      });
-      return { section: source, options: sectionOptions };
-    });
+    return Object.values(SourceCategory).map((source) => ({
+      section: source,
+      options: availableOptions.filter((option) =>
+        CHOOSABLE_LANGUAGES.some(
+          (language) =>
+            language.name === (option.value as LanguageName) &&
+            source === language.source,
+        ),
+      ),
+    }));
   }
 
-  return (
-    optionGroup?.options.filter(
-      (option) =>
-        !allSelectedValues.has(option.value) || option.value === currentValue,
-    ) ?? []
+  return optionGroup.options.filter(
+    (option) =>
+      !allSelectedValues.has(option.value) || option.value === currentValue,
   );
+}
+
+function filterInvocations(
+  invocation: EldritchInvocation,
+  warlockLevel: number,
+  pactBoon?: PactBoon,
+) {
+  const prereqs = invocation.prerequisities;
+
+  if (!prereqs) {
+    return true;
+  }
+
+  const levelValid =
+    prereqs.level === undefined || prereqs.level <= warlockLevel;
+  const pactValid =
+    prereqs.pact === undefined || (pactBoon && prereqs.pact === pactBoon);
+
+  return levelValid && pactValid;
 }
 
 export function recalculateOptions(
   featureName: ClassFeatureName,
   options?: OptionGroup[],
-  selectedChoices?: Choices,
+  character?: Character,
 ) {
-  const allSelectedValues = getSelectedChoices(selectedChoices);
-  const humanoidChoice = selectedChoices?.classSelection.find(
-    (choice) => choice.value === "Humanoid",
-  );
+  if (featureName === ClassFeatureName.FAVORED_ENEMY) {
+    const allSelectedValues = getSelectedChoices(character?.choices);
+    const humanoidChoice = character?.choices?.classSelection.find(
+      (choice) => choice.value === "Humanoid",
+    );
 
-  if (
-    options &&
-    allSelectedValues.has("Humanoid") &&
-    featureName === ClassFeatureName.FAVORED_ENEMY &&
-    options[0]?.updgrades.level === humanoidChoice?.level
-  ) {
-    return [
-      ...options,
-      {
-        isInfinite: false,
-        section: "classSelection",
-        type: "humanoid",
-        options: Object.values(HumanoidRace).map((race) => ({
-          text: translateOptionText("humanoid", race),
-          value: race,
-        })),
-        updgrades: {
-          level: humanoidChoice?.level ?? 0,
-          times: 2,
+    if (
+      options &&
+      allSelectedValues.has("Humanoid") &&
+      options[0]?.updgrades.level === humanoidChoice?.level
+    ) {
+      return [
+        ...options,
+        {
+          isInfinite: false,
+          section: "classSelection",
+          type: "humanoid",
+          options: Object.values(HumanoidRace).map((race) => ({
+            text: translateOptionText("humanoid", race),
+            value: race,
+          })),
+          updgrades: {
+            level: humanoidChoice?.level ?? 0,
+            times: 2,
+          },
         },
-      },
-    ] satisfies OptionGroup[];
+      ] satisfies OptionGroup[];
+    }
   }
 
+  if (featureName === ClassFeatureName.ELDRITCH_INVOCATIONS) {
+    const warlockClass = character?.classes.find(
+      (chosenClass) => chosenClass.name === ClassName.WARLOCK,
+    );
+    const pactBoonChoice: PactBoon | undefined =
+      character?.choices?.classSelection.find((choice) =>
+        choice.id.includes("pactBoon"),
+      )?.value as PactBoon;
+    if (warlockClass) {
+      return [
+        {
+          isInfinite: false,
+          section: "classSelection",
+          type: "eldritchInvocation",
+          options: ELDRITCH_INVOCATIONS.filter((invocation) =>
+            filterInvocations(invocation, warlockClass.level, pactBoonChoice),
+          ).map((invocation) => ({
+            text: translateOptionText("eldritchInvocation", invocation.name),
+            value: invocation.name,
+            descriptionEn: invocation.descriptionEn,
+            descriptionFr: invocation.descriptionFr,
+          })),
+          updgrades: {
+            level: 2,
+            times: 2,
+          },
+        },
+      ] satisfies OptionGroup[];
+    }
+  }
   return options;
 }
