@@ -15,6 +15,7 @@ import LanguageText from "../../Character/LanguageText";
 import HumanoidRaceText from "../../Enemy/HumanoidRaceText";
 import MetamagicText from "../../Character/MetamagicText";
 import PactBoonText from "../../Character/PactBoonText";
+import { EldritchInvocationText } from "../../Character/EldritchInvocationText";
 
 export default interface BuilderClassNameText {
   title: string;
@@ -48,5 +49,6 @@ export default interface BuilderClassNameText {
   humanoid: HumanoidRaceText;
   metamagic: MetamagicText;
   pactBoon: PactBoonText;
+  eldritchInvocation: EldritchInvocationText;
   explanations: ExplanationSectionText[];
 }

@@ -67,22 +67,19 @@ function ClassFeature({
             >
               {Array(optionGroup.updgrades.times)
                 .fill(null)
-                .map(
-                  (_, i) =>
-                    optionGroup.updgrades.level === feature.level && (
-                      <ClassFeatureSelect
-                        key={`${optionGroup.section}-${optionGroup.type}.lv${optionGroup.updgrades.level}[${i}]`}
-                        feature={feature}
-                        lang={lang}
-                        optionGroup={optionGroup}
-                        choiceIndex={i}
-                        text={text}
-                        character={character}
-                        characterClassName={characterClassName}
-                        onSelectionChange={(value) => handleSelectChange(value)}
-                      />
-                    ),
-                )}
+                .map((_, i) => (
+                  <ClassFeatureSelect
+                    key={`${optionGroup.section}-${optionGroup.type}.lv${optionGroup.updgrades.level}[${i}]`}
+                    feature={feature}
+                    lang={lang}
+                    optionGroup={optionGroup}
+                    choiceIndex={i}
+                    text={text}
+                    character={character}
+                    characterClassName={characterClassName}
+                    onSelectionChange={(value) => handleSelectChange(value)}
+                  />
+                ))}
             </div>
           ))}
         </div>

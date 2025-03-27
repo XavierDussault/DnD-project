@@ -54,7 +54,7 @@ function ClassFeatureSelect({
         section,
         type,
         value: newValue,
-        level: feature.level,
+        level: optionGroup.updgrades.level,
       });
     }
   };

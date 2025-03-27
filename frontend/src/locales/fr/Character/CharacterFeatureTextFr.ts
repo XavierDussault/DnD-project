@@ -105,10 +105,10 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
 
   // Warlock Features
   [ClassFeatureName.PACT_MAGIC]: "Pact magique",
-  [ClassFeatureName.ELDRITCH_INVOCATIONS]: "Invocation d'Eldritch",
+  [ClassFeatureName.ELDRITCH_INVOCATIONS]: "Invocations occultes",
   [ClassFeatureName.PACT_BOON]: "Don du pacte",
   [ClassFeatureName.MYSTIC_ARCANUM]: "Arcane mystique",
-  [ClassFeatureName.ELDRITCH_MASTER]: "Maître d'Eldritch",
+  [ClassFeatureName.ELDRITCH_MASTER]: "Maître occulte",
 
   // Wizard Features
   [ClassFeatureName.ARCANE_RECOVERY]: "Récupération d'arcanes",

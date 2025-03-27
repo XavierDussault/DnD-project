@@ -487,51 +487,53 @@ function filterInvocations(
 }
 
 export function recalculateOptions(
+  character: Character,
   featureName: ClassFeatureName,
   options?: OptionGroup[],
-  character?: Character,
 ) {
-  if (featureName === ClassFeatureName.FAVORED_ENEMY) {
-    const allSelectedValues = getSelectedChoices(character?.choices);
-    const humanoidChoice = character?.choices?.classSelection.find(
-      (choice) => choice.value === "Humanoid",
-    );
+  switch (featureName) {
+    case ClassFeatureName.FAVORED_ENEMY: {
+      const allSelectedValues = getSelectedChoices(character.choices);
+      const humanoidChoice = character.choices?.classSelection.find(
+        (choice) => choice.value === "Humanoid",
+      );
 
-    if (
-      options &&
-      allSelectedValues.has("Humanoid") &&
-      options[0]?.updgrades.level === humanoidChoice?.level
-    ) {
-      return [
-        ...options,
-        {
-          isInfinite: false,
-          section: "classSelection",
-          type: "humanoid",
-          options: Object.values(HumanoidRace).map((race) => ({
-            text: translateOptionText("humanoid", race),
-            value: race,
-          })),
-          updgrades: {
-            level: humanoidChoice?.level ?? 0,
-            times: 2,
+      if (
+        options &&
+        allSelectedValues.has("Humanoid") &&
+        options[0]?.updgrades.level === humanoidChoice?.level
+      ) {
+        return [
+          ...options,
+          {
+            isInfinite: false,
+            section: "classSelection",
+            type: "humanoid",
+            options: Object.values(HumanoidRace).map((race) => ({
+              text: translateOptionText("humanoid", race),
+              value: race,
+            })),
+            updgrades: {
+              level: humanoidChoice?.level ?? 0,
+              times: 2,
+            },
           },
-        },
-      ] satisfies OptionGroup[];
+        ];
+      }
+      break;
     }
-  }
 
-  if (featureName === ClassFeatureName.ELDRITCH_INVOCATIONS) {
-    const warlockClass = character?.classes.find(
-      (chosenClass) => chosenClass.name === ClassName.WARLOCK,
-    );
-    const pactBoonChoice: PactBoon | undefined =
-      character?.choices?.classSelection.find((choice) =>
-        choice.id.includes("pactBoon"),
-      )?.value as PactBoon;
-    if (warlockClass) {
-      return [
-        {
+    case ClassFeatureName.ELDRITCH_INVOCATIONS: {
+      const warlockClass = character.classes.find(
+        (chosenClass) => chosenClass.name === ClassName.WARLOCK,
+      );
+      const pactBoonChoice: PactBoon | undefined =
+        character.choices?.classSelection.find((choice) =>
+          choice.id.includes("pactBoon"),
+        )?.value as PactBoon;
+
+      if (warlockClass) {
+        const baseChoices = (level: number, times: number) => ({
           isInfinite: false,
           section: "classSelection",
           type: "eldritchInvocation",
@@ -543,13 +545,19 @@ export function recalculateOptions(
             descriptionEn: invocation.descriptionEn,
             descriptionFr: invocation.descriptionFr,
           })),
-          updgrades: {
-            level: 2,
-            times: 2,
-          },
-        },
-      ] satisfies OptionGroup[];
+          updgrades: { level, times },
+        });
+        return [
+          baseChoices(2, 2),
+          ...[5, 7, 9, 12, 15, 18]
+            .filter((level) => level <= warlockClass.level)
+            .map((level) => baseChoices(level, 1)),
+        ];
+      }
+      break;
     }
+    default:
+      break;
   }
   return options;
 }

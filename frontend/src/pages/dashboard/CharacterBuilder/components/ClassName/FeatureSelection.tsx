@@ -239,9 +239,9 @@ function FeatureSelection({ characterId = "" }: Props) {
                           )}
                           {unlockedFeatures?.map((feature: Feature) => {
                             const recalculatedOptions = recalculateOptions(
+                              character,
                               feature.name,
                               feature.options,
-                              character.choices,
                             );
                             return (
                               <ClassFeature
