@@ -38,8 +38,8 @@ function ManageHpModal({
 
   const [characterValues, setCharacterValues] = useState(character);
 
-  function onValueChanged(characterValues: Character) {
-    setCharacterValues(characterValues);
+  function onValueChanged(newCharacterValues: Character) {
+    setCharacterValues(newCharacterValues);
   }
 
   return (

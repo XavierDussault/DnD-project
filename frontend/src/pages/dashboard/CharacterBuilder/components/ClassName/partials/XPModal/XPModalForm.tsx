@@ -88,7 +88,7 @@ function XPModalForm({ text, currentXp, setNewXpTotal }: Props) {
             min={0}
             onChange={(e) => {
               const { value } = e.currentTarget;
-              const numericValue = parseInt(value);
+              const numericValue = value ? parseInt(value, 10) : 0;
               setValue("setLevel", "--");
               setValue("setXP", "");
               setValue("changeXp", value);
