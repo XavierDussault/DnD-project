@@ -172,15 +172,32 @@ export class CharacterService {
   async updateCharacterClassLevel(
     characterId: string,
     className: ClassName,
-    level: number,
+    newLevel: number,
   ) {
     const character = await this.characterRepository.findById(characterId);
 
-    // TODO retirer les choix / proficiencies associées si le niveau est plus petit que l'ancien
+    const matchingClass = character.classes.find(
+      (characterClass) => characterClass.name === className,
+    );
+
+    if (newLevel < matchingClass.level) {
+      character.choices.classSelection.forEach((choice) => {
+        if (newLevel < choice.level) {
+          const proficiencyKey = this.findProficiencyKey(choice.id);
+          if (proficiencyKey) {
+            this.updateProficiencies(character, proficiencyKey, choice.value);
+          }
+        }
+      });
+      character.choices.classSelection =
+        character.choices.classSelection.filter(
+          (choice) => choice.level <= newLevel,
+        );
+    }
 
     character.classes = character.classes.map((characterClass) =>
       characterClass.name === className
-        ? { name: className, level, edition: characterClass.edition }
+        ? { name: className, level: newLevel, edition: characterClass.edition }
         : characterClass,
     );
 
