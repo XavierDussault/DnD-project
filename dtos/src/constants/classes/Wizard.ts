@@ -13,6 +13,7 @@ import {
 } from "../skills";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { getAbilityScoresImprovementInformations } from "./utils/utils";
+import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
 
 export const WIZARD_2014: CharacterClass = {
   type: ClassName.WIZARD,
@@ -43,6 +44,19 @@ export const WIZARD_2014: CharacterClass = {
   multiclassRequirements: Ability.INTELLIGENCE,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  table: {
+    columns: [
+      {
+        key: "cantrips",
+        title: {
+          fr: "Tours de magie",
+          en: "Cantrips Known",
+        },
+        values: [3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5],
+      },
+    ],
+    spellsSlotsColumns: FULLCASTER_SPELL_SLOTS,
+  },
   features: [
     {
       name: ClassFeatureName.SPELLCASTING,

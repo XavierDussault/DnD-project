@@ -63,6 +63,22 @@ export interface Feature extends DescriptionText {
   options?: OptionGroup[];
 }
 
+export interface ClassTableColumn {
+  key: string;
+  title: { fr: string; en: string };
+  values: (string | number)[];
+}
+
+export interface SpellsSlotColumn {
+  level: number;
+  values: number[];
+}
+
+export interface ClassTable {
+  columns?: ClassTableColumn[];
+  spellsSlotsColumns?: SpellsSlotColumn[];
+}
+
 export interface CharacterClass extends Class {
   type: ClassName;
   descriptionEn: string;
@@ -80,7 +96,7 @@ export interface CharacterClass extends Class {
   // startingEquipement:???
   /* subclasses:SubClass[]*/
   multiclassRequirements: Ability | Ability[] | { or: Ability[] };
-  //   Voir pour ajouté le nombre de rages/rage damage + spells slots, etc...
+  table?: ClassTable;
 }
 
 export const CLASSES = [

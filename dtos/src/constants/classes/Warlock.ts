@@ -48,6 +48,53 @@ export const WARLOCK_2014: CharacterClass = {
   multiclassRequirements: Ability.CHARISMA,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  table: {
+    columns: [
+      {
+        key: "cantrips",
+        title: {
+          fr: "Tours de magie",
+          en: "Cantrips Known",
+        },
+        values: [2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
+      },
+      {
+        key: "spells",
+        title: {
+          fr: "Sorts appris",
+          en: "Spells Known",
+        },
+        values: [
+          2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15,
+          15,
+        ],
+      },
+      {
+        key: "spellsSlots",
+        title: {
+          fr: "Emplacement de sorts",
+          en: "Spell Slots",
+        },
+        values: [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4],
+      },
+      {
+        key: "slotLevel",
+        title: {
+          fr: "Niveu d'emplacement",
+          en: "Slot Level",
+        },
+        values: [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5],
+      },
+      {
+        key: "invocations",
+        title: {
+          fr: "Invocations apprises",
+          en: "Invocations Known",
+        },
+        values: [0, 2, 2, 2, 3, 3, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8],
+      },
+    ],
+  },
   features: [
     {
       name: ClassFeatureName.SUBCLASS,

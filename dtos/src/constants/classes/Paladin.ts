@@ -17,6 +17,7 @@ import {
   getAbilityScoresImprovementInformations,
   getFightingStyleInformations,
 } from "./utils/utils";
+import { HALFCASTER_SPELL_SLOTS } from "./spellSlots";
 
 export const PALADIN_2014: CharacterClass = {
   type: ClassName.PALADIN,
@@ -44,6 +45,7 @@ export const PALADIN_2014: CharacterClass = {
   multiclassRequirements: [Ability.STRENGTH, Ability.CHARISMA],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  table: { spellsSlotsColumns: HALFCASTER_SPELL_SLOTS },
   features: [
     {
       name: ClassFeatureName.DIVINE_SENSE,

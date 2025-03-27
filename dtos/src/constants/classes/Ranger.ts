@@ -22,6 +22,7 @@ import {
 } from "./utils/utils";
 import { Terrain } from "~dtos/enums/terrains";
 import { ENEMY_CATEGORIES } from "../../enums/enemies/enemy-category";
+import { HALFCASTER_SPELL_SLOTS } from "./spellSlots";
 
 export const RANGER_2014: CharacterClass = {
   type: ClassName.RANGER,
@@ -55,6 +56,22 @@ export const RANGER_2014: CharacterClass = {
   multiclassRequirements: [Ability.DEXTERITY, Ability.WISDOM],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  table: {
+    columns: [
+      {
+        key: "spells",
+        title: {
+          fr: "Sorts appris",
+          en: "Spells Known",
+        },
+        values: [
+          0, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11,
+        ],
+      },
+    ],
+    spellsSlotsColumns: HALFCASTER_SPELL_SLOTS,
+  },
+
   features: [
     {
       name: ClassFeatureName.FAVORED_ENEMY,

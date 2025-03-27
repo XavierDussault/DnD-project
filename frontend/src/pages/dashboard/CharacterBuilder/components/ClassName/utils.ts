@@ -90,9 +90,12 @@ function translateOptionText(type: string, option: string) {
     }
   }
 
-  const text: unknown = i18next.t(`characterBuilder:className.${type}`, {
-    returnObjects: true,
-  });
+  const text: Record<string, string> = i18next.t(
+    `characterBuilder:className.${type}`,
+    {
+      returnObjects: true,
+    },
+  );
   return (text[option] as string) ?? option;
 }
 

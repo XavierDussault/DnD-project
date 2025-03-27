@@ -15,6 +15,7 @@ import {
   getAbilityScoresImprovementInformations,
   getExpertiseChoices,
 } from "./utils/utils";
+import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
 
 export const BARD_2014: CharacterClass = {
   type: ClassName.BARD,
@@ -47,9 +48,35 @@ export const BARD_2014: CharacterClass = {
       maxOptions: 3,
     },
   },
-  multiclassRequirements: Ability.CHARISMA,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  multiclassRequirements: Ability.CHARISMA,
+  table: {
+    columns: [
+      {
+        key: "cantrips",
+        title: {
+          fr: "Tours de magie",
+          en: "Cantrips Known",
+        },
+        values: [
+          2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
+        ],
+      },
+      {
+        key: "spells",
+        title: {
+          fr: "Sorts appris",
+          en: "Spells Known",
+        },
+        values: [
+          4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 15, 16, 18, 19, 19, 20, 22, 22,
+          22,
+        ],
+      },
+    ],
+    spellsSlotsColumns: FULLCASTER_SPELL_SLOTS,
+  },
   features: [
     {
       name: ClassFeatureName.SPELLCASTING,

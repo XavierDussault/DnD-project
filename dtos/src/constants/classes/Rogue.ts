@@ -68,6 +68,36 @@ export const ROGUE_2014: CharacterClass = {
   multiclassRequirements: Ability.DEXTERITY,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  table: {
+    columns: [
+      {
+        key: "sneakAttack",
+        title: { en: "Sneak Attack", fr: "Attaque surprise" },
+        values: [
+          "1d6",
+          "1d6",
+          "2d6",
+          "2d6",
+          "3d6",
+          "3d6",
+          "4d6",
+          "4d6",
+          "5d6",
+          "5d6",
+          "6d6",
+          "6d6",
+          "7d6",
+          "7d6",
+          "8d6",
+          "8d6",
+          "9d6",
+          "9d6",
+          "10d6",
+          "10d6",
+        ],
+      },
+    ],
+  },
   features: [
     {
       name: ClassFeatureName.EXPERTISE,

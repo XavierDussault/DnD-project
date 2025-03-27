@@ -43,6 +43,41 @@ export const BARBARIAN_2014: CharacterClass = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   multiclassRequirements: Ability.STRENGTH,
+  table: {
+    columns: [
+      {
+        key: "rages",
+        title: { fr: "Rages", en: "Rages" },
+        values: [2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6],
+      },
+      {
+        key: "rageDamage",
+        title: { fr: "Dégâts de rage", en: "Rage Damage" },
+        values: [
+          "+2",
+          "+2",
+          "+2",
+          "+2",
+          "+3",
+          "+3",
+          "+3",
+          "+3",
+          "+4",
+          "+4",
+          "+4",
+          "+4",
+          "+4",
+          "+4",
+          "+4",
+          "+4",
+          "+4",
+          "+4",
+          "+4",
+          "+4",
+        ],
+      },
+    ],
+  },
   features: [
     {
       name: ClassFeatureName.RAGE,

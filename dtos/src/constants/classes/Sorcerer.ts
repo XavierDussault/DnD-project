@@ -16,6 +16,7 @@ import {
   getAbilityScoresImprovementInformations,
   mapMetamagic,
 } from "./utils/utils";
+import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
 
 export const SORCERER_2014: CharacterClass = {
   type: ClassName.SORCERER,
@@ -46,6 +47,40 @@ export const SORCERER_2014: CharacterClass = {
   multiclassRequirements: Ability.STRENGTH,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  table: {
+    columns: [
+      {
+        key: "sorceryPoints",
+        title: {
+          fr: "Points de sorcellerie",
+          en: "Sorcery Points",
+        },
+        values: [
+          0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+        ],
+      },
+      {
+        key: "cantrips",
+        title: {
+          fr: "Tours de magie",
+          en: "Cantrips Known",
+        },
+        values: [4, 4, 4, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6],
+      },
+      {
+        key: "spells",
+        title: {
+          fr: "Sorts appris",
+          en: "Spells Known",
+        },
+        values: [
+          2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 12, 13, 13, 14, 14, 15, 15, 15,
+          15,
+        ],
+      },
+    ],
+    spellsSlotsColumns: FULLCASTER_SPELL_SLOTS,
+  },
   features: [
     {
       name: ClassFeatureName.SPELLCASTING,

@@ -30,6 +30,7 @@ import ConfirmDeleteModal from "@/components/Modal/ConfirmDeleteModal";
 import ConfirmDeleteModalText from "@/locales/interfaces/Modals/ConfirmDeleteModalText";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
 import { Feature } from "~dtos/constants/classes/character-class";
+import ClassTableComponent from "./ClassTableComponent";
 
 interface Props {
   readonly characterId?: string;
@@ -192,6 +193,13 @@ function FeatureSelection({ characterId = "" }: Props) {
                 characterClass && setSelectedClassName(characterClass?.type);
               }}
             />
+            {characterClass?.table && (
+              <ClassTableComponent
+                classTable={characterClass?.table}
+                lang={i18n.language}
+              />
+            )}
+
             <div>
               <div className=" mb-[15px]">
                 <Tab.Group>
