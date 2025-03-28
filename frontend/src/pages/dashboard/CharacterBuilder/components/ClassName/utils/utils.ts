@@ -41,7 +41,6 @@ import { FightingStyleName } from "~dtos/enums/fighting-style-name";
 import {
   filterHigherLevels,
   findMaxSpellLevel,
-  orderSpellsByName,
 } from "../../../../../../../../dtos/src/utils/spellsUtils";
 import { ALL_SPELLS } from "~dtos/constants/spells/spell";
 
@@ -584,7 +583,7 @@ export function recalculateOptions(
             bardClass?.level ?? 1,
           );
 
-          const filteredSpells = orderSpellsByName().filter((spell) =>
+          const filteredSpells = ALL_SPELLS.filter((spell) =>
             filterHigherLevels(spell, maxSpellLevelAvailable),
           );
           return options

@@ -24,8 +24,14 @@ export function findMaxSpellLevel(
   );
 }
 
-export const orderSpellsByName = () =>
-  ALL_SPELLS.sort((a, b) => (b.name > a.name ? -1 : 1));
+export const orderSpellsByName = (spells: Spell[]) =>
+  spells.sort((a, b) => (b.name > a.name ? -1 : 1));
 
 export const filterHigherLevels = (spell: Spell, maxLevel: number): boolean =>
   spell.level <= maxLevel;
+
+export const filterPreciseLevelsSpells = (spell: Spell, levels: number[]) =>
+  levels.includes(spell.level);
+
+export const filterSpellClass = (spell: Spell, className: ClassName) =>
+  spell.available.includes(className);

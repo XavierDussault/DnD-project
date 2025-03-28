@@ -16,6 +16,11 @@ import { Source } from "~dtos/enums/source";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { getAbilityScoresImprovementInformations } from "./utils/utils";
 import { PactBoon } from "~dtos/enums/pact-boon";
+import { ALL_SPELLS } from "../spells/spell";
+import {
+  filterPreciseLevelsSpells,
+  filterSpellClass,
+} from "~dtos/utils/spellsUtils";
 
 export const WARLOCK_2014: CharacterClass = {
   type: ClassName.WARLOCK,
@@ -323,6 +328,24 @@ export const WARLOCK_2014: CharacterClass = {
     {
       name: ClassFeatureName.MYSTIC_ARCANUM,
       levels: [11],
+      options: [
+        {
+          isInfinite: false,
+          section: "classSelection",
+          type: "spell",
+          options: ALL_SPELLS.filter(
+            (spell) =>
+              filterPreciseLevelsSpells(spell, [6]) &&
+              filterSpellClass(spell, ClassName.WARLOCK),
+          ).map((spell) => ({
+            text: spell.name,
+            value: spell.name,
+            descriptionEn: spell.descriptionEn,
+            descriptionFr: spell.descriptionEn,
+          })),
+          updgrades: { level: 0, times: 1 },
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -340,7 +363,7 @@ export const WARLOCK_2014: CharacterClass = {
             content: [
               "Au niveau 11, votre patron vous confère un secret magique appelé arcane. Choisissez un sort de niveau 6 dans la liste des sorts du démoniste comme arcane.",
               "Vous pouvez lancer votre sort d'arcane une fois sans dépenser d'emplacement de sort. Vous devez terminer un long repos avant de pouvoir le refaire.",
-              "Aux niveaux supérieurs, vous gagnez davantage de sorts de démoniste de votre choix qui peuvent être lancés de cette manière : un sort de niveau 7 au niveau 13, un sort de niveau 8 au niveau 15 et un sort de niveau 9 au niveau 17. Vous retrouvez toutes les utilisations de votre Arcane Mystique lorsque vous terminez un long repos.",
+              "Aux niveaux supérieurs, vous gagnez davantage de sorts de démoniste de votre choix qui peuvent être lancés de cette manière : un sort de niveau 7 au niveau 13, un sort de niveau 8 au niveau 15 et un sort de niveau 9 au niveau 17. Vous retrouvez toutes les utilisations de votre Arcane mystique lorsque vous terminez un long repos.",
             ],
           },
         ],
@@ -349,6 +372,24 @@ export const WARLOCK_2014: CharacterClass = {
     {
       name: ClassFeatureName.MYSTIC_ARCANUM,
       levels: [13],
+      options: [
+        {
+          isInfinite: false,
+          section: "classSelection",
+          type: "spell",
+          options: ALL_SPELLS.filter(
+            (spell) =>
+              filterPreciseLevelsSpells(spell, [7]) &&
+              filterSpellClass(spell, ClassName.WARLOCK),
+          ).map((spell) => ({
+            text: spell.name,
+            value: spell.name,
+            descriptionEn: spell.descriptionEn,
+            descriptionFr: spell.descriptionEn,
+          })),
+          updgrades: { level: 0, times: 1 },
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -366,7 +407,7 @@ export const WARLOCK_2014: CharacterClass = {
             content: [
               "Au niveau 13, votre patron vous confère un secret magique appelé arcane. Choisissez un sort de niveau 7 dans la liste des sorts du démoniste comme arcane.",
               "Vous pouvez lancer votre sort d'arcane une fois sans dépenser d'emplacement de sort. Vous devez terminer un long repos avant de pouvoir le refaire.",
-              "Aux niveaux supérieurs, vous gagnez plus de sorts de sorcier de votre choix qui peuvent être lancés de cette manière : un sort de niveau 8 au niveau 15 et un sort de niveau 9 au niveau 17. Vous récupérez toutes les utilisations de votre Arcane Mystique lorsque vous terminez un long repos.",
+              "Aux niveaux supérieurs, vous gagnez plus de sorts de sorcier de votre choix qui peuvent être lancés de cette manière : un sort de niveau 8 au niveau 15 et un sort de niveau 9 au niveau 17. Vous récupérez toutes les utilisations de votre Arcane mystique lorsque vous terminez un long repos.",
             ],
           },
         ],
@@ -375,6 +416,24 @@ export const WARLOCK_2014: CharacterClass = {
     {
       name: ClassFeatureName.MYSTIC_ARCANUM,
       levels: [15],
+      options: [
+        {
+          isInfinite: false,
+          section: "classSelection",
+          type: "spell",
+          options: ALL_SPELLS.filter(
+            (spell) =>
+              filterPreciseLevelsSpells(spell, [8]) &&
+              filterSpellClass(spell, ClassName.WARLOCK),
+          ).map((spell) => ({
+            text: spell.name,
+            value: spell.name,
+            descriptionEn: spell.descriptionEn,
+            descriptionFr: spell.descriptionEn,
+          })),
+          updgrades: { level: 0, times: 1 },
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -401,6 +460,24 @@ export const WARLOCK_2014: CharacterClass = {
     {
       name: ClassFeatureName.MYSTIC_ARCANUM,
       levels: [17],
+      options: [
+        {
+          isInfinite: false,
+          section: "classSelection",
+          type: "spell",
+          options: ALL_SPELLS.filter(
+            (spell) =>
+              filterPreciseLevelsSpells(spell, [9]) &&
+              filterSpellClass(spell, ClassName.WARLOCK),
+          ).map((spell) => ({
+            text: spell.name,
+            value: spell.name,
+            descriptionEn: spell.descriptionEn,
+            descriptionFr: spell.descriptionEn,
+          })),
+          updgrades: { level: 0, times: 1 },
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -418,7 +495,7 @@ export const WARLOCK_2014: CharacterClass = {
             content: [
               "Au niveau 17, votre patron vous confère un secret magique appelé arcane. Choisissez un sort de niveau 9 dans la liste des sorts du démoniste comme arcane.",
               "Vous pouvez lancer votre sort d'arcane une fois sans dépenser d'emplacement de sort. Vous devez terminer un long repos avant de pouvoir le refaire.",
-              "Vous récupérez toutes les utilisations de votre Arcane Mystique lorsque vous terminez un long repos.",
+              "Vous récupérez toutes les utilisations de votre Arcane mystique lorsque vous terminez un long repos.",
             ],
           },
         ],

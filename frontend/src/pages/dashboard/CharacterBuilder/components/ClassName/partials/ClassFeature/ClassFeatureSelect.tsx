@@ -105,7 +105,7 @@ function ClassFeatureSelect({
               <div className="items-center flex flex-1 min-w-0">
                 <div className="flex-1 min-w-0">
                   <div className="text-[12px] leading-[1.1] font-bold flex flex-1 items-center">
-                    Spell Details
+                    {text.spellDetails}
                   </div>
                 </div>
               </div>

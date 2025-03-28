@@ -253,7 +253,7 @@ export const FIRE_STORM: Spell = {
   save: Ability.DEXTERITY,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [ClassName.SORCERER, ClassName.WARLOCK, ClassName.WIZARD],
+  available: [ClassName.CLERIC, ClassName.DRUID, ClassName.SORCERER],
   descriptionEn: {
     paragraphs: [
       {
