@@ -9,10 +9,11 @@ import {
   NECROMANCY,
   TRANSMUTATION,
 } from "../school-of-magic";
-import Spell, { SpellComponent } from "../spell";
+import Spell from "../spell";
 import { SpellName } from "./spell-name";
 import { CONE, CUBE, CYLINDER, SPHERE, SQUARE } from "../area-shape";
 import { Ability } from "~dtos/enums/ability";
+import { SpellComponent } from "~dtos/enums/spells/spellComponents";
 
 export const CONJURE_CELESTIAL: Spell = {
   name: SpellName.CONJURE_CELESTIAL,

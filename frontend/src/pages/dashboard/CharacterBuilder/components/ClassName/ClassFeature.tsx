@@ -70,7 +70,6 @@ function ClassFeature({
                 .map((_, i) => (
                   <ClassFeatureSelect
                     key={`${optionGroup.section}-${optionGroup.type}.lv${optionGroup.updgrades.level}[${i}]`}
-                    feature={feature}
                     lang={lang}
                     optionGroup={optionGroup}
                     choiceIndex={i}

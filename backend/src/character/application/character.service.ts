@@ -22,7 +22,8 @@ import { ALL_TOOLS, Tool } from '~dtos/enums/tools/tool';
 import { Ability } from '~dtos/enums/ability';
 import { ArmorType } from '~dtos/enums/armor-type';
 import { ALL_LANGUAGES, Language } from '~dtos/enums/languages/languages';
-
+import { ALL_SPELLS } from '~dtos/constants/spells/spell';
+import { findMaxSpellLevel } from '~dtos/utils/spellsUtils';
 @Injectable()
 export class CharacterService {
   constructor(
@@ -193,6 +194,22 @@ export class CharacterService {
         character.choices.classSelection.filter(
           (choice) => choice.level <= newLevel,
         );
+
+      character.choices.classSelection =
+        character.choices.classSelection.filter((choice) => {
+          const matchingSpell = ALL_SPELLS.find(
+            (spell) => spell.name === choice.value,
+          );
+          const referenceClass = CLASSES.find(
+            (characteClass) =>
+              characteClass.type === matchingClass.name &&
+              characteClass.edition === matchingClass.edition,
+          );
+          const maxSpellLevel = findMaxSpellLevel(referenceClass, newLevel);
+          return (
+            choice.id.includes('spell') && matchingSpell?.level <= maxSpellLevel
+          );
+        });
     }
 
     character.classes = character.classes.map((characterClass) =>

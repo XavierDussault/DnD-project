@@ -6,10 +6,11 @@ import { Character } from "~dtos/dto/character-dto";
 import { ClassName } from "~dtos/enums/class-name";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
 import Paragraph from "../../../Paragraph";
-import { getAvailableOptions } from "../../utils";
+import { getAvailableOptions } from "../../utils/utils";
+import { useState } from "react";
+import Lucide from "@/components/Base/Lucide";
 
 interface Props {
-  readonly feature: Feature;
   readonly characterClassName?: ClassName;
   readonly lang: string;
   readonly text: ClassModalText["features"];
@@ -22,7 +23,6 @@ interface Props {
 }
 
 function ClassFeatureSelect({
-  feature,
   characterClassName = undefined,
   lang,
   text,
@@ -32,7 +32,7 @@ function ClassFeatureSelect({
   onSelectionChange = undefined,
 }: Props) {
   const { getValues, control } = useFormContext<Character>();
-
+  const [isDescriptionOpen, setIsDescriptionOpen] = useState(false);
   const values = getValues().choices.classSelection;
 
   const id = `${optionGroup?.type}.${characterClassName}.lv${optionGroup.updgrades.level}.${choiceIndex}`;
@@ -97,12 +97,39 @@ function ClassFeatureSelect({
       />
       {optionDescription && (
         <div className="mt-3.5">
-          {optionDescription?.paragraphs.map((paragraph, index) => (
-            <Paragraph
-              key={`feat-paragraph-${lang}${index}`}
-              paragraph={paragraph}
-            />
-          ))}
+          {optionGroup.type === "spell" && (
+            <div
+              className="bg-transparent p-0 items-center cursor-pointer flex mb-3.5"
+              onClick={() => setIsDescriptionOpen(!isDescriptionOpen)}
+            >
+              <div className="items-center flex flex-1 min-w-0">
+                <div className="flex-1 min-w-0">
+                  <div className="text-[12px] leading-[1.1] font-bold flex flex-1 items-center">
+                    Spell Details
+                  </div>
+                </div>
+              </div>
+              <div className="items-center cursor-pointer flex size-[18px] mx-2 min-w-[18px]">
+                <span
+                  className={`transition-transform duration-200 ${
+                    isDescriptionOpen ? "rotate-180" : "rotate-0"
+                  }`}
+                >
+                  <Lucide icon="ChevronDown" />
+                </span>
+              </div>
+            </div>
+          )}
+
+          {optionGroup.type !== "spell" ||
+            (optionGroup.type === "spell" &&
+              isDescriptionOpen &&
+              optionDescription?.paragraphs.map((paragraph, index) => (
+                <Paragraph
+                  key={`feat-paragraph-${lang}${index}`}
+                  paragraph={paragraph}
+                />
+              )))}
         </div>
       )}
     </div>

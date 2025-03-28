@@ -1,5 +1,5 @@
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
-import Spell, { SpellComponent } from "../spell";
+import Spell from "../spell";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import {
   ABJURATION,
@@ -15,6 +15,7 @@ import { Source } from "~dtos/enums/source";
 import { ClassName } from "~dtos/enums/class-name";
 import { Ability } from "~dtos/enums/ability";
 import { CUBE, SPHERE } from "../area-shape";
+import { SpellComponent } from "~dtos/enums/spells/spellComponents";
 
 export const ACID_SPLASH: Spell = {
   name: SpellName.ACID_SPLASH,

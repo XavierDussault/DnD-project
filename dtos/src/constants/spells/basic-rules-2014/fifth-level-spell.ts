@@ -14,8 +14,9 @@ import {
   NECROMANCY,
   TRANSMUTATION,
 } from "../school-of-magic";
-import Spell, { SpellComponent } from "../spell";
+import Spell from "../spell";
 import { CONE, CUBE, CYLINDER, SPHERE } from "../area-shape";
+import { SpellComponent } from "~dtos/enums/spells/spellComponents";
 
 export const ANIMATE_OBJECTS: Spell = {
   name: SpellName.ANIMATE_OBJECTS,

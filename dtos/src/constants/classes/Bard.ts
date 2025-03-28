@@ -354,6 +354,15 @@ export const BARD_2014: CharacterClass = {
     {
       name: ClassFeatureName.MAGICAL_SECRETS,
       levels: [10, 14, 18],
+      options: [
+        {
+          isInfinite: false,
+          section: "classSelection",
+          type: "spell",
+          options: [],
+          updgrades: { level: 0, times: 2 },
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {

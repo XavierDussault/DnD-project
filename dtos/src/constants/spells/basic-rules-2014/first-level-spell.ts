@@ -1,5 +1,5 @@
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
-import Spell, { SpellComponent } from "../spell";
+import Spell from "../spell";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import { ClassName } from "~dtos/enums/class-name";
 import { Source } from "~dtos/enums/source";
@@ -16,6 +16,7 @@ import {
 import { SubClassName } from "~dtos/enums/subclass-name";
 import { Ability } from "~dtos/enums/ability";
 import { CONE, CUBE, SPHERE, SQUARE } from "../area-shape";
+import { SpellComponent } from "~dtos/enums/spells/spellComponents";
 
 export const ALARM: Spell = {
   name: SpellName.ALARM,

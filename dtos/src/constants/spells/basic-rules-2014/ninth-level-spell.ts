@@ -11,10 +11,11 @@ import {
   NECROMANCY,
   TRANSMUTATION,
 } from "../school-of-magic";
-import Spell, { SpellComponent } from "../spell";
+import Spell from "../spell";
 import { SpellName } from "./spell-name";
 import { Ability } from "~dtos/enums/ability";
 import { SPHERE } from "../area-shape";
+import { SpellComponent } from "~dtos/enums/spells/spellComponents";
 
 export const ASTRAL_PROJECTION: Spell = {
   name: SpellName.ASTRAL_PROJECTION,

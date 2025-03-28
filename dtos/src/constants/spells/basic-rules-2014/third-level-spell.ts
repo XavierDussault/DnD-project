@@ -12,9 +12,10 @@ import {
   NECROMANCY,
   TRANSMUTATION,
 } from "../school-of-magic";
-import Spell, { SpellComponent } from "../spell";
+import Spell from "../spell";
 import { Ability } from "~dtos/enums/ability";
 import { CONE, CUBE, CYLINDER, LINE, SPHERE } from "../area-shape";
+import { SpellComponent } from "~dtos/enums/spells/spellComponents";
 
 export const ANIMATE_DEAD: Spell = {
   name: SpellName.ANIMATE_DEAD,

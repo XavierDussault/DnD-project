@@ -25,6 +25,7 @@ export default interface ClassModalText {
       humanoid: string;
       expertise: string;
       metamagic: string;
+      spell: string;
       defaultOption: string;
     };
   };

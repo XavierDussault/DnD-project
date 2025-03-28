@@ -12,6 +12,8 @@ import {
   OptionGroup,
   ClassFeature,
   Feature,
+  CLASSES,
+  DescribedOption,
 } from "~dtos/constants/classes/character-class";
 import { ALL_FIGHTING_STYLES } from "~dtos/constants/fighting-style";
 import { Skill, SKILLS } from "~dtos/constants/skills";
@@ -36,6 +38,12 @@ import {
 } from "~dtos/enums/eldritch-invocation/eldritch-invocation";
 import { PactBoon } from "~dtos/enums/pact-boon";
 import { FightingStyleName } from "~dtos/enums/fighting-style-name";
+import {
+  filterHigherLevels,
+  findMaxSpellLevel,
+  orderSpellsByName,
+} from "../../../../../../../../dtos/src/utils/spellsUtils";
+import { ALL_SPELLS } from "~dtos/constants/spells/spell";
 
 function getSelectedChoices(selectedOptions?: Choices) {
   return new Set(
@@ -559,6 +567,43 @@ export function recalculateOptions(
       }
       break;
     }
+    case ClassFeatureName.MAGICAL_SECRETS:
+      {
+        const bardClass = character.classes.find(
+          (chosenClass) => chosenClass.name === ClassName.BARD,
+        );
+
+        const referenceClass = CLASSES.find(
+          (characterClasse) =>
+            characterClasse.type === bardClass?.name &&
+            characterClasse.edition === bardClass?.edition,
+        );
+        if (referenceClass) {
+          const maxSpellLevelAvailable = findMaxSpellLevel(
+            referenceClass,
+            bardClass?.level ?? 1,
+          );
+
+          const filteredSpells = orderSpellsByName().filter((spell) =>
+            filterHigherLevels(spell, maxSpellLevelAvailable),
+          );
+          return options
+            ? [
+                ...options.map((optionGroup) => ({
+                  ...optionGroup,
+                  options: filteredSpells.map((spell) => ({
+                    text: spell.name,
+                    value: spell.name,
+                    descriptionEn: spell.descriptionEn,
+                    descriptionFr: spell.descriptionEn,
+                  })),
+                })),
+              ]
+            : [];
+        }
+      }
+      break;
+
     default:
       break;
   }

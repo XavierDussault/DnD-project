@@ -18,7 +18,7 @@ import {
   buildProficiencyFeature,
   mapAndSortClassFeatures,
   recalculateOptions,
-} from "./utils";
+} from "./utils/utils";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
 import ClassFeature from "./ClassFeature";

@@ -11,10 +11,11 @@ import {
   NECROMANCY,
   TRANSMUTATION,
 } from "../school-of-magic";
-import Spell, { SpellComponent } from "../spell";
+import Spell from "../spell";
 import { SpellName } from "./spell-name";
 import { Ability } from "~dtos/enums/ability";
 import { CUBE, LINE, SPHERE, SQUARE } from "../area-shape";
+import { SpellComponent } from "~dtos/enums/spells/spellComponents";
 
 export const ARCANE_GATE: Spell = {
   name: SpellName.ARCANE_GATE,

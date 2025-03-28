@@ -14,8 +14,9 @@ import {
   NECROMANCY,
   TRANSMUTATION,
 } from "../school-of-magic";
-import Spell, { SpellComponent } from "../spell";
+import Spell from "../spell";
 import { CUBE, CYLINDER, SPHERE } from "../area-shape";
+import { SpellComponent } from "~dtos/enums/spells/spellComponents";
 
 export const ARCANE_EYE: Spell = {
   name: SpellName.ARCANE_EYE,

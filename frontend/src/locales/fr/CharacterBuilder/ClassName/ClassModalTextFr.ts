@@ -26,6 +26,7 @@ export const ClassModalTextFr: ClassModalText = {
       humanoid: "une race humanoïde",
       expertise: "une expertise",
       metamagic: "une option de métamagie",
+      spell: "un sort",
       defaultOption: "une option",
     },
   },
