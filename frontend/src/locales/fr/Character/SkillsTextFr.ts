@@ -3,7 +3,7 @@ import SkillsText from "@/locales/interfaces/Character/SkillsText";
 export const SkillsTextFr: SkillsText = {
   Acrobatics: "Acrobatie",
   "Animal Handling": "Dressage",
-  Arcana: "Arcane",
+  Arcana: "Arcanes",
   Athletics: "Athlétisme",
   Deception: "Tromperie",
   History: "Histoire",

@@ -1,4 +1,4 @@
-import { EldritchInvocationText } from "@/locales/interfaces/Character/EldritchInvocationText";
+import EldritchInvocationText from "@/locales/interfaces/Character/EldritchInvocationText";
 import { EldritchInvocationName } from "~dtos/enums/eldritch-invocation/eldritch-invocation-name";
 
 export const EldritchInvovationEn: EldritchInvocationText = {

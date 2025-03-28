@@ -6,7 +6,6 @@ import { LoginTextEn } from "./LoginTextEn";
 import { ModalsTextEn } from "./Modals/ModalsTextEn";
 import { CharacterTextEn } from "./Character/CharacterTextEn";
 import { FormsTextEn } from "./FormsTextEn";
-import { OnboardingTextEn } from "./Onboarding/OnboardingTextEn";
 import { BuilderTextEn } from "./CharacterBuilder/BuilderTextEn";
 
 const en: TextTemplate = {
@@ -15,7 +14,6 @@ const en: TextTemplate = {
   accounts: AccountTextEn,
   characters: CharacterTextEn,
   characterBuilder: BuilderTextEn,
-  onboarding: OnboardingTextEn,
   errors: BackendErrorsEn,
   modals: ModalsTextEn,
   forms: FormsTextEn,

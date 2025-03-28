@@ -20,13 +20,12 @@ const translator = i18next
         "menu",
         "characters",
         "characterBuilder",
-        "onboarding",
         "errors",
         "modals",
         "forms",
       ],
     },
-    (e, t) => ({})
+    (_, __) => ({}),
   );
 
 export default translator;

@@ -1,6 +1,6 @@
-import SectionText from "./SectionText";
+import SourceCategory from "./SourceCategoryText";
 
 export default interface FormsText {
   customSelectPlaceholder: string;
-  sections: SectionText;
+  sections: SourceCategory;
 }

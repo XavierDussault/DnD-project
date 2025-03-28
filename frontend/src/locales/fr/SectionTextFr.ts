@@ -1,7 +1,7 @@
 import { SourceCategory } from "~dtos/enums/source-category";
-import SectionText from "../interfaces/SectionText";
+import SourceCategoryText from "../interfaces/SourceCategoryText";
 
-export const SectionTextFr: SectionText = {
+export const SourceCategoryTextFr: SourceCategoryText = {
   [SourceCategory.CORE_RULES]: "Règles de base",
   [SourceCategory.EXPENDED_RULES]: "Règles étendues",
   [SourceCategory.HUMBLEWOOD]: SourceCategory.HUMBLEWOOD,

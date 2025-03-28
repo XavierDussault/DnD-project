@@ -1,7 +1,7 @@
 import FormsText from "../interfaces/FormsText";
-import { SectionTextEn } from "./SectionTextEn";
+import { SourceCategoryEn } from "./SectionTextEn";
 
 export const FormsTextEn: FormsText = {
   customSelectPlaceholder: "Select {{name}}",
-  sections: SectionTextEn,
+  sections: SourceCategoryEn,
 };

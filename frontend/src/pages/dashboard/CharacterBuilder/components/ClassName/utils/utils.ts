@@ -594,7 +594,7 @@ export function recalculateOptions(
                     text: spell.name,
                     value: spell.name,
                     descriptionEn: spell.descriptionEn,
-                    descriptionFr: spell.descriptionEn,
+                    descriptionFr: spell.descriptionFr,
                   })),
                 })),
               ]

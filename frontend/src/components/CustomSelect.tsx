@@ -9,7 +9,7 @@ import {
   Option,
   SectionedOptions,
 } from "~dtos/constants/classes/character-class";
-import SectionText from "@/locales/interfaces/SectionText";
+import SectionText from "@/locales/interfaces/SourceCategoryText";
 
 interface Props {
   readonly name: string;

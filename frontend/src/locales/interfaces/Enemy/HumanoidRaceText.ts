@@ -1,63 +1,7 @@
 import { HumanoidRace } from "~dtos/enums/enemies/humanoid-race";
 
-export default interface HumanoidRaceText {
-  [HumanoidRace.AARAKOCRA]: string;
-  [HumanoidRace.AASIMAR]: string;
-  [HumanoidRace.BUGBEAR]: string;
-  [HumanoidRace.BULLYWUG]: string;
-  [HumanoidRace.DEEP_SCION]: string;
-  [HumanoidRace.DERRO]: string;
-  [HumanoidRace.DIRE_CORBY]: string;
-  [HumanoidRace.DRAGONBORN]: string;
-  [HumanoidRace.DWARF]: string;
-  [HumanoidRace.ELF]: string;
-  [HumanoidRace.FIRBOLG]: string;
-  [HumanoidRace.FIRENEWT]: string;
-  [HumanoidRace.GENASI]: string;
-  [HumanoidRace.GIFF]: string;
-  [HumanoidRace.GITH]: string;
-  [HumanoidRace.GNOLL]: string;
-  [HumanoidRace.GNOME]: string;
-  [HumanoidRace.GOBLINOID]: string;
-  [HumanoidRace.GOLIATH]: string;
-  [HumanoidRace.GRIMLOCK]: string;
-  [HumanoidRace.GRIPPLI]: string;
-  [HumanoidRace.GRUNG]: string;
-  [HumanoidRace.HADOZEE]: string;
-  [HumanoidRace.HALFLING]: string;
-  [HumanoidRace.HARENGON]: string;
-  [HumanoidRace.HUMAN]: string;
-  [HumanoidRace.JACKALWERE]: string;
-  [HumanoidRace.JERMLAINE]: string;
-  [HumanoidRace.KENKU]: string;
-  [HumanoidRace.KOBOLD]: string;
-  [HumanoidRace.KUO_TOA]: string;
-  [HumanoidRace.LAVA_CHILD]: string;
-  [HumanoidRace.LEONIN]: string;
-  [HumanoidRace.LIZARDFOLK]: string;
-  [HumanoidRace.LOCATHAH]: string;
-  [HumanoidRace.LOXODON]: string;
-  [HumanoidRace.MEAZEL]: string;
-  [HumanoidRace.MERFOLK]: string;
-  [HumanoidRace.ORC]: string;
-  [HumanoidRace.QUAGGOTH]: string;
-  [HumanoidRace.SAURIAL]: string;
-  [HumanoidRace.SEA_SPAWN]: string;
-  [HumanoidRace.SKULK]: string;
-  [HumanoidRace.TABAXI]: string;
-  [HumanoidRace.THRI_KREEN]: string;
-  [HumanoidRace.TIEFLING]: string;
-  [HumanoidRace.TORTLE]: string;
-  [HumanoidRace.TRITON]: string;
-  [HumanoidRace.TROGLODYTE]: string;
-  [HumanoidRace.WARFORGED]: string;
-  [HumanoidRace.WEREBAT]: string;
-  [HumanoidRace.WEREBEAR]: string;
-  [HumanoidRace.WEREBOAR]: string;
-  [HumanoidRace.WERERAT]: string;
-  [HumanoidRace.WERERAVEN]: string;
-  [HumanoidRace.WERETIGER]: string;
-  [HumanoidRace.WEREWOLF]: string;
-  [HumanoidRace.XVART]: string;
-  [HumanoidRace.YUAN_TI]: string;
-}
+type HumanoidRaceText = {
+  [key in HumanoidRace]: string;
+};
+
+export default HumanoidRaceText;
