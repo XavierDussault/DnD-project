@@ -234,7 +234,7 @@ export const MONK_2014: CharacterClass = {
             ],
           },
           {
-            title: "Rafale de coups",
+            title: "Délugepatiente de coups",
             content: [
               "Immédiatement après avoir effectué l'action d'Attaque à votre tour, vous pouvez dépenser 1 point de ki pour effectuer deux frappes à mains nues en guise d'action bonus.",
             ],
@@ -246,7 +246,7 @@ export const MONK_2014: CharacterClass = {
             ],
           },
           {
-            title: "Pas du vent",
+            title: "Déplacement aérien",
             content: [
               "Vous pouvez dépenser 1 point ki pour effectuer l'action Désengagement ou Dash comme action bonus pendant votre tour, et votre distance de saut est doublée pour le tour.",
             ],
