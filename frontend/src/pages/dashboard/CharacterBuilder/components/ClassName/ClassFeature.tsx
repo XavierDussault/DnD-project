@@ -61,9 +61,9 @@ function ClassFeature({
               ))}
             </div>
           </div>
-          {optionsGroup.map((optionGroup) => (
+          {optionsGroup.map((optionGroup, index) => (
             <div
-              key={`${optionGroup.section}-${optionGroup.type}.lv${optionGroup.updgrades.level}`}
+              key={`${optionGroup.section}-${optionGroup.type}.lv${optionGroup.updgrades.level}.${index}`}
             >
               {Array(optionGroup.updgrades.times)
                 .fill(null)

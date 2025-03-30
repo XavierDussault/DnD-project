@@ -39,9 +39,10 @@ import { PactBoon } from "~dtos/enums/pact-boon";
 import { FightingStyleName } from "~dtos/enums/fighting-style-name";
 import {
   filterHigherLevels,
+  filterPreciseLevelsSpells,
   findMaxSpellLevel,
-} from "../../../../../../../../dtos/src/utils/spellsUtils";
-import { ALL_SPELLS } from "~dtos/constants/spells/spell";
+} from "~dtos/utils/spellsUtils";
+import Spell, { ALL_SPELLS } from "~dtos/constants/spells/spell";
 
 function getSelectedChoices(selectedOptions?: Choices) {
   return new Set(
@@ -603,7 +604,74 @@ export function recalculateOptions(
         }
       }
       break;
+    case ClassFeatureName.SPELL_MASTERY: {
+      // TODO also check if the spell is already selected in the spell list (character.spells)
 
+      const chosenSpells = [
+        ...character.choices.classSelection.filter((choice) =>
+          choice.id.includes("spell."),
+        ),
+      ];
+
+      const matchingSpells = chosenSpells.map((spell) =>
+        ALL_SPELLS.find(
+          (referenceSpell) => referenceSpell.name === spell.value,
+        ),
+      );
+
+      return options
+        ? [
+            ...options.map((optionGroup, index) => ({
+              ...optionGroup,
+              options: (
+                matchingSpells.filter(
+                  (spell) =>
+                    spell && filterPreciseLevelsSpells(spell, [index + 1]),
+                ) as Spell[]
+              ).map((spell) => ({
+                text: translateOptionText("spell", spell.name),
+                value: spell.name,
+                descriptionEn: spell.descriptionEn,
+                descriptionFr: spell.descriptionFr,
+              })),
+            })),
+          ]
+        : [];
+    }
+
+    case ClassFeatureName.SIGNATURE_SPELLS: {
+      // TODO also check if the spell is already selected in the spell list (character.spells)
+
+      const chosenSpells = [
+        ...character.choices.classSelection.filter((choice) =>
+          choice.id.includes("spell."),
+        ),
+      ];
+
+      const matchingSpells = chosenSpells.map((spell) =>
+        ALL_SPELLS.find(
+          (referenceSpell) => referenceSpell.name === spell.value,
+        ),
+      );
+
+      return options
+        ? [
+            ...options.map((optionGroup) => ({
+              ...optionGroup,
+              options: (
+                matchingSpells.filter(
+                  (spell) => spell && filterPreciseLevelsSpells(spell, [3]),
+                ) as Spell[]
+              ).map((spell) => ({
+                text: translateOptionText("spell", spell.name),
+                value: spell.name,
+                descriptionEn: spell.descriptionEn,
+                descriptionFr: spell.descriptionFr,
+              })),
+            })),
+          ]
+        : [];
+    }
     default:
       break;
   }

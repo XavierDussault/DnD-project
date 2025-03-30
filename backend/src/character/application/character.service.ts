@@ -207,7 +207,8 @@ export class CharacterService {
           );
           const maxSpellLevel = findMaxSpellLevel(referenceClass, newLevel);
           return (
-            choice.id.includes('spell') && matchingSpell?.level <= maxSpellLevel
+            choice.id.includes('spell.') &&
+            matchingSpell?.level <= maxSpellLevel
           );
         });
     }

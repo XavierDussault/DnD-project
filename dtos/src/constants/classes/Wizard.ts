@@ -229,6 +229,22 @@ export const WIZARD_2014: CharacterClass = {
     {
       name: ClassFeatureName.SPELL_MASTERY,
       levels: [18],
+      options: [
+        {
+          isInfinite: false,
+          section: "classSelection",
+          type: "spellMastery",
+          options: [],
+          updgrades: { level: 0, times: 1 },
+        },
+        {
+          isInfinite: false,
+          section: "classSelection",
+          type: "spellMastery",
+          options: [],
+          updgrades: { level: 0, times: 1 },
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -253,6 +269,15 @@ export const WIZARD_2014: CharacterClass = {
     {
       name: ClassFeatureName.SIGNATURE_SPELLS,
       levels: [20],
+      options: [
+        {
+          isInfinite: false,
+          section: "classSelection",
+          type: "signatureSpell",
+          options: [],
+          updgrades: { level: 0, times: 2 },
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
