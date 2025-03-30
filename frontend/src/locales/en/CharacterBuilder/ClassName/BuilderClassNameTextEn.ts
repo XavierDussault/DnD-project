@@ -15,6 +15,7 @@ import { HumanoidRaceTextEn } from "../../Enemy/HumanoidRaceTextEn";
 import { MetamagicTextEn } from "../../Character/MetamagicTextEn";
 import { PactBoonTextEn } from "../../Character/PactBoonTextEn";
 import { EldritchInvovationEn as EldritchInvocationEn } from "../../Character/EldritchInvocationTextEn";
+import { SpellTextEn } from "../../Character/SpellTextEn";
 
 export const BuilderClassNameTextEn: BuilderClassNameText = {
   title: "Choose a Class",
@@ -56,6 +57,7 @@ export const BuilderClassNameTextEn: BuilderClassNameText = {
   metamagic: MetamagicTextEn,
   pactBoon: PactBoonTextEn,
   eldritchInvocation: EldritchInvocationEn,
+  spell: SpellTextEn,
   explanations: [
     {
       title: "Choose your Class",

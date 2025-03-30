@@ -20,6 +20,7 @@ const translator = i18next
         "menu",
         "characters",
         "characterBuilder",
+        "onboarding",
         "errors",
         "modals",
         "forms",

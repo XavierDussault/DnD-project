@@ -60,6 +60,8 @@ function CustomSelect({
     setIsOpen(!isOpen);
   };
 
+  const sortOptions = (a: Option, b: Option) => (b.text > a.text ? -1 : 1);
+
   useEffect(() => {
     if (isOpen) {
       const dropdownElement = dropdownRef.current;
@@ -95,6 +97,17 @@ function CustomSelect({
     };
   }, []);
 
+  function handleOptionChange(
+    field: ControllerRenderProps<any, string>,
+    option: Option,
+  ) {
+    if (onChange) {
+      onChange(option.value);
+    }
+    field?.onChange(option.value);
+    setIsOpen(false);
+  }
+
   const renderOptions = (field: ControllerRenderProps<any, string>) => {
     if (options[0] && "section" in options[0]) {
       return (options as SectionedOptions[]).map((section, sectionIndex) => (
@@ -102,7 +115,7 @@ function CustomSelect({
           <li className="px-3 py-1 font-bold">
             {sectionsText[section.section as keyof SectionText]}
           </li>
-          {section.options.map((option, index) => (
+          {section.options.sort(sortOptions).map((option, index) => (
             <li
               key={`${sectionIndex}_${index}_${option.value}`}
               className={`cursor-pointer px-3 py-2.5 hover:bg-[#f1f5f9] ${
@@ -110,13 +123,7 @@ function CustomSelect({
                   ? "bg-primary text-white hover:bg-primary"
                   : ""
               }`}
-              onClick={() => {
-                if (onChange) {
-                  onChange(option.value);
-                }
-                field?.onChange(option.value);
-                setIsOpen(false);
-              }}
+              onClick={() => handleOptionChange(field, option)}
             >
               {option.text}
             </li>
@@ -124,7 +131,7 @@ function CustomSelect({
         </div>
       ));
     } else {
-      return (options as Option[]).map((option, index) => (
+      return (options as Option[]).sort(sortOptions).map((option, index) => (
         <li
           key={`${index}_${option.value}`}
           className={`cursor-pointer px-3 py-2.5 hover:bg-[#f1f5f9] ${
@@ -132,13 +139,7 @@ function CustomSelect({
               ? "bg-primary text-white hover:bg-primary"
               : ""
           }`}
-          onClick={() => {
-            if (onChange) {
-              onChange(option.value);
-            }
-            field?.onChange(option.value);
-            setIsOpen(false);
-          }}
+          onClick={() => handleOptionChange(field, option)}
         >
           {option.text}
         </li>
@@ -210,13 +211,7 @@ function CustomSelect({
                             ? "bg-primary text-white hover:bg-primary"
                             : ""
                         }`}
-                        onClick={() => {
-                          if (onChange) {
-                            onChange(emptyOption.value);
-                          }
-                          field?.onChange(emptyOption.value);
-                          setIsOpen(false);
-                        }}
+                        onClick={() => handleOptionChange(field, emptyOption)}
                       >
                         {emptyOption.text}
                       </li>

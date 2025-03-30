@@ -520,6 +520,57 @@ export const CALM_EMOTIONS: Spell = {
   },
 };
 
+export const CLOUD_OF_DAGGERS: Spell = {
+  name: SpellName.CLOUD_OF_DAGGERS,
+  level: 2,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: false,
+  range: 60,
+  components: {
+    values: [
+      SpellComponent.VERBAL,
+      SpellComponent.SOMMATIC,
+      SpellComponent.MATERIAL,
+    ],
+    material: {
+      en: "A sliver of glass",
+      fr: "Un éclat de verre",
+    },
+  },
+  duration: { value: 1, unit: TimeUnit.MINUTE },
+  concentration: true,
+  school: CONJURATION,
+  save: Ability.WISDOM,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [
+    ClassName.BARD,
+    ClassName.SORCERER,
+    ClassName.WARLOCK,
+    ClassName.WIZARD,
+  ],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "You fill the air with spinning daggers in a cube 5 feet on each side, centered on a point you choose within range. A creature takes 4d4 slashing damage when it enters the spell’s area for the first time on a turn or starts its turn there",
+          "<strong>At Higher Levels.</strong> W hen you cast this spell using a spell slot of 3rd level or higher, the damage increases by 2d4 for each slot level above 2nd.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Vous emplissez l'air de dagues tournoyantes dans un cube de 5 pieds de côté, centré sur un point de votre choix à portée. Une créature subit 4d4 dégâts tranchants lorsqu'elle entre dans la zone d'effet du sort pour la première fois lors d'un tour ou y commence son tour.",
+          "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort avec un emplacement de sort de niveau 3 ou supérieur, les dégâts augmentent de 2d4 pour chaque niveau d'emplacement au-dessus du niveau 2.",
+        ],
+      },
+    ],
+  },
+};
+
 export const CONTINUAL_FLAME: Spell = {
   name: SpellName.CONTINUAL_FLAME,
   level: 2,
@@ -2053,6 +2104,57 @@ export const PASS_WITHOUT_TRACE: Spell = {
   },
 };
 
+export const PHANTASMAL_FORCE: Spell = {
+  name: SpellName.PHANTASMAL_FORCE,
+  level: 2,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: false,
+  range: 60,
+  components: {
+    values: [
+      SpellComponent.VERBAL,
+      SpellComponent.SOMMATIC,
+      SpellComponent.MATERIAL,
+    ],
+    material: {
+      en: "a bit of fleece",
+      fr: "Un peu de toison",
+    },
+  },
+  duration: { value: 1, unit: TimeUnit.MINUTE },
+  concentration: true,
+  school: ILLUSION,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.BARD, ClassName.SORCERER, ClassName.WIZARD],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "You craft an illusion that takes root in the mind of a creature that you can see within range. The target must make an Intelligence saving throw. On a failed save, you create a phantasmal object, creature, or other visible phenomenon of your choice that is no larger than a 10-foot cube and that is perceivable only to the target for the duration. This spell has no effect on undead or constructs.",
+          "The phantasm includes sound, temperature, and other stimuli, also evident only to the creature.",
+          "The target can use its action to examine the phantasm with an Intelligence (Investigation) check against your spell save DC. If the check succeeds, the target realizes that the phantasm is an illusion, and the spell ends.",
+          "While a target is affected by the spell, the target treats the phantasm as if it were real. The target rationalizes any illogical outcomes from interacting with the phantasm. For example, a target attempting to walk across a phantasmal bridge that spans a chasm falls once it steps onto the bridge. If the target survives the fall, it still believes that the bridge exists and comes up with some other explanation for its fall; it was pushed, it slipped, or a strong wind might have knocked it off.",
+          "An affected target is so convinced of the phantasm’s reality that it can even take damage from the illusion. A phantasm created to appear as a creature can attack the target. Similarly, a phantasm created to appear as fire, a pool of acid, or lava can burn the target. Each round on your turn, the phantasm can deal 1d6 psychic damage to the target if it is in the phantasm’s area or within 5 feet of the phantasm, provided that the illusion is of a creature or hazard that could logically deal damage, such as by attacking. The target perceives the damage as a type appropriate to the illusion.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Vous créez une illusion qui prend racine dans l'esprit d'une créature visible à portée. La cible doit effectuer un jet de sauvegarde d'Intelligence. En cas d'échec, vous créez un objet, une créature ou un autre phénomène visible fantasmatique de votre choix, ne dépassant pas un cube de 10 pieds et perceptible uniquement par la cible pendant la durée du sort. Ce sort n'a aucun effet sur les morts-vivants ni sur les créatures artificielles.",
+          "Le fantasme inclut le son, la température et d'autres stimuli, également visibles uniquement par la créature.",
+          "La cible peut utiliser son action pour examiner le fantasme avec un jet d'Intelligence (Investigation) contre le DD de sauvegarde de votre sort. En cas de réussite, la cible réalise que le fantasme est une illusion et le sort prend fin.",
+          "Tant qu'une cible est affectée par le sort, elle traite le fantasme comme s'il était réel. Elle rationalise toute conséquence illogique d'une interaction avec le fantasme. Par exemple, une cible tentant de traverser un pont fantasmatique. Le fantôme qui enjambe un gouffre tombe dès qu'il pose le pied sur le pont. Si la cible survit à la chute, elle croit toujours à l'existence du pont et invente une autre explication: elle a été poussée, a glissé ou a été renversée par un vent violent.",
+          "Une cible affectée est tellement convaincue de la réalité du fantôme qu'elle peut même subir des dégâts de l'illusion. Un fantôme créé pour apparaître comme une créature peut l'attaquer. De même, un fantôme créé pour apparaître comme du feu, une flaque d'acide ou de la lave peut brûler la cible. À chaque round de votre tour, le fantôme peut infliger 1d6 dégâts psychiques à la cible si elle se trouve dans sa zone d'effet ou à moins de 5 pieds de lui, à condition que l'illusion représente une créature ou un danger qui pourrait logiquement infliger des dégâts, par exemple en attaquant. La cible perçoit les dégâts comme étant d'un type approprié à l'illusion.",
+        ],
+      },
+    ],
+  },
+};
+
 export const PRAYER_OF_HEALING: Spell = {
   name: SpellName.PRAYER_OF_HEALING,
   level: 2,
@@ -2789,6 +2891,7 @@ export const SECOND_LEVEL_SPELLS_2014: Spell[] = [
   BLUR,
   BRANDING_SMITE,
   CALM_EMOTIONS,
+  CLOUD_OF_DAGGERS,
   CONTINUAL_FLAME,
   CORDON_OF_ARROWS,
   CROWN_OF_MADNESS,
@@ -2820,6 +2923,7 @@ export const SECOND_LEVEL_SPELLS_2014: Spell[] = [
   MOONBEAM,
   NYSTULS_MAGIC_AURA,
   PASS_WITHOUT_TRACE,
+  PHANTASMAL_FORCE,
   PRAYER_OF_HEALING,
   PROTECTION_FROM_POISON,
   RAY_OF_ENFEEBLEMENT,

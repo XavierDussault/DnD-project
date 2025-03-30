@@ -18,7 +18,6 @@ import { SEVENTH_LEVEL_SPELLS_2014 } from "./basic-rules-2014/seventh-level-spel
 import { EIGTH_LEVEL_SPELLS_2014 } from "./basic-rules-2014/eight-level-spell";
 import { NINTH_LEVEL_SPELLS_2014 } from "./basic-rules-2014/ninth-level-spell";
 import { SpellComponent } from "~dtos/enums/spells/spellComponents";
-import { orderSpellsByName } from "~dtos/utils/spellsUtils";
 
 export interface SpellDuration {
   value: number;
@@ -58,4 +57,4 @@ export const SPELLS_2014: Spell[] = [
   NINTH_LEVEL_SPELLS_2014,
 ].flat();
 
-export const ALL_SPELLS: Spell[] = orderSpellsByName([SPELLS_2014].flat());
+export const ALL_SPELLS: Spell[] = [SPELLS_2014].flat();

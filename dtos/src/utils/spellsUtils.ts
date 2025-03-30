@@ -1,5 +1,5 @@
 import { CharacterClass } from "~dtos/constants/classes/character-class";
-import Spell, { ALL_SPELLS } from "~dtos/constants/spells/spell";
+import Spell from "~dtos/constants/spells/spell";
 import { ClassName } from "~dtos/enums/class-name";
 
 export function findMaxSpellLevel(
@@ -23,9 +23,6 @@ export function findMaxSpellLevel(
       ?.values[currentLevel] as number) ?? 0
   );
 }
-
-export const orderSpellsByName = (spells: Spell[]) =>
-  spells.sort((a, b) => (b.name > a.name ? -1 : 1));
 
 export const filterHigherLevels = (spell: Spell, maxLevel: number): boolean =>
   spell.level <= maxLevel;

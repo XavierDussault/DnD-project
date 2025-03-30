@@ -1,7 +1,7 @@
 import CustomSelect from "@/components/CustomSelect";
 import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
 import { useFormContext } from "react-hook-form";
-import { Feature, OptionGroup } from "~dtos/constants/classes/character-class";
+import { OptionGroup } from "~dtos/constants/classes/character-class";
 import { Character } from "~dtos/dto/character-dto";
 import { ClassName } from "~dtos/enums/class-name";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";

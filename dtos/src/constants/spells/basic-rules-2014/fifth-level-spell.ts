@@ -773,6 +773,45 @@ export const CREATION: Spell = {
   },
 };
 
+export const DESTRUCTIVE_WAVE: Spell = {
+  name: SpellName.DESTRUCTIVE_WAVE,
+  level: 5,
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  ritual: false,
+  range: 0,
+  area: {
+    distance: 30,
+    type: SPHERE,
+  },
+  components: {
+    values: [SpellComponent.VERBAL],
+  },
+  duration: { value: 0 },
+  concentration: false,
+  school: EVOCATION,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  available: [ClassName.PALADIN],
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "You strike the ground, creating a burst of divine energy that ripples outward from you. Each creature you choose within 30 feet of you must succeed on a Constitution saving throw or take 5d6 thunder damage, as well as 5d6 radiant or necrotic damage (your choice), and be knocked prone. A creature that succeeds on its saving throw takes half as much damage and isn’t knocked prone.",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Vous frappez le sol, créant une explosion d'énergie divine qui se propage autour de vous. Chaque créature choisie dans un rayon de 30 pieds autour de vous doit réussir un jet de sauvegarde de Constitution, sous peine de subir 5d6 dégâts de foudre, ainsi que 5d6 dégâts radiants ou nécrotiques (au choix), et être mise à terre. Une créature qui réussit son jet de sauvegarde subit la moitié des dégâts et n'est pas mise à terre.",
+        ],
+      },
+    ],
+  },
+};
+
 export const DISPEL_EVIL_AND_GOOD: Spell = {
   name: SpellName.DISPEL_EVIL_AND_GOOD,
   level: 5,
@@ -1627,7 +1666,7 @@ export const RAISE_DEAD: Spell = {
 };
 
 export const RARYS_TELEPTHIC_BOND: Spell = {
-  name: SpellName.RARYS_TELEPTHIC_BOND,
+  name: SpellName.RARYS_TELEPATHIC_BOND,
   level: 5,
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: true,
@@ -2149,6 +2188,7 @@ export const FIFTH_LEVEL_SPELLS_2014: Spell[] = [
   CONTACT_OTHER_PLANE,
   CONTAGION,
   CREATION,
+  DESTRUCTIVE_WAVE,
   DISPEL_EVIL_AND_GOOD,
   DOMINATE_PERSON,
   DREAM,

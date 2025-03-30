@@ -251,6 +251,7 @@ function FeatureSelection({ characterId = "" }: Props) {
                               feature.name,
                               feature.options,
                             );
+
                             return (
                               <ClassFeature
                                 characterClassName={characterClass?.type}

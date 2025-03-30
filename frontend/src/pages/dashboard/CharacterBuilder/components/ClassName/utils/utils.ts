@@ -13,7 +13,6 @@ import {
   ClassFeature,
   Feature,
   CLASSES,
-  DescribedOption,
 } from "~dtos/constants/classes/character-class";
 import { ALL_FIGHTING_STYLES } from "~dtos/constants/fighting-style";
 import { Skill, SKILLS } from "~dtos/constants/skills";
@@ -103,6 +102,7 @@ function translateOptionText(type: string, option: string) {
       returnObjects: true,
     },
   );
+
   return (text[option] as string) ?? option;
 }
 
@@ -586,12 +586,13 @@ export function recalculateOptions(
           const filteredSpells = ALL_SPELLS.filter((spell) =>
             filterHigherLevels(spell, maxSpellLevelAvailable),
           );
+
           return options
             ? [
                 ...options.map((optionGroup) => ({
                   ...optionGroup,
                   options: filteredSpells.map((spell) => ({
-                    text: spell.name,
+                    text: translateOptionText("spell", spell.name),
                     value: spell.name,
                     descriptionEn: spell.descriptionEn,
                     descriptionFr: spell.descriptionFr,
