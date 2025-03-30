@@ -18,7 +18,7 @@ function ClassModalDescription({
   lang,
 }: Props) {
   function displayPrimaryAbility(
-    primaryAbility: Ability | Ability[] | { or: Ability[] }
+    primaryAbility: Ability | Ability[] | { or: Ability[] },
   ): string {
     if (Array.isArray(primaryAbility)) {
       return primaryAbility
@@ -35,7 +35,7 @@ function ClassModalDescription({
 
   const savingThrowsText: string[] =
     characterClass?.proficiencies.saves.map(
-      (ability) => text.abilities[ability]
+      (ability) => text.abilities[ability],
     ) ?? [];
   return (
     <div>

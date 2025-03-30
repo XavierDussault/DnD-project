@@ -1,6 +1,7 @@
 import { CharacterClass } from "~dtos/constants/classes/character-class";
 import ClassButton from "./ClassButton";
 import { useState } from "react";
+import Lucide from "@/components/Base/Lucide";
 
 interface Props {
   readonly classList: CharacterClass[];
@@ -18,22 +19,27 @@ function ClassList({ classList, title, setSelectedClass }: Props) {
         onClick={() => {
           setIsOpen(!isOpen);
         }}
+        role="switch"
+        aria-checked={isOpen}
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setIsOpen(!isOpen);
+          }
+        }}
       >
         <div>
           <h3 className="text-2xl m-0 font-bold">{title}</h3>
         </div>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 512 512"
-          width="1em"
-          height="1em"
-          color="currentColor"
-          className={`text-[#374045] m-0 w-5 transition-[transform] duration-300 ${
-            isOpen ? "rotate-180" : ""
+        <Lucide
+          icon="ChevronDown"
+          strokeWidth={2}
+          size={28}
+          className={`text-[#374045] m-0 cursor-pointer transition-all duration-300 ${
+            !isOpen ? "rotate-180" : ""
           }`}
-        >
-          <path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"></path>
-        </svg>
+        />
       </div>
 
       {isOpen && (

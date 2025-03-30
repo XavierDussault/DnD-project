@@ -1,14 +1,12 @@
-import CustomSelect from "@/components/CustomSelect";
+import CustomSelect from "@/components/Select/CustomSelect";
 import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
 import { useFormContext } from "react-hook-form";
 import { OptionGroup } from "~dtos/constants/classes/character-class";
 import { Character } from "~dtos/dto/character-dto";
 import { ClassName } from "~dtos/enums/class-name";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
-import Paragraph from "../../../Paragraph";
-import { getAvailableOptions } from "../../utils/utils";
-import { useState } from "react";
-import Lucide from "@/components/Base/Lucide";
+import { getAvailableOptions } from "../../utils/optionsUtils";
+import OptionDescription from "./OptionDescription";
 
 interface Props {
   readonly characterClassName?: ClassName;
@@ -32,7 +30,6 @@ function ClassFeatureSelect({
   onSelectionChange = undefined,
 }: Props) {
   const { getValues, control } = useFormContext<Character>();
-  const [isDescriptionOpen, setIsDescriptionOpen] = useState(false);
   const values = getValues().choices.classSelection;
 
   const id = `${optionGroup?.type}.${characterClassName}.lv${optionGroup.updgrades.level}.${choiceIndex}`;
@@ -60,11 +57,15 @@ function ClassFeatureSelect({
   };
 
   const isDescribed = selectedOption && "descriptionEn" in selectedOption;
-  const optionDescription = isDescribed
-    ? lang === "en"
-      ? selectedOption.descriptionEn
-      : selectedOption.descriptionFr
-    : undefined;
+  let description;
+  if (isDescribed) {
+    description =
+      lang === "en"
+        ? selectedOption.descriptionEn
+        : selectedOption.descriptionFr;
+  }
+
+  const optionDescription = isDescribed ? description : undefined;
 
   const placeholdersValues =
     optionGroup.type in text.placeholdersValues
@@ -96,41 +97,12 @@ function ClassFeatureSelect({
         }
       />
       {optionDescription && (
-        <div className="mt-3.5">
-          {optionGroup.type === "spell" && (
-            <div
-              className="bg-transparent p-0 items-center cursor-pointer flex mb-3.5"
-              onClick={() => setIsDescriptionOpen(!isDescriptionOpen)}
-            >
-              <div className="items-center flex flex-1 min-w-0">
-                <div className="flex-1 min-w-0">
-                  <div className="text-[12px] leading-[1.1] font-bold flex flex-1 items-center">
-                    {text.spellDetails}
-                  </div>
-                </div>
-              </div>
-              <div className="items-center cursor-pointer flex size-[18px] mx-2 min-w-[18px]">
-                <span
-                  className={`transition-transform duration-200 ${
-                    isDescriptionOpen ? "rotate-180" : "rotate-0"
-                  }`}
-                >
-                  <Lucide icon="ChevronDown" />
-                </span>
-              </div>
-            </div>
-          )}
-
-          {optionGroup.type !== "spell" ||
-            (optionGroup.type === "spell" &&
-              isDescriptionOpen &&
-              optionDescription?.paragraphs.map((paragraph, index) => (
-                <Paragraph
-                  key={`feat-paragraph-${lang}${index}`}
-                  paragraph={paragraph}
-                />
-              )))}
-        </div>
+        <OptionDescription
+          lang={lang}
+          optionGroup={optionGroup}
+          description={optionDescription}
+          spellDetailText={text.spellDetails}
+        />
       )}
     </div>
   );

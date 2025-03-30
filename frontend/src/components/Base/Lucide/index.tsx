@@ -6,15 +6,23 @@ export const { icons } = lucideIcons;
 interface LucideProps extends React.ComponentPropsWithoutRef<"svg"> {
   icon: keyof typeof icons;
   title?: string;
+  size?: number;
 }
 
 function Lucide(props: LucideProps) {
   const { icon, className, ...computedProps } = props;
-  const Component = icons[props.icon];
+  const Component = icons[icon];
+  console.log(computedProps.size);
+
   return (
     <Component
       {...computedProps}
-      className={twMerge(["stroke-[1] w-5 h-5", props.className])}
+      className={twMerge([
+        `stroke-[${computedProps.strokeWidth ?? 1}] size-[${
+          computedProps.size ?? 24
+        }px]`,
+        className,
+      ])}
     />
   );
 }

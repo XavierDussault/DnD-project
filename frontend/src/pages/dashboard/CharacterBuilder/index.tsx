@@ -12,6 +12,7 @@ import { useErrorBoundary } from "@/hooks/useErrorBoundary";
 import { AdvancementType } from "~dtos/enums/advancement-type";
 import { HitPointsManagement } from "~dtos/enums/hit-points-management";
 import { EncumbraceType } from "~dtos/enums/encumbrance-type";
+import Lucide from "@/components/Base/Lucide";
 
 function Main() {
   const { pathname } = useLocation();
@@ -108,17 +109,7 @@ function Main() {
                   }`}
                 >
                   <div className="flex items-center justify-center size-[35px]">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 1035 1612"
-                      className="h-[24px] w-[15px]"
-                    >
-                      <path
-                        fill="currentColor"
-                        d="M1184,90q26.5,0,45.5,19l165,166q19,19,19,45t-19,45l-531,531,531,531q19,19,19,45t-19,45l-165,166q-19,19-45.5,19t-45.5-19l-741-742q-19-19-19-45t19-45l741-742Q1157.5,90,1184,90Z"
-                        transform="translate(-378.5 -90)"
-                      />
-                    </svg>
+                    <Lucide icon="ChevronLeft" strokeWidth={4} size={30} />
                   </div>
                   <div className="box-content max-w-0 overflow-hidden text-center text-xs uppercase  transition-all duration-200 hover:mr-2.5 hover:max-w-[200px]">
                     {t("previous")}
@@ -147,17 +138,7 @@ function Main() {
                   {t("next")}
                 </div>
                 <div className="flex size-[35px] items-center justify-center ">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 1035 1612"
-                    className="h-[24px] w-[15px]"
-                  >
-                    <path
-                      fill="currentColor"
-                      d="M653.5,109l741,742q19,19,19,45t-19,45l-741,742q-19,19-45.5,19t-45.5-19l-165-166q-19-19-19-45t19-45l531-531-531-531q-19-19-19-45t19-45l165-166q19-19,45.5-19T653.5,109Z"
-                      transform="translate(-378.5 -90)"
-                    />
-                  </svg>
+                  <Lucide icon="ChevronRight" strokeWidth={4} size={30} />
                 </div>
               </div>
             </a>

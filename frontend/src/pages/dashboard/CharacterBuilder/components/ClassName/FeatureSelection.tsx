@@ -17,7 +17,6 @@ import {
   buildHpFeature,
   buildProficiencyFeature,
   mapAndSortClassFeatures,
-  recalculateOptions,
 } from "./utils/utils";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
@@ -31,6 +30,7 @@ import ConfirmDeleteModalText from "@/locales/interfaces/Modals/ConfirmDeleteMod
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
 import { Feature } from "~dtos/constants/classes/character-class";
 import ClassTableComponent from "./ClassTableComponent";
+import { recalculateOptions } from "./utils/optionsUtils";
 
 interface Props {
   readonly characterId?: string;

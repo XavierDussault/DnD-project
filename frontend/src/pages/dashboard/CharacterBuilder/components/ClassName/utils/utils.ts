@@ -12,49 +12,19 @@ import {
   OptionGroup,
   ClassFeature,
   Feature,
-  CLASSES,
 } from "~dtos/constants/classes/character-class";
 import { ALL_FIGHTING_STYLES } from "~dtos/constants/fighting-style";
 import { Skill, SKILLS } from "~dtos/constants/skills";
 import { xpTable } from "~dtos/constants/xp-table";
-import { Character, Choices, Proficiencies } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
-import { LanguageName } from "~dtos/enums/languages/language-name";
-import { CHOOSABLE_LANGUAGES } from "~dtos/enums/languages/languages";
-import { SourceCategory } from "~dtos/enums/source-category";
-import { ALL_TOOLS, THIEVES_TOOLS, Tool } from "~dtos/enums/tools/tool";
+import { ALL_TOOLS, Tool } from "~dtos/enums/tools/tool";
 import {
   WeaponCategory,
   WeaponGroup,
 } from "~dtos/enums/weapons/weapon-classification";
-import { HumanoidRace } from "~dtos/enums/enemies/humanoid-race";
-import { ClassName } from "~dtos/enums/class-name";
-import {
-  ELDRITCH_INVOCATIONS,
-  EldritchInvocation,
-} from "~dtos/enums/eldritch-invocation/eldritch-invocation";
-import { PactBoon } from "~dtos/enums/pact-boon";
 import { FightingStyleName } from "~dtos/enums/fighting-style-name";
-import {
-  filterHigherLevels,
-  filterPreciseLevelsSpells,
-  findMaxSpellLevel,
-} from "~dtos/utils/spellsUtils";
-import Spell, { ALL_SPELLS } from "~dtos/constants/spells/spell";
-
-function getSelectedChoices(selectedOptions?: Choices) {
-  return new Set(
-    selectedOptions
-      ? [
-          ...selectedOptions.classSelection,
-          ...selectedOptions.background,
-          ...selectedOptions.species,
-        ].map((selectedOption) => selectedOption.value)
-      : [],
-  );
-}
 
 export function getCurrentLevel(currentXp: number) {
   return xpTable.reduce(
@@ -78,14 +48,14 @@ export function getLevelProgression(currentXp: number) {
 
   return {
     currentLevel,
-    nextLevel: level + 1,
     progression,
+    nextLevel: level + 1,
     previousLevelXp: previousLevelXp ?? 0,
     nextLevelXp: xpTable[currentLevel] ?? 0,
   };
 }
 
-function translateOptionText(type: string, option: string) {
+export function translateOptionText(type: string, option: string) {
   if (type === "fightingStyle") {
     const matchingStyle = ALL_FIGHTING_STYLES.find(
       (style) => style.name === (option as FightingStyleName),
@@ -104,7 +74,7 @@ function translateOptionText(type: string, option: string) {
     },
   );
 
-  return (text[option] as string) ?? option;
+  return text[option] ?? option;
 }
 
 export function mapAndSortClassFeatures(
@@ -113,10 +83,10 @@ export function mapAndSortClassFeatures(
   const features: Feature[] = featuresList
     ? featuresList.flatMap((cf) =>
         cf.levels.map((level) => ({
+          level,
           name: cf.name,
           descriptionFr: cf.descriptionFr,
           descriptionEn: cf.descriptionEn,
-          level,
           options: cf.options?.map((choice) => ({
             ...choice,
             options: choice.options.map((option) => ({
@@ -227,7 +197,7 @@ function formatWeapons(
   const categoryString = formatItem(
     text,
     lang,
-    categories as (keyof WeaponsText)[],
+    categories,
     " weapons",
     "Armes ",
   );
@@ -423,257 +393,4 @@ export function buildProficiencyFeature(
   };
 
   return feature;
-}
-
-export function getAvailableOptions(
-  optionGroup: OptionGroup,
-  selectedOptions?: Choices,
-  currentValue = "",
-  proficiencies?: Proficiencies,
-) {
-  if (optionGroup.isInfinite) {
-    return optionGroup.options;
-  }
-  // TODO ajouter une condition sur AbilityScoreImprovement
-
-  const allSelectedValues = getSelectedChoices(selectedOptions);
-
-  if (optionGroup.type === "expertise") {
-    const skillOptions = optionGroup.options.filter(
-      (option) =>
-        proficiencies?.skills.find((skill) => skill.name === option.value) ??
-        option.value === currentValue,
-    );
-
-    const thievesToolOption = optionGroup.options.find(
-      (option) => option.value === THIEVES_TOOLS.name,
-    );
-
-    return thievesToolOption && !allSelectedValues.has(THIEVES_TOOLS.name)
-      ? [...skillOptions, thievesToolOption]
-      : skillOptions;
-  }
-
-  if (optionGroup.type === "languages") {
-    const availableOptions = optionGroup.options.filter(
-      (option) =>
-        !allSelectedValues.has(option.value) || option.value === currentValue,
-    );
-
-    return Object.values(SourceCategory).map((source) => ({
-      section: source,
-      options: availableOptions.filter((option) =>
-        CHOOSABLE_LANGUAGES.some(
-          (language) =>
-            language.name === (option.value as LanguageName) &&
-            source === language.source,
-        ),
-      ),
-    }));
-  }
-
-  return optionGroup.options.filter(
-    (option) =>
-      !allSelectedValues.has(option.value) || option.value === currentValue,
-  );
-}
-
-function filterInvocations(
-  invocation: EldritchInvocation,
-  warlockLevel: number,
-  pactBoon?: PactBoon,
-) {
-  const prereqs = invocation.prerequisities;
-
-  if (!prereqs) {
-    return true;
-  }
-
-  const levelValid =
-    prereqs.level === undefined || prereqs.level <= warlockLevel;
-  const pactValid =
-    prereqs.pact === undefined || (pactBoon && prereqs.pact === pactBoon);
-
-  return levelValid && pactValid;
-}
-
-export function recalculateOptions(
-  character: Character,
-  featureName: ClassFeatureName,
-  options?: OptionGroup[],
-) {
-  switch (featureName) {
-    case ClassFeatureName.FAVORED_ENEMY: {
-      const allSelectedValues = getSelectedChoices(character.choices);
-      const humanoidChoice = character.choices?.classSelection.find(
-        (choice) => choice.value === "Humanoid",
-      );
-
-      if (
-        options &&
-        allSelectedValues.has("Humanoid") &&
-        options[0]?.updgrades.level === humanoidChoice?.level
-      ) {
-        return [
-          ...options,
-          {
-            isInfinite: false,
-            section: "classSelection",
-            type: "humanoid",
-            options: Object.values(HumanoidRace).map((race) => ({
-              text: translateOptionText("humanoid", race),
-              value: race,
-            })),
-            updgrades: {
-              level: humanoidChoice?.level ?? 0,
-              times: 2,
-            },
-          },
-        ];
-      }
-      break;
-    }
-
-    case ClassFeatureName.ELDRITCH_INVOCATIONS: {
-      const warlockClass = character.classes.find(
-        (chosenClass) => chosenClass.name === ClassName.WARLOCK,
-      );
-      const pactBoonChoice: PactBoon | undefined =
-        character.choices?.classSelection.find((choice) =>
-          choice.id.includes("pactBoon"),
-        )?.value as PactBoon;
-
-      if (warlockClass) {
-        const baseChoices = (level: number, times: number) => ({
-          isInfinite: false,
-          section: "classSelection",
-          type: "eldritchInvocation",
-          options: ELDRITCH_INVOCATIONS.filter((invocation) =>
-            filterInvocations(invocation, warlockClass.level, pactBoonChoice),
-          ).map((invocation) => ({
-            text: translateOptionText("eldritchInvocation", invocation.name),
-            value: invocation.name,
-            descriptionEn: invocation.descriptionEn,
-            descriptionFr: invocation.descriptionFr,
-          })),
-          updgrades: { level, times },
-        });
-        return [
-          baseChoices(2, 2),
-          ...[5, 7, 9, 12, 15, 18]
-            .filter((level) => level <= warlockClass.level)
-            .map((level) => baseChoices(level, 1)),
-        ];
-      }
-      break;
-    }
-    case ClassFeatureName.MAGICAL_SECRETS:
-      {
-        const bardClass = character.classes.find(
-          (chosenClass) => chosenClass.name === ClassName.BARD,
-        );
-
-        const referenceClass = CLASSES.find(
-          (characterClasse) =>
-            characterClasse.type === bardClass?.name &&
-            characterClasse.edition === bardClass?.edition,
-        );
-        if (referenceClass) {
-          const maxSpellLevelAvailable = findMaxSpellLevel(
-            referenceClass,
-            bardClass?.level ?? 1,
-          );
-
-          const filteredSpells = ALL_SPELLS.filter((spell) =>
-            filterHigherLevels(spell, maxSpellLevelAvailable),
-          );
-
-          return options
-            ? [
-                ...options.map((optionGroup) => ({
-                  ...optionGroup,
-                  options: filteredSpells.map((spell) => ({
-                    text: translateOptionText("spell", spell.name),
-                    value: spell.name,
-                    descriptionEn: spell.descriptionEn,
-                    descriptionFr: spell.descriptionFr,
-                  })),
-                })),
-              ]
-            : [];
-        }
-      }
-      break;
-    case ClassFeatureName.SPELL_MASTERY: {
-      // TODO also check if the spell is already selected in the spell list (character.spells)
-
-      const chosenSpells = [
-        ...character.choices.classSelection.filter((choice) =>
-          choice.id.includes("spell."),
-        ),
-      ];
-
-      const matchingSpells = chosenSpells.map((spell) =>
-        ALL_SPELLS.find(
-          (referenceSpell) => referenceSpell.name === spell.value,
-        ),
-      );
-
-      return options
-        ? [
-            ...options.map((optionGroup, index) => ({
-              ...optionGroup,
-              options: (
-                matchingSpells.filter(
-                  (spell) =>
-                    spell && filterPreciseLevelsSpells(spell, [index + 1]),
-                ) as Spell[]
-              ).map((spell) => ({
-                text: translateOptionText("spell", spell.name),
-                value: spell.name,
-                descriptionEn: spell.descriptionEn,
-                descriptionFr: spell.descriptionFr,
-              })),
-            })),
-          ]
-        : [];
-    }
-
-    case ClassFeatureName.SIGNATURE_SPELLS: {
-      // TODO also check if the spell is already selected in the spell list (character.spells)
-
-      const chosenSpells = [
-        ...character.choices.classSelection.filter((choice) =>
-          choice.id.includes("spell."),
-        ),
-      ];
-
-      const matchingSpells = chosenSpells.map((spell) =>
-        ALL_SPELLS.find(
-          (referenceSpell) => referenceSpell.name === spell.value,
-        ),
-      );
-
-      return options
-        ? [
-            ...options.map((optionGroup) => ({
-              ...optionGroup,
-              options: (
-                matchingSpells.filter(
-                  (spell) => spell && filterPreciseLevelsSpells(spell, [3]),
-                ) as Spell[]
-              ).map((spell) => ({
-                text: translateOptionText("spell", spell.name),
-                value: spell.name,
-                descriptionEn: spell.descriptionEn,
-                descriptionFr: spell.descriptionFr,
-              })),
-            })),
-          ]
-        : [];
-    }
-    default:
-      break;
-  }
-  return options;
 }

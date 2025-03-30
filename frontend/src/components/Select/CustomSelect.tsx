@@ -2,14 +2,15 @@ import { useEffect, useRef, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import { Control, Controller, ControllerRenderProps } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { FormLabel } from "./Base/Form";
-import Lucide from "./Base/Lucide";
 import SimpleBar from "simplebar";
 import {
   Option,
   SectionedOptions,
 } from "~dtos/constants/classes/character-class";
 import SectionText from "@/locales/interfaces/SourceCategoryText";
+import SelectOption from "./SelectOption";
+import FormLabel from "../Base/Form/FormLabel";
+import Lucide from "../Base/Lucide";
 
 interface Props {
   readonly name: string;
@@ -17,7 +18,7 @@ interface Props {
   readonly label?: string;
   readonly description?: string;
   readonly options: Option[] | SectionedOptions[];
-  readonly control?: Control<any, any>;
+  readonly control?: Control<any, unknown>;
   readonly value?: string | null;
   readonly placeholder?: string;
   readonly className?: string;
@@ -41,7 +42,7 @@ function CustomSelect({
   const [isOpen, setIsOpen] = useState(false);
   const [openDirection, setOpenDirection] = useState("down");
   const selectRef = useRef<HTMLDivElement>(null);
-  const dropdownRef = useRef<HTMLUListElement>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   const { t } = useTranslation("forms");
 
@@ -60,7 +61,7 @@ function CustomSelect({
     setIsOpen(!isOpen);
   };
 
-  const sortOptions = (a: Option, b: Option) => (b.text > a.text ? -1 : 1);
+  const sortOptions = (a: Option, b: Option) => a.text.localeCompare(b.text);
 
   useEffect(() => {
     if (isOpen) {
@@ -68,7 +69,10 @@ function CustomSelect({
       if (dropdownElement) {
         const height = dropdownElement.scrollHeight;
 
-        const rect = selectRef.current!.getBoundingClientRect();
+        const rect = selectRef.current?.getBoundingClientRect();
+        if (!rect) {
+          return;
+        }
         const spaceBelow = window.innerHeight - rect.bottom;
         const spaceAbove = rect.top;
 
@@ -110,41 +114,38 @@ function CustomSelect({
 
   const renderOptions = (field: ControllerRenderProps<any, string>) => {
     if (options[0] && "section" in options[0]) {
-      return (options as SectionedOptions[]).map((section, sectionIndex) => (
-        <div key={sectionIndex}>
-          <li className="px-3 py-1 font-bold">
-            {sectionsText[section.section as keyof SectionText]}
-          </li>
-          {section.options.sort(sortOptions).map((option, index) => (
-            <li
-              key={`${sectionIndex}_${index}_${option.value}`}
-              className={`cursor-pointer px-3 py-2.5 hover:bg-[#f1f5f9] ${
-                option.value === value
-                  ? "bg-primary text-white hover:bg-primary"
-                  : ""
-              }`}
-              onClick={() => handleOptionChange(field, option)}
-            >
-              {option.text}
+      return (options as SectionedOptions[]).map((section, sectionIndex) => {
+        const sectionKey = sectionIndex;
+        return (
+          <div key={sectionKey}>
+            <li className="px-3 py-1 font-bold">
+              {sectionsText[section.section as keyof SectionText]}
             </li>
-          ))}
-        </div>
-      ));
-    } else {
-      return (options as Option[]).sort(sortOptions).map((option, index) => (
-        <li
-          key={`${index}_${option.value}`}
-          className={`cursor-pointer px-3 py-2.5 hover:bg-[#f1f5f9] ${
-            option.value === value
-              ? "bg-primary text-white hover:bg-primary"
-              : ""
-          }`}
-          onClick={() => handleOptionChange(field, option)}
-        >
-          {option.text}
-        </li>
-      ));
+            {section.options.sort(sortOptions).map((option, index) => {
+              const optionKey = `${sectionKey}_${index}_${option.value}`;
+              return (
+                <SelectOption
+                  key={optionKey}
+                  text={option.text}
+                  isSelected={option.value === value}
+                  handleClick={() => handleOptionChange(field, option)}
+                />
+              );
+            })}
+          </div>
+        );
+      });
     }
+    return (options as Option[])
+      .sort(sortOptions)
+      .map((option, index) => (
+        <SelectOption
+          key={`${index}_${option.value}`}
+          text={option.text}
+          isSelected={option.value === value}
+          handleClick={() => handleOptionChange(field, option)}
+        />
+      ));
   };
 
   return (
@@ -202,23 +203,21 @@ function CustomSelect({
                   openDirection === "up" ? "bottom-full" : "top-full"
                 }`}
               >
-                <ul ref={dropdownRef} className="overflow-hidden">
+                <div ref={dropdownRef} className="overflow-hidden">
                   <div className="max-h-[200px] overflow-auto">
                     {allowEmpty && (
-                      <li
-                        className={`cursor-pointer px-3 py-2.5 hover:bg-[#f1f5f9] ${
-                          emptyOption.value === value
-                            ? "bg-primary text-white hover:bg-primary"
-                            : ""
-                        }`}
-                        onClick={() => handleOptionChange(field, emptyOption)}
-                      >
-                        {emptyOption.text}
-                      </li>
+                      <SelectOption
+                        key="emptyOption"
+                        text={emptyOption.text}
+                        isSelected={emptyOption.value === value}
+                        handleClick={() =>
+                          handleOptionChange(field, emptyOption)
+                        }
+                      />
                     )}
                     {renderOptions(field)}
                   </div>
-                </ul>
+                </div>
               </div>
             )}
           </div>
