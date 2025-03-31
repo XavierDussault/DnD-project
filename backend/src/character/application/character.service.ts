@@ -177,7 +177,7 @@ export class CharacterService {
     return this.characterAssembler.toDto(updatedCharacter);
   }
 
-  private static createNewCharacter(account: Account) {
+  private static createNewCharacter(account: Account): Character {
     return {
       id: randomUUID(),
       accountId: account.id,
@@ -204,6 +204,7 @@ export class CharacterService {
         skills: [],
         languages: [],
       },
+      spells: [],
     };
   }
 

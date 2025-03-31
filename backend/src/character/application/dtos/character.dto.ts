@@ -1,4 +1,5 @@
 import { Choices } from 'src/character/domain/character';
+import Spell from '~dtos/constants/spells/spell';
 import {
   Character,
   PreferenceOptions,
@@ -19,6 +20,7 @@ export class CharacterDto implements Character {
     public hitDice: string[],
     public choices: Choices,
     public proficiencies: Proficiencies,
+    public spells: Spell[],
     public species?: string,
   ) {}
 }

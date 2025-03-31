@@ -23,6 +23,7 @@ export class CharacterAssembler {
       this.getHitDice(character.classes),
       character.choices,
       character.proficiencies,
+      character.spells,
       character.species,
     );
   }

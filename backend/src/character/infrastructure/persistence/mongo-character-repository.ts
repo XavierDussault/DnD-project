@@ -17,6 +17,7 @@ import { ALL_TOOLS } from '~dtos/enums/tools/tool';
 import { Ability } from '~dtos/enums/ability';
 import { SKILLS } from '~dtos/constants/skills';
 import { ALL_LANGUAGES } from '~dtos/enums/languages/languages';
+import { ALL_SPELLS } from '~dtos/constants/spells/spell';
 
 @Injectable()
 export class MongoCharacterRepository implements CharacterRepository {
@@ -41,6 +42,10 @@ export class MongoCharacterRepository implements CharacterRepository {
               (language) => language.name,
             ),
           },
+          spells: character.spells.map((spell) => ({
+            name: spell.name,
+            edition: spell.edition,
+          })),
         },
         create: {
           id: character.id,
@@ -60,6 +65,10 @@ export class MongoCharacterRepository implements CharacterRepository {
               (language) => language.name,
             ),
           },
+          spells: character.spells.map((spell) => ({
+            name: spell.name,
+            edition: spell.edition,
+          })),
         },
       });
       return this.mapToCharacter(savedValue);
@@ -134,6 +143,13 @@ export class MongoCharacterRepository implements CharacterRepository {
           ALL_LANGUAGES.find((language) => language.name === proficiency),
         ),
       },
+      spells: character.spells.map((spell) =>
+        ALL_SPELLS.find(
+          (referenceSpell) =>
+            referenceSpell.name === spell.name &&
+            referenceSpell.edition === spell.edition,
+        ),
+      ),
     };
   }
 }

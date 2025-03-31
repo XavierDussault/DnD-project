@@ -1,4 +1,5 @@
 import { Skill } from '~dtos/constants/skills';
+import Spell from '~dtos/constants/spells/spell';
 import { Ability } from '~dtos/enums/ability';
 import { AdvancementType } from '~dtos/enums/advancement-type';
 import { ArmorType } from '~dtos/enums/armor-type';
@@ -23,6 +24,7 @@ export interface Character {
   healthPoints: HeathPoints;
   choices: Choices;
   proficiencies: Proficiencies;
+  spells: Spell[];
 }
 
 export interface PreferencesOptions {
