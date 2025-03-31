@@ -1,5 +1,5 @@
-import { CLASSES } from "~dtos/constants/classes/character-class";
-import { Character, ClassLevel } from "~dtos/dto/character-dto";
+import { findReferenceClass } from "~dtos/constants/classes/utils/utils";
+import { Character } from "~dtos/dto/character-dto";
 import { HitPointsManagement } from "~dtos/enums/hit-points-management";
 
 export const getTextFromValue = (
@@ -9,12 +9,6 @@ export const getTextFromValue = (
   }[],
   value: string | undefined,
 ) => arr.find((item) => item.value === value)?.text;
-
-export function findMatchingClass(classLevel: ClassLevel) {
-  return CLASSES.find(
-    (characterClass) => characterClass.type === classLevel.name,
-  );
-}
 
 export function getAverageHitDieValue(hitDie: number) {
   return hitDie / 2 + 0.5;
@@ -26,7 +20,7 @@ export function getFixedHp(character?: Character) {
   }
   const baseClass = character.classes[0];
   const matchingBaseClass = baseClass
-    ? findMatchingClass(baseClass)
+    ? findReferenceClass(baseClass.name, baseClass.edition)
     : undefined;
   const baseHitDie = matchingBaseClass ? matchingBaseClass.hitDie : 0;
   const firstLevelHp = matchingBaseClass ? matchingBaseClass.hitDie + 0 : 0;
@@ -37,7 +31,10 @@ export function getFixedHp(character?: Character) {
   const multiclasses = character.classes.slice(1);
 
   const multiclassBonusHps = multiclasses.map((classLevel) => {
-    const matchingClass = findMatchingClass(classLevel);
+    const matchingClass = findReferenceClass(
+      classLevel.name,
+      classLevel.edition,
+    );
     const hitDie = matchingClass ? matchingClass.hitDie : 0;
     return (
       (baseClass ? baseClass.level : 0) *
@@ -73,7 +70,7 @@ export function getTotalAverageHp(character?: Character) {
   }
   const baseClass = character.classes[0];
   const matchingBaseClass = baseClass
-    ? findMatchingClass(baseClass)
+    ? findReferenceClass(baseClass.name, baseClass.edition)
     : undefined;
   const baseHitDie = matchingBaseClass ? matchingBaseClass.hitDie : 0;
   const firstLevelHp = matchingBaseClass ? matchingBaseClass.hitDie + 0 : 0;
@@ -84,7 +81,10 @@ export function getTotalAverageHp(character?: Character) {
   const multiclasses = character.classes.slice(1);
 
   const multiclassBonusHps = multiclasses.map((classLevel) => {
-    const matchingClass = findMatchingClass(classLevel);
+    const matchingClass = findReferenceClass(
+      classLevel.name,
+      classLevel.edition,
+    );
     const hitDie = matchingClass ? matchingClass.hitDie : 0;
     return (
       Math.floor(

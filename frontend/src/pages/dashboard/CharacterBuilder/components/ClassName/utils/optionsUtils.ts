@@ -1,4 +1,4 @@
-import { OptionGroup, CLASSES } from "~dtos/constants/classes/character-class";
+import { OptionGroup } from "~dtos/constants/classes/character-class";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import Spell, { ALL_SPELLS } from "~dtos/constants/spells/spell";
 import { Choices, Proficiencies, Character } from "~dtos/dto/character-dto";
