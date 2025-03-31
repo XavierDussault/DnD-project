@@ -1,4 +1,4 @@
-import CustomSelect from "@/components/CustomSelect";
+import CustomSelect from "@/components/Select/CustomSelect";
 import BuilderHomeText from "@/locales/interfaces/CharacterBuilder/BuilderHomeText";
 import { useTranslation } from "react-i18next";
 import {

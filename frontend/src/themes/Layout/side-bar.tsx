@@ -25,7 +25,7 @@ import {
   nestedMenu,
 } from "./side-menu";
 import { getLanguages } from "@/pages/dashboard/Characters/utils/constants";
-import CustomSelect from "@/components/CustomSelect";
+import CustomSelect from "@/components/Select/CustomSelect";
 
 interface SideBarProps {
   readonly activeMobileMenu: boolean;
@@ -49,7 +49,7 @@ function SideBar({
   };
   const storedLanguage = localStorage.getItem("i18nextLng");
   const [selectedLanguage, setSelectedLanguage] = useState<string>(
-    storedLanguage ?? "en"
+    storedLanguage ?? "en",
   );
 
   const { control } = useForm();
@@ -61,7 +61,7 @@ function SideBar({
   >([]);
   const { navListItems } = useNavItems(
     getMenu(selectedLanguage).menuGroup,
-    selectedLanguage
+    selectedLanguage,
   );
 
   const sideMenu = () => nestedMenu(navListItems, location);
@@ -308,7 +308,7 @@ function SideBar({
                                             },
                                           ])}
                                           onClick={(
-                                            event: React.MouseEvent
+                                            event: React.MouseEvent,
                                           ) => {
                                             event.preventDefault();
                                             linkTo(lastSubMenu, navigate);
@@ -320,7 +320,7 @@ function SideBar({
                                           {lastSubMenu.icon &&
                                             Object.prototype.hasOwnProperty.call(
                                               icons,
-                                              lastSubMenu.icon
+                                              lastSubMenu.icon,
                                             ) && (
                                               <Lucide
                                                 icon={
@@ -340,7 +340,7 @@ function SideBar({
                                           )}
                                         </a>
                                       </li>
-                                    )
+                                    ),
                                   )}
                                 </ul>
                               </Transition>
@@ -386,7 +386,7 @@ function SideBar({
           >
             <span className="uppercase">
               {getLanguages().find(
-                (language) => language.value === selectedLanguage
+                (language) => language.value === selectedLanguage,
               )?.value ?? "EN"}
             </span>
           </div>

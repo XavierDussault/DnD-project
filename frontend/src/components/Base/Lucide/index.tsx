@@ -12,14 +12,13 @@ interface LucideProps extends React.ComponentPropsWithoutRef<"svg"> {
 function Lucide(props: LucideProps) {
   const { icon, className, ...computedProps } = props;
   const Component = icons[icon];
-  console.log(computedProps.size);
 
   return (
     <Component
       {...computedProps}
       className={twMerge([
         `stroke-[${computedProps.strokeWidth ?? 1}] size-[${
-          computedProps.size ?? 24
+          computedProps.size ?? 20
         }px]`,
         className,
       ])}

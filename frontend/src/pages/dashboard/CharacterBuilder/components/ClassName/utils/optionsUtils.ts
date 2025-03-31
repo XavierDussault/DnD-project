@@ -20,6 +20,7 @@ import {
   filterPreciseLevelsSpells,
 } from "~dtos/utils/spellsUtils";
 import { translateOptionText } from "./utils";
+import { findReferenceClass } from "~dtos/constants/classes/utils/utils";
 
 function getSelectedChoices(selectedOptions?: Choices) {
   return new Set(
@@ -181,11 +182,9 @@ function recalculateMagicalSecretsOptions(
     (chosenClass) => chosenClass.name === ClassName.BARD,
   );
 
-  const referenceClass = CLASSES.find(
-    (characterClasse) =>
-      characterClasse.type === bardClass?.name &&
-      characterClasse.edition === bardClass?.edition,
-  );
+  const referenceClass =
+    bardClass && findReferenceClass(bardClass.name, bardClass.edition);
+
   if (referenceClass) {
     const maxSpellLevelAvailable = findMaxSpellLevel(
       referenceClass,

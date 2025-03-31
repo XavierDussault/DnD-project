@@ -118,9 +118,9 @@ function CustomSelect({
         const sectionKey = sectionIndex;
         return (
           <div key={sectionKey}>
-            <li className="px-3 py-1 font-bold">
+            <option className="px-3 py-1 font-bold">
               {sectionsText[section.section as keyof SectionText]}
-            </li>
+            </option>
             {section.options.sort(sortOptions).map((option, index) => {
               const optionKey = `${sectionKey}_${index}_${option.value}`;
               return (
@@ -136,16 +136,17 @@ function CustomSelect({
         );
       });
     }
-    return (options as Option[])
-      .sort(sortOptions)
-      .map((option, index) => (
+    return (options as Option[]).sort(sortOptions).map((option, index) => {
+      const key = `${index}_${option.value}`;
+      return (
         <SelectOption
-          key={`${index}_${option.value}`}
+          key={key}
           text={option.text}
           isSelected={option.value === value}
           handleClick={() => handleOptionChange(field, option)}
         />
-      ));
+      );
+    });
   };
 
   return (

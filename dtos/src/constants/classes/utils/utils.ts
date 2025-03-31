@@ -2,7 +2,7 @@ import { ALL_FIGHTING_STYLES } from "~dtos/constants/fighting-style";
 import { Ability } from "~dtos/enums/ability";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
-import { OptionGroup, Option } from "../character-class";
+import { OptionGroup, Option, CLASSES } from "../character-class";
 import { SKILLS } from "~dtos/constants/skills";
 import { THIEVES_TOOLS } from "~dtos/enums/tools/tool";
 import { CHOOSABLE_LANGUAGES } from "~dtos/enums/languages/languages";
@@ -134,4 +134,11 @@ export function getLanguagesChoices(): OptionGroup {
       })),
     ],
   };
+}
+
+export function findReferenceClass(className: ClassName, edition: number) {
+  return CLASSES.find(
+    (characterClass) =>
+      characterClass.type === className && characterClass.edition === edition,
+  );
 }
