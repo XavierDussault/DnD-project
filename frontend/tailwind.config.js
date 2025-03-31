@@ -17,6 +17,7 @@ module.exports = {
     },
     extend: {
       screens: {
+        xs: "410px",
         "3xl": "1600px",
       },
       colors: {
