@@ -1,0 +1,10 @@
+import SpellCardText from "./SpellCardText";
+
+export default interface SpellManagementText {
+  sections: { knownSpells: string; addSpells: string };
+  emptyList: {
+    knownSpells: { title: string; description: string };
+    addSpells: { title: string; description: string };
+  };
+  card: SpellCardText;
+}
