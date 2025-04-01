@@ -16,7 +16,7 @@ import SideBar from "@/themes/Layout/side-bar";
 import { Account } from "~dtos/dto/account-dto";
 
 interface LayoutProps {
-  myAccount?: Account;
+  readonly myAccount?: Account;
 }
 
 function Main({ myAccount = undefined }: LayoutProps) {
@@ -39,7 +39,7 @@ function Main({ myAccount = undefined }: LayoutProps) {
   return (
     <div
       className={clsx([
-        "echo background group relative min-h-screen bg-gradient-to-b from-slate-200/70 to-slate-50",
+        "echo background group relative min-h-screen",
         "before:fixed before:top-0 before:h-[370px] before:w-screen before:bg-gradient-to-b before:from-theme-1/80 before:to-theme-2 before:transition-[opacity,height] before:duration-300 before:ease-in-out before:content-[''] [&.background--hidden]:before:opacity-0",
         "after:fixed after:top-0 after:h-[370px] after:w-screen after:bg-texture-white after:bg-contain after:bg-fixed after:bg-[center_-13rem] after:bg-no-repeat after:transition-[opacity,height] after:duration-300 after:ease-in-out after:content-[''] [&.background--hidden]:after:opacity-0",
         topBarActive && "background--hidden",
