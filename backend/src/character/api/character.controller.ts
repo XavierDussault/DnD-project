@@ -19,6 +19,7 @@ import { UpdateXpRequest } from './requests/update-xp-request';
 import { UpdateHpRequest } from './requests/update-hp-request';
 import { UpdateClassLevelRequest } from './requests/update-class-level-request';
 import { UpdateChoiceRequest } from './requests/update-choice-request';
+import { SpellRequest } from './requests/spell-request';
 
 @Controller('characters')
 export class CharacterController {
@@ -149,6 +150,32 @@ export class CharacterController {
     @Res() res: Response,
   ) {
     const character = await this.characterService.updateCharacterChoice(
+      characterId,
+      request,
+    );
+    return res.status(HttpStatus.OK).json(character);
+  }
+
+  @Patch(':characterId/spells/learn')
+  async learnSpell(
+    @Param('characterId') characterId: string,
+    @Body() request: SpellRequest,
+    @Res() res: Response,
+  ) {
+    const character = await this.characterService.learnSpell(
+      characterId,
+      request,
+    );
+    return res.status(HttpStatus.OK).json(character);
+  }
+
+  @Patch(':characterId/spells/remove')
+  async removeSpell(
+    @Param('characterId') characterId: string,
+    @Body() request: SpellRequest,
+    @Res() res: Response,
+  ) {
+    const character = await this.characterService.removeSpell(
       characterId,
       request,
     );

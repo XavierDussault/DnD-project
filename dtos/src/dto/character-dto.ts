@@ -11,6 +11,7 @@ import {
   WeaponCategory,
   WeaponGroup,
 } from "~dtos/enums/weapons/weapon-classification";
+import Spell from "~dtos/constants/spells/spell";
 
 export interface CharacterUpdatable {
   name: string;
@@ -19,6 +20,7 @@ export interface CharacterUpdatable {
   preferences: PreferenceOptions;
   healthPoints: HealthPoints;
   choices: Choices;
+  spells: Spell[];
 }
 
 export interface Character extends CharacterUpdatable {

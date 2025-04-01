@@ -16,6 +16,8 @@ import { findReferenceClass } from '~dtos/constants/classes/utils/utils';
 import { CharacterChoiceService } from './character-choices.service';
 import { CharacterProficiencyService } from './character-proficiencies.service';
 import { CharacterClass } from '~dtos/constants/classes/character-class';
+import { SpellRequest } from '../api/requests/spell-request';
+import { findReferenceSpell } from '~dtos/utils/spellsUtils';
 @Injectable()
 export class CharacterService {
   constructor(
@@ -168,6 +170,30 @@ export class CharacterService {
   ) {
     const character = await this.characterRepository.findById(characterId);
     this.choiceService.updateCharacterChoice(character, request);
+    return this.updateCharacter(character);
+  }
+
+  async learnSpell(characterId: string, request: SpellRequest) {
+    console.log('learnSpell');
+
+    const character = await this.characterRepository.findById(characterId);
+    const referenceSpell = findReferenceSpell(request.name, request.edition);
+    if (!character.spells.includes(referenceSpell)) {
+      character.spells = [...character.spells, referenceSpell];
+    }
+    return this.updateCharacter(character);
+  }
+
+  async removeSpell(characterId: string, request: SpellRequest) {
+    console.log('removeSpell');
+
+    const character = await this.characterRepository.findById(characterId);
+    character.spells = character.spells.filter(
+      (spell) =>
+        !(spell.name === request.name && spell.edition === request.edition),
+    );
+    console.log(character.spells.length);
+
     return this.updateCharacter(character);
   }
 
