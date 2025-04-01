@@ -1,3 +1,5 @@
+import { handleKeyboardEvent } from "@/utils/eventHelper";
+
 interface Props {
   readonly key: string;
   readonly isSelected: boolean;
@@ -15,11 +17,7 @@ function SelectOption({ key, isSelected, handleClick, text }: Props) {
         isSelected ? "bg-primary text-white hover:bg-primary" : ""
       }`}
       onClick={handleClick}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          handleClick();
-        }
-      }}
+      onKeyDown={(e) => handleKeyboardEvent(e, () => handleClick)}
     >
       {text}
     </option>

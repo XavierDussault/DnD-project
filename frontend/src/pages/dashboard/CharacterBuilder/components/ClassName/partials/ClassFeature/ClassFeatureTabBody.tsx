@@ -17,17 +17,12 @@ import {
 import ClassFeature from "../../ClassFeature";
 
 interface Props {
-  readonly characterId?: string;
   readonly character?: Character;
   readonly classLevel: ClassLevel;
 }
 
-function ClassFeatureTabBody({
-  characterId = "",
-  character = undefined,
-  classLevel,
-}: Props) {
-  const { updateChoice } = useCharacter(characterId);
+function ClassFeatureTabBody({ character = undefined, classLevel }: Props) {
+  const { updateChoice } = useCharacter(character?.id);
   const { t, i18n } = useTranslation("characterBuilder", {
     keyPrefix: "className",
   });

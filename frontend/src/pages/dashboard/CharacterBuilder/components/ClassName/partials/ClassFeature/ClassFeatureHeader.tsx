@@ -1,5 +1,6 @@
 import Lucide from "@/components/Base/Lucide";
 import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
+import { handleKeyboardEvent } from "@/utils/eventHelper";
 import clsx from "clsx";
 import { Feature, OptionGroup } from "~dtos/constants/classes/character-class";
 
@@ -25,6 +26,8 @@ function ClassFeatureHeader({
     }
   });
 
+  const handleEvents = () => onOpen(!isOpen);
+
   return (
     <div
       aria-checked={isOpen}
@@ -35,12 +38,9 @@ function ClassFeatureHeader({
         "[&.open]:bg-old-paper [&.open]:duration-100",
         { open: isOpen },
       ])}
-      onClick={() => onOpen(!isOpen)}
+      onClick={() => handleEvents()}
       onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          onOpen(!isOpen);
-        }
+        handleKeyboardEvent(e, () => handleEvents());
       }}
     >
       <div className="min-w-0 flex-1">
