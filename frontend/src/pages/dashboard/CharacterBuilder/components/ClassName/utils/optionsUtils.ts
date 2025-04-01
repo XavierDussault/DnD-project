@@ -1,7 +1,6 @@
 import { OptionGroup } from "~dtos/constants/classes/character-class";
-import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
-import Spell, { ALL_SPELLS } from "~dtos/constants/spells/spell";
-import { Choices, Proficiencies, Character } from "~dtos/dto/character-dto";
+import { ALL_SPELLS } from "~dtos/constants/spells/spell";
+import { Choices, Character } from "~dtos/dto/character-dto";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
 import {
@@ -18,6 +17,7 @@ import {
   findMaxSpellLevel,
   filterHigherLevels,
   filterPreciseLevelsSpells,
+  equalsSpell,
 } from "~dtos/utils/spellsUtils";
 import { translateOptionText } from "./utils";
 import { findReferenceClass } from "~dtos/constants/classes/utils/utils";
@@ -38,7 +38,7 @@ export function getAvailableOptions(
   optionGroup: OptionGroup,
   selectedOptions?: Choices,
   currentValue = "",
-  proficiencies?: Proficiencies,
+  character?: Character,
 ) {
   if (optionGroup.isInfinite) {
     return optionGroup.options;
@@ -48,9 +48,14 @@ export function getAvailableOptions(
   const allSelectedValues = getSelectedChoices(selectedOptions);
 
   if (optionGroup.type === "expertise") {
+    const proficiencies = character?.proficiencies;
+
     const skillOptions = optionGroup.options.filter(
       (option) =>
-        proficiencies?.skills.find((skill) => skill.name === option.value) ??
+        (!selectedOptions?.classSelection.some((choice) =>
+          choice.id.includes("expertise"),
+        ) &&
+          proficiencies?.skills.some((skill) => skill.name === option.value)) ||
         option.value === currentValue,
     );
 
@@ -79,6 +84,17 @@ export function getAvailableOptions(
         ),
       ),
     }));
+  }
+  if (optionGroup.type === "spell") {
+    const spells = character?.spells ?? [];
+
+    return optionGroup.options.filter(
+      (option) =>
+        option.value === currentValue ||
+        !spells.some((characterSpell) =>
+          equalsSpell(characterSpell, { name: option.value }),
+        ),
+    );
   }
 
   return optionGroup.options.filter(
@@ -217,22 +233,9 @@ function recalculateSpellOptions(
   options: OptionGroup[] = [],
   filterLevels?: number[],
 ): OptionGroup[] {
-  // TODO also check if the spell is already selected in the spell list (character.spells)
-  const chosenSpells = character.choices.classSelection.filter((choice) =>
-    choice.id.includes("spell."),
-  );
-
-  const matchingSpells = chosenSpells
-    .map((spell) =>
-      ALL_SPELLS.find(
-        (refSpell) => refSpell.name === (spell.value as SpellName),
-      ),
-    )
-    .filter(Boolean) as Spell[];
-
   return options.map((optionGroup, index) => ({
     ...optionGroup,
-    options: matchingSpells
+    options: character.spells
       .filter((spell) =>
         filterPreciseLevelsSpells(spell, filterLevels ?? [index + 1]),
       )

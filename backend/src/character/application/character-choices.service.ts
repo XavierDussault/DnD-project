@@ -2,9 +2,14 @@ import { Inject, Injectable } from '@nestjs/common';
 import { UpdateChoiceRequest } from '~dtos/requests/character/update-choice-request';
 import { CharacterProficiencyService } from './character-proficiencies.service';
 import { Character, Choice, Proficiencies } from '../domain/character';
-import { findMaxSpellLevel } from '~dtos/utils/spellsUtils';
+import {
+  equalsSpell,
+  findMaxSpellLevel,
+  findReferenceSpell,
+} from '~dtos/utils/spellsUtils';
 import { CharacterClass } from '~dtos/constants/classes/character-class';
 import { ALL_SPELLS } from '~dtos/constants/spells/spell';
+import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
 
 @Injectable()
 export class CharacterChoiceService {
@@ -20,7 +25,7 @@ export class CharacterChoiceService {
       level: request.level,
     };
     const proficiencyKey = this.findProficiencyKey(request.id);
-
+    const isSpellChoice = newChoice.id.includes('spell.');
     const existingChoice: Choice | undefined = character.choices[
       request.section
     ].find((choice: Choice) => choice.id === newChoice.id);
@@ -34,15 +39,36 @@ export class CharacterChoiceService {
           existingChoice.value,
           request.value,
         );
+      } else if (isSpellChoice) {
+        if (newChoice.value) {
+          character.spells = character.spells.filter(
+            (spell) => !equalsSpell(spell, { name: existingChoice.value }),
+          );
+
+          character.spells.push(
+            findReferenceSpell(newChoice.value as SpellName),
+          );
+        } else {
+          character.spells = character.spells.filter(
+            (spell) => !equalsSpell(spell, { name: existingChoice.value }),
+          );
+        }
       }
     } else {
-      character.choices[request.section].push(newChoice);
-      if (proficiencyKey) {
-        this.proficiencyService.addProficiency(
-          character,
-          proficiencyKey,
-          newChoice.value,
-        );
+      if (newChoice.value) {
+        character.choices[request.section].push(newChoice);
+
+        if (proficiencyKey) {
+          this.proficiencyService.addProficiency(
+            character,
+            proficiencyKey,
+            newChoice.value,
+          );
+        } else if (isSpellChoice) {
+          character.spells.push(
+            findReferenceSpell(newChoice.value as SpellName),
+          );
+        }
       }
     }
   }
@@ -71,15 +97,25 @@ export class CharacterChoiceService {
 
     character.choices.classSelection = character.choices.classSelection.filter(
       (choice) => {
-        const matchingSpell = ALL_SPELLS.find(
-          (spell) => spell.name === choice.value,
-        );
+        if (choice.id.includes('spell.')) {
+          return this.findHigherLevelSpells(
+            referenceClass,
+            newLevel,
+            choice.value as SpellName,
+          );
+        }
 
-        const maxSpellLevel = findMaxSpellLevel(referenceClass, newLevel);
-        return (
-          choice.id.includes('spell.') && matchingSpell?.level <= maxSpellLevel
-        );
+        return true;
       },
+    );
+
+    character.spells = character.spells.filter((spell) =>
+      this.findHigherLevelSpells(
+        referenceClass,
+        newLevel,
+        spell.name,
+        spell.edition,
+      ),
     );
   }
 
@@ -100,6 +136,18 @@ export class CharacterChoiceService {
           choice.id === id ? { ...choice, value: newValue } : choice,
         )
       : this.removeChildrenChoices(id, choices, oldValue);
+  }
+
+  private findHigherLevelSpells(
+    referenceClass: CharacterClass,
+    newLevel: number,
+    name: SpellName,
+    edition?: number,
+  ) {
+    const matchingSpell = findReferenceSpell(name, edition);
+
+    const maxSpellLevel = findMaxSpellLevel(referenceClass, newLevel);
+    return matchingSpell?.level <= maxSpellLevel;
   }
 
   private removeChildrenChoices(

@@ -7,6 +7,7 @@ import { ClassName } from "~dtos/enums/class-name";
 import { Feature, OptionGroup } from "~dtos/constants/classes/character-class";
 import ClassFeatureHeader from "./partials/ClassFeature/ClassFeatureHeader";
 import ClassFeatureSelect from "./partials/ClassFeature/ClassFeatureSelect";
+import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
 
 interface Props {
   readonly feature: Feature;
@@ -15,9 +16,6 @@ interface Props {
   readonly text: ClassModalText["features"];
   readonly optionsGroup?: OptionGroup[];
   readonly character?: Character;
-  readonly onSelectionChange?: (
-    updateChoiceRequest: UpdateChoiceRequest,
-  ) => void;
 }
 
 function ClassFeature({
@@ -27,14 +25,13 @@ function ClassFeature({
   text,
   optionsGroup = [],
   character = undefined,
-  onSelectionChange = undefined,
 }: Props) {
+  const { updateChoice } = useCharacter(character?.id);
+
   const [isOpen, setIsOpen] = useState(false);
 
   const handleSelectChange = (updateChoiceRequest: UpdateChoiceRequest) => {
-    if (onSelectionChange !== undefined) {
-      onSelectionChange(updateChoiceRequest);
-    }
+    updateChoice(updateChoiceRequest);
   };
 
   const descriptions =
@@ -74,7 +71,7 @@ function ClassFeature({
                         key={`${optionGroup.section}-${optionGroup.type}.lv${optionGroup.updgrades.level}[${i}]`}
                         lang={lang}
                         optionGroup={optionGroup}
-                        choiceIndex={i}
+                        choiceIndex={`${index}.${i}`}
                         text={text}
                         character={character}
                         characterClassName={characterClassName}

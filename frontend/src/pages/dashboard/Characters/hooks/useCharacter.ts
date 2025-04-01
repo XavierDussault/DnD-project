@@ -39,8 +39,8 @@ function useCharacter(characterId = "") {
     mutationFn: (data: T) => Promise<Character>,
   ) {
     return useMutation({
-      mutationKey: QUERY_KEY,
       mutationFn,
+      mutationKey: QUERY_KEY,
       onSuccess: onHandleSuccess,
       onError: onHandleError,
     });
@@ -91,18 +91,19 @@ function useCharacter(characterId = "") {
     removeClass.isPending,
   ].some(Boolean);
 
-  const error =
-    fetchCharacterError ??
-    updateName.error ??
-    updatePreferences.error ??
-    updateXp.error ??
-    updateHp.error ??
-    updateClassLevel.error ??
-    updateChoice.error ??
-    learnSpell.error ??
-    removeSpell.error ??
-    addClass.error ??
-    removeClass.error;
+  const error = [
+    fetchCharacterError,
+    updateName.error,
+    updatePreferences.error,
+    updateXp.error,
+    updateHp.error,
+    updateClassLevel.error,
+    updateChoice.error,
+    learnSpell.error,
+    removeSpell.error,
+    addClass.error,
+    removeClass.error,
+  ].find((err) => err !== null && err !== undefined);
 
   return {
     updateName: updateName.mutate,

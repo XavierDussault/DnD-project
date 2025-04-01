@@ -13,7 +13,7 @@ interface Props {
   readonly lang: string;
   readonly text: ClassModalText["features"];
   readonly optionGroup: OptionGroup;
-  readonly choiceIndex: number;
+  readonly choiceIndex: string;
   readonly character?: Character;
   readonly onSelectionChange?: (
     updateChoiceRequest: UpdateChoiceRequest,
@@ -87,7 +87,7 @@ function ClassFeatureSelect({
           optionGroup,
           character?.choices,
           currentValue,
-          character?.proficiencies,
+          character,
         )}
         className="mt-2.5"
         allowEmpty

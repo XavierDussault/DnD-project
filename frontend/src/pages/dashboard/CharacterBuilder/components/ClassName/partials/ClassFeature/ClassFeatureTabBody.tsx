@@ -1,9 +1,7 @@
-import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { Character, ClassLevel } from "~dtos/dto/character-dto";
 import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
-import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
 import { Feature } from "~dtos/constants/classes/character-class";
 import { recalculateOptions } from "../../utils/optionsUtils";
 import { findReferenceClass } from "~dtos/constants/classes/utils/utils";
@@ -15,14 +13,12 @@ import {
   mapAndSortClassFeatures,
 } from "../../utils/utils";
 import ClassFeature from "../../ClassFeature";
-
 interface Props {
   readonly character?: Character;
   readonly classLevel: ClassLevel;
 }
 
 function ClassFeatureTabBody({ character = undefined, classLevel }: Props) {
-  const { updateChoice } = useCharacter(character?.id);
   const { t, i18n } = useTranslation("characterBuilder", {
     keyPrefix: "className",
   });
@@ -87,9 +83,6 @@ function ClassFeatureTabBody({ character = undefined, classLevel }: Props) {
             feature={proficiencyfeature}
             optionsGroup={proficiencyfeature.options}
             character={character}
-            onSelectionChange={(updateChoiceRequest: UpdateChoiceRequest) =>
-              updateChoice(updateChoiceRequest)
-            }
           />
         )}
         {unlockedFeatures?.map((feature: Feature) => {
@@ -108,9 +101,6 @@ function ClassFeatureTabBody({ character = undefined, classLevel }: Props) {
               feature={feature}
               optionsGroup={recalculatedOptions}
               character={character}
-              onSelectionChange={(updateChoiceRequest: UpdateChoiceRequest) =>
-                updateChoice(updateChoiceRequest)
-              }
             />
           );
         })}

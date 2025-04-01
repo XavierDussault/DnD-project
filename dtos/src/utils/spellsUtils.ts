@@ -37,7 +37,7 @@ export const filterSpellClass = (spell: Spell, className: ClassName) =>
 export const equalsSpell = (
   a: Spell,
   b: Spell | { name: string; edition?: number },
-) => a.name === b.name && a.edition === b.edition;
+) => a.name === b.name && a.edition === (b.edition ?? 2014);
 
 export function sortSpells(
   spells: Spell[],
@@ -58,8 +58,6 @@ export function sortSpells(
   });
 }
 
-export function findReferenceSpell(name: SpellName, edition?: number) {
-  return ALL_SPELLS.find((spell) =>
-    equalsSpell(spell, edition ? { name, edition } : { name }),
-  );
+export function findReferenceSpell(name: SpellName, edition = 2014) {
+  return ALL_SPELLS.find((spell) => equalsSpell(spell, { name, edition }));
 }

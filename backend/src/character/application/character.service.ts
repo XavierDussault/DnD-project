@@ -165,6 +165,7 @@ export class CharacterService {
     this.proficiencyService.clearClassProficiencies(character, referenceClass);
 
     this.choiceService.clearAllChoices(character);
+    character.spells = [];
     return this.updateCharacter(character);
   }
 
@@ -192,6 +193,10 @@ export class CharacterService {
       (spell) =>
         !(spell.name === request.name && spell.edition === request.edition),
     );
+    character.choices.classSelection = character.choices.classSelection.filter(
+      (choice) => choice.value !== request.name,
+    );
+
     return this.updateCharacter(character);
   }
 

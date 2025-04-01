@@ -112,20 +112,18 @@ export default function SpellHeader({
         <div className="ml-auto">
           <div className="text-xs">
             {isAdded ? (
-              <>
-                <span
-                  className=" relative size-6 cursor-pointer before:absolute before:ml-[-20px] before:block before:size-3.5 before:bg-charsheet-atlas-red before:bg-[length:50px_14px] before:content-[''] before:[background-position-x:-34px]"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onDeleteClicked(spell);
-                  }}
-                >
-                  {HEADER_TEXT.delete}
-                </span>
-              </>
+              <span
+                className="relative size-6 cursor-pointer before:absolute before:ml-[-20px] before:block before:size-3.5 before:bg-charsheet-atlas-red before:bg-[length:50px_14px] before:content-[''] before:[background-position-x:-34px]"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onDeleteClicked(spell);
+                }}
+              >
+                {HEADER_TEXT.delete}
+              </span>
             ) : (
               <button
-                className=" ct-button character-button ddbc-button character-button-small character-button-outline min-w-[43px] bg-white border-[#96bf6b] text-[#96bf6b] text-[8px] min-[22px] p-[5px] border rounded-[3px] inline-block uppercase transition-all duration-[50ms] hover:bg-white hover:text-[#96bf6b] hover:shadow-[inset_0_0_4px_2px_#e6e6e6]"
+                className="ct-button character-button ddbc-button character-button-small character-button-outline min-w-[43px] bg-white border-[#96bf6b] text-[#96bf6b] text-[8px] min-[22px] p-[5px] border rounded-[3px] inline-block uppercase transition-all duration-[50ms] hover:bg-white hover:text-[#96bf6b] hover:shadow-[inset_0_0_4px_2px_#e6e6e6]"
                 onClick={(e) => {
                   e.stopPropagation();
                   onLearnClicked(spell);
