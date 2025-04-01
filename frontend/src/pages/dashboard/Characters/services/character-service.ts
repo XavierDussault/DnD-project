@@ -9,6 +9,7 @@ import { UpdateXpRequest } from "~dtos/requests/character/update-xp-request";
 import { UpdateHpRequest } from "~dtos/requests/character/update-hp-request";
 import { UpdateClassLevelRequest } from "~dtos/requests/character/update-class-level-request";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
+import { SpellRequest } from "~dtos/requests/character/spell-request";
 
 const API_ENDPOINT = "/characters";
 
@@ -162,4 +163,17 @@ export async function deleteCharacter(characterId: string) {
     headers: { Authorization: `Bearer ${jwt}` },
   });
   return characterId;
+}
+
+export async function updateSpell(
+  characterId: string,
+  spellRequest: SpellRequest,
+  action: "learn" | "remove",
+) {
+  const jwt = getCookie("jwt");
+  const url = build(`${API_ENDPOINT}/${characterId}/spells/${action}`);
+  const response = await axiosInstance.patch<Character>(url, spellRequest, {
+    headers: { Authorization: `Bearer ${jwt}` },
+  });
+  return response.data;
 }

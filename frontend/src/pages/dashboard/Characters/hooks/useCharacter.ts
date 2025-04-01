@@ -10,6 +10,7 @@ import {
   updateCharacterName,
   updateCharacterPreferences,
   updateCharacterXp,
+  updateSpell,
 } from "../services/character-service";
 import { Character } from "~dtos/dto/character-dto";
 import { UpdateNameRequest } from "~dtos/requests/character/update-name-request";
@@ -22,6 +23,7 @@ import { AxiosError } from "axios";
 import { UpdateHpRequest } from "~dtos/requests/character/update-hp-request";
 import { UpdateClassLevelRequest } from "~dtos/requests/character/update-class-level-request";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
+import { SpellRequest } from "~dtos/requests/character/spell-request";
 
 function useCharacter(characterId = "") {
   const QUERY_KEY = CHARACTER_KEY(characterId);
@@ -138,6 +140,30 @@ function useCharacter(characterId = "") {
     onError: onHandleError,
   });
 
+  const {
+    mutate: learnSpell,
+    error: learnSpellError,
+    isPending: learnSpellPending,
+  } = useMutation({
+    mutationKey: QUERY_KEY,
+    mutationFn: (spellRequest: SpellRequest) =>
+      updateSpell(characterId, spellRequest, "learn"),
+    onSuccess: onHandleSuccess,
+    onError: onHandleError,
+  });
+
+  const {
+    mutate: removeSpell,
+    error: removeSpellError,
+    isPending: removeSpellPending,
+  } = useMutation({
+    mutationKey: QUERY_KEY,
+    mutationFn: (spellRequest: SpellRequest) =>
+      updateSpell(characterId, spellRequest, "remove"),
+    onSuccess: onHandleSuccess,
+    onError: onHandleError,
+  });
+
   const isCharacterPending =
     fetchCharacterPending ??
     updateNamePending ??
@@ -147,7 +173,9 @@ function useCharacter(characterId = "") {
     updateHpPending ??
     updateClassLevelPending ??
     removeCharacterClassPending ??
-    updateChoicePending;
+    updateChoicePending ??
+    learnSpellPending ??
+    removeSpellPending;
 
   const characterError =
     fetchCharacterError ??
@@ -158,7 +186,9 @@ function useCharacter(characterId = "") {
     updateHpError ??
     updateClassLevelError ??
     removeCharacterClassError ??
-    updateChoiceError;
+    updateChoiceError ??
+    learnSpellError ??
+    removeSpellError;
 
   return {
     updateName,
@@ -169,6 +199,8 @@ function useCharacter(characterId = "") {
     updateClassLevel,
     removeClass,
     updateChoice,
+    learnSpell,
+    removeSpell,
     character: data,
     isPending: isCharacterPending,
     error: characterError,
