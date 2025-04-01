@@ -34,6 +34,35 @@ export const filterPreciseLevelsSpells = (spell: Spell, levels: number[]) =>
 export const filterSpellClass = (spell: Spell, className: ClassName) =>
   spell.available.includes(className);
 
+export function filterWithLanguageQueryText(
+  spell: Spell,
+  spellNames: Record<SpellName, string>,
+  query: string,
+) {
+  if (!query) {
+    return true;
+  }
+  const localSpellName = spellNames[spell.name].toLocaleLowerCase();
+  const formattedQuery = query.toLowerCase();
+  if (localSpellName.includes(formattedQuery)) {
+    return true;
+  }
+  const splittedSpellName = localSpellName.split(" ");
+  const splittedChars = formattedQuery.split("");
+
+  if (splittedSpellName.length >= splittedChars.length) {
+    return splittedChars.length === 1
+      ? splittedSpellName.some((word) =>
+          word.startsWith(splittedChars[0] ?? ""),
+        )
+      : splittedSpellName.every((word, index) =>
+          word.startsWith(splittedChars[index] ?? ""),
+        );
+  }
+
+  return false;
+}
+
 export const equalsSpell = (
   a: Spell,
   b: Spell | { name: string; edition?: number },
