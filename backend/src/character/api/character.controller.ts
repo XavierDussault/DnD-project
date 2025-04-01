@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   HttpStatus,
   Param,
@@ -29,6 +30,15 @@ export class CharacterController {
   async createCharacter(@User() user: AuthUser, @Res() res: Response) {
     const character = await this.characterService.createCharacter(user.uid);
     return res.status(HttpStatus.OK).json(character);
+  }
+
+  @Delete(':characterId')
+  async deleteCharacter(
+    @Param('characterId') characterId: string,
+    @Res() res: Response,
+  ) {
+    await this.characterService.deleteCharacter(characterId);
+    return res.status(HttpStatus.NO_CONTENT).json();
   }
 
   @Get()

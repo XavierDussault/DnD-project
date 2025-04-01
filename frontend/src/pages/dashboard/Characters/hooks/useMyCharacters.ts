@@ -8,14 +8,16 @@ import {
 import { Character } from "~dtos/dto/character-dto";
 import useDisplayError from "@/hooks/useDisplayError";
 import { useNavigate } from "react-router-dom";
+import { AxiosError } from "axios";
 
 function useMyCharacters() {
   const QUERY_KEY = MY_CHARACTERS_KEY;
   const navigate = useNavigate();
   const { displayError } = useDisplayError();
+  const queryClient = useQueryClient();
 
   const {
-    data,
+    data: characters,
     isPending: getMyCharactersPending,
     error: getMyCharactersError,
   } = useQuery({
@@ -23,46 +25,56 @@ function useMyCharacters() {
     queryFn: getCharacters,
   });
 
-  const queryClient = useQueryClient();
+  function useCharacterMutation<T, R = void>(
+    mutationFn: (data: T) => Promise<R>,
+    onSuccess?: (data: R, variables: T) => void,
+  ) {
+    return useMutation({
+      mutationFn,
+      onSuccess: (data, variables) => {
+        onSuccess?.(data, variables);
+      },
+      onError: (apiError: AxiosError) => displayError(apiError),
+    });
+  }
 
-  const {
-    mutate: create,
-    error: createError,
-    isPending: createPending,
-  } = useMutation({
-    mutationFn: () => createCharacter(),
-    onSuccess: (createdCharacter: Character) => {
-      queryClient.setQueryData<Character[]>(QUERY_KEY, (characters) => [
-        ...(characters ?? []),
+  const create = useCharacterMutation<void, Character>(
+    () => createCharacter(),
+    (createdCharacter) => {
+      queryClient.setQueryData<Character[]>(QUERY_KEY, (characterList) => [
+        ...(characterList ?? []),
         createdCharacter,
       ]);
       navigate(`builder/${createdCharacter.id}/home-manage`, {
         relative: "route",
       });
     },
-    onError: (error) => displayError(error),
-  });
+  );
 
-  const {
-    mutate: deleteMyCharacter,
-    error: deleteError,
-    isPending: deletePending,
-  } = useMutation({
-    mutationFn: (character: Character) => deleteCharacter(character.id),
-    onSuccess: (characterId: string) => {
-      const updatedCharacters = queryClient
-        .getQueryData<Character[]>(QUERY_KEY)
-        ?.filter((character) => character.id !== characterId);
-      queryClient.setQueryData(QUERY_KEY, updatedCharacters);
+  const deleteMyCharacter = useCharacterMutation<Character, string>(
+    (character) => deleteCharacter(character.id),
+    (characterId) => {
+      queryClient.setQueryData<Character[]>(
+        QUERY_KEY,
+        (characterList) =>
+          characterList?.filter((c) => c.id !== characterId) ?? [],
+      );
     },
-  });
+  );
+
+  const isPending = [
+    getMyCharactersPending,
+    create.isPending,
+    deleteMyCharacter.isPending,
+  ].some(Boolean);
+  const error = getMyCharactersError ?? create.error ?? deleteMyCharacter.error;
 
   return {
-    characters: data,
-    create: create,
-    deleteCharacter: deleteMyCharacter,
-    isPending: getMyCharactersPending ?? createPending ?? deletePending,
-    error: getMyCharactersError ?? createError ?? deleteError,
+    characters,
+    isPending,
+    error,
+    create: create.mutate,
+    deleteCharacter: deleteMyCharacter.mutate,
   };
 }
 

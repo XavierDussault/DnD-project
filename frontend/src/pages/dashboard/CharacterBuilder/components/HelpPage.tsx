@@ -1,15 +1,13 @@
 import { useTranslation } from "react-i18next";
 import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
-import { useLocation } from "react-router-dom";
 import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/BuilderAbilityScoresText";
 import AbilityScoresTable from "./AbilityScores/AbilityScoresTable";
 import Paragraph from "./Paragraph";
+import useRouteData from "../../Characters/hooks/useRouteData";
 
 function HelpPage() {
-  const { pathname } = useLocation();
-  const splittedPath = pathname.split("/");
+  const { page } = useRouteData();
 
-  const page = splittedPath[splittedPath.length - 1];
   const { t } = useTranslation("characterBuilder", {
     keyPrefix: page?.replace("-help", ""),
   });
@@ -21,7 +19,7 @@ function HelpPage() {
     "pointsTable",
     {
       returnObjects: true,
-    }
+    },
   );
   return (
     <>

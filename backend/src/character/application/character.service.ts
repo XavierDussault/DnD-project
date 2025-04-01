@@ -41,6 +41,10 @@ export class CharacterService {
     return this.characterAssembler.toDto(createdCharacter);
   }
 
+  async deleteCharacter(characterId: string) {
+    await this.characterRepository.deleteById(characterId);
+  }
+
   async findMyCharacters(userId: string) {
     const account = await this.accountRepository.findByUserId(userId);
     const characters = await this.characterRepository.findByAccountId(
@@ -174,8 +178,6 @@ export class CharacterService {
   }
 
   async learnSpell(characterId: string, request: SpellRequest) {
-    console.log('learnSpell');
-
     const character = await this.characterRepository.findById(characterId);
     const referenceSpell = findReferenceSpell(request.name, request.edition);
     if (!character.spells.includes(referenceSpell)) {
@@ -185,15 +187,11 @@ export class CharacterService {
   }
 
   async removeSpell(characterId: string, request: SpellRequest) {
-    console.log('removeSpell');
-
     const character = await this.characterRepository.findById(characterId);
     character.spells = character.spells.filter(
       (spell) =>
         !(spell.name === request.name && spell.edition === request.edition),
     );
-    console.log(character.spells.length);
-
     return this.updateCharacter(character);
   }
 

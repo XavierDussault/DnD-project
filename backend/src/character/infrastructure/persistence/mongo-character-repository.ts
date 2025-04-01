@@ -22,7 +22,6 @@ import { ALL_SPELLS } from '~dtos/constants/spells/spell';
 @Injectable()
 export class MongoCharacterRepository implements CharacterRepository {
   constructor(private readonly prisma: PrismaService) {}
-
   async save(character: Character) {
     try {
       const savedValue = await this.prisma.character.upsert({
@@ -97,6 +96,10 @@ export class MongoCharacterRepository implements CharacterRepository {
     }
 
     return this.mapToCharacter(character);
+  }
+
+  async deleteById(characterId: string): Promise<void> {
+    await this.prisma.character.delete({ where: { id: characterId } });
   }
 
   private mapToCharacter(character: CharacterModel): Character {

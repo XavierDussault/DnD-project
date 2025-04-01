@@ -22,14 +22,21 @@ import ClassTableComponent from "./ClassTableComponent";
 import { findReferenceClass } from "~dtos/constants/classes/utils/utils";
 import ClassFeatureTabBody from "./partials/ClassFeature/ClassFeatureTabBody";
 import SpellManagementTabBody from "./partials/SpellsManagement/SpellManagementTabBody";
+import Loading from "@/components/Loading";
 
 interface Props {
   readonly characterId?: string;
 }
 
 function FeatureSelection({ characterId = "" }: Props) {
-  const { character, updateXp, updateHp, updateClassLevel, removeClass } =
-    useCharacter(characterId);
+  const {
+    character,
+    updateXp,
+    updateHp,
+    updateClassLevel,
+    removeClass,
+    isPending,
+  } = useCharacter(characterId);
   const { t, i18n } = useTranslation("characterBuilder", {
     keyPrefix: "className",
   });
@@ -64,6 +71,10 @@ function FeatureSelection({ characterId = "" }: Props) {
 
   function onApplyHpChange(healthPoints: HealthPoints) {
     updateHp(healthPoints);
+  }
+
+  if (isPending) {
+    return <Loading />;
   }
 
   return (

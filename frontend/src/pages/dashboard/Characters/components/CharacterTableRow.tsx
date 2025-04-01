@@ -3,9 +3,12 @@ import { useTranslation } from "react-i18next";
 import { Menu } from "@/components/Base/Headless";
 import Lucide from "@/components/Base/Lucide";
 import Table from "@/components/Base/Table";
+import useMyCharacters from "../hooks/useMyCharacters";
 
 import { Character } from "~dtos/dto/character-dto";
 import CharacterClassText from "@/locales/interfaces/Character/CharacterClassText";
+import { handleKeyboardEvent } from "@/utils/eventHelper";
+import Loading from "@/components/Loading";
 
 interface Props {
   readonly character: Character;
@@ -26,6 +29,11 @@ export function CharacterTableRow({
   const [menuPlacement, setMenuPlacement] = useState<"top-end" | "bottom-end">(
     "bottom-end",
   );
+  const { deleteCharacter, isPending } = useMyCharacters();
+
+  const handleDeleteCharacterClick = () => {
+    deleteCharacter(character);
+  };
 
   useEffect(() => {
     const checkMenuPosition = () => {
@@ -72,13 +80,19 @@ export function CharacterTableRow({
     };
   }, []);
 
+  if (isPending) {
+    return <Loading />;
+  }
+
   return (
     <Table.Tr key={character.id} className="[&_td]:last:border-b-0">
       <Table.Td className="w-80 border-dashed py-4 dark:bg-darkmode-600">
         <div className="flex items-center ">
           <div
+            role="none"
             className="flex zoom-in hover:shadow-none"
             onClick={handleEditCharacterClick}
+            onKeyDown={(e) => handleKeyboardEvent(e, handleEditCharacterClick)}
           >
             {
               // TODO add image
@@ -126,7 +140,10 @@ export function CharacterTableRow({
                 <Lucide icon="Pencil" className="mr-2 size-4" />{" "}
                 {t("actions.edit")}
               </Menu.Item>
-              <Menu.Item className="text-sm text-red-700 hover:bg-red-100 hover:text-red-900">
+              <Menu.Item
+                className="text-sm text-red-700 hover:bg-red-100 hover:text-red-900"
+                onClick={handleDeleteCharacterClick}
+              >
                 <Lucide icon="Trash2" className="mr-2 size-4" />
                 {t("actions.delete")}
               </Menu.Item>

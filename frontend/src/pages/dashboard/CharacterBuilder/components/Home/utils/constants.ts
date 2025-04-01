@@ -10,14 +10,14 @@ export const getAdvancementTypes = (lng: string) => [
     value: AdvancementType.XP,
     text: i18next.t(
       `${PREFERENCES_TRANSLATION_PATH}.advancement.${AdvancementType.XP}`,
-      { lng }
+      { lng },
     ),
   },
   {
     value: AdvancementType.MILESTONE,
     text: i18next.t(
       `${PREFERENCES_TRANSLATION_PATH}.advancement.${AdvancementType.MILESTONE}`,
-      { lng }
+      { lng },
     ),
   },
 ];
@@ -27,14 +27,14 @@ export const getHitPointTypes = (lng: string) => [
     value: HitPointsManagement.FIXED,
     text: i18next.t(
       `${PREFERENCES_TRANSLATION_PATH}.hitPoints.${HitPointsManagement.FIXED}`,
-      { lng }
+      { lng },
     ),
   },
   {
     value: HitPointsManagement.MANUAL,
     text: i18next.t(
       `${PREFERENCES_TRANSLATION_PATH}.hitPoints.${HitPointsManagement.MANUAL}`,
-      { lng }
+      { lng },
     ),
   },
 ];
@@ -44,14 +44,14 @@ export const getEncumbranceType = (lng: string) => [
     value: EncumbraceType.USE,
     text: i18next.t(
       `${PREFERENCES_TRANSLATION_PATH}.encumbrance.${EncumbraceType.USE}`,
-      { lng }
+      { lng },
     ),
   },
   {
     value: EncumbraceType.IGNORE,
     text: i18next.t(
       `${PREFERENCES_TRANSLATION_PATH}.encumbrance.${EncumbraceType.IGNORE}`,
-      { lng }
+      { lng },
     ),
   },
 
@@ -59,7 +59,7 @@ export const getEncumbranceType = (lng: string) => [
     value: EncumbraceType.VARIANT,
     text: i18next.t(
       `${PREFERENCES_TRANSLATION_PATH}.encumbrance.${EncumbraceType.VARIANT}`,
-      { lng }
+      { lng },
     ),
   },
 ];
