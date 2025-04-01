@@ -15,7 +15,7 @@ export enum SpellName {
   ARCANE_EYE = "Arcane Eye",
   ARCANE_LOCK = "Arcane Lock",
   ARMOR_OF_AGATHYS = "Armor of Agathys",
-  ARMS_OF_HADAR = "Arms og Hadar",
+  ARMS_OF_HADAR = "Arms of Hadar",
   ASTRAL_PROJECTION = "Astral Projection",
   AUGURY = "Augury",
   AURA_OF_LIFE = "Aura of Life",

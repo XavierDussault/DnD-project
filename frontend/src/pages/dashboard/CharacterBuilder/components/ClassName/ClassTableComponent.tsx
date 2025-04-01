@@ -1,5 +1,5 @@
-import Table from "@/components/Base/Table";
 import { useState } from "react";
+import Table from "@/components/Base/Table";
 import { ClassTable } from "~dtos/constants/classes/character-class";
 
 interface Props {
@@ -19,7 +19,7 @@ export default function ClassTableComponent({ classTable, lang }: Props) {
           className="cursor-pointer"
           onClick={() => setIsOpen(!isOpen)}
         >
-          <Table.Tr className="bg-gray-800 text-white text-center">
+          <Table.Tr className="bg-gray-800 text-center text-white">
             <Table.Th className="px-4 py-2" colSpan={1}>
               {lang === "fr" ? "Niveau" : "Level"}
             </Table.Th>
@@ -48,14 +48,14 @@ export default function ClassTableComponent({ classTable, lang }: Props) {
 
           {classTable.spellsSlotsColumns && (
             <Table.Tr className="bg-gray-700 text-white">
-              <Table.Th colSpan={1} className="px-4 py-2"></Table.Th>
+              <Table.Th colSpan={1} className="px-4 py-2" />
 
               {classTable.columns?.map((col) => (
                 <Table.Th
                   key={`sub-header${col.key}`}
                   colSpan={1}
                   className="px-4 py-2"
-                ></Table.Th>
+                />
               ))}
 
               {classTable.spellsSlotsColumns.map((spellCol) => (
@@ -78,7 +78,7 @@ export default function ClassTableComponent({ classTable, lang }: Props) {
               >
                 <Table.Td
                   colSpan={1}
-                  className="px-4 py-2 font-semibold text-center"
+                  className="px-4 py-2 text-center font-semibold"
                 >
                   {levelRow}
                 </Table.Td>

@@ -100,7 +100,7 @@ export default function SpellHeader({
           )}
 
           <div className="inline-block"></div>
-          <div className="text-[#75838b] flex flex-wrap text-xs font-normal leading-4 overflow-hidden text-ellipsis">
+          <div className="text-[#75838b] hidden flex-wrap text-xs font-normal leading-4 overflow-hidden text-ellipsis sm:flex">
             <div> {HEADER_TEXT.level(spell.level)}</div>
             {spell.concentration && (
               <div className="before:content-['•'] before:p-1.5">

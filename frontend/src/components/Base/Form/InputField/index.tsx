@@ -12,8 +12,8 @@ interface Props {
   readonly isReadonly?: boolean;
   readonly type?: string;
   readonly step?: number;
-  readonly startText?: string;
-  readonly endText?: string;
+  readonly startContent?: string | JSX.Element;
+  readonly endContent?: string | JSX.Element;
   readonly onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   readonly onBlur?: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
@@ -25,8 +25,8 @@ export function InputField({
   rules = {},
   isReadonly = false,
   type = "text",
-  startText = undefined,
-  endText = undefined,
+  startContent = undefined,
+  endContent = undefined,
   ...rest
 }: Props) {
   const { getFieldState } = useFormContext<Record<typeof name, unknown>>();
@@ -36,7 +36,7 @@ export function InputField({
     <div className="mb-4">
       {label && <FormLabel htmlFor={name}> {label}</FormLabel>}
       <InputGroup>
-        {startText && <InputGroup.Text>{startText}</InputGroup.Text>}
+        {startContent && <InputGroup.Text>{startContent}</InputGroup.Text>}
         <FormInput
           name={name}
           rules={rules}
@@ -45,7 +45,7 @@ export function InputField({
           type={type}
           {...rest}
         />
-        {endText && <InputGroup.Text>{endText}</InputGroup.Text>}
+        {endContent && <InputGroup.Text>{endContent}</InputGroup.Text>}
       </InputGroup>
 
       {invalid && (

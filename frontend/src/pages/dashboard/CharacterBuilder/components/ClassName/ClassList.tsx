@@ -36,7 +36,7 @@ function ClassList({ classList, title, setSelectedClass }: Props) {
           icon="ChevronDown"
           strokeWidth={2}
           size={28}
-          className={`text-[#374045] m-0 cursor-pointer transition-all duration-300 ${
+          className={`m-0 cursor-pointer text-[#374045] transition-all duration-300 ${
             !isOpen ? "rotate-180" : ""
           }`}
         />

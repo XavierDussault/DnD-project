@@ -64,6 +64,7 @@ function FeatureSelection({ characterId = "" }: Props) {
   const [showManageHpModal, setShowManageHpModal] = useState(false);
   const [showRemoveClassModal, setShowRemoveClassModal] = useState(false);
   const [selectedClassName, setSelectedClassName] = useState<ClassName>();
+  const [selectedIndex, setSelectedIndex] = useState<number | undefined>();
 
   function onApplyXpChange(xp: number) {
     updateXp({ xp });
@@ -176,19 +177,35 @@ function FeatureSelection({ characterId = "" }: Props) {
 
             <div>
               <div className=" mb-[15px]">
-                <Tab.Group>
+                <Tab.Group selectedIndex={selectedIndex}>
                   <div className="flex flex-col px-4">
                     <div className="mb-4 items-center gap-3.5 px-3 py-2">
                       <div>
                         <Tab.List variant="link-tabs">
                           <Tab className=" flex-none">
-                            <Tab.Button className="py-2" as="button">
+                            <Tab.Button
+                              className="py-2"
+                              as="button"
+                              onClick={() =>
+                                setSelectedIndex((prev) => {
+                                  return prev === 0 ? undefined : 0;
+                                })
+                              }
+                            >
                               {tabsText.classFeatures}
                             </Tab.Button>
                           </Tab>
                           {hasSpellCasting && (
                             <Tab className="flex-none">
-                              <Tab.Button className="py-2" as="button">
+                              <Tab.Button
+                                className="py-2"
+                                as="button"
+                                onClick={() =>
+                                  setSelectedIndex((prev) =>
+                                    prev === 1 ? undefined : 1,
+                                  )
+                                }
+                              >
                                 {tabsText.spells}
                               </Tab.Button>
                             </Tab>
@@ -197,18 +214,22 @@ function FeatureSelection({ characterId = "" }: Props) {
                       </div>
                     </div>
                     <Tab.Panels>
-                      <Tab.Panel className="leading-relaxed">
-                        <ClassFeatureTabBody
-                          character={character}
-                          classLevel={classLevel}
-                        />
-                      </Tab.Panel>
-                      <Tab.Panel className="leading-relaxed">
-                        <SpellManagementTabBody
-                          character={character}
-                          classLevel={classLevel}
-                        />
-                      </Tab.Panel>
+                      {selectedIndex !== undefined && (
+                        <>
+                          <Tab.Panel className="leading-relaxed">
+                            <ClassFeatureTabBody
+                              character={character}
+                              classLevel={classLevel}
+                            />
+                          </Tab.Panel>
+                          <Tab.Panel className="leading-relaxed">
+                            <SpellManagementTabBody
+                              character={character}
+                              classLevel={classLevel}
+                            />
+                          </Tab.Panel>
+                        </>
+                      )}
                     </Tab.Panels>
                   </div>
                 </Tab.Group>
