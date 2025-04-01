@@ -12,6 +12,7 @@ import {
 import { findReferenceClass } from "~dtos/constants/classes/utils/utils";
 import { ALL_SPELLS } from "~dtos/constants/spells/spell";
 import { useState } from "react";
+import SpellFilters from "./SpellFilters/SpellFilters";
 
 enum SectionIds {
   KNOWN_SPELLS = "knownSpells",
@@ -34,10 +35,6 @@ export default function SpellManagementTabBody({
   const TEXT: SpellManagementText = t("spellManagement", {
     returnObjects: true,
   });
-  const [openedSection, setOpenedSection] = useState<string>();
-
-  const lang = i18n.language;
-
   const referenceClass = findReferenceClass(
     classLevel.name,
     classLevel.edition,
@@ -56,6 +53,10 @@ export default function SpellManagementTabBody({
     TEXT.card.header.names,
     character?.spells ?? [],
   );
+  const [openedSection, setOpenedSection] = useState<string>();
+  const [filteredSpells, setFilteredSpells] = useState(learnableSpells);
+
+  const lang = i18n.language;
 
   const isOpenedSection = (id: string) => id === openedSection;
 
@@ -98,13 +99,21 @@ export default function SpellManagementTabBody({
           handleEvent={handleEvent}
           isOpen={isOpenedSection(SectionIds.ADD_SPELL)}
         >
-          <SpellList
-            spells={learnableSpells}
-            emptyDataText={TEXT.emptyList.addSpells}
-            cardText={TEXT.card}
-            lang={lang}
-            character={character}
-          />
+          <div>
+            <SpellFilters
+              classLevel={classLevel}
+              spells={learnableSpells}
+              setFilteredSpells={setFilteredSpells}
+              text={TEXT.filters}
+            />
+            <SpellList
+              spells={filteredSpells}
+              emptyDataText={TEXT.emptyList.addSpells}
+              cardText={TEXT.card}
+              lang={lang}
+              character={character}
+            />
+          </div>
         </SpellSection>
       </div>
     )
