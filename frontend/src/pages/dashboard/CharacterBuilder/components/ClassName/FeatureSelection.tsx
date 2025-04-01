@@ -21,6 +21,7 @@ import ConfirmDeleteModalText from "@/locales/interfaces/Modals/ConfirmDeleteMod
 import ClassTableComponent from "./ClassTableComponent";
 import { findReferenceClass } from "~dtos/constants/classes/utils/utils";
 import ClassFeatureTabBody from "./partials/ClassFeature/ClassFeatureTabBody";
+import SpellManagementTabBody from "./partials/SpellsManagement/SpellManagementTabBody";
 
 interface Props {
   readonly characterId?: string;
@@ -189,10 +190,14 @@ function FeatureSelection({ characterId = "" }: Props) {
                         <ClassFeatureTabBody
                           character={character}
                           classLevel={classLevel}
-                          characterId={characterId}
                         />
                       </Tab.Panel>
-                      <Tab.Panel className="leading-relaxed"></Tab.Panel>
+                      <Tab.Panel className="leading-relaxed">
+                        <SpellManagementTabBody
+                          character={character}
+                          classLevel={classLevel}
+                        />
+                      </Tab.Panel>
                     </Tab.Panels>
                   </div>
                 </Tab.Group>
