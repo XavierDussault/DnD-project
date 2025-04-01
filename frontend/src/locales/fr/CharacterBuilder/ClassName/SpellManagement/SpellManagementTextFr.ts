@@ -1,5 +1,6 @@
 import SpellManagementText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellManagementText";
 import { SpellCardTextFr } from "./SpellCardTextFr";
+import { SpellTextFr } from "@/locales/fr/Character/SpellTextFr";
 
 export const SpellManagementTextFr: SpellManagementText = {
   sections: {
@@ -18,4 +19,9 @@ export const SpellManagementTextFr: SpellManagementText = {
     },
   },
   card: SpellCardTextFr,
+  filters: {
+    inputPlaceholder: "Entrez un nom de sort",
+    buttonsLabel: "Filtrer par niveau",
+    spellNames: SpellTextFr,
+  },
 };

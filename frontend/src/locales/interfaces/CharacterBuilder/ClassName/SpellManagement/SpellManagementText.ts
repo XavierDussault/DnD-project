@@ -1,3 +1,4 @@
+import SpellText from "@/locales/interfaces/Character/SpellText";
 import SpellCardText from "./SpellCardText";
 
 export default interface SpellManagementText {
@@ -7,4 +8,9 @@ export default interface SpellManagementText {
     addSpells: { title: string; description: string };
   };
   card: SpellCardText;
+  filters: {
+    inputPlaceholder: string;
+    buttonsLabel: string;
+    spellNames: SpellText;
+  };
 }
