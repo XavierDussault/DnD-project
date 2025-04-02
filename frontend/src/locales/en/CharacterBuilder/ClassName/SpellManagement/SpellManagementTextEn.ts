@@ -20,6 +20,8 @@ export const SpellManagementTextEn: SpellManagementText = {
   },
   card: SpellCardTextEn,
   filters: {
+    cantripsKnown: "Cantrips",
+    knownSpells: "Known Spells",
     inputPlaceholder: "Filter By Name",
     buttonsLabel: "Filter By Spell Level",
     spellNames: SpellTextEn,

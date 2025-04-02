@@ -10,6 +10,7 @@ export interface SpellCardProps {
   readonly isKnown?: boolean;
   readonly text: SpellCardText;
   readonly lang: string;
+  readonly canLearn: boolean;
   readonly onLearnClicked: (spell: Spell) => void;
   readonly onDeleteClicked: (spell: Spell) => void;
 }
@@ -19,6 +20,7 @@ export default function SpellCard({
   isKnown = false,
   text,
   lang,
+  canLearn,
   onLearnClicked,
   onDeleteClicked,
 }: SpellCardProps) {
@@ -34,6 +36,7 @@ export default function SpellCard({
         isKnown={isKnown}
         text={text}
         lang={lang}
+        canLearn={canLearn}
         onLearnClicked={() => onLearnClicked(spell)}
         onDeleteClicked={() => onDeleteClicked(spell)}
       />

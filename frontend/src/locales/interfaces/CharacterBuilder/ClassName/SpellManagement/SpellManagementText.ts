@@ -9,6 +9,8 @@ export default interface SpellManagementText {
   };
   card: SpellCardText;
   filters: {
+    cantripsKnown: string;
+    knownSpells: string;
     inputPlaceholder: string;
     buttonsLabel: string;
     spellNames: SpellText;

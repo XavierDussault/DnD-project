@@ -16,6 +16,7 @@ export default function SpellHeader({
   isOpen,
   onOpen,
   isAdded = false,
+  canLearn,
   onLearnClicked,
   onDeleteClicked,
 }: Props) {
@@ -123,11 +124,12 @@ export default function SpellHeader({
               </span>
             ) : (
               <button
-                className="ct-button character-button ddbc-button character-button-small character-button-outline min-w-[43px] bg-white border-[#96bf6b] text-[#96bf6b] text-[8px] min-[22px] p-[5px] border rounded-[3px] inline-block uppercase transition-all duration-[50ms] hover:bg-white hover:text-[#96bf6b] hover:shadow-[inset_0_0_4px_2px_#e6e6e6]"
+                className={`ct-button character-button ddbc-button character-button-small character-button-outline min-w-[43px] bg-white border-[#96bf6b] text-[#96bf6b] text-[8px] min-[22px] p-[5px] border rounded-[3px] inline-block uppercase transition-all duration-[50ms] hover:bg-white hover:text-[#96bf6b] hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]`}
                 onClick={(e) => {
                   e.stopPropagation();
                   onLearnClicked(spell);
                 }}
+                disabled={!canLearn}
               >
                 <span>{HEADER_TEXT.learn}</span>
               </button>

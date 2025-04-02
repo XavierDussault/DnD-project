@@ -1,11 +1,8 @@
 import FilterButtonLine from "./FilterButtonLine";
-import { ClassLevel } from "~dtos/dto/character-dto";
 import {
   filterPreciseLevelsSpells,
   filterWithLanguageQueryText,
-  findMaxSpellLevel,
 } from "~dtos/utils/spellsUtils";
-import { findReferenceClass } from "~dtos/constants/classes/utils/utils";
 import Spell from "~dtos/constants/spells/spell";
 import { useState, useEffect } from "react";
 import { InputField } from "@/components/Base/Form/InputField";
@@ -13,27 +10,24 @@ import Lucide from "@/components/Base/Lucide";
 import SpellManagementText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellManagementText";
 
 interface Props {
-  readonly classLevel: ClassLevel;
   readonly spells: Spell[];
+  readonly characterSpells: Spell[];
   readonly setFilteredSpells: (spells: Spell[]) => void;
   readonly text: SpellManagementText["filters"];
+  readonly maxCantrips: number;
+  readonly maxSpells: number;
+  readonly maxSpellLevel: number;
 }
 
 export default function SpellFilters({
-  classLevel,
   spells,
+  characterSpells,
   setFilteredSpells,
   text,
+  maxCantrips,
+  maxSpells,
+  maxSpellLevel,
 }: Props) {
-  const referenceClass = findReferenceClass(
-    classLevel.name,
-    classLevel.edition,
-  );
-
-  const maxSpellLevel = referenceClass
-    ? findMaxSpellLevel(referenceClass, classLevel.level)
-    : 0;
-
   const [selectedLevels, setSelectedLevels] = useState<number[]>([]);
   const [queryFilter, setQueryFilter] = useState<string>("");
 
@@ -59,8 +53,23 @@ export default function SpellFilters({
     );
   };
 
+  const knownCantrips = characterSpells.filter((knownSpell) =>
+    filterPreciseLevelsSpells(knownSpell, [0]),
+  ).length;
+
+  const knownSpells = characterSpells.filter((knownSpell) =>
+    filterPreciseLevelsSpells(
+      knownSpell,
+      Array.from({ length: maxSpellLevel }, (_, i) => i + 1),
+    ),
+  ).length;
+
   return (
     <div>
+      <div className="text-sm my-2.5 mx-0">
+        <div>{`${text.cantripsKnown}: ${knownCantrips}/${maxCantrips}`}</div>
+        <div> {`${text.knownSpells}: ${knownSpells}/${maxSpells}`}</div>
+      </div>
       <div className="my-2.5 mx-0">
         <InputField
           name="spellFilter"

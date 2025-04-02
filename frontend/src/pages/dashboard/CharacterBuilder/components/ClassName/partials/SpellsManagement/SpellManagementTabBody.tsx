@@ -7,6 +7,7 @@ import {
   filterHigherLevels,
   filterSpellClass,
   findMaxSpellLevel,
+  getMaxSpellsToLearn,
   sortSpells,
 } from "~dtos/utils/spellsUtils";
 import { findReferenceClass } from "~dtos/constants/classes/utils/utils";
@@ -68,6 +69,10 @@ export default function SpellManagementTabBody({
     }
   };
 
+  const { maxCantrips, maxSpells } = character?.abilityScores
+    ? getMaxSpellsToLearn(classLevel, character.abilityScores)
+    : { maxCantrips: 0, maxSpells: 0 };
+
   return (
     character && (
       <div className="mt-5">
@@ -90,6 +95,9 @@ export default function SpellManagementTabBody({
             cardText={TEXT.card}
             lang={lang}
             character={character}
+            maxCantrips={maxCantrips}
+            maxSpells={maxSpells}
+            maxSpellLevel={maxSpellLevel}
           />
         </SpellSection>
 
@@ -101,17 +109,27 @@ export default function SpellManagementTabBody({
         >
           <div>
             <SpellFilters
-              classLevel={classLevel}
               spells={learnableSpells}
+              characterSpells={character.spells}
               setFilteredSpells={setFilteredSpells}
               text={TEXT.filters}
+              maxCantrips={maxCantrips}
+              maxSpells={maxSpells}
+              maxSpellLevel={maxSpellLevel}
             />
             <SpellList
-              spells={filteredSpells}
+              spells={sortSpells(
+                filteredSpells,
+                TEXT.card.header.names,
+                character?.spells ?? [],
+              )}
               emptyDataText={TEXT.emptyList.addSpells}
               cardText={TEXT.card}
               lang={lang}
               character={character}
+              maxCantrips={maxCantrips}
+              maxSpells={maxSpells}
+              maxSpellLevel={maxSpellLevel}
             />
           </div>
         </SpellSection>

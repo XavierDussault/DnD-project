@@ -20,6 +20,8 @@ export const SpellManagementTextFr: SpellManagementText = {
   },
   card: SpellCardTextFr,
   filters: {
+    cantripsKnown: "Tours de magie",
+    knownSpells: "Sorts appris",
     inputPlaceholder: "Entrez un nom de sort",
     buttonsLabel: "Filtrer par niveau",
     spellNames: SpellTextFr,
