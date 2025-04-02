@@ -1,7 +1,19 @@
 import { CharacterClass } from "~dtos/constants/classes/character-class";
+import {
+  findReferenceClass,
+  getAbilityScoreModifier,
+} from "~dtos/constants/classes/utils/utils";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import Spell, { ALL_SPELLS } from "~dtos/constants/spells/spell";
+import { AbilityScores, ClassLevel } from "~dtos/dto/character-dto";
+import { Ability } from "~dtos/enums/ability";
 import { ClassName } from "~dtos/enums/class-name";
+
+const SPELLCASTING_ABILITIES = [
+  Ability.CHARISMA,
+  Ability.INTELLIGENCE,
+  Ability.WISDOM,
+];
 
 export function findMaxSpellLevel(
   characterClass: CharacterClass,
@@ -89,4 +101,66 @@ export function sortSpells(
 
 export function findReferenceSpell(name: SpellName, edition = 2014) {
   return ALL_SPELLS.find((spell) => equalsSpell(spell, { name, edition }));
+}
+
+export function getMaxSpellsToLearn(
+  classLevel: ClassLevel,
+  abilityScores: AbilityScores,
+) {
+  const referenceCLass = findReferenceClass(
+    classLevel.name,
+    classLevel.edition,
+  );
+  const maxCantrips = getMaxCantrips(classLevel.level, referenceCLass);
+  const maxSpells = getMaxSpellsKnown(
+    classLevel,
+    abilityScores,
+    referenceCLass,
+  );
+
+  return { maxCantrips, maxSpells };
+}
+
+function getMaxCantrips(level: number, characterClass?: CharacterClass) {
+  const cantripsColumn =
+    characterClass?.table?.columns?.find(
+      (column) => column.key === "cantrips",
+    ) ?? undefined;
+  return cantripsColumn ? (cantripsColumn.values[level - 1] as number) ?? 0 : 0;
+}
+
+function getMaxSpellsKnown(
+  { name, level }: ClassLevel,
+  abilityScores: AbilityScores,
+  characterClass?: CharacterClass,
+) {
+  const spellKnowColumn =
+    characterClass?.table?.columns?.find((column) => column.key === "spells") ??
+    undefined;
+  console.log("spellKnowColumn", spellKnowColumn);
+
+  if (spellKnowColumn) {
+    return (spellKnowColumn.values[level - 1] as number) ?? 0;
+  }
+  console.log("spellSlotsColumns", characterClass?.table);
+
+  const spellSlotsColumns = characterClass?.table?.spellsSlotsColumns;
+  console.log("spellSlotsColumns", spellSlotsColumns?.length);
+
+  if (spellSlotsColumns?.length === 9) {
+    const spellCasingAbility = Array.isArray(characterClass?.primaryAbility)
+      ? characterClass?.primaryAbility.find((ability) =>
+          SPELLCASTING_ABILITIES.includes(ability),
+        )
+      : (characterClass?.primaryAbility as Ability);
+    console.log("spellCasingAbility", spellCasingAbility?.length);
+
+    return spellCasingAbility
+      ? getAbilityScoreModifier(spellCasingAbility, abilityScores) + level
+      : 0;
+  }
+
+  return name === ClassName.PALADIN
+    ? getAbilityScoreModifier(Ability.CHARISMA, abilityScores) + level / 2
+    : 0;
 }
