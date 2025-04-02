@@ -137,15 +137,12 @@ function getMaxSpellsKnown(
   const spellKnowColumn =
     characterClass?.table?.columns?.find((column) => column.key === "spells") ??
     undefined;
-  console.log("spellKnowColumn", spellKnowColumn);
 
   if (spellKnowColumn) {
     return (spellKnowColumn.values[level - 1] as number) ?? 0;
   }
-  console.log("spellSlotsColumns", characterClass?.table);
 
   const spellSlotsColumns = characterClass?.table?.spellsSlotsColumns;
-  console.log("spellSlotsColumns", spellSlotsColumns?.length);
 
   if (spellSlotsColumns?.length === 9) {
     const spellCasingAbility = Array.isArray(characterClass?.primaryAbility)
@@ -153,7 +150,6 @@ function getMaxSpellsKnown(
           SPELLCASTING_ABILITIES.includes(ability),
         )
       : (characterClass?.primaryAbility as Ability);
-    console.log("spellCasingAbility", spellCasingAbility?.length);
 
     return spellCasingAbility
       ? getAbilityScoreModifier(spellCasingAbility, abilityScores) + level

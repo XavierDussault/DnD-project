@@ -2,7 +2,7 @@ import {
   findReferenceClass,
   getAbilityScoreModifier,
 } from "~dtos/constants/classes/utils/utils";
-import { Character } from "~dtos/dto/character-dto";
+import { AbilityScores, Character } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
 import { HitPointsManagement } from "~dtos/enums/hit-points-management";
 
@@ -48,7 +48,7 @@ export function getFixedHp(character?: Character) {
     );
     const hitDie = matchingClass ? matchingClass.hitDie : 0;
     return (
-      (baseClass ? baseClass.level : 0) *
+      (baseClass ? classLevel.level : 0) *
       (Math.ceil(getAverageHitDieValue(hitDie)) + constitutionModifier)
     );
   });
@@ -92,8 +92,10 @@ export function getTotalAverageHp(character?: Character) {
     ? matchingBaseClass.hitDie + constitutionModifier
     : 0;
   const firstClassBonusHp = baseClass
-    ? Math.floor((baseClass.level - 1) * getAverageHitDieValue(baseHitDie)) +
-      constitutionModifier
+    ? Math.floor(
+        (baseClass.level - 1) *
+          (getAverageHitDieValue(baseHitDie) + constitutionModifier),
+      )
     : 0;
 
   const multiclasses = character.classes.slice(1);
@@ -106,7 +108,7 @@ export function getTotalAverageHp(character?: Character) {
     const hitDie = matchingClass ? matchingClass.hitDie : 0;
     return (
       Math.floor(
-        (baseClass ? baseClass.level : 0) * getAverageHitDieValue(hitDie),
+        (matchingClass ? classLevel.level : 0) * getAverageHitDieValue(hitDie),
       ) + constitutionModifier
     );
   });
@@ -119,13 +121,18 @@ export function getTotalAverageHp(character?: Character) {
   return firstLevelHp + firstClassBonusHp + multiClassBonusHp;
 }
 
-export function getTotalPossibleHp(hitDice: string[]) {
+export function getTotalPossibleHp(
+  hitDice: string[],
+  abilityScores: AbilityScores,
+) {
   let totalPossibleHp = 0;
 
   hitDice.forEach((hitDie) => {
     const diceValues = hitDie.split("d");
     totalPossibleHp +=
-      parseInt(diceValues[0] ?? "0", 10) * parseInt(diceValues[1] ?? "0", 10);
+      parseInt(diceValues[0] ?? "0", 10) *
+      (parseInt(diceValues[1] ?? "0", 10) +
+        getAbilityScoreModifier(Ability.CONSTITUTION, abilityScores));
   });
   return totalPossibleHp;
 }

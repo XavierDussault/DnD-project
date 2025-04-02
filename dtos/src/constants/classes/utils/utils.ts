@@ -148,10 +148,5 @@ export function getAbilityScoreModifier(
   ability: Ability,
   abilityScores: AbilityScores,
 ) {
-  console.log(
-    `${ability} modifier`,
-    ((abilityScores as Record<Ability, number>)[ability] - 10) / 2,
-  );
-
   return ((abilityScores as Record<Ability, number>)[ability] - 10) / 2;
 }
