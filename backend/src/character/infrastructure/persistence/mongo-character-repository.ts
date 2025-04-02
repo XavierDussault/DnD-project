@@ -45,6 +45,7 @@ export class MongoCharacterRepository implements CharacterRepository {
             name: spell.name,
             edition: spell.edition,
           })),
+          abilityScores: character.abilityScores,
         },
         create: {
           id: character.id,
@@ -68,6 +69,7 @@ export class MongoCharacterRepository implements CharacterRepository {
             name: spell.name,
             edition: spell.edition,
           })),
+          abilityScores: character.abilityScores,
         },
       });
       return this.mapToCharacter(savedValue);

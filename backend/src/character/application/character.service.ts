@@ -18,8 +18,11 @@ import { CharacterProficiencyService } from './character-proficiencies.service';
 import { CharacterClass } from '~dtos/constants/classes/character-class';
 import { SpellRequest } from '../api/requests/spell-request';
 import { findReferenceSpell } from '~dtos/utils/spellsUtils';
+import { Ability } from '~dtos/enums/ability';
 @Injectable()
 export class CharacterService {
+  private static readonly BASE_ABILITY_SCORE = 10;
+
   constructor(
     private readonly characterAssembler: CharacterAssembler,
     @Inject(CharacterRepository)
@@ -234,6 +237,14 @@ export class CharacterService {
         languages: [],
       },
       spells: [],
+      abilityScores: {
+        [Ability.STRENGTH]: this.BASE_ABILITY_SCORE,
+        [Ability.DEXTERITY]: this.BASE_ABILITY_SCORE,
+        [Ability.CONSTITUTION]: this.BASE_ABILITY_SCORE,
+        [Ability.INTELLIGENCE]: this.BASE_ABILITY_SCORE,
+        [Ability.WISDOM]: this.BASE_ABILITY_SCORE,
+        [Ability.CHARISMA]: this.BASE_ABILITY_SCORE,
+      },
     };
   }
 

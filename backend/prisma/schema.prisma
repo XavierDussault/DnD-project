@@ -36,6 +36,7 @@ model Character {
   choices       Choices
   proficiencies Proficiencies
   spells        Spell[]
+  abilityScores AbilityScores
 }
 
 type ClassLevel {
@@ -79,7 +80,15 @@ type Proficiencies {
 }
 
 type Spell {
-  name        String
-  edition     Int
+  name         String
+  edition      Int
 }
 
+type AbilityScores {
+  Strength     Int
+  Dexterity    Int
+  Constitution Int
+  Intelligence Int
+  Wisdom       Int
+  Charisma     Int
+}

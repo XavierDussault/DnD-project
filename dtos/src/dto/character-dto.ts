@@ -29,6 +29,7 @@ export interface Character extends CharacterUpdatable {
   classes: ClassLevel[];
   hitDice: string[];
   proficiencies: Proficiencies;
+  abilityScores: AbilityScores;
 }
 
 export interface PreferenceOptions {
@@ -70,3 +71,7 @@ export interface Proficiencies {
   savingThrows: Ability[];
   languages: Language[];
 }
+
+export type AbilityScores = {
+  [key in Ability]: number;
+};

@@ -25,6 +25,7 @@ export interface Character {
   choices: Choices;
   proficiencies: Proficiencies;
   spells: Spell[];
+  abilityScores: AbilityScores;
 }
 
 export interface PreferencesOptions {
@@ -66,3 +67,7 @@ export interface Proficiencies {
   savingThrows: Ability[];
   languages: Language[];
 }
+
+export type AbilityScores = {
+  [key in Ability]: number;
+};

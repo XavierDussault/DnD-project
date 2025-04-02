@@ -24,6 +24,7 @@ export class CharacterAssembler {
       character.choices,
       character.proficiencies,
       character.spells,
+      character.abilityScores,
       character.species,
     );
   }

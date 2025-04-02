@@ -7,6 +7,7 @@ import {
   HealthPoints,
   Proficiencies,
 } from '~dtos/dto/character-dto';
+import { AbilityScores } from '../../../../../dtos/src/dto/character-dto';
 
 export class CharacterDto implements Character {
   constructor(
@@ -21,6 +22,7 @@ export class CharacterDto implements Character {
     public choices: Choices,
     public proficiencies: Proficiencies,
     public spells: Spell[],
+    public abilityScores: AbilityScores,
     public species?: string,
   ) {}
 }
