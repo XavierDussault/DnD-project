@@ -1,5 +1,9 @@
-import { findReferenceClass } from "~dtos/constants/classes/utils/utils";
+import {
+  findReferenceClass,
+  getAbilityScoreModifier,
+} from "~dtos/constants/classes/utils/utils";
 import { Character } from "~dtos/dto/character-dto";
+import { Ability } from "~dtos/enums/ability";
 import { HitPointsManagement } from "~dtos/enums/hit-points-management";
 
 export const getTextFromValue = (
@@ -18,14 +22,21 @@ export function getFixedHp(character?: Character) {
   if (!character?.classes) {
     return 0;
   }
+  const constitutionModifier = getAbilityScoreModifier(
+    Ability.CONSTITUTION,
+    character.abilityScores,
+  );
   const baseClass = character.classes[0];
   const matchingBaseClass = baseClass
     ? findReferenceClass(baseClass.name, baseClass.edition)
     : undefined;
   const baseHitDie = matchingBaseClass ? matchingBaseClass.hitDie : 0;
-  const firstLevelHp = matchingBaseClass ? matchingBaseClass.hitDie + 0 : 0;
+  const firstLevelHp = matchingBaseClass
+    ? matchingBaseClass.hitDie + constitutionModifier
+    : 0;
   const firstClassBonusHp = baseClass
-    ? (baseClass.level - 1) * (Math.ceil(getAverageHitDieValue(baseHitDie)) + 0)
+    ? (baseClass.level - 1) *
+      (Math.ceil(getAverageHitDieValue(baseHitDie)) + constitutionModifier)
     : 0;
 
   const multiclasses = character.classes.slice(1);
@@ -38,7 +49,7 @@ export function getFixedHp(character?: Character) {
     const hitDie = matchingClass ? matchingClass.hitDie : 0;
     return (
       (baseClass ? baseClass.level : 0) *
-      (Math.ceil(getAverageHitDieValue(hitDie)) + 0)
+      (Math.ceil(getAverageHitDieValue(hitDie)) + constitutionModifier)
     );
   });
 
@@ -68,14 +79,21 @@ export function getTotalAverageHp(character?: Character) {
   if (!character) {
     return 0;
   }
+  const constitutionModifier = getAbilityScoreModifier(
+    Ability.CONSTITUTION,
+    character.abilityScores,
+  );
   const baseClass = character.classes[0];
   const matchingBaseClass = baseClass
     ? findReferenceClass(baseClass.name, baseClass.edition)
     : undefined;
   const baseHitDie = matchingBaseClass ? matchingBaseClass.hitDie : 0;
-  const firstLevelHp = matchingBaseClass ? matchingBaseClass.hitDie + 0 : 0;
+  const firstLevelHp = matchingBaseClass
+    ? matchingBaseClass.hitDie + constitutionModifier
+    : 0;
   const firstClassBonusHp = baseClass
-    ? Math.floor((baseClass.level - 1) * getAverageHitDieValue(baseHitDie)) + 0
+    ? Math.floor((baseClass.level - 1) * getAverageHitDieValue(baseHitDie)) +
+      constitutionModifier
     : 0;
 
   const multiclasses = character.classes.slice(1);
@@ -89,7 +107,7 @@ export function getTotalAverageHp(character?: Character) {
     return (
       Math.floor(
         (baseClass ? baseClass.level : 0) * getAverageHitDieValue(hitDie),
-      ) + 0
+      ) + constitutionModifier
     );
   });
 

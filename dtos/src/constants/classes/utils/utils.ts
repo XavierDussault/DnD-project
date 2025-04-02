@@ -7,6 +7,7 @@ import { SKILLS } from "~dtos/constants/skills";
 import { THIEVES_TOOLS } from "~dtos/enums/tools/tool";
 import { CHOOSABLE_LANGUAGES } from "~dtos/enums/languages/languages";
 import { Metamagic } from "~dtos/enums/metamagic";
+import { AbilityScores } from "~dtos/dto/character-dto";
 
 const getAbilityOptions: { value: string; text: string }[] = Object.values(
   Ability,
@@ -141,4 +142,16 @@ export function findReferenceClass(className: ClassName, edition: number) {
     (characterClass) =>
       characterClass.type === className && characterClass.edition === edition,
   );
+}
+
+export function getAbilityScoreModifier(
+  ability: Ability,
+  abilityScores: AbilityScores,
+) {
+  console.log(
+    `${ability} modifier`,
+    ((abilityScores as Record<Ability, number>)[ability] - 10) / 2,
+  );
+
+  return ((abilityScores as Record<Ability, number>)[ability] - 10) / 2;
 }
