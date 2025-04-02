@@ -21,6 +21,7 @@ import {
 } from "~dtos/utils/spellsUtils";
 import { translateOptionText } from "./utils";
 import { findReferenceClass } from "~dtos/constants/classes/utils/utils";
+import { Ability } from "~dtos/enums/ability";
 
 function getSelectedChoices(selectedOptions?: Choices) {
   return new Set(
@@ -36,14 +37,21 @@ function getSelectedChoices(selectedOptions?: Choices) {
 
 export function getAvailableOptions(
   optionGroup: OptionGroup,
+  character: Character,
   selectedOptions?: Choices,
   currentValue = "",
-  character?: Character,
 ) {
+  if (optionGroup.type === "abilityScores") {
+    return optionGroup.options.filter(
+      (option) =>
+        option.value === currentValue ||
+        character?.abilityScores[option.value as Ability] < 20,
+    );
+  }
+
   if (optionGroup.isInfinite) {
     return optionGroup.options;
   }
-  // TODO ajouter une condition sur AbilityScoreImprovement
 
   const allSelectedValues = getSelectedChoices(selectedOptions);
 

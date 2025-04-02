@@ -151,12 +151,23 @@ function getMaxSpellsKnown(
         )
       : (characterClass?.primaryAbility as Ability);
 
-    return spellCasingAbility
-      ? getAbilityScoreModifier(spellCasingAbility, abilityScores) + level
+    const spellcastingMod = spellCasingAbility
+      ? getAbilityScoreModifier(Ability.CHARISMA, abilityScores)
       : 0;
+    const modifierSpellCount = spellcastingMod >= 0 ? spellcastingMod : 0;
+
+    return modifierSpellCount + level;
   }
 
-  return name === ClassName.PALADIN
-    ? getAbilityScoreModifier(Ability.CHARISMA, abilityScores) + level / 2
-    : 0;
+  if (name === ClassName.PALADIN) {
+    const paladinSpellcastingMod = getAbilityScoreModifier(
+      Ability.CHARISMA,
+      abilityScores,
+    );
+    const modifierSpellCount =
+      paladinSpellcastingMod >= 0 ? paladinSpellcastingMod : 0;
+    const spellCount = modifierSpellCount + Math.floor(level / 2);
+    return spellCount > 0 ? spellCount : 1;
+  }
+  return 0;
 }

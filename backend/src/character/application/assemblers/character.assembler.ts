@@ -1,9 +1,16 @@
 import { Injectable } from '@nestjs/common';
 import { CharacterDto } from '../dtos/character.dto';
-import { Character, ClassLevel } from 'src/character/domain/character';
+import {
+  AbilityScores,
+  Character,
+  Choice,
+  Choices,
+  ClassLevel,
+} from 'src/character/domain/character';
 import { PreferenceOptions } from '~dtos/dto/character-dto';
 import { CLASSES } from '~dtos/constants/classes/character-class';
 import { xpTable } from '~dtos/constants/xp-table';
+import { Ability } from '~dtos/enums/ability';
 
 @Injectable()
 export class CharacterAssembler {
@@ -24,7 +31,7 @@ export class CharacterAssembler {
       character.choices,
       character.proficiencies,
       character.spells,
-      character.abilityScores,
+      this.calculateAbilityScores(character.choices, character.abilityScores),
       character.species,
     );
   }
@@ -64,6 +71,37 @@ export class CharacterAssembler {
   private findMatchingClass(classLevel: ClassLevel) {
     return CLASSES.find(
       (characterClass) => characterClass.type === classLevel.name,
+    );
+  }
+
+  private calculateAbilityScores(
+    choices: Choices,
+    abilityScores: AbilityScores,
+  ) {
+    const allChoices = [
+      choices.background,
+      choices.classSelection,
+      choices.species,
+    ].flat();
+
+    return Object.values(Ability).reduce(
+      (acc, ability) => {
+        acc[ability] =
+          (abilityScores[ability as keyof AbilityScores] || 0) +
+          this.findAbilityImprovement(allChoices, ability);
+        return acc;
+      },
+      {} as Record<Ability, number>,
+    );
+  }
+
+  private findAbilityImprovement(choices: Choice[], ability: Ability) {
+    return choices.reduce(
+      (counter, choice) =>
+        choice.id.includes('abilityScores.') && ability === choice.value
+          ? counter + 1
+          : counter,
+      0,
     );
   }
 }

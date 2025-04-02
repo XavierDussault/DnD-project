@@ -73,37 +73,39 @@ export default function ClassFeatureSelect({
       : "defaultOption";
 
   return (
-    <div>
-      <CustomSelect
-        control={control}
-        placeholder={text.placeholder(
-          text.placeholdersValues[
-            placeholdersValues as keyof ClassModalText["features"]["placeholdersValues"]
-          ],
-        )}
-        name={id}
-        id={id}
-        options={getAvailableOptions(
-          optionGroup,
-          character?.choices,
-          currentValue,
-          character,
-        )}
-        className="mt-2.5"
-        allowEmpty
-        value={currentValue}
-        onChange={(newValue) =>
-          handleSelectChange(newValue, optionGroup.section, optionGroup.type)
-        }
-      />
-      {optionDescription && (
-        <OptionDescription
-          lang={lang}
-          optionGroup={optionGroup}
-          description={optionDescription}
-          spellDetailText={text.spellDetails}
+    character && (
+      <div>
+        <CustomSelect
+          control={control}
+          placeholder={text.placeholder(
+            text.placeholdersValues[
+              placeholdersValues as keyof ClassModalText["features"]["placeholdersValues"]
+            ],
+          )}
+          name={id}
+          id={id}
+          options={getAvailableOptions(
+            optionGroup,
+            character,
+            character?.choices,
+            currentValue,
+          )}
+          className="mt-2.5"
+          allowEmpty
+          value={currentValue}
+          onChange={(newValue) =>
+            handleSelectChange(newValue, optionGroup.section, optionGroup.type)
+          }
         />
-      )}
-    </div>
+        {optionDescription && (
+          <OptionDescription
+            lang={lang}
+            optionGroup={optionGroup}
+            description={optionDescription}
+            spellDetailText={text.spellDetails}
+          />
+        )}
+      </div>
+    )
   );
 }

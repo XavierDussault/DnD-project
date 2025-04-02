@@ -148,5 +148,7 @@ export function getAbilityScoreModifier(
   ability: Ability,
   abilityScores: AbilityScores,
 ) {
-  return ((abilityScores as Record<Ability, number>)[ability] - 10) / 2;
+  return Math.floor(
+    ((abilityScores as Record<Ability, number>)[ability] - 10) / 2,
+  );
 }

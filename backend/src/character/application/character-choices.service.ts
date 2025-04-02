@@ -54,21 +54,17 @@ export class CharacterChoiceService {
           );
         }
       }
-    } else {
-      if (newChoice.value) {
-        character.choices[request.section].push(newChoice);
+    } else if (newChoice.value) {
+      character.choices[request.section].push(newChoice);
 
-        if (proficiencyKey) {
-          this.proficiencyService.addProficiency(
-            character,
-            proficiencyKey,
-            newChoice.value,
-          );
-        } else if (isSpellChoice) {
-          character.spells.push(
-            findReferenceSpell(newChoice.value as SpellName),
-          );
-        }
+      if (proficiencyKey) {
+        this.proficiencyService.addProficiency(
+          character,
+          proficiencyKey,
+          newChoice.value,
+        );
+      } else if (isSpellChoice) {
+        character.spells.push(findReferenceSpell(newChoice.value as SpellName));
       }
     }
   }
