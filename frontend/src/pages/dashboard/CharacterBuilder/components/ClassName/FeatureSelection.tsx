@@ -23,6 +23,7 @@ import { findReferenceClass } from "~dtos/constants/classes/utils/utils";
 import ClassFeatureTabBody from "./partials/ClassFeature/ClassFeatureTabBody";
 import SpellManagementTabBody from "./partials/SpellsManagement/SpellManagementTabBody";
 import Loading from "@/components/Loading";
+import FeatureSelectionTabGroup from "./FeatureSelectionTabGroup";
 
 interface Props {
   readonly characterId?: string;
@@ -64,7 +65,6 @@ function FeatureSelection({ characterId = "" }: Props) {
   const [showManageHpModal, setShowManageHpModal] = useState(false);
   const [showRemoveClassModal, setShowRemoveClassModal] = useState(false);
   const [selectedClassName, setSelectedClassName] = useState<ClassName>();
-  const [selectedIndex, setSelectedIndex] = useState<number | undefined>();
 
   function onApplyXpChange(xp: number) {
     updateXp({ xp });
@@ -164,8 +164,8 @@ function FeatureSelection({ characterId = "" }: Props) {
                 updateClassLevel(request);
               }}
               onRemoveClass={() => {
+                setSelectedClassName(classLevel.name);
                 setShowRemoveClassModal(true);
-                characterClass && setSelectedClassName(characterClass?.type);
               }}
             />
             {characterClass?.table && (
@@ -174,67 +174,12 @@ function FeatureSelection({ characterId = "" }: Props) {
                 lang={i18n.language}
               />
             )}
-
-            <div>
-              <div className=" mb-[15px]">
-                <Tab.Group selectedIndex={selectedIndex}>
-                  <div className="flex flex-col px-4">
-                    <div className="mb-4 items-center gap-3.5 px-3 py-2">
-                      <div>
-                        <Tab.List variant="link-tabs">
-                          <Tab className=" flex-none">
-                            <Tab.Button
-                              className="py-2"
-                              as="button"
-                              onClick={() =>
-                                setSelectedIndex((prev) => {
-                                  return prev === 0 ? undefined : 0;
-                                })
-                              }
-                            >
-                              {tabsText.classFeatures}
-                            </Tab.Button>
-                          </Tab>
-                          {hasSpellCasting && (
-                            <Tab className="flex-none">
-                              <Tab.Button
-                                className="py-2"
-                                as="button"
-                                onClick={() =>
-                                  setSelectedIndex((prev) =>
-                                    prev === 1 ? undefined : 1,
-                                  )
-                                }
-                              >
-                                {tabsText.spells}
-                              </Tab.Button>
-                            </Tab>
-                          )}
-                        </Tab.List>
-                      </div>
-                    </div>
-                    <Tab.Panels>
-                      {selectedIndex !== undefined && (
-                        <>
-                          <Tab.Panel className="leading-relaxed">
-                            <ClassFeatureTabBody
-                              character={character}
-                              classLevel={classLevel}
-                            />
-                          </Tab.Panel>
-                          <Tab.Panel className="leading-relaxed">
-                            <SpellManagementTabBody
-                              character={character}
-                              classLevel={classLevel}
-                            />
-                          </Tab.Panel>
-                        </>
-                      )}
-                    </Tab.Panels>
-                  </div>
-                </Tab.Group>
-              </div>
-            </div>
+            <FeatureSelectionTabGroup
+              tabsText={tabsText}
+              character={character}
+              classLevel={classLevel}
+              hasSpellCasting={hasSpellCasting !== undefined}
+            />
           </div>
         );
       })}
@@ -259,7 +204,11 @@ function FeatureSelection({ characterId = "" }: Props) {
         text={DELETE_MODAL_TEXT}
         showDeleteModal={showRemoveClassModal}
         setConfirmDelete={() => {
-          selectedClassName && removeClass({ className: selectedClassName });
+          if (selectedClassName) {
+            removeClass({ className: selectedClassName });
+            setSelectedClassName(undefined);
+            setShowRemoveClassModal(false);
+          }
         }}
         setShowDeleteModal={setShowRemoveClassModal}
       />
