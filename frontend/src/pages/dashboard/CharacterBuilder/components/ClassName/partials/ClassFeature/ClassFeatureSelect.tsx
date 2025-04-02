@@ -20,7 +20,7 @@ interface Props {
   ) => void;
 }
 
-function ClassFeatureSelect({
+export default function ClassFeatureSelect({
   characterClassName = undefined,
   lang,
   text,
@@ -107,4 +107,3 @@ function ClassFeatureSelect({
     </div>
   );
 }
-export default ClassFeatureSelect;

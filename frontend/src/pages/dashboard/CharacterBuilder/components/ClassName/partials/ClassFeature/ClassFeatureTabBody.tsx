@@ -101,6 +101,7 @@ function ClassFeatureTabBody({ character = undefined, classLevel }: Props) {
               feature={feature}
               optionsGroup={recalculatedOptions}
               character={character}
+              classLevel={classLevel}
             />
           );
         })}

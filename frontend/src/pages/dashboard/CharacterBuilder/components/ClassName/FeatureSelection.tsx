@@ -13,15 +13,12 @@ import ClassManageHeader from "./ClassManageHeader";
 import { mapAndSortClassFeatures } from "./utils/utils";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import BuilderClassNameText from "@/locales/interfaces/CharacterBuilder/ClassName/BuilderClassNameText";
-import { Tab } from "@/components/Base/Headless";
 import { UpdateClassLevelRequest } from "~dtos/requests/character/update-class-level-request";
 import { ClassName } from "~dtos/enums/class-name";
 import ConfirmDeleteModal from "@/components/Modal/ConfirmDeleteModal";
 import ConfirmDeleteModalText from "@/locales/interfaces/Modals/ConfirmDeleteModalText";
 import ClassTableComponent from "./ClassTableComponent";
 import { findReferenceClass } from "~dtos/constants/classes/utils/utils";
-import ClassFeatureTabBody from "./partials/ClassFeature/ClassFeatureTabBody";
-import SpellManagementTabBody from "./partials/SpellsManagement/SpellManagementTabBody";
 import Loading from "@/components/Loading";
 import FeatureSelectionTabGroup from "./FeatureSelectionTabGroup";
 

@@ -1,7 +1,7 @@
+import clsx from "clsx";
 import Lucide from "@/components/Base/Lucide";
 import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
-import clsx from "clsx";
 import { Feature, OptionGroup } from "~dtos/constants/classes/character-class";
 
 interface Props {
@@ -10,6 +10,7 @@ interface Props {
   readonly optionsGroup?: OptionGroup[];
   readonly onOpen: (value: boolean) => void;
   readonly isOpen: boolean;
+  readonly isMissingValue: boolean;
 }
 
 function ClassFeatureHeader({
@@ -18,6 +19,7 @@ function ClassFeatureHeader({
   optionsGroup = [],
   onOpen,
   isOpen,
+  isMissingValue,
 }: Props) {
   let choicesAmount = 0;
   optionsGroup.forEach((choice) => {
@@ -34,9 +36,11 @@ function ClassFeatureHeader({
       role="switch"
       tabIndex={0}
       className={clsx([
-        "h-[65px] bg-clip-border px-4 relative z-[2] flex cursor-pointer items-center bg-paper-white bg-[length:100%_65px] transition-[background-image] duration-200 hover:bg-old-paper",
+        "relative z-[2] flex h-[65px] cursor-pointer items-center bg-paper-white bg-[length:100%_65px] bg-clip-border px-4 transition-[background-image] duration-200 hover:bg-old-paper",
         "[&.open]:bg-old-paper [&.open]:duration-100",
+        "[&.missing]:bg-paper-white-highlight [&.missing]:before:absolute [&.missing]:before:-left-1 [&.missing]:before:top-0 [&.missing]:before:z-[3] [&.missing]:before:flex [&.missing]:before:size-5 [&.missing]:before:items-center [&.missing]:before:justify-center [&.missing]:before:rounded-[50%] [&.missing]:before:bg-[#1c9aef] [&.missing]:before:font-bold [&.missing]:before:text-white [&.missing]:before:content-['!'] [&.missing]:[&.open]:bg-old-paper-highlight",
         { open: isOpen },
+        { missing: isMissingValue },
       ])}
       onClick={() => handleEvents()}
       onKeyDown={(e) => {

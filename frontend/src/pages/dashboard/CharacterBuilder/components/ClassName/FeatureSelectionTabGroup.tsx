@@ -18,7 +18,7 @@ export default function FeatureSelectionTabGroup({
   classLevel,
   hasSpellCasting,
 }: Props) {
-  const [selectedIndex, setSelectedIndex] = useState<number | undefined>();
+  const [selectedIndex, setSelectedIndex] = useState<number | undefined>(0);
 
   return (
     <div className=" mb-[15px]">

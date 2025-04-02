@@ -2,7 +2,7 @@ import { ALL_FIGHTING_STYLES } from "~dtos/constants/fighting-style";
 import { Ability } from "~dtos/enums/ability";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
-import { OptionGroup, Option, CLASSES } from "../character-class";
+import { OptionGroup, Option, CLASSES, ClassFeature } from "../character-class";
 import { SKILLS } from "~dtos/constants/skills";
 import { THIEVES_TOOLS } from "~dtos/enums/tools/tool";
 import { CHOOSABLE_LANGUAGES } from "~dtos/enums/languages/languages";
@@ -16,6 +16,15 @@ const getAbilityOptions: { value: string; text: string }[] = Object.values(
 export function getAbilityScoresImprovementInformations() {
   return {
     name: ClassFeatureName.ABILITY_SCORE_IMPROVEMENT,
+    options: [
+      {
+        section: "classSelection",
+        type: "abilityScores",
+        isInfinite: true,
+        updgrades: { level: 0, times: 2 },
+        options: getAbilityOptions,
+      },
+    ],
     descriptionEn: {
       paragraphs: [
         {
@@ -34,15 +43,6 @@ export function getAbilityScoresImprovementInformations() {
         },
       ],
     },
-    choices: [
-      {
-        section: "classSelection",
-        type: "abilityScores",
-        isInfinite: true,
-        updgrades: { level: 0, times: 2 },
-        options: getAbilityOptions,
-      },
-    ],
   };
 }
 export function getFightingStyleInformations(className: ClassName) {
