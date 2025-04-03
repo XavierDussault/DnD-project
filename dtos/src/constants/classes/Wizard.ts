@@ -44,6 +44,7 @@ export const WIZARD_2014: CharacterClass = {
   multiclassRequirements: Ability.INTELLIGENCE,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  spellCastingMethod: "spellbook",
   table: {
     columns: [
       {

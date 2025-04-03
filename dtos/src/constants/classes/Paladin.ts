@@ -45,6 +45,7 @@ export const PALADIN_2014: CharacterClass = {
   multiclassRequirements: [Ability.STRENGTH, Ability.CHARISMA],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  spellCastingMethod: "prepared",
   table: { spellsSlotsColumns: HALFCASTER_SPELL_SLOTS },
   features: [
     {

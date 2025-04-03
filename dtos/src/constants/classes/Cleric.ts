@@ -32,6 +32,7 @@ export const CLERIC_2014: CharacterClass = {
   multiclassRequirements: Ability.WISDOM,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  spellCastingMethod: "prepared",
   table: {
     columns: [
       {

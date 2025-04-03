@@ -56,6 +56,7 @@ export const RANGER_2014: CharacterClass = {
   multiclassRequirements: [Ability.DEXTERITY, Ability.WISDOM],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  spellCastingMethod: "learned",
   table: {
     columns: [
       {

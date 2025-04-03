@@ -79,6 +79,8 @@ export interface ClassTable {
   spellsSlotsColumns?: SpellsSlotColumn[];
 }
 
+export type SpellCastingMethod = "learned" | "prepared" | "spellbook";
+
 export interface CharacterClass extends Class {
   type: ClassName;
   descriptionEn: string;
@@ -93,6 +95,7 @@ export interface CharacterClass extends Class {
     tools: Tool[] | { types: Tool[]; maxOptions: number };
     skillsOptions: { types: Skill[]; maxOptions: number };
   };
+  spellCastingMethod?: SpellCastingMethod;
   // startingEquipement:???
   /* subclasses:SubClass[]*/
   multiclassRequirements: Ability | Ability[] | { or: Ability[] };

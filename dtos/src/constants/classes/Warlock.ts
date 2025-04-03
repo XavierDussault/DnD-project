@@ -53,6 +53,7 @@ export const WARLOCK_2014: CharacterClass = {
   multiclassRequirements: Ability.CHARISMA,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  spellCastingMethod: "learned",
   table: {
     columns: [
       {
