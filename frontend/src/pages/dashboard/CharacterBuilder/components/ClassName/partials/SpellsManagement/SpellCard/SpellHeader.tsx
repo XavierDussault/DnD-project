@@ -3,6 +3,7 @@ import { SpellCardProps } from "./SpellCard";
 import clsx from "clsx";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
 import SpellCardText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellCardText";
+import { SectionIds } from "../SpellManagementTabBody";
 
 interface Props extends SpellCardProps {
   readonly text: SpellCardText;
@@ -17,14 +18,97 @@ export default function SpellHeader({
   onOpen,
   isAdded = false,
   canLearn,
+  spellcastingMethod,
   onLearnClicked,
   onDeleteClicked,
+  sectionId,
 }: Props) {
   const handleEvents = () => {
     onOpen(!isOpen);
   };
 
   const HEADER_TEXT = text.header;
+
+  const getButtonText = (): string | null => {
+    if (spellcastingMethod === "learned") {
+      return HEADER_TEXT.learn;
+    }
+    if (spellcastingMethod === "prepared") {
+      return spell.level === 0 ? HEADER_TEXT.learn : HEADER_TEXT.prepare;
+    }
+    if (spellcastingMethod === "spellbook") {
+      if (sectionId === SectionIds.ADD_SPELL) {
+        return HEADER_TEXT.learn;
+      }
+      if (
+        sectionId === SectionIds.SPELLBOOK ||
+        sectionId === SectionIds.KNOWN_SPELLS
+      ) {
+        return spell.level === 0 ? null : HEADER_TEXT.prepare;
+      }
+    }
+    return null;
+  };
+
+  const renderDeleteButton = () => (
+    <span
+      className="relative size-6 cursor-pointer before:absolute before:ml-[-20px] before:block before:size-3.5 before:bg-charsheet-atlas-red before:bg-[length:50px_14px] before:content-[''] before:[background-position-x:-34px]"
+      onClick={(e) => {
+        e.stopPropagation();
+        onDeleteClicked(spell);
+      }}
+    >
+      {HEADER_TEXT.delete}
+    </span>
+  );
+
+  const renderLearnButton = (buttonText: string | null) => (
+    <button
+      className={`min-w-[43px] bg-white border-[#96bf6b] text-[#96bf6b] text-[8px] min-[22px] p-[5px] border rounded-[3px] inline-block uppercase transition-all duration-[50ms] hover:bg-white hover:text-[#96bf6b] hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]`}
+      onClick={(e) => {
+        e.stopPropagation();
+        onLearnClicked(spell);
+      }}
+      disabled={!canLearn}
+    >
+      {buttonText ?? HEADER_TEXT.learn}
+    </button>
+  );
+
+  const renderTogglePrepareButton = (buttonText: string | null) => (
+    <button
+      className={`min-w-[43px]  border-[#96bf6b] text-[8px] min-[22px] p-[5px] border rounded-[3px] inline-block uppercase transition-all duration-[50ms]  hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]
+        ${
+          isAdded
+            ? "bg-[#96bf6b] text-white hover:bg-[#96bf6b] hover:text-white"
+            : "bg-white text-[#96bf6b] hover:bg-white hover:text-[#96bf6b]"
+        }`}
+      onClick={(e) => {
+        e.stopPropagation();
+        isAdded ? onDeleteClicked(spell) : onLearnClicked(spell);
+      }}
+      disabled={!canLearn && !isAdded}
+    >
+      {!isAdded ? buttonText : HEADER_TEXT.delete}
+    </button>
+  );
+
+  const renderSpellActionButton = () => {
+    const buttonText = getButtonText();
+
+    if (!buttonText && sectionId !== SectionIds.ADD_SPELL) {
+      return null;
+    }
+
+    if (
+      spellcastingMethod === "spellbook" &&
+      sectionId !== SectionIds.ADD_SPELL
+    ) {
+      return renderTogglePrepareButton(buttonText);
+    }
+
+    return isAdded ? renderDeleteButton() : renderLearnButton(buttonText);
+  };
 
   return (
     <div
@@ -111,30 +195,7 @@ export default function SpellHeader({
           </div>
         </div>
         <div className="ml-auto">
-          <div className="text-xs">
-            {isAdded ? (
-              <span
-                className="relative size-6 cursor-pointer before:absolute before:ml-[-20px] before:block before:size-3.5 before:bg-charsheet-atlas-red before:bg-[length:50px_14px] before:content-[''] before:[background-position-x:-34px]"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onDeleteClicked(spell);
-                }}
-              >
-                {HEADER_TEXT.delete}
-              </span>
-            ) : (
-              <button
-                className={`ct-button character-button ddbc-button character-button-small character-button-outline min-w-[43px] bg-white border-[#96bf6b] text-[#96bf6b] text-[8px] min-[22px] p-[5px] border rounded-[3px] inline-block uppercase transition-all duration-[50ms] hover:bg-white hover:text-[#96bf6b] hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]`}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onLearnClicked(spell);
-                }}
-                disabled={!canLearn}
-              >
-                <span>{HEADER_TEXT.learn}</span>
-              </button>
-            )}
-          </div>
+          <div className="text-xs">{renderSpellActionButton()}</div>
         </div>
         <Lucide
           icon="ChevronDown"

@@ -1,10 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
-import { Character, ClassLevel } from "~dtos/dto/character-dto";
 import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
 import { Feature } from "~dtos/constants/classes/character-class";
 import { recalculateOptions } from "../../utils/optionsUtils";
-import { findReferenceClass } from "~dtos/constants/classes/utils/utils";
 import BuilderClassNameText from "@/locales/interfaces/CharacterBuilder/ClassName/BuilderClassNameText";
 import CharacterClassText from "@/locales/interfaces/Character/CharacterClassText";
 import {
@@ -13,12 +11,9 @@ import {
   mapAndSortClassFeatures,
 } from "../../utils/utils";
 import ClassFeature from "../../ClassFeature";
-interface Props {
-  readonly character?: Character;
-  readonly classLevel: ClassLevel;
-}
+import { useCharacterClassContext } from "../hooks/useCharacterClassContext";
 
-function ClassFeatureTabBody({ character = undefined, classLevel }: Props) {
+function ClassFeatureTabBody() {
   const { t, i18n } = useTranslation("characterBuilder", {
     keyPrefix: "className",
   });
@@ -43,12 +38,10 @@ function ClassFeatureTabBody({ character = undefined, classLevel }: Props) {
 
   const [lockedFeaturesOpen, setLockedFeaturesOpen] = useState(false);
 
-  const characterClass = findReferenceClass(
-    classLevel.name,
-    classLevel.edition,
-  );
-  const sortedFeatures = characterClass
-    ? mapAndSortClassFeatures(characterClass.features)
+  const { character, classLevel, referenceClass } = useCharacterClassContext();
+
+  const sortedFeatures = referenceClass
+    ? mapAndSortClassFeatures(referenceClass.features)
     : [];
   const unlockedFeatures = sortedFeatures.filter(
     (feature) => feature.level <= classLevel.level,
@@ -58,11 +51,11 @@ function ClassFeatureTabBody({ character = undefined, classLevel }: Props) {
     (feature) => !unlockedFeatures.includes(feature),
   );
 
-  const hpfeature = buildHpFeature(CLASSNAMES, characterClass);
+  const hpfeature = buildHpFeature(CLASSNAMES, referenceClass);
   const proficiencyfeature = buildProficiencyFeature(
     PROFICIENCY_TEXT,
     i18n.language,
-    characterClass,
+    referenceClass,
   );
 
   return (
@@ -77,7 +70,7 @@ function ClassFeatureTabBody({ character = undefined, classLevel }: Props) {
         )}
         {proficiencyfeature && (
           <ClassFeature
-            characterClassName={characterClass?.type}
+            characterClassName={referenceClass?.type}
             lang={i18n.language}
             text={CLASS_MODAL_FEATURES_TEXT}
             feature={proficiencyfeature}
@@ -94,7 +87,7 @@ function ClassFeatureTabBody({ character = undefined, classLevel }: Props) {
 
           return (
             <ClassFeature
-              characterClassName={characterClass?.type}
+              characterClassName={referenceClass?.type}
               key={`${feature.name}${feature.level}`}
               lang={i18n.language}
               text={CLASS_MODAL_FEATURES_TEXT}

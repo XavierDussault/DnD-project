@@ -8,7 +8,6 @@ import {
   findReferenceSpell,
 } from '~dtos/utils/spellsUtils';
 import { CharacterClass } from '~dtos/constants/classes/character-class';
-import { ALL_SPELLS } from '~dtos/constants/spells/spell';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
 
 @Injectable()

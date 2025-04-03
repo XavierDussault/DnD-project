@@ -17,8 +17,9 @@ import { CharacterChoiceService } from './character-choices.service';
 import { CharacterProficiencyService } from './character-proficiencies.service';
 import { CharacterClass } from '~dtos/constants/classes/character-class';
 import { SpellRequest } from '../api/requests/spell-request';
-import { findReferenceSpell } from '~dtos/utils/spellsUtils';
+import { equalsSpell, findReferenceSpell } from '~dtos/utils/spellsUtils';
 import { Ability } from '~dtos/enums/ability';
+import Spell from '~dtos/constants/spells/spell';
 @Injectable()
 export class CharacterService {
   private static readonly BASE_ABILITY_SCORE = 10;
@@ -169,6 +170,7 @@ export class CharacterService {
 
     this.choiceService.clearAllChoices(character);
     character.spells = [];
+    character.spellbook = [];
     return this.updateCharacter(character);
   }
 
@@ -184,18 +186,36 @@ export class CharacterService {
   async learnSpell(characterId: string, request: SpellRequest) {
     const character = await this.characterRepository.findById(characterId);
     const referenceSpell = findReferenceSpell(request.name, request.edition);
-    if (!character.spells.includes(referenceSpell)) {
+
+    const shouldAddToSpellbook =
+      referenceSpell.level === 0 || request.spellbook;
+    const shouldAddToSpells = referenceSpell.level === 0 || !request.spellbook;
+
+    if (shouldAddToSpellbook && !character.spellbook.includes(referenceSpell)) {
+      character.spellbook = [...character.spellbook, referenceSpell];
+    }
+
+    if (shouldAddToSpells && !character.spells.includes(referenceSpell)) {
       character.spells = [...character.spells, referenceSpell];
     }
+
     return this.updateCharacter(character);
   }
 
   async removeSpell(characterId: string, request: SpellRequest) {
     const character = await this.characterRepository.findById(characterId);
-    character.spells = character.spells.filter(
-      (spell) =>
-        !(spell.name === request.name && spell.edition === request.edition),
-    );
+
+    const removeFromList = (spellList: Spell[]) =>
+      spellList.filter(
+        (spell) =>
+          !equalsSpell(spell, { name: request.name, edition: request.edition }),
+      );
+
+    if (request.spellbook) {
+      character.spellbook = removeFromList(character.spellbook);
+    }
+
+    character.spells = removeFromList(character.spells);
     character.choices.classSelection = character.choices.classSelection.filter(
       (choice) => choice.value !== request.name,
     );
@@ -237,6 +257,7 @@ export class CharacterService {
         languages: [],
       },
       spells: [],
+      spellbook: [],
       abilityScores: {
         [Ability.STRENGTH]: this.BASE_ABILITY_SCORE,
         [Ability.DEXTERITY]: this.BASE_ABILITY_SCORE,

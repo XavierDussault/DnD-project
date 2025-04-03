@@ -5,6 +5,8 @@ import SpellCardText from "@/locales/interfaces/CharacterBuilder/ClassName/Spell
 import { Character } from "~dtos/dto/character-dto";
 import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
 import { filterPreciseLevelsSpells } from "~dtos/utils/spellsUtils";
+import { SpellCastingMethod } from "~dtos/constants/classes/character-class";
+import { SectionIds } from "./SpellManagementTabBody";
 
 interface Props {
   readonly spells: Spell[];
@@ -15,6 +17,8 @@ interface Props {
   readonly maxCantrips: number;
   readonly maxSpells: number;
   readonly maxSpellLevel: number;
+  readonly spellcastingMethod: SpellCastingMethod;
+  readonly sectionId: SectionIds;
 }
 
 export default function SpellList({
@@ -26,19 +30,35 @@ export default function SpellList({
   maxCantrips,
   maxSpells,
   maxSpellLevel,
+  spellcastingMethod,
+  sectionId,
 }: Props) {
   const { learnSpell, removeSpell } = useCharacter(character.id);
+  const isSpellbookList =
+    sectionId === SectionIds.ADD_SPELL && spellcastingMethod === "spellbook";
   const addSpell = (spell: Spell) => {
-    learnSpell({ name: spell.name, edition: spell.edition });
+    learnSpell({
+      name: spell.name,
+      edition: spell.edition,
+      spellbook: isSpellbookList,
+    });
   };
   const deleteSpell = (spell: Spell) => {
-    removeSpell({ name: spell.name, edition: spell.edition });
+    removeSpell({
+      name: spell.name,
+      edition: spell.edition,
+      spellbook: isSpellbookList,
+    });
   };
+
+  const characterSpells = isSpellbookList
+    ? character.spellbook
+    : character.spells;
 
   return spells.length ? (
     spells.map((spell) => {
       const maxPossible = spell.level === 0 ? maxCantrips : maxSpells;
-      const numberUnderThisLevel = character.spells.filter((knownSpell) =>
+      const numberUnderThisLevel = characterSpells.filter((knownSpell) =>
         filterPreciseLevelsSpells(
           knownSpell,
           spell.level === 0
@@ -55,10 +75,12 @@ export default function SpellList({
           lang={lang}
           onLearnClicked={addSpell}
           onDeleteClicked={deleteSpell}
-          isAdded={character.spells.some(
+          isAdded={characterSpells.some(
             (characterSpell) => characterSpell.name === spell.name,
           )}
+          spellcastingMethod={spellcastingMethod}
           canLearn={numberUnderThisLevel < maxPossible}
+          sectionId={sectionId}
         />
       );
     })

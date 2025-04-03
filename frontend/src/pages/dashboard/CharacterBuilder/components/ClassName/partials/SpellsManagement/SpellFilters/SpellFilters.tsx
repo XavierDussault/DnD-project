@@ -8,6 +8,7 @@ import { useState, useEffect } from "react";
 import { InputField } from "@/components/Base/Form/InputField";
 import Lucide from "@/components/Base/Lucide";
 import SpellManagementText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellManagementText";
+import { SpellCastingMethod } from "~dtos/constants/classes/character-class";
 
 interface Props {
   readonly spells: Spell[];
@@ -17,6 +18,7 @@ interface Props {
   readonly maxCantrips: number;
   readonly maxSpells: number;
   readonly maxSpellLevel: number;
+  readonly spellcastingMethod: SpellCastingMethod;
 }
 
 export default function SpellFilters({
@@ -27,6 +29,7 @@ export default function SpellFilters({
   maxCantrips,
   maxSpells,
   maxSpellLevel,
+  spellcastingMethod,
 }: Props) {
   const [selectedLevels, setSelectedLevels] = useState<number[]>([]);
   const [queryFilter, setQueryFilter] = useState<string>("");
@@ -64,11 +67,34 @@ export default function SpellFilters({
     ),
   ).length;
 
+  const spellLevels = Array.from(
+    new Set(
+      spells
+        .filter((spell) =>
+          filterPreciseLevelsSpells(
+            spell,
+            Array.from({ length: maxSpellLevel + 1 }, (_, i) => i),
+          ),
+        )
+        .map((spell) => spell.level),
+    ),
+  ).map((level) => `- ${level} -`);
+
   return (
     <div>
       <div className="text-sm my-2.5 mx-0">
-        <div>{`${text.cantripsKnown}: ${knownCantrips}/${maxCantrips}`}</div>
-        <div> {`${text.knownSpells}: ${knownSpells}/${maxSpells}`}</div>
+        {maxCantrips > 0 && (
+          <div>{`${text.cantripsKnown}: ${knownCantrips}/${maxCantrips}`}</div>
+        )}
+        {maxSpells > 0 && (
+          <div>
+            {`${
+              spellcastingMethod === "learned"
+                ? text.knownSpells
+                : text.preparedSpells
+            }: ${knownSpells}/${maxSpells}`}
+          </div>
+        )}
       </div>
       <div className="my-2.5 mx-0">
         <InputField
@@ -81,10 +107,7 @@ export default function SpellFilters({
       </div>
       <FilterButtonLine
         labelText="Filter By Spell Level"
-        buttonTexts={Array.from(
-          { length: maxSpellLevel + 1 },
-          (_, i) => `- ${i} -`,
-        )}
+        buttonTexts={spellLevels}
         onClick={(buttonText) =>
           toggleLevelFilter(Number(buttonText.replace(/\D/g, "")))
         }

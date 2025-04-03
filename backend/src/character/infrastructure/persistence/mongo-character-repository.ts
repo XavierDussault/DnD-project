@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { Character } from 'src/character/domain/character';
-import { Character as CharacterModel } from '@prisma/client';
+import { Character as CharacterModel, Spell as SpellDao } from '@prisma/client';
 import { CharacterRepository } from 'src/character/domain/character-repository';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { AdvancementType } from '~dtos/enums/advancement-type';
@@ -17,7 +17,7 @@ import { ALL_TOOLS } from '~dtos/enums/tools/tool';
 import { Ability } from '~dtos/enums/ability';
 import { SKILLS } from '~dtos/constants/skills';
 import { ALL_LANGUAGES } from '~dtos/enums/languages/languages';
-import { ALL_SPELLS } from '~dtos/constants/spells/spell';
+import Spell, { ALL_SPELLS } from '~dtos/constants/spells/spell';
 
 @Injectable()
 export class MongoCharacterRepository implements CharacterRepository {
@@ -45,6 +45,10 @@ export class MongoCharacterRepository implements CharacterRepository {
             name: spell.name,
             edition: spell.edition,
           })),
+          spellbook: character.spellbook.map((spell) => ({
+            name: spell.name,
+            edition: spell.edition,
+          })),
           abilityScores: character.abilityScores,
         },
         create: {
@@ -69,6 +73,9 @@ export class MongoCharacterRepository implements CharacterRepository {
             name: spell.name,
             edition: spell.edition,
           })),
+          spellbook: character.spellbook.map((spell) =>
+            this.mapSpellModelToDatabaseObject(spell),
+          ),
           abilityScores: character.abilityScores,
         },
       });
@@ -102,6 +109,21 @@ export class MongoCharacterRepository implements CharacterRepository {
 
   async deleteById(characterId: string): Promise<void> {
     await this.prisma.character.delete({ where: { id: characterId } });
+  }
+
+  private mapSpellToModel(spell: SpellDao) {
+    return ALL_SPELLS.find(
+      (referenceSpell) =>
+        referenceSpell.name === spell.name &&
+        referenceSpell.edition === spell.edition,
+    );
+  }
+
+  private mapSpellModelToDatabaseObject(spell: Spell) {
+    return {
+      name: spell.name,
+      edition: spell.edition,
+    };
   }
 
   private mapToCharacter(character: CharacterModel): Character {
@@ -148,12 +170,9 @@ export class MongoCharacterRepository implements CharacterRepository {
           ALL_LANGUAGES.find((language) => language.name === proficiency),
         ),
       },
-      spells: character.spells.map((spell) =>
-        ALL_SPELLS.find(
-          (referenceSpell) =>
-            referenceSpell.name === spell.name &&
-            referenceSpell.edition === spell.edition,
-        ),
+      spells: character.spells.map((spell) => this.mapSpellToModel(spell)),
+      spellbook: character.spellbook.map((spell) =>
+        this.mapSpellToModel(spell),
       ),
     };
   }

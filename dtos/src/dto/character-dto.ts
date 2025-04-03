@@ -21,6 +21,7 @@ export interface CharacterUpdatable {
   healthPoints: HealthPoints;
   choices: Choices;
   spells: Spell[];
+  spellbook: Spell[];
 }
 
 export interface Character extends CharacterUpdatable {

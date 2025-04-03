@@ -25,6 +25,7 @@ export interface Character {
   choices: Choices;
   proficiencies: Proficiencies;
   spells: Spell[];
+  spellbook: Spell[];
   abilityScores: AbilityScores;
 }
 

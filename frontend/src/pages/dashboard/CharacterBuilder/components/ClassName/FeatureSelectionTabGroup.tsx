@@ -4,6 +4,8 @@ import { useState } from "react";
 import ClassFeatureTabBody from "./partials/ClassFeature/ClassFeatureTabBody";
 import SpellManagementTabBody from "./partials/SpellsManagement/SpellManagementTabBody";
 import { Character, ClassLevel } from "~dtos/dto/character-dto";
+import { CharacterClassProvider } from "./partials/context/CharacterClassContext";
+import { CharacterSpellProvider } from "./partials/context/CharacterSpellContext";
 
 interface Props {
   readonly tabsText: BuilderClassNameText["tabs"];
@@ -62,20 +64,19 @@ export default function FeatureSelectionTabGroup({
           </div>
           <Tab.Panels>
             {selectedIndex !== undefined && (
-              <>
+              <CharacterClassProvider
+                character={character}
+                classLevel={classLevel}
+              >
                 <Tab.Panel className="leading-relaxed">
-                  <ClassFeatureTabBody
-                    character={character}
-                    classLevel={classLevel}
-                  />
+                  <ClassFeatureTabBody />
                 </Tab.Panel>
                 <Tab.Panel className="leading-relaxed">
-                  <SpellManagementTabBody
-                    character={character}
-                    classLevel={classLevel}
-                  />
+                  <CharacterSpellProvider>
+                    <SpellManagementTabBody />
+                  </CharacterSpellProvider>
                 </Tab.Panel>
-              </>
+              </CharacterClassProvider>
             )}
           </Tab.Panels>
         </div>

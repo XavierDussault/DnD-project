@@ -8,7 +8,6 @@ import { Feature, OptionGroup } from "~dtos/constants/classes/character-class";
 import ClassFeatureHeader from "./partials/ClassFeature/ClassFeatureHeader";
 import ClassFeatureSelect from "./partials/ClassFeature/ClassFeatureSelect";
 import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
-import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 
 interface Props {
   readonly feature: Feature;
@@ -54,10 +53,6 @@ function ClassFeature({
         })
     );
   });
-
-  if (feature.name === ClassFeatureName.ELDRITCH_INVOCATIONS) {
-    console.log(optionsGroup);
-  }
 
   return (
     <div>

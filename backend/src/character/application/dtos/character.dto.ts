@@ -22,6 +22,7 @@ export class CharacterDto implements Character {
     public choices: Choices,
     public proficiencies: Proficiencies,
     public spells: Spell[],
+    public spellbook: Spell[],
     public abilityScores: AbilityScores,
     public species?: string,
   ) {}

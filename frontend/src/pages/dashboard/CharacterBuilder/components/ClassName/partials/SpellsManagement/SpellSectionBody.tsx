@@ -1,7 +1,124 @@
+import SpellManagementText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellManagementText";
+import { SectionIds } from "./SpellManagementTabBody";
+import { useState } from "react";
+import {
+  filterHigherLevels,
+  filterSpellClass,
+  findMaxSpellLevel,
+  getMaxSpellsToLearn,
+  sortSpells,
+} from "~dtos/utils/spellsUtils";
+import { useTranslation } from "react-i18next";
+import { ALL_SPELLS } from "~dtos/constants/spells/spell";
+import SpellFilters from "./SpellFilters/SpellFilters";
+import SpellList from "./SpellList";
+import { useCharacterSpellContext } from "../hooks/useCharacterSpellContext";
+
 interface Props {
-  readonly children?: JSX.Element;
+  readonly hasFilters: boolean;
+  readonly sectionId: SectionIds;
 }
 
-export default function SpellSectionBody({ children = undefined }: Props) {
-  return <div>{children}</div>;
+export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
+  const {
+    character,
+    classLevel,
+    referenceClass,
+    spellCastingMethod,
+    isPreparedCaster,
+    isSpellbookUser,
+  } = useCharacterSpellContext();
+
+  const { t, i18n } = useTranslation("characterBuilder", {
+    keyPrefix: "className",
+  });
+
+  const TEXT: SpellManagementText = t("spellManagement", {
+    returnObjects: true,
+  });
+
+  const lang = i18n.language;
+  const maxSpellLevel = referenceClass
+    ? findMaxSpellLevel(referenceClass, classLevel.level)
+    : -1;
+  const learnableSpells = sortSpells(
+    ALL_SPELLS.filter(
+      (spell) =>
+        filterHigherLevels(spell, maxSpellLevel) &&
+        filterSpellClass(spell, classLevel.name),
+    ),
+    TEXT.card.header.names,
+    character?.spells ?? [],
+  );
+
+  function getSpellList() {
+    switch (sectionId) {
+      case SectionIds.ADD_SPELL:
+        return learnableSpells;
+      case SectionIds.SPELLBOOK:
+        return character.spellbook;
+      default:
+        return character.spells;
+    }
+  }
+
+  const spellList = getSpellList();
+  const [filteredSpells, setFilteredSpells] = useState(spellList);
+
+  const { maxCantrips, maxSpells } = character?.abilityScores
+    ? getMaxSpellsToLearn(classLevel, character.abilityScores)
+    : { maxCantrips: 0, maxSpells: 0 };
+  function getEmptyDataText() {
+    if (sectionId === SectionIds.SPELLBOOK) {
+      return TEXT.emptyList.spellbook;
+    }
+    if (sectionId === SectionIds.KNOWN_SPELLS) {
+      return isPreparedCaster || isSpellbookUser
+        ? TEXT.emptyList.preparedSpells
+        : TEXT.emptyList.knownSpells;
+    }
+    return isPreparedCaster
+      ? TEXT.emptyList.knownSpells
+      : TEXT.emptyList.addSpells;
+  }
+
+  return (
+    <div>
+      {hasFilters && (
+        <SpellFilters
+          spells={spellList}
+          characterSpells={character.spells}
+          setFilteredSpells={setFilteredSpells}
+          text={TEXT.filters}
+          maxCantrips={maxCantrips}
+          maxSpells={maxSpells}
+          maxSpellLevel={maxSpellLevel}
+          spellcastingMethod={spellCastingMethod}
+        />
+      )}
+
+      <SpellList
+        sectionId={sectionId}
+        spells={sortSpells(
+          filteredSpells,
+          TEXT.card.header.names,
+          spellCastingMethod === "spellbook"
+            ? character.spellbook
+            : character.spells,
+        )}
+        emptyDataText={getEmptyDataText()}
+        cardText={TEXT.card}
+        lang={lang}
+        character={character}
+        maxCantrips={maxCantrips}
+        maxSpells={
+          sectionId === SectionIds.ADD_SPELL && isSpellbookUser
+            ? 1000
+            : maxSpells
+        }
+        maxSpellLevel={maxSpellLevel}
+        spellcastingMethod={spellCastingMethod}
+      />
+    </div>
+  );
 }

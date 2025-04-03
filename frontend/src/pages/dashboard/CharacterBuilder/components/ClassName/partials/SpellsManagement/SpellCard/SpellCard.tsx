@@ -3,26 +3,30 @@ import SpellHeader from "./SpellHeader";
 import { useState } from "react";
 import SpellCardText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellCardText";
 import SpellDescription from "./SpellDescription";
+import { SpellCastingMethod } from "~dtos/constants/classes/character-class";
+import { SectionIds } from "../SpellManagementTabBody";
 
 export interface SpellCardProps {
   readonly spell: Spell;
   readonly isAdded?: boolean;
-  readonly isKnown?: boolean;
   readonly text: SpellCardText;
   readonly lang: string;
   readonly canLearn: boolean;
+  readonly spellcastingMethod: SpellCastingMethod;
   readonly onLearnClicked: (spell: Spell) => void;
   readonly onDeleteClicked: (spell: Spell) => void;
+  readonly sectionId: SectionIds;
 }
 export default function SpellCard({
   spell,
   isAdded = false,
-  isKnown = false,
   text,
   lang,
   canLearn,
+  spellcastingMethod,
   onLearnClicked,
   onDeleteClicked,
+  sectionId,
 }: SpellCardProps) {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -32,13 +36,14 @@ export default function SpellCard({
         spell={spell}
         isOpen={isOpen}
         onOpen={(value: boolean) => setIsOpen(value)}
-        isAdded={isAdded}
-        isKnown={isKnown}
         text={text}
+        isAdded={isAdded}
         lang={lang}
         canLearn={canLearn}
+        spellcastingMethod={spellcastingMethod}
         onLearnClicked={() => onLearnClicked(spell)}
         onDeleteClicked={() => onDeleteClicked(spell)}
+        sectionId={sectionId}
       />
       {isOpen && (
         <SpellDescription spell={spell} lang={lang} text={text.description} />

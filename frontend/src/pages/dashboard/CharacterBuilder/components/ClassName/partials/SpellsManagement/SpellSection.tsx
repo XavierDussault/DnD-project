@@ -1,22 +1,23 @@
 import SpellSectionHeader from "./SpellSectionHeader";
 import SpellSectionBody from "./SpellSectionBody";
+import { SectionIds } from "./SpellManagementTabBody";
 
 interface Props {
-  readonly sectionId: string;
+  readonly sectionId: SectionIds;
   readonly headerText: string;
   readonly headerExtra?: string;
-  readonly children?: JSX.Element;
   readonly handleEvent: (sectionId: string) => void;
   readonly isOpen: boolean;
+  readonly hasFilters?: boolean;
 }
 
 export default function SpellSection({
   sectionId,
   headerText,
   headerExtra = undefined,
-  children = undefined,
   handleEvent,
   isOpen,
+  hasFilters = true,
 }: Props) {
   return (
     <div className="mt-1.5">
@@ -26,7 +27,9 @@ export default function SpellSection({
         text={headerText}
         extra={headerExtra}
       />
-      {isOpen && <SpellSectionBody>{children}</SpellSectionBody>}
+      {isOpen && (
+        <SpellSectionBody hasFilters={hasFilters} sectionId={sectionId} />
+      )}
     </div>
   );
 }
