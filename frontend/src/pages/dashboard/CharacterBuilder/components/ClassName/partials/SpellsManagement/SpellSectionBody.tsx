@@ -102,7 +102,8 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
         spells={sortSpells(
           filteredSpells,
           TEXT.card.header.names,
-          spellCastingMethod === "spellbook"
+          spellCastingMethod === "spellbook" &&
+            sectionId === SectionIds.ADD_SPELL
             ? character.spellbook
             : character.spells,
         )}
