@@ -79,6 +79,7 @@ export const SpellCardTextEn: SpellCardText = {
     legacy: legacyText,
     level: levelTranslation,
     learn: "Learn",
+    prepare: "Prepare",
     delete: ActionTextEn.delete,
   },
   description: {

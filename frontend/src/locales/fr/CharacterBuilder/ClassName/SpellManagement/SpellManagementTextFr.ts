@@ -5,10 +5,22 @@ import { SpellTextFr } from "@/locales/fr/Character/SpellTextFr";
 export const SpellManagementTextFr: SpellManagementText = {
   sections: {
     knownSpells: "Sorts appris",
+    preparedSpells: "Sorts préparés",
+    spellbook: "Grimoire",
     addSpells: "Ajouter un sort",
   },
   emptyList: {
     knownSpells: {
+      title: "Aucun sort dans la liste",
+      description:
+        "Vous n'avez actuellement préparé aucun sort connu. Préparez-en un parmi ceux disponibles ci-dessous.",
+    },
+    preparedSpells: {
+      title: "Aucun sort dans la liste",
+      description:
+        "Vous n'avez actuellement appris aucun sort connu. Apprenez-en un parmi ceux disponibles ci-dessous.",
+    },
+    spellbook: {
       title: "Aucun sort dans la liste",
       description:
         "Vous n'avez actuellement appris aucun sort connu. Apprenez-en un parmi ceux disponibles ci-dessous.",
@@ -22,6 +34,7 @@ export const SpellManagementTextFr: SpellManagementText = {
   filters: {
     cantripsKnown: "Tours de magie",
     knownSpells: "Sorts appris",
+    preparedSpells: "Sorts préparés",
     inputPlaceholder: "Entrez un nom de sort",
     buttonsLabel: "Filtrer par niveau",
     spellNames: SpellTextFr,
