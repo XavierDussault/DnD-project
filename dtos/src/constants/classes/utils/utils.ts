@@ -2,20 +2,22 @@ import { ALL_FIGHTING_STYLES } from "~dtos/constants/fighting-style";
 import { Ability } from "~dtos/enums/ability";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
-import { OptionGroup, Option, CLASSES } from "../character-class";
+import { OptionGroup, Option, CLASSES, ClassFeature } from "../character-class";
 import { SKILLS } from "~dtos/constants/skills";
 import { THIEVES_TOOLS } from "~dtos/enums/tools/tool";
 import { CHOOSABLE_LANGUAGES } from "~dtos/enums/languages/languages";
 import { Metamagic } from "~dtos/enums/metamagic";
 import { AbilityScores } from "~dtos/dto/character-dto";
 
-const getAbilityOptions: { value: string; text: string }[] = Object.values(
-  Ability,
-).map((ability) => ({ value: ability, text: ability }));
+const getAbilityOptions: Option[] = Object.values(Ability).map((ability) => ({
+  value: ability,
+  text: ability,
+}));
 
-export function getAbilityScoresImprovementInformations() {
+export function getAbilityScoresImprovementInformations(): ClassFeature {
   return {
     name: ClassFeatureName.ABILITY_SCORE_IMPROVEMENT,
+    levels: [],
     options: [
       {
         section: "classSelection",
@@ -45,7 +47,9 @@ export function getAbilityScoresImprovementInformations() {
     },
   };
 }
-export function getFightingStyleInformations(className: ClassName) {
+export function getFightingStyleInformations(
+  className: ClassName,
+): ClassFeature {
   const availbleStyles = ALL_FIGHTING_STYLES.filter((style) =>
     style.classes.includes(className),
   );
@@ -55,6 +59,7 @@ export function getFightingStyleInformations(className: ClassName) {
   }));
   return {
     name: ClassFeatureName.FIGHTING_STYLE,
+    levels: [],
     options: [
       {
         section: "classSelection",

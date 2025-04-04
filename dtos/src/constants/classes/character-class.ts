@@ -22,6 +22,9 @@ import { SORCERER_2014 } from "./Sorcerer";
 import { WARLOCK_2014 } from "./Warlock";
 import { WIZARD_2014 } from "./Wizard";
 import DescriptionText from "~dtos/utils/DescriptionText";
+import { SubClassName } from "~dtos/enums/subclass-name";
+import { SpellName } from "../spells/basic-rules-2014/spell-name";
+import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 
 export const MULTICLASS_ABILITY_MINIMUM = 13;
 
@@ -31,8 +34,21 @@ interface Class {
   features: ClassFeature[];
 }
 
+export interface SubClass extends Class, DescriptionText {
+  name: SubClassName;
+  spellsUpgrades?: {
+    level: number;
+    action: "expend" | "learn" | "prepare";
+    spells: SpellName[];
+  }[];
+  proficienciesUpgrades?: {
+    level: number;
+    proficiencies: ProficienciesOptions;
+  }[];
+}
+
 export interface OptionGroup {
-  section: string;
+  section: "classSelection" | "background" | "species";
   type: string;
   isInfinite: boolean;
   options: (Option | DescribedOption)[];
@@ -52,13 +68,13 @@ export interface SectionedOptions {
 export interface DescribedOption extends Option, DescriptionText {}
 
 export interface ClassFeature extends DescriptionText {
-  name: ClassFeatureName;
+  name: ClassFeatureName | SubClassFeatureName;
   levels: number[];
   options?: OptionGroup[];
 }
 
 export interface Feature extends DescriptionText {
-  name: ClassFeatureName;
+  name: ClassFeatureName | SubClassFeatureName;
   level: number;
   options?: OptionGroup[];
 }
@@ -81,6 +97,13 @@ export interface ClassTable {
 
 export type SpellCastingMethod = "learned" | "prepared" | "spellbook";
 
+interface ProficienciesOptions {
+  saves: Ability[];
+  armor: ArmorType[];
+  weapons: (WeaponCategory | WeaponGroup)[];
+  tools: Tool[] | { types: Tool[]; maxOptions: number };
+  skillsOptions: { types: Skill[]; maxOptions: number };
+}
 export interface CharacterClass extends Class {
   type: ClassName;
   descriptionEn: string;
@@ -88,16 +111,10 @@ export interface CharacterClass extends Class {
   imageUrl: string;
   hitDie: 6 | 8 | 10 | 12;
   primaryAbility: Ability | Ability[] | { or: Ability[] };
-  proficiencies: {
-    saves: Ability[];
-    armor: ArmorType[];
-    weapons: (WeaponCategory | WeaponGroup)[];
-    tools: Tool[] | { types: Tool[]; maxOptions: number };
-    skillsOptions: { types: Skill[]; maxOptions: number };
-  };
+  proficiencies: ProficienciesOptions;
   spellCastingMethod?: SpellCastingMethod;
   // startingEquipement:???
-  /* subclasses:SubClass[]*/
+  subclasses: SubClass[];
   multiclassRequirements: Ability | Ability[] | { or: Ability[] };
   table?: ClassTable;
 }
