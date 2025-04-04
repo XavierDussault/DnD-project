@@ -22,6 +22,7 @@ import {
 import { translateOptionText } from "./utils";
 import { findReferenceClass } from "~dtos/constants/classes/utils/utils";
 import { Ability } from "~dtos/enums/ability";
+import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 
 function getSelectedChoices(selectedOptions?: Choices) {
   return new Set(
@@ -133,7 +134,7 @@ function filterInvocations(
 function recalculateFavoredEnemyOptions(
   character: Character,
   options?: OptionGroup[],
-) {
+): OptionGroup[] | undefined {
   const allSelectedValues = getSelectedChoices(character.choices);
   const humanoidChoice = character.choices?.classSelection.find(
     (choice) => choice.value === "Humanoid",
@@ -174,7 +175,7 @@ function recalculateEldritchInvocationsOptions(character: Character) {
     )?.value as PactBoon;
 
   if (warlockClass) {
-    const baseChoices = (level: number, times: number) => ({
+    const baseChoices = (level: number, times: number): OptionGroup => ({
       isInfinite: false,
       section: "classSelection",
       type: "eldritchInvocation",
@@ -272,15 +273,16 @@ function recalculateSignatureSpellsOptions(
 
 export function recalculateOptions(
   character: Character,
-  featureName: ClassFeatureName,
+  featureName: ClassFeatureName | SubClassFeatureName,
   options?: OptionGroup[],
-) {
+): OptionGroup[] | undefined {
   switch (featureName) {
     case ClassFeatureName.FAVORED_ENEMY:
       return recalculateFavoredEnemyOptions(character, options);
     case ClassFeatureName.ELDRITCH_INVOCATIONS:
       return recalculateEldritchInvocationsOptions(character);
     case ClassFeatureName.MAGICAL_SECRETS:
+    case SubClassFeatureName.ADDITIONAL_MAGICAL_SECRETS:
       return recalculateMagicalSecretsOptions(character, options);
     case ClassFeatureName.SPELL_MASTERY:
       return recalculateSpellMasteryOptions(character, options);
