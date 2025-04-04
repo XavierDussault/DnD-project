@@ -46,6 +46,7 @@ export const PALADIN_2014: CharacterClass = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   spellCastingMethod: "prepared",
+  subclasses: [],
   table: { spellsSlotsColumns: HALFCASTER_SPELL_SLOTS },
   features: [
     {
@@ -101,8 +102,8 @@ export const PALADIN_2014: CharacterClass = {
       },
     },
     {
-      levels: [2],
       ...getFightingStyleInformations(ClassName.PALADIN),
+      levels: [2],
     },
     {
       name: ClassFeatureName.SPELLCASTING,
@@ -273,8 +274,8 @@ export const PALADIN_2014: CharacterClass = {
       },
     },
     {
-      levels: [4, 8, 12, 16, 19],
       ...getAbilityScoresImprovementInformations(),
+      levels: [4, 8, 12, 16, 19],
     },
     {
       name: ClassFeatureName.EXTRA_ATTACK,

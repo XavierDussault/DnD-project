@@ -23,6 +23,7 @@ import {
 import { Terrain } from "~dtos/enums/terrains";
 import { ENEMY_CATEGORIES } from "../../enums/enemies/enemy-category";
 import { HALFCASTER_SPELL_SLOTS } from "./spellSlots";
+import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 
 export const RANGER_2014: CharacterClass = {
   type: ClassName.RANGER,
@@ -57,6 +58,7 @@ export const RANGER_2014: CharacterClass = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   spellCastingMethod: "learned",
+  subclasses: [],
   table: {
     columns: [
       {
@@ -140,7 +142,14 @@ export const RANGER_2014: CharacterClass = {
             content: [
               "You are particularly familiar with one type of natural environment and are adept at traveling and surviving in such regions. Choose one type of favored terrain: arctic, coast, desert, forest, grassland, mountain, swamp, or the Underdark. When you make an Intelligence or Wisdom check related to your favored terrain, your proficiency bonus is doubled if you are using a skill that you’re proficient in.",
               "While traveling for an hour or more in your favored terrain, you gain the following benefits:",
-              "<ul className='list-disc my-2.5 ml-5'><li>Difficult terrain doesn’t slow your group’s travel.</li><li>Your group can’t become lost except by magical means.</li><li>Even when you are engaged in another activity while traveling (such as foraging, navigating, or tracking), you remain alert to danger.</li><li>If you are traveling alone, you can move stealthily at a normal pace.</li><li>When you forage, you find twice as much food as you normally would.</li><li>While tracking other creatures, you also learn their exact number, their sizes, and how long ago they passed through the area.</li></ul>",
+              createUnorderedListDescription([
+                "Difficult terrain doesn’t slow your group’s travel.",
+                "Your group can’t become lost except by magical means.",
+                "Even when you are engaged in another activity while traveling (such as foraging, navigating, or tracking), you remain alert to danger.",
+                "If you are traveling alone, you can move stealthily at a normal pace.",
+                "When you forage, you find twice as much food as you normally would.",
+                "While tracking other creatures, you also learn their exact number, their sizes, and how long ago they passed through the area.",
+              ]),
               "You choose additional favored terrain types at 6th and 10th level.",
             ],
           },
@@ -152,7 +161,14 @@ export const RANGER_2014: CharacterClass = {
             content: [
               "Vous êtes particulièrement familier avec un type d'environnement naturel et êtes adepte des voyages et de la survie dans de telles régions. Choisissez un type de terrain privilégié : arctique, côte, désert, forêt, prairie, montagne, marécage ou Underdark. Lorsque vous réalisez un test d'Intelligence ou de Sagesse lié à votre terrain de prédilection, votre bonus de maîtrise est doublé si vous utilisez une compétence que vous maîtrisez.",
               "En voyageant pendant une heure ou plus sur votre terrain préféré, vous bénéficiez des avantages suivants :",
-              "<ul className='list-disc my-2.5 ml-5'><li>Les terrains difficiles ne ralentissent pas le voyage de votre groupe.</li><li>Votre groupe ne peut pas se perdre sauf par des moyens magiques.< /li><li>Même lorsque vous participez à une autre activité pendant votre voyage (comme la recherche de nourriture, la navigation ou le suivi), vous restez attentif au danger.</li><li>Si vous voyagez seul, vous pouvez vous déplacer furtivement. à un rythme normal.</li><li>Lorsque vous recherchez de la nourriture, vous trouvez deux fois plus de nourriture que vous le feriez normalement.</li><li>En traquant d'autres créatures, vous apprenez également leur nombre exact, leur taille et leur taille. depuis combien de temps ont-ils traversé la région.</li></ul>",
+              createUnorderedListDescription([
+                "Le terrain difficile ne ralentit pas le voyage de votre groupe.",
+                "Votre groupe ne peut pas se perdre sauf par des moyens magiques.",
+                "Même lorsque vous participez à une autre activité pendant votre voyage (comme la recherche de nourriture, la navigation ou le suivi), vous restez attentif au danger.",
+                "Si vous voyagez seul, vous pouvez vous déplacer furtivement à un rythme normal.",
+                "Lorsque vous recherchez de la nourriture, vous trouvez deux fois plus de nourriture que vous ne le feriez normalement.",
+                "En traquant d'autres créatures, vous apprenez également leur nombre exact, leur taille et depuis combien de temps elles ont traversé la région.",
+              ]),
               "Vous choisissez des types de terrains privilégiés supplémentaires aux niveaux 6 et 10.",
             ],
           },
@@ -160,8 +176,8 @@ export const RANGER_2014: CharacterClass = {
       },
     },
     {
-      levels: [2],
       ...getFightingStyleInformations(ClassName.RANGER),
+      levels: [2],
     },
     {
       name: ClassFeatureName.SPELLCASTING,
@@ -276,8 +292,8 @@ export const RANGER_2014: CharacterClass = {
       },
     },
     {
-      levels: [4, 8, 12, 16, 19],
       ...getAbilityScoresImprovementInformations(),
+      levels: [4, 8, 12, 16, 19],
     },
     {
       name: ClassFeatureName.EXTRA_ATTACK,

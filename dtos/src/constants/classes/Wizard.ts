@@ -45,6 +45,7 @@ export const WIZARD_2014: CharacterClass = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   spellCastingMethod: "spellbook",
+  subclasses: [],
   table: {
     columns: [
       {
@@ -224,8 +225,8 @@ export const WIZARD_2014: CharacterClass = {
       },
     },
     {
-      levels: [4, 8, 12, 16, 19],
       ...getAbilityScoresImprovementInformations(),
+      levels: [4, 8, 12, 16, 19],
     },
     {
       name: ClassFeatureName.SPELL_MASTERY,

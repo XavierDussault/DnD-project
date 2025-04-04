@@ -56,10 +56,11 @@ export const FIGHTER_2014: CharacterClass = {
   multiclassRequirements: { or: [Ability.STRENGTH, Ability.DEXTERITY] },
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  subclasses: [],
   features: [
     {
-      levels: [1],
       ...getFightingStyleInformations(ClassName.FIGHTER),
+      levels: [1],
     },
     {
       name: ClassFeatureName.SECOND_WIND,
@@ -130,8 +131,8 @@ export const FIGHTER_2014: CharacterClass = {
       },
     },
     {
-      levels: [4, 6, 8, 12, 14, 16, 19],
       ...getAbilityScoresImprovementInformations(),
+      levels: [4, 6, 8, 12, 14, 16, 19],
     },
     {
       name: ClassFeatureName.EXTRA_ATTACK,

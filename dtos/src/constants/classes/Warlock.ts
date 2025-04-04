@@ -54,6 +54,7 @@ export const WARLOCK_2014: CharacterClass = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   spellCastingMethod: "learned",
+  subclasses: [],
   table: {
     columns: [
       {
@@ -323,8 +324,8 @@ export const WARLOCK_2014: CharacterClass = {
       },
     },
     {
-      levels: [4, 8, 12, 16, 19],
       ...getAbilityScoresImprovementInformations(),
+      levels: [4, 8, 12, 16, 19],
     },
     {
       name: ClassFeatureName.MYSTIC_ARCANUM,

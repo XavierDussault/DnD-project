@@ -18,6 +18,7 @@ import {
 } from "../skills";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { getAbilityScoresImprovementInformations } from "./utils/utils";
+import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 
 export const MONK_2014: CharacterClass = {
   type: ClassName.MONK,
@@ -49,6 +50,7 @@ export const MONK_2014: CharacterClass = {
   multiclassRequirements: [Ability.DEXTERITY, Ability.WISDOM],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  subclasses: [],
   table: {
     columns: [
       {
@@ -144,32 +146,11 @@ export const MONK_2014: CharacterClass = {
             content: [
               "At 1st level, your practice of martial arts gives you mastery of combat styles that use unarmed strikes and monk weapons, which are shortswords and any simple melee weapons that don’t have the two-handed or heavy property.",
               "You gain the following benefits while you are unarmed or wielding only monk weapons and you aren’t wearing armor or wielding a shield:",
-              "<ul className='list-disc my-2.5 ml-5'><li>You can use Dexterity instead of Strength for the attack and damage rolls of your unarmed strikes and monk weapons.</li><li>You can roll a d4 in place of the normal damage of your unarmed strike or monk weapon. This die changes as you gain monk levels, as shown in the Martial Arts column of the Monk table.</li><li>When you use the Attack action with an unarmed strike or a monk weapon on your turn, you can make one unarmed strike as a bonus action. For example, if you take the Attack action and attack with a quarterstaff, you can also make an unarmed strike as a bonus action, assuming you haven’t already taken a bonus action this turn.</li></ul>",
-              "Certain monasteries use specialized forms of the monk weapons. For example, you might use a club that is two lengths of wood connected by a short chain (called a nunchaku) or a sickle with a shorter, straighter blade (called a kama).",
-            ],
-          },
-        ],
-      },
-      descriptionFr: {
-        paragraphs: [
-          {
-            content: [
-              "À partir du niveau 1, tant que vous ne portez aucune armure et ne brandissez pas de bouclier, votre AC est égale à 10 + votre modificateur de Dextérité + votre modificateur de Sagesse.",
-            ],
-          },
-        ],
-      },
-    },
-    {
-      name: ClassFeatureName.MARTIAL_ARTS,
-      levels: [1],
-      descriptionEn: {
-        paragraphs: [
-          {
-            content: [
-              "At 1st level, your practice of martial arts gives you mastery of combat styles that use unarmed strikes and monk weapons, which are shortswords and any simple melee weapons that don’t have the two-handed or heavy property.",
-              "You gain the following benefits while you are unarmed or wielding only monk weapons and you aren’t wearing armor or wielding a shield:",
-              "<ul className='list-disc my-2.5 ml-5'><li>You can use Dexterity instead of Strength for the attack and damage rolls of your unarmed strikes and monk weapons.</li><li>You can roll a d4 in place of the normal damage of your unarmed strike or monk weapon. This die changes as you gain monk levels, as shown in the Martial Arts column of the Monk table.</li><li>When you use the Attack action with an unarmed strike or a monk weapon on your turn, you can make one unarmed strike as a bonus action. For example, if you take the Attack action and attack with a quarterstaff, you can also make an unarmed strike as a bonus action, assuming you haven’t already taken a bonus action this turn.</li></ul>",
+              createUnorderedListDescription([
+                "You can use Dexterity instead of Strength for the attack and damage rolls of your unarmed strikes and monk weapons.",
+                "You can roll a d4 in place of the normal damage of your unarmed strike or monk weapon. This die changes as you gain monk levels, as shown in the Martial Arts column of the Monk table.",
+                "When you use the Attack action with an unarmed strike or a monk weapon on your turn, you can make one unarmed strike as a bonus action. For example, if you take the Attack action and attack with a quarterstaff, you can also make an unarmed strike as a bonus action, assuming you haven’t already taken a bonus action this turn.",
+              ]),
               "Certain monasteries use specialized forms of the monk weapons. For example, you might use a club that is two lengths of wood connected by a short chain (called a nunchaku) or a sickle with a shorter, straighter blade (called a kama).",
             ],
           },
@@ -181,7 +162,11 @@ export const MONK_2014: CharacterClass = {
             content: [
               "Au niveau 1, votre pratique des arts martiaux vous permet de maîtriser les styles de combat qui utilisent des frappes à mains nues et des armes de moine, qui sont des épées courtes et toutes les armes de mêlée simples qui n'ont pas la propriété à deux mains ou lourdes.",
               "Vous bénéficiez des avantages suivants lorsque vous n’êtes pas armé ou que vous n’utilisez que des armes de moine et que vous ne portez pas d’armure ni de bouclier :",
-              "<ul className='list-disc my-2.5 ml-5'><li>Vous pouvez utiliser la Dextérité au lieu de la Force pour les jets d'attaque et de dégâts de vos frappes à mains nues et de vos armes de moine.</li><li>Vous pouvez lancer un d4 à la place des dégâts normaux de votre frappe à mains nues ou de votre arme de moine. Ce dé change à mesure que vous gagnez des niveaux de moine, comme indiqué dans la colonne Arts martiaux du tableau des moines.</li><li>Lorsque vous utilisez l'action Attaque avec une frappe à mains nues ou une arme de moine pendant votre tour, vous pouvez effectuer une frappe à mains nues comme action bonus. Par exemple, si vous effectuez l’action Attaque et attaquez avec un bâton, vous pouvez également effectuer une frappe à mains nues comme action bonus, en supposant que vous n’avez pas déjà effectué d’action bonus ce tour-ci.</li></ul>",
+              createUnorderedListDescription([
+                "Vous pouvez utiliser la Dextérité au lieu de la force pour les jets d'attaque et de dég^ts de vos frappesà mains nues et de vos armes de moine.",
+                "Vous pouvez lancer un d4 à la place des dégâts normaux de votre frappe à mains nues ou de votre arme de moine. Ce dé change à mesure que vous gagnez des niveaux de moine, comme indiqué dans la colonne Arts martiaux du tableau des moines.",
+                "Vous pouvez utiliser l'action Attaque avec une frappe à mains nues ou une arme de moine pendant votre tour, vous pouvez effectuer une frappe à mains nues comme action bonus. Par exemple, si vous effectuez l’action Attaque et attaquez avec un bâton, vous pouvez également effectuer une frappe à mains nues comme action bonus, en supposant que vous n’avez pas déjà effectué d’action bonus ce tour-ci.",
+              ]),
               "Certains monastères utilisent des formes spécialisées d'armes de moine. Par exemple, vous pouvez utiliser un club composé de deux longueurs de bois reliées par une chaîne courte (appelée nunchaku) ou une faucille avec une lame plus courte et plus droite (appelée kama).",
             ],
           },
@@ -323,8 +308,8 @@ export const MONK_2014: CharacterClass = {
       },
     },
     {
-      levels: [4, 8, 12, 16, 19],
       ...getAbilityScoresImprovementInformations(),
+      levels: [4, 8, 12, 16, 19],
     },
     {
       name: ClassFeatureName.SLOW_FALL,

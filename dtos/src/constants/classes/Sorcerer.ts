@@ -17,6 +17,7 @@ import {
   mapMetamagic,
 } from "./utils/utils";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
+import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 
 export const SORCERER_2014: CharacterClass = {
   type: ClassName.SORCERER,
@@ -48,6 +49,7 @@ export const SORCERER_2014: CharacterClass = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   spellCastingMethod: "learned",
+  subclasses: [],
   table: {
     columns: [
       {
@@ -226,7 +228,16 @@ export const SORCERER_2014: CharacterClass = {
           {
             title: "Creating Spell Slots",
             content: [
-              "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px] ><th className='py-3 px-5 border border-b-slate-300'>Spell Slot Level</th><th className='py-3 px-5 border border-b-slate-300'>Sorcery Point Cost</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1st</td><td className='py-1 px-5 border border-b-slate-300'>2</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>2nd</td><td className='py-1 px-5 border border-b-slate-300'>3</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>3rd</td><td className='py-1 px-5 border border-b-slate-300'>5</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>4th</td><td className='py-1 px-5 border border-b-slate-300'>6</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>5th</td><td className='py-1 px-5 border border-b-slate-300'>7</td></tr></tbody></table></div>",
+              createDescriptionTable(
+                ["Spell Slot Level", "Sorcery Point Cost"],
+                [
+                  ["1st", 2],
+                  ["2nd", 3],
+                  ["3rd", 5],
+                  ["4th", 6],
+                  ["5th", 7],
+                ],
+              ),
               "<strong>Converting a Spell Slot to Sorcery Points.</strong> As a bonus action on your turn, you can expend one spell slot and gain a number of sorcery points equal to the slot’s level.",
             ],
           },
@@ -256,7 +267,19 @@ export const SORCERER_2014: CharacterClass = {
           {
             title: "Creating Spell Slots",
             content: [
-              "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px] ><th className='py-3 px-5 border border-b-slate-300'>Niveau d'emplacement de sort</th><th className='py-3 px-5 border border-b-slate-300'>Coût en points de sorcellerie</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1</td><td className='py-1 px-5 border border-b-slate-300'>2</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>2</td><td className='py-1 px-5 border border-b-slate-300'>3</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>3</td><td className='py-1 px-5 border border-b-slate-300'>5</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>4</td><td className='py-1 px-5 border border-b-slate-300'>6</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>5</td><td className='py-1 px-5 border border-b-slate-300'>7</td></tr></tbody></table></div>",
+              createDescriptionTable(
+                [
+                  "Niveau d'emplacement de sort",
+                  "Coût en points de sorcellerie",
+                ],
+                [
+                  [1, 2],
+                  [2, 3],
+                  [3, 5],
+                  [4, 6],
+                  [5, 7],
+                ],
+              ),
               "<strong>Convertir un emplacement de sort en points de sorcellerie.</strong> En tant qu'action bonus à votre tour, vous pouvez dépenser un emplacement de sort et gagner un nombre de points de sorcellerie égal au niveau de l'emplacement.",
             ],
           },
@@ -413,8 +436,8 @@ export const SORCERER_2014: CharacterClass = {
       },
     },
     {
-      levels: [4, 8, 12, 16, 19],
       ...getAbilityScoresImprovementInformations(),
+      levels: [4, 8, 12, 16, 19],
     },
     {
       name: ClassFeatureName.SORCEROUS_RESTORATION,

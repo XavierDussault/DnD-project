@@ -8,6 +8,8 @@ import { Source } from "~dtos/enums/source";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { getAbilityScoresImprovementInformations } from "./utils/utils";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
+import { CLERIC_SUBLASSES } from "../subClasses/Cleric/cleric-subclasses";
+import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 
 export const CLERIC_2014: CharacterClass = {
   type: ClassName.CLERIC,
@@ -33,6 +35,7 @@ export const CLERIC_2014: CharacterClass = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   spellCastingMethod: "prepared",
+  subclasses: CLERIC_SUBLASSES,
   table: {
     columns: [
       {
@@ -138,7 +141,7 @@ export const CLERIC_2014: CharacterClass = {
     },
     {
       name: ClassFeatureName.SUBCLASS,
-      levels: [1, 2, 6, 8, 17],
+      levels: [1],
       descriptionEn: {
         paragraphs: [
           {
@@ -215,8 +218,8 @@ export const CLERIC_2014: CharacterClass = {
       },
     },
     {
-      levels: [4, 8, 12, 16, 19],
       ...getAbilityScoresImprovementInformations(),
+      levels: [4, 8, 12, 16, 19],
     },
     {
       name: ClassFeatureName.DESTROY_UNDEAD,
@@ -226,7 +229,16 @@ export const CLERIC_2014: CharacterClass = {
           {
             content: [
               "Starting at 5th level, when an undead fails its saving throw against your Turn Undead feature, the creature is instantly destroyed if its challenge rating is at or below a certain threshold, as shown in the Destroy Undead table.",
-              "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px] ><th className='py-3 px-5 border border-b-slate-300'>Cleric Level</th><th className='py-3 px-5 border border-b-slate-300'>Destroys Undead of CR . . .</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>5th</td><td className='py-1 px-5 border border-b-slate-300'>1/2 or lower</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>8th</td><td className='py-1 px-5 border border-b-slate-300'>1 or lower</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>11th</td><td className='py-1 px-5 border border-b-slate-300'>2 or lower</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>14th</td><td className='py-1 px-5 border border-b-slate-300'>3 or lower</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>17th</td><td className='py-1 px-5 border border-b-slate-300'>4 or lower</td></tr></tbody></table></div>",
+              createDescriptionTable(
+                ["Cleric Level", " Destroys Undead of CR..."],
+                [
+                  ["5th", "1/2 or lower"],
+                  ["8th", "1 or lower"],
+                  ["11th", "2 or lower"],
+                  ["14th", "3 or lower"],
+                  ["17th", "4 or lower"],
+                ],
+              ),
             ],
           },
         ],
@@ -236,7 +248,16 @@ export const CLERIC_2014: CharacterClass = {
           {
             content: [
               "Starting at 5th level, when an undead fails its saving throw against your Turn Undead feature, the creature is instantly destroyed if its challenge rating is at or below a certain threshold, as shown in the Destroy Undead table.",
-              "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none border border-b-slate-300'><thead className='border-b-2 border-b-slate-300'><tr h-[45px] ><th className='py-3 px-5 border border-b-slate-300'>Niveau Clerc</th><th className='py-3 px-5 border border-b-slate-300'>Détruire les morts-vivants de CR ...</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>5</td><td className='py-1 px-5 border border-b-slate-300'>1/2 ou moins</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>8</td className='py-1 px-5 border border-b-slate-300'><td className='py-1 px-5 border border-b-slate-300'>1 ou moins</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>11</td><td className='py-1 px-5 border border-b-slate-300'>2 ou moins</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>14</td className='py-1 px-5 border border-b-slate-300'><td className='py-1 px-5 border border-b-slate-300'>3 ou moins</td className='py-1 px-5 border border-b-slate-300'></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>17</td><td className='py-1 px-5 border border-b-slate-300'>4 ou moins</td></tr></tbody></table></div>",
+              createDescriptionTable(
+                ["Niveau Clerc", "Détruire les morts-vivants de CR ..."],
+                [
+                  ["5", "1/2 ou moins"],
+                  ["8", "1 ou moins"],
+                  ["11", "2 ou moins"],
+                  ["14", "3 ou moins"],
+                  ["17", "4 ou moins"],
+                ],
+              ),
             ],
           },
         ],

@@ -18,6 +18,10 @@ import { Source } from "~dtos/enums/source";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { getAbilityScoresImprovementInformations } from "./utils/utils";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
+import {
+  createDescriptionTable,
+  createUnorderedListDescription,
+} from "~dtos/utils/descriptionsUtils";
 
 export const DRUID_2014: CharacterClass = {
   type: ClassName.DRUID,
@@ -63,6 +67,7 @@ export const DRUID_2014: CharacterClass = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   spellCastingMethod: "prepared",
+  subclasses: [],
   table: {
     columns: [
       {
@@ -204,10 +209,23 @@ export const DRUID_2014: CharacterClass = {
           {
             title: "Beast Shapes",
             content: [
-              "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px] ><th className='py-3 px-5 border border-b-slate-300'>Level</th><th className='py-3 px-5 border border-b-slate-300'>Max CR</th><th className='py-3 px-5 border border-b-slate-300'>Limitations</th><th className='py-3 px-5 border border-b-slate-300'>Example</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>2nd</td><td className='py-1 px-5 border border-b-slate-300'>1/4</td><td className='py-1 px-5 border border-b-slate-300'>No flying or swimming speed</td><td className='py-1 px-5 border border-b-slate-300'>Wolf</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>4th</td><td className='py-1 px-5 border border-b-slate-300'>1/2</td><td className='py-1 px-5 border border-b-slate-300'>No flying speed</td><td className='py-1 px-5 border border-b-slate-300'>Crocodile</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>8th</td><td className='py-1 px-5 border border-b-slate-300'>1</td><td className='py-1 px-5 border border-b-slate-300'>—</td><td className='py-1 px-5 border border-b-slate-300'>Giant eagle</td></tr></tbody></table></div>",
+              createDescriptionTable(
+                ["Level", "Max CR", "Limitations", "Example"],
+                [
+                  ["2nd", "1/4", "No flying or swimming speed", "Wolf"],
+                  ["4th", "1/2", "No flying speed", "Crocodile"],
+                  ["8th", "1", "—", "Giant eagle"],
+                ],
+              ),
               "You can stay in a beast shape for a number of hours equal to half your druid level (rounded down). You then revert to your normal form unless you expend another use of this feature. You can revert to your normal form earlier by using a bonus action on your turn. You automatically revert if you fall unconscious, drop to 0 hit points, or die.",
               "While you are transformed, the following rules apply:",
-              "<ul className='list-disc my-2.5 ml-5'><li>Your game statistics are replaced by the statistics of the beast, but you retain your alignment, personality, and Intelligence, Wisdom, and Charisma scores. You also retain all of your skill and saving throw proficiencies, in addition to gaining those of the creature. If the creature has the same proficiency as you and the bonus in its stat block is higher than yours, use the creature’s bonus instead of yours. If the creature has any legendary or lair actions, you can’t use them.</li><li>When you transform, you assume the beast’s hit points and Hit Dice. When you revert to your normal form, you return to the number of hit points you had before you transformed. However, if you revert as a result of dropping to 0 hit points, any excess damage carries over to your normal form. For example, if you take 10 damage in animal form and have only 1 hit point left, you revert and take 9 damage. As long as the excess damage doesn’t reduce your normal form to 0 hit points, you aren’t knocked unconscious.</li><li>You can’t cast spells, and your ability to speak or take any action that requires hands is limited to the capabilities of your beast form. Transforming doesn’t break your concentration on a spell you’ve already cast, however, or prevent you from taking actions that are part of a spell, such as call lightning, that you’ve already cast.</li><li>You retain the benefit of any features from your class, race, or other source and can use them if the new form is physically capable of doing so. However, you can’t use any of your special senses, such as darkvision, unless your new form also has that sense.</li><li>You choose whether your equipment falls to the ground in your space, merges into your new form, or is worn by it. Worn equipment functions as normal, but the DM decides whether it is practical for the new form to wear a piece of equipment, based on the creature’s shape and size. Your equipment doesn’t change size or shape to match the new form, and any equipment that the new form can’t wear must either fall to the ground or merge with it. Equipment that merges with the form has no effect until you leave the form.</li></ul>",
+              createUnorderedListDescription([
+                "Your game statistics are replaced by the statistics of the beast, but you retain your alignment, personality, and Intelligence, Wisdom, and Charisma scores. You also retain all of your skill and saving throw proficiencies, in addition to gaining those of the creature. If the creature has the same proficiency as you and the bonus in its stat block is higher than yours, use the creature’s bonus instead of yours. If the creature has any legendary or lair actions, you can’t use them.",
+                "When you transform, you assume the beast’s hit points and Hit Dice. When you revert to your normal form, you return to the number of hit points you had before you transformed. However, if you revert as a result of dropping to 0 hit points, any excess damage carries over to your normal form. For example, if you take 10 damage in animal form and have only 1 hit point left, you revert and take 9 damage. As long as the excess damage doesn’t reduce your normal form to 0 hit points, you aren’t knocked unconscious.",
+                "You can’t cast spells, and your ability to speak or take any action that requires hands is limited to the capabilities of your beast form. Transforming doesn’t break your concentration on a spell you’ve already cast, however, or prevent you from taking actions that are part of a spell, such as call lightning, that you’ve already cast.",
+                "You retain the benefit of any features from your class, race, or other source and can use them if the new form is physically capable of doing so. However, you can’t use any of your special senses, such as darkvision, unless your new form also has that sense.",
+                "You choose whether your equipment falls to the ground in your space, merges into your new form, or is worn by it. Worn equipment functions as normal, but the DM decides whether it is practical for the new form to wear a piece of equipment, based on the creature’s shape and size. Your equipment doesn’t change size or shape to match the new form, and any equipment that the new form can’t wear must either fall to the ground or merge with it. Equipment that merges with the form has no effect until you leave the form.",
+              ]),
             ],
           },
         ],
@@ -223,10 +241,23 @@ export const DRUID_2014: CharacterClass = {
           {
             title: "Formes de bêtes",
             content: [
-              "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px] ><th className='py-3 px-5 border border-b-slate-300'>Niveau</th><th className='py-3 px-5 border border-b-slate-300'>CR Max</th><th className='py-3 px-5 border border-b-slate-300'>Limitations</th><th className='py-3 px-5 border border-b-slate-300'>Exemple</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>2</td><td className='py-1 px-5 border border-b-slate-300'>1/4</td><td className='py-1 px-5 border border-b-slate-300'>Pas de vitesse de vol ou de nage</td><td className='py-1 px-5 border border-b-slate-300'>Loup</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>4</td><td className='py-1 px-5 border border-b-slate-300'>1/2</td><td className='py-1 px-5 border border-b-slate-300'>Pas de vitesse de vol</td><td className='py-1 px-5 border border-b-slate-300'>Crocodile</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>8</td><td className='py-1 px-5 border border-b-slate-300'>1</td><td className='py-1 px-5 border border-b-slate-300'>—</td><td className='py-1 px-5 border border-b-slate-300'>Aigle géant</td></tr></tbody></table></div>",
+              createDescriptionTable(
+                ["Niveau", "CR max", "Limitations", "Exemple"],
+                [
+                  ["2", "1/4", "Pas de vitesse de vol ou de nage", "Loup"],
+                  ["4", "1/2", "Pas de vitesse de vol", "Crocodile"],
+                  ["8", "1", "—", "Aigle géant"],
+                ],
+              ),
               "Vous pouvez rester sous forme de bête pendant un nombre d'heures égal à la moitié de votre niveau de druide (arrondi à la baisse). Vous revenez ensuite à votre forme normale, sauf si vous utilisez à nouveau cette fonctionnalité. Vous pouvez revenir à votre forme normale plus tôt en utilisant une action bonus pendant votre tour. Vous revenez automatiquement si vous tombez inconscient, tombez à 0 point de vie ou mourez.",
               "Pendant que vous êtes transformé, les règles suivantes s'appliquent :",
-              "<ul className='list-disc my-2.5 ml-5'><li>Vos statistiques de jeu sont remplacées par celles de la bête, mais vous conservez vos scores d'alignement, de personnalité et d'Intelligence, de Sagesse et de Charisme. Vous conservez également toutes vos habiletés et compétences en matière de jet de sauvegarde, en plus de gagner celles de la créature. Si la créature a la même compétence que vous et que le bonus de son bloc de statistiques est supérieur au vôtre, utilisez le bonus de la créature au lieu du vôtre. Si la créature possède des actions légendaires ou de repaire, vous ne pouvez pas les utiliser.</li><li>Lorsque vous vous transformez, vous obtenez les points de vie et les dés de vie de la bête. Lorsque vous revenez à votre forme normale, vous retrouvez le nombre de points de vie que vous aviez avant votre transformation. Cependant, si vous revenez à la suite d'une chute à 0 point de vie, tout excès de dégâts sera répercuté sur votre forme normale. Par exemple, si vous subissez 10 dégâts sous forme animale et qu'il ne vous reste plus qu'un point de vie, vous revenez en arrière et subissez 9 dégâts. Tant que les dégâts excessifs ne réduisent pas votre forme normale à 0 point de vie, vous ne perdez pas connaissance.</li><li>Vous ne pouvez pas lancer de sorts et votre capacité à parler ou à entreprendre toute action nécessitant des mains est limitée aux capacités de votre forme de bête. Cependant, la transformation ne brise pas votre concentration sur un sort que vous avez déjà lancé et ne vous empêche pas d'effectuer des actions qui font partie d'un sort, comme appeler la foudre, que vous avez déjà lancé.</li><li>Vous conservez le bénéfice de toutes les fonctionnalités de votre classe, race ou autre source et pouvez les utiliser si la nouvelle forme est physiquement capable de le faire. Cependant, vous ne pouvez utiliser aucun de vos sens spéciaux, comme la vision dans le noir, à moins que votre nouvelle forme n’ait également ce sens.</li><li>Vous choisissez si votre équipement tombe au sol dans votre espace, se fond dans votre nouvelle forme ou est porté par celui-ci. L'équipement usé fonctionne normalement, mais le DM décide s'il est pratique pour la nouvelle forme de porter une pièce d'équipement, en fonction de la forme et de la taille de la créature. Votre équipement ne change pas de taille ou de forme pour correspondre à la nouvelle forme, et tout équipement que la nouvelle forme ne peut pas porter doit soit tomber au sol, soit fusionner avec lui. L'équipement qui fusionne avec le formulaire n'a aucun effet jusqu'à ce que vous quittiez le formulaire.</li></ul>",
+              createUnorderedListDescription([
+                "Vos statistiques de jeu sont remplacées par celles de la bête, mais vous conservez vos scores d'alignement, de personnalité et d'Intelligence, de Sagesse et de Charisme. Vous conservez également toutes vos habiletés et compétences en matière de jet de sauvegarde, en plus de gagner celles de la créature. Si la créature a la même compétence que vous et que le bonus de son bloc de statistiques est supérieur au vôtre, utilisez le bonus de la créature au lieu du vôtre. Si la créature possède des actions légendaires ou de repaire, vous ne pouvez pas les utiliser.",
+                "Lorsque vous vous transformez, vous obtenez les points de vie et les dés de vie de la bête. Lorsque vous revenez à votre forme normale, vous retrouvez le nombre de points de vie que vous aviez avant votre transformation. Cependant, si vous revenez à la suite d'une chute à 0 point de vie, tout excès de dégâts sera répercuté sur votre forme normale. Par exemple, si vous subissez 10 dégâts sous forme animale et qu'il ne vous reste plus qu'un point de vie, vous revenez en arrière et subissez 9 dégâts. Tant que les dégâts excessifs ne réduisent pas votre forme normale à 0 point de vie, vous ne perdez pas connaissance.",
+                "Vous ne pouvez pas lancer de sorts et votre capacité à parler ou à entreprendre toute action nécessitant des mains est limitée aux capacités de votre forme de bête. Cependant, la transformation ne brise pas votre concentration sur un sort que vous avez déjà lancé et ne vous empêche pas d'effectuer des actions qui font partie d'un sort, comme appeler la foudre, que vous avez déjà lancé.",
+                "Vous conservez le bénéfice de toutes les fonctionnalités de votre classe, race ou autre source et pouvez les utiliser si la nouvelle forme est physiquement capable de le faire. Cependant, vous ne pouvez utiliser aucun de vos sens spéciaux, comme la vision dans le noir, à moins que votre nouvelle forme n’ait également ce sens.",
+                "Vous choisissez si votre équipement tombe au sol dans votre espace, se fond dans votre nouvelle forme ou est porté par celui-ci. L'équipement usé fonctionne normalement, mais le DM décide s'il est pratique pour la nouvelle forme de porter une pièce d'équipement, en fonction de la forme et de la taille de la créature. Votre équipement ne change pas de taille ou de forme pour correspondre à la nouvelle forme, et tout équipement que la nouvelle forme ne peut pas porter doit soit tomber au sol, soit fusionner avec lui. L'équipement qui fusionne avec le formulaire n'a aucun effet jusqu'à ce que vous quittiez le formulaire.",
+              ]),
             ],
           },
         ],
@@ -255,8 +286,8 @@ export const DRUID_2014: CharacterClass = {
       },
     },
     {
-      levels: [4, 8, 12, 16, 19],
       ...getAbilityScoresImprovementInformations(),
+      levels: [4, 8, 12, 16, 19],
     },
     {
       name: ClassFeatureName.TIMELESS_BODY,
