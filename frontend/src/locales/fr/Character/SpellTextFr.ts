@@ -117,7 +117,7 @@ export const SpellTextFr: SpellText = {
   [SpellName.EARTHQUAKE]: "Tremblement de terre",
   [SpellName.ELDRITCH_BLAST]: "Explosion occulte",
   [SpellName.ELEMENTAL_WEAPON]: "Arme élémentaire",
-  [SpellName.ENHANCE_ABILITY]: "Amélioration d'aptitude",
+  [SpellName.ENHANCE_ABILITY]: "Amélioration d'habileté",
   [SpellName.ENLARGE_REDUCE]: "Agrandir/Rétrécir ",
   [SpellName.ENSNARING_STRIKE]: "Frappe piégeuse",
   [SpellName.ENTANGLE]: "Enchevêtrement",

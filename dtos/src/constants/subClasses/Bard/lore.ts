@@ -61,7 +61,7 @@ export const LORE: SubClass = {
         paragraphs: [
           {
             content: [
-              "Au niveau 3, vous apprenez également à utiliser votre ingéniosité pour distraire, embrouiller et saper la confiance et les compétences des autres. Lorsqu'une créature visible à moins de 60 pieds de vous effectue un jet d'attaque, un test d'aptitude ou un jet de dégâts, vous pouvez utiliser votre réaction pour dépenser l'une de vos utilisations d'Inspiration bardique en lançant un dé d'Inspiration bardique et en soustrayant le résultat du jet de la créature. Vous pouvez choisir d'utiliser cette capacité après le jet de la créature, mais avant que le DM ne détermine la réussite ou l'échec du jet d'attaque ou du test d'aptitude, ou avant que la créature n'inflige ses dégâts. La créature est immunisée si elle ne vous entend pas ou si elle est immunisée contre les charmes.",
+              "Au niveau 3, vous apprenez également à utiliser votre ingéniosité pour distraire, embrouiller et saper la confiance et les compétences des autres. Lorsqu'une créature visible à moins de 60 pieds de vous effectue un jet d'attaque, un test d'habileté ou un jet de dégâts, vous pouvez utiliser votre réaction pour dépenser l'une de vos utilisations d'Inspiration bardique en lançant un dé d'Inspiration bardique et en soustrayant le résultat du jet de la créature. Vous pouvez choisir d'utiliser cette capacité après le jet de la créature, mais avant que le DM ne détermine la réussite ou l'échec du jet d'attaque ou du test d'habileté, ou avant que la créature n'inflige ses dégâts. La créature est immunisée si elle ne vous entend pas ou si elle est immunisée contre les charmes.",
             ],
           },
         ],
@@ -114,7 +114,7 @@ export const LORE: SubClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 14, lorsque vous effectuez un test d'aptitude, vous pouvez dépenser une utilisation d'Inspiration bardique. Lancez un dé d'Inspiration bardique et ajoutez le résultat obtenu à votre test d'aptitude. Vous pouvez choisir de le faire après avoir lancé le dé du test d'abilié, mais avant que le DM ne vous annonce votre réussite ou votre échec.",
+              "À partir du niveau 14, lorsque vous effectuez un test d'habileté, vous pouvez dépenser une utilisation d'Inspiration bardique. Lancez un dé d'Inspiration bardique et ajoutez le résultat obtenu à votre test d'habileté. Vous pouvez choisir de le faire après avoir lancé le dé du test d'abilié, mais avant que le DM ne vous annonce votre réussite ou votre échec.",
             ],
           },
         ],

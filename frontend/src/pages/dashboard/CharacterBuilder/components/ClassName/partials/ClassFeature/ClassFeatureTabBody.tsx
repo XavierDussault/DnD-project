@@ -75,7 +75,6 @@ function ClassFeatureTabBody() {
             text={CLASS_MODAL_FEATURES_TEXT}
             feature={proficiencyfeature}
             optionsGroup={proficiencyfeature.options}
-            character={character}
           />
         )}
         {unlockedFeatures?.map((feature: Feature) => {
@@ -93,8 +92,6 @@ function ClassFeatureTabBody() {
               text={CLASS_MODAL_FEATURES_TEXT}
               feature={feature}
               optionsGroup={recalculatedOptions}
-              character={character}
-              classLevel={classLevel}
             />
           );
         })}

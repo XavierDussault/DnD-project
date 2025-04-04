@@ -373,7 +373,7 @@ export const GUIDANCE: Spell = {
     paragraphs: [
       {
         content: [
-          "Vous touchez une créature consentante. Une fois avant la fin du sort, la cible peut lancer un d4 et ajouter le nombre obtenu à un test d'aptitude de son choix. Elle peut lancer le dé avant ou après avoir effectué le test d'aptitude. Le sort se termine alors.",
+          "Vous touchez une créature consentante. Une fois avant la fin du sort, la cible peut lancer un d4 et ajouter le nombre obtenu à un test d'habileté de son choix. Elle peut lancer le dé avant ou après avoir effectué le test d'habileté. Le sort se termine alors.",
         ],
       },
     ],

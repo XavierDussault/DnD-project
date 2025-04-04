@@ -46,7 +46,7 @@ export const BuilderClassNameTextFr: BuilderClassNameText = {
     title: "Retirer la classe",
     message: [
       "Êtes-vous sûr de vouloir supprimer tous vos niveaux dans cette classe?",
-      "Vos points de vie seront réduits du montant fixe et les choix d'aptitudes de classe que vous avez faits pour les niveaux supérieurs seront perdus.",
+      "Vos points de vie seront réduits du montant fixe et les choix d'habiletés de classe que vous avez faits pour les niveaux supérieurs seront perdus.",
       "Votre total d'XP sera diminué pour correspondre à votre nouveau niveau.",
     ],
   },

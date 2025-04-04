@@ -2,12 +2,12 @@ import { useState } from "react";
 import Paragraph from "../Paragraph";
 import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
-import { Character, ClassLevel } from "~dtos/dto/character-dto";
 import { ClassName } from "~dtos/enums/class-name";
 import { Feature, OptionGroup } from "~dtos/constants/classes/character-class";
 import ClassFeatureHeader from "./partials/ClassFeature/ClassFeatureHeader";
 import ClassFeatureSelect from "./partials/ClassFeature/ClassFeatureSelect";
 import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
+import { useCharacterClassContext } from "./partials/hooks/useCharacterClassContext";
 
 interface Props {
   readonly feature: Feature;
@@ -15,8 +15,6 @@ interface Props {
   readonly lang: string;
   readonly text: ClassModalText["features"];
   readonly optionsGroup?: OptionGroup[];
-  readonly character?: Character;
-  readonly classLevel?: ClassLevel;
 }
 
 function ClassFeature({
@@ -25,10 +23,10 @@ function ClassFeature({
   lang,
   text,
   optionsGroup = [],
-  character = undefined,
-  classLevel = undefined,
 }: Props) {
-  const { updateChoice } = useCharacter(character?.id);
+  const { character, classLevel } = useCharacterClassContext();
+
+  const { updateChoice } = useCharacter(character.id);
 
   const [isOpen, setIsOpen] = useState(false);
 

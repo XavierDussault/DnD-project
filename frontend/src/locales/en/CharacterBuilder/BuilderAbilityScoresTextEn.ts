@@ -3,7 +3,7 @@ import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/Buil
 export const BuilderAbilityScoresTextEn: BuilderAbilityScoresText = {
   explanations: [
     {
-      title: "Déterminer les scores d’aptitudes",
+      title: "Déterminer les scores d’habiletés",
       paragraphs: [
         {
           content: [

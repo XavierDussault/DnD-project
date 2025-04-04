@@ -118,7 +118,7 @@ export const ROGUE_2014: CharacterClass = {
         paragraphs: [
           {
             content: [
-              "Au niveau 1, choisissez deux de vos habiletés, ou une de vos habileté et votre maîtrise des outils de voleur. Votre bonus de maîtrise est doublé pour tout test d'aptitude que vous effectuez qui utilise l'une ou l'autre des habiletés choisies.",
+              "Au niveau 1, choisissez deux de vos habiletés, ou une de vos habileté et votre maîtrise des outils de voleur. Votre bonus de maîtrise est doublé pour tout test d'habileté que vous effectuez qui utilise l'une ou l'autre des habiletés choisies.",
               "Au niveau 6, vous pouvez choisir deux autres de vos habiletés (en habileté ou en outils de voleur) pour bénéficier de cet avantage.",
             ],
           },
@@ -283,7 +283,7 @@ export const ROGUE_2014: CharacterClass = {
         paragraphs: [
           {
             content: [
-              "Au niveau 11, vous avez affiné les habiletés que vous avez choisies jusqu'à ce qu'elles s'approchent de la perfection. Chaque fois que vous effectuez un test d'aptitude qui vous permet d'ajouter votre bonus de maîtrise, vous pouvez traiter un jet de d20 de 9 ou moins comme un 10.",
+              "Au niveau 11, vous avez affiné les habiletés que vous avez choisies jusqu'à ce qu'elles s'approchent de la perfection. Chaque fois que vous effectuez un test d'habileté qui vous permet d'ajouter votre bonus de maîtrise, vous pouvez traiter un jet de d20 de 9 ou moins comme un 10.",
             ],
           },
         ],
@@ -372,7 +372,7 @@ export const ROGUE_2014: CharacterClass = {
         paragraphs: [
           {
             content: [
-              "Au niveau 20, vous avez un don étrange pour réussir quand vous en avez besoin. Si votre attaque manque une cible à portée, vous pouvez transformer cet échec en coup sûr. Alternativement, si vous échouez à un test d'aptitude, vous pouvez traiter le jet de d20. comme un 20.",
+              "Au niveau 20, vous avez un don étrange pour réussir quand vous en avez besoin. Si votre attaque manque une cible à portée, vous pouvez transformer cet échec en coup sûr. Alternativement, si vous échouez à un test d'habileté, vous pouvez traiter le jet de d20. comme un 20.",
               "Une fois que vous avez utilisé cette fonctionnalité, vous ne pouvez plus l'utiliser tant que vous n'avez pas terminé un repos court ou long.",
             ],
           },

@@ -6,7 +6,7 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
   // General Features
   [ClassFeatureName.HIT_POINTS]: "Points de vie",
   [ClassFeatureName.PROFICIENCIES]: "Compétences",
-  [ClassFeatureName.ABILITY_SCORE_IMPROVEMENT]: "Amélioration des aptitudes",
+  [ClassFeatureName.ABILITY_SCORE_IMPROVEMENT]: "Amélioration des habiletés",
   [ClassFeatureName.EXTRA_ATTACK]: "Attaque supplémentaire",
   [ClassFeatureName.FIGHTING_STYLE]: "Style de combat",
   [ClassFeatureName.SUBCLASS]: "Sous-classe",

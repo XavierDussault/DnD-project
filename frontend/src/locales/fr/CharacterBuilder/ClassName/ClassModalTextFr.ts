@@ -18,7 +18,7 @@ export const ClassModalTextFr: ClassModalText = {
     placeholdersValues: {
       skills: "une habileté",
       tools: "un outil",
-      abilityScores: "un score d'aptitude",
+      abilityScores: "un score d'habileté",
       fightingStyle: "un style de combat",
       favoredTerrain: "un type de terrain",
       favoredEnemy: "un type d'ennemis favori",
