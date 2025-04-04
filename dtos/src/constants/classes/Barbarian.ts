@@ -14,6 +14,8 @@ import {
 } from "../skills";
 import { CharacterClass } from "./character-class";
 import { getAbilityScoresImprovementInformations } from "./utils/utils";
+import { BARBARIAN_SUBCLASSES } from "../subClasses/Barbarian/barbarian-subclasses";
+import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 
 export const BARBARIAN_2014: CharacterClass = {
   type: ClassName.BARBARIAN,
@@ -43,6 +45,7 @@ export const BARBARIAN_2014: CharacterClass = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   multiclassRequirements: Ability.STRENGTH,
+  subclasses: BARBARIAN_SUBCLASSES,
   table: {
     columns: [
       {
@@ -88,7 +91,11 @@ export const BARBARIAN_2014: CharacterClass = {
             content: [
               "In battle, you fight with primal ferocity. On your turn, you can enter a rage as a bonus action.",
               "While raging, you gain the following benefits if you aren’t wearing heavy armor: ",
-              "<ul className='list-disc  my-2.5 ml-5'> <li>You have advantage on Strength checks and Strength saving throws.</li><li>When you make a melee weapon attack using Strength, you gain a bonus to the damage roll that increases as you gain levels as a barbarian, as shown in the Rage Damage column of the Barbarian table.</li><li>You have resistance to bludgeoning, piercing, and slashing damage.</li></ul>",
+              createUnorderedListDescription([
+                "You have advantage on Strength checks and Strength saving throws.",
+                "When you make a melee weapon attack using Strength, you gain a bonus to the damage roll that increases as you gain levels as a barbarian, as shown in the Rage Damage column of the Barbarian table.",
+                "You have resistance to bludgeoning, piercing, and slashing damage.",
+              ]),
               "If you are able to cast spells, you can’t cast them or concentrate on them while raging.",
               "Your rage lasts for 1 minute. It ends early if you are knocked unconscious or if your turn ends and you haven’t attacked a hostile creature since your last turn or taken damage since then. You can also end your rage on your turn as a bonus action.",
               "Once you have raged the number of times shown for your barbarian level in the Rages column of the Barbarian table, you must finish a long rest before you can rage again.",
@@ -103,7 +110,11 @@ export const BARBARIAN_2014: CharacterClass = {
             content: [
               "En combat, vous vous battez avec une férocité primale. Pendant votre tour, vous pouvez entrer dans une rage en tant qu’action bonus",
               "En rage, vous gagnez les bénéfices suivants si vous ne portez pas d’armure lourde : ",
-              "<ul className='list-disc my-2.5 ml-5'><li>Vous avez l’avantage sur les jets de sauvegarde et les tests de Force.<li>Lorsque vous réalisez une attaque avec une arme de mêlée en utilisant la Force, vous gagnez un bonus aux jets de dégâts qui augmente en fonction de votre niveau de barbare.</li><li>Vous avez une résistance aux dégâts contondants, perforants et tranchants.</li> </ul>",
+              createUnorderedListDescription([
+                "Vous avez l’avantage sur les jets de Force et les jets de sauvegarde de Force.",
+                "Lorsque vous réalisez une attaque avec une arme de mêlée en utilisant la Force, vous gagnez un bonus aux jets de dégâts qui augmente en fonction de votre niveau de barbare.",
+                "Vous avez une résistance aux dégâts contondants, perforants et tranchants.",
+              ]),
               "Si vous êtes capable de lancer des sorts, vous ne pouvez ni les lancer ni vous concentrer sur eux pendant votre rage.",
               "Votre rage dure 1 minute. Elle se termine prématurément si vous êtes inconscient ou si votre tour se termine sans avoir attaqué une créature hostile ou pris des dégâts. Vous pouvez aussi mettre fin à votre rage avec une action bonus.",
               "Après avoir utilisé toutes vos rages, vous devez terminer un long repos pour pouvoir rager à nouveau.",
@@ -180,7 +191,7 @@ export const BARBARIAN_2014: CharacterClass = {
     },
     {
       name: ClassFeatureName.SUBCLASS,
-      levels: [3, 6, 10, 14],
+      levels: [3],
       descriptionEn: {
         paragraphs: [
           {
@@ -203,8 +214,8 @@ export const BARBARIAN_2014: CharacterClass = {
       },
     },
     {
-      levels: [4, 8, 12, 16, 19],
       ...getAbilityScoresImprovementInformations(),
+      levels: [4, 8, 12, 16, 19],
     },
     {
       name: ClassFeatureName.EXTRA_ATTACK,
