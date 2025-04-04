@@ -16,6 +16,7 @@ import {
   getExpertiseChoices,
 } from "./utils/utils";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
+import { BARD_SUBCLASSES } from "../subClasses/Bard/bard-subclasses";
 
 export const BARD_2014: CharacterClass = {
   type: ClassName.BARD,
@@ -52,6 +53,7 @@ export const BARD_2014: CharacterClass = {
   edition: 2014,
   multiclassRequirements: Ability.CHARISMA,
   spellCastingMethod: "learned",
+  subclasses: BARD_SUBCLASSES,
   table: {
     columns: [
       {
@@ -297,7 +299,7 @@ export const BARD_2014: CharacterClass = {
         paragraphs: [
           {
             content: [
-              "Au niveau 3, choisissez deux de vos habiletés maîtrisées. Votre bonus de compétence est doublé pour tout test de caractéristique utilisant l'une des habiletés choisies.",
+              "Au niveau 3, choisissez deux de vos habiletés maîtrisées. Votre bonus de compétence est doublé pour tout test d'aptitude utilisant l'une des habiletés choisies.",
               "Au niveau 10, vous pouvez choisir deux autres habiletés pour bénéficier de cet avantage.",
             ],
           },
@@ -305,8 +307,8 @@ export const BARD_2014: CharacterClass = {
       },
     },
     {
-      levels: [4, 8, 12, 16, 19],
       ...getAbilityScoresImprovementInformations(),
+      levels: [4, 8, 12, 16, 19],
     },
     {
       name: ClassFeatureName.FONT_OF_INSPIRATION,
