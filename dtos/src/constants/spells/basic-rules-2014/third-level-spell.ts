@@ -16,6 +16,10 @@ import Spell from "../spell";
 import { Ability } from "~dtos/enums/ability";
 import { CONE, CUBE, CYLINDER, LINE, SPHERE } from "../area-shape";
 import { SpellComponent } from "~dtos/enums/spells/spellComponents";
+import {
+  createDescriptionTable,
+  createUnorderedListDescription,
+} from "~dtos/utils/descriptionsUtils";
 
 export const ANIMATE_DEAD: Spell = {
   name: SpellName.ANIMATE_DEAD,
@@ -177,7 +181,12 @@ export const BESTOW_CURSE: Spell = {
       {
         content: [
           "You touch a creature, and that creature must succeed on a Wisdom saving throw or become cursed for the duration of the spell. When you cast this spell, choose the nature of the curse from the following options:",
-          "<ul className='list-disc  my-2.5 ml-5'> <li>Choose one ability score. While cursed, the target has disadvantage on ability checks and saving throws made with that ability score.</li><li>While cursed, the target has disadvantage on attack rolls against you.</li><li>While cursed, the target must make a Wisdom saving throw at the start of each of its turns. If it fails, it wastes its action that turn doing nothing.</li><li>While the target is cursed, your attacks and spells deal an extra 1d8 necrotic damage to the target.</li></ul>",
+          createUnorderedListDescription([
+            "Choose one ability score. While cursed, the target has disadvantage on ability checks and saving throws made with that ability score.",
+            "While cursed, the target has disadvantage on attack rolls against you.",
+            "While cursed, the target must make a Wisdom saving throw at the start of each of its turns. If it fails, it wastes its action that turn doing nothing.",
+            "While the target is cursed, your attacks and spells deal an extra 1d8 necrotic damage to the target.",
+          ]),
           "A remove curse spell ends this effect. At the DM's option, you may choose an alternative curse effect, but it should be no more powerful than those described above. The DM has final say on such a curse's effect.",
           "<strong>At Higher Levels.</strong> If you cast this spell using a spell slot of 4th level or higher, the duration is concentration, up to 10 minutes. If you use a spell slot of 5th level or higher, the duration is 8 hours. If you use a spell slot of 7th level or higher, the duration is 24 hours. If you use a 9th level spell slot, the spell lasts until it is dispelled. Using a spell slot of 5th level or higher grants a duration that doesn't require concentration.",
         ],
@@ -189,7 +198,12 @@ export const BESTOW_CURSE: Spell = {
       {
         content: [
           "Vous touchez une créature, et cette créature doit réussir un jet de sauvegarde de Sagesse ou devenir maudite pendant la durée du sort. Lorsque vous lancez ce sort, choisissez la nature de la malédiction parmi les options suivantes :",
-          "<ul className='list-disc my-2.5 ml-5'> <li>Choisissez une valeur de caractéristique. Tant qu'elle est maudite, la cible a un désavantage sur les tests de caractéristique et les jets de sauvegarde effectués avec cette valeur de caractéristique.</li><li>Tant qu'elle est maudite, la cible a un désavantage sur les jets d'attaque contre vous.</li><li>Tant qu'elle est maudite, la cible doit faire un jet de sauvegarde de Sagesse au début de chacun de ses tours. Si elle échoue, elle gâche son action ce tour-là sans rien faire.</li><li>Tant que la cible est maudite, vos attaques et sorts infligent 1d8 dégâts nécrotiques supplémentaires à la cible.</li></ul>",
+          createUnorderedListDescription([
+            "Choisissez une valeur d'aptitude. Tant qu'elle est maudite, la cible a un désavantage sur les tests d'aptitude et les jets de sauvegarde effectués avec cette valeur d'aptitude.",
+            "Tant qu'elle est maudite, la cible Tant qu'elle est maudite, la cible a un désavantage sur les jets d'attaque contre vous.",
+            "Tant qu'elle est maudite, la cible doit faire un jet de sauvegarde de Sagesse au début de chacun de ses tours. Si elle échoue, elle perd son action ce tour-là sans rien faire.",
+            "Tant que la cible est maudite, vos attaques et sorts infligent 1d8 dégâts nécrotiques supplémentaires à la cible.",
+          ]),
           "Un sort de suppression de malédiction met fin à cet effet. Au choix du MD, vous pouvez choisir un effet de malédiction alternatif, mais il ne doit pas être plus puissant que ceux-ci décrit ci-dessus. Le DM a le dernier mot sur l'effet d'une telle malédiction.",
           "<strong>Aux niveaux supérieurs.</strong> Si vous lancez ce sort en utilisant un emplacement de sort de niveau 4 ou supérieur, la durée est la concentration, jusqu'à 10 minutes. Si vous utilisez un emplacement de sort de niveau 5 ou supérieur, la durée est de 8 heures. Si vous utilisez un emplacement de sort de niveau 7 ou supérieur, la durée est de 24 heures. Si vous utilisez un emplacement de sort de niveau 9, le sort dure jusqu'à ce qu'il soit dissipé. L'utilisation d'un emplacement de sort de niveau 5 ou supérieur confère une durée qui ne nécessite pas de concentration.",
         ],
@@ -403,13 +417,46 @@ export const CONJURE_ANIMALS: Spell = {
       {
         content: [
           "You summon fey spirits that take the form of beasts and appear in unoccupied spaces that you can see within range. Choose one of the following options for what appears:",
-          "<ul className='list-disc  my-2.5 ml-5'> <li>One beast of challenge rating 2 or lower</li><li>Two beasts of challenge rating 1 or lower</li><li>Four beasts of challenge rating 1/2 or lower</li><li>Eight beasts of challenge rating 1/4 or lower</li></ul>",
+          createUnorderedListDescription([
+            "One beast of challenge rating 2 or lower",
+            "Two beasts of challenge rating 1 or lower",
+            "Four beasts of challenge rating 1/2 or lower",
+            "Eight beasts of challenge rating 1/4 or lower",
+          ]),
           "Each beast is also considered fey, and it disappears when it drops to 0 hit points or when the spell ends.",
           "The summoned creatures are friendly to you and your companions. Roll initiative for the summoned creatures as a group, which has its own turns. They obey any verbal commands that you issue to them (no action required by you). If you don't issue any commands to them, they defend themselves from hostile creatures, but otherwise take no actions.",
           "The DM has the creatures' statistics. Sample creatures can be found below.",
           "<strong>At Higher Levels.</strong> When you cast this spell using certain higher-level spell slots, you choose one of the summoning options above, and more creatures appear: twice as many with a 5th-level slot, three times as many with a 7th-level slot, and four times as many with a 9th-level slot.",
           "<strong>Sample Creatures</strong>",
-          "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px] ><th className='py-3 px-5 border border-b-slate-300'>CR</th><th className='py-3 px-5 border border-b-slate-300'>Creature Name</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>0</td><td className='py-1 px-5 border border-b-slate-300'>Frog, Sea Horse, Baboon, Badger, Bat, Cat, Crab, Deer, Eagle, Giant Fire Beetle, Goat, Hawk, Hyena, Jackal, Lizard, Octopus, Owl, Quipper, Rat, Raven, Scorpion, Spider, Vulture, Weasel</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1/8</td><td className='py-1 px-5 border border-b-slate-300'>Blood Hawk, Camel, Flying Snake, Giant Crab, Giant Rat, Giant Weasel, Mastiff, Mule, Poisonous Snake, Pony, Stirge</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1/4</td><td className='py-1 px-5 border border-b-slate-300'>Axe Beak, Boar, Constrictor Snake, Draft Horse, Elk, Giant Badger, Giant Bat, Giant Centipede, Giant Frog, Giant Lizard, Giant Owl, Giant Poisonous Snake, Giant Wolf Spider, Panther, Riding Horse, Wolf</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1/2</td><td className='py-1 px-5 border border-b-slate-300'>Ape, Black Bear, Crocodile, Giant Goat, Giant Sea Horse, Giant Wasp, Reef Shark, Warhorse</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1</td><td className='py-1 px-5 border border-b-slate-300'>Brown Bear, Dire Wolf, Giant Eagle, Giant Hyena, Giant Octopus, Giant Spider, Giant Toad, Giant Vulture, Lion, Tiger</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>2</td><td className='py-1 px-5 border border-b-slate-300'>Giant Boar, Giant Constrictor Snake, Giant Elk, Hunter Shark, Plesiosaurus, Polar Bear, Rhinoceros, Saber-toothed Tiger</td></tr></tbody></table></div>",
+          createDescriptionTable(
+            ["CR", "Creature Name"],
+            [
+              [
+                "0",
+                "Frog, Sea Horse, Baboon, Badger, Bat, Cat, Crab, Deer, Eagle, Giant Fire Beetle, Goat, Hawk, Hyena, Jackal, Lizard, Octopus, Owl, Quipper, Rat, Raven, Scorpion, Spider, Vulture, Weasel",
+              ],
+              [
+                "1/8",
+                "Blood Hawk, Camel, Flying Snake, Giant Crab, Giant Rat, Giant Weasel, Mastiff, Mule, Poisonous Snake, Pony, Stirge",
+              ],
+              [
+                "1/4",
+                "Axe Beak, Boar, Constrictor Snake, Draft Horse, Elk, Giant Badger, Giant Bat, Giant Centipede, Giant Frog, Giant Lizard, Giant Owl, Giant Poisonous Snake, Giant Wolf Spider, Panther, Riding Horse, Wolf",
+              ],
+              [
+                "1/2",
+                "Ape, Black Bear, Crocodile, Giant Goat, Giant Sea Horse, Giant Wasp, Reef Shark, Warhorse",
+              ],
+              [
+                "1",
+                "Brown Bear, Dire Wolf, Giant Eagle, Giant Hyena, Giant Octopus, Giant Spider, Giant Toad, Giant Vulture, Lion, Tiger",
+              ],
+              [
+                "2",
+                "Giant Boar, Giant Constrictor Snake, Giant Elk, Hunter Shark, Plesiosaurus, Polar Bear, Rhinoceros, Saber-toothed Tiger",
+              ],
+            ],
+          ),
         ],
       },
     ],
@@ -419,13 +466,46 @@ export const CONJURE_ANIMALS: Spell = {
       {
         content: [
           "Vous invoquez des esprits féeriques qui prennent la forme de bêtes et apparaissent dans des espaces inoccupés que vous pouvez voir à portée. Choisissez l'une des options suivantes pour ce qui apparaît :",
-          "<ul className='list-disc my-2.5 ml-5'> <li>Une bête de niveau de défi 2 ou moins</li><li>Deux bêtes de niveau de défi 1 ou moins</li><li>Quatre bêtes de niveau de défi 1/2 ou moins</li><li>Huit bêtes de niveau de défi 1/4 ou moins</li></ul>",
+          createUnorderedListDescription([
+            "Une bête de niveau de défi 2 ou moins",
+            "Deux bêtes de niveau de défi 1 ou moins",
+            "Quatre bêtes de niveau de défi 1/2 ou moins",
+            "Huit bêtes de niveau de défi 1/4 ou moins",
+          ]),
           "Chaque bête est également considérée comme féerique, et elle disparaît lorsqu'elle tombe à 0 point de vie ou lorsque le sort se termine.",
           "Les créatures invoquées sont amicales envers vous et vos compagnons. Lancez l'initiative pour les créatures invoquées en tant que groupe, qui a ses propres tours. Elles obéissent à tous les ordres verbaux que vous leur donnez (aucune action requise de votre part). Si vous ne leur donnez aucun ordre, elles se défendent contre les créatures hostiles, mais sinon, elles n'entreprennent aucune action.",
           "Le DM a les statistiques des créatures. Des exemples de créatures peuvent être trouvés ci-dessous.",
           "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant certains emplacements de sorts de niveau supérieur, vous choisissez l'une des options d'invocation ci-dessus, et davantage de créatures apparaissent : deux fois plus avec un emplacement de niveau 5, trois fois plus avec un emplacement de niveau 7 et quatre fois plus avec un emplacement de niveau 9.",
           "<strong>Exemples de créatures</strong>",
-          "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px] ><th className='py-3 px-5 border border-b-slate-300'>CR</th><th className='py-3 px-5 border border-b-slate-300'>Nom de la créature</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>0</td><td className='py-1 px-5 border border-b-slate-300'>Grenouille, Hippocampe, Babouin, Blaireau, Chauve-souris, Chat, Crabe, Cerf, Aigle, Scarabée de feu géant, Chèvre, Faucon, Hyène, Chacal, Lézard, Poulpe, Hibou, Quipper, Rat, Corbeau, Scorpion, Araignée, Vautour, Belette</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1/8</td><td className='py-1 px-5 border border-b-slate-300'>Faucon de sang, Chameau, Serpent volant, Crabe géant, Rat géant, Belette géante, Mastiff, Mule, Serpent venimeux, Poney, Stirge</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1/4</td><td className='py-1 px-5 border border-b-slate-300'>Bec de hache, Sanglier, Serpent constricteur, Cheval de trait, Élan, Blaireau géant, Chauve-souris géante, Géant Mille-pattes, grenouille géante, lézard géant, hibou géant, serpent venimeux géant, araignée-loup géante, panthère, cheval de selle, loup</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1/2</td><td className='py-1 px-5 border border-b-slate-300'>singe, ours noir, crocodile, chèvre géante, hippocampe géant, guêpe géante, requin de récif, cheval de guerre</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1</td><td className='py-1 px-5 border border-b-slate-300'>ours brun, loup redoutable, aigle géant, hyène géante, pieuvre géante, araignée géante, crapaud géant, vautour géant, lion, tigre</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>2</td><td className='py-1 px-5 border border-b-slate-300'>Sanglier géant, serpent constricteur géant, élan géant, requin chasseur, plésiosaure, ours polaire, rhinocéros, tigre à dents de sabre</td></tr></tbody></table></div>",
+          createDescriptionTable(
+            ["CR", "Nom de la créature"],
+            [
+              [
+                "0",
+                "Grenouille, Hippocampe, Babouin, Blaireau, Chauve-souris, Chat, Crabe, Cerf, Aigle, Scarabée de feu géant, Chèvre, Faucon, Hyène, Chacal, Lézard, Poulpe, Hibou, Quipper, Rat, Corbeau, Scorpion, Araignée, Vautour, Belette",
+              ],
+              [
+                "1/8",
+                "Faucon de sang, Chameau, Serpent volant, Crabe géant, Rat géant, Belette géante, Mastiff, Mule, Serpent venimeux, Poney, Stirge",
+              ],
+              [
+                "1/4",
+                "Bec de hache, Sanglier, Serpent constricteur, Cheval de trait, Élan, Blaireau géant, Chauve-souris géante, Géant Mille-pattes, Grenouille géante, Lézard géant, Hibou géant, Serpent venimeux géant, Araignée-loup géante, Panthère, Cheval de selle, Loup",
+              ],
+              [
+                "1/2",
+                "Singe, Ours noir, Crocodile, Chèvre géante, Hippocampe géant, Guêpe géante, Requin de récif, Cheval de guerre",
+              ],
+              [
+                "1",
+                "Ours brun, Loup redoutable, Aigle géant, Hyène géante, Pieuvre géante, Araignée géante, Crapaud géant, Vautour géant, Lion, Tigre",
+              ],
+              [
+                "2",
+                "Sanglier géant, Serpent constricteur géant, Élan géant, Requin chasseur, Plésiosaure, Ours polaire, Rhinocéros, Tigre à dents de sabre",
+              ],
+            ],
+          ),
         ],
       },
     ],
@@ -511,7 +591,7 @@ export const COUNTERSPELL: Spell = {
     paragraphs: [
       {
         content: [
-          "Vous tentez d'interrompre une créature en train de lancer un sort. Si la créature lance un sort de niveau 3 ou inférieur, son sort échoue et n'a aucun effet. Si elle lance un sort de niveau 4 ou supérieur, faites un test de caractéristique en utilisant votre capacité de lancement de sorts. Le DC est égal à 10 + le niveau du sort. En cas de réussite, le sort de la créature échoue et n'a aucun effet.",
+          "Vous tentez d'interrompre une créature en train de lancer un sort. Si la créature lance un sort de niveau 3 ou inférieur, son sort échoue et n'a aucun effet. Si elle lance un sort de niveau 4 ou supérieur, faites un test d'aptitude en utilisant votre capacité de lancement de sorts. Le DC est égal à 10 + le niveau du sort. En cas de réussite, le sort de la créature échoue et n'a aucun effet.",
           "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 4 ou supérieur, le sort interrompu n'a aucun effet si son niveau est inférieur ou égal au niveau de l'emplacement de sort que vous avez utilisé.",
         ],
       },
@@ -682,7 +762,7 @@ export const DISPEL_MAGIC: Spell = {
     paragraphs: [
       {
         content: [
-          "Choisissez une créature, un objet ou un effet magique à portée. Tout sort de niveau 3 ou inférieur sur la cible prend fin. Pour chaque sort de niveau 4 ou supérieur sur la cible, effectuez un test de caractéristique en utilisant votre capacité de lancement de sorts. Le DC est égal à 10 + le niveau du sort. En cas de test réussi, le sort prend fin.",
+          "Choisissez une créature, un objet ou un effet magique à portée. Tout sort de niveau 3 ou inférieur sur la cible prend fin. Pour chaque sort de niveau 4 ou supérieur sur la cible, effectuez un test d'aptitude en utilisant votre capacité de lancement de sorts. Le DC est égal à 10 + le niveau du sort. En cas de test réussi, le sort prend fin.",
           "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 4 ou supérieur, vous mettez automatiquement fin aux effets d'un sort sur la cible si le niveau du sort est égal ou inférieur au niveau de l'emplacement de sort que vous avez utilisé.",
         ],
       },
@@ -1056,7 +1136,7 @@ export const GLYPH_OF_WARDING: Spell = {
           "Lorsque vous lancez ce sort, vous inscrivez un glyphe qui déclenche plus tard un effet magique. Vous l'inscrivez soit sur une surface (comme une table ou une section de sol ou de mur) soit dans un objet qui peut être fermé (comme un livre, un parchemin ou un coffre au trésor) pour cacher le glyphe. Le glyphe peut couvrir une zone ne dépassant pas 10 pides de diamètre. Si la surface ou l'objet est déplacé à plus de 10 pieds de l'endroit où vous lancez ce sort, le glyphe est brisé et le sort se termine sans être déclenché.",
           "Le glyphe est presque invisible et nécessite un test d'Intelligence (Investigation) réussi contre le DC de sauvegarde de votre sort pour être trouvé.",
           "Vous décidez ce qui déclenche le glyphe lorsque vous lancez le sort. Pour les glyphes inscrits sur une surface, les déclencheurs les plus courants incluent le fait de toucher ou de se tenir debout sur le glyphe, de retirer un autre objet recouvrant le glyphe, de s'approcher à une certaine distance du glyphe ou de manipuler l'objet sur lequel le glyphe est inscrit. Pour les glyphes inscrits dans un objet, les déclencheurs les plus courants Les déclencheurs incluent l'ouverture de cet objet, l'approche à une certaine distance de l'objet, ou la vue ou la lecture du glyphe. Une fois qu'un glyphe est déclenché, ce sort prend fin.",
-          "Vous pouvez affiner davantage le déclencheur afin que le sort ne s'active que dans certaines circonstances ou en fonction de caractéristiques physiques (comme la taille ou le poids), du type de créature (par exemple, la protection peut être configurée pour affecter les aberrations ou les drows) ou de l'alignement. Vous pouvez également définir des conditions pour les créatures qui ne déclenchent pas le glyphe, comme celles qui prononcent un certain mot de passe.",
+          "Vous pouvez affiner davantage le déclencheur afin que le sort ne s'active que dans certaines circonstances ou en fonction d'aptitudes physiques (comme la taille ou le poids), du type de créature (par exemple, la protection peut être configurée pour affecter les aberrations ou les drows) ou de l'alignement. Vous pouvez également définir des conditions pour les créatures qui ne déclenchent pas le glyphe, comme celles qui prononcent un certain mot de passe.",
           "Lorsque vous inscrivez le glyphe, choisissez des runes explosives ou un glyphe de sort.",
           "<strong>Runes explosives</strong>. Lorsqu'il est déclenché, le glyphe explose avec de l'énergie magique dans une sphère de 20 pieds de rayon centrée sur le glyphe. La sphère s'étend dans les coins. Chaque créature dans la zone doit effectuer un jet de sauvegarde de Dextérité. Une créature subit 5d8 dégâts d'acide, de froid, de feu, de foudre ou de tonnerre en cas d'échec d'un jet de sauvegarde (votre choix lorsque vous créez le glyphe), ou la moitié de ces dégâts en cas de réussite.",
           "<strong>Glyphe de sort.</strong> Vous pouvez stocker un sort préparé de niveau 3 ou inférieur dans le glyphe en le lançant dans le cadre de la création du glyphe. Le sort doit cibler une seule créature ou une zone. Le sort stocké n'a aucun effet immédiat lorsqu'il est lancé de cette manière. Lorsque le glyphe est déclenché, le sort stocké est lancé. Si le sort a une cible, il cible la créature qui a déclenché le glyphe. Si le sort affecte une zone, la zone est centrée sur cette créature. Si le sort invoque des créatures hostiles ou crée des objets ou des pièges nuisibles, ils apparaissent aussi près que possible de l'intrus et l'attaquent. Si le sort nécessite de la concentration, il dure jusqu'à la fin de sa durée totale.",
@@ -1402,7 +1482,11 @@ export const MAGIC_CIRCLE: Spell = {
           "You create a 10-foot-radius, 20-foot-tall cylinder of magical energy centered on a point on the ground that you can see within range. Glowing runes appear wherever the cylinder intersects with the floor or other surface.",
           "Choose one or more of the following types of creatures: celestials, elementals, fey, fiends, or undead. The circle affects a creature of the chosen type in the following ways:",
           "The creature can’t willingly enter the cylinder by nonmagical means. If the creature tries to use teleportation or interplanar travel to do so, it must first succeed on a Charisma saving throw.",
-          "<ul className='list-disc my-2.5 ml-5'><li>The creature has disadvantage on attack rolls against targets within the cylinder.</li><li>Targets within the cylinder can’t be charmed, frightened, or possessed by the creature.</li><li>When you cast this spell, you can elect to cause its magic to operate in the reverse direction, preventing a creature of the specified type from leaving the cylinder and protecting targets outside it.</li></ul>",
+          createUnorderedListDescription([
+            "The creature has disadvantage on attack rolls against targets within the cylinder.",
+            "Targets within the cylinder can’t be charmed, frightened, or possessed by the creature.",
+            "When you cast this spell, you can elect to cause its magic to operate in the reverse direction, preventing a creature of the specified type from leaving the cylinder and protecting targets outside it.",
+          ]),
           "<strong>At Higher Levels.</strong> When you cast this spell using a spell slot of 4th level or higher, the duration increases by 1 hour for each slot level above 3rd.",
         ],
       },
@@ -1415,7 +1499,11 @@ export const MAGIC_CIRCLE: Spell = {
           "Vous créez un cylindre d'énergie magique de 10 pieds de rayon et 20 pieds de haut centré sur un point du sol que vous pouvez voir à portée. Des runes brillantes apparaissent partout où le cylindre croise le sol ou une autre surface.",
           "Choisissez un ou plusieurs des types de créatures suivants : célestes, élémentaires, fées, fiélons ou morts-vivants. Le cercle affecte une créature du type choisi des manières suivantes :",
           "La créature ne peut pas entrer volontairement dans le cylindre par des moyens non magiques. Si la créature essaie d'utiliser la téléportation ou le voyage interplanaire pour le faire, elle doit d'abord réussir un jet de sauvegarde de Charisme.",
-          "<ul className='list-disc my-2.5 ml-5'><li>La créature a un désavantage sur les jets d'attaque contre les cibles dans le cylindre.</li><li>Les cibles dans le cylindre ne peuvent pas être charmées, effrayées ou possédées par la créature.</li><li>Lorsque vous lancez ce sort, vous pouvez choisir de fait fonctionner sa magie dans la direction inverse, empêchant une créature du type spécifié de quitter le cylindre et protégeant les cibles à l'extérieur de celui-ci.</li></ul>",
+          createUnorderedListDescription([
+            "La créature a un désavantage sur les jets d'attaque contre les cibles dans le cylindre.",
+            "Les cibles dans le cylindre ne peuvent pas être charmées, effrayées ou possédées par la créature.",
+            "Lorsque vous lancez ce sort, vous pouvez choisir de faire fonctionner sa magie dans la direction inverse, empêchant une créature du type spécifié de quitter le cylindre et protégeant les cibles à l'extérieur de celui-ci.",
+          ]),
           "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 4 ou supérieur, la durée augmente d'une heure pour chaque niveau d'emplacement au-dessus du niveau 3.",
         ],
       },

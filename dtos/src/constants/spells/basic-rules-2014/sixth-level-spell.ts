@@ -16,6 +16,10 @@ import { SpellName } from "./spell-name";
 import { Ability } from "~dtos/enums/ability";
 import { CUBE, LINE, SPHERE, SQUARE } from "../area-shape";
 import { SpellComponent } from "~dtos/enums/spells/spellComponents";
+import {
+  createDescriptionTable,
+  createUnorderedListDescription,
+} from "~dtos/utils/descriptionsUtils";
 
 export const ARCANE_GATE: Spell = {
   name: SpellName.ARCANE_GATE,
@@ -213,7 +217,41 @@ export const CONJURE_FEY: Spell = {
           "If your concentration is broken, the fey creature doesn't disappear. Instead, you lose control of the fey creature, it becomes hostile toward you and your companions, and it might attack. An uncontrolled fey creature can't be dismissed by you, and it disappears 1 hour after you summoned it.",
           "The DM has the fey creature's statistics. Some sample creatures are listed below.",
           "<strong>At Higher Levels.</strong> When you cast this spell using a spell slot of 7th level or higher, the challenge rating increases by 1 for each slot level above 6th.",
-          "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px]><th className='py-3 px-5 border border-b-slate-300'>CR</th><th className='py-3 px-5 border border-b-slate-300'>Creature Name</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>0</td><td className='py-1 px-5 text-center border border-b-slate-300'>Frog, Sea Horse, Baboon, Badger, Bat, Cat, Crab, Deer, Eagle, Giant Fire Beetle, Goat, Hawk, Hyena, Jackal, Lizard, Octopus, Owl, Quipper, Rat, Raven, Scorpion, Spider, Vulture, Weasel</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1/8</td><td className='py-1 px-5 text-center border border-b-slate-300'>Blood Hawk, Camel, Flying Snake, Giant Crab, Giant Rat, Giant Weasel, Mastiff, Mule, Poisonous Snake, Pony, Stirge</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1/4</td><td className='py-1 px-5 text-center border border-b-slate-300'>Axe Beak, Blink Dog, Boar, Constrictor Snake, Draft Horse, Elk, Giant Badger, Giant Bat, Giant Centipede, Giant Frog, Giant Lizard, Giant Owl, Giant Poisonous Snake, Giant Wolf Spider, Panther, Riding Horse, Sprite, Wolf</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1/2</td><td className='py-1 px-5 text-center border border-b-slate-300'>Ape, Black Bear, Crocodile, Giant Goat, Giant Sea Horse, Giant Wasp, Reef Shark, Satyr,Warhorse</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1</td><td className='py-1 px-5 text-center border border-b-slate-300'>Brown Bear, Dire Wolf, Dryad, Giant Eagle, Giant Hyena, Giant Octopus, Giant Spider, Giant Toad, Giant Vulture, Lion, Tiger</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>2</td><td className='py-1 px-5 text-center border border-b-slate-300'>Giant Boar, Giant Constrictor Snake, Giant Elk, Hunter Shark, Plesiosaurus, Polar Bear, Rhinoceros, Saber-toothed Tiger, Sea Hag</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>3</td><td className='py-1 px-5 text-center border border-b-slate-300'>Giant Scorpion, Green Hag, Killer Whale</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>4</td><td className='py-1 px-5 text-center border border-b-slate-300'>Elephant</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>5</td><td className='py-1 px-5 text-center border border-b-slate-300'>Giant Crocodile, Giant Shark</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>6</td><td className='py-1 px-5 text-center border border-b-slate-300'>Mammoth</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>7</td><td className='py-1 px-5 text-center border border-b-slate-300'>Giant Ape</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>8</td><td className='py-1 px-5 text-center border border-b-slate-300'>Tyrannosaurus Rex</td></tr></tbody></table></div>",
+          createDescriptionTable(
+            ["CR", "Creature Name"],
+            [
+              [
+                "0",
+                "Frog, Sea Horse, Baboon, Badger, Bat, Cat, Crab, Deer, Eagle, Giant Fire Beetle, Goat, Hawk, Hyena, Jackal, Lizard, Octopus, Owl, Quipper, Rat, Raven, Scorpion, Spider, Vulture, Weasel",
+              ],
+              [
+                "1/8",
+                "Blood Hawk, Camel, Flying Snake, Giant Crab, Giant Rat, Giant Weasel, Mastiff, Mule, Poisonous Snake, Pony, Stirge",
+              ],
+              [
+                "1/4",
+                "Axe Beak, Blink Dog, Boar, Constrictor Snake, Draft Horse, Elk, Giant Badger, Giant Bat, Giant Centipede, Giant Frog, Giant Lizard, Giant Owl, Giant Poisonous Snake, Giant Wolf Spider Panther Riding Horse Sprite Wolf",
+              ],
+              [
+                "1/2",
+                "Ape Black Bear Crocodile Giant Goat Giant Sea Horse Giant Wasp Reef Shark Satyr Warhorse",
+              ],
+              [
+                "1",
+                "Brown Bear Dire Wolf Dryad Giant Eagle Giant Hyena Giant Octopus Giant Spider Giant Toad Giant Vulture Lion Tiger",
+              ],
+              [
+                "2",
+                "Giant Boar Giant Constrictor Snake Giant Elk Hunter Shark Plesiosaurus Polar Bear Rhinoceros Saber-toothed Tiger Sea Hag",
+              ],
+              ["3", "Giant Scorpion Green Hag Killer Whale"],
+              ["4", "Elephant"],
+              ["5", "Giant Crocodile Giant Shark"],
+              ["6", "Mammoth"],
+              ["7", "Giant Ape"],
+              ["8", "Tyrannosaurus Rex"],
+            ],
+          ),
         ],
       },
     ],
@@ -227,7 +265,42 @@ export const CONJURE_FEY: Spell = {
           "Si votre concentration est brisée, la créature féerique ne disparaît pas. Au lieu de cela, vous perdez le contrôle de la créature féerique, elle devient hostile envers vous et vos compagnons, et elle peut attaquer. Une créature féerique incontrôlée ne peut pas être renvoyée par vous, et elle disparaît 1 heure après que vous l'ayez invoquée.",
           "Le DM a la créature féerique Statistiques de la créature. Quelques exemples de créatures sont listés ci-dessous.",
           "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 7 ou supérieur, le niveau de défi augmente de 1 pour chaque niveau d'emplacement au-dessus du niveau 6.",
-          "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px]><th className='py-3 px-5 border border-b-slate-300'>CR</th><th className='py-3 px-5 border border-b-slate-300'>Nom de la créature</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border 0</td><td className='py-1 px-5 text-center border border-b-slate-300'>Grenouille, Hippocampe, Babouin, Blaireau, Chauve-souris, Chat, Crabe, Cerf, Aigle, Scarabée de feu géant, Chèvre, Faucon, Hyène, Chacal, Lézard, Poulpe, Hibou, Quipper, Rat, Corbeau, Scorpion, Araignée, Vautour, Belette</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1/8</td><td className='py-1 px-5 text-center border border-b-slate-300'>Faucon sanguinaire, Chameau, Serpent volant, Crabe géant, Rat géant, Belette géante, Mastiff, Mule, Serpent venimeux, Poney, Stirge</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1/4</td><td className='py-1 px-5 text-center border border-b-slate-300'>Bec de hache, Chien cligneur, Sanglier, Serpent constricteur, Cheval de trait, Élan, Blaireau géant, Chauve-souris géante, Mille-pattes géant, Grenouille géante, Lézard géant, Hibou géant, Serpent venimeux géant, Araignée-loup géante, Panthère, Cheval de selle, Lutin, Loup</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1/2</td><td className='py-1 px-5 text-center border border-b-slate-300'>Singe, Ours noir, Crocodile, Chèvre géante, Hippocampe géant, Guêpe géante, Requin de récif, Satyre, Cheval de guerre</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1</td><td className='py-1 px-5 text-center border border-b-slate-300'>Ours brun, Loup terrible, Dryade, Aigle géant, Hyène géante, Pieuvre géante, Araignée géante, Crapaud géant, Vautour géant, Lion, Tigre</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>2</td><td className='py-1 px-5 text-center border border-b-slate-300'>Sanglier géant, Serpent constricteur géant, Wapiti géant, Requin chasseur, Plésiosaure, Ours polaire, Rhinocéros, Tigre à dents de sabre, Sorcière des mers</td></tr><tr><td className='py-1 px-5 text-center border 3</td><td className='py-1 px-5 text-center border border-b-slate-300'>Scorpion géant, sorcière verte, orque</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>4</td><td className='py-1 px-5 text-center border border-b-slate-300'>Éléphant</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>5</td><td className='py-1 px-5 text-center border border-b-slate-300'>Crocodile géant, requin géant</td></tr><tr><td className='py-1 px-5 text-center border 6</td><td className='py-1 px-5 text-center border border-b-slate-300'>Mammouth</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>7</td><td className='py-1 px-5 text-center border border-b-slate-300'>Singe géant</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>8</td><td className='py-1 px-5 text-center border border-b-slate-300'>Tyrannosaure Rex</td></tr></tbody></table></div>",
+          createDescriptionTable(
+            ["CR", "Nom de la créature"],
+            [
+              [
+                "0",
+                "Grenouille, Hippocampe, Babouin, Blaireau, Chauve-souris, Chat, Crabe, Cerf, Aigle, Scarabée de feu géant, Chèvre, Faucon, Hyène, Chacal, Lézard, Poulpe, Hibou, Quipper, Rat, Corbeau, Scorpion, Araignée, Vautour, Belette",
+              ],
+              [
+                "1/8",
+                "Faucon sanguinaire, Chameau, Serpent volant, Crabe géant, Rat géant, Belette géante, Mastiff, Mule, Serpent venimeux, Poney, Stirge",
+              ],
+              [
+                "1/4",
+                "Bec de hache, Chien cligneur, Sanglier, Serpent constricteur, Cheval de trait, Élan, Blaireau géant, Chauve-souris géante, Mille-pattes géant, Grenouille géante, Lézard géant, Hibou géant, Serpent venimeux géant, Araignée-loup géante, Panthère, Cheval de selle, Lutin, Loup",
+              ],
+              [
+                "1/2",
+                "Singe, Ours noir, Crocodile, Chèvre géante, Hippocampe géant, Guêpe géante, Requin de récif, Satyre, Cheval de guerre",
+              ],
+              [
+                "1",
+                "Ours brun, Loup terrible, Dryade, Aigle géant, Hyène géante, Pieuvre géante, Araignée géante, Crapaud géant, Vautour géant, Lion, Tigre",
+              ],
+              [
+                "2",
+                "Sanglier géant, Serpent constricteur géant, Wapiti géant, Requin chasseur, Plésiosaure, Ours polaire, Rhinocéros, Tigre à dents de sabre, Sorcière des mers",
+              ],
+
+              ["3", "Scorpion géant, sorcière verte, orque"],
+              ["4", "Éléphant"],
+              ["5", "Crocodile géant, requin géant"],
+              ["6", "Mammouth"],
+              ["7", "Singe géant"],
+              ["8", "Tyrannosaure Rex"],
+            ],
+          ),
         ],
       },
     ],
@@ -471,7 +544,7 @@ export const EYEBITE: Spell = {
           "Pendant la durée du sort, vos yeux deviennent un vide d'encre imprégné de puissance de terreur. Une créature de votre choix à 60 pieds ou moins de vous que vous pouvez voir doit réussir un jet de sauvegarde de Sagesse ou être affectée par l'un des effets suivants de votre choix pendant la durée du sort. À chacun de vos tours jusqu'à la fin du sort, vous pouvez utiliser votre action pour cibler une autre créature, mais vous ne pouvez pas cibler à nouveau une créature si elle a réussi un jet de sauvegarde contre cette incantation de morsure oculaire.",
           "<strong>Endormi.</strong> La cible tombe inconsciente. Elle se réveille si elle subit des dégâts ou si une autre créature utilise son action pour réveiller le dormeur.",
           "<strong>Paniqué.</strong> La cible a peur de vous. À chacun de ses tours, la créature effrayée doit effectuer l'action de se précipiter et s'éloigner de vous par le chemin le plus sûr et le plus court disponible, à moins qu'il n'y ait nulle part où aller. Si la cible se déplace vers un endroit à au moins 60 pieds de vous où elle ne peut plus vous voir, cet effet prend fin.",
-          "<strong>Malade.</strong> La cible a un désavantage aux jets d'attaque et aux tests de caractéristique. À la fin de chacun de ses tours, elle peut effectuer un autre jet de sauvegarde de Sagesse. Si elle réussit, l'effet prend fin.",
+          "<strong>Malade.</strong> La cible a un désavantage aux jets d'attaque et aux tests d'aptitude. À la fin de chacun de ses tours, elle peut effectuer un autre jet de sauvegarde de Sagesse. Si elle réussit, l'effet prend fin.",
         ],
       },
     ],
@@ -518,7 +591,7 @@ export const FIND_THE_PATH: Spell = {
         content: [
           `Ce sort vous permet de trouver le chemin physique le plus court et le plus direct vers un lieu fixe spécifique que vous connaissez sur le même plan d'existence. Si vous nommez une destination sur un autre plan d'existence, une destination qui se déplace (comme une forteresse mobile) ou une destination qui n'est pas spécifique (comme "l'antre d'un dragon vert"), le sort échoue.`,
           "Pendant la durée du sort, tant que vous êtes sur le même plan d'existence que la destination, vous savez à quelle distance elle se trouve et dans quelle direction elle se trouve. Pendant que vous vous y rendez, chaque fois que vous avez le choix entre plusieurs chemins, vous déterminez automatiquement quel chemin est le plus court et le plus direct (mais pas nécessairement le plus sûr) vers la destination.",
-          "<strong>Écœuré.</strong> La cible a un désavantage sur les jets d'attaque et les tests de caractéristique. À la fin de chacun de ses tours, elle peut effectuer un autre jet de sauvegarde de Sagesse. Si elle réussit, l'effet prend fin.",
+          "<strong>Écœuré.</strong> La cible a un désavantage sur les jets d'attaque et les tests d'aptitude. À la fin de chacun de ses tours, elle peut effectuer un autre jet de sauvegarde de Sagesse. Si elle réussit, l'effet prend fin.",
         ],
       },
     ],
@@ -708,7 +781,13 @@ export const GUARDS_AND_WARDS: Spell = {
           "<strong>Doors.</strong> All doors in the warded area are magically locked, as if sealed by an arcane lock spell. In addition, you can cover up to ten doors with an illusion (equivalent to the illusory object function of the minor illusion spell) to make them appear as plain sections of wall.",
           "<strong>Stairs.</strong> Webs fill all stairs in the warded area from top to bottom, as the web spell. These strands regrow in 10 minutes if they are burned or torn away while guards and wards lasts.",
           "<strong>Other Spell Effect.<strong> You can place your choice of one of the following magical effects within the warded area of the stronghold.",
-          "<ul className='list-disc  my-2.5 ml-5'><li>Place dancing lights in four corridors. You can designate a simple program that the lights repeat as long as guards and wards lasts.</li><li>Place magic mouth in two locations.</li><li>Place stinking cloud in two locations. The vapors appear in the places you designate; they return within 10 minutes if dispersed by wind while guards and wards lasts.</li><li>Place a constant gust of wind in one corridor or room.</li><li>Place a suggestion in one location. You select an area of up to 5 feet square, and any creature that enters or passes through the area receives the suggestion mentally.</li></ul>",
+          createUnorderedListDescription([
+            "Place Dancing Lights in four corridors. You can designate a simple program that the lights repeat as long as guards and wards lasts.",
+            "Place Magic Mouth in two locations.",
+            "Place Stinking Cloud in two locations. The vapors appear in the places you designate; they return within 10 minutes if dispersed by wind while guards and wards lasts.",
+            "Place a constant Gust of Wind in one corridor or room.",
+            "Place a Suggestion in one location. You select an area of up to 5 feet square, and any creature that enters or passes through the area receives the suggestion mentally.",
+          ]),
           "The whole warded area radiates magic. A dispel magic cast on a specific effect, if successful, removes only that effect.",
           "You can create a permanently guarded and warded structure by casting this spell there every day for one year.",
         ],
@@ -726,7 +805,13 @@ export const GUARDS_AND_WARDS: Spell = {
           "<strong>Portes.<strong> Toutes les portes de la zone protégée sont verrouillées magiquement, comme si elles étaient scellées par un sort de verrouillage arcanique. De plus, vous pouvez couvrir jusqu'à dix portes avec une illusion (équivalente à la fonction d'objet illusoire du sort d'illusion mineure) pour les faire apparaître comme de simples sections de mur.",
           "<strong>Escaliers.<strong> Des toiles remplissent tous les escaliers de la zone protégée de haut en bas, comme le sort de toile. Ces brins repoussent en 10 minutes s'ils sont brûlés ou arrachés pendant la durée des gardes et des protections.",
           "<strong>Autre effet de sort.<strong> Vous pouvez placer l'un des effets magiques suivants de votre choix dans la zone protégée de la forteresse.",
-          "<ul className='list-disc my-2.5 ml-5'><li>Placez des lumières dansantes dans quatre couloirs. Vous pouvez désigner un programme simple qui répète les lumières tant que les gardes et les protections durent.</li><li>Placez une bouche magique à deux endroits.</li><li>Placez un nuage puant à deux endroits. Les vapeurs apparaissent aux endroits que vous désignez ; elles reviennent dans les 10 minutes si elles sont dispersées par le vent tant que les gardes et les protections durent.</li><li>Placez une rafale de vent constante dans un couloir ou une pièce.</li><li>Placez une suggestion à un endroit. Vous sélectionnez une zone allant jusqu'à 1,5 mètre carré, et toute créature qui entre ou traverse la zone reçoit mentalement la suggestion.</li></ul>",
+          createUnorderedListDescription([
+            "Placez Lumières dansantes dans quatre couloirs. Vous pouvez désigner un programme simple qui répète les lumières tant que les gardes et les protections durent.",
+            "Placez Bouche magique à deux endroits.",
+            "Placez Nuage puant à deux endroits. Les vapeurs apparaissent aux endroits que vous désignez ; elles reviennent dans les 10 minutes si elles sont dispersées par le vent tant que les gardes et les protections durent.",
+            "Placez une Bourrasque constante dans un couloir ou une pièce.",
+            "Placez une Suggestion à un endroit. Vous sélectionnez une zone allant jusqu'à 1,5 mètre carré, et toute créature qui entre ou traverse la zone reçoit mentalement la suggestion.",
+          ]),
           "Toute la zone protégée rayonne de magie. Une magie de dissipation lancée sur un effet spécifique, si elle réussit, supprime uniquement cet effet.",
           "Vous pouvez créer une structure protégée et protégée de manière permanente en y lançant ce sort tous les jours pendant un an.",
         ],

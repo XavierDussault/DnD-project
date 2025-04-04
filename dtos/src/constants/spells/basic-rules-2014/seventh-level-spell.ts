@@ -14,6 +14,10 @@ import { SpellName } from "./spell-name";
 import { CONE, CUBE, CYLINDER, SPHERE, SQUARE } from "../area-shape";
 import { Ability } from "~dtos/enums/ability";
 import { SpellComponent } from "~dtos/enums/spells/spellComponents";
+import {
+  createDescriptionTable,
+  createUnorderedListDescription,
+} from "~dtos/utils/descriptionsUtils";
 
 export const CONJURE_CELESTIAL: Spell = {
   name: SpellName.CONJURE_CELESTIAL,
@@ -130,7 +134,12 @@ export const DIVINE_WORD: Spell = {
       {
         content: [
           "You utter a divine word, imbued with the power that shaped the world at the dawn of creation. Choose any number of creatures you can see within range. Each creature that can hear you must make a Charisma saving throw. On a failed save, a creature suffers an effect based on its current hit points:",
-          "<ul className='list-disc  my-2.5 ml-5'><li>50 hit points or fewer: deafened for 1 minute</li><li>40 hit points or fewer: deafened and blinded for 10 minutes</li><li>30 hit points or fewer: blinded, deafened, and stunned for 1 hour</li><li>20 hit points or fewer: killed instantly</li></ul>",
+          createUnorderedListDescription([
+            "50 hit points or fewer: deafened for 1 minute",
+            "40 hit points or fewer: deafened and blinded for 10 minutes",
+            "30 hit points or fewer: blinded, deafened, and stunned for 1 hour",
+            "20 hit points or fewer: killed instantly",
+          ]),
           "Regardless of its current hit points, a celestial, an elemental, a fey, or a fiend that fails its save is forced back to its plane of origin (if it isn't there already) and can't return to your current plane for 24 hours by any means short of a wish spell.",
         ],
       },
@@ -141,7 +150,12 @@ export const DIVINE_WORD: Spell = {
       {
         content: [
           "Vous prononcez une parole divine, imprégnée du pouvoir qui a façonné le monde à l'aube de la création. Choisissez n'importe quel nombre de créatures que vous pouvez voir à portée. Chaque créature qui peut vous entendre doit faire un jet de sauvegarde de Charisme. En cas d'échec, une créature subit un effet basé sur ses points de vie actuels :",
-          "<ul className='list-disc my-2.5 ml-5'><li>50 points de vie ou moins : rendu sourd pendant 1 minute</li><li>40 points de vie ou moins : rendu sourd et aveuglé pendant 10 minutes</li><li>30 points de vie ou moins : aveuglé, rendu sourd et étourdi pendant 1 heure</li><li>20 points de vie ou moins : tué instantanément</li></ul>",
+          createUnorderedListDescription([
+            "50 points de vie ou moins: rendu sourd pendant 1 minute",
+            "40 points de vie ou moins: rendu sourd et aveuglé pendant 10 minutes",
+            "30 points de vie ou moins: aveuglé, rendu sourd et étourdi pendant 1 heure",
+            "20 points de vie ou moins: tué instantanément",
+          ]),
           "Quels que soient ses points de vie actuels, un céleste, un élémentaire, une fée ou un démon qui échoue à son jet de sauvegarde est renvoyé dans son plan d'origine (s'il n'y est pas déjà) et ne peut pas retourner dans votre plan actuel pendant 24 heures par tous les moyens, à l'exception d'un sort de souhait.",
         ],
       },
@@ -696,8 +710,8 @@ export const RESURRECTION: Spell = {
           "Vous touchez une créature morte depuis moins d'un siècle, qui n'est pas morte de vieillesse et qui n'est pas morte-vivante. Si son âme est libre et consentante, la cible revient à la vie avec tous ses points de vie.",
           "Ce sort neutralise tous les poisons et guérit les maladies normales qui affligent la créature lorsqu'elle est morte. Il ne supprime cependant pas les maladies magiques, les malédictions et autres ; si de tels effets ne sont pas supprimés avant de lancer le sort, ils affligent la cible à son retour à la vie.",
           "Ce sort ferme toutes les blessures mortelles et restaure toutes les parties du corps manquantes.",
-          "Revenir d'entre les morts est une épreuve. La cible subit une pénalité de -4 à tous les jets d'attaque, de sauvegarde et de caractéristique. Chaque fois que la cible termine un long repos, la pénalité est réduite de 1 jusqu'à ce qu'elle disparaisse.",
-          "Lancer ce sort pour redonner vie à une créature morte depuis un an ou plus vous impose de lourdes charges. Tant que vous n'avez pas terminé un long repos, vous ne pouvez plus lancer de sorts, et vous avez un désavantage sur tous les jets d'attaque, tests de caractéristique et jets de sauvegarde.",
+          "Revenir d'entre les morts est une épreuve. La cible subit une pénalité de -4 à tous les jets d'attaque, de sauvegarde et d'aptitude. Chaque fois que la cible termine un long repos, la pénalité est réduite de 1 jusqu'à ce qu'elle disparaisse.",
+          "Lancer ce sort pour redonner vie à une créature morte depuis un an ou plus vous impose de lourdes charges. Tant que vous n'avez pas terminé un long repos, vous ne pouvez plus lancer de sorts, et vous avez un désavantage sur tous les jets d'attaque, tests d'aptitude et jets de sauvegarde.",
         ],
       },
     ],
@@ -904,7 +918,7 @@ export const SYMBOL: Spell = {
           "Vous pouvez affiner davantage le déclencheur afin que le sort ne soit activé que dans certaines circonstances ou en fonction des caractéristiques physiques d'une créature (comme la taille ou le poids), ou de son type physique (par exemple, la protection peut être configurée pour affecter les sorcières ou les métamorphes). Vous pouvez également spécifier des créatures qui ne déclenchent pas le glyphe, comme celles qui prononcent un certain mot de passe.",
           "Lorsque vous inscrivez le glyphe, choisissez l'une des options ci-dessous pour son effet. Une fois déclenché, le glyphe brille, remplissant une sphère de 60 pieds de rayon d'une faible lumière pendant 10 minutes, après quoi le sort se termine. Chaque créature présente dans la sphère lorsque le glyphe s'active est ciblée par son effet, de même qu'une créature qui entre dans la sphère pour la première fois au cours d'un tour ou qui y termine son tour.",
           "<strong>Mort.</strong> Chaque cible doit effectuer un jet de sauvegarde de Constitution, subissant 10d10 dégâts nécrotiques en cas d'échec, ou la moitié de ces dégâts en cas de réussite.",
-          "<strong>Discorde.</strong> Chaque cible doit effectuer un jet de sauvegarde de Constitution. En cas d'échec, la cible se dispute avec d'autres créatures pendant 1 minute. Pendant ce temps, elle est incapable de communiquer de manière significative et subit un désavantage aux jets d'attaque et aux tests de caractéristique.",
+          "<strong>Discorde.</strong> Chaque cible doit effectuer un jet de sauvegarde de Constitution. En cas d'échec, la cible se dispute avec d'autres créatures pendant 1 minute. Pendant ce temps, elle est incapable de communiquer de manière significative et subit un désavantage aux jets d'attaque et aux tests d'aptitude.",
           "<strong>Peur.</strong> Chaque cible doit effectuer un jet de sauvegarde de Sagesse et devient effrayée pendant 1 minute en cas d'échec. Tant qu'elle est effrayée, la cible laisse tomber ce qu'elle tient et doit s'éloigner d'au moins 30 pieds du glyphe à chacun de ses tours, si elle le peut.",
           "<strong>Désespoir.</strong> Chaque cible doit effectuer un jet de sauvegarde de Charisme. En cas d'échec, la cible est submergée par le désespoir pendant 1 minute. Pendant ce temps, elle ne peut pas attaquer ni cibler une créature dotée de capacités, de sorts ou d'autres effets magiques nuisibles.",
           "<strong>Folie.</strong> Chaque cible doit effectuer un jet de sauvegarde d'Intelligence. En cas d'échec, la cible devient folle pendant 1 minute. Une créature folle ne peut pas entreprendre d'actions, ne peut pas comprendre ce que disent les autres créatures, ne peut pas lire et ne parle qu'en charabia. Le DM contrôle ses mouvements, qui sont erratiques.",
@@ -938,7 +952,24 @@ export const TELEPORT: Spell = {
         content: [
           "This spell instantly transports you and up to eight willing creatures of your choice that you can see within range, or a single object that you can see within range, to a destination you select. If you target an object, it must be able to fit entirely inside a 10-foot cube, and it can't be held or carried by an unwilling creature.",
           "The destination you choose must be known to you, and it must be on the same plane of existence as you. Your familiarity with the destination determines whether you arrive there successfully. The DM rolls d100 and consults the table.",
-          "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px]><th className='py-3 px-5 border border-b-slate-300'>Familiarity</th><th className='py-3 px-5 border border-b-slate-300'>Mishap</th><th className='py-3 px-5 border border-b-slate-300'>Similar Area</th><th className='py-3 px-5 border border-b-slate-300'>Off Target</th><th className='py-3 px-5 border border-b-slate-300'>On Target</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Permanent circle</td><td className='py-1 px-5 text-center border border-b-slate-300'>-</td><td className='py-1 px-5 text-center border border-b-slate-300'>-</td><td className='py-1 px-5 text-center border border-b-slate-300'>-</td><td className='py-1 px-5 text-center border border-b-slate-300'>01-100</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Associated object</td><td className='py-1 px-5 text-center border border-b-slate-300'>-</td><td className='py-1 px-5 text-center border border-b-slate-300'>-</td><td className='py-1 px-5 text-center border border-b-slate-300'>-</td><td className='py-1 px-5 text-center border border-b-slate-300'>01-100</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Very familiar</td><td className='py-1 px-5 text-center border border-b-slate-300'>01-05</td><td className='py-1 px-5 text-center border border-b-slate-300'>06-13</td><td className='py-1 px-5 text-center border border-b-slate-300'>14-24</td><td className='py-1 px-5 text-center border border-b-slate-300'>25-100</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Seen casually</td><td className='py-1 px-5 text-center border border-b-slate-300'>01-33</td><td className='py-1 px-5 text-center border border-b-slate-300'>34-43</td><td className='py-1 px-5 text-center border border-b-slate-300'>44-53</td><td className='py-1 px-5 text-center border border-b-slate-300'>54-100</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Viewed once</td><td className='py-1 px-5 text-center border border-b-slate-300'>01-43</td><td className='py-1 px-5 text-center border border-b-slate-300'>44-53</td><td className='py-1 px-5 text-center border border-b-slate-300'>54-73</td><td className='py-1 px-5 text-center border border-b-slate-300'>74-100</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Description</td><td className='py-1 px-5 text-center border border-b-slate-300'>01-43</td><td className='py-1 px-5 text-center border border-b-slate-300'>44-53</td><td className='py-1 px-5 text-center border border-b-slate-300'>54-73</td><td className='py-1 px-5 text-center border border-b-slate-300'>74-100</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>False destination</td><td className='py-1 px-5 text-center border border-b-slate-300'>01-50</td><td className='py-1 px-5 text-center border border-b-slate-300'>51-100</td><td className='py-1 px-5 text-center border border-b-slate-300'>-</td><td className='py-1 px-5 text-center border border-b-slate-300'>-</td></tr></tbody></table></div>",
+          createDescriptionTable(
+            [
+              "Familiarity",
+              "Mishap",
+              "Similar Area",
+              "Off Target",
+              "On Target",
+            ],
+            [
+              ["Permanent circle", "-", "-", "-", "01-100"],
+              ["Associated object", "-", "-", "-", "01-100"],
+              ["Very familiar", "01-05", "06-13", "14-24", "25-100"],
+              ["Seen casually", "01-33", "34-43", "44-53", "54-100"],
+              ["Viewed once", "01-43", "44-53", "54-73", "74-100"],
+              ["Description", "01-43", "44-53", "54-73", "74-100"],
+              ["False destination", "01-50", "51-100", "-", "-"],
+            ],
+          ),
           `<strong>Familiarity.</strong> "Permanent circle" means a permanent teleportation circle whose sigil sequence you know. "Associated object" means that you possess an object taken from the desired destination within the last six months, such as a book from a wizard's library, bed linen from a royal suite, or a chunk of marble from a lich's secret tomb.`,
           `"Very familiar" is a place you have been very often, a place you have carefully studied, or a place you can see when you cast the spell. "Seen casually" is someplace you have seen more than once but with which you aren't very familiar. "Viewed once" is a place you have seen once, possibly using magic. "Description" is a place whose location and appearance you know through someone else's description, perhaps from a map.`,
           `"False destination" is a place that doesn't exist. Perhaps you tried to scry an enemy's sanctum but instead viewed an illusion, or you are attempting to teleport to a familiar location that no longer exists.`,
@@ -957,7 +988,17 @@ export const TELEPORT: Spell = {
           "Ce sort vous transporte instantanément, ainsi que jusqu'à huit créatures consentantes de votre choix que vous pouvez voir à portée, ou un seul objet que vous pouvez voir à portée, vers une destination que vous sélectionnez. Si vous ciblez un objet, il doit pouvoir tenir entièrement dans un cube de 10 pieds, et il ne peut pas être tenu ou porté par une créature réticente.",
           "La destination que vous choisissez doit vous être connue et elle doit se trouver sur le même plan d'existence que vous. Votre familiarité avec la destination détermine si vous y parvenez avec succès. Le DM lance un d100 et consulte la table.",
           "Vous décidez ce qui déclenche le glyphe lorsque vous lancez le sort. Pour les glyphes inscrits sur une surface, les déclencheurs les plus courants incluent le fait de toucher ou de marcher sur le glyphe, de retirer un autre objet qui le recouvre, de s'approcher à une certaine distance de celui-ci ou de manipuler l'objet qui le contient. Pour les glyphes inscrits dans un objet, les déclencheurs les plus courants Les déclencheurs sont l'ouverture de l'objet, l'approche à une certaine distance de celui-ci, ou la vue ou la lecture du glyphe.",
-          "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px]><th className='py-3 px-5 border border-b-slate-300'>Familiarité</th><th className='py-3 px-5 border border-b-slate-300'>Malheur</th><th className='py-3 px-5 border border-b-slate-300'>Zone similaire</th><th className='py-3 px-5 border border-b-slate-300'>Hors cible</th><th className='py-3 px-5 border border-b-slate-300'>Ciblé</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Cercle permanent</td><td className='py-1 px-5 text-center border border-b-slate-300'>-</td><td className='py-1 px-5 text-center border border-b-slate-300'>-</td><td className='py-1 px-5 text-center border border-b-slate-300'>01-100</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Objet associé</td><td className='py-1 px-5 text-center border border-b-slate-300'>-</td><td className='py-1 px-5 text-center border border-b-slate-300'>-</td><td className='py-1 px-5 text-center border border-b-slate-300'>-</td><td className='py-1 px-5 text-center border border-b-slate-300'>01-100</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Très familier</td><td className='py-1 px-5 text-center border border-b-slate-300'>01-05</td><td className='py-1 px-5 text-center border 06-13</td><td className='py-1 px-5 text-center border border-b-slate-300'>14-24</td><td className='py-1 px-5 text-center border border-b-slate-300'>25-100</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Vu avec désinvolture</td><td className='py-1 px-5 text-center border border-b-slate-300'>01-33</td><td className='py-1 px-5 text-center border border-b-slate-300'>34-43</td><td className='py-1 px-5 text-center border 44-53</td><td className='py-1 px-5 text-center border border-b-slate-300'>54-100</td></tr><tr><td className='py-1 px-5 text-center border <td className='py-1 px-5 text-center border border-b-slate-300'>01-43</td><td className='py-1 px-5 text-center border border-b-slate-300'>44-53</td><td className='py-1 px-5 text-center border border-b-slate-300'>54-73</td><td className='py-1 px-5 text-center border 74-100</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Description</td><td className='py-1 px-5 text-center border border-b-slate-300'>01-43</td><td 44-53</td><td className='py-1 px-5 text-center border border-b-slate-300'>54-73</td><td className='py-1 px-5 text-center border border-b-slate-300'>74-100</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Fausse destination</td><td className='py-1 px-5 text-center border border-b-slate-300'>01-50</td><td className='py-1 px-5 text-center border border-b-slate-300'>51-100</td><td className='py-1 px-5 text-center border bordure-b-slate-300'>-</td><td className='py-1 px-5 text-center border bordure-b-slate-300'>-</td></tr></tbody></table></div>",
+          createDescriptionTable(
+            ["Familiarité", "Malheur", "Zone similaire", "Hors cible", "Ciblé"],
+            [
+              ["Permanent", "-", "-", "-", "01-100"],
+              ["Objet associé", "-", "-", "-", "01-100"],
+              ["Très familier", "01-05", "06-13", "14-24", "25-100"],
+              ["Vu avec désinvolture", "01-33", "34-43", "44-53", "54-100"],
+              ["Description", "01-43", "44-53", "54-73", "74-100"],
+              ["Fausse destination", "01-50", "51-100", "-", "-"],
+            ],
+          ),
           `<strong>Familiarité.</strong> "Cercle permanent" signifie un cercle de téléportation permanent dont vous connaissez la séquence de sceaux. "Objet associé" signifie que vous possédez un objet pris à la destination souhaitée au cours des six derniers mois, comme un livre de la bibliothèque d'un sorcier, du linge de lit d'une suite royale ou un morceau de marbre de la tombe secrète d'une liche.`,
           `"Très familier" est un endroit où vous êtes allé très souvent, un endroit que vous avez soigneusement étudié ou un endroit que vous pouvez voir lorsque vous lancez le sort. "Vu par hasard" est un endroit que vous avez vu plus d'une fois mais qui ne vous est pas très familier. "Vu une fois" est un endroit que vous avez vu une fois, éventuellement en utilisant la magie. "Description" est un endroit dont vous connaissez l'emplacement et l'apparence grâce à la description de quelqu'un d'autre, peut-être à partir d'une carte.`,
           `"Fausse destination" est un endroit qui n'existe pas. Peut-être avez-vous essayé de scruter le sanctuaire d'un ennemi mais avez-vous vu une illusion, ou tentez-vous de vous téléporter vers un endroit familier qui n'existe plus. `,

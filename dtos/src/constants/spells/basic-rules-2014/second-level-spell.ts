@@ -17,6 +17,7 @@ import {
 import Spell from "../spell";
 import { CUBE, CYLINDER, SPHERE } from "../area-shape";
 import { SpellComponent } from "~dtos/enums/spells/spellComponents";
+import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 
 export const AID: Spell = {
   name: SpellName.AID,
@@ -234,7 +235,12 @@ export const AUGURY: Spell = {
       {
         content: [
           "By casting gem-inlaid sticks, rolling dragon bones, laying out ornate cards, or employing some other divining tool, you receive an omen from an otherworldly entity about the results of a specific course of action that you plan to take within the next 30 minutes. The DM chooses from the following possible omens:",
-          "<ul className='list-disc  my-2.5 ml-5'> <li><strong>Weal,</strong> for good results</li><li><strong>Woe,</strong> for bad results</li><li><strong>Weal and woe,</strong> for good and bad results</li><li><strong>Nothing,</strong> for results that aren't especially good or bad</li></ul>",
+          createUnorderedListDescription([
+            "<strong>Weal,</strong> for good results",
+            "<strong>Woe,</strong> for bad results",
+            "<strong>Weal and woe,</strong> for good and bad results",
+            "<strong>Nothing,</strong> for results that aren't especially good or bad",
+          ]),
           "The spell doesn't take into account any possible circumstances that might change the outcome, such as the casting of additional spells or the loss or gain of a companion.",
           "If you cast the spell two or more times before completing your next long rest, there is a cumulative 25 percent chance for each casting after the first that you get a random reading. The DM makes this roll in secret.",
         ],
@@ -246,7 +252,12 @@ export const AUGURY: Spell = {
       {
         content: [
           "En jetant des bâtons incrustés de pierres précieuses, en roulant des os de dragon, en disposant des cartes ornées ou en utilisant un autre outil de divination, vous recevez un présage d'une entité d'un autre monde concernant les résultats d'une ligne de conduite spécifique que vous prévoyez de prendre dans les 30 prochaines minutes. Le DM choisit parmi les présages possibles suivants :",
-          "<ul className='list-disc my-2.5 ml-5'> <li><strong>Bien-être</strong> pour de bons résultats</li><li><strong>Malheur</strong> pour de mauvais résultats</li><li><strong>Bien-être et malheur</strong> pour de bons et de mauvais résultats</li><li><strong>Rien</strong> pour des résultats qui ne sont pas particulièrement bons ou mauvais</li></ul>",
+          createUnorderedListDescription([
+            "<strong>Bien-être</strong> pour de bons résultats",
+            "<strong>Malheur</strong> pour de mauvais résultats",
+            "<strong>Bien-être et malheur</strong> pour de bons et de mauvais résultats",
+            "<strong>Rien</strong> pour des résultats qui ne sont pas particulièrement bons ou mauvais",
+          ]),
           "Le sort ne prend pas en compte les circonstances possibles qui pourraient changer le résultat, comme le lancement de sorts supplémentaires ou la perte ou le gain d'un compagnon.",
           "Si vous lancez le sort deux fois ou plus avant de terminer votre prochain long repos, il y a une chance cumulative de 25 pour cent pour chaque lancement après le premier que vous obteniez une lecture aléatoire. Le DM fait ce jet en secret.",
         ],
@@ -1359,7 +1370,7 @@ export const HEAT_METAL: Spell = {
       {
         content: [
           "Choisissez un objet en métal manufacturé, comme une arme en métal ou une armure en métal lourd ou moyen, que vous pouvez voir à portée. Vous faites briller l'objet d'un rouge ardent. Toute créature en contact physique avec l'objet subit 2d8 dégâts de feu lorsque vous lancez le sort. Jusqu'à la fin du sort, vous pouvez utiliser une action bonus à chacun de vos tours suivants pour provoquer à nouveau ces dégâts.",
-          "Si une créature tient ou porte l'objet et subit des dégâts de celui-ci, elle doit réussir un jet de sauvegarde de Constitution ou laisser tomber l'objet si elle le peut. Si elle ne laisse pas tomber l'objet, elle a un désavantage aux jets d'attaque et aux tests de caractéristique jusqu'au début de votre prochain tour.",
+          "Si une créature tient ou porte l'objet et subit des dégâts de celui-ci, elle doit réussir un jet de sauvegarde de Constitution ou laisser tomber l'objet si elle le peut. Si elle ne laisse pas tomber l'objet, elle a un désavantage aux jets d'attaque et aux tests d'aptitude jusqu'au début de votre prochain tour.",
           "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 3 ou supérieur, les dégâts augmentent de 1d8 pour chaque niveau d'emplacement au-dessus du niveau 2.",
         ],
       },
@@ -2146,7 +2157,7 @@ export const PHANTASMAL_FORCE: Spell = {
         content: [
           "Vous créez une illusion qui prend racine dans l'esprit d'une créature visible à portée. La cible doit effectuer un jet de sauvegarde d'Intelligence. En cas d'échec, vous créez un objet, une créature ou un autre phénomène visible fantasmatique de votre choix, ne dépassant pas un cube de 10 pieds et perceptible uniquement par la cible pendant la durée du sort. Ce sort n'a aucun effet sur les morts-vivants ni sur les créatures artificielles.",
           "Le fantasme inclut le son, la température et d'autres stimuli, également visibles uniquement par la créature.",
-          "La cible peut utiliser son action pour examiner le fantasme avec un jet d'Intelligence (Investigation) contre le DD de sauvegarde de votre sort. En cas de réussite, la cible réalise que le fantasme est une illusion et le sort prend fin.",
+          "La cible peut utiliser son action pour examiner le fantasme avec un jet d'Intelligence (Investigation) contre le DC de sauvegarde de votre sort. En cas de réussite, la cible réalise que le fantasme est une illusion et le sort prend fin.",
           "Tant qu'une cible est affectée par le sort, elle traite le fantasme comme s'il était réel. Elle rationalise toute conséquence illogique d'une interaction avec le fantasme. Par exemple, une cible tentant de traverser un pont fantasmatique. Le fantôme qui enjambe un gouffre tombe dès qu'il pose le pied sur le pont. Si la cible survit à la chute, elle croit toujours à l'existence du pont et invente une autre explication: elle a été poussée, a glissé ou a été renversée par un vent violent.",
           "Une cible affectée est tellement convaincue de la réalité du fantôme qu'elle peut même subir des dégâts de l'illusion. Un fantôme créé pour apparaître comme une créature peut l'attaquer. De même, un fantôme créé pour apparaître comme du feu, une flaque d'acide ou de la lave peut brûler la cible. À chaque round de votre tour, le fantôme peut infliger 1d6 dégâts psychiques à la cible si elle se trouve dans sa zone d'effet ou à moins de 5 pieds de lui, à condition que l'illusion représente une créature ou un danger qui pourrait logiquement infliger des dégâts, par exemple en attaquant. La cible perçoit les dégâts comme étant d'un type approprié à l'illusion.",
         ],

@@ -17,6 +17,10 @@ import {
 import Spell from "../spell";
 import { CONE, CUBE, CYLINDER, SPHERE } from "../area-shape";
 import { SpellComponent } from "~dtos/enums/spells/spellComponents";
+import {
+  createDescriptionTable,
+  createUnorderedListDescription,
+} from "~dtos/utils/descriptionsUtils";
 
 export const ANIMATE_OBJECTS: Spell = {
   name: SpellName.ANIMATE_OBJECTS,
@@ -50,7 +54,16 @@ export const ANIMATE_OBJECTS: Spell = {
       {
         title: "Animated Object Statistics",
         content: [
-          "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px]><th className='py-3 px-5 border border-b-slate-300'>Size</th><th className='py-3 px-5 border border-b-slate-300'>HP</th><th className='py-3 px-5 border border-b-slate-300'>AC</th><th className='py-3 px-5 border border-b-slate-300'>Str</th><th className='py-3 px-5 border border-b-slate-300'>Dex</th><th className='py-3 px-5 border border-b-slate-300'>Attack</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Tiny</td><td className='py-1 px-5 text-center border border-b-slate-300'>20</td><td className='py-1 px-5 text-center border border-b-slate-300'>18</td><td className='py-1 px-5 text-center border border-b-slate-300'>4</td><td className='py-1 px-5 text-center border border-b-slate-300'>18</td><td className='py-1 px-5 text-center border border-b-slate-300'>+8 to hit, 1d4 + 4 damage</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Small</td><td className='py-1 px-5 text-center border border-b-slate-300'>25</td><td className='py-1 px-5 text-center border border-b-slate-300'>16</td><td className='py-1 px-5 text-center border border-b-slate-300'>6</td><td className='py-1 px-5 text-center border border-b-slate-300'>14</td><td className='py-1 px-5 text-center border border-b-slate-300'>+6 to hit, 1d8 + 2 damage</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Medium</td><td className='py-1 px-5 text-center border border-b-slate-300'>40</td><td className='py-1 px-5 text-center border border-b-slate-300'>13</td><td className='py-1 px-5 text-center border border-b-slate-300'>10</td><td className='py-1 px-5 text-center border border-b-slate-300'>12</td><td className='py-1 px-5 text-center border border-b-slate-300'>+5 to hit, 2d6 + 1 damage</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Large</td><td className='py-1 px-5 text-center border border-b-slate-300'>50</td><td className='py-1 px-5 text-center border border-b-slate-300'>10</td><td className='py-1 px-5 text-center border border-b-slate-300'>14</td><td className='py-1 px-5 text-center border border-b-slate-300'>10</td><td className='py-1 px-5 text-center border border-b-slate-300'>+6 to hit, 2d10 + 2 damage</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Huge</td><td className='py-1 px-5 text-center border border-b-slate-300'>80</td><td className='py-1 px-5 text-center border border-b-slate-300'>10</td><td className='py-1 px-5 text-center border border-b-slate-300'>18</td><td className='py-1 px-5 text-center border border-b-slate-300'>6</td><td className='py-1 px-5 text-center border border-b-slate-300'>+8 to hit, 2d12 + 4 damage</td></tr></tbody></table></div>",
+          createDescriptionTable(
+            ["Size", "HP", "AC", "Str", "Dex", "Attack"],
+            [
+              ["Tiny", "20", "18", "4", "18", "+8 to hit, 1d4 + 4 damage"],
+              ["Small", "25", "16", "6", "14", "+6 to hit, 1d8 + 2 damage"],
+              ["Medium", "40", "13", "10", "12", "+5 to hit, 2d6 + 1 damage"],
+              ["Large", "50", "10", "14", "10", "+6 to hit, 2d10 + 2 damage"],
+              ["Huge", "80", "10", "18", "6", "+8 to hit, 2d12 + 4 damage"],
+            ],
+          ),
           "An animated object is a construct with AC, hit points, attacks, Strength, and Dexterity determined by its size. Its Constitution is 10 and its Intelligence and Wisdom are 3, and its Charisma is 1. Its speed is 30 feet; if the object lacks legs or other appendages it can use for locomotion, it instead has a flying speed of 30 feet and can hover. If the object is securely attached to a surface or a larger object, such as a chain bolted to a wall, its speed is 0. It has blindsight with a radius of 30 feet and is blind beyond that distance. When the animated object drops to 0 hit points, it reverts to its original object form, and any remaining damage carries over to its original object form.",
           "If you command an object to attack, it can make a single melee attack against a creature within 5 feet of it. It makes a slam attack with an attack bonus and bludgeoning damage determined by its size. The DM might rule that a specific object inflicts slashing or piercing damage based on its form.",
           "<strong>At Higher Levels.</strong> If you cast this spell using a spell slot of 6th level or higher, you can animate two additional objects for each slot level above 5th.",
@@ -69,7 +82,44 @@ export const ANIMATE_OBJECTS: Spell = {
       {
         title: "Animated Object Statistics",
         content: [
-          "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px]><th className='py-3 px-5 border border-b-slate-300'>Taille</th><th className='py-3 px-5 border border-b-slate-300'>PV</th><th className='py-3 px-5 border border-b-slate-300'>AC</th><th className='py-3 px-5 border border-b-slate-300'>For</th><th className='py-3 px-5 border border-b-slate-300'>Dex</th><th className='py-3 px-5 border border-b-slate-300'>Attaque</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Petit</td><td className='py-1 px-5 text-center border border-b-slate-300'>20</td><td className='py-1 px-5 text-center border border-b-slate-300'>18</td><td className='py-1 px-5 text-center border border-b-slate-300'>4</td><td className='py-1 px-5 text-center border border-b-slate-300'>18</td><td className='py-1 px-5 text-center border border-b-slate-300'>+8 pour toucher, 1d4 + 4 dégâts</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Petit</td><td className='py-1 px-5 text-center border border-b-slate-300'>25</td><td className='py-1 px-5 text-center border border-b-slate-300'>16</td><td className='py-1 px-5 text-center border border-b-slate-300'>6</td><td className='py-1 px-5 text-center border border-b-slate-300'>14</td><td className='py-1 px-5 text-center border border-b-slate-300'>+6 pour toucher, 1d8 + 2 dégâts</td></tr><tr><td className='py-1 Moyenne</td><td className='py-1 px-5 text-center border-b-slate-300'>40</td><td className='py-1 px-5 text-center border border-b-slate-300'>13</td><td className='py-1 px-5 text-center border border-b-slate-300'>10</td><td className='py-1 px-5 text-center border border-b-slate-300'>12</td><td className='py-1 px-5 text-center border border-b-slate-300'>+5 pour toucher, 2d6 + 1 dégâts</td></tr><tr><td className='py-1 px-5 text-center border 50</td><td className='py-1 px-5 text-center border border-b-slate-300'>10</td><td className='py-1 px-5 text-center border border-b-slate-300'>14</td><td className='py-1 px-5 text-center border border-b-slate-300'>10</td><td className='py-1 px-5 text-center border border-b-slate-300'>+6 pour toucher, 2d10 + 2 dégâts</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Énorme</td><td className='py-1 px-5 text-center border border-b-slate-300'>80</td><td className='py-1 px-5 text-center border border-b-slate-300'>10</td><td className='py-1 px-5 text-center border border-b-slate-300'>18</td><td className='py-1 px-5 text-center border border-b-slate-300'>6</td><td className='py-1 px-5 text-center border border-b-slate-300'>+8 pour toucher, 2d12 + 4 dégâts</td></tr></tbody></table></div>",
+          createDescriptionTable(
+            ["Taille", "PV", "AC", "For", "Dex", "Attaque"],
+            [
+              [
+                "Minuscule",
+                "20",
+                "18",
+                "4",
+                "18",
+                "+8 pour toucher, 1d4 + 4 dégâts",
+              ],
+              [
+                "Petit",
+                "25",
+                "16",
+                "6",
+                "14",
+                "+6 pour toucher, 1d8 + 2 dégâts",
+              ],
+              [
+                "Moyenne",
+                "40",
+                "13",
+                "10",
+                "12",
+                "+5 pour toucher, 2d6 + 1 dégâts",
+              ],
+              ["50", "10", "14", "10", "+6 pour toucher, 2d10 + 2 dégâts"],
+              [
+                "Énorme",
+                "80",
+                "10",
+                "18",
+                "6",
+                "+8 pour toucher, 2d12 + 4 dégâts",
+              ],
+            ],
+          ),
           "Un objet animé est une construction dont la AC, les points de vie, les attaques, la force et la dextérité sont déterminés par sa taille. Sa Constitution est de 10, son Intelligence et sa Sagesse sont de 3, et son Charisme est de 1. Sa vitesse est de 30 pieds ; si l'objet n'a pas de jambes ou d'autres appendices qu'il peut utiliser pour se déplacer, il a à la place une vitesse de vol de 30 pieds et peut planer. Si l'objet est solidement attaché à une surface ou à un objet plus grand, comme une chaîne boulonnée à un mur, sa vitesse est de 0. Il a la vision aveugle avec un rayon de 30 pieds et est aveugle au-delà de cette distance. Lorsque l'objet animé tombe à 0 point de vie, il revient à sa forme d'objet d'origine, et tous les dégâts restants sont reportés sur sa forme d'objet d'origine.",
           "Si vous ordonnez à un objet d'attaquer, il peut effectuer une seule attaque au corps à corps contre une créature à moins de 5 pieds de lui. Il effectue une attaque de frappe avec un bonus d'attaque et des dégâts contondants déterminés par sa taille. Le DM peut décider qu'un objet spécifique inflige des dégâts tranchants ou perforants en fonction de sa forme.",
           "<strong>Aux niveaux supérieurs.</strong> Si vous lancez ce sort en utilisant un emplacement de sort de niveau 6 ou supérieur, vous pouvez animer deux objets supplémentaires pour chaque niveau d'emplacement supérieur au niveau 5.",
@@ -252,7 +302,7 @@ export const BIGBYS_HAND: Spell = {
           "Lorsque vous lancez le sort et en tant qu'action bonus lors de vos tours suivants, vous pouvez déplacer la main jusqu'à 60 pieds et provoquer l'un des effets suivants avec elle.",
           "<strong>Poing fermé.</strong> La main frappe une créature ou un objet à 5 pieds d'elle. Lancez une attaque de sort au corps à corps pour la main en utilisant vos statistiques de jeu. En cas de succès, la cible subit 4d8 dégâts de force.",
           "<strong>Main puissante.</strong> La main tente de pousser une créature à 5 pieds d'elle dans une direction que vous choisissez. Effectuez un test avec la Force de la main contestée par le test de Force (Athlétisme) de la cible. Si la cible est de taille Moyenne ou plus petite, vous avez l'avantage sur le test. Si vous réussissez, la main pousse la cible jusqu'à 5 pieds plus un nombre de pieds égal à cinq fois votre modificateur de capacité de lancement de sorts. La main se déplace avec la cible pour rester à 5 pieds d'elle.",
-          "<strong>Main saisissante.</strong> La main tente d'agripper une créature de taille Grande ou plus petite à 5 pieds d'elle. Vous utilisez la valeur de Force de la main pour résoudre le test. Si la cible est de taille Moyenne ou plus petite, vous avez l'avantage sur le test. Pendant que la main agrippe la cible, vous pouvez utiliser une action bonus pour que la main l'écrase. Lorsque vous faites cela, la cible subit des dégâts contondants égaux à 2d6 + votre modificateur de caractéristique d'incantation.",
+          "<strong>Main saisissante.</strong> La main tente d'agripper une créature de taille Grande ou plus petite à 5 pieds d'elle. Vous utilisez la valeur de Force de la main pour résoudre le test. Si la cible est de taille Moyenne ou plus petite, vous avez l'avantage sur le test. Pendant que la main agrippe la cible, vous pouvez utiliser une action bonus pour que la main l'écrase. Lorsque vous faites cela, la cible subit des dégâts contondants égaux à 2d6 + votre modificateur d'aptitude d'incantation.",
           "<strong>Main interposée.</strong> La main s'interpose entre vous et une créature de votre choix jusqu'à ce que vous donniez à la main un ordre différent. La main se déplace pour rester entre vous et la cible, vous fournissant une demi-couverture contre la cible. La cible ne peut pas se déplacer à travers l'espace de la main si sa valeur de Force est inférieure ou égale à la valeur de Force de la main. Si sa valeur de Force est supérieure à la valeur de Force de la main, la cible peut se déplacer vers vous à travers l'espace de la main, mais cet espace est un terrain difficile pour la cible.",
           "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 6 ou supérieur, les dégâts de l'option poing serré augmentent de 2d8 et les dégâts de la main saisissante augmentent de 2d6 pour chaque niveau d'emplacement au-dessus du niveau 5.",
         ],
@@ -433,7 +483,13 @@ export const COMMUNE_WITH_NATURE: Spell = {
         content: [
           "You briefly become one with nature and gain knowledge of the surrounding territory. In the outdoors, the spell gives you knowledge of the land within 3 miles of you. In caves and other natural underground settings, the radius is limited to 300 feet. The spell doesn't function where nature has been replaced by construction, such as in dungeons and towns.",
           "You instantly gain knowledge of up to three facts of your choice about any of the following subjects as they relate to the area:",
-          "<ul className='list-disc  my-2.5 ml-5'><li>terrain and bodies of water</li><li>prevalent plants, minerals, animals, or peoples</li><li>powerful celestials, fey, fiends, elementals, or undead</li><li>influence from other planes of existence</li><li>buildings</li></ul>",
+          createUnorderedListDescription([
+            "terrain and bodies of water",
+            "prevalent plants, minerals, animals, or peoples",
+            "powerful celestials, fey, fiends, elementals, or undead",
+            "influence from other planes of existence",
+            "buildings",
+          ]),
           "For example, you could determine the location of powerful undead in the area, the location of major sources of safe drinking water, and the location of any nearby towns.",
         ],
       },
@@ -445,7 +501,13 @@ export const COMMUNE_WITH_NATURE: Spell = {
         content: [
           "Vous ne faites qu'un avec la nature et vous acquérez des connaissances sur le territoire environnant. En extérieur, le sort vous donne des connaissances sur le terrain dans un rayon de 3 miles autour de vous. Dans les grottes et autres environnements souterrains naturels, le rayon est limité à 300 pieds. Le sort ne fonctionne pas là où la nature a été remplacée par des constructions, comme dans les donjons et les villes.",
           "Vous acquérez instantanément des connaissances sur jusqu'à trois faits de votre choix sur l'un des sujets suivants en rapport avec la zone:",
-          "<ul className='list-disc my-2.5 ml-5'><li>terrain et étendues d'eau</li><li>plantes, minéraux, animaux ou peuples répandus</li><li>célestes puissants, fées, démons, élémentaux ou morts-vivants</li><li>influence d'autres plans d'existence</li><li>bâtiments</li></ul>",
+          createUnorderedListDescription([
+            "terrain et étendues d'eau",
+            "plantes, minéraux, animaux ou peuples répandus",
+            "célestes puissants, fées, démons, élémentaux ou morts-vivants",
+            "influence d'autres plans d'existence",
+            "bâtiments",
+          ]),
           "Par exemple, vous pouvez déterminer l'emplacement de puissants morts-vivants dans la zone, l'emplacement des principales sources d'eau potable et l'emplacement de tout élément à proximité villes.",
         ],
       },
@@ -549,7 +611,19 @@ export const CONJURE_ELEMENTAL: Spell = {
           "The DM has the creatures' statistics.",
           "<strong>At Higher Levels.</strong> When you cast this spell using a spell slot of 5th level or higher, the radius of the sphere increases by 5 feet for each slot level above 4th.",
           "<strong>Sample Elementals</strong>",
-          "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px] ><th className='py-3 px-5 border border-b-slate-300'>CR</th><th className='py-3 px-5 border border-b-slate-300'>Monster</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1/4</td><td className='py-1 px-5 border border-b-slate-300'>Steam Mephit</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1/2</td><td className='py-1 px-5 border border-b-slate-300'>Dust Mephit, Ice Mephit, Magma Mephit, Magmin</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>2</td><td className='py-1 px-5 border border-b-slate-300'>Azer, Gargoyle</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>5</td><td className='py-1 px-5 border border-b-slate-300'>Air Elemental, Earth Elemental, Fire Elemental, Salamander, Water Elemental, Xorn</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>6</td><td className='py-1 px-5 border border-b-slate-300'>Invisible Stalker</td></tr></tbody></table></div>",
+          createDescriptionTable(
+            ["CR", "Monster"],
+            [
+              ["1/4", "Steam Mephit"],
+              ["1/2", "Dust Mephit, Ice Mephit, Magma Mephit, Magmin"],
+              ["2", "Azer, Gargoyle"],
+              [
+                "5",
+                "Air Elemental, Earth Elemental, Fire Elemental, Salamander, Water Elemental, Xorn",
+              ],
+              ["6", "Invisible Stalker"],
+            ],
+          ),
         ],
       },
     ],
@@ -564,7 +638,22 @@ export const CONJURE_ELEMENTAL: Spell = {
           "Le DM a les statistiques des créatures.",
           "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 5 ou supérieur, le rayon de la sphère augmente de 5 pieds pour chaque niveau d'emplacement au-dessus du 4.",
           "<strong>Échantillons d'élémentaires</strong>",
-          "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px] ><th className='py-3 px-5 border border-b-slate-300'>CR</th><th className='py-3 px-5 border Monstre</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1/4</td><td className='py-1 px-5 border border-b-slate-300'>Méphite vapeur</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1/2</td><td className='py-1 px-5 border border-b-slate-300'>Méphite poussière, Méphite glace, Méphite magma, Magmin</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>2</td><td className='py-1 px-5 border Azer, Gargouille</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>5</td><td className='py-1 px-5 border border-b-slate-300'>Élémentaire d'air, Élémentaire de terre, Élémentaire de feu, Salamandre, Élémentaire d'eau, Xorn</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>6</td><td className='py-1 px-5 border border-b-slate-300'>Traqueur invisible</td></tr></tbody></table></div>",
+          createDescriptionTable(
+            ["CR", "Monstre"],
+            [
+              ["1/4", "Méphite vapeur"],
+              [
+                "1/2",
+                "Méphite poussière, Méphite glace, Méphite magma, Magmin",
+              ],
+              ["2", "Azer, Gargouille"],
+              [
+                "5",
+                "Élémentaire d'air, Élémentaire de terre, Élémentaire de feu, Salamandre, Élémentaire d'eau, Xorn",
+              ],
+              ["6", "Traqueur invisible"],
+            ],
+          ),
         ],
       },
     ],
@@ -751,7 +840,16 @@ export const CREATION: Spell = {
         content: [
           "You pull wisps of shadow material from the Shadowfell to create a nonliving object of vegetable matter within range: soft goods, rope, wood, or something similar. You can also use this spell to create mineral objects such as stone, crystal, or metal. The object created must be no larger than a 5-foot cube, and the object must be of a form and material that you have seen before.",
           "The duration depends on the object's material. If the object is composed of multiple materials, use the shortest duration.",
-          "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px]><th className='py-3 px-5 border border-b-slate-300'>Material</th><th className='py-3 px-5 border border-b-slate-300'>Duration</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Vegetable matter</td><td className='py-1 px-5 text-center border border-b-slate-300'>1 day</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Stone or crystal</td><td className='py-1 px-5 text-center border border-b-slate-300'>12 hours</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Precious metals</td><td className='py-1 px-5 text-center border border-b-slate-300'>1 hour</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Gems</td><td className='py-1 px-5 text-center border border-b-slate-300'>10 minutes</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Adamantine or mithral</td><td className='py-1 px-5 text-center border border-b-slate-300'>1 minute</td></tr></tbody></table></div>",
+          createDescriptionTable(
+            ["Material", "Duration"],
+            [
+              ["Vegetable matter", "1 day"],
+              ["Stone or crystal", "12 hours"],
+              ["Precious metals", "1 hour"],
+              ["Gems", "10 minutes"],
+              ["Adamantine or mithral", "1 minute"],
+            ],
+          ),
           "Using any material created by this spell as another spell's material component causes that spell to fail.",
           "<strong>At Higher Levels.</strong> When you cast this spell using a spell slot of 6th level or higher, the cube increases by 5 feet for each slot level above 5th.",
         ],
@@ -764,7 +862,16 @@ export const CREATION: Spell = {
         content: [
           "Vous tirez des volutes de matière d'ombre du Shadowfell pour créer un objet non vivant de matière végétale à portée : des tissus, de la corde, du bois ou quelque chose de similaire. Vous pouvez également utiliser ce sort pour créer des objets minéraux tels que de la pierre, du cristal ou du métal. L'objet créé ne doit pas être plus grand qu'un cube de 5 pieds, et l'objet doit être d'une forme et d'un matériau que vous avez déjà vus.",
           "La durée dépend du matériau de l'objet. Si l'objet est composé de plusieurs matériaux, utilisez la durée la plus courte.",
-          "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px]><th className='py-3 px-5 border border-b-slate-300'>Matériau</th><th className='py-3 px-5 border Durée</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Matière végétale</td><td className='py-1 px-5 text-center border border-b-slate-300'>1 jour</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Pierre ou cristal</td><td className='py-1 px-5 text-center border border-b-slate-300'>12 heures</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Métaux précieux</td><td className='py-1 px-5 text-center border border-b-slate-300'>1 heure</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Gemmes</td><td className='py-1 px-5 text-center border border-b-slate-300'>10 minutes</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Adamantine ou mithral</td><td className='py-1 px-5 text-center border border-b-slate-300'>1 minute</td></tr></tbody></table></div>",
+          createDescriptionTable(
+            ["Matériau", "Durée"],
+            [
+              ["Matière végétale", "1 jour"],
+              ["Pierre ou cristal", "12 heures"],
+              ["Métaux précieux", "1 heure"],
+              ["Gemmes", "10 minutes"],
+              ["Adamantine ou mithral", "1 minute"],
+            ],
+          ),
           "L'utilisation de tout matériau créé par ce sort comme composant matériel d'un autre sort fait échouer ce sort.",
           "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 6 ou supérieur, le cube augmente de 5 pieds pour chaque niveau d'emplacement au-dessus du 5ème.",
         ],
@@ -1116,7 +1223,12 @@ export const GREATER_RESTORATION: Spell = {
       {
         content: [
           "You imbue a creature you touch with positive energy to undo a debilitating effect. You can reduce the target's exhaustion level by one, or end one of the following effects on the target:",
-          "<ul className='list-disc  my-2.5 ml-5'><li>One effect that charmed or petrified the target</li><li>One curse, including the target's attunement to a cursed magic item</li><li>Any reduction to one of the target's ability scores</li><li>One effect reducing the target's hit point maximum</li></ul>",
+          createUnorderedListDescription([
+            "One effect that charmed or petrified the target",
+            "One curse, including the target's attunement to a cursed magic item",
+            "Any reduction to one of the target's ability scores",
+            "One effect reducing the target's hit point maximum",
+          ]),
         ],
       },
     ],
@@ -1126,7 +1238,12 @@ export const GREATER_RESTORATION: Spell = {
       {
         content: [
           "Vous imprégnez une créature que vous touchez d'énergie positive pour annuler un effet débilitant. Vous pouvez réduire le niveau d'épuisement de la cible de un, ou mettre fin à l'un des effets suivants sur la cible :",
-          "<ul className='list-disc my-2.5 ml-5'><li>Un effet qui a charmé ou pétrifié la cible</li><li>Une malédiction, y compris l'harmonisation de la cible avec un objet magique maudit</li><li>Toute réduction de l'une des valeurs de caractéristique de la cible</li><li>Un effet réduisant le maximum de points de vie de la cible</li></ul>",
+          createUnorderedListDescription([
+            "Un effet qui a charmé ou pétrifié la cible",
+            "Une malédiction, y compris l'harmonisation de la cible avec un objet magique maudit",
+            "Toute réduction de l'une des valeurs d'aptitude de la cible",
+            "Un effet réduisant le maximum de points de vie de la cible",
+          ]),
         ],
       },
     ],
@@ -1658,7 +1775,7 @@ export const RAISE_DEAD: Spell = {
           "Vous redonnez la vie à une créature morte que vous touchez, à condition qu'elle ne soit pas morte depuis plus de 10 jours. Si l'âme de la créature est à la fois désireuse et libre de rejoindre le corps, la créature revient à la vie avec 1 point de vie.",
           "Ce sort neutralise également tous les poisons et guérit les maladies non magiques qui affectaient la créature au moment de sa mort. Ce sort ne supprime cependant pas les maladies magiques, les malédictions ou les effets similaires ; si ceux-ci ne sont pas d'abord supprimés avant de lancer le sort, ils prennent effet lorsque la créature revient à la vie. Le sort ne peut pas ramener à la vie une créature morte-vivante.",
           "Ce sort ferme toutes les blessures mortelles, mais il ne restaure pas les parties du corps manquantes. Si la créature manque de parties du corps ou d'organes essentiels à sa survie (sa tête, par exemple), le sort échoue automatiquement.",
-          "Revenir d'entre les morts est une épreuve. La cible subit une pénalité de -4 à tous les jets d'attaque, de sauvegarde et de caractéristique. Chaque fois que la cible termine un long repos, la pénalité est réduit de 1 jusqu'à ce qu'il disparaisse.",
+          "Revenir d'entre les morts est une épreuve. La cible subit une pénalité de -4 à tous les jets d'attaque, de sauvegarde et d'aptitude. Chaque fois que la cible termine un long repos, la pénalité est réduit de 1 jusqu'à ce qu'il disparaisse.",
         ],
       },
     ],
@@ -1739,7 +1856,44 @@ export const REINCARNATE: Spell = {
         content: [
           "You touch a dead humanoid or a piece of a dead humanoid. Provided that the creature has been dead no longer than 10 days, the spell forms a new adult body for it and then calls the soul to enter that body. If the target's soul isn't free or willing to do so, the spell fails.",
           "The magic fashions a new body for the creature to inhabit, which likely causes the creature's race to change. The DM rolls a d100 and consults the following table to determine what form the creature takes when restored to life, or the DM chooses a form.",
-          "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px]><th className='py-3 px-5 border border-b-slate-300'>d100</th><th className='py-3 px-5 border border-b-slate-300'>Species</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>01-04</td><td className='py-1 px-5 text-center border border-b-slate-300'>Dragonborn</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>05-13</td><td className='py-1 px-5 text-center border border-b-slate-300'>Dwarf, hill</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>14-21</td><td className='py-1 px-5 text-center border border-b-slate-300'>Dwarf, mountain</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>22-25</td><td className='py-1 px-5 text-center border border-b-slate-300'>Elf, dark</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>26-34</td><td className='py-1 px-5 text-center border border-b-slate-300'>Elf, high</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>35-42</td><td className='py-1 px-5 text-center border border-b-slate-300'>Elf, wood</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>43-46</td><td className='py-1 px-5 text-center border border-b-slate-300'>Gnome, forest</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>47-52</td><td className='py-1 px-5 text-center border border-b-slate-300'>Gnome, rock</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>53-56</td><td className='py-1 px-5 text-center border border-b-slate-300'>Half-elf</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>57-60</td><td className='py-1 px-5 text-center border border-b-slate-300'>Half-orc</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>61-68</td><td className='py-1 px-5 text-center border border-b-slate-300'>Halfling, lightfoot</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>69-76</td><td className='py-1 px-5 text-center border border-b-slate-300'>Halfling, stout</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>77-96</td><td className='py-1 px-5 text-center border border-b-slate-300'>Human</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>97-100</td><td className='py-1 px-5 text-center border border-b-slate-300'>Tiefling</td></tr></tbody></table></div>",
+          createDescriptionTable(
+            ["d100", "Species"],
+            [
+              [
+                "01-04",
+                "05-13",
+                "14-21",
+                "22-25",
+                "26-34",
+                "35-42",
+                "43-46",
+                "47-52",
+                "53-56",
+                "57-60",
+                "61-68",
+                "69-76",
+                "77-96",
+                "97-100",
+              ],
+
+              [
+                "Dragonborn",
+                "Dwarf, hill",
+                "Dwarf, mountain",
+                "Elf, dark",
+                "Elf, high",
+                "Elf, wood",
+                "Gnome, forest",
+                "Gnome, rock",
+                "Half-elf",
+                "Half-orc",
+                "Halfling, lightfoot",
+                "Halfling, stout",
+                "Human",
+                "Tiefling",
+              ],
+            ],
+          ),
           "The reincarnated creature recalls its former life and experiences. It retains the capabilities it had in its original form, except it exchanges its original race for the new one and changes its racial traits accordingly.",
         ],
       },
@@ -1751,7 +1905,44 @@ export const REINCARNATE: Spell = {
         content: [
           "Vous touchez un humanoïde mort ou un morceau d'humanoïde mort. À condition que la créature ne soit pas morte depuis plus de 10 jours, le sort lui forme un nouveau corps adulte et appelle ensuite l'âme à entrer dans ce corps. Si l'âme de la cible n'est pas libre ou disposée à le faire, le sort échoue.",
           "La magie façonne un nouveau corps pour la créature, ce qui entraîne probablement un changement de race de la créature. Le DM lance un d100 et consulte la table suivante pour déterminer la forme que prend la créature lorsqu'elle revient à la vie, ou le DM choisit une forme.",
-          "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px]><th className='py-3 px-5 border d100</th><th className='py-3 px-5 border border-b-slate-300'>Espèce</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>01-04</td><td className='py-1 px-5 text-center border border-b-slate-300'>Dragonborn</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>05-13</td><td className='py-1 px-5 text-center border border-b-slate-300'>Nain, colline</td></tr><tr><td className='py-1 px-5 text-center border 14-21</td><td className='py-1 px-5 text-center border border-b-slate-300'>Nain, montagne</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>22-25</td><td className='py-1 px-5 text-center border border-b-slate-300'>Elfe, sombre</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>26-34</td><td className='py-1 px-5 text-center border border-b-slate-300'>Elfe, haut</td></tr><tr><td className='py-1 px-5 text-center border 35-42</td><td className='py-1 px-5 text-center border border-b-slate-300'>Elfe, bois</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>43-46</td><td className='py-1 px-5 text-center border border-b-slate-300'>Gnome, forêt</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>47-52</td><td className='py-1 px-5 text-center border border-b-slate-300'>Gnome, rocher</td></tr><tr><td className='py-1 px-5 text-center border 53-56</td><td className='py-1 px-5 text-center border border-b-slate-300'>Demi-elfe</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>57-60</td><td className='py-1 px-5 text-center border border-b-slate-300'>Demi-orque</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>61-68</td><td className='py-1 px-5 text-center border border-b-slate-300'>Halfling, pied-léger</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>69-76</td><td className='py-1 px-5 text-center border border-b-slate-300'>Halfling, robuste</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>77-96</td><td className='py-1 px-5 text-center border border-b-slate-300'>Humain</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>97-100</td><td className='py-1 px-5 text-center border border-b-slate-300'>Tieffling</td></tr></tbody></table></div>",
+          createDescriptionTable(
+            ["d100", "Espèce"],
+            [
+              [
+                "01-04",
+                "05-13",
+                "14-21",
+                "22-25",
+                "26-34",
+                "35-42",
+                "43-46",
+                "47-52",
+                "53-56",
+                "57-60",
+                "61-68",
+                "69-76",
+                "77-96",
+                "97-100",
+              ],
+
+              [
+                "Drakéïde",
+                "Nain, colline",
+                "Nain, montagne",
+                "Elfe, sombre",
+                "Elfe, haut",
+                "Elfe, bois",
+                "Gnome, forêt",
+                "Gnome, rocher",
+                "Demi-elfe",
+                "Demi-orque",
+                "Halfling, pied-léger",
+                "Halfling, robuste",
+                "Humain",
+                "Tieffling",
+              ],
+            ],
+          ),
           "La créature réincarnée se souvient de sa vie antérieure et ses expériences. Il conserve les capacités qu'il avait dans sa forme originale, sauf qu'il échange sa race d'origine contre la nouvelle et change ses traits raciaux en conséquence.",
         ],
       },
@@ -1801,8 +1992,22 @@ export const SCRYING: Spell = {
       {
         content: [
           "You can see and hear a particular creature you choose that is on the same plane of existence as you. The target must make a Wisdom saving throw, which is modified by how well you know the target and the sort of physical connection you have to it. If a target knows you're casting this spell, it can fail the saving throw voluntarily if it wants to be observed.",
-          "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px]><th className='py-3 px-5 border border-b-slate-300'>Knowledge</th><th className='py-3 px-5 border border-b-slate-300'>Save Modifier</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Secondhand (you have heard of the target)</td><td className='py-1 px-5 text-center border border-b-slate-300'>+5</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Firsthand (you have met the target)</td><td className='py-1 px-5 text-center border border-b-slate-300'>0</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Familiar (you know the target well)</td><td className='py-1 px-5 text-center border border-b-slate-300'>-5</td></tr></tbody></table></div>",
-          "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px]><th className='py-3 px-5 border border-b-slate-300'>Connection</th><th className='py-3 px-5 border border-b-slate-300'>Save Modifier</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Likeness or picture</td><td className='py-1 px-5 text-center border border-b-slate-300'>-2</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Possession or garment</td><td className='py-1 px-5 text-center border border-b-slate-300'>-4</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Body part, lock of hair, bit of nail, or the like</td><td className='py-1 px-5 text-center border border-b-slate-300'>-10</td></tr></tbody></table></div>",
+          createDescriptionTable(
+            ["Knowledge", "Save Modifier"],
+            [
+              ["Secondhand (you have heard of the target)", "+5"],
+              ["Firsthand (you have met the target)", "0"],
+              ["Familiar (you know the target well)", "-5"],
+            ],
+          ),
+          createDescriptionTable(
+            ["Connection", "Save Modifier"],
+            [
+              ["Likeness or picture", "-2"],
+              ["Possession or garment", "-4"],
+              ["Body part, lock of hair, bit of nail, or the like", "-10"],
+            ],
+          ),
           "On a successful save, the target isn't affected, and you can't use this spell against it again for 24 hours.",
           "On a failed save, the spell creates an invisible sensor within 10 feet of the target. You can see and hear through the sensor as if you were there. The sensor moves with the target, remaining within 10 feet of it for the duration. A creature that can see invisible objects sees the sensor as a luminous orb about the size of your fist.",
           "Instead of targeting a creature, you can choose a location you have seen before as the target of this spell. When you do, the sensor appears at that location and doesn't move.",
@@ -1815,8 +2020,25 @@ export const SCRYING: Spell = {
       {
         content: [
           "Vous pouvez voir et entendre une créature particulière que vous choisissez et qui se trouve sur le même plan d'existence que vous. La cible doit effectuer un jet de sauvegarde de Sagesse, qui est modifié par votre connaissance de la cible et le type de connexion physique que vous avez avec elle. Si une cible sait que vous lancez ce sort, elle peut échouer volontairement au jet de sauvegarde si elle veut être observée.",
-          "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px]><th className='py-3 px-5 border border-b-slate-300'>Connaissance</th><th className='py-3 px-5 border border-b-slate-300'>Modificateur de sauvegarde</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>D'occasion (vous avez entendu parler de la cible)</td><td className='py-1 px-5 text-center border border-b-slate-300'>+5</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>De première main (vous avez rencontré la cible)</td><td className='py-1 px-5 text-center border border-b-slate-300'>0</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Familier (vous connaissez bien la cible)</td><td className='py-1 px-5 text-center border border-b-slate-300'>-5</td></tr></tbody></table></div>",
-          "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px]><th className='py-3 px-5 border border-b-slate-300'>Connexion</th><th className='py-3 px-5 border border-b-slate-300'>Modificateur d'enregistrement</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Ressemblance ou image</td><td className='py-1 px-5 text-center border border-b-slate-300'>-2</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Possession ou vêtement</td><td className='py-1 px-5 text-center border border-b-slate-300'>-4</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>Partie du corps, mèche de cheveux, morceau d'ongle ou similaire</td><td className='py-1 px-5 text-center border border-b-slate-300'>-10</td></tr></tbody></table></div>",
+          createDescriptionTable(
+            ["Connaissance", "Modificateur de sauvegarde"],
+            [
+              ["De seconde main (vous avez entendu parler de la cible)", "+5"],
+              ["De première main (vous avez rencontré la cible)", "0"],
+              ["Familier (vous connaissez bien la cible)", "-5"],
+            ],
+          ),
+          createDescriptionTable(
+            ["Connection", "Modificateur de sauvegarde"],
+            [
+              ["Ressemblance ou image", "-2"],
+              ["Possession ou vêtement", "-4"],
+              [
+                "Partie du corps, mèche de cheveux, morceau d'ongle ou similaire",
+                "-10",
+              ],
+            ],
+          ),
           "En cas de sauvegarde réussie, la cible n'est pas affectée et vous ne pouvez plus utiliser ce sort contre elle pendant 24 heures.",
           "En cas d'échec, le sort crée un capteur invisible à l'intérieur 10 pieds de la cible. Vous pouvez voir et entendre à travers le capteur comme si vous y étiez. Le capteur se déplace avec la cible, restant à 10 pieds de celle-ci pendant toute la durée du sort. Une créature qui peut voir des objets invisibles voit le capteur comme un orbe lumineux de la taille de votre poing.",
           "Au lieu de cibler une créature, vous pouvez choisir un endroit que vous avez déjà vu comme cible de ce sort. Lorsque vous le faites, le capteur apparaît à cet endroit et ne bouge pas.",
@@ -1959,10 +2181,10 @@ export const TELEKINESIS: Spell = {
       {
         content: [
           "Vous obtenez la capacité de déplacer ou de manipuler des créatures ou des objets par la pensée. Lorsque vous lancez le sort, et comme action à chaque round pendant sa durée, vous pouvez exercer votre volonté sur une créature ou un objet que vous pouvez voir à portée, provoquant l'effet approprié ci-dessous. Vous pouvez affecter la même cible tour après tour, ou en choisir une nouvelle à tout moment. Si vous changez de cible, la cible précédente n'est plus affectée par le sort.",
-          "<strong>Créature.</strong> Vous pouvez essayer de déplacer une créature de taille Géante ou plus petite. Effectuez un test de caractéristique avec votre capacité de lancement de sorts contesté par le test de Force de la créature. Si vous remportez le concours, vous déplacez la créature jusqu'à 30 pieds dans n'importe quelle direction, y compris vers le haut mais pas au-delà de la portée de ce sort. Jusqu'à la fin de votre prochain tour, la créature est retenue par votre emprise télékinétique. Une créature soulevée vers le haut est suspendue dans les airs.",
+          "<strong>Créature.</strong> Vous pouvez essayer de déplacer une créature de taille Géante ou plus petite. Effectuez un test d'aptitude avec votre capacité de lancement de sorts contesté par le test de Force de la créature. Si vous remportez le concours, vous déplacez la créature jusqu'à 30 pieds dans n'importe quelle direction, y compris vers le haut mais pas au-delà de la portée de ce sort. Jusqu'à la fin de votre prochain tour, la créature est retenue par votre emprise télékinétique. Une créature soulevée vers le haut est suspendue dans les airs.",
           "Lors des tours suivants, vous pouvez utiliser votre action pour tenter de maintenir votre emprise télékinétique sur la créature en répétant le concours.",
           "<strong>Objet.</strong> Vous pouvez essayer de déplacer un objet qui pèse jusqu'à 1 000 livres. Si l'objet n'est pas porté ou transporté, vous le déplacez automatiquement jusqu'à 30 pieds dans n'importe quelle direction, mais pas au-delà de la portée de ce sort.",
-          "Si l'objet est porté ou transporté par une créature, vous devez faire un test de caractéristique avec votre capacité d'incantation contestée par le test de Force de cette créature. Si vous réussissez, vous éloignez l'objet de cette créature et pouvez le déplacer jusqu'à 30 pieds dans n'importe quelle direction, mais pas au-delà de la portée de ce sort.",
+          "Si l'objet est porté ou transporté par une créature, vous devez faire un test d'aptitude avec votre capacité d'incantation contestée par le test de Force de cette créature. Si vous réussissez, vous éloignez l'objet de cette créature et pouvez le déplacer jusqu'à 30 pieds dans n'importe quelle direction, mais pas au-delà de la portée de ce sort.",
           "Vous pouvez exercer un contrôle précis sur les objets avec votre prise télékinétique, comme manipuler un outil simple, ouvrir une porte ou un conteneur, ranger ou récupérer un objet d'un conteneur ouvert, ou verser le contenu d'une fiole.",
         ],
       },
@@ -2010,7 +2232,7 @@ export const TELEPORTATION_CIRCLE: Spell = {
       {
         content: [
           "Lorsque vous lancez le sort, vous dessinez un cercle de 10 pieds de diamètre sur le sol, inscrit avec des sceaux qui relient votre emplacement à un cercle de téléportation permanent de votre choix dont vous connaissez la séquence de sceaux et qui se trouve sur le même plan d'existence que vous. Un portail scintillant s'ouvre dans le cercle que vous avez dessiné et reste ouvert jusqu'à la fin de votre prochain tour. Toute créature qui entre dans le portail apparaît instantanément à moins de 5 pieds du cercle de destination ou dans l'espace inoccupé le plus proche si cet espace est occupé.",
-          "De nombreux temples, guildes et autres lieux importants ont des cercles de téléportation permanents inscrits quelque part dans leurs limites. Chacun de ces cercles comprend une séquence de sceaux unique - une chaîne de runes magiques disposées selon un motif particulier. Lorsque vous obtenez pour la première fois la capacité de lancer ce sort, vous apprenez les séquences de sceaux pour deux destinations sur le plan matériel, déterminées par le MD. Vous pouvez apprendre des séquences de sceaux supplémentaires au cours de vos aventures. Vous pouvez mémoriser une nouvelle séquence de sceaux après l'avoir étudiée pendant 1 minute.",
+          "De nombreux temples, guildes et autres lieux importants ont des cercles de téléportation permanents inscrits quelque part dans leurs limites. Chacun de ces cercles comprend une séquence de sceaux unique - une chaîne de runes magiques disposées selon un motif particulier. Lorsque vous obtenez pour la première fois la capacité de lancer ce sort, vous apprenez les séquences de sceaux pour deux destinations sur le plan matériel, déterminées par le DM. Vous pouvez apprendre des séquences de sceaux supplémentaires au cours de vos aventures. Vous pouvez mémoriser une nouvelle séquence de sceaux après l'avoir étudiée pendant 1 minute.",
           "Vous pouvez créer un cercle de téléportation permanent en lançant ce sort au même endroit tous les jours pendant un an. Vous n'avez pas besoin d'utiliser le cercle pour vous téléporter lorsque vous lancez le sort de cette manière.",
         ],
       },

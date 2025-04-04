@@ -17,6 +17,10 @@ import {
 import Spell from "../spell";
 import { CUBE, CYLINDER, SPHERE } from "../area-shape";
 import { SpellComponent } from "~dtos/enums/spells/spellComponents";
+import {
+  createDescriptionTable,
+  createUnorderedListDescription,
+} from "~dtos/utils/descriptionsUtils";
 
 export const ARCANE_EYE: Spell = {
   name: SpellName.ARCANE_EYE,
@@ -331,7 +335,21 @@ export const CONFUSION: Spell = {
         content: [
           "This spell assaults and twists creatures' minds, spawning delusions and provoking uncontrolled action. Each creature in a 10-foot-radius sphere centered on a point you choose within range must succeed on a Wisdom saving throw when you cast this spell or be affected by it.",
           "An affected target can't take reactions and must roll a d10 at the start of each of its turns to determine its behavior for that turn.",
-          "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px] ><th className='py-3 px-5 border border-b-slate-300'>d10</th><th className='py-3 px-5 border border-b-slate-300'>Behavior</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1</td><td className='py-1 px-5 border border-b-slate-300'>The creature uses all its movement to move in a random direction. To determine the direction, roll a d8 and assign a direction to each die face. The creature doesn't take an action this turn.</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>2-6</td><td className='py-1 px-5 border border-b-slate-300'>The creature doesn't move or take actions this turn.</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>7-8</td><td className='py-1 px-5 border border-b-slate-300'>The creature uses its action to make a melee attack against a randomly determined creature within its reach. If there is no creature within its reach, the creature does nothing this turn.</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>9-10</td><td className='py-1 px-5 border border-b-slate-300'>The creature can act and move normally.</td></tr></tbody></table></div>",
+          createDescriptionTable(
+            ["d10", "Behavior"],
+            [
+              [
+                "1",
+                "The creature uses all its movement to move in a random direction. To determine the direction, roll a d8 and assign a direction to each die face. The creature doesn't take an action this turn.",
+              ],
+              ["2-6", "The creature doesn't move or take actions this turn."],
+              [
+                "7-8",
+                "The creature uses its action to make a melee attack against a randomly determined creature within its reach. If there is no creature within its reach, the creature does nothing this turn.",
+              ],
+              ["9-10", "The creature can act and move normally."],
+            ],
+          ),
           "At the end of each of its turns, an affected target can make a Wisdom saving throw. If it succeeds, this effect ends for that target.",
           "<strong>At Higher Levels.</strong> When you cast this spell using a spell slot of 5th level or higher, the radius of the sphere increases by 5 feet for each slot level above 4th.",
         ],
@@ -344,7 +362,24 @@ export const CONFUSION: Spell = {
         content: [
           "Ce sort agresse et déforme l'esprit des créatures, engendrant des illusions et provoquant des actions incontrôlées. Chaque créature dans une sphère de 10 pieds de rayon centrée sur un point que vous choisissez à portée doit réussir un jet de sauvegarde de Sagesse lorsque vous lancez ce sort ou être affectée par celui-ci.",
           "Une cible affectée ne peut pas prendre de réactions et doit lancer un d10 au début de chacun de ses tours pour déterminer son comportement pour ce tour.",
-          "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px] ><th className='py-3 px-5 border border-b-slate-300'>d10</th><th className='py-3 px-5 border border-b-slate-300'>Comportement</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1</td><td className='py-1 px-5 border border-b-slate-300'>La créature utilise tous ses mouvements pour se déplacer dans une direction aléatoire. Pour déterminer la direction, lancez un d8 et attribuez une direction à chaque face du dé. La créature n'effectue aucune action ce tour-ci.</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>2-6</td><td className='py-1 px-5 border border-b-slate-300'>La créature ne bouge pas et n'effectue aucune action ce tour-ci.</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>7-8</td><td className='py-1 px-5 border border-b-slate-300'> La créature utilise son action pour effectuer une attaque au corps à corps contre une créature déterminée aléatoirement à sa portée. Si aucune créature n'est à sa portée, la créature ne fait rien ce tour-ci.</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>9-10</td><td className='py-1 px-5 border border-b-slate-300'>La créature peut agir et se déplacer normalement.</td></tr></tbody></table></div>",
+          createDescriptionTable(
+            ["d10", "Comportement"],
+            [
+              [
+                "1",
+                "La créature utilise tous ses mouvements pour se déplacer dans une direction aléatoire. Pour déterminer la direction, lancez un d8 et attribuez une direction à chaque face du dé. La créature n'effectue aucune action ce tour-ci.",
+              ],
+              [
+                "2-6",
+                "La créature ne bouge pas et n'effectue aucune action ce tour-ci.",
+              ],
+              [
+                "7-8",
+                "La créature utilise son action pour effectuer une attaque au corps à corps contre une créature déterminée aléatoirement à sa portée. Si aucune créature n'est à sa portée, la créature ne fait rien ce tour-ci.",
+              ],
+              ["9-10", "La créature peut agir et se déplacer normalement."],
+            ],
+          ),
           "À la fin de chacun de ses tours, une cible affectée peut effectuer un jet de sauvegarde de Sagesse. Si elle réussit, cet effet prend fin pour cette cible.",
           "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 5 ou supérieur, le rayon de la sphère augmente de 5 pieds pour chaque niveau d'emplacement au-dessus du niveau 4.",
         ],
@@ -373,13 +408,25 @@ export const CONJURE_MINOR_ELEMENTALS: Spell = {
       {
         content: [
           "You summon elementals that appear in unoccupied spaces that you can see within range. You choose one the following options for what appears:",
-          "<ul className='list-disc  my-2.5 ml-5'> <li>One elemental of challenge rating 2 or lower</li><li>Two elementals of challenge rating 1 or lower</li><li>Four elementals of challenge rating 1/2 or lower</li><li>Eight elementals of challenge rating 1/4 or lower.</li></ul>",
+          createUnorderedListDescription([
+            "One elemental of challenge rating 2 or lower",
+            "Two elementals of challenge rating 1 or lower",
+            "Four elementals of challenge rating 1/2 or lower",
+            "Eight elementals of challenge rating 1/4 or lower",
+          ]),
           "An elemental summoned by this spell disappears when it drops to 0 hit points or when the spell ends.",
           "The summoned creatures are friendly to you and your companions. Roll initiative for the summoned creatures as a group, which has its own turns. They obey any verbal commands that you issue to them (no action required by you). If you don't issue any commands to them, they defend themselves from hostile creatures, but otherwise take no actions.",
           "The DM has the creatures' statistics.",
           "<strong>At Higher Levels.</strong> When you cast this spell using a spell slot of 5th level or higher, the radius of the sphere increases by 5 feet for each slot level above 4th.",
           "<strong>Sample Elementals</strong>",
-          "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px] ><th className='py-3 px-5 border border-b-slate-300'>CR</th><th className='py-3 px-5 border border-b-slate-300'>Monster</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1/4</td><td className='py-1 px-5 border border-b-slate-300'>Steam Mephit</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1/2</td><td className='py-1 px-5 border border-b-slate-300'>Dust Mephit, Ice Mephit, Magma Mephit, Magmin</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>2</td><td className='py-1 px-5 border border-b-slate-300'>Azer, Gargoyle</td></tr></tbody></table></div>",
+          createDescriptionTable(
+            ["CR", "Monster"],
+            [
+              ["1/4", "Steam Mephit"],
+              ["1/2", "Dust Mephit, Ice Mephit, Magma Mephit, Magmin"],
+              ["2", "Azer, Gargoyle"],
+            ],
+          ),
         ],
       },
     ],
@@ -389,13 +436,28 @@ export const CONJURE_MINOR_ELEMENTALS: Spell = {
       {
         content: [
           "Vous invoquez des élémentaires qui apparaissent dans des espaces inoccupés que vous pouvez voir à portée. Vous choisissez l'une des options suivantes pour ce qui apparaît :",
-          "<ul className='list-disc my-2.5 ml-5'> <li>Un élémentaire de niveau de défi 2 ou moins</li><li>Deux élémentaires de niveau de défi 1 ou moins</li><li>Quatre élémentaires de niveau de défi 1/2 ou moins</li><li>Huit élémentaires de niveau de défi 1/4 ou moins.</li></ul>",
+          createUnorderedListDescription([
+            "Un élémentaire de niveau de défi 2 ou moins",
+            "Deux élémentaires de niveau de défi 1 ou moins",
+            "Quatre élémentaires de niveau de défi 1/2 ou moins",
+            "Huit élémentaires de niveau de défi 1/4 ou moins",
+          ]),
           "Un élémentaire invoqué par ce sort disparaît lorsqu'il tombe à 0 point de vie ou lorsque le sort se termine.",
           "Les créatures invoquées sont amicales envers vous et vos compagnons. Lancez l'initiative pour les créatures invoquées en tant que groupe, qui a ses propres tours. Elles obéissent à tous les ordres verbaux que vous leur donnez (aucune action requise de votre part). Si vous ne leur donnez aucun ordre, elles se défendent contre les créatures hostiles, mais sinon, elles n'entreprennent aucune action.",
           "Le DM a le statistiques des créatures.",
           "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 5 ou supérieur, le rayon de la sphère augmente de 5 pieds pour chaque niveau d'emplacement au-dessus du niveau 4.",
           "<strong>Échantillons d'élémentaires</strong>",
-          "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px] ><th className='py-3 px-5 border border-b-slate-300'>CR</th><th className='py-3 px-5 border border-b-slate-300'>Monstre</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border 1/4</td><td className='py-1 px-5 border border-b-slate-300'>Méphite de vapeur</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1/2</td><td className='py-1 px-5 border border-b-slate-300'>Méphite de poussière, Méphite de glace, Méphite de magma, Magmin</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>2</td><td className='py-1 px-5 border border-b-slate-300'>Azer, Gargouille</td></tr></tbody></table></div>",
+          createDescriptionTable(
+            ["CR", "Monstre"],
+            [
+              ["1/4", "Méphite de vapeur"],
+              [
+                "1/2",
+                "Méphite de poussière, Méphite de glace, Méphite de magma, Magmin",
+              ],
+              ["2", "Azer, Gargouille"],
+            ],
+          ),
         ],
       },
     ],
@@ -430,13 +492,26 @@ export const CONJURE_WOODLAND_BEINGS: Spell = {
       {
         content: [
           "You summon fey creatures that appear in unoccupied spaces that you can see within range. Choose one of the following options for what appears:",
-          "<ul className='list-disc  my-2.5 ml-5'> <li>One fey creature of challenge rating 2 or lower</li><li>Two fey creatures of challenge rating 1 or lower</li><li>Four fey creatures of challenge rating 1/2 or lower</li><li>Eight fey creatures of challenge rating 1/4 or lower</li></ul>",
+          createUnorderedListDescription([
+            "One fey creature of challenge rating 2 or lower",
+            "Two fey creatures of challenge rating 1 or lower",
+            "Four fey creatures of challenge rating 1/2 or lower",
+            "Eight fey creatures of challenge rating 1/4 or lower",
+          ]),
           "An elemental summoned by this spell disappears when it drops to 0 hit points or when the spell ends.",
           "The summoned creatures are friendly to you and your companions. Roll initiative for the summoned creatures as a group, which has its own turns. They obey any verbal commands that you issue to them (no action required by you). If you don't issue any commands to them, they defend themselves from hostile creatures, but otherwise take no actions.",
           "The DM has the creatures' statistics.",
           "<strong>At Higher Levels.</strong> When you cast this spell using certain higher-level spell slots, you choose one of the summoning options above, and more creatures appear: twice as many with a 6th-level slot and three times as many with an 8th-level slot.",
-          "<strong>Sample Elementals</strong>",
-          "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px] ><th className='py-3 px-5 border border-b-slate-300'>CR</th><th className='py-3 px-5 border border-b-slate-300'>Creature</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1/4</td><td className='py-1 px-5 border border-b-slate-300'>Blink Dog, Sprite</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1/2</td><td className='py-1 px-5 border border-b-slate-300'>Satyr</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1</td><td className='py-1 px-5 border border-b-slate-300'>Dryad</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>2</td><td className='py-1 px-5 border border-b-slate-300'>Sea Hag</td></tr></tbody></table></div>",
+          "<strong>Sample Creatures</strong>",
+          createDescriptionTable(
+            ["CR", "Creature"],
+            [
+              ["1/4", "Blink Dog, Sprite"],
+              ["1/2", "Satyr"],
+              ["1", "Dryad"],
+              ["2", "Sea Hag"],
+            ],
+          ),
         ],
       },
     ],
@@ -446,13 +521,26 @@ export const CONJURE_WOODLAND_BEINGS: Spell = {
       {
         content: [
           "Vous invoquez des créatures féeriques qui apparaissent dans des espaces inoccupés que vous pouvez voir à portée. Choisissez l'une des options suivantes pour ce qui apparaît :",
-          "<ul className='list-disc my-2.5 ml-5'> <li>Une créature féerique de niveau de défi 2 ou moins</li><li>Deux créatures féeriques de niveau de défi 1 ou moins</li><li>Quatre créatures féeriques de niveau de défi 1/2 ou moins</li><li>Huit créatures féeriques de niveau de défi 1/4 ou moins</li></ul>",
+          createUnorderedListDescription([
+            "Une créature féerique de niveau de défi 2 ou moins",
+            "Deux créatures féeriques de niveau de défi 1 ou moins",
+            "Quatre créatures féeriques de niveau de défi 1/2 ou moins",
+            "Huit créatures féeriques de niveau de défi 1/4 ou moins",
+          ]),
           "Un élémentaire invoqué par ce sort disparaît lorsqu'il tombe à 0 point de vie ou lorsque le sort se termine.",
           "Les créatures invoquées sont amicales envers vous et vos compagnons. Lancez l'initiative pour les créatures invoquées en tant que groupe, qui a ses propres tours. Elles obéissent à tous les ordres verbaux que vous leur donnez (aucune action requise de votre part). Si vous ne leur donnez aucun ordre, elles se défendent contre les créatures hostiles, mais ne font autrement aucune action.",
           "Le DM a les statistiques des créatures.",
           "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant certains emplacements de sorts de niveau supérieur, vous choisissez l'une des options d'invocation ci-dessus, et davantage de créatures apparaissent : deux fois plus avec un emplacement de niveau 6 et trois fois plus avec un emplacement de niveau 8.",
-          "<strong>Échantillons d'élémentaires</strong>",
-          "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px] ><th className='py-3 px-5 border border-b-slate-300'>CR</th><th className='py-3 px-5 border Créature</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1/4</td><td className='py-1 px-5 border border-b-slate-300'>Chien clignotant, Sprite</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1/2</td><td className='py-1 px-5 border border-b-slate-300'>Satyre</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1</td><td className='py-1 px-5 border Dryade</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>2</td><td className='py-1 px-5 border border-b-slate-300'>Sorcière des mers</td></tr></tbody></table></div>",
+          "<strong>Échantillons de créatures</strong>",
+          createDescriptionTable(
+            ["CR", "Créature"],
+            [
+              ["1/4", "Chien clignotant, Sprite"],
+              ["1/2", "Satyre"],
+              ["1", "Dryade"],
+              ["2", "Sorcière des mers"],
+            ],
+          ),
         ],
       },
     ],
@@ -1393,7 +1481,14 @@ export const MORDENKAINENS_PRIVATE_SANCTUM: Spell = {
         content: [
           "You make an area within range magically secure. The area is a cube that can be as small as 5 feet to as large as 100 feet on each side. The spell lasts for the duration or until you use an action to dismiss it.",
           "When you cast the spell, you decide what sort of security the spell provides, choosing any or all of the following properties:",
-          "<ul className='list-disc  my-2.5 ml-5'><li>Sound can't pass through the barrier at the edge of the warded area.</li><li>The barrier of the warded area appears dark and foggy, preventing vision (including darkvision) through it.</li><li>Sensors created by divination spells can't appear inside the protected area or pass through the barrier at its perimeter.</li><li>Creatures in the area can't be targeted by divination spells.</li><li>Nothing can teleport into or out of the warded area.</li><li>Planar travel is blocked within the warded area.</li></ul>",
+          createUnorderedListDescription([
+            "Sound can't pass through the barrier at the edge of the warded area.",
+            "The barrier of the warded area appears dark and foggy, preventing vision (including darkvision) through it.",
+            "Sensors created by divination spells can't appear inside the protected area or pass through the barrier at its perimeter.",
+            "Creatures in the area can't be targeted by divination spells.",
+            "Nothing can teleport into or out of the warded area.",
+            "Planar travel is blocked within the warded area.",
+          ]),
           "Casting this spell on the same spot every day for a year makes this effect permanent.",
           "<strong>At Higher Levels.</strong> When you cast this spell using a spell slot of 5th level or higher, you can increase the size of the cube by 100 feet for each slot level beyond 4th. Thus you could protect a cube that can be up to 200 feet on one side by using a spell slot of 5th level.",
         ],
@@ -1406,7 +1501,14 @@ export const MORDENKAINENS_PRIVATE_SANCTUM: Spell = {
         content: [
           "Vous créez une zone à portée de protection magique. La zone est un cube qui peut mesurer entre 5 pieds et 100 pieds de côté. Le sort dure pendant toute la durée du sort ou jusqu'à ce que vous utilisiez une action pour le désactiver.",
           "Lorsque vous lancez le sort, vous décidez du type de sécurité qu'il offre, en choisissant l'une ou l'ensemble des propriétés suivantes :",
-          "<ul className='list-disc my-2.5 ml-5'><li>Le son ne peut pas traverser la barrière au bord de la zone protégée.</li><li>La barrière de la zone protégée semble sombre et brumeuse, empêchant la vision (y compris la vision dans le noir) à travers elle.</li><li>Les capteurs créés par les sorts de divination ne peuvent pas apparaître à l'intérieur de la zone protégée ni traverser la barrière à son périmètre.</li><li>Les créatures dans la zone ne peuvent pas être ciblées par des sorts de divination.</li><li>Rien ne peut se téléporter dans ou hors de la zone protégée.</li><li>Les déplacements planaires sont bloqués dans la zone protégée.</li></ul>",
+          createUnorderedListDescription([
+            "Le son ne peut pas traverser la barrière au bord de la zone protégée.",
+            "La barrière de la zone protégée semble sombre et brumeuse, empêchant la vision (y compris la vision dans le noir) à travers elle.",
+            "Les capteurs créés par les sorts de divination ne peuvent pas apparaître à l'intérieur de la zone protégée ni traverser la barrière à son périmètre.",
+            "Les créatures dans la zone ne peuvent pas être ciblées par des sorts de divination.",
+            "Rien ne peut se téléporter dans ou hors de la zone protégée.",
+            "Les déplacements planaires sont bloqués dans la zone protégée.",
+          ]),
           "Lancer ce sort au même endroit tous les jours pendant un an rend cet effet permanent.",
           "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 5 ou supérieur, vous pouvez augmenter la taille du cube de 100 pieds pour chaque niveau d'emplacement au-delà du 4. Ainsi, vous pouvez protéger un cube pouvant mesurer jusqu'à 200 pieds d'un côté en utilisant un emplacement de sort de niveau 5.",
         ],
@@ -1595,7 +1697,7 @@ export const STAGGERING_SMITE: Spell = {
     paragraphs: [
       {
         content: [
-          "La prochaine fois que vous frappez une créature avec une attaque d'arme de mêlée pendant la durée de ce sort, votre arme transperce à la fois le corps et l'esprit, et l'attaque inflige 4d6 dégâts psychiques supplémentaires à la cible. La cible doit faire un jet de sauvegarde de Sagesse. En cas d'échec, elle subit un désavantage aux jets d'attaque et de caractéristique, et ne peut pas prendre de réactions, jusqu'à la fin de son prochain tour.",
+          "La prochaine fois que vous frappez une créature avec une attaque d'arme de mêlée pendant la durée de ce sort, votre arme transperce à la fois le corps et l'esprit, et l'attaque inflige 4d6 dégâts psychiques supplémentaires à la cible. La cible doit faire un jet de sauvegarde de Sagesse. En cas d'échec, elle subit un désavantage aux jets d'attaque et d'aptitude, et ne peut pas prendre de réactions, jusqu'à la fin de son prochain tour.",
         ],
       },
     ],

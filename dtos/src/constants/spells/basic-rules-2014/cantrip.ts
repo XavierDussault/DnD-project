@@ -16,6 +16,7 @@ import { ClassName } from "~dtos/enums/class-name";
 import { Ability } from "~dtos/enums/ability";
 import { CUBE, SPHERE } from "../area-shape";
 import { SpellComponent } from "~dtos/enums/spells/spellComponents";
+import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 
 export const ACID_SPLASH: Spell = {
   name: SpellName.ACID_SPLASH,
@@ -199,7 +200,12 @@ export const DRUIDCRAFT: Spell = {
       {
         content: [
           "Whispering to the spirits of nature, you create one of the following effects within range:",
-          "<ul className='list-disc  my-2.5 ml-5'> <li>You create a tiny, harmless sensory effect that predicts what the weather will be at your location for the next 24 hours. The effect might manifest as a golden orb for clear skies, a cloud for rain, falling snowflakes for snow, and so on. This effect persists for 1 round.</li><li>You instantly make a flower blossom, a seed pod open, or a leaf bud bloom.</li><li>You create an instantaneous, harmless sensory effect, such as falling leaves, a puff of wind, the sound of a small animal, or the faint odor of skunk. The effect must fit in a 5-foot cube.</li><li>You instantly light or snuff out a candle, a torch, or a small campfire.</li></ul>",
+          createUnorderedListDescription([
+            "You create a tiny, harmless sensory effect that predicts what the weather will be at your location for the next 24 hours. The effect might manifest as a golden orb for clear skies, a cloud for rain, falling snowflakes for snow, and so on. This effect persists for 1 round.",
+            "You instantly make a flower blossom, a seed pod open, or a leaf bud bloom.",
+            "You create an instantaneous, harmless sensory effect, such as falling leaves, a puff of wind, the sound of a small animal, or the faint odor of skunk. The effect must fit in a 5-foot cube.",
+            "You instantly light or snuff out a candle, a torch, or a small campfire.",
+          ]),
         ],
       },
     ],
@@ -209,7 +215,12 @@ export const DRUIDCRAFT: Spell = {
       {
         content: [
           "En chuchotant aux esprits de la nature, vous créez l'un des effets suivants à portée :",
-          "<ul className='list-disc my-2.5 ml-5'> <li>Vous créez un effet sensoriel minuscule et inoffensif qui prédit le temps qu'il fera à votre emplacement pour les prochaines 24 heures. L'effet peut se manifester par un orbe doré pour un ciel dégagé, un nuage pour la pluie, des flocons de neige qui tombent pour la neige, etc. Cet effet persiste pendant 1 tour.</li><li>Vous faites instantanément fleurir une fleur, ouvrir une gousse ou faire fleurir un bourgeon de feuille.</li><li>Vous créez un effet sensoriel instantané et inoffensif, comme des feuilles qui tombent, une bouffée de vent, le bruit d'un petit animal ou la faible odeur d'une mouffette. L'effet doit tenir dans un cube de 5 pied.</li><li>Vous allumez ou éteignez instantanément une bougie, une torche ou un petit feu de camp.</li></ul>",
+          createUnorderedListDescription([
+            "Vous créez un effet sensoriel minuscule et inoffensif qui prédit le temps qu'il fera à votre emplacement pour les prochaines 24 heures. L'effet peut se manifester par un orbe doré pour un ciel dégagé, un nuage pour la pluie, des flocons de neige qui tombent pour la neige, etc. Cet effet persiste pendant 1 tour.",
+            "Vous faites instantanément fleurir une fleur, ouvrir une gousse ou faire fleurir un bourgeon de feuille.",
+            "Vous créez un effet sensoriel instantané et inoffensif, comme des feuilles qui tombent, une bouffée de vent, le bruit d'un petit animal ou la faible odeur d'une mouffette. L'effet doit tenir dans un cube de 5 pied.",
+            "Vous allumez ou éteignez instantanément une bougie, une torche ou un petit feu de camp.",
+          ]),
         ],
       },
     ],
@@ -362,7 +373,7 @@ export const GUIDANCE: Spell = {
     paragraphs: [
       {
         content: [
-          "Vous touchez une créature consentante. Une fois avant la fin du sort, la cible peut lancer un d4 et ajouter le nombre obtenu à un test de caractéristique de son choix. Elle peut lancer le dé avant ou après avoir effectué le test d'aptitude. Le sort se termine alors.",
+          "Vous touchez une créature consentante. Une fois avant la fin du sort, la cible peut lancer un d4 et ajouter le nombre obtenu à un test d'aptitude de son choix. Elle peut lancer le dé avant ou après avoir effectué le test d'aptitude. Le sort se termine alors.",
         ],
       },
     ],
@@ -683,7 +694,14 @@ export const PRESTIGITATION: Spell = {
       {
         content: [
           "This spell is a minor magical trick that novice spellcasters use for practice. You create one of the following magical effects within range:",
-          "<ul className='list-disc  my-2.5 ml-5'> <li>You create an instantaneous, harmless sensory effect, such as a shower of sparks, a puff of wind, faint musical notes, or an odd odor.</li><li>You instantaneously light or snuff out a candle, a torch, or a small campfire.</li><li>You instantaneously clean or soil an object no larger than 1 cubic foot.</li><li>You chill, warm, or flavor up to 1 cubic foot of nonliving material for 1 hour.</li><li>You make a color, a small mark, or a symbol appear on an object or a surface for 1 hour.</li><li>You create a nonmagical trinket or an illusory image that can fit in your hand and that lasts until the end of your next turn.</li></ul>",
+          createUnorderedListDescription([
+            "You create an instantaneous, harmless sensory effect, such as a shower of sparks, a puff of wind, faint musical notes, or an odd odor.",
+            "You instantaneously light or snuff out a candle, a torch, or a small campfire.",
+            "You instantaneously clean or soil an object no larger than 1 cubic foot.",
+            "You chill, warm, or flavor up to 1 cubic foot of nonliving material for 1 hour.",
+            "You make a color, a small mark, or a symbol appear on an object or a surface for 1 hour.",
+            "You create a nonmagical trinket or an illusory image that can fit in your hand and that lasts until the end of your next turn.",
+          ]),
           "If you cast this spell multiple times, you can have up to three of its non-instantaneous effects active at a time, and you can dismiss such an effect as an action.",
         ],
       },
@@ -694,7 +712,14 @@ export const PRESTIGITATION: Spell = {
       {
         content: [
           "Ce sort est un tour de magie mineur que les lanceurs de sorts novices utilisent pour s'entraîner. Vous créez l'un des effets magiques suivants à portée :",
-          "<ul className='list-disc my-2.5 ml-5'> <li>Vous créez un effet sensoriel instantané et inoffensif, comme une pluie d'étincelles, une bouffée de vent, de faibles notes de musique ou une odeur étrange.</li><li>Vous allumez ou éteignez instantanément une bougie, une torche ou un petit feu de camp.</li><li>Vous nettoyez ou salissez instantanément un objet ne dépassant pas 1 pied cube.</li><li>Vous refroidissez, réchauffez ou aromatisez jusqu'à 1 pied cube de matière non vivante pendant 1 heure.</li><li>Vous faites apparaître une couleur, une petite marque ou un symbole sur un objet ou une surface pendant 1 heure.</li><li>Vous créez un bibelot non magique ou une image illusoire qui peut tenir dans votre main et qui dure jusqu'à la fin de votre prochain tour.</li></ul>",
+          createUnorderedListDescription([
+            "Vous créez un effet sensoriel instantané et inoffensif, comme une pluie d'étincelles, une bouffée de vent, de faibles notes de musique ou une odeur étrange.",
+            "Vous allumez ou éteignez instantanément une bougie, une torche ou un petit feu de camp.",
+            "Vous nettoyez ou salissez instantanément un objet ne dépassant pas 1 pied cube.",
+            "Vous refroidissez, réchauffez ou aromatisez jusqu'à 1 pied cube de matière non vivante pendant 1 heure.",
+            "Vous faites apparaître une couleur, une petite marque ou un symbole sur un objet ou une surface pendant 1 heure.",
+            "Vous créez un bibelot non magique ou une image illusoire qui peut tenir dans votre main et qui dure jusqu'à la fin de votre prochain tour.",
+          ]),
           "Si vous lancez ce sort plusieurs fois, vous pouvez avoir jusqu'à trois de ses effets non instantanés actifs à la fois, et vous pouvez annuler un tel effet en tant qu'action.",
         ],
       },
@@ -991,7 +1016,14 @@ export const THAUMATURGY: Spell = {
       {
         content: [
           "You manifest a minor wonder, a sign of supernatural power, within range. You create one of the following magical effects within range:",
-          "<ul className='list-disc  my-2.5 ml-5'> <li>Your voice booms up to three times as loud as normal for 1 minute.</li><li>You cause flames to flicker, brighten, dim, or change color for 1 minute.</li><li>You cause harmless tremors in the ground for 1 minute.</li><li>You create an instantaneous sound that originates from a point of your choice within range, such as a rumble of thunder, the cry of a raven, or ominous whispers.</li><li>You instantaneously cause an unlocked door or window to fly open or slam shut.</li><li>You alter the appearance of your eyes for 1 minute.</li></ul>",
+          createUnorderedListDescription([
+            "Your voice booms up to three times as loud as normal for 1 minute.",
+            "You cause flames to flicker, brighten, dim, or change color for 1 minute.",
+            "You cause harmless tremors in the ground for 1 minute.",
+            "You create an instantaneous sound that originates from a point of your choice within range, such as a rumble of thunder, the cry of a raven, or ominous whispers.",
+            "You instantaneously cause an unlocked door or window to fly open or slam shut.",
+            "You alter the appearance of your eyes for 1 minute.",
+          ]),
           "If you cast this spell multiple times, you can have up to three of its 1-minute effects active at a time, and you can dismiss such an effect as an action.",
         ],
       },
@@ -1002,7 +1034,14 @@ export const THAUMATURGY: Spell = {
       {
         content: [
           "Vous manifestez une merveille mineure, un signe de pouvoir surnaturel, à portée. Vous créez l'un des effets magiques suivants à portée :",
-          "<ul className='list-disc my-2.5 ml-5'> <li>Votre voix résonne jusqu'à trois fois plus fort que d'habitude pendant 1 minute.</li><li>Vous faites scintiller, s'éclaircir, s'atténuer ou changer de couleur les flammes pendant 1 minute.</li><li>Vous provoquez des tremblements inoffensifs dans le sol pendant 1 minute.</li><li>Vous créez un son instantané qui provient d'un point de votre choix à portée, comme un grondement de tonnerre, le cri d'un corbeau ou des murmures inquiétants.</li><li>Vous faites instantanément s'ouvrir ou se fermer brusquement une porte ou une fenêtre déverrouillée.</li><li>Vous modifiez l'apparence de vos yeux pendant 1 minute.</li></ul>",
+          createUnorderedListDescription([
+            "Votre voix résonne jusqu'à trois fois plus fort que d'habitude pendant 1 minute.",
+            "Vous faites scintiller, s'éclaircir, s'atténuer ou changer de couleur les flammes pendant 1 minute.",
+            "Vous provoquez des tremblements inoffensifs dans le sol pendant 1 minute.",
+            "Vous créez un son instantané qui provient d'un point de votre choix à portée, comme un grondement de tonnerre, le cri d'un corbeau ou des murmures inquiétants.",
+            "Vous faites instantanément s'ouvrir ou se fermer brusquement une porte ou une fenêtre déverrouillée.",
+            "Vous modifiez l'apparence de vos yeux pendant 1 minute.",
+          ]),
           "Si vous lancez ce sort plusieurs fois, vous pouvez avoir jusqu'à trois de ses effets d'une minute actifs en même temps temps, et vous pouvez rejeter un tel effet comme une action.",
         ],
       },

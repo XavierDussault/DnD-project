@@ -14,6 +14,7 @@ import { SpellName } from "./spell-name";
 import { CUBE, SPHERE } from "../area-shape";
 import { Ability } from "~dtos/enums/ability";
 import { SpellComponent } from "~dtos/enums/spells/spellComponents";
+import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 
 export const ANIMAL_SHAPES: Spell = {
   name: SpellName.ANIMAL_SHAPES,
@@ -256,19 +257,47 @@ export const CONTROL_WEATHER: Spell = {
       {
         title: "Precipitation",
         content: [
-          "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px]><th className='py-3 px-5 border border-b-slate-300'>Stage</th><th className='py-3 px-5 border border-b-slate-300'>Condition</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1</td><td className='py-1 px-5 text-center border border-b-slate-300'>Clear</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>2</td><td className='py-1 px-5 text-center border border-b-slate-300'>Light clouds</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>3</td><td className='py-1 px-5 text-center border border-b-slate-300'>Overcast or ground fog</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>4</td><td className='py-1 px-5 text-center border border-b-slate-300'>Rain, hail, or snow</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>5</td><td className='py-1 px-5 text-center border border-b-slate-300'>Torrential rain, driving hail, or blizzard</td></tr></tbody></table></div>",
+          createDescriptionTable(
+            ["Stage", "Condition"],
+            [
+              [1, "Clear"],
+              [2, "Light clouds"],
+              [3, "Overcast or ground fog"],
+              [4, "Rain, hail, or snow"],
+              [5, "Torrential rain, driving hail, or blizzard"],
+            ],
+          ),
         ],
       },
       {
         title: "Temperature",
         content: [
-          "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px]><th className='py-3 px-5 border border-b-slate-300'>Stage</th><th className='py-3 px-5 border border-b-slate-300'>Condition</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1</td><td className='py-1 px-5 text-center border border-b-slate-300'>Unbearable heat</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>2</td><td className='py-1 px-5 text-center border border-b-slate-300'>Hot</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>3</td><td className='py-1 px-5 text-center border border-b-slate-300'>Warm</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>4</td><td className='py-1 px-5 text-center border border-b-slate-300'>Cool</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>5</td><td className='py-1 px-5 text-center border border-b-slate-300'>Cold</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>6</td><td className='py-1 px-5 text-center border border-b-slate-300'>Arctic cold</td></tr></tbody></table></div>",
+          createDescriptionTable(
+            ["Stage", "Condition"],
+            [
+              [1, "Unbearable heat"],
+              [2, "Hot"],
+              [3, "Warm"],
+              [4, "Cool"],
+              [5, "Cold"],
+              [6, "Arctic cold"],
+            ],
+          ),
         ],
       },
       {
         title: "Wind",
         content: [
-          "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px]><th className='py-3 px-5 border border-b-slate-300'>Stage</th><th className='py-3 px-5 border border-b-slate-300'>Condition</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1</td><td className='py-1 px-5 text-center border border-b-slate-300'>Calm</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>2</td><td className='py-1 px-5 text-center border border-b-slate-300'>Moderate wind</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>3</td><td className='py-1 px-5 text-center border border-b-slate-300'>Strong wind</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>4</td><td className='py-1 px-5 text-center border border-b-slate-300'>Gale</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>5</td><td className='py-1 px-5 text-center border border-b-slate-300'>Storm</td></tr></tbody></table></div>",
+          createDescriptionTable(
+            ["Stage", "Condition"],
+            [
+              [1, "Calm"],
+              [2, "Moderate wind"],
+              [3, "Strong wind"],
+              [4, "Gale"],
+              [5, "Storm"],
+            ],
+          ),
         ],
       },
     ],
@@ -285,19 +314,47 @@ export const CONTROL_WEATHER: Spell = {
       {
         title: "Précipitation",
         content: [
-          "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px]><th className='py-3 px-5 border border-b-slate-300'>Étape</th><th className='py-3 px-5 border border-b-slate-300'>Condition</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1</td><td className='py-1 px-5 text-center border border-b-slate-300'>Effacer</td></tr><tr><td className='py-1 px-5 text-center border 2</td><td className='py-1 px-5 text-center border border-b-slate-300'>Nuages ​​légers</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>3</td><td className='py-1 px-5 text-center border border-b-slate-300'>Ciel couvert ou brouillard au sol</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>4</td><td className='py-1 px-5 text-center border border-b-slate-300'>Pluie, grêle ou neige</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>5</td><td className='py-1 px-5 text-center border border-b-slate-300'>Pluie torrentielle, grêle ou blizzard</td></tr></tbody></table></div>",
+          createDescriptionTable(
+            ["Étape", "Condition"],
+            [
+              [1, "Dégagé"],
+              [2, "Nuages légers"],
+              [3, "Ciel couvert ou brouillard au sol"],
+              [4, "Pluie, grêle ou neige"],
+              [5, "Pluie torrentielle, grêle ou blizzard"],
+            ],
+          ),
         ],
       },
       {
         title: "Température",
         content: [
-          "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px]><th className='py-3 px-5 border border-b-slate-300'>Étape</th><th className='py-3 px-5 border border-b-slate-300'>État</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1</td><td className='py-1 px-5 text-center border border-b-slate-300'>Chaleur insupportable</td></tr><tr><td className='py-1 px-5 text-center border 2</td><td className='py-1 px-5 text-center border border-b-slate-300'>Chaud</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>3</td><td className='py-1 px-5 text-center border border-b-slate-300'>Chaud</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>4</td><td className='py-1 px-5 text-center border border-b-slate-300'>Froid</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>5</td><td Froid</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>6</td><td className='py-1 px-5 text-center border border-b-slate-300'>Froid arctique</td></tr></tbody></table></div>",
+          createDescriptionTable(
+            ["Étape", "Condition"],
+            [
+              [1, "Chaleur insupportable"],
+              [2, "Chaud"],
+              [3, "Tiède"],
+              [4, "Frais"],
+              [5, "Froid"],
+              [6, "Froid arctique"],
+            ],
+          ),
         ],
       },
       {
         title: "Vent",
         content: [
-          "<div className='overflow-x-auto mb-4'><table className='table-auto w-full my-2.5 leading-6 border-none'><thead className='border-b-2 border-b-slate-300 '><tr h-[45px]><th className='py-3 px-5 border border-b-slate-300'>Étape</th><th className='py-3 px-5 border border-b-slate-300'>État</th></tr></thead><tbody><tr><td className='py-1 px-5 text-center border border-b-slate-300'>1</td><td className='py-1 px-5 text-center border border-b-slate-300'>Calme</td></tr><tr><td className='py-1 px-5 text-center border 2</td><td className='py-1 px-5 text-center border border-b-slate-300'>Vent modéré</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>3</td><td className='py-1 px-5 text-center border border-b-slate-300'>Vent fort</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>4</td><td className='py-1 px-5 text-center border border-b-slate-300'>Coup de vent</td></tr><tr><td className='py-1 px-5 text-center border border-b-slate-300'>5</td><td Tempête</td></tr></tbody></table></div>",
+          createDescriptionTable(
+            ["Étape", "Condition"],
+            [
+              [1, "Calme"],
+              [2, "Vent modéré"],
+              [3, "Vent fort"],
+              [4, "Coup de vent"],
+              [5, "Tempête"],
+            ],
+          ),
         ],
       },
     ],
