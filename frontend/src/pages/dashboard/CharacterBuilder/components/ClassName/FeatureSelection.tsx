@@ -21,6 +21,7 @@ import ClassTableComponent from "./ClassTableComponent";
 import { findReferenceClass } from "~dtos/constants/classes/utils/utils";
 import Loading from "@/components/Loading";
 import FeatureSelectionTabGroup from "./FeatureSelectionTabGroup";
+import { CharacterClassProvider } from "./partials/context/CharacterClassContext";
 
 interface Props {
   readonly characterId?: string;
@@ -171,12 +172,15 @@ function FeatureSelection({ characterId = "" }: Props) {
                 lang={i18n.language}
               />
             )}
-            <FeatureSelectionTabGroup
-              tabsText={tabsText}
+            <CharacterClassProvider
               character={character}
               classLevel={classLevel}
-              hasSpellCasting={hasSpellCasting !== undefined}
-            />
+            >
+              <FeatureSelectionTabGroup
+                tabsText={tabsText}
+                hasSpellCasting={hasSpellCasting !== undefined}
+              />
+            </CharacterClassProvider>
           </div>
         );
       })}

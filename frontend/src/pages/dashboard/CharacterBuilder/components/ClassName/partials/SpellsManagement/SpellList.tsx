@@ -13,7 +13,7 @@ interface Props {
   readonly emptyDataText: { title: string; description: string };
   readonly cardText: SpellCardText;
   readonly lang: string;
-  readonly character: Character;
+  readonly character?: Character;
   readonly maxCantrips: number;
   readonly maxSpells: number;
   readonly maxSpellLevel: number;
@@ -26,14 +26,14 @@ export default function SpellList({
   emptyDataText,
   cardText,
   lang,
-  character,
+  character = undefined,
   maxCantrips,
   maxSpells,
   maxSpellLevel,
   spellcastingMethod,
   sectionId,
 }: Props) {
-  const { learnSpell, removeSpell } = useCharacter(character.id);
+  const { learnSpell, removeSpell } = useCharacter(character?.id);
   const isSpellbookList =
     sectionId === SectionIds.ADD_SPELL && spellcastingMethod === "spellbook";
   const addSpell = (spell: Spell) => {
@@ -52,20 +52,22 @@ export default function SpellList({
   };
 
   const characterSpells = isSpellbookList
-    ? character.spellbook
-    : character.spells;
+    ? character?.spellbook
+    : character?.spells;
 
   return spells.length ? (
     spells.map((spell) => {
       const maxPossible = spell.level === 0 ? maxCantrips : maxSpells;
-      const numberUnderThisLevel = characterSpells.filter((knownSpell) =>
-        filterPreciseLevelsSpells(
-          knownSpell,
-          spell.level === 0
-            ? [0]
-            : Array.from({ length: maxSpellLevel }, (_, i) => i + 1),
-        ),
-      ).length;
+      const numberUnderThisLevel = characterSpells
+        ? characterSpells.filter((knownSpell) =>
+            filterPreciseLevelsSpells(
+              knownSpell,
+              spell.level === 0
+                ? [0]
+                : Array.from({ length: maxSpellLevel }, (_, i) => i + 1),
+            ),
+          ).length
+        : 0;
 
       return (
         <SpellCard
@@ -75,7 +77,7 @@ export default function SpellList({
           lang={lang}
           onLearnClicked={addSpell}
           onDeleteClicked={deleteSpell}
-          isAdded={characterSpells.some(
+          isAdded={characterSpells?.some(
             (characterSpell) => characterSpell.name === spell.name,
           )}
           spellcastingMethod={spellcastingMethod}

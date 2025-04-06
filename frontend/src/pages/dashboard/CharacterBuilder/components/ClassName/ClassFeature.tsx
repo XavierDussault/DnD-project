@@ -26,7 +26,7 @@ function ClassFeature({
 }: Props) {
   const { character, classLevel } = useCharacterClassContext();
 
-  const { updateChoice } = useCharacter(character.id);
+  const { updateChoice } = useCharacter(character?.id);
 
   const [isOpen, setIsOpen] = useState(false);
 

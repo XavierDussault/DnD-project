@@ -3,21 +3,15 @@ import BuilderClassNameText from "@/locales/interfaces/CharacterBuilder/ClassNam
 import { useState } from "react";
 import ClassFeatureTabBody from "./partials/ClassFeature/ClassFeatureTabBody";
 import SpellManagementTabBody from "./partials/SpellsManagement/SpellManagementTabBody";
-import { Character, ClassLevel } from "~dtos/dto/character-dto";
-import { CharacterClassProvider } from "./partials/context/CharacterClassContext";
 import { CharacterSpellProvider } from "./partials/context/CharacterSpellContext";
 
 interface Props {
   readonly tabsText: BuilderClassNameText["tabs"];
-  readonly character: Character;
-  readonly classLevel: ClassLevel;
   readonly hasSpellCasting: boolean;
 }
 
 export default function FeatureSelectionTabGroup({
   tabsText,
-  character,
-  classLevel,
   hasSpellCasting,
 }: Props) {
   const [selectedIndex, setSelectedIndex] = useState<number | undefined>(0);
@@ -64,10 +58,7 @@ export default function FeatureSelectionTabGroup({
           </div>
           <Tab.Panels>
             {selectedIndex !== undefined && (
-              <CharacterClassProvider
-                character={character}
-                classLevel={classLevel}
-              >
+              <>
                 <Tab.Panel className="leading-relaxed">
                   <ClassFeatureTabBody />
                 </Tab.Panel>
@@ -76,7 +67,7 @@ export default function FeatureSelectionTabGroup({
                     <SpellManagementTabBody />
                   </CharacterSpellProvider>
                 </Tab.Panel>
-              </CharacterClassProvider>
+              </>
             )}
           </Tab.Panels>
         </div>

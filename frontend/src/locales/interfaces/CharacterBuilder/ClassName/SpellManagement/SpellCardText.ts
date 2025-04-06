@@ -12,7 +12,8 @@ export default interface SpellCardText {
     level: (level: number) => string;
     learn: string;
     prepare: string;
-    delete: string;
+    unprepare: string;
+    remove: string;
   };
   description: {
     legacy: string;

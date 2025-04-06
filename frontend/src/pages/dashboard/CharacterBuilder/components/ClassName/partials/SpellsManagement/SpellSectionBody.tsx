@@ -1,6 +1,6 @@
 import SpellManagementText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellManagementText";
 import { SectionIds } from "./SpellManagementTabBody";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   filterHigherLevels,
   filterSpellClass,
@@ -56,13 +56,20 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
       case SectionIds.ADD_SPELL:
         return learnableSpells;
       case SectionIds.SPELLBOOK:
-        return character.spellbook;
+        return character?.spellbook;
       default:
-        return character.spells;
+        return character?.spells;
     }
   }
 
   const spellList = getSpellList();
+
+  useEffect(() => {
+    if (!hasFilters) {
+      setFilteredSpells(getSpellList());
+    }
+  }, [character]);
+
   const [filteredSpells, setFilteredSpells] = useState(spellList);
 
   const { maxCantrips, maxSpells } = character?.abilityScores
@@ -82,12 +89,17 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
       : TEXT.emptyList.addSpells;
   }
 
+  const sortingReference =
+    spellCastingMethod === "spellbook" && sectionId === SectionIds.ADD_SPELL
+      ? character?.spellbook
+      : character?.spells;
+
   return (
     <div>
       {hasFilters && (
         <SpellFilters
-          spells={spellList}
-          characterSpells={character.spells}
+          spells={spellList ?? []}
+          characterSpells={character?.spells ?? []}
           setFilteredSpells={setFilteredSpells}
           text={TEXT.filters}
           maxCantrips={maxCantrips}
@@ -100,12 +112,9 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
       <SpellList
         sectionId={sectionId}
         spells={sortSpells(
-          filteredSpells,
+          filteredSpells ?? [],
           TEXT.card.header.names,
-          spellCastingMethod === "spellbook" &&
-            sectionId === SectionIds.ADD_SPELL
-            ? character.spellbook
-            : character.spells,
+          sortingReference ?? [],
         )}
         emptyDataText={getEmptyDataText()}
         cardText={TEXT.card}

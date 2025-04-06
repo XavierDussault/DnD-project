@@ -11,6 +11,8 @@ import ClassDetailModal from "./partials/ClassModal/ClassDetailModal";
 import CharacterClassText from "@/locales/interfaces/Character/CharacterClassText";
 import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
 import Loading from "@/components/Loading";
+import { CharacterClassProvider } from "./partials/context/CharacterClassContext";
+import { ClassName } from "~dtos/enums/class-name";
 
 interface Props {
   readonly characterId?: string;
@@ -80,16 +82,20 @@ function ClassSelection({ characterId = "" }: Props) {
           setSelectedClass={setSelectedClass}
         ></ClassList>
       )}
-      <ClassDetailModal
-        characterClass={selectedClass}
-        setShowChooseClassModal={setShowChooseClassModal}
-        text={MODAL_TEXT}
-        classNames={CLASSNAMES}
-        showChooseClassModal={showChooseClassModal}
-        setSelectedClass={setSelectedClass}
-        onChooseClass={() => onChooseClass()}
-        lang={i18n.language}
-      ></ClassDetailModal>
+      <CharacterClassProvider
+        classLevel={{ name: ClassName.BARBARIAN, level: 0, edition: 2014 }}
+      >
+        <ClassDetailModal
+          characterClass={selectedClass}
+          setShowChooseClassModal={setShowChooseClassModal}
+          text={MODAL_TEXT}
+          classNames={CLASSNAMES}
+          showChooseClassModal={showChooseClassModal}
+          setSelectedClass={setSelectedClass}
+          onChooseClass={() => onChooseClass()}
+          lang={i18n.language}
+        ></ClassDetailModal>
+      </CharacterClassProvider>
     </>
   );
 }

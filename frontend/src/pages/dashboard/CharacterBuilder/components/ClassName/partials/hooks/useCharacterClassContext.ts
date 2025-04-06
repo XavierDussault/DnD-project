@@ -3,8 +3,8 @@ import { CharacterClass } from "~dtos/constants/classes/character-class";
 import { Character, ClassLevel } from "~dtos/dto/character-dto";
 
 export interface CharacterClassContextProps {
-  character: Character;
-  classLevel: ClassLevel;
+  readonly character?: Character;
+  readonly classLevel: ClassLevel;
   referenceClass?: CharacterClass;
 }
 
