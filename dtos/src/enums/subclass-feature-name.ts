@@ -41,7 +41,7 @@ export enum SubClassFeatureName {
   // Barbarian
   //Path of the Ancestral Guardian
   ANCESTRAL_PROTECTORS = "Ancestral Protectors",
-  SPITIR_SHIELD = "Spirit Shield",
+  SPIRIT_SHIELD = "Spirit Shield",
   CONSULT_THE_SPIRITS = "Consult the Spirits",
   VENGEFUL_ANCESTORS = "Vengeful Ancestors",
 
@@ -304,7 +304,7 @@ export enum SubClassFeatureName {
   WARDING_MANEUVER = "Warding Maneuver",
   HOLD_THE_LINE = "Hold the Line",
   FEROCIOUS_CHARGER = "Ferocious Charger",
-  VGILANT_DEFENDER = "Vigilant Defender",
+  VIGILANT_DEFENDER = "Vigilant Defender",
 
   // Champion
   IMPROVED_CRITICAL = "Improved Critical",

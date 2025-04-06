@@ -167,7 +167,7 @@ export const CharacterFeatureTextEn: CharacterFeatureText = {
     SubClassFeatureName.IMPROVED_DEFENDER,
   [SubClassFeatureName.ANCESTRAL_PROTECTORS]:
     SubClassFeatureName.ANCESTRAL_PROTECTORS,
-  [SubClassFeatureName.SPITIR_SHIELD]: SubClassFeatureName.SPITIR_SHIELD,
+  [SubClassFeatureName.SPIRIT_SHIELD]: SubClassFeatureName.SPIRIT_SHIELD,
   [SubClassFeatureName.CONSULT_THE_SPIRITS]:
     SubClassFeatureName.CONSULT_THE_SPIRITS,
   [SubClassFeatureName.VENGEFUL_ANCESTORS]:
@@ -416,7 +416,8 @@ export const CharacterFeatureTextEn: CharacterFeatureText = {
   [SubClassFeatureName.HOLD_THE_LINE]: SubClassFeatureName.HOLD_THE_LINE,
   [SubClassFeatureName.FEROCIOUS_CHARGER]:
     SubClassFeatureName.FEROCIOUS_CHARGER,
-  [SubClassFeatureName.VGILANT_DEFENDER]: SubClassFeatureName.VGILANT_DEFENDER,
+  [SubClassFeatureName.VIGILANT_DEFENDER]:
+    SubClassFeatureName.VIGILANT_DEFENDER,
   [SubClassFeatureName.IMPROVED_CRITICAL]:
     SubClassFeatureName.IMPROVED_CRITICAL,
   [SubClassFeatureName.REMARKABLE_ATHLETE]:
