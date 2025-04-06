@@ -64,7 +64,7 @@ export enum SubClassFeatureName {
   RETALIATION = "Retaliation",
 
   //Path of the Giant
-  GIANT_POWER = "Giant’s Power",
+  GIANTS_POWER = "Giant’s Power",
   GIANTS_HAVOC = "Giant’s Havoc",
   ELEMENTAL_CLEAVER = "Elemental Cleaver",
   MIGHTY_IMPEL = "Mighty Impel",

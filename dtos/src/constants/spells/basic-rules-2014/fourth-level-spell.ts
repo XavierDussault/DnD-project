@@ -685,7 +685,7 @@ export const DIMENSION_DOOR: Spell = {
     ClassName.WARLOCK,
     ClassName.WIZARD,
     SubClassName.TRICKERY_DOMAIN,
-    SubClassName.OATH_OF_VENGENCE,
+    SubClassName.OATH_OF_VENGEANCE,
   ],
   descriptionEn: {
     paragraphs: [

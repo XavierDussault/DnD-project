@@ -234,7 +234,7 @@ export const BANE: Spell = {
     SubClassName.GRAVE_DOMAIN,
     SubClassName.SHADOW_DOMAIN,
     SubClassName.CIRCLE_OF_SHADOWS,
-    SubClassName.OATH_OF_VENGENCE,
+    SubClassName.OATH_OF_VENGEANCE,
     SubClassName.THE_UNDEAD,
   ],
   descriptionEn: {
@@ -1742,7 +1742,7 @@ export const HUNTERS_MARK: Spell = {
   available: [
     ClassName.RANGER,
     SubClassName.KEEPER_DOMAIN,
-    SubClassName.OATH_OF_VENGENCE,
+    SubClassName.OATH_OF_VENGEANCE,
     SubClassName.OATH_OF_ZEAL,
   ],
   descriptionEn: {

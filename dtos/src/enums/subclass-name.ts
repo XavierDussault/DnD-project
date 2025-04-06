@@ -28,23 +28,23 @@ export enum SubClassName {
 
   //Cleric
   ARCANA_DOMAIN = "Arcana Domain",
-  BLOOD_DOMAIN = "Blood Domain",
-  COMMUNITY_DOMAIN = "Community Domain",
+  BLOOD_DOMAIN = "Blood Domain", // Critical Role
+  COMMUNITY_DOMAIN = "Community Domain", // Humblewood
   DEATH_DOMAIN = "Death Domain",
-  ELDRITCH_DOMAIN = "Eldritch Domain",
+  ELDRITCH_DOMAIN = "Eldritch Domain", // Grim hollow
   FORGE_DOMAIN = "Forge Domain",
   GRAVE_DOMAIN = "Grave Domain",
-  INQUISITION_DOMAIN = "Inquisition Domain",
-  KEEPER_DOMAIN = "Keeper Domain",
+  INQUISITION_DOMAIN = "Inquisition Domain", // Grim hollow
+  KEEPER_DOMAIN = "Keeper Domain", // Koblod press
   KNOWLEDGE_DOMAIN = "Knowledge Domain",
   LIFE_DOMAIN = "Life Domain",
   LIGHT_DOMAIN = "Light Domain",
-  MOON_DOMAIN = "Moon Domain",
+  MOON_DOMAIN = "Moon Domain", // Critical Role
   NATURE_DOMAIN = "Nature Domain",
-  NIGHT_DOMAIN = "Night Domain",
+  NIGHT_DOMAIN = "Night Domain", // Humblewood
   ORDER_DOMAIN = "Order Domain",
   PEACE_DOMAIN = "Peace Domain",
-  SHADOW_DOMAIN = "Shadow Domain",
+  SHADOW_DOMAIN = "Shadow Domain", // Koblod press
   TEMPEST_DOMAIN = "Tempest Domain",
   TRICKERY_DOMAIN = "Trickery Domain",
   TWILIGHT_DOMAIN = "Twilight Domain",
@@ -52,7 +52,7 @@ export enum SubClassName {
 
   //Druid
   CIRCLE_OF_DREAMS = "Circle of Dreams",
-  CIRCLE_OF_SHADOWS = "Circle of Shadows",
+  CIRCLE_OF_SHADOWS = "Circle of Shadows", // Koblod press
   CIRCLE_OF_SPORES = "Circle of Spores",
   CIRCLE_OF_STARS = "Circle of Stars",
   CIRCLE_OF_WILDFIRE = "Circle of Wildfire",
@@ -69,13 +69,13 @@ export enum SubClassName {
 
   //Fighter
   ARCANE_ARCHER = "Arcane Archer",
+  BANNERET = "Banneret",
   BATTLE_MASTER = "Battle Master",
   CAVALIER = "Cavalier",
   CHAMPION = "Champion",
   ECHO_KNIGHT = "Echo Knight",
   ELDRITCH_KNIGHT = "Eldritch Knight",
   PSI_WARRIOR = "Psi Warrior",
-  PURPLE_DRAGON_KNIGHT = "Purple Dragon Knight",
   RUNE_KNIGHT = "Rune Knight",
   SAMURAI = "Samurai",
 
@@ -98,10 +98,10 @@ export enum SubClassName {
   OATH_OF_REDEMPTION = "Oath of Redemption",
   OATH_OF_THE_ANCIENTS = "Oath of the Ancients",
   OATH_OF_THE_CROWN = "Oath of the Crown",
-  OATH_OF_THE_OPEN_SEA = "Oath of the Open Sea",
+  OATH_OF_THE_OPEN_SEA = "Oath of the Open Sea", // Critical Role
   OATH_OF_THE_WATCHERS = "Oath of the Watchers",
-  OATH_OF_VENGENCE = "Oath of Vengeance",
-  OATH_OF_ZEAL = "Oath of Zeal",
+  OATH_OF_VENGEANCE = "Oath of Vengeance",
+  OATH_OF_ZEAL = "Oath of Zeal", // Grim hollow
   OATHBREAKER = "Oathbreaker",
 
   //Ranger
@@ -136,7 +136,7 @@ export enum SubClassName {
   WILD_MAGIC = "Wild Magic",
 
   //Warlock
-  MOTHER_OF_SORROWS = "Mother of Sorrows",
+  MOTHER_OF_SORROWS = "Mother of Sorrows", // Koblod press
   THE_ARCHFEY = "The Archfey",
   THE_CELESTIAL = "The Celestial",
   THE_FATHOMLESS = "The Fathomless",

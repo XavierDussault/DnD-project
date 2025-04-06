@@ -189,7 +189,7 @@ export const CharacterFeatureTextEn: CharacterFeatureText = {
   [SubClassFeatureName.INTIMIDATING_PRESENCE]:
     SubClassFeatureName.INTIMIDATING_PRESENCE,
   [SubClassFeatureName.RETALIATION]: SubClassFeatureName.RETALIATION,
-  [SubClassFeatureName.GIANT_POWER]: SubClassFeatureName.GIANT_POWER,
+  [SubClassFeatureName.GIANTS_POWER]: SubClassFeatureName.GIANTS_POWER,
   [SubClassFeatureName.GIANTS_HAVOC]: SubClassFeatureName.GIANTS_HAVOC,
   [SubClassFeatureName.ELEMENTAL_CLEAVER]:
     SubClassFeatureName.ELEMENTAL_CLEAVER,

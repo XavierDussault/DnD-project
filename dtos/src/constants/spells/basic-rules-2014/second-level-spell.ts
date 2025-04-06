@@ -1410,7 +1410,7 @@ export const HOLD_PERSON: Spell = {
     SubClassName.ORDER_DOMAIN,
     SubClassName.BLOOD_DOMAIN,
     SubClassName.CIRCLE_OF_THE_LAND_ARTIC,
-    SubClassName.OATH_OF_VENGENCE,
+    SubClassName.OATH_OF_VENGEANCE,
     SubClassName.OATH_OF_CONQUEST,
     SubClassName.OATH_OF_REDEMPTION,
   ],
@@ -1932,7 +1932,7 @@ export const MISTY_STEP: Spell = {
     ClassName.WIZARD,
     SubClassName.CIRCLE_OF_THE_LAND_COAST,
     SubClassName.OATH_OF_THE_ANCIENTS,
-    SubClassName.OATH_OF_VENGENCE,
+    SubClassName.OATH_OF_VENGEANCE,
     SubClassName.OATH_OF_THE_OPEN_SEA,
   ],
   descriptionEn: {
