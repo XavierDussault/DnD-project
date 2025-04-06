@@ -596,7 +596,7 @@ export enum SubClassFeatureName {
   DRACONIC_RESILIENCE = "Draconic Resilience",
   ELEMENTAL_AFFINITY = "Elemental Affinity",
   DRAGON_WINGS = "Dragon Wings",
-  DRACONIC_RESENCE = "Draconic Presence",
+  DRACONIC_PRESENCE = "Draconic Presence",
 
   // Divine Soul
   DIVINE_MAGIC = "Divine Magic",
@@ -672,7 +672,7 @@ export enum SubClassFeatureName {
   // The Great Old One
   AWAKENED_MIND = "Awakened Mind",
   ENTROPIC_WARD = "Entropic Ward",
-  THROUGHT_SHIELD = "Thought Shield",
+  THOUGHT_SHIELD = "Thought Shield",
   CREATE_THRALL = "Create Thrall",
 
   // The Hexblade

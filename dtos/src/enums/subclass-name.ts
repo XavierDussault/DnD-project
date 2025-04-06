@@ -127,7 +127,7 @@ export enum SubClassName {
 
   //Sorcerer
   ABERRANT_MIND = "Aberrant Mind",
-  CLCKWORK_SOUL = "Clockwork Soul",
+  CLOCKWORK_SOUL = "Clockwork Soul",
   DIVINE_SOUL = "Divine Soul",
   DRACONIC_BLOODLINE = "Draconic Bloodline",
   LUNAR_SORCERY = "Lunar Sorcery",
@@ -151,7 +151,7 @@ export enum SubClassName {
   BLADESIGNING = "Bladesinging ",
   CHRONURGY_MAGIC = "Chronurgy Magic",
   GRAVITURGY_MAGIC = "Graviturgy Magic",
-  ORDER_OF_SCrIBES = "Order of Scribes",
+  ORDER_OF_SCRIBES = "Order of Scribes",
   SCHOOL_OF_ABJURATION = "School of Abjuration",
   SCHOOL_OF_CONJURATION = "School of Conjuration",
   SCHOOL_OF_DIVINATION = "School of Divination",
