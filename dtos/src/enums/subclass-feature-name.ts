@@ -363,13 +363,13 @@ export enum SubClassFeatureName {
   ASPECT_OF_THE_WYRM = "Aspect of the Wyrm",
   ASCENDANT_ASPECT = "Ascendant Aspect",
 
-  // Monk: Way of the Drunken Master
+  // Way of the Drunken Master
   DRUNKEN_TECHNIQUE = "Drunken Technique",
   TIPSY_SWAY = "Tipsy Sway",
   DRUNKARDS_LUCK = "Drunkard's Luck",
   INTOXICATED_FRENZY = "Intoxicated Frenzy",
 
-  // Monk: Way of the Four Elements
+  // Way of the Four Elements
   DISCIPLE_OF_THE_ELEMENTS = "Disciple of the Elements",
 
   // Way of the Kensei
