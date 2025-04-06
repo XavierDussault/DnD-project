@@ -240,8 +240,8 @@ export const RANGER_2014: CharacterClass = {
             title: "Spellcasting Ability",
             content: [
               "La Sagesse est votre capacité de lancement de sorts pour vos sorts de rôdeur, puisque votre magie s'appuie sur votre harmonisation avec la nature. Vous utilisez votre Sagesse chaque fois qu'un sort fait référence à votre capacité de lancement de sorts. De plus, vous utilisez votre modificateur de Sagesse lorsque vous définissez le DC du jet de sauvegarde pour un sort de rôdeur que vous lancez et lorsque vous effectuez un jet d'attaque avec un.",
-              "<strong>DC sauvetage de sorts</strong> = 8 + bonus de compétence + modificateur de Sagesse",
-              "<strong>Modificateur attaque de sorts</strong> = bonus de compétence + modificateur de Sagesse",
+              "<strong>DC sauvetage de sorts</strong> = 8 + bonus de maîtrise + modificateur de Sagesse",
+              "<strong>Modificateur attaque de sorts</strong> = bonus de maîtrise + modificateur de Sagesse",
             ],
           },
         ],

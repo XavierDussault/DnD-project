@@ -12,12 +12,12 @@ export const BuilderBackgroundTextFr: BuilderBackgroundText = {
         },
         {
           content: [
-            "Les passés provenant de la catégorie du Core D&D donnent à votre personnage des augmentations de score d’habiletés, une caractéristiques selon l’origine et des compétences dans des habiletés et des outils spécifiques.",
+            "Les passés provenant de la catégorie du Core D&D donnent à votre personnage des augmentations de score d’aptitudes, une caractéristiques selon l’origine et des compétences dans des aptitudes et des outils spécifiques.",
           ],
         },
         {
           content: [
-            "Les passés provenant d’autres sources donnent à votre personnage une caractéristique supplémentaire (un avantage général) et la maîtrise de deux habiletés, et il pourrait également vous donner des langues supplémentaires ou la compétence avec certains types d’outils.",
+            "Les passés provenant d’autres sources donnent à votre personnage une caractéristique supplémentaire (un avantage général) et la maîtrise de deux aptitudes, et il pourrait également vous donner des langues supplémentaires ou la compétence avec certains types d’outils.",
           ],
         },
       ],

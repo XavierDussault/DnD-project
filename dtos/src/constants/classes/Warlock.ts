@@ -204,8 +204,8 @@ export const WARLOCK_2014: CharacterClass = {
             title: "Aptitude de lancement de sorts",
             content: [
               "Le Charisme est votre capacité de lancement de sorts pour vos sorts de démoniste, vous utilisez donc votre Charisme chaque fois qu'un sort fait référence à votre capacité de lancement de sorts. De plus, vous utilisez votre modificateur de Charisme lorsque vous définissez le DC du jet de sauvegarde pour un sort de démoniste que vous lancez et lorsque vous effectuez une attaque. roulez avec un.",
-              "<strong>DC sauvetage de sorts</strong> = 8 + bonus de compétence + modificateur de Charisme",
-              "<strong>Modificateur attaque de sorts</strong> = bonus de compétence + modificateur de Charisme",
+              "<strong>DC sauvetage de sorts</strong> = 8 + bonus de maîtrise + modificateur de Charisme",
+              "<strong>Modificateur attaque de sorts</strong> = bonus de maîtrise + modificateur de Charisme",
             ],
           },
           {

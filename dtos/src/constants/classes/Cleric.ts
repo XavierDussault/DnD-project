@@ -75,8 +75,8 @@ export const CLERIC_2014: CharacterClass = {
             title: "Aptitude de lancement de sorts",
             content: [
               "La Sagesse est votre capacité de lancement de sorts pour vos sorts de clerc. Le pouvoir de vos sorts vient de votre dévotion envers votre divinité. Vous utilisez votre Sagesse chaque fois qu'un sort de clerc fait référence à votre capacité de lancement de sorts. De plus, vous utilisez votre modificateur de Sagesse  chaque fois qu'un sort fait référence à votre capacité de lancer des sorts. De plus, vous utilisez votre modificateur de Charisme lorsque vous définissez le DC du jet de sauvegarde d'un sort de barde que vous lancez et lorsque vous effectuez un jet d'attaque avec celui-ci.",
-              "<strong>DC sauvetage de sorts</strong> = 8 + bonus de compétence + modificateur de Sagesse",
-              "<strong>Modificateur attaque de sorts</strong> = bonus de compétence + modificateur de Sagesse",
+              "<strong>DC sauvetage de sorts</strong> = 8 + bonus de maîtrise + modificateur de Sagesse",
+              "<strong>Modificateur attaque de sorts</strong> = bonus de maîtrise + modificateur de Sagesse",
             ],
           },
           {

@@ -58,7 +58,7 @@ export default function SpellHeader({
         onDeleteClicked(spell);
       }}
     >
-      {HEADER_TEXT.delete}
+      {HEADER_TEXT.remove}
     </span>
   );
 
@@ -89,7 +89,7 @@ export default function SpellHeader({
       }}
       disabled={!canLearn && !isAdded}
     >
-      {!isAdded ? buttonText : HEADER_TEXT.delete}
+      {!isAdded ? buttonText : HEADER_TEXT.unprepare}
     </button>
   );
 

@@ -6,7 +6,7 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
   // General Features
   [ClassFeatureName.HIT_POINTS]: "Points de vie",
   [ClassFeatureName.PROFICIENCIES]: "Compétences",
-  [ClassFeatureName.ABILITY_SCORE_IMPROVEMENT]: "Amélioration des habiletés",
+  [ClassFeatureName.ABILITY_SCORE_IMPROVEMENT]: "Amélioration des aptitudes",
   [ClassFeatureName.EXTRA_ATTACK]: "Attaque supplémentaire",
   [ClassFeatureName.FIGHTING_STYLE]: "Style de combat",
   [ClassFeatureName.SUBCLASS]: "Sous-classe",
@@ -121,11 +121,10 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
   [ClassFeatureName.EVASION]: "Évasion",
 
   // Subclass Features
-  [SubClassFeatureName.BONUS_PROFICIENCIES]:
-    SubClassFeatureName.BONUS_PROFICIENCIES,
-  [SubClassFeatureName.BONUS_CANTRIP]: SubClassFeatureName.BONUS_CANTRIP,
+  [SubClassFeatureName.BONUS_PROFICIENCIES]: "Maîtrises supplémentaires",
+  [SubClassFeatureName.BONUS_CANTRIP]: "Tour de magie supplémentaire",
   [SubClassFeatureName.TOUCH_OF_DEATH]: SubClassFeatureName.TOUCH_OF_DEATH,
-  [SubClassFeatureName.CLOAK_OF_SHADOWS]: SubClassFeatureName.CLOAK_OF_SHADOWS,
+  [SubClassFeatureName.CLOAK_OF_SHADOWS]: "Linceul d'ombre",
   [SubClassFeatureName.PSIONIC_POWER]: SubClassFeatureName.PSIONIC_POWER,
   [SubClassFeatureName.PSYCHIC_BLADE]: SubClassFeatureName.PSYCHIC_BLADE,
   [SubClassFeatureName.TOOL_PROCICIENCY]: SubClassFeatureName.TOOL_PROCICIENCY,
@@ -179,11 +178,10 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
   [SubClassFeatureName.BESTIAL_SOUL]: SubClassFeatureName.BESTIAL_SOUL,
   [SubClassFeatureName.INFECTIOUS_FURY]: SubClassFeatureName.INFECTIOUS_FURY,
   [SubClassFeatureName.CALL_THE_HUNT]: SubClassFeatureName.CALL_THE_HUNT,
-  [SubClassFeatureName.FRENZY]: SubClassFeatureName.FRENZY,
-  [SubClassFeatureName.MINDLESS_RAGE]: SubClassFeatureName.MINDLESS_RAGE,
-  [SubClassFeatureName.INTIMIDATING_PRESENCE]:
-    SubClassFeatureName.INTIMIDATING_PRESENCE,
-  [SubClassFeatureName.RETALIATION]: SubClassFeatureName.RETALIATION,
+  [SubClassFeatureName.FRENZY]: "Frénésie",
+  [SubClassFeatureName.MINDLESS_RAGE]: "Rage aveugle",
+  [SubClassFeatureName.INTIMIDATING_PRESENCE]: "Présence intimidante",
+  [SubClassFeatureName.RETALIATION]: "Représailles",
   [SubClassFeatureName.GIANT_POWER]: SubClassFeatureName.GIANT_POWER,
   [SubClassFeatureName.GIANTS_HAVOC]: SubClassFeatureName.GIANTS_HAVOC,
   [SubClassFeatureName.ELEMENTAL_CLEAVER]:
@@ -195,13 +193,11 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
   [SubClassFeatureName.STORM_SOUL]: SubClassFeatureName.STORM_SOUL,
   [SubClassFeatureName.SHIELDING_STORM]: SubClassFeatureName.SHIELDING_STORM,
   [SubClassFeatureName.RAGING_STORM]: SubClassFeatureName.RAGING_STORM,
-  [SubClassFeatureName.SPIRIT_SEEKER]: SubClassFeatureName.SPIRIT_SEEKER,
-  [SubClassFeatureName.TOTEM_SPIRIT]: SubClassFeatureName.TOTEM_SPIRIT,
-  [SubClassFeatureName.ASPECT_OF_THE_BEAST]:
-    SubClassFeatureName.ASPECT_OF_THE_BEAST,
-  [SubClassFeatureName.SPIRIT_WALKER]: SubClassFeatureName.SPIRIT_WALKER,
-  [SubClassFeatureName.TOTEMIC_ATTUNEMENT]:
-    SubClassFeatureName.TOTEMIC_ATTUNEMENT,
+  [SubClassFeatureName.SPIRIT_SEEKER]: "Quêteur spitituel",
+  [SubClassFeatureName.TOTEM_SPIRIT]: "Totem Spirituel",
+  [SubClassFeatureName.ASPECT_OF_THE_BEAST]: "Aspect de la bête",
+  [SubClassFeatureName.SPIRIT_WALKER]: "Marcheur spirituel",
+  [SubClassFeatureName.TOTEMIC_ATTUNEMENT]: "Harmonisation totémique",
   [SubClassFeatureName.MAGIC_AWARENESS]: SubClassFeatureName.MAGIC_AWARENESS,
   [SubClassFeatureName.WILD_SURGE]: SubClassFeatureName.WILD_SURGE,
   [SubClassFeatureName.BOLSTERING_MAGIC]: SubClassFeatureName.BOLSTERING_MAGIC,
@@ -238,10 +234,10 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
     SubClassFeatureName.MANTLE_OF_MAJESTY,
   [SubClassFeatureName.UNBREAKABLE_MAJESTY]:
     SubClassFeatureName.UNBREAKABLE_MAJESTY,
-  [SubClassFeatureName.CUTTING_WORDS]: SubClassFeatureName.CUTTING_WORDS,
+  [SubClassFeatureName.CUTTING_WORDS]: "Mots cniglants",
   [SubClassFeatureName.ADDITIONAL_MAGICAL_SECRETS]:
-    SubClassFeatureName.ADDITIONAL_MAGICAL_SECRETS,
-  [SubClassFeatureName.PEERLESS_SKILL]: SubClassFeatureName.PEERLESS_SKILL,
+    "Secrets magiques supplémentaires",
+  [SubClassFeatureName.PEERLESS_SKILL]: "Habiletés hors-pair",
   [SubClassFeatureName.GUIDING_WHISPERS]: SubClassFeatureName.GUIDING_WHISPERS,
   [SubClassFeatureName.SPIRITUAL_FOCUS]: SubClassFeatureName.SPIRITUAL_FOCUS,
   [SubClassFeatureName.TALES_FROM_BEYOND]:
@@ -251,16 +247,14 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
     SubClassFeatureName.MYSTICAL_CONNECTION,
   [SubClassFeatureName.BLADE_FLOURISH]: SubClassFeatureName.BLADE_FLOURISH,
   [SubClassFeatureName.MASTERS_FLOURISH]: SubClassFeatureName.MASTERS_FLOURISH,
-  [SubClassFeatureName.COMBAT_INSPIRATION]:
-    SubClassFeatureName.COMBAT_INSPIRATION,
-  [SubClassFeatureName.BATTLE_MAGIC]: SubClassFeatureName.BATTLE_MAGIC,
+  [SubClassFeatureName.COMBAT_INSPIRATION]: "Inspiration martiale",
+  [SubClassFeatureName.BATTLE_MAGIC]: "Magie guerrière",
   [SubClassFeatureName.WORDS_OF_TERROR]: SubClassFeatureName.WORDS_OF_TERROR,
   [SubClassFeatureName.MANTLE_OF_WHISPERS]:
     SubClassFeatureName.MANTLE_OF_WHISPERS,
   [SubClassFeatureName.SHADOW_LORE]: SubClassFeatureName.SHADOW_LORE,
-  [SubClassFeatureName.POTENT_SPELLCASTING]:
-    SubClassFeatureName.POTENT_SPELLCASTING,
-  [SubClassFeatureName.DIVINE_STRIKE]: SubClassFeatureName.DIVINE_STRIKE,
+  [SubClassFeatureName.POTENT_SPELLCASTING]: "Incantation puissante",
+  [SubClassFeatureName.DIVINE_STRIKE]: "Frappe divine",
   [SubClassFeatureName.ARCANE_INITIATE]: SubClassFeatureName.ARCANE_INITIATE,
   [SubClassFeatureName.ARCANE_ABJURATION]:
     SubClassFeatureName.ARCANE_ABJURATION,
@@ -287,28 +281,23 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
   [SubClassFeatureName.SENTINEL_AT_DEATHS_DOOR]:
     SubClassFeatureName.SENTINEL_AT_DEATHS_DOOR,
   [SubClassFeatureName.KEEPER_OF_SOULS]: SubClassFeatureName.KEEPER_OF_SOULS,
-  [SubClassFeatureName.BLESSINGS_OF_KNOWLEDGE]:
-    SubClassFeatureName.BLESSINGS_OF_KNOWLEDGE,
-  [SubClassFeatureName.KNOWLEDGE_OF_THE_AGES]:
-    SubClassFeatureName.KNOWLEDGE_OF_THE_AGES,
-  [SubClassFeatureName.READ_THOUGHTS]: SubClassFeatureName.READ_THOUGHTS,
-  [SubClassFeatureName.VISIONS_OF_THE_PAST]:
-    SubClassFeatureName.VISIONS_OF_THE_PAST,
-  [SubClassFeatureName.DISCIPLE_OF_LIFE]: SubClassFeatureName.DISCIPLE_OF_LIFE,
-  [SubClassFeatureName.PRESERVE_LIFE]: SubClassFeatureName.PRESERVE_LIFE,
-  [SubClassFeatureName.BLESSED_HEALER]: SubClassFeatureName.BLESSED_HEALER,
-  [SubClassFeatureName.SUPREME_HEALING]: SubClassFeatureName.SUPREME_HEALING,
-  [SubClassFeatureName.WARDING_FLARE]: SubClassFeatureName.WARDING_FLARE,
-  [SubClassFeatureName.RADIANCE_OF_THE_DAWN]:
-    SubClassFeatureName.RADIANCE_OF_THE_DAWN,
-  [SubClassFeatureName.IMPROVED_FLARE]: SubClassFeatureName.IMPROVED_FLARE,
-  [SubClassFeatureName.CORONA_OF_LIGHT]: SubClassFeatureName.CORONA_OF_LIGHT,
-  [SubClassFeatureName.ACOLYTE_OF_NATURE]:
-    SubClassFeatureName.ACOLYTE_OF_NATURE,
+  [SubClassFeatureName.BLESSINGS_OF_KNOWLEDGE]: "Bénédiction du savoir",
+  [SubClassFeatureName.KNOWLEDGE_OF_THE_AGES]: "Connaissances du passé",
+  [SubClassFeatureName.READ_THOUGHTS]: "Lecture des pensées",
+  [SubClassFeatureName.VISIONS_OF_THE_PAST]: "Vision du passé",
+  [SubClassFeatureName.DISCIPLE_OF_LIFE]: "Disciple de la vie",
+  [SubClassFeatureName.PRESERVE_LIFE]: "Préserver la vie",
+  [SubClassFeatureName.BLESSED_HEALER]: "Guérisseur béni",
+  [SubClassFeatureName.SUPREME_HEALING]: "Guérison suprême",
+  [SubClassFeatureName.WARDING_FLARE]: "Illumination protectrice",
+  [SubClassFeatureName.RADIANCE_OF_THE_DAWN]: "Aube radieuse",
+  [SubClassFeatureName.IMPROVED_FLARE]: "Illumination améliorée",
+  [SubClassFeatureName.CORONA_OF_LIGHT]: "Halo de lumière",
+  [SubClassFeatureName.ACOLYTE_OF_NATURE]: "Acolyte de la nature",
   [SubClassFeatureName.CHARM_ANIMALS_AND_PLANTS]:
-    SubClassFeatureName.CHARM_ANIMALS_AND_PLANTS,
-  [SubClassFeatureName.DAMPEN_ELEMENTS]: SubClassFeatureName.DAMPEN_ELEMENTS,
-  [SubClassFeatureName.MASTER_OF_NATURE]: SubClassFeatureName.MASTER_OF_NATURE,
+    "Charmer les animaux et les plantes",
+  [SubClassFeatureName.DAMPEN_ELEMENTS]: "Atténuer les éléments",
+  [SubClassFeatureName.MASTER_OF_NATURE]: "Maître de la nature",
   [SubClassFeatureName.VOICE_OF_AUTHORITY]:
     SubClassFeatureName.VOICE_OF_AUTHORITY,
   [SubClassFeatureName.ORDERS_DEMAND]: SubClassFeatureName.ORDERS_DEMAND,
@@ -321,18 +310,13 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
   [SubClassFeatureName.BALM_OF_PEACE]: SubClassFeatureName.BALM_OF_PEACE,
   [SubClassFeatureName.PROTECTIVE_BOND]: SubClassFeatureName.PROTECTIVE_BOND,
   [SubClassFeatureName.EXPANSIVE_BOND]: SubClassFeatureName.EXPANSIVE_BOND,
-  [SubClassFeatureName.WRATH_OF_THE_STORM]:
-    SubClassFeatureName.WRATH_OF_THE_STORM,
-  [SubClassFeatureName.DESTRUCTIVE_WRATH]:
-    SubClassFeatureName.DESTRUCTIVE_WRATH,
-  [SubClassFeatureName.THUNDEROUS_STRIKE]:
-    SubClassFeatureName.THUNDEROUS_STRIKE,
-  [SubClassFeatureName.STORMBORN]: SubClassFeatureName.STORMBORN,
-  [SubClassFeatureName.BLESSING_OF_THE_TRICKSTER]:
-    SubClassFeatureName.BLESSING_OF_THE_TRICKSTER,
-  [SubClassFeatureName.INVOKE_DUPLICITY]: SubClassFeatureName.INVOKE_DUPLICITY,
-  [SubClassFeatureName.IMPROVED_DUPLICITY]:
-    SubClassFeatureName.IMPROVED_DUPLICITY,
+  [SubClassFeatureName.WRATH_OF_THE_STORM]: "Fureur de l'ouragan",
+  [SubClassFeatureName.DESTRUCTIVE_WRATH]: "Fureur destructrice",
+  [SubClassFeatureName.THUNDEROUS_STRIKE]: "Frappe tonnante",
+  [SubClassFeatureName.STORMBORN]: "Né des tempêtes",
+  [SubClassFeatureName.BLESSING_OF_THE_TRICKSTER]: "Bénédiction de l'escroc",
+  [SubClassFeatureName.INVOKE_DUPLICITY]: "Invocation de diplicata",
+  [SubClassFeatureName.IMPROVED_DUPLICITY]: "Duplicata amélioré",
   [SubClassFeatureName.EYES_OF_NIGHT]: SubClassFeatureName.EYES_OF_NIGHT,
   [SubClassFeatureName.VIGILANT_BLESSING]:
     SubClassFeatureName.VIGILANT_BLESSING,
@@ -340,29 +324,25 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
     SubClassFeatureName.TWILIGHT_SANCTUARY,
   [SubClassFeatureName.STEPS_OF_NIGHT]: SubClassFeatureName.STEPS_OF_NIGHT,
   [SubClassFeatureName.TWILIGHT_SHROUD]: SubClassFeatureName.TWILIGHT_SHROUD,
-  [SubClassFeatureName.WAR_PRIEST]: SubClassFeatureName.WAR_PRIEST,
-  [SubClassFeatureName.GUIDED_STRIKE]: SubClassFeatureName.GUIDED_STRIKE,
-  [SubClassFeatureName.WAR_GODS_BLESSING]:
-    SubClassFeatureName.WAR_GODS_BLESSING,
-  [SubClassFeatureName.AVATAR_OF_BATTLE]: SubClassFeatureName.AVATAR_OF_BATTLE,
-  [SubClassFeatureName.CIRCLE_SPELLS]: SubClassFeatureName.CIRCLE_SPELLS,
+  [SubClassFeatureName.WAR_PRIEST]: "Prêtre de guerre",
+  [SubClassFeatureName.GUIDED_STRIKE]: "Frappe guidée",
+  [SubClassFeatureName.WAR_GODS_BLESSING]: "Bénédiction du dieu de la guerre",
+  [SubClassFeatureName.AVATAR_OF_BATTLE]: "Avatar de la bataille",
+  [SubClassFeatureName.CIRCLE_SPELLS]: "Sorts de cercle",
   [SubClassFeatureName.BALM_OF_THE_SUMMER_COURT]:
     SubClassFeatureName.BALM_OF_THE_SUMMER_COURT,
   [SubClassFeatureName.HEARTH_OF_MOONLIGHT_AND_SHADOWS]:
     SubClassFeatureName.HEARTH_OF_MOONLIGHT_AND_SHADOWS,
   [SubClassFeatureName.HIDDEN_PATHS]: SubClassFeatureName.HIDDEN_PATHS,
   [SubClassFeatureName.WALKER_IN_DREAMS]: SubClassFeatureName.WALKER_IN_DREAMS,
-  [SubClassFeatureName.NATURAL_RECOVERY]: SubClassFeatureName.NATURAL_RECOVERY,
-  [SubClassFeatureName.NATURES_WARD]: SubClassFeatureName.NATURES_WARD,
-  [SubClassFeatureName.NATURES_SANCTUARY]:
-    SubClassFeatureName.NATURES_SANCTUARY,
-  [SubClassFeatureName.COMBAT_WILD_SHAPE]:
-    SubClassFeatureName.COMBAT_WILD_SHAPE,
-  [SubClassFeatureName.CIRCLE_FORMS]: SubClassFeatureName.CIRCLE_FORMS,
-  [SubClassFeatureName.PRIMAL_STRIKE]: SubClassFeatureName.PRIMAL_STRIKE,
-  [SubClassFeatureName.ELEMENTAL_WILD_SHAPE]:
-    SubClassFeatureName.ELEMENTAL_WILD_SHAPE,
-  [SubClassFeatureName.THOUSANS_FORMS]: SubClassFeatureName.THOUSANS_FORMS,
+  [SubClassFeatureName.NATURAL_RECOVERY]: "Récupération naturelle",
+  [SubClassFeatureName.NATURES_WARD]: "Protection de la nature",
+  [SubClassFeatureName.NATURES_SANCTUARY]: "Sanctuaire de la nature",
+  [SubClassFeatureName.COMBAT_WILD_SHAPE]: "Forme sauvage de combat",
+  [SubClassFeatureName.CIRCLE_FORMS]: "Forme du cercle",
+  [SubClassFeatureName.PRIMAL_STRIKE]: "Frape primitive",
+  [SubClassFeatureName.ELEMENTAL_WILD_SHAPE]: "Forme sauvage élémentaire",
+  [SubClassFeatureName.THOUSANS_FORMS]: "Mille visages",
   [SubClassFeatureName.SPEECH_OF_THE_WOODS]:
     SubClassFeatureName.SPEECH_OF_THE_WOODS,
   [SubClassFeatureName.SPIRIT_TOTEM]: SubClassFeatureName.SPIRIT_TOTEM,
@@ -397,13 +377,12 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
   [SubClassFeatureName.ROYAL_ENVOY]: SubClassFeatureName.ROYAL_ENVOY,
   [SubClassFeatureName.INSPIRING_SURGE]: SubClassFeatureName.INSPIRING_SURGE,
   [SubClassFeatureName.BULWARK]: SubClassFeatureName.BULWARK,
-  [SubClassFeatureName.COMBAT_SUPERIORITY]:
-    SubClassFeatureName.COMBAT_SUPERIORITY,
-  [SubClassFeatureName.STUDENT_OF_WAR]: SubClassFeatureName.STUDENT_OF_WAR,
-  [SubClassFeatureName.KNOW_YOUR_ENEMY]: SubClassFeatureName.KNOW_YOUR_ENEMY,
+  [SubClassFeatureName.COMBAT_SUPERIORITY]: "Supériorité de combat",
+  [SubClassFeatureName.STUDENT_OF_WAR]: "Apprenti en temps de guerre",
+  [SubClassFeatureName.KNOW_YOUR_ENEMY]: "Connaître son ennemi",
   [SubClassFeatureName.IMPROVED_COMBAT_SUPERIORITY]:
-    SubClassFeatureName.IMPROVED_COMBAT_SUPERIORITY,
-  [SubClassFeatureName.RELENTLESS]: SubClassFeatureName.RELENTLESS,
+    "Supériorité de combat améliorée",
+  [SubClassFeatureName.RELENTLESS]: "Implacable",
   [SubClassFeatureName.BORN_TO_THE_SADDLE]:
     SubClassFeatureName.BORN_TO_THE_SADDLE,
   [SubClassFeatureName.UNWAVERING_MARK]: SubClassFeatureName.UNWAVERING_MARK,
@@ -412,15 +391,12 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
   [SubClassFeatureName.FEROCIOUS_CHARGER]:
     SubClassFeatureName.FEROCIOUS_CHARGER,
   [SubClassFeatureName.VGILANT_DEFENDER]: SubClassFeatureName.VGILANT_DEFENDER,
-  [SubClassFeatureName.IMPROVED_CRITICAL]:
-    SubClassFeatureName.IMPROVED_CRITICAL,
-  [SubClassFeatureName.REMARKABLE_ATHLETE]:
-    SubClassFeatureName.REMARKABLE_ATHLETE,
+  [SubClassFeatureName.IMPROVED_CRITICAL]: "Critique amélioré",
+  [SubClassFeatureName.REMARKABLE_ATHLETE]: "Athlète remarquable",
   [SubClassFeatureName.ADDITIONAL_FIGHTING_STYLE]:
-    SubClassFeatureName.ADDITIONAL_FIGHTING_STYLE,
-  [SubClassFeatureName.SUPERIOR_CRITICAL]:
-    SubClassFeatureName.SUPERIOR_CRITICAL,
-  [SubClassFeatureName.SURVIVOR]: SubClassFeatureName.SURVIVOR,
+    "Style de combat supplémentaire",
+  [SubClassFeatureName.SUPERIOR_CRITICAL]: "Critique supérieur",
+  [SubClassFeatureName.SURVIVOR]: "Survivant",
   [SubClassFeatureName.MANIFEST_ECHO]: SubClassFeatureName.MANIFEST_ECHO,
   [SubClassFeatureName.UNLEASH_INCARNATION]:
     SubClassFeatureName.UNLEASH_INCARNATION,
@@ -429,12 +405,11 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
   [SubClassFeatureName.RECLAIM_POTENTIAL]:
     SubClassFeatureName.RECLAIM_POTENTIAL,
   [SubClassFeatureName.LEGION_OF_ONE]: SubClassFeatureName.LEGION_OF_ONE,
-  [SubClassFeatureName.WEAPON_BOND]: SubClassFeatureName.WEAPON_BOND,
-  [SubClassFeatureName.WAR_MAGIC]: SubClassFeatureName.WAR_MAGIC,
-  [SubClassFeatureName.ELDRITCH_STRIKE]: SubClassFeatureName.ELDRITCH_STRIKE,
-  [SubClassFeatureName.ARCANE_CHARGE]: SubClassFeatureName.ARCANE_CHARGE,
-  [SubClassFeatureName.IMPROVED_WAR_MAGIC]:
-    SubClassFeatureName.IMPROVED_WAR_MAGIC,
+  [SubClassFeatureName.WEAPON_BOND]: "Lien avec une arme",
+  [SubClassFeatureName.WAR_MAGIC]: "Magie de guerre",
+  [SubClassFeatureName.ELDRITCH_STRIKE]: "Frappe occulte",
+  [SubClassFeatureName.ARCANE_CHARGE]: "Charge arcanique",
+  [SubClassFeatureName.IMPROVED_WAR_MAGIC]: "Magie de guerre améliorée",
   [SubClassFeatureName.TELEKINETIC_ADEPT]:
     SubClassFeatureName.TELEKINETIC_ADEPT,
   [SubClassFeatureName.GUARDED_MIND]: SubClassFeatureName.GUARDED_MIND,
@@ -475,8 +450,7 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
   [SubClassFeatureName.DRUNKARDS_LUCK]: SubClassFeatureName.DRUNKARDS_LUCK,
   [SubClassFeatureName.INTOXICATED_FRENZY]:
     SubClassFeatureName.INTOXICATED_FRENZY,
-  [SubClassFeatureName.DISCIPLE_OF_THE_ELEMENTS]:
-    SubClassFeatureName.DISCIPLE_OF_THE_ELEMENTS,
+  [SubClassFeatureName.DISCIPLE_OF_THE_ELEMENTS]: "Disciple des éléments",
   [SubClassFeatureName.PATH_OF_THE_KENSEI]:
     SubClassFeatureName.PATH_OF_THE_KENSEI,
   [SubClassFeatureName.ONE_WITH_THE_BLADE]:
@@ -498,24 +472,22 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
     SubClassFeatureName.FLURRY_OF_HEALING_AND_HARM,
   [SubClassFeatureName.HAND_OF_ULTIMATE_MERCY]:
     SubClassFeatureName.HAND_OF_ULTIMATE_MERCY,
-  [SubClassFeatureName.OPEN_HAND_TECHNIQUE]:
-    SubClassFeatureName.OPEN_HAND_TECHNIQUE,
-  [SubClassFeatureName.WHOLENESS_OF_BODY]:
-    SubClassFeatureName.WHOLENESS_OF_BODY,
-  [SubClassFeatureName.TRANQUILITY]: SubClassFeatureName.TRANQUILITY,
-  [SubClassFeatureName.QUIVERING_PALM]: SubClassFeatureName.QUIVERING_PALM,
-  [SubClassFeatureName.SHADOW_ARTS]: SubClassFeatureName.SHADOW_ARTS,
-  [SubClassFeatureName.SHADOW_STEPS]: SubClassFeatureName.SHADOW_STEPS,
-  [SubClassFeatureName.OPPORTUNIST]: SubClassFeatureName.OPPORTUNIST,
+  [SubClassFeatureName.OPEN_HAND_TECHNIQUE]: "Technique de la main ouverte",
+  [SubClassFeatureName.WHOLENESS_OF_BODY]: "Intégrité physique",
+  [SubClassFeatureName.TRANQUILITY]: "Tranquilité",
+  [SubClassFeatureName.QUIVERING_PALM]: "Paume frémissante",
+  [SubClassFeatureName.SHADOW_ARTS]: "Arts de l'ombre",
+  [SubClassFeatureName.SHADOW_STEPS]: "Pas de l'ombre",
+  [SubClassFeatureName.OPPORTUNIST]: "Opportuniste",
   [SubClassFeatureName.RADIANT_SUN_BOLT]: SubClassFeatureName.RADIANT_SUN_BOLT,
   [SubClassFeatureName.SEARING_ARC_STRIKE]:
     SubClassFeatureName.SEARING_ARC_STRIKE,
   [SubClassFeatureName.SEARING_SUNBURST]: SubClassFeatureName.SEARING_SUNBURST,
   [SubClassFeatureName.SUN_SHIELD]: SubClassFeatureName.SUN_SHIELD,
-  [SubClassFeatureName.OATH_SPELLS]: SubClassFeatureName.OATH_SPELLS,
-  [SubClassFeatureName.AURA_OF_WARDING]: SubClassFeatureName.AURA_OF_WARDING,
-  [SubClassFeatureName.UNDYING_SENTINEL]: SubClassFeatureName.UNDYING_SENTINEL,
-  [SubClassFeatureName.ELDER_CHAMPION]: SubClassFeatureName.ELDER_CHAMPION,
+  [SubClassFeatureName.OATH_SPELLS]: "Sorts de serment",
+  [SubClassFeatureName.AURA_OF_WARDING]: "Aura de résistance",
+  [SubClassFeatureName.UNDYING_SENTINEL]: "Sentinelle immortelle",
+  [SubClassFeatureName.ELDER_CHAMPION]: "Champion antique",
   [SubClassFeatureName.AURA_OF_CONQUEST]: SubClassFeatureName.AURA_OF_CONQUEST,
   [SubClassFeatureName.SCORNFUL_REBUKE]: SubClassFeatureName.SCORNFUL_REBUKE,
   [SubClassFeatureName.INVINCIBLE_CONQUEROR]:
@@ -524,9 +496,9 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
     SubClassFeatureName.DIVINE_ALLEGIANCE,
   [SubClassFeatureName.UNYIELDING_SAINT]: SubClassFeatureName.UNYIELDING_SAINT,
   [SubClassFeatureName.EXALTED_CHAMPION]: SubClassFeatureName.EXALTED_CHAMPION,
-  [SubClassFeatureName.AURA_OF_DEVOTION]: SubClassFeatureName.AURA_OF_DEVOTION,
-  [SubClassFeatureName.PURITY_OF_SPIRIT]: SubClassFeatureName.PURITY_OF_SPIRIT,
-  [SubClassFeatureName.HOLY_NIMBUS]: SubClassFeatureName.HOLY_NIMBUS,
+  [SubClassFeatureName.AURA_OF_DEVOTION]: "Aura de dévotion",
+  [SubClassFeatureName.PURITY_OF_SPIRIT]: "Pureté de l'esprit",
+  [SubClassFeatureName.HOLY_NIMBUS]: "Halo sacré",
   [SubClassFeatureName.AURA_OF_ALACRITY]: SubClassFeatureName.AURA_OF_ALACRITY,
   [SubClassFeatureName.GLORIOUS_DEFENSE]: SubClassFeatureName.GLORIOUS_DEFENSE,
   [SubClassFeatureName.LIVING_LEGEND]: SubClassFeatureName.LIVING_LEGEND,
@@ -536,11 +508,9 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
     SubClassFeatureName.PROTECTIVE_SPIRIT,
   [SubClassFeatureName.EMISSARY_OF_REDEMPTION]:
     SubClassFeatureName.EMISSARY_OF_REDEMPTION,
-  [SubClassFeatureName.RELENTLESS_AVENGER]:
-    SubClassFeatureName.RELENTLESS_AVENGER,
-  [SubClassFeatureName.SOUL_OF_VENGEANCE]:
-    SubClassFeatureName.SOUL_OF_VENGEANCE,
-  [SubClassFeatureName.AVENGING_ANGEL]: SubClassFeatureName.AVENGING_ANGEL,
+  [SubClassFeatureName.RELENTLESS_AVENGER]: "Infatiguable vengeur",
+  [SubClassFeatureName.SOUL_OF_VENGEANCE]: "Âme vengeresse",
+  [SubClassFeatureName.AVENGING_ANGEL]: "Ange de la vengeance",
   [SubClassFeatureName.AURA_OF_THE_SENTINEL]:
     SubClassFeatureName.AURA_OF_THE_SENTINEL,
   [SubClassFeatureName.VIGILANT_REBUKE]: SubClassFeatureName.VIGILANT_REBUKE,
@@ -549,12 +519,10 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
   [SubClassFeatureName.SUPERNATURAL_RESISTANCE]:
     SubClassFeatureName.SUPERNATURAL_RESISTANCE,
   [SubClassFeatureName.DREAD_LORD]: SubClassFeatureName.DREAD_LORD,
-  [SubClassFeatureName.RANGERS_COMPANION]:
-    SubClassFeatureName.RANGERS_COMPANION,
-  [SubClassFeatureName.EXCEPTIONAL_TRAINING]:
-    SubClassFeatureName.EXCEPTIONAL_TRAINING,
-  [SubClassFeatureName.BESTIAL_FURY]: SubClassFeatureName.BESTIAL_FURY,
-  [SubClassFeatureName.SHARE_SPELLS]: SubClassFeatureName.SHARE_SPELLS,
+  [SubClassFeatureName.RANGERS_COMPANION]: "Companion du rôdeur",
+  [SubClassFeatureName.EXCEPTIONAL_TRAINING]: "Entraînement exceptionnel",
+  [SubClassFeatureName.BESTIAL_FURY]: "Fureur bestiale",
+  [SubClassFeatureName.SHARE_SPELLS]: "Partage de sorts",
   [SubClassFeatureName.DREADFUL_STRIKES]: SubClassFeatureName.DREADFUL_STRIKES,
   [SubClassFeatureName.FEY_WANDERER_MAGIC]:
     SubClassFeatureName.FEY_WANDERER_MAGIC,
@@ -578,12 +546,11 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
   [SubClassFeatureName.ETHEREAL_STEP]: SubClassFeatureName.ETHEREAL_STEP,
   [SubClassFeatureName.DISTANT_STRIKE]: SubClassFeatureName.DISTANT_STRIKE,
   [SubClassFeatureName.SPECTRAL_DEFENSE]: SubClassFeatureName.SPECTRAL_DEFENSE,
-  [SubClassFeatureName.HUNTERS_PREY]: SubClassFeatureName.HUNTERS_PREY,
-  [SubClassFeatureName.DEFENSIVE_TACTICS]:
-    SubClassFeatureName.DEFENSIVE_TACTICS,
-  [SubClassFeatureName.MULTIATTACK]: SubClassFeatureName.MULTIATTACK,
+  [SubClassFeatureName.HUNTERS_PREY]: "La proie du chasseur",
+  [SubClassFeatureName.DEFENSIVE_TACTICS]: "Tactiques défensives",
+  [SubClassFeatureName.MULTIATTACK]: "Attaques multiples",
   [SubClassFeatureName.SUPERIOR_HUNTERS_DEFENSE]:
-    SubClassFeatureName.SUPERIOR_HUNTERS_DEFENSE,
+    "Défense de chasseur supérieure",
   [SubClassFeatureName.MONSTER_SLAYER_MAGIC]:
     SubClassFeatureName.MONSTER_SLAYER_MAGIC,
   [SubClassFeatureName.HUNTERS_SENSE]: SubClassFeatureName.HUNTERS_SENSE,
@@ -606,17 +573,14 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
     SubClassFeatureName.BOND_OF_FANG_AND_SCALE,
   [SubClassFeatureName.DRAKES_BREATH]: SubClassFeatureName.DRAKES_BREATH,
   [SubClassFeatureName.PERFECTED_BOND]: SubClassFeatureName.PERFECTED_BOND,
-  [SubClassFeatureName.MAGE_HAND_LEGERDEMAIN]:
-    SubClassFeatureName.MAGE_HAND_LEGERDEMAIN,
-  [SubClassFeatureName.MAGICAL_AMBUSH]: SubClassFeatureName.MAGICAL_AMBUSH,
-  [SubClassFeatureName.VERSATILE_TRICKSTER]:
-    SubClassFeatureName.VERSATILE_TRICKSTER,
-  [SubClassFeatureName.SPELL_THIEF]: SubClassFeatureName.SPELL_THIEF,
-  [SubClassFeatureName.ASSASSINATE]: SubClassFeatureName.ASSASSINATE,
-  [SubClassFeatureName.INFILTRATION_EXPERTISE]:
-    SubClassFeatureName.INFILTRATION_EXPERTISE,
-  [SubClassFeatureName.IMPOSTER]: SubClassFeatureName.IMPOSTER,
-  [SubClassFeatureName.DEATH_STRIKE]: SubClassFeatureName.DEATH_STRIKE,
+  [SubClassFeatureName.MAGE_HAND_LEGERDEMAIN]: "Escamotage Main de mage",
+  [SubClassFeatureName.MAGICAL_AMBUSH]: "Ambuscade magique",
+  [SubClassFeatureName.VERSATILE_TRICKSTER]: "Arnaqueur polyvalent",
+  [SubClassFeatureName.SPELL_THIEF]: "Voleur de sort",
+  [SubClassFeatureName.ASSASSINATE]: "Assassinat",
+  [SubClassFeatureName.INFILTRATION_EXPERTISE]: "Expert en infiltration",
+  [SubClassFeatureName.IMPOSTER]: "Imposteur",
+  [SubClassFeatureName.DEATH_STRIKE]: "Frappe mortelle",
   [SubClassFeatureName.EAR_FOR_DECEIT]: SubClassFeatureName.EAR_FOR_DECEIT,
   [SubClassFeatureName.EYE_FOR_DETAIL]: SubClassFeatureName.EYE_FOR_DETAIL,
   [SubClassFeatureName.INSIGHTFUL_FIGHTING]:
@@ -654,12 +618,11 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
   [SubClassFeatureName.PANACHE]: SubClassFeatureName.PANACHE,
   [SubClassFeatureName.ELEGANT_MANEUVER]: SubClassFeatureName.ELEGANT_MANEUVER,
   [SubClassFeatureName.MASTER_DUELIST]: SubClassFeatureName.MASTER_DUELIST,
-  [SubClassFeatureName.FAST_HANDS]: SubClassFeatureName.FAST_HANDS,
-  [SubClassFeatureName.SECOND_STORY_WORK]:
-    SubClassFeatureName.SECOND_STORY_WORK,
-  [SubClassFeatureName.SUPREME_SNEAK]: SubClassFeatureName.SUPREME_SNEAK,
-  [SubClassFeatureName.USE_MAGIC_DEVICE]: SubClassFeatureName.USE_MAGIC_DEVICE,
-  [SubClassFeatureName.THIEVES_REFLEXES]: SubClassFeatureName.THIEVES_REFLEXES,
+  [SubClassFeatureName.FAST_HANDS]: "Mains lestes",
+  [SubClassFeatureName.SECOND_STORY_WORK]: "Monte-en-l'air",
+  [SubClassFeatureName.SUPREME_SNEAK]: "Furtivité suprême",
+  [SubClassFeatureName.USE_MAGIC_DEVICE]: "Utilisation d'objets magiques",
+  [SubClassFeatureName.THIEVES_REFLEXES]: "Réflexes de voleur",
   [SubClassFeatureName.PSIONIC_SPELLS]: SubClassFeatureName.PSIONIC_SPELLS,
   [SubClassFeatureName.TELEPATIC_SPEECH]: SubClassFeatureName.TELEPATIC_SPEECH,
   [SubClassFeatureName.PSIONIC_SORCERY]: SubClassFeatureName.PSIONIC_SORCERY,
@@ -674,13 +637,11 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
   [SubClassFeatureName.TRANCE_OF_ORDER]: SubClassFeatureName.TRANCE_OF_ORDER,
   [SubClassFeatureName.CLOCKWORK_CAVALCADE]:
     SubClassFeatureName.CLOCKWORK_CAVALCADE,
-  [SubClassFeatureName.DRAGON_ANCESTOR]: SubClassFeatureName.DRAGON_ANCESTOR,
-  [SubClassFeatureName.DRACONIC_RESILIENCE]:
-    SubClassFeatureName.DRACONIC_RESILIENCE,
-  [SubClassFeatureName.ELEMENTAL_AFFINITY]:
-    SubClassFeatureName.ELEMENTAL_AFFINITY,
-  [SubClassFeatureName.DRAGON_WINGS]: SubClassFeatureName.DRAGON_WINGS,
-  [SubClassFeatureName.DRACONIC_RESENCE]: SubClassFeatureName.DRACONIC_RESENCE,
+  [SubClassFeatureName.DRAGON_ANCESTOR]: "Ancêtre dragon",
+  [SubClassFeatureName.DRACONIC_RESILIENCE]: "Résistance draconique",
+  [SubClassFeatureName.ELEMENTAL_AFFINITY]: "Affinité élémentaire",
+  [SubClassFeatureName.DRAGON_WINGS]: "Ailes de dragon",
+  [SubClassFeatureName.DRACONIC_PRESENCE]: "Présence draconique",
   [SubClassFeatureName.DIVINE_MAGIC]: SubClassFeatureName.DIVINE_MAGIC,
   [SubClassFeatureName.FAVORED_BY_THE_GODS]:
     SubClassFeatureName.FAVORED_BY_THE_GODS,
@@ -712,19 +673,16 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
   [SubClassFeatureName.STORM_GUIDE]: SubClassFeatureName.STORM_GUIDE,
   [SubClassFeatureName.STRORMS_FURY]: SubClassFeatureName.STRORMS_FURY,
   [SubClassFeatureName.WIND_SOUL]: SubClassFeatureName.WIND_SOUL,
-  [SubClassFeatureName.WILD_MAGIC_SURGE]: SubClassFeatureName.WILD_MAGIC_SURGE,
-  [SubClassFeatureName.TIDES_OF_CHAOS]: SubClassFeatureName.TIDES_OF_CHAOS,
-  [SubClassFeatureName.BEND_LUCK]: SubClassFeatureName.BEND_LUCK,
-  [SubClassFeatureName.CONTROLLED_CHAOS]: SubClassFeatureName.CONTROLLED_CHAOS,
-  [SubClassFeatureName.SPELL_BOMBARDMENT]:
-    SubClassFeatureName.SPELL_BOMBARDMENT,
-  [SubClassFeatureName.EXPANDED_SPELL_LIST]:
-    SubClassFeatureName.EXPANDED_SPELL_LIST,
-  [SubClassFeatureName.FEY_PRESENCE]: SubClassFeatureName.FEY_PRESENCE,
-  [SubClassFeatureName.MISTY_ESCAPE]: SubClassFeatureName.MISTY_ESCAPE,
-  [SubClassFeatureName.BEGUILING_DEFENSES]:
-    SubClassFeatureName.BEGUILING_DEFENSES,
-  [SubClassFeatureName.DARK_DELIRIUM]: SubClassFeatureName.DARK_DELIRIUM,
+  [SubClassFeatureName.WILD_MAGIC_SURGE]: "Pic de magie sauvage",
+  [SubClassFeatureName.TIDES_OF_CHAOS]: "Marée du chaos",
+  [SubClassFeatureName.BEND_LUCK]: "Forcer la chance",
+  [SubClassFeatureName.CONTROLLED_CHAOS]: "Chaos controlé",
+  [SubClassFeatureName.SPELL_BOMBARDMENT]: "Bombardement magique",
+  [SubClassFeatureName.EXPANDED_SPELL_LIST]: "Liste de sorts étendue",
+  [SubClassFeatureName.FEY_PRESENCE]: "Présence féerique",
+  [SubClassFeatureName.MISTY_ESCAPE]: "Échapatoire brumeuse",
+  [SubClassFeatureName.BEGUILING_DEFENSES]: "Charmante défense",
+  [SubClassFeatureName.DARK_DELIRIUM]: "Sombre délire",
   [SubClassFeatureName.HEALING_LIGHT]: SubClassFeatureName.HEALING_LIGHT,
   [SubClassFeatureName.RADIANT_SOUL]: SubClassFeatureName.RADIANT_SOUL,
   [SubClassFeatureName.CELESTIAL_RESISTANCE]:
@@ -740,22 +698,18 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
     SubClassFeatureName.GRASPING_TENTACLES,
   [SubClassFeatureName.FATHOMLESS_PLUNGE]:
     SubClassFeatureName.FATHOMLESS_PLUNGE,
-  [SubClassFeatureName.DARK_ONES_BLESSING]:
-    SubClassFeatureName.DARK_ONES_BLESSING,
-  [SubClassFeatureName.DARK_ONES_OWN_LUCK]:
-    SubClassFeatureName.DARK_ONES_OWN_LUCK,
-  [SubClassFeatureName.FIENDISH_RESILIENCE]:
-    SubClassFeatureName.FIENDISH_RESILIENCE,
-  [SubClassFeatureName.HURL_THROUGH_HELL]:
-    SubClassFeatureName.HURL_THROUGH_HELL,
+  [SubClassFeatureName.DARK_ONES_BLESSING]: "Bénédiction du ténébreux",
+  [SubClassFeatureName.DARK_ONES_OWN_LUCK]: "Chance du ténébreux",
+  [SubClassFeatureName.FIENDISH_RESILIENCE]: "Résistance fiélonne",
+  [SubClassFeatureName.HURL_THROUGH_HELL]: "Traversée des enfers",
   [SubClassFeatureName.GENIES_VESSEL]: SubClassFeatureName.GENIES_VESSEL,
   [SubClassFeatureName.ELEMENTAL_GIFT]: SubClassFeatureName.ELEMENTAL_GIFT,
   [SubClassFeatureName.SANCTUARY_VESSEL]: SubClassFeatureName.SANCTUARY_VESSEL,
   [SubClassFeatureName.LIMITED_WISH]: SubClassFeatureName.LIMITED_WISH,
-  [SubClassFeatureName.AWAKENED_MIND]: SubClassFeatureName.AWAKENED_MIND,
-  [SubClassFeatureName.ENTROPIC_WARD]: SubClassFeatureName.ENTROPIC_WARD,
-  [SubClassFeatureName.THROUGHT_SHIELD]: SubClassFeatureName.THROUGHT_SHIELD,
-  [SubClassFeatureName.CREATE_THRALL]: SubClassFeatureName.CREATE_THRALL,
+  [SubClassFeatureName.AWAKENED_MIND]: "Esprit éveillé",
+  [SubClassFeatureName.ENTROPIC_WARD]: "Projection entropique",
+  [SubClassFeatureName.THOUGHT_SHIELD]: "Bouclier mental",
+  [SubClassFeatureName.CREATE_THRALL]: "Asservissement",
   [SubClassFeatureName.HEXBLADES_CURSE]: SubClassFeatureName.HEXBLADES_CURSE,
   [SubClassFeatureName.HEX_WARRIOR]: SubClassFeatureName.HEX_WARRIOR,
   [SubClassFeatureName.ACCURSED_SPECTER]: SubClassFeatureName.ACCURSED_SPECTER,
@@ -771,13 +725,11 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
   [SubClassFeatureName.UNDYING_NATURE]: SubClassFeatureName.UNDYING_NATURE,
   [SubClassFeatureName.INDESTRUCTIBLE_LIFE]:
     SubClassFeatureName.INDESTRUCTIBLE_LIFE,
-  [SubClassFeatureName.ABJURATION_SAVANT]:
-    SubClassFeatureName.ABJURATION_SAVANT,
-  [SubClassFeatureName.ARCANE_WARD]: SubClassFeatureName.ARCANE_WARD,
-  [SubClassFeatureName.PROJECTED_WARD]: SubClassFeatureName.PROJECTED_WARD,
-  [SubClassFeatureName.IMPROVED_ABJURATION]:
-    SubClassFeatureName.IMPROVED_ABJURATION,
-  [SubClassFeatureName.SPELL_RESISTANCE]: SubClassFeatureName.SPELL_RESISTANCE,
+  [SubClassFeatureName.ABJURATION_SAVANT]: "Abjurateur érudit",
+  [SubClassFeatureName.ARCANE_WARD]: "Potection magique",
+  [SubClassFeatureName.PROJECTED_WARD]: "Tansmission de protection",
+  [SubClassFeatureName.IMPROVED_ABJURATION]: "Abjuration améliorée",
+  [SubClassFeatureName.SPELL_RESISTANCE]: "Résistance aux sorts",
   [SubClassFeatureName.TRAINING_IN_WAR_AND_SONG]:
     SubClassFeatureName.TRAINING_IN_WAR_AND_SONG,
   [SubClassFeatureName.BLADESONG]: SubClassFeatureName.BLADESONG,
@@ -790,54 +742,41 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
   [SubClassFeatureName.ARCANE_ABEYANCE]: SubClassFeatureName.ARCANE_ABEYANCE,
   [SubClassFeatureName.CONVERGENT_FUTURE]:
     SubClassFeatureName.CONVERGENT_FUTURE,
-  [SubClassFeatureName.CONJURATION_SAVANT]:
-    SubClassFeatureName.CONJURATION_SAVANT,
-  [SubClassFeatureName.MINOR_CONJURATION]:
-    SubClassFeatureName.MINOR_CONJURATION,
-  [SubClassFeatureName.BENING_TRANSPORTATION]:
-    SubClassFeatureName.BENING_TRANSPORTATION,
-  [SubClassFeatureName.FOCUSED_CONJURATION]:
-    SubClassFeatureName.FOCUSED_CONJURATION,
-  [SubClassFeatureName.DURABLE_SUMMONS]: SubClassFeatureName.DURABLE_SUMMONS,
-  [SubClassFeatureName.DIVINATION_SAVANT]:
-    SubClassFeatureName.DIVINATION_SAVANT,
-  [SubClassFeatureName.PORTENT]: SubClassFeatureName.PORTENT,
-  [SubClassFeatureName.EXPERT_DIVINATION]:
-    SubClassFeatureName.EXPERT_DIVINATION,
-  [SubClassFeatureName.THE_THIRD_EYE]: SubClassFeatureName.THE_THIRD_EYE,
-  [SubClassFeatureName.GREATER_PORTENT]: SubClassFeatureName.GREATER_PORTENT,
-  [SubClassFeatureName.ENCHANTMENT_SAVANT]:
-    SubClassFeatureName.ENCHANTMENT_SAVANT,
-  [SubClassFeatureName.HYPNOTIC_GAZE]: SubClassFeatureName.HYPNOTIC_GAZE,
-  [SubClassFeatureName.INSTINCTIVE_CHARM]:
-    SubClassFeatureName.INSTINCTIVE_CHARM,
-  [SubClassFeatureName.SPLIT_ENCHANTMENT]:
-    SubClassFeatureName.SPLIT_ENCHANTMENT,
-  [SubClassFeatureName.ALTER_MEMORIES]: SubClassFeatureName.ALTER_MEMORIES,
-  [SubClassFeatureName.EVOCATION_SAVANT]: SubClassFeatureName.EVOCATION_SAVANT,
-  [SubClassFeatureName.SCULPT_SPELLS]: SubClassFeatureName.SCULPT_SPELLS,
-  [SubClassFeatureName.POTENT_CANTRIP]: SubClassFeatureName.POTENT_CANTRIP,
-  [SubClassFeatureName.EMPOWERED_EVOCATION]:
-    SubClassFeatureName.EMPOWERED_EVOCATION,
-  [SubClassFeatureName.OVERCHANNEL]: SubClassFeatureName.OVERCHANNEL,
+  [SubClassFeatureName.CONJURATION_SAVANT]: "Incocateur érudit",
+  [SubClassFeatureName.MINOR_CONJURATION]: "Invocation mineure",
+  [SubClassFeatureName.BENING_TRANSPORTATION]: "Transportation bénigne",
+  [SubClassFeatureName.FOCUSED_CONJURATION]: "Invocateur concentré",
+  [SubClassFeatureName.DURABLE_SUMMONS]: "Invocations durables",
+  [SubClassFeatureName.DIVINATION_SAVANT]: "Devin érudit",
+  [SubClassFeatureName.PORTENT]: "Présage",
+  [SubClassFeatureName.EXPERT_DIVINATION]: "Devin expert",
+  [SubClassFeatureName.THE_THIRD_EYE]: "Troisième oeuil",
+  [SubClassFeatureName.GREATER_PORTENT]: "Présage supérieur",
+  [SubClassFeatureName.ENCHANTMENT_SAVANT]: "Enchanteur érudit",
+  [SubClassFeatureName.HYPNOTIC_GAZE]: "Regard hypnotique",
+  [SubClassFeatureName.INSTINCTIVE_CHARM]: "Charme instinctif",
+  [SubClassFeatureName.SPLIT_ENCHANTMENT]: "Partage d'enchantement",
+  [SubClassFeatureName.ALTER_MEMORIES]: "Modification des souvenirs",
+  [SubClassFeatureName.EVOCATION_SAVANT]: "Évocatuer érudit",
+  [SubClassFeatureName.SCULPT_SPELLS]: "Façonneur de sorts",
+  [SubClassFeatureName.POTENT_CANTRIP]: "Tour de magie puissant",
+  [SubClassFeatureName.EMPOWERED_EVOCATION]: "Évocation améliorée",
+  [SubClassFeatureName.OVERCHANNEL]: "Surcharge magique",
   [SubClassFeatureName.ADJUST_DENSITY]: SubClassFeatureName.ADJUST_DENSITY,
   [SubClassFeatureName.GRAVITY_WELL]: SubClassFeatureName.GRAVITY_WELL,
   [SubClassFeatureName.VIOLENT_ATTRACTION]:
     SubClassFeatureName.VIOLENT_ATTRACTION,
   [SubClassFeatureName.EVENT_HORIZON]: SubClassFeatureName.EVENT_HORIZON,
-  [SubClassFeatureName.ILLUSION_SAVANT]: SubClassFeatureName.ILLUSION_SAVANT,
-  [SubClassFeatureName.IMPROVED_MINOR_ILLUSION]:
-    SubClassFeatureName.IMPROVED_MINOR_ILLUSION,
-  [SubClassFeatureName.MALLEABLE_ILLUSIONS]:
-    SubClassFeatureName.MALLEABLE_ILLUSIONS,
-  [SubClassFeatureName.ILLUSORY_SELF]: SubClassFeatureName.ILLUSORY_SELF,
-  [SubClassFeatureName.ILLUSORY_REALITY]: SubClassFeatureName.ILLUSORY_REALITY,
-  [SubClassFeatureName.NECROMANCY_SAVANT]:
-    SubClassFeatureName.NECROMANCY_SAVANT,
-  [SubClassFeatureName.GRIM_HARVEST]: SubClassFeatureName.GRIM_HARVEST,
-  [SubClassFeatureName.UNDEAD_THRALLS]: SubClassFeatureName.UNDEAD_THRALLS,
-  [SubClassFeatureName.INURED_TO_UNDEAD]: SubClassFeatureName.INURED_TO_UNDEAD,
-  [SubClassFeatureName.COMMAND_UNDEAD]: SubClassFeatureName.COMMAND_UNDEAD,
+  [SubClassFeatureName.ILLUSION_SAVANT]: "Illlusionniste érudit",
+  [SubClassFeatureName.IMPROVED_MINOR_ILLUSION]: "Illusion mineure améliorée",
+  [SubClassFeatureName.MALLEABLE_ILLUSIONS]: "Illusions malléables",
+  [SubClassFeatureName.ILLUSORY_SELF]: "Double illusoire",
+  [SubClassFeatureName.ILLUSORY_REALITY]: "Réalité illusoire",
+  [SubClassFeatureName.NECROMANCY_SAVANT]: "Nécromancien érudit",
+  [SubClassFeatureName.GRIM_HARVEST]: "Sinistre moisson",
+  [SubClassFeatureName.UNDEAD_THRALLS]: "Serviteur morts-vivants",
+  [SubClassFeatureName.INURED_TO_UNDEAD]: "Habitué à la mort",
+  [SubClassFeatureName.COMMAND_UNDEAD]: "Contrôle des morts-vivants",
   [SubClassFeatureName.WIZARDLY_QUILL]: SubClassFeatureName.WIZARDLY_QUILL,
   [SubClassFeatureName.AWAKENED_SPELLBOOK]:
     SubClassFeatureName.AWAKENED_SPELLBOOK,
@@ -845,14 +784,11 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
   [SubClassFeatureName.MASTER_SCIVINER]: SubClassFeatureName.MASTER_SCIVINER,
   [SubClassFeatureName.ONE_WITH_THE_WORLD]:
     SubClassFeatureName.ONE_WITH_THE_WORLD,
-  [SubClassFeatureName.TRANSMUTATION_SAVANT]:
-    SubClassFeatureName.TRANSMUTATION_SAVANT,
-  [SubClassFeatureName.MINOR_ALCHEMY]: SubClassFeatureName.MINOR_ALCHEMY,
-  [SubClassFeatureName.TRANSMUTERS_STONE]:
-    SubClassFeatureName.TRANSMUTERS_STONE,
-  [SubClassFeatureName.SHAPECHANGER]: SubClassFeatureName.SHAPECHANGER,
-  [SubClassFeatureName.MASTER_TRANSMUTER]:
-    SubClassFeatureName.MASTER_TRANSMUTER,
+  [SubClassFeatureName.TRANSMUTATION_SAVANT]: "Transmuteur érudit",
+  [SubClassFeatureName.MINOR_ALCHEMY]: "Alchimie mineure",
+  [SubClassFeatureName.TRANSMUTERS_STONE]: "Pierre du transmuteur",
+  [SubClassFeatureName.SHAPECHANGER]: "Métamorphe",
+  [SubClassFeatureName.MASTER_TRANSMUTER]: "Maître transmuteur",
   [SubClassFeatureName.ARCANE_DEFLECTION]:
     SubClassFeatureName.ARCANE_DEFLECTION,
   [SubClassFeatureName.TACTICAL_WIT]: SubClassFeatureName.TACTICAL_WIT,

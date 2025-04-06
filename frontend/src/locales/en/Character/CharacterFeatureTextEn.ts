@@ -685,7 +685,8 @@ export const CharacterFeatureTextEn: CharacterFeatureText = {
   [SubClassFeatureName.ELEMENTAL_AFFINITY]:
     SubClassFeatureName.ELEMENTAL_AFFINITY,
   [SubClassFeatureName.DRAGON_WINGS]: SubClassFeatureName.DRAGON_WINGS,
-  [SubClassFeatureName.DRACONIC_RESENCE]: SubClassFeatureName.DRACONIC_RESENCE,
+  [SubClassFeatureName.DRACONIC_PRESENCE]:
+    SubClassFeatureName.DRACONIC_PRESENCE,
   [SubClassFeatureName.DIVINE_MAGIC]: SubClassFeatureName.DIVINE_MAGIC,
   [SubClassFeatureName.FAVORED_BY_THE_GODS]:
     SubClassFeatureName.FAVORED_BY_THE_GODS,
@@ -759,7 +760,7 @@ export const CharacterFeatureTextEn: CharacterFeatureText = {
   [SubClassFeatureName.LIMITED_WISH]: SubClassFeatureName.LIMITED_WISH,
   [SubClassFeatureName.AWAKENED_MIND]: SubClassFeatureName.AWAKENED_MIND,
   [SubClassFeatureName.ENTROPIC_WARD]: SubClassFeatureName.ENTROPIC_WARD,
-  [SubClassFeatureName.THROUGHT_SHIELD]: SubClassFeatureName.THROUGHT_SHIELD,
+  [SubClassFeatureName.THOUGHT_SHIELD]: SubClassFeatureName.THOUGHT_SHIELD,
   [SubClassFeatureName.CREATE_THRALL]: SubClassFeatureName.CREATE_THRALL,
   [SubClassFeatureName.HEXBLADES_CURSE]: SubClassFeatureName.HEXBLADES_CURSE,
   [SubClassFeatureName.HEX_WARRIOR]: SubClassFeatureName.HEX_WARRIOR,

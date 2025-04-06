@@ -46,7 +46,7 @@ export const BuilderClassNameTextFr: BuilderClassNameText = {
     title: "Retirer la classe",
     message: [
       "Êtes-vous sûr de vouloir supprimer tous vos niveaux dans cette classe?",
-      "Vos points de vie seront réduits du montant fixe et les choix d'habiletés de classe que vous avez faits pour les niveaux supérieurs seront perdus.",
+      "Vos points de vie seront réduits du montant fixe et les choix d'abilités de classe que vous avez faits pour les niveaux supérieurs seront perdus.",
       "Votre total d'XP sera diminué pour correspondre à votre nouveau niveau.",
     ],
   },
@@ -72,7 +72,7 @@ export const BuilderClassNameTextFr: BuilderClassNameText = {
         },
         {
           content: [
-            "Votre personnage reçoit un certain nombre d’avantages de la classe choisie. Ces fonctionnalités sont des capacités (comme lancer des sorts) qui distinguent votre personnage des membres d’autres classes. Vous gagnez également un certain nombre de compétences: armes, habiletés, jet de sauvegarde, et parfois des outils. Vos compétences définissent beaucoup de choses que votre personnage peut faire particulièrement bien, de l’utilisation de certaines armes à la déclaration d’un mensonge convaincant.",
+            "Votre personnage reçoit un certain nombre d’avantages de la classe choisie. Ces fonctionnalités sont des capacités (comme lancer des sorts) qui distinguent votre personnage des membres d’autres classes. Vous gagnez également un certain nombre de compétences: armes, aptitudes, jet de sauvegarde, et parfois des outils. Vos compétences définissent beaucoup de choses que votre personnage peut faire particulièrement bien, de l’utilisation de certaines armes à la déclaration d’un mensonge convaincant.",
           ],
         },
       ],

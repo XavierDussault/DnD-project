@@ -1370,7 +1370,7 @@ export const HEAT_METAL: Spell = {
       {
         content: [
           "Choisissez un objet en métal manufacturé, comme une arme en métal ou une armure en métal lourd ou moyen, que vous pouvez voir à portée. Vous faites briller l'objet d'un rouge ardent. Toute créature en contact physique avec l'objet subit 2d8 dégâts de feu lorsque vous lancez le sort. Jusqu'à la fin du sort, vous pouvez utiliser une action bonus à chacun de vos tours suivants pour provoquer à nouveau ces dégâts.",
-          "Si une créature tient ou porte l'objet et subit des dégâts de celui-ci, elle doit réussir un jet de sauvegarde de Constitution ou laisser tomber l'objet si elle le peut. Si elle ne laisse pas tomber l'objet, elle a un désavantage aux jets d'attaque et aux tests d'habileté jusqu'au début de votre prochain tour.",
+          "Si une créature tient ou porte l'objet et subit des dégâts de celui-ci, elle doit réussir un jet de sauvegarde de Constitution ou laisser tomber l'objet si elle le peut. Si elle ne laisse pas tomber l'objet, elle a un désavantage aux jets d'attaque et aux tests d'aptitude jusqu'au début de votre prochain tour.",
           "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 3 ou supérieur, les dégâts augmentent de 1d8 pour chaque niveau d'emplacement au-dessus du niveau 2.",
         ],
       },
