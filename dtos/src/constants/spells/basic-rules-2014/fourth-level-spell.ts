@@ -1339,7 +1339,7 @@ export const LEOMUNDS_SECRET_CHEST: Spell = {
         content: [
           "Vous cachez un coffre et tout son contenu sur le plan éthéré. Vous devez toucher le coffre et la réplique miniature qui sert de composant matériel pour le sort. Le coffre peut contenir jusqu'à 12 pieds cubes de matière non vivante (3 pieds sur 2 pieds sur 2 pieds).",
           "Tant que le coffre reste sur le plan éthéré, vous pouvez utiliser une action et toucher la réplique pour rappeler le coffre. Il apparaît dans un espace inoccupé au sol à moins de 5 pieds de vous. Vous pouvez renvoyer le coffre sur le plan éthéré en utilisant une action et en touchant à la fois le coffre et la réplique.",
-          "Après 60 jours, il y a 5 pour cent de chances cumulatives par jour que l'effet du sort prenne fin. Cet effet prend fin si vous lancez à nouveau ce sort, si la réplique plus petite du coffre est détruite ou si vous choisissez de mettre fin au sort par une action. Si le sort prend fin et que le plus grand coffre se trouve sur le plan éthéré, il est irrémédiablement perdu.",
+          "Après 60 jours, il y a 5 pour cent de chances cumulatives par jour que l'effet du sort prenne fin. Cet effet prend fin si vous lancez à nouveau ce sort, si la réplique plus petite du coffre est détruite ou si vous choisissez de mettre fin au sort comme action. Si le sort prend fin et que le plus grand coffre se trouve sur le plan éthéré, il est irrémédiablement perdu.",
         ],
       },
     ],
@@ -1442,7 +1442,7 @@ export const MORDENKAINENS_FAITHFUL_HOUND: Spell = {
     paragraphs: [
       {
         content: [
-          "Vous invoquez un chien de garde fantôme dans un espace inoccupé que vous pouvez voir à portée, où il reste pendant toute la durée, jusqu'à ce que vous le renvoyiez par une action, ou jusqu'à ce que vous vous éloigniez de plus de 100 pieds de lui.",
+          "Vous invoquez un chien de garde fantôme dans un espace inoccupé que vous pouvez voir à portée, où il reste pendant toute la durée, jusqu'à ce que vous le renvoyiez comme action, ou jusqu'à ce que vous vous éloigniez de plus de 100 pieds de lui.",
           "Le chien est invisible pour toutes les créatures sauf vous et ne peut pas être blessé. Lorsqu'une créature de petite taille ou plus s'approche à moins de 30 pieds de lui sans avoir d'abord prononcé le mot de passe que vous avez spécifié lorsque vous avez lancé ce sort, le chien commence à aboyer bruyamment. Le chien voit les créatures invisibles et peut voir dans le plan éthéré. Il ignore les illusions.",
           "Au début de chacun de vos tours, le chien tente de mordre une créature à 5 pieds de lui ou moins qui vous est hostile. Le bonus d'attaque du chien est égal à votre modificateur de capacité d'incantation + votre bonus de maîtrise. Sur un coup, il inflige 4d8 dégâts perforants.",
         ],

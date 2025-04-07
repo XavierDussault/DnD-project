@@ -421,7 +421,7 @@ export const LIGHT: Spell = {
     paragraphs: [
       {
         content: [
-          "Vous touchez un objet qui ne dépasse pas 10 pieds dans aucune dimension. Jusqu'à la fin du sort, l'objet émet une lumière vive dans un rayon de 20 pieds et une lumière tamisée sur 20 pieds supplémentaires. La lumière peut être colorée comme vous le souhaitez. Recouvrir complètement l'objet avec quelque chose d'opaque bloque la lumière. Le sort se termine si vous le relancez ou l'annulez par une action.",
+          "Vous touchez un objet qui ne dépasse pas 10 pieds dans aucune dimension. Jusqu'à la fin du sort, l'objet émet une lumière vive dans un rayon de 20 pieds et une lumière tamisée sur 20 pieds supplémentaires. La lumière peut être colorée comme vous le souhaitez. Recouvrir complètement l'objet avec quelque chose d'opaque bloque la lumière. Le sort se termine si vous le relancez ou l'annulez comme action.",
           "Si vous ciblez un objet tenu ou porté par une créature hostile, cette créature doit réussir un jet de sauvegarde de Dextérité pour éviter le sort.",
         ],
       },
@@ -465,7 +465,7 @@ export const MAGE_HAND: Spell = {
     paragraphs: [
       {
         content: [
-          "Une main spectrale flottante apparaît à un point que vous choisissez dans la portée. La main dure pendant toute la durée du sort ou jusqu'à ce que vous la rejetiez par une action. La main disparaît si elle se trouve à plus de 30 pieds de vous ou si vous lancez à nouveau ce sort.",
+          "Une main spectrale flottante apparaît à un point que vous choisissez dans la portée. La main dure pendant toute la durée du sort ou jusqu'à ce que vous la rejetiez comme action. La main disparaît si elle se trouve à plus de 30 pieds de vous ou si vous lancez à nouveau ce sort.",
           "Vous pouvez utiliser votre action pour contrôler la main. Vous pouvez utiliser la main pour manipuler un objet, ouvrir une porte ou un conteneur déverrouillé, ranger ou récupérer un objet d'un conteneur ouvert ou verser le contenu d'une fiole. Vous pouvez déplacer la main jusqu'à 30 pieds à chaque fois que vous l'utilisez.",
           "La main ne peut pas attaquer, activer des objets magiques ou porter plus de 10 livres.",
         ],
@@ -614,7 +614,7 @@ export const MINOR_ILLUSION: Spell = {
     paragraphs: [
       {
         content: [
-          "Vous créez un son ou une image d'un objet à portée qui dure toute la durée du sort. L'illusion prend également fin si vous l'annulez par une action ou si vous relancez ce sort.",
+          "Vous créez un son ou une image d'un objet à portée qui dure toute la durée du sort. L'illusion prend également fin si vous l'annulez comme action ou si vous relancez ce sort.",
           "Si vous créez un son, son volume peut aller d'un murmure à un cri. Il peut s'agir de votre voix, de celle de quelqu'un d'autre, du rugissement d'un lion, d'un battement de tambour ou de tout autre son de votre choix. Le son continue sans interruption pendant toute la durée du sort, ou vous pouvez émettre des sons discrets à différents moments avant la fin du sort.",
           "Si vous créez une image d'un objet, comme une chaise, des empreintes de pas boueuses ou un petit coffre, elle ne doit pas être plus grande qu'un cube de 5 pieds. L'image ne peut pas créer de son, de lumière, d'odeur ou tout autre effet sensoriel. Une interaction physique avec l'image révèle qu'il s'agit d'une illusion, car des objets peuvent la traverser.",
           "Si une créature utilise son action pour examiner le son ou l'image, elle peut déterminer qu'il s'agit d'une illusion en réussissant un test d'Intelligence (Investigation) contre le DC de sauvegarde de votre sort. Si une créature discerne l'illusion pour ce qu'elle est, l'illusion devient faible pour la créature.",
@@ -757,8 +757,8 @@ export const PRODUCE_FLAME: Spell = {
     paragraphs: [
       {
         content: [
-          "Une flamme vacillante apparaît dans votre main. La flamme reste là pendant toute la durée du sort et ne vous blesse ni vous ni votre équipement. La flamme projette une lumière vive dans un rayon de 10 pieds et une lumière tamisée sur 10 pieds supplémentaires. Le sort prend fin si vous l'annulez par une action ou si vous le relancez.",
-          "Vous pouvez également attaquer avec la flamme, bien que cela mette fin au sort. Lorsque vous lancez ce sort, ou par une action lors d'un tour ultérieur, vous pouvez lancer la flamme sur une créature à 30 pieds ou moins de vous. Lancez une attaque de sort à distance. En cas de succès, la cible subit 1d8 dégâts de feu.",
+          "Une flamme vacillante apparaît dans votre main. La flamme reste là pendant toute la durée du sort et ne vous blesse ni vous ni votre équipement. La flamme projette une lumière vive dans un rayon de 10 pieds et une lumière tamisée sur 10 pieds supplémentaires. Le sort prend fin si vous l'annulez comme action ou si vous le relancez.",
+          "Vous pouvez également attaquer avec la flamme, bien que cela mette fin au sort. Lorsque vous lancez ce sort, ou comme action lors d'un tour ultérieur, vous pouvez lancer la flamme sur une créature à 30 pieds ou moins de vous. Lancez une attaque de sort à distance. En cas de succès, la cible subit 1d8 dégâts de feu.",
           "Les dégâts de ce sort augmentent de 1d8 lorsque vous atteignez le niveau 5 (2d8), le niveau 11 (3d8) et le niveau 17 (4d8).",
         ],
       },
@@ -1042,7 +1042,7 @@ export const THAUMATURGY: Spell = {
             "Vous faites instantanément s'ouvrir ou se fermer brusquement une porte ou une fenêtre déverrouillée.",
             "Vous modifiez l'apparence de vos yeux pendant 1 minute.",
           ]),
-          "Si vous lancez ce sort plusieurs fois, vous pouvez avoir jusqu'à trois de ses effets d'une minute actifs en même temps temps, et vous pouvez rejeter un tel effet comme une action.",
+          "Si vous lancez ce sort plusieurs fois, vous pouvez avoir jusqu'à trois de ses effets d'une minute actifs en même temps temps, et vous pouvez rejeter un tel effet comme action.",
         ],
       },
     ],

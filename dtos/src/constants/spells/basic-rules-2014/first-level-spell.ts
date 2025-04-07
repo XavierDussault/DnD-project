@@ -2045,7 +2045,7 @@ export const MAGE_ARMOR: Spell = {
     paragraphs: [
       {
         content: [
-          "Vous touchez une créature consentante qui ne porte pas d'armure, et une force magique protectrice l'entoure jusqu'à la fin du sort. Le AC de base de la cible devient 13 + son modificateur de Dextérité. Le sort se termine si la cible enfile une armure ou si vous annulez le sort par une action.",
+          "Vous touchez une créature consentante qui ne porte pas d'armure, et une force magique protectrice l'entoure jusqu'à la fin du sort. Le AC de base de la cible devient 13 + son modificateur de Dextérité. Le sort se termine si la cible enfile une armure ou si vous annulez le sort comme action.",
         ],
       },
     ],

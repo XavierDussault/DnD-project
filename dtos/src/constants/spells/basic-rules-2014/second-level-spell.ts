@@ -101,7 +101,7 @@ export const ALTER_SELF: Spell = {
     paragraphs: [
       {
         content: [
-          "Vous prenez une forme différente. Lorsque vous lancez le sort, choisissez l'une des options suivantes, dont les effets durent toute la durée du sort. Pendant la durée du sort, vous pouvez mettre fin à une option par une action pour bénéficier des avantages d'une autre.",
+          "Vous prenez une forme différente. Lorsque vous lancez le sort, choisissez l'une des options suivantes, dont les effets durent toute la durée du sort. Pendant la durée du sort, vous pouvez mettre fin à une option comme action pour bénéficier des avantages d'une autre.",
           "<strong>Adaptation aquatique.</strong> Vous adaptez votre corps à un environnement aquatique, en faisant pousser des branchies et des palmures entre vos doigts. Vous pouvez respirer sous l'eau et gagner une vitesse de nage égale à votre vitesse de marche.",
           "<strong>Changement d'apparence.</strong> Vous transformez votre apparence. Vous décidez de votre apparence, notamment de votre taille, de votre poids, de vos traits du visage, du son de votre voix, de la longueur de vos cheveux, de votre coloration et de vos caractéristiques distinctives, le cas échéant. Vous pouvez vous faire apparaître comme un membre d'une autre race, bien qu'aucune de vos statistiques ne change. Vous ne pouvez pas non plus apparaître comme une créature d'une taille différente de la vôtre, et votre forme de base reste la même ; si vous êtes bipède, vous ne pouvez pas utiliser ce sort pour devenir quadrupède, par exemple. À tout moment pendant la durée du sort, vous pouvez utiliser votre action pour changer à nouveau d'apparence de cette manière.",
           "<strong>Armes naturelles.</strong> Vous faites pousser des griffes, des crocs, des épines, des cornes ou une autre arme naturelle de votre choix. Vos coups à mains nues infligent 1d6 dégâts contondants, perforants ou tranchants, selon l'arme naturelle que vous avez choisie, et vous maîtrisez vos coups à mains nues. Enfin, l'arme naturelle est magique et vous avez un bonus de +1 aux jets d'attaque et de dégâts que vous faites en l'utilisant.",
@@ -1066,7 +1066,7 @@ export const FIND_STEED: Spell = {
         content: [
           "Vous invoquez un esprit qui prend la forme d'un destrier exceptionnellement intelligent, fort et loyal, créant avec lui un lien durable. Apparaissant dans un espace inoccupé à portée, le destrier prend une forme que vous choisissez : un cheval de guerre, un poney, un chameau, un élan ou un dogue. (Votre DM peut autoriser d'autres animaux à être invoqués comme destriers.) Le destrier a les statistiques de la forme choisie, bien qu'il soit céleste, féerique ou démoniaque (à votre choix) au lieu de son type normal. De plus, si votre destrier a une Intelligence de 5 ou moins, son Intelligence devient 6, et il acquiert la capacité de comprendre une langue de votre choix que vous parlez.",
           "Votre destrier vous sert de monture, en combat comme en extérieur, et vous avez un lien instinctif avec lui qui vous permet de combattre comme une unité homogène. Lorsque vous êtes monté sur votre destrier, vous pouvez faire en sorte que tout sort que vous lancez qui ne cible que vous cible également votre destrier.",
-          "Lorsque le destrier tombe à 0 point de vie, il disparaît, ne laissant derrière lui aucune forme physique. Vous pouvez également renvoyer votre destrier à tout moment par une action, ce qui le fait disparaître. Dans les deux cas, lancer à nouveau ce sort invoque le même destrier, restauré à son maximum de points de vie.",
+          "Lorsque le destrier tombe à 0 point de vie, il disparaît, ne laissant derrière lui aucune forme physique. Vous pouvez également renvoyer votre destrier à tout moment comme action, ce qui le fait disparaître. Dans les deux cas, lancer à nouveau ce sort invoque le même destrier, restauré à son maximum de points de vie.",
           "Tant que votre destrier est à 1 mile de vous, vous pouvez communiquer entre vous par télépathie.",
           "Vous ne pouvez pas avoir plus d'un destrier lié par ce sort à la fois. En tant qu'action, vous pouvez libérer le destrier de son lien à tout moment, ce qui le fait disparaître.",
         ],
@@ -2779,7 +2779,7 @@ export const WARDING_BOND: Spell = {
       {
         content: [
           "Ce sort protège une créature consentante que vous touchez et crée une connexion mystique entre vous et la cible jusqu'à la fin du sort. Tant que la cible est à 60 pieds ou moins de vous, elle gagne un bonus de +1 à la AC et aux jets de sauvegarde, et elle a une résistance à tous les dégâts. De plus, chaque fois qu'elle subit des dégâts, vous subissez la même quantité de dégâts.",
-          "Le sort se termine si vous tombez à 0 point de vie ou si vous et la cible êtes séparés de plus de 60 pieds. Il se termine également si le sort est lancé à nouveau sur l'une des créatures connectées. Vous pouvez également annuler le sort par une action.",
+          "Le sort se termine si vous tombez à 0 point de vie ou si vous et la cible êtes séparés de plus de 60 pieds. Il se termine également si le sort est lancé à nouveau sur l'une des créatures connectées. Vous pouvez également annuler le sort comme action.",
         ],
       },
     ],

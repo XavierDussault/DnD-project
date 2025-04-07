@@ -66,7 +66,7 @@ export const PALADIN_2014: CharacterClass = {
         paragraphs: [
           {
             content: [
-              "La présence d’un mal puissant s’enregistre sur vos sens comme une odeur nauséabonde, et un bien puissant résonne comme une musique céleste dans vos oreilles. Par une action, vous pouvez ouvrir votre conscience pour détecter de telles forces. Jusqu'à la fin de votre prochain tour, vous connaissez l'emplacement de tout être céleste, démon ou mort-vivant dans un rayon de 60 pieds autour de vous et qui n'est pas à couvert. Vous connaissez le type (céleste, démon ou mort-vivant) de tout être dont vous ressentez la présence, mais pas son identité (le comte vampire Strahd von Zarovich, par exemple). Dans le même rayon, vous détectez également la présence de tout lieu ou objet consacré ou profané, comme avec le sort de sanctification.",
+              "La présence d’un mal puissant s’enregistre sur vos sens comme une odeur nauséabonde, et un bien puissant résonne comme une musique céleste dans vos oreilles. Comme action, vous pouvez ouvrir votre conscience pour détecter de telles forces. Jusqu'à la fin de votre prochain tour, vous connaissez l'emplacement de tout être céleste, démon ou mort-vivant dans un rayon de 60 pieds autour de vous et qui n'est pas à couvert. Vous connaissez le type (céleste, démon ou mort-vivant) de tout être dont vous ressentez la présence, mais pas son identité (le comte vampire Strahd von Zarovich, par exemple). Dans le même rayon, vous détectez également la présence de tout lieu ou objet consacré ou profané, comme avec le sort de sanctification.",
               "Vous pouvez utiliser cette fonctionnalité un nombre de fois égal à 1 + votre modificateur de Charisme. Lorsque vous terminez un long repos, vous récupérez toutes les utilisations dépensées.",
             ],
           },
@@ -93,7 +93,7 @@ export const PALADIN_2014: CharacterClass = {
           {
             content: [
               "Votre contact béni peut guérir les blessures. Vous disposez d’une réserve de pouvoir de guérison qui se reconstitue lorsque vous prenez un long repos. Avec cette réserve, vous pouvez restaurer un nombre total de points de vie égal à votre niveau de paladin × 5.",
-              "Par une action, vous pouvez toucher une créature et tirer de la puissance de la réserve pour redonner un certain nombre de points de vie à cette créature, jusqu'à concurrence du montant maximum restant dans votre réserve.",
+              "Comme action, vous pouvez toucher une créature et tirer de la puissance de la réserve pour redonner un certain nombre de points de vie à cette créature, jusqu'à concurrence du montant maximum restant dans votre réserve.",
               "Alternativement, vous pouvez dépenser 5 points de vie de votre réserve de soins pour guérir la cible d'une maladie ou neutraliser un poison qui l'affecte. Vous pouvez guérir plusieurs maladies et neutraliser plusieurs poisons avec une seule utilisation d’Imposition des mains, en dépensant des points de vie séparément pour chacune.",
               "Cette fonctionnalité n'a aucun effet sur les morts-vivants et les constructions.",
             ],

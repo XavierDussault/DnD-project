@@ -381,7 +381,7 @@ export const RANGER_2014: CharacterClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 14, vous pouvez utiliser l'action Cacher comme une action bonus pendant votre tour. De plus, vous ne pouvez pas être suivi par des moyens non magiques, à moins que vous ne choisissiez de laisser une trace.",
+              "À partir du niveau 14, vous pouvez utiliser l'action Cacher comme action bonus pendant votre tour. De plus, vous ne pouvez pas être suivi par des moyens non magiques, à moins que vous ne choisissiez de laisser une trace.",
             ],
           },
         ],
