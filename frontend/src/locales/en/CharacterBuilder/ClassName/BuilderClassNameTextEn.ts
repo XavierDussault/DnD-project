@@ -17,6 +17,7 @@ import { PactBoonTextEn } from "../../Character/PactBoonTextEn";
 import { EldritchInvovationEn as EldritchInvocationEn } from "../../Character/EldritchInvocationTextEn";
 import { SpellTextEn } from "../../Character/SpellTextEn";
 import { SpellManagementTextEn } from "./SpellManagement/SpellManagementTextEn";
+import { CharacterSubClassTextEn } from "../../Character/CharacterSubClassTextEn";
 
 export const BuilderClassNameTextEn: BuilderClassNameText = {
   title: "Choose a Class",
@@ -51,6 +52,7 @@ export const BuilderClassNameTextEn: BuilderClassNameText = {
     ],
   },
   classNames: CharacterClassTextEn,
+  subclasses: CharacterSubClassTextEn,
   terrains: TerrainTextEn,
   favoredEnemy: EnemyTypeTextEn,
   languages: LanguageTextEn,

@@ -43,7 +43,7 @@ function ClassFeature({
       Array(optionGroup.updgrades.times)
         .fill(null)
         .some((_, i) => {
-          const id = `${optionGroup.type}.${characterClassName}.lv${optionGroup.updgrades.level}.${index}.${i}`;
+          const id = `${optionGroup.type}.${characterClassName}.${feature.name}.lv${optionGroup.updgrades.level}.${index}.${i}`;
           const selectedChoice = character?.choices.classSelection.find(
             (choice) => choice.id === id,
           );
@@ -84,6 +84,7 @@ function ClassFeature({
                     .fill(null)
                     .map((_, i) => (
                       <ClassFeatureSelect
+                        featureName={feature.name}
                         key={`${optionGroup.section}-${optionGroup.type}.lv${optionGroup.updgrades.level}[${i}]`}
                         lang={lang}
                         optionGroup={optionGroup}

@@ -10,6 +10,7 @@ import OptionDescription from "./OptionDescription";
 
 interface Props {
   readonly characterClassName?: ClassName;
+  readonly featureName: string;
   readonly lang: string;
   readonly text: ClassModalText["features"];
   readonly optionGroup: OptionGroup;
@@ -22,6 +23,7 @@ interface Props {
 
 export default function ClassFeatureSelect({
   characterClassName = undefined,
+  featureName,
   lang,
   text,
   optionGroup,
@@ -32,7 +34,7 @@ export default function ClassFeatureSelect({
   const { getValues, control } = useFormContext<Character>();
   const values = getValues().choices.classSelection;
 
-  const id = `${optionGroup?.type}.${characterClassName}.lv${optionGroup.updgrades.level}.${choiceIndex}`;
+  const id = `${optionGroup?.type}.${characterClassName}.${featureName}.lv${optionGroup.updgrades.level}.${choiceIndex}`;
 
   const currentValue = values.find((choice) => choice.id === id)?.value;
 
@@ -100,9 +102,8 @@ export default function ClassFeatureSelect({
         {optionDescription && (
           <OptionDescription
             lang={lang}
-            optionGroup={optionGroup}
             description={optionDescription}
-            spellDetailText={text.spellDetails}
+            detailText={text.details}
           />
         )}
       </div>

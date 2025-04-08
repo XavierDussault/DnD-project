@@ -159,7 +159,7 @@ export const RANGER_2014: CharacterClass = {
         paragraphs: [
           {
             content: [
-              "Vous êtes particulièrement familier avec un type d'environnement naturel et êtes adepte des voyages et de la survie dans de telles régions. Choisissez un type de terrain privilégié : arctique, côte, désert, forêt, prairie, montagne, marécage ou Underdark. Lorsque vous réalisez un test d'Intelligence ou de Sagesse lié à votre terrain de prédilection, votre bonus de maîtrise est doublé si vous utilisez une compétence que vous maîtrisez.",
+              "Vous êtes particulièrement familier avec un type d'environnement naturel et êtes adepte des voyages et de la survie dans de telles régions. Choisissez un type de terrain privilégié : arctique, côte, désert, forêt, prairie, montagne, marécage ou outreterre. Lorsque vous réalisez un test d'Intelligence ou de Sagesse lié à votre terrain de prédilection, votre bonus de maîtrise est doublé si vous utilisez une compétence que vous maîtrisez.",
               "En voyageant pendant une heure ou plus sur votre terrain préféré, vous bénéficiez des avantages suivants :",
               createUnorderedListDescription([
                 "Le terrain difficile ne ralentit pas le voyage de votre groupe.",

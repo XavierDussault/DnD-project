@@ -1,6 +1,6 @@
 import { OptionGroup } from "~dtos/constants/classes/character-class";
 import { ALL_SPELLS } from "~dtos/constants/spells/spell";
-import { Choices, Character } from "~dtos/dto/character-dto";
+import { Choices, Character, ClassLevel } from "~dtos/dto/character-dto";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
 import {
@@ -271,8 +271,35 @@ function recalculateSignatureSpellsOptions(
   return recalculateSpellOptions(character, options, [3]);
 }
 
+function recalculateSubclassOptions(classLevel: ClassLevel): OptionGroup[] {
+  const referenceClass = findReferenceClass(
+    classLevel.name,
+    classLevel.edition,
+  );
+  const subclassLevel = referenceClass?.features.find(
+    (feature) => feature.name === ClassFeatureName.SUBCLASS,
+  )?.levels[0];
+
+  return [
+    {
+      isInfinite: false,
+      type: "subclass",
+      section: "classSelection",
+      updgrades: { level: subclassLevel ?? 1, times: 1 },
+      options:
+        referenceClass?.subclasses.map((subclass) => ({
+          text: translateOptionText("subclasses", subclass.name),
+          value: subclass.name,
+          descriptionFr: subclass.descriptionFr,
+          descriptionEn: subclass.descriptionEn,
+        })) ?? [],
+    },
+  ];
+}
+
 export function recalculateOptions(
   character: Character,
+  classLevel: ClassLevel,
   featureName: ClassFeatureName | SubClassFeatureName,
   options?: OptionGroup[],
 ): OptionGroup[] | undefined {
@@ -288,6 +315,8 @@ export function recalculateOptions(
       return recalculateSpellMasteryOptions(character, options);
     case ClassFeatureName.SIGNATURE_SPELLS:
       return recalculateSignatureSpellsOptions(character, options);
+    case ClassFeatureName.SUBCLASS:
+      return recalculateSubclassOptions(classLevel);
     default:
       return options;
   }

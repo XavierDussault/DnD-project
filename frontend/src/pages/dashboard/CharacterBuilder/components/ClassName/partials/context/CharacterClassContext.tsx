@@ -19,9 +19,18 @@ export function CharacterClassProvider({
     classLevel.edition ?? 2014,
   );
 
+  const subClassName =
+    character?.choices.classSelection.find((choice) =>
+      choice.id.includes("subclass."),
+    )?.value ?? undefined;
+
+  const subClass = referenceClass?.subclasses.find(
+    (characterSubclass) => characterSubclass?.name === subClassName,
+  );
+
   const contextValue = useMemo(
-    () => ({ character, classLevel, referenceClass }),
-    [character, classLevel, referenceClass],
+    () => ({ character, classLevel, referenceClass, subClass }),
+    [character, classLevel, referenceClass, subClass],
   );
 
   return (

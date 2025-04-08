@@ -263,7 +263,7 @@ export const PALADIN_2014: CharacterClass = {
             ],
           },
           {
-            title: "Canaliser la divinité",
+            title: "Canalisation d'énergie divine",
             content: [
               "Votre serment vous permet de canaliser l'énergie divine pour alimenter des effets magiques. Chaque option Channel Divinity fournie par votre serment explique comment l'utiliser.",
               "Lorsque vous utilisez votre Channel Divinity, vous choisissez quelle option utiliser. Vous devez ensuite terminer un repos court ou long pour utiliser à nouveau votre Channel Divinity.",

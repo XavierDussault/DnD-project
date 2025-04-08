@@ -28,7 +28,7 @@ export default interface ClassModalText {
       spell: string;
       defaultOption: string;
     };
-    spellDetails: string;
+    details: string;
   };
   buttons: { cancelButton: string; confirmButton: string };
 }

@@ -29,7 +29,7 @@ export const ClassModalTextEn: ClassModalText = {
       spell: "a Spell",
       defaultOption: "an Option",
     },
-    spellDetails: "Spell Details",
+    details: "See Details",
   },
   buttons: {
     cancelButton: "Cancel",

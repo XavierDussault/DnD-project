@@ -22,6 +22,7 @@ import {
   createDescriptionTable,
   createUnorderedListDescription,
 } from "~dtos/utils/descriptionsUtils";
+import { DRUID_SUBCLASSES } from "../subClasses/Druid/druid-subclasses";
 
 export const DRUID_2014: CharacterClass = {
   type: ClassName.DRUID,
@@ -67,7 +68,7 @@ export const DRUID_2014: CharacterClass = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   spellCastingMethod: "prepared",
-  subclasses: [],
+  subclasses: DRUID_SUBCLASSES,
   table: {
     columns: [
       {
@@ -239,7 +240,7 @@ export const DRUID_2014: CharacterClass = {
             ],
           },
           {
-            title: "Formes de bêtes",
+            title: "Formes sauvages",
             content: [
               createDescriptionTable(
                 ["Niveau", "CR max", "Limitations", "Exemple"],

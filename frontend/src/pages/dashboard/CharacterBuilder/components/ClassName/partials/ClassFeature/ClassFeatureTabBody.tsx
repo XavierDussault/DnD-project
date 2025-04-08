@@ -38,10 +38,13 @@ function ClassFeatureTabBody() {
 
   const [lockedFeaturesOpen, setLockedFeaturesOpen] = useState(false);
 
-  const { character, classLevel, referenceClass } = useCharacterClassContext();
+  const { character, classLevel, referenceClass, subClass } =
+    useCharacterClassContext();
 
   const sortedFeatures = referenceClass
-    ? mapAndSortClassFeatures(referenceClass.features)
+    ? mapAndSortClassFeatures(
+        referenceClass.features.concat(subClass?.features ?? []),
+      )
     : [];
   const unlockedFeatures = sortedFeatures.filter(
     (feature) => feature.level <= classLevel.level,
@@ -80,6 +83,7 @@ function ClassFeatureTabBody() {
         {unlockedFeatures?.map((feature: Feature) => {
           const recalculatedOptions = recalculateOptions(
             character,
+            classLevel,
             feature.name,
             feature.options,
           );

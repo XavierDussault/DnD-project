@@ -162,7 +162,7 @@ export const CLERIC_2014: CharacterClass = {
         paragraphs: [
           {
             content: [
-              "Choisissez un domaine lié à votre divinité. Votre choix vous accorde des sorts de domaine et d'autres fonctionnalités lorsque vous le choisissez au 1er niveau. Il vous offre également des façons supplémentaires d'utiliser Canaliser la divinité lorsque vous obtenez cette fonctionnalité au niveau 2, ainsi que des avantages supplémentaires aux niveaux 6, 8 et 17.",
+              "Choisissez un domaine lié à votre divinité. Votre choix vous accorde des sorts de domaine et d'autres fonctionnalités lorsque vous le choisissez au 1er niveau. Il vous offre également des façons supplémentaires d'utiliser Canalisation d'énergie divine lorsque vous obtenez cette fonctionnalité au niveau 2, ainsi que des avantages supplémentaires aux niveaux 6, 8 et 17.",
             ],
           },
           {
@@ -202,13 +202,13 @@ export const CLERIC_2014: CharacterClass = {
           {
             content: [
               "Au niveau 2, vous gagnez la capacité de canaliser l'énergie divine directement de votre divinité, en utilisant cette énergie pour alimenter des effets magiques. Vous commencez avec deux de ces effets : Repousser les morts-vivants et un effet déterminé par votre domaine. Certains domaines vous accordent des effets supplémentaires à mesure que vous progressez dans les niveaux, comme indiqué dans la description du domaine.",
-              "Lorsque vous utilisez Canaliser la divinité, vous choisissez l'effet à créer. Vous devez ensuite terminer un repos court ou long pour utiliser à nouveau Canaliser la divinité.",
-              "Certains effets de Canaliser la divinité nécessitent des jets de sauvegarde. Lorsque vous utilisez un tel effet de cette classe, le DC est égal à votre DC de sauvegarde des sorts de clerc.",
-              "À partir du niveau 6, vous pouvez utiliser Canaliser la divinité deux fois entre les repos, et à partir du niveau 18, vous pouvez l'utiliser trois fois entre les repos. Lorsque vous terminez un court ou long repos, vous récupérez vos utilisations dépensées.",
+              "Lorsque vous utilisez Canalisation d'énergie divine, vous choisissez l'effet à créer. Vous devez ensuite terminer un repos court ou long pour utiliser à nouveau Canalisation d'énergie divine.",
+              "Certains effets de Canalisation d'énergie divine nécessitent des jets de sauvegarde. Lorsque vous utilisez un tel effet de cette classe, le DC est égal à votre DC de sauvegarde des sorts de clerc.",
+              "À partir du niveau 6, vous pouvez utiliser Canalisation d'énergie divine deux fois entre les repos, et à partir du niveau 18, vous pouvez l'utiliser trois fois entre les repos. Lorsque vous terminez un court ou long repos, vous récupérez vos utilisations dépensées.",
             ],
           },
           {
-            title: "Canaliser la divinité: Repousser les morts-vivants",
+            title: "Canalisation d'énergie divine: Repousser les morts-vivants",
             content: [
               "En guise d'action, vous présentez votre symbole sacré et prononcez une prière repoussant les morts-vivants. Chaque mort-vivant qui peut vous voir ou vous entendre dans un rayon de 30 pieds autour de vous doit effectuer un jet de sauvegarde de Sagesse. Si la créature échoue à son jet de sauvegarde, elle est retournée pendant 1 minute ou jusqu'à ce qu'elle subisse des dégâts.",
               "Une créature repoussée doit passer son tour à essayer de s’éloigner le plus possible de vous, et elle ne peut pas volontairement se déplacer vers un espace situé à moins de 30 pieds de vous. Il ne peut pas non plus utiliser de réactions. Pour son action, il peut utiliser uniquement l'action Dash ou tenter d'échapper à un effet qui l'empêche de bouger. S'il n'y a nulle part où se déplacer, la créature peut utiliser l'action Esquiver.",

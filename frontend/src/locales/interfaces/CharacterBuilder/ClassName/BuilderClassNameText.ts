@@ -18,6 +18,7 @@ import PactBoonText from "../../Character/PactBoonText";
 import EldritchInvocationText from "../../Character/EldritchInvocationText";
 import SpellText from "../../Character/SpellText";
 import SpellManagementText from "./SpellManagement/SpellManagementText";
+import CharacterSubClassText from "../../Character/CharacterSubClassText";
 
 export default interface BuilderClassNameText {
   title: string;
@@ -45,6 +46,7 @@ export default interface BuilderClassNameText {
   hpModal: ManageHpModalText;
   removeClassModal: ConfirmDeleteModalText;
   classNames: CharacterClassText;
+  subclasses: CharacterSubClassText;
   terrains: TerrainText;
   favoredEnemy: EnemyTypeText;
   languages: LanguageText;
