@@ -3,7 +3,7 @@ import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
 
-export const BERSERKER: SubClass = {
+export const PATH_OF_THE_BERSERKER: SubClass = {
   name: SubClassName.PATH_OF_THE_BERSERKER,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
@@ -92,7 +92,7 @@ export const BERSERKER: SubClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 14, lorsque vous subissez des dégâts d'une créature qui se trouve à moins de 1,50 mètre de vous, vous pouvez utiliser votre réaction pour effectuer une attaque d'arme de mêlée contre cette créature.",
+              "À partir du niveau 14, lorsque vous subissez des dégâts d'une créature qui se trouve à moins de 5 pieds de vous, vous pouvez utiliser votre réaction pour effectuer une attaque d'arme de mêlée contre cette créature.",
             ],
           },
         ],

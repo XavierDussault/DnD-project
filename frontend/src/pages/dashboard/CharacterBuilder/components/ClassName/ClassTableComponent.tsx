@@ -7,9 +7,19 @@ interface Props {
   readonly lang: string;
 }
 
-const levelRows = Array.from({ length: 20 }, (_, i) => i + 1);
-
 export default function ClassTableComponent({ classTable, lang }: Props) {
+  const numberOfRows = Math.max(
+    classTable.columns?.[0]?.values.length ?? 0,
+    classTable.spellsSlotsColumns?.[0]?.values.length ?? 0,
+  );
+
+  const levelRows = Array.from(
+    {
+      length: numberOfRows,
+    },
+    (_, i) => 20 - numberOfRows + i + 1,
+  );
+
   const [isOpen, setIsOpen] = useState(false);
 
   return (

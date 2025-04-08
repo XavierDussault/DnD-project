@@ -73,7 +73,7 @@ export const SORCERER_2014: CharacterClass = {
       {
         key: "spells",
         title: {
-          fr: "Sorts appris",
+          fr: "Sorts connus",
           en: "Spells Known",
         },
         values: [
@@ -308,7 +308,7 @@ export const SORCERER_2014: CharacterClass = {
           section: "classSelection",
           type: "metamagic",
           isInfinite: false,
-          updgrades: { level: 13, times: 1 },
+          updgrades: { level: 17, times: 1 },
           options: mapMetamagic(),
         },
       ],

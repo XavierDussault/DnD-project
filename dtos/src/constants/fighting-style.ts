@@ -2,7 +2,7 @@ import { ClassName } from "~dtos/enums/class-name";
 import { FightingStyleName } from "~dtos/enums/fighting-style-name";
 import { Source } from "~dtos/enums/source";
 
-interface FightingStyle {
+export interface FightingStyle {
   name: FightingStyleName;
   classes: ClassName[];
   source: Source;

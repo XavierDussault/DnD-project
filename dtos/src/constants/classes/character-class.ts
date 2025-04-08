@@ -45,6 +45,7 @@ export interface SubClass extends Class, DescriptionText {
     level: number;
     proficiencies: ProficienciesOptions;
   }[];
+  table?: ClassTable;
 }
 
 export interface OptionGroup {

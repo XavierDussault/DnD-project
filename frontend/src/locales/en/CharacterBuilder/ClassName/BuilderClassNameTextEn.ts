@@ -18,6 +18,7 @@ import { EldritchInvovationEn as EldritchInvocationEn } from "../../Character/El
 import { SpellTextEn } from "../../Character/SpellTextEn";
 import { SpellManagementTextEn } from "./SpellManagement/SpellManagementTextEn";
 import { CharacterSubClassTextEn } from "../../Character/CharacterSubClassTextEn";
+import { ManeuverTextEn } from "../../Character/ManeuverTextEn";
 
 export const BuilderClassNameTextEn: BuilderClassNameText = {
   title: "Choose a Class",
@@ -60,6 +61,7 @@ export const BuilderClassNameTextEn: BuilderClassNameText = {
   metamagic: MetamagicTextEn,
   pactBoon: PactBoonTextEn,
   eldritchInvocation: EldritchInvocationEn,
+  maneuver: ManeuverTextEn,
   spell: SpellTextEn,
   spellManagement: SpellManagementTextEn,
   explanations: [

@@ -4,7 +4,7 @@ import { SpellTextFr } from "@/locales/fr/Character/SpellTextFr";
 
 export const SpellManagementTextFr: SpellManagementText = {
   sections: {
-    knownSpells: "Sorts appris",
+    knownSpells: "Sorts connus",
     preparedSpells: "Sorts préparés",
     spellbook: "Grimoire",
     addSpells: "Ajouter un sort",
@@ -33,7 +33,7 @@ export const SpellManagementTextFr: SpellManagementText = {
   card: SpellCardTextFr,
   filters: {
     cantripsKnown: "Tours de magie",
-    knownSpells: "Sorts appris",
+    knownSpells: "Sorts connus",
     preparedSpells: "Sorts préparés",
     inputPlaceholder: "Entrez un nom de sort",
     buttonsLabel: "Filtrer par niveau",

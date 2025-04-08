@@ -64,7 +64,7 @@ export const RANGER_2014: CharacterClass = {
       {
         key: "spells",
         title: {
-          fr: "Sorts appris",
+          fr: "Sorts connus",
           en: "Spells Known",
         },
         values: [

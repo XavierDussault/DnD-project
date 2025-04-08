@@ -135,18 +135,31 @@ function FeatureSelection({ characterId = "" }: Props) {
           classLevel.name,
           classLevel.edition,
         );
+
+        const subClassName =
+          character?.choices.classSelection.find((choice) =>
+            choice.id.includes("subclass."),
+          )?.value ?? undefined;
+
+        const subClass = characterClass?.subclasses.find(
+          (characterSubclass) => characterSubclass?.name === subClassName,
+        );
+
         const sortedFeatures = characterClass
-          ? mapAndSortClassFeatures(characterClass.features)
+          ? mapAndSortClassFeatures(
+              characterClass.features.concat(subClass?.features ?? []),
+            )
           : [];
         const unlockedFeatures = sortedFeatures.filter(
           (feature) => feature.level <= classLevel.level,
         );
 
-        const hasSpellCasting = unlockedFeatures.find(
-          (feature) =>
-            feature.name === ClassFeatureName.SPELLCASTING ||
-            feature.name === ClassFeatureName.PACT_MAGIC,
-        );
+        const hasSpellCasting =
+          unlockedFeatures.some(
+            (feature) =>
+              feature.name === ClassFeatureName.SPELLCASTING ||
+              feature.name === ClassFeatureName.PACT_MAGIC,
+          ) || character.spells.length > 0;
 
         return (
           <div
@@ -172,13 +185,21 @@ function FeatureSelection({ characterId = "" }: Props) {
                 lang={i18n.language}
               />
             )}
+
+            {subClass?.table && (
+              <ClassTableComponent
+                classTable={subClass?.table}
+                lang={i18n.language}
+              />
+            )}
+
             <CharacterClassProvider
               character={character}
               classLevel={classLevel}
             >
               <FeatureSelectionTabGroup
                 tabsText={tabsText}
-                hasSpellCasting={hasSpellCasting !== undefined}
+                hasSpellCasting={hasSpellCasting}
               />
             </CharacterClassProvider>
           </div>

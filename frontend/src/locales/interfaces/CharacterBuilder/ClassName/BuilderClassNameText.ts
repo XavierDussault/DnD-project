@@ -19,6 +19,7 @@ import EldritchInvocationText from "../../Character/EldritchInvocationText";
 import SpellText from "../../Character/SpellText";
 import SpellManagementText from "./SpellManagement/SpellManagementText";
 import CharacterSubClassText from "../../Character/CharacterSubClassText";
+import ManeuverText from "../../Character/ManeuverText";
 
 export default interface BuilderClassNameText {
   title: string;
@@ -54,6 +55,7 @@ export default interface BuilderClassNameText {
   metamagic: MetamagicText;
   pactBoon: PactBoonText;
   eldritchInvocation: EldritchInvocationText;
+  maneuver: ManeuverText;
   spell: SpellText;
   spellManagement: SpellManagementText;
   explanations: ExplanationSectionText[];

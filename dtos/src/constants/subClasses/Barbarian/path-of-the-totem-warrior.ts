@@ -4,7 +4,7 @@ import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
 
-export const TOTEM_WARRIOR: SubClass = {
+export const PATH_OF_THE_TOTEM_WARRIOR: SubClass = {
   name: SubClassName.PATH_OF_THE_TOTEM_WARRIOR,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,

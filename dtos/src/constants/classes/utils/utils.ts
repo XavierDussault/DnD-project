@@ -1,4 +1,7 @@
-import { ALL_FIGHTING_STYLES } from "~dtos/constants/fighting-style";
+import {
+  ALL_FIGHTING_STYLES,
+  FightingStyle,
+} from "~dtos/constants/fighting-style";
 import { Ability } from "~dtos/enums/ability";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
@@ -47,20 +50,22 @@ export function getAbilityScoresImprovementInformations(): ClassFeature {
     },
   };
 }
-export function getFightingStyleInformations(
-  className: ClassName,
-): ClassFeature {
+
+export function getFightingStyleOptionGroups(className: ClassName): {
+  availbleStyles: FightingStyle[];
+  optionGroups: OptionGroup[];
+} {
   const availbleStyles = ALL_FIGHTING_STYLES.filter((style) =>
     style.classes.includes(className),
   );
-  const availableOptions = availbleStyles.map((style) => ({
+  const availableOptions: Option[] = availbleStyles.map((style) => ({
     value: style.name,
     text: style.name,
   }));
+
   return {
-    name: ClassFeatureName.FIGHTING_STYLE,
-    levels: [],
-    options: [
+    availbleStyles,
+    optionGroups: [
       {
         section: "classSelection",
         type: "fightingStyle",
@@ -68,7 +73,19 @@ export function getFightingStyleInformations(
         updgrades: { level: 0, times: 1 },
         options: availableOptions,
       },
-    ],
+    ] as OptionGroup[],
+  };
+}
+
+export function getFightingStyleInformations(
+  className: ClassName,
+): ClassFeature {
+  const { availbleStyles, optionGroups } =
+    getFightingStyleOptionGroups(className);
+  return {
+    name: ClassFeatureName.FIGHTING_STYLE,
+    levels: [],
+    options: optionGroups,
     descriptionEn: {
       paragraphs: [
         {
