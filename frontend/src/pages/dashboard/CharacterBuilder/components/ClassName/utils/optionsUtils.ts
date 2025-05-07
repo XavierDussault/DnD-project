@@ -23,6 +23,7 @@ import { translateOptionText } from "./utils";
 import { findReferenceClass } from "~dtos/constants/classes/utils/utils";
 import { Ability } from "~dtos/enums/ability";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
+import { ELEMENT_DISCIPLINES } from "~dtos/enums/four-elements-disciplines/four-elements-disciplines";
 
 function getSelectedChoices(selectedOptions?: Choices) {
   return new Set(
@@ -297,6 +298,37 @@ function recalculateSubclassOptions(classLevel: ClassLevel): OptionGroup[] {
   ];
 }
 
+function recalculateElementDisciplineOptions(character: Character) {
+  const monkClass = character.classes.find(
+    (chosenClass) => chosenClass.name === ClassName.MONK,
+  );
+
+  if (monkClass) {
+    const baseChoices = (level: number, times: number): OptionGroup => ({
+      isInfinite: false,
+      section: "classSelection",
+      type: "elementDiscipline",
+      options: ELEMENT_DISCIPLINES.filter(
+        (discipline) =>
+          discipline.level === undefined || discipline.level <= monkClass.level,
+      ).map((discipline) => ({
+        text: translateOptionText("elementDiscipline", discipline.name),
+        value: discipline.name,
+        descriptionEn: discipline.descriptionEn,
+        descriptionFr: discipline.descriptionFr,
+      })),
+      updgrades: { level, times },
+    });
+    return [
+      baseChoices(3, 2),
+      ...[6, 11, 17]
+        .filter((level) => level <= monkClass.level)
+        .map((level) => baseChoices(level, 1)),
+    ];
+  }
+  return [];
+}
+
 export function recalculateOptions(
   character: Character,
   classLevel: ClassLevel,
@@ -317,6 +349,8 @@ export function recalculateOptions(
       return recalculateSignatureSpellsOptions(character, options);
     case ClassFeatureName.SUBCLASS:
       return recalculateSubclassOptions(classLevel);
+    case SubClassFeatureName.DISCIPLE_OF_THE_ELEMENTS:
+      return recalculateElementDisciplineOptions(character);
     default:
       return options;
   }

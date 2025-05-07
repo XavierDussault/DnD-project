@@ -20,6 +20,7 @@ import SpellText from "../../Character/SpellText";
 import SpellManagementText from "./SpellManagement/SpellManagementText";
 import CharacterSubClassText from "../../Character/CharacterSubClassText";
 import ManeuverText from "../../Character/ManeuverText";
+import FourElementsDisciplineText from "../../Character/FourElementsDisciplineText";
 
 export default interface BuilderClassNameText {
   title: string;
@@ -58,5 +59,6 @@ export default interface BuilderClassNameText {
   maneuver: ManeuverText;
   spell: SpellText;
   spellManagement: SpellManagementText;
+  elementDiscipline: FourElementsDisciplineText;
   explanations: ExplanationSectionText[];
 }

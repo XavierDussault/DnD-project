@@ -19,6 +19,7 @@ import {
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { getAbilityScoresImprovementInformations } from "./utils/utils";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
+import { MONK_SUBCLASSES } from "../subClasses/Monk/monk-subclasses";
 
 export const MONK_2014: CharacterClass = {
   type: ClassName.MONK,
@@ -50,7 +51,7 @@ export const MONK_2014: CharacterClass = {
   multiclassRequirements: [Ability.DEXTERITY, Ability.WISDOM],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  subclasses: [],
+  subclasses: MONK_SUBCLASSES,
   table: {
     columns: [
       {
