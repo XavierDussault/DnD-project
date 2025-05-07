@@ -7,8 +7,8 @@ import { getFightingStyleOptionGroups } from "~dtos/constants/classes/utils/util
 import { SUBCLASSCASTER_SPELL_SLOTS } from "~dtos/constants/classes/spellSlots";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 
-export const CHAMPION: SubClass = {
-  name: SubClassName.CHAMPION,
+export const ELDRITCH_KNIGHT: SubClass = {
+  name: SubClassName.ELDRITCH_KNIGHT,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   table: {

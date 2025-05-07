@@ -18,6 +18,7 @@ import {
   getAbilityScoresImprovementInformations,
   getFightingStyleInformations,
 } from "./utils/utils";
+import { FIGHTER_SUBCLASSES } from "../subClasses/Fighter/fighter-subclasses";
 
 export const FIGHTER_2014: CharacterClass = {
   type: ClassName.FIGHTER,
@@ -56,7 +57,7 @@ export const FIGHTER_2014: CharacterClass = {
   multiclassRequirements: { or: [Ability.STRENGTH, Ability.DEXTERITY] },
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  subclasses: [],
+  subclasses: FIGHTER_SUBCLASSES,
   features: [
     {
       ...getFightingStyleInformations(ClassName.FIGHTER),
