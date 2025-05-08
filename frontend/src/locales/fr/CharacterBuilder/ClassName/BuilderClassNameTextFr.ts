@@ -20,6 +20,7 @@ import { SpellManagementTextFr } from "./SpellManagement/SpellManagementTextFr";
 import { CharacterSubClassTextFr } from "../../Character/CharacterSubClassTextFr";
 import { ManeuverTextFr } from "../../Character/ManeuverTextFr";
 import { FourElementsDisciplineTextFr } from "../../Character/FourElementsDisciplineTextFr";
+import { HunterFeatsTextFr } from "../../Character/HunterFeatsTextFr";
 
 export const BuilderClassNameTextFr: BuilderClassNameText = {
   title: "Choisir une classe",
@@ -64,6 +65,7 @@ export const BuilderClassNameTextFr: BuilderClassNameText = {
   pactBoon: PactBoonTextFr,
   eldritchInvocation: EldritchInvocationFr,
   elementDiscipline: FourElementsDisciplineTextFr,
+  hunterFeats: HunterFeatsTextFr,
   maneuver: ManeuverTextFr,
   spell: SpellTextFr,
   spellManagement: SpellManagementTextFr,

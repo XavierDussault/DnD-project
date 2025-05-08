@@ -21,6 +21,7 @@ import SpellManagementText from "./SpellManagement/SpellManagementText";
 import CharacterSubClassText from "../../Character/CharacterSubClassText";
 import ManeuverText from "../../Character/ManeuverText";
 import FourElementsDisciplineText from "../../Character/FourElementsDisciplineText";
+import HunterFeatsText from "../../Character/HunterFeatsText";
 
 export default interface BuilderClassNameText {
   title: string;
@@ -57,6 +58,7 @@ export default interface BuilderClassNameText {
   pactBoon: PactBoonText;
   eldritchInvocation: EldritchInvocationText;
   maneuver: ManeuverText;
+  hunterFeats: HunterFeatsText;
   spell: SpellText;
   spellManagement: SpellManagementText;
   elementDiscipline: FourElementsDisciplineText;
