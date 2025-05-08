@@ -24,6 +24,7 @@ import { Terrain } from "~dtos/enums/terrains";
 import { ENEMY_CATEGORIES } from "../../enums/enemies/enemy-category";
 import { HALFCASTER_SPELL_SLOTS } from "./spellSlots";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
+import { RANGER_SUBCLASSES } from "../subClasses/Ranger/ranger-subclasses";
 
 export const RANGER_2014: CharacterClass = {
   type: ClassName.RANGER,
@@ -58,7 +59,7 @@ export const RANGER_2014: CharacterClass = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   spellCastingMethod: "learned",
-  subclasses: [],
+  subclasses: RANGER_SUBCLASSES,
   table: {
     columns: [
       {
@@ -249,7 +250,7 @@ export const RANGER_2014: CharacterClass = {
     },
     {
       name: ClassFeatureName.SUBCLASS,
-      levels: [3, 7, 11, 15],
+      levels: [3],
       descriptionEn: {
         paragraphs: [
           {
