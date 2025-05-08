@@ -18,6 +18,7 @@ import {
   getFightingStyleInformations,
 } from "./utils/utils";
 import { HALFCASTER_SPELL_SLOTS } from "./spellSlots";
+import { PALADIN_SUBLASSES } from "../subClasses/Paladin/paladin-subclasses";
 
 export const PALADIN_2014: CharacterClass = {
   type: ClassName.PALADIN,
@@ -46,7 +47,7 @@ export const PALADIN_2014: CharacterClass = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   spellCastingMethod: "prepared",
-  subclasses: [],
+  subclasses: PALADIN_SUBLASSES,
   table: { spellsSlotsColumns: HALFCASTER_SPELL_SLOTS },
   features: [
     {
