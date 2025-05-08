@@ -89,7 +89,7 @@ export const SpellTextFr: SpellText = {
   [SpellName.CURE_WOUNDS]: "Soin des blessures",
   [SpellName.DANCING_LIGHTS]: "Lumières dansantes",
   [SpellName.DARKNESS]: "Ténèbres",
-  [SpellName.DARKVISION]: "Vision dans le noir ",
+  [SpellName.DARKVISION]: "Vision dans le noir",
   [SpellName.DAYLIGHT]: "Lumière du jour",
   [SpellName.DEATH_WARD]: "Protection contre la mort",
   [SpellName.DELAYED_BLAST_FIREBALL]: "Boule de feu à explosion retardée",
