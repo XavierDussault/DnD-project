@@ -223,7 +223,7 @@ export const OATH_OF_THE_ANCIENTS: SubClass = {
               ["5", "Rayon de lune, Pas brumeux"],
               ["9", "Croissance végétale, Protection contre l'énergie"],
               ["13", "Tempête de grêle, Peau de pierre"],
-              ["17th", "Communion avec la nature, Passage par les arbres"],
+              ["17", "Communion avec la nature, Passage par les arbres"],
             ],
           ),
         ],

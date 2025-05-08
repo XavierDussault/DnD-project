@@ -264,7 +264,7 @@ export const MONK_2014: CharacterClass = {
     },
     {
       name: ClassFeatureName.SUBCLASS,
-      levels: [3, 6, 11, 17],
+      levels: [3],
       descriptionEn: {
         paragraphs: [
           {

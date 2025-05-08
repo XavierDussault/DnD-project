@@ -211,7 +211,7 @@ export const OATH_OF_VENGEANCE: SubClass = {
               ["5", "Immobiliser un humanoïde, Pas brumeux"],
               ["9", "Hâte, Protection contre l'énergie"],
               ["13", "Bannissement, Porte dimensionnelle"],
-              ["17th", "Immobiliser un monstre, Scrutation"],
+              ["17", "Immobiliser un monstre, Scrutation"],
             ],
           ),
         ],

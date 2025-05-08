@@ -214,7 +214,7 @@ export const OATH_OF_DEVOTION: SubClass = {
               ["5", "Restauration inférieure, Zone de vérité"],
               ["9", "Lueur d'espoir, Dissipation de la magie"],
               ["13", "Liberté de mouvement, Guardien de la foi"],
-              ["17th", "Communion, Colonne de flamme"],
+              ["17", "Communion, Colonne de flamme"],
             ],
           ),
         ],
