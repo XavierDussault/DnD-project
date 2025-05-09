@@ -26,6 +26,7 @@ import {
   getAbilityScoresImprovementInformations,
   getExpertiseChoices,
 } from "./utils/utils";
+import { ROGUE_SUBCLASSES } from "../subClasses/Rogue/rogue-subclasses";
 
 export const ROGUE_2014: CharacterClass = {
   type: ClassName.ROGUE,
@@ -67,7 +68,7 @@ export const ROGUE_2014: CharacterClass = {
   },
   multiclassRequirements: Ability.DEXTERITY,
   source: Source.PLAYER_HANDBOOK,
-  subclasses: [],
+  subclasses: ROGUE_SUBCLASSES,
   edition: 2014,
   table: {
     columns: [
@@ -199,7 +200,7 @@ export const ROGUE_2014: CharacterClass = {
     },
     {
       name: ClassFeatureName.SUBCLASS,
-      levels: [3, 9, 13, 17],
+      levels: [3],
       descriptionEn: {
         paragraphs: [
           {
