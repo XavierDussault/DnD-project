@@ -18,6 +18,7 @@ import {
 } from "./utils/utils";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
+import { SORCERER_SUBCLASSES } from "../subClasses/Sorcerer/sorcerer-subclasses";
 
 export const SORCERER_2014: CharacterClass = {
   type: ClassName.SORCERER,
@@ -49,7 +50,7 @@ export const SORCERER_2014: CharacterClass = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   spellCastingMethod: "learned",
-  subclasses: [],
+  subclasses: SORCERER_SUBCLASSES,
   table: {
     columns: [
       {
@@ -179,7 +180,7 @@ export const SORCERER_2014: CharacterClass = {
     },
     {
       name: ClassFeatureName.SUBCLASS,
-      levels: [1, 6, 14, 18],
+      levels: [1],
       descriptionEn: {
         paragraphs: [
           {

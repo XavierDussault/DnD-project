@@ -5,11 +5,15 @@ import { SubClassName } from "~dtos/enums/subclass-name";
 import { SUBCLASSCASTER_SPELL_SLOTS } from "~dtos/constants/classes/spellSlots";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
+import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 
 export const ARCANE_TRICKSTER: SubClass = {
   name: SubClassName.ARCANE_TRICKSTER,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  spellsUpgrades: [
+    { action: "learn", level: 3, spells: [SpellName.MAGE_HAND] },
+  ],
   table: {
     columns: [
       {
