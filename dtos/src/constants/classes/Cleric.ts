@@ -202,7 +202,7 @@ export const CLERIC_2014: CharacterClass = {
           {
             content: [
               "Au niveau 2, vous gagnez la capacité de canaliser l'énergie divine directement de votre divinité, en utilisant cette énergie pour alimenter des effets magiques. Vous commencez avec deux de ces effets : Repousser les morts-vivants et un effet déterminé par votre domaine. Certains domaines vous accordent des effets supplémentaires à mesure que vous progressez dans les niveaux, comme indiqué dans la description du domaine.",
-              "Lorsque vous utilisez Canalisation d'énergie divine, vous choisissez l'effet à créer. Vous devez ensuite terminer un repos court ou long pour utiliser à nouveau Canalisation d'énergie divine.",
+              "Lorsque vous utilisez Canalisation d'énergie divine, vous choisissez l'effet à créer. Vous devez ensuite terminer un court ou long repos pour utiliser à nouveau Canalisation d'énergie divine.",
               "Certains effets de Canalisation d'énergie divine nécessitent des jets de sauvegarde. Lorsque vous utilisez un tel effet de cette classe, le DC est égal à votre DC de sauvegarde des sorts de clerc.",
               "À partir du niveau 6, vous pouvez utiliser Canalisation d'énergie divine deux fois entre les repos, et à partir du niveau 18, vous pouvez l'utiliser trois fois entre les repos. Lorsque vous terminez un court ou long repos, vous récupérez vos utilisations dépensées.",
             ],

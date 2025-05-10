@@ -129,28 +129,28 @@ export const WIZARD_2014: CharacterClass = {
           {
             title: "Tours de magie",
             content: [
-              "Au niveau 1, vous connaissez trois tours de magie de votre choix dans la liste des sorts du magicien. Vous apprenez des sorts mineurs supplémentaires de votre choix aux niveaux supérieurs, comme indiqué dans la colonne Cantrips connus du tableau des sorciers.",
+              "Au niveau 1, vous connaissez trois tours de magie de votre choix dans la liste des sorts du magicien. Vous apprenez des sorts mineurs supplémentaires de votre choix aux niveaux supérieurs, comme indiqué dans la colonne Cantrips connus du tableau des magiciens.",
             ],
           },
           {
             title: "Livre de sorts",
             content: [
-              "Au niveau 1, vous disposez d'un livre de sorts contenant six sorts de sorcier de niveau 1 de votre choix. Votre livre de sorts est le référentiel des sorts de sorcier que vous connaissez, à l'exception de vos sorts mineurs, qui sont fixés dans votre esprit.",
+              "Au niveau 1, vous disposez d'un livre de sorts contenant six sorts de magicien de niveau 1 de votre choix. Votre livre de sorts est le référentiel des sorts de magicien que vous connaissez, à l'exception de vos sorts mineurs, qui sont fixés dans votre esprit.",
             ],
           },
           {
             title: "Préparer et lancer des sorts",
             content: [
-              "Le tableau des sorciers indique le nombre d'emplacements de sorts dont vous disposez pour lancer vos sorts de sorcier de niveau 1 et supérieur. Pour lancer l'un de ces sorts, vous devez dépenser un emplacement du niveau du sort ou supérieur. Vous récupérez tous les emplacements de sorts dépensés lorsque vous avez terminé. un long repos.",
-              "Vous préparez la liste des sorts de sorcier que vous pouvez lancer. Pour cela, choisissez dans votre grimoire un nombre de sorts de sorcier égal à votre modificateur d'Intelligence + votre niveau de sorcier (au minimum un sort). Les sorts doivent être de un niveau pour lequel vous disposez d'emplacements de sorts.",
-              "Par exemple, si vous êtes un sorcier de niveau 3, vous disposez de quatre emplacements de sorts de niveau 1 et de deux emplacements de sorts de niveau 2. Avec une Intelligence de 16, votre liste de sorts préparés peut inclure six sorts de niveau 1 ou 2, en n'importe quelle combinaison, choisie dans votre livre de sorts. Si vous préparez le missile magique de sort de niveau 1, vous pouvez le lancer en utilisant un emplacement de niveau 1 ou 2. Lancer le sort ne le supprime pas de votre liste de sorts préparés. ",
-              "Vous pouvez modifier votre liste de sorts préparés lorsque vous terminez un long repos. Préparer une nouvelle liste de sorts de sorcier nécessite du temps passé à étudier votre grimoire et à mémoriser les incantations et les gestes que vous devez effectuer pour lancer le sort : au moins 1 minute par niveau de sort. pour chaque sort de votre liste.",
+              "Le tableau des magiciens indique le nombre d'emplacements de sorts dont vous disposez pour lancer vos sorts de magicien de niveau 1 et supérieur. Pour lancer l'un de ces sorts, vous devez dépenser un emplacement du niveau du sort ou supérieur. Vous récupérez tous les emplacements de sorts dépensés lorsque vous avez terminé. un long repos.",
+              "Vous préparez la liste des sorts de magicien que vous pouvez lancer. Pour cela, choisissez dans votre grimoire un nombre de sorts de magicien égal à votre modificateur d'Intelligence + votre niveau de magicien (au minimum un sort). Les sorts doivent être de un niveau pour lequel vous disposez d'emplacements de sorts.",
+              "Par exemple, si vous êtes un magicien de niveau 3, vous disposez de quatre emplacements de sorts de niveau 1 et de deux emplacements de sorts de niveau 2. Avec une Intelligence de 16, votre liste de sorts préparés peut inclure six sorts de niveau 1 ou 2, en n'importe quelle combinaison, choisie dans votre livre de sorts. Si vous préparez le missile magique de sort de niveau 1, vous pouvez le lancer en utilisant un emplacement de niveau 1 ou 2. Lancer le sort ne le supprime pas de votre liste de sorts préparés. ",
+              "Vous pouvez modifier votre liste de sorts préparés lorsque vous terminez un long repos. Préparer une nouvelle liste de sorts de magicien nécessite du temps passé à étudier votre grimoire et à mémoriser les incantations et les gestes que vous devez effectuer pour lancer le sort : au moins 1 minute par niveau de sort. pour chaque sort de votre liste.",
             ],
           },
           {
             title: "Aptitude de lancement de sorts",
             content: [
-              "L'Intelligence est votre capacité de lancement de sorts pour vos sorts de sorcier, puisque vous apprenez vos sorts grâce à une étude et une mémorisation dédiées. Vous utilisez votre Intelligence chaque fois qu'un sort fait référence à votre capacité de lancement de sorts. De plus, vous utilisez votre modificateur d'Intelligence lors de la définition du DC du jet de sauvegarde pour un sort de sorcier que vous lancez et lorsque vous effectuez un jet d'attaque avec un sort.",
+              "L'Intelligence est votre capacité de lancement de sorts pour vos sorts de magicien, puisque vous apprenez vos sorts grâce à une étude et une mémorisation dédiées. Vous utilisez votre Intelligence chaque fois qu'un sort fait référence à votre capacité de lancement de sorts. De plus, vous utilisez votre modificateur d'Intelligence lors de la définition du DC du jet de sauvegarde pour un sort de magicien que vous lancez et lorsque vous effectuez un jet d'attaque avec un sort.",
               "<strong>DC sauvetage de sorts</strong> = 8 + bonus de maîtrise + modificateur d'Intelligence",
               "<strong>Modificateur attaque de sorts</strong> = bonus de maîtrise + modificateur d'Intelligence",
             ],
@@ -158,19 +158,19 @@ export const WIZARD_2014: CharacterClass = {
           {
             title: "Lancement de rituel",
             content: [
-              "Vous pouvez lancer n'importe quel sort de sorcier que vous connaissez comme rituel si ce sort porte l'étiquette rituelle et que vous l'avez dans votre livre de sorts. Vous n'avez pas besoin de préparer le sort.",
+              "Vous pouvez lancer n'importe quel sort de magicien que vous connaissez comme rituel si ce sort porte l'étiquette rituelle et que vous l'avez dans votre livre de sorts. Vous n'avez pas besoin de préparer le sort.",
             ],
           },
           {
             title: "Concentration pour lancer des sorts",
             content: [
-              "Vous pouvez utiliser un focus arcanique comme focus de lancement de sorts pour vos sorts de sorcier.",
+              "Vous pouvez utiliser un focus arcanique comme focus de lancement de sorts pour vos sorts de magicien.",
             ],
           },
           {
             title: "Sorts connus de niveau 1 ou plus",
             content: [
-              "Chaque fois que vous gagnez un niveau de sorcier, vous pouvez ajouter gratuitement deux sorts de sorcier de votre choix à votre grimoire. Chacun de ces sorts doit être d'un niveau pour lequel vous disposez d'emplacements de sorts, comme indiqué sur le tableau des sorciers. Dans vos aventures , vous trouverez peut-être d'autres sorts que vous pourrez ajouter à votre grimoire.",
+              "Chaque fois que vous gagnez un niveau de magicien, vous pouvez ajouter gratuitement deux sorts de magicien de votre choix à votre grimoire. Chacun de ces sorts doit être d'un niveau pour lequel vous disposez d'emplacements de sorts, comme indiqué sur le tableau des magiciens. Dans vos aventures , vous trouverez peut-être d'autres sorts que vous pourrez ajouter à votre grimoire.",
             ],
           },
         ],
@@ -194,7 +194,7 @@ export const WIZARD_2014: CharacterClass = {
           {
             content: [
               "Vous avez appris à récupérer une partie de votre énergie magique en étudiant votre livre de sorts. Une fois par jour, lorsque vous terminez un court repos, vous pouvez choisir des emplacements de sorts dépensés à récupérer. Les emplacements de sorts peuvent avoir un niveau combiné égal ou inférieur à la moitié de votre niveau d'assistant (arrondi au supérieur), et aucun des emplacements ne peut être de niveau 6 ou supérieur.",
-              "Par exemple, si vous êtes un sorcier de niveau 4, vous pouvez récupérer jusqu'à deux niveaux d'emplacements de sorts. Vous pouvez récupérer soit un emplacement de sorts de niveau 2, soit deux emplacements de sorts de niveau 1.",
+              "Par exemple, si vous êtes un magicien de niveau 4, vous pouvez récupérer jusqu'à deux niveaux d'emplacements de sorts. Vous pouvez récupérer soit un emplacement de sorts de niveau 2, soit deux emplacements de sorts de niveau 1.",
             ],
           },
         ],
@@ -261,7 +261,7 @@ export const WIZARD_2014: CharacterClass = {
         paragraphs: [
           {
             content: [
-              "Au niveau 18, vous maîtrisez tellement certains sorts que vous pouvez les lancer à volonté. Choisissez un sort de sorcier de niveau 1 et un sort de sorcier de niveau 2 qui se trouvent dans votre livre de sorts. Vous pouvez lancer ces sorts à leur niveau le plus bas. sans dépenser un emplacement de sort lorsque vous les avez préparés. Si vous souhaitez lancer l'un ou l'autre sort à un niveau supérieur, vous devez dépenser un emplacement de sort comme d'habitude.",
+              "Au niveau 18, vous maîtrisez tellement certains sorts que vous pouvez les lancer à volonté. Choisissez un sort de magicien de niveau 1 et un sort de magicien de niveau 2 qui se trouvent dans votre livre de sorts. Vous pouvez lancer ces sorts à leur niveau le plus bas. sans dépenser un emplacement de sort lorsque vous les avez préparés. Si vous souhaitez lancer l'un ou l'autre sort à un niveau supérieur, vous devez dépenser un emplacement de sort comme d'habitude.",
               "En passant 8 heures en étude, vous pouvez échanger un ou les deux sorts que vous avez choisis contre différents sorts de mêmes niveaux.",
             ],
           },
@@ -294,7 +294,7 @@ export const WIZARD_2014: CharacterClass = {
         paragraphs: [
           {
             content: [
-              "Lorsque vous atteignez le niveau 20, vous maîtrisez deux sorts puissants et pouvez les lancer avec peu d'effort. Choisissez deux sorts de sorcier de niveau 3 dans votre livre de sorts comme sorts de signature. Vous avez toujours ces sorts préparés, ils ne comptent pas contre le nombre de sorts que vous avez préparés, et vous pouvez lancer chacun d'eux une fois au niveau 3 sans dépenser un emplacement de sort. Lorsque vous le faites, vous ne pouvez plus le faire avant d'avoir terminé un repos court ou long.",
+              "Lorsque vous atteignez le niveau 20, vous maîtrisez deux sorts puissants et pouvez les lancer avec peu d'effort. Choisissez deux sorts de magicien de niveau 3 dans votre livre de sorts comme sorts de signature. Vous avez toujours ces sorts préparés, ils ne comptent pas contre le nombre de sorts que vous avez préparés, et vous pouvez lancer chacun d'eux une fois au niveau 3 sans dépenser un emplacement de sort. Lorsque vous le faites, vous ne pouvez plus le faire avant d'avoir terminé un court ou long repos.",
               "Si vous souhaitez lancer l'un ou l'autre sort à un niveau supérieur, vous devez dépenser un emplacement de sort comme d'habitude.",
             ],
           },

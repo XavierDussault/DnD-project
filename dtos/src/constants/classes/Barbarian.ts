@@ -321,7 +321,7 @@ export const BARBARIAN_2014: CharacterClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 11, votre rage peut vous maintenir en vie malgré des blessures graves. Si vous tombez à 0 points de vie en étant en rage et que vous ne mourez pas instantanément, vous pouvez faire un jet de sauvegarde de Constitution (DC 10). Si vous réussissez, vous tombez à 1 point de vie au lieu de 0. Chaque fois que vous utilisez cette capacité après la première, la DC augmente de 5. Lorsque vous terminez un repos court ou long, la DC revient à 10.",
+              "À partir du niveau 11, votre rage peut vous maintenir en vie malgré des blessures graves. Si vous tombez à 0 points de vie en étant en rage et que vous ne mourez pas instantanément, vous pouvez faire un jet de sauvegarde de Constitution (DC 10). Si vous réussissez, vous tombez à 1 point de vie au lieu de 0. Chaque fois que vous utilisez cette capacité après la première, la DC augmente de 5. Lorsque vous terminez un court ou long repos, la DC revient à 10.",
             ],
           },
         ],

@@ -116,7 +116,7 @@ export const OATH_OF_THE_ANCIENTS: SubClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 15, lorsque vous êtes réduit à 0 point de vie sans être tué sur le coup, vous pouvez choisir de le réduire à 1 point de vie. Une fois cette capacité utilisée, vous ne pourrez plus la réutiliser avant d'avoir terminé un repos long.",
+              "À partir du niveau 15, lorsque vous êtes réduit à 0 point de vie sans être tué sur le coup, vous pouvez choisir de le réduire à 1 point de vie. Une fois cette capacité utilisée, vous ne pourrez plus la réutiliser avant d'avoir terminé un long repos.",
               "De plus, vous ne souffrez d’aucun des inconvénients de la vieillesse et vous ne pouvez pas vieillir comme par magie.",
             ],
           },
@@ -151,7 +151,7 @@ export const OATH_OF_THE_ANCIENTS: SubClass = {
               createUnorderedListDescription([
                 "Au début de chacun de vos tours, vous regagnez 10 points de vie.",
                 "À chaque fois que vous lancez un sort de paladin dont le temps d'incantation est d'1 action, vous pouvez le lancer en utilisant une action bonus à la place.",
-                "Les créatures ennemies à moins de 3 mètres de vous ont un désavantage aux jets de sauvegarde contre vos sorts de paladin et vos options Canalisation d'énergie divine.",
+                "Les créatures ennemies à moins de 10 pieds de vous ont un désavantage aux jets de sauvegarde contre vos sorts de paladin et vos options Canalisation d'énergie divine.",
               ]),
               "Une fois que vous avez utilisé cette abilité, vous ne pouvez plus l'utiliser tant que vous n'avez pas terminé un long repos.",
             ],

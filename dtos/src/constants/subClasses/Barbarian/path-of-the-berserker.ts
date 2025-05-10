@@ -69,7 +69,7 @@ export const PATH_OF_THE_BERSERKER: SubClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 10, vous pouvez utiliser votre action pour effrayer quelqu'un par votre présence menaçante. Pour ce faire, choisissez une créature visible à 9 mètres ou moins de vous. Si la créature vous voit ou vous entend, elle doit réussir un jet de sauvegarde de Sagesse (DD égal à 8 + votre bonus de maîtrise + votre modificateur de Charisme) ou être effrayée par vous jusqu'à la fin de votre prochain tour. Lors des tours suivants, vous pouvez utiliser votre action pour prolonger la durée de cet effet sur la créature effrayée jusqu'à la fin de votre prochain tour. Cet effet prend fin si la créature termine son tour hors de votre ligne de vue ou à plus de 18 mètres de vous.",
+              "À partir du niveau 10, vous pouvez utiliser votre action pour effrayer quelqu'un par votre présence menaçante. Pour ce faire, choisissez une créature visible à 30 pieds ou moins de vous. Si la créature vous voit ou vous entend, elle doit réussir un jet de sauvegarde de Sagesse (DD égal à 8 + votre bonus de maîtrise + votre modificateur de Charisme) ou être effrayée par vous jusqu'à la fin de votre prochain tour. Lors des tours suivants, vous pouvez utiliser votre action pour prolonger la durée de cet effet sur la créature effrayée jusqu'à la fin de votre prochain tour. Cet effet prend fin si la créature termine son tour hors de votre ligne de vue ou à plus de 60 pieds de vous.",
               "Si la créature réussit son jet de sauvegarde, vous ne pouvez plus utiliser cette capacité sur elle pendant 24 heures.",
             ],
           },

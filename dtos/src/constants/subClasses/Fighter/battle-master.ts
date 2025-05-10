@@ -63,7 +63,7 @@ export const BATTLE_MASTER: SubClass = {
             content: [
               "Lorsque vous choisissez cet archétype au niveau 3, vous apprenez des manœuvres alimentées par des dés spéciaux appelés dés de supériorité.",
               "<strong>Manœuvres.</strong> Vous apprenez trois manœuvres de votre choix. Nombre d'entre elles améliorent une attaque d'une manière ou d'une autre. Vous ne pouvez utiliser qu'une seule manœuvre par attaque. Vous apprenez deux manœuvres supplémentaires de votre choix aux niveaux 7, 10 et 15. Chaque fois que vous apprenez une nouvelle manœuvre, vous pouvez également remplacer une manœuvre connue par une autre.",
-              "<strong>Dés de supériorité.</strong> Vous disposez de quatre dés de supériorité, des d8. Un dé de supériorité est dépensé lorsque vous l'utilisez. Vous récupérez tous vos dés de supériorité dépensés à la fin d'un repos court ou long. Vous gagnez un autre dé de supériorité au niveau 7, puis un autre au niveau 15.",
+              "<strong>Dés de supériorité.</strong> Vous disposez de quatre dés de supériorité, des d8. Un dé de supériorité est dépensé lorsque vous l'utilisez. Vous récupérez tous vos dés de supériorité dépensés à la fin d'un court ou long repos. Vous gagnez un autre dé de supériorité au niveau 7, puis un autre au niveau 15.",
               "<strong>Jets de sauvegarde.</strong> Certaines de vos manœuvres nécessitent que votre cible effectue un jet de sauvegarde pour résister à leurs effets. Le DD du jet de sauvegarde est calculé comme suit :",
               "<strong>DC de sauvegarde de manœuvre</strong> = 8 + votre bonus de maîtrise + votre modificateur de Force ou de Dextérité (au choix)",
             ],

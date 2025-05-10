@@ -63,8 +63,8 @@ export const OATH_OF_VENGEANCE: SubClass = {
             content: [
               "Lorsque vous prêtez ce serment au niveau 3, vous obtenez les deux options de Canalisation d'énergie divine suivantes.",
               createUnorderedListDescription([
-                "<strong>Conspuer l'ennemi.</strong> Par une action, vous présentez votre symbole sacré et récitez une prière de dénonciation à l'aide de votre Canalisation de Divinité. Choisissez une créature visible à 18 mètres ou moins de vous. Cette créature doit effectuer un jet de sauvegarde de Sagesse, sauf si elle est immunisée contre la peur. Les démons et les morts-vivants subissent un désavantage sur ce jet de sauvegarde.<br>En cas d'échec, la créature est effrayée pendant 1 minute ou jusqu'à ce qu'elle subisse des dégâts. Tant qu'elle est effrayée, sa vitesse est nulle et elle ne peut bénéficier d'aucun bonus de vitesse.<br>En cas de réussite, sa vitesse est divisée par deux pendant 1 minute ou jusqu'à ce qu'elle subisse des dégâts.s",
-                "<strong>Jurer inimitié.</strong> Par une action bonus, vous pouvez prononcer un vœu d'inimitié contre une créature visible à moins de 3 mètres de vous, en utilisant votre Canalisation de Divinité. Vous bénéficiez d'un avantage sur vos jets d'attaque contre la créature pendant 1 minute ou jusqu'à ce qu'elle tombe à 0 point de vie ou perde connaissance.",
+                "<strong>Conspuer l'ennemi.</strong> Par une action, vous présentez votre symbole sacré et récitez une prière de dénonciation à l'aide de votre Canalisation de Divinité. Choisissez une créature visible à 60 pieds ou moins de vous. Cette créature doit effectuer un jet de sauvegarde de Sagesse, sauf si elle est immunisée contre la peur. Les démons et les morts-vivants subissent un désavantage sur ce jet de sauvegarde.<br>En cas d'échec, la créature est effrayée pendant 1 minute ou jusqu'à ce qu'elle subisse des dégâts. Tant qu'elle est effrayée, sa vitesse est nulle et elle ne peut bénéficier d'aucun bonus de vitesse.<br>En cas de réussite, sa vitesse est divisée par deux pendant 1 minute ou jusqu'à ce qu'elle subisse des dégâts.s",
+                "<strong>Jurer inimitié.</strong> Par une action bonus, vous pouvez prononcer un vœu d'inimitié contre une créature visible à moins de 10 pieds de vous, en utilisant votre Canalisation de Divinité. Vous bénéficiez d'un avantage sur vos jets d'attaque contre la créature pendant 1 minute ou jusqu'à ce qu'elle tombe à 0 point de vie ou perde connaissance.",
               ]),
             ],
           },
@@ -139,7 +139,7 @@ export const OATH_OF_VENGEANCE: SubClass = {
               "Au niveau 20, vous pouvez prendre la forme d'un vengeur angélique. Par votre action, vous subissez une transformation. Pendant 1 heure, vous bénéficiez des avantages suivants :",
               createUnorderedListDescription([
                 "Des ailes poussent dans votre dos et vous confèrent une vitesse de vol de 60 pieds.",
-                "Vous émettez une aura de menace dans un rayon de 9 mètres. La première fois qu'une créature ennemie pénètre dans l'aura ou y commence son tour au cours d'un combat, elle doit réussir un jet de sauvegarde de Sagesse pour ne pas avoir peur de vous pendant 1 minute ou jusqu'à ce qu'elle subisse des dégâts. Les jets d'attaque contre la créature effrayée ont l'avantage.",
+                "Vous émettez une aura de menace dans un rayon de 30 pieds. La première fois qu'une créature ennemie pénètre dans l'aura ou y commence son tour au cours d'un combat, elle doit réussir un jet de sauvegarde de Sagesse pour ne pas avoir peur de vous pendant 1 minute ou jusqu'à ce qu'elle subisse des dégâts. Les jets d'attaque contre la créature effrayée ont l'avantage.",
               ]),
               "Une fois que vous avez utilisé cette abilité, vous ne pouvez plus l'utiliser tant que vous n'avez pas terminé un long repos.",
             ],

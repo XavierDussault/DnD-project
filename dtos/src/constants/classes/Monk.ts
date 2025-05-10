@@ -214,7 +214,7 @@ export const MONK_2014: CharacterClass = {
             content: [
               "Dès le niveau 2, votre entraînement vous permet d’exploiter l’énergie mystique du ki. Votre accès à cette énergie est représenté par un certain nombre de points ki. Votre niveau de moine détermine le nombre de points dont vous disposez, comme indiqué dans la colonne Points Ki du tableau Moine.",
               "Vous pouvez dépenser ces points pour alimenter diverses fonctionnalités du ki. Vous commencez à connaître trois de ces fonctionnalités : Rafale de coups, Défense passive et Pas du vent. Vous apprenez davantage de fonctionnalités du ki à mesure que vous gagnez des niveaux dans cette classe.",
-              "Lorsque vous dépensez un point de ki, il n'est pas disponible jusqu'à ce que vous ayez terminé un repos court ou long, à la fin duquel vous récupérez tout votre ki dépensé en vous. Vous devez passer au moins 30 minutes de repos à méditer pour retrouver vos points ki.",
+              "Lorsque vous dépensez un point de ki, il n'est pas disponible jusqu'à ce que vous ayez terminé un court ou long repos, à la fin duquel vous récupérez tout votre ki dépensé en vous. Vous devez passer au moins 30 minutes de repos à méditer pour retrouver vos points ki.",
               "Certaines de vos fonctionnalités ki nécessitent que votre cible effectue un jet de sauvegarde pour résister aux effets de la fonctionnalité. Le DC du jet de sauvegarde est calculé comme suit :",
               "<strong>DC sauvetage de Ki</strong> = bonus de maîtrise + modificateur de Sagesse",
             ],

@@ -149,7 +149,7 @@ export const DRACONIC_BLOODLINE: SubClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 18, vous pouvez canaliser la présence terrifiante de votre ancêtre dragon, provoquant la stupeur ou la peur autour de vous. Par une action, vous pouvez dépenser 5 points de sorcellerie pour utiliser ce pouvoir et dégager une aura de crainte ou de peur (au choix) à une distance de 18 mètres. Pendant 1 minute ou jusqu'à ce que vous perdiez votre concentration (comme si vous lanciez un sort de concentration), chaque créature hostile qui commence son tour dans cette aura doit réussir un jet de sauvegarde de Sagesse ou être charmée (si vous avez choisi la crainte) ou effrayée (si vous avez choisi la peur) jusqu'à ce que l'aura disparaisse. Une créature qui réussit ce jet de sauvegarde est immunisée contre votre aura pendant 24 heures.",
+              "À partir du niveau 18, vous pouvez canaliser la présence terrifiante de votre ancêtre dragon, provoquant la stupeur ou la peur autour de vous. Par une action, vous pouvez dépenser 5 points de sorcellerie pour utiliser ce pouvoir et dégager une aura de crainte ou de peur (au choix) à une distance de 60 pieds. Pendant 1 minute ou jusqu'à ce que vous perdiez votre concentration (comme si vous lanciez un sort de concentration), chaque créature hostile qui commence son tour dans cette aura doit réussir un jet de sauvegarde de Sagesse ou être charmée (si vous avez choisi la crainte) ou effrayée (si vous avez choisi la peur) jusqu'à ce que l'aura disparaisse. Une créature qui réussit ce jet de sauvegarde est immunisée contre votre aura pendant 24 heures.",
             ],
           },
         ],

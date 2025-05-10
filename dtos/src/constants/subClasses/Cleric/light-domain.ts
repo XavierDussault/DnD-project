@@ -78,7 +78,7 @@ export const LIGHT_DOMAIN: SubClass = {
           {
             content: [
               "Au niveau 1, vous pouvez également interposer une lumière divine entre vous et un ennemi attaquant. Lorsque vous êtes attaqué par une créature visible à moins de 30 pieds de vous, vous pouvez utiliser votre réaction pour infliger un désavantage au jet d'attaque, provoquant un éclat de lumière devant l'attaquant avant qu'il ne touche ou ne rate sa cible. Un attaquant qui ne peut pas être aveuglé est immunisé contre cette capacité.",
-              "Vous pouvez utiliser cette capacité un nombre de fois égal à votre modificateur de Sagesse (au moins une fois). Vous récupérez toutes les utilisations dépensées à la fin d'un repos long.",
+              "Vous pouvez utiliser cette capacité un nombre de fois égal à votre modificateur de Sagesse (au moins une fois). Vous récupérez toutes les utilisations dépensées à la fin d'un long repos.",
             ],
           },
         ],

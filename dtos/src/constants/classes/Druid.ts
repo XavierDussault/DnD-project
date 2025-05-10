@@ -235,7 +235,7 @@ export const DRUID_2014: CharacterClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 2, vous pouvez utiliser votre action pour prendre comme par magie la forme d'une bête que vous avez déjà vue. Vous pouvez utiliser cette fonctionnalité deux fois. Vous récupérez les utilisations dépensées lorsque vous terminez un repos court ou long.",
+              "À partir du niveau 2, vous pouvez utiliser votre action pour prendre comme par magie la forme d'une bête que vous avez déjà vue. Vous pouvez utiliser cette fonctionnalité deux fois. Vous récupérez les utilisations dépensées lorsque vous terminez un court ou long repos.",
               "Votre niveau de druide détermine les bêtes en lesquelles vous pouvez vous transformer, comme indiqué dans le tableau des formes de bêtes. Au niveau 2, par exemple, vous pouvez vous transformer en n’importe quelle bête ayant un indice de défi de 1/4 ou moins et qui n’a pas de vitesse de vol ou de nage.",
             ],
           },

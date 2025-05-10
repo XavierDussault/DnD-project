@@ -188,7 +188,7 @@ export const SUPERIOR_TECHNIQUE: FightingStyle = {
   descriptionFr: {
     title: "Technique supérieure",
     content: [
-      "Vous apprenez une manœuvre de votre choix parmi celles disponibles pour l'archétype Maître de comat. Si une manœuvre que vous utilisez nécessite que votre cible effectue un jet de sauvegarde pour résister aux effets de la manœuvre, le DC du jet de sauvegarde est égal à 8 + votre bonus de maîtrise + votre modificateur de Force ou de Dextérité (au choix). Vous gagnez un dé de supériorité, qui est un d6 (ce dé s'ajoute à tous les dés de supériorité que vous possédez d'une autre source). Ce dé est utilisé pour alimenter vos manœuvres. Vous récupérez vos dés de supériorité dépensés lorsque vous terminez un repos court ou long.",
+      "Vous apprenez une manœuvre de votre choix parmi celles disponibles pour l'archétype Maître de comat. Si une manœuvre que vous utilisez nécessite que votre cible effectue un jet de sauvegarde pour résister aux effets de la manœuvre, le DC du jet de sauvegarde est égal à 8 + votre bonus de maîtrise + votre modificateur de Force ou de Dextérité (au choix). Vous gagnez un dé de supériorité, qui est un d6 (ce dé s'ajoute à tous les dés de supériorité que vous possédez d'une autre source). Ce dé est utilisé pour alimenter vos manœuvres. Vous récupérez vos dés de supériorité dépensés lorsque vous terminez un court ou long repos.",
     ],
   },
 };

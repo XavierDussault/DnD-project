@@ -79,7 +79,7 @@ export const FIGHTER_2014: CharacterClass = {
         paragraphs: [
           {
             content: [
-              "Vous disposez d’une réserve d’endurance limitée sur laquelle vous pouvez puiser pour vous protéger du danger. A votre tour, vous pouvez utiliser une action bonus pour récupérer des points de vie égaux à 1d10 + votre niveau de combattant. Une fois que vous utilisez cette fonctionnalité, vous devez terminer un repos court ou long avant de pouvoir l'utiliser à nouveau.",
+              "Vous disposez d’une réserve d’endurance limitée sur laquelle vous pouvez puiser pour vous protéger du danger. A votre tour, vous pouvez utiliser une action bonus pour récupérer des points de vie égaux à 1d10 + votre niveau de combattant. Une fois que vous utilisez cette fonctionnalité, vous devez terminer un court ou long repos avant de pouvoir l'utiliser à nouveau.",
             ],
           },
         ],
@@ -103,7 +103,7 @@ export const FIGHTER_2014: CharacterClass = {
           {
             content: [
               "À partir du 2e niveau, vous pouvez dépasser un instant vos limites habituelles. À votre tour, vous pouvez effectuer une action supplémentaire en plus de votre action habituelle et d’une éventuelle action bonus.",
-              "Une fois que vous utilisez cette fonctionnalité, vous devez terminer un repos court ou long avant de pouvoir l'utiliser à nouveau. À partir du niveau 17, vous pouvez l'utiliser deux fois avant un repos, mais une seule fois au cours du même tour.",
+              "Une fois que vous utilisez cette fonctionnalité, vous devez terminer un court ou long repos avant de pouvoir l'utiliser à nouveau. À partir du niveau 17, vous pouvez l'utiliser deux fois avant un repos, mais une seule fois au cours du même tour.",
             ],
           },
         ],

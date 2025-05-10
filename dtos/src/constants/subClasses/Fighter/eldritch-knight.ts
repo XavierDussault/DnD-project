@@ -91,7 +91,7 @@ export const ELDRITCH_KNIGHT: SubClass = {
           {
             title: "Emplacements de sorts",
             content: [
-              "Le tableau de lancement de sorts du Chevalier occulte indique le nombre d'emplacements de sorts dont vous disposez pour lancer vos sorts de magicien de niveau 1 et supérieur. Pour lancer un de ces sorts, vous devez dépenser un emplacement de son niveau ou supérieur. Vous récupérez tous les emplacements de sorts dépensés à la fin d'un repos long.",
+              "Le tableau de lancement de sorts du Chevalier occulte indique le nombre d'emplacements de sorts dont vous disposez pour lancer vos sorts de magicien de niveau 1 et supérieur. Pour lancer un de ces sorts, vous devez dépenser un emplacement de son niveau ou supérieur. Vous récupérez tous les emplacements de sorts dépensés à la fin d'un long repos.",
               "Par exemple, si vous connaissez le sort Bouclier de niveau 1 et que vous disposez d'un emplacement de sort de niveau 1 et d'un emplacement de sort de niveau 2 disponibles, vous pouvez lancer Bouclier en utilisant l'un ou l'autre emplacement.",
             ],
           },
@@ -202,7 +202,7 @@ export const ELDRITCH_KNIGHT: SubClass = {
         paragraphs: [
           {
             content: [
-              "Au niveau 15, vous pouvez vous téléporter jusqu'à 9 mètres vers un espace libre visible grâce à votre Surtension. Vous pouvez vous téléporter avant ou après l'action supplémentaire.",
+              "Au niveau 15, vous pouvez vous téléporter jusqu'à 30 pieds vers un espace libre visible grâce à votre Surtension. Vous pouvez vous téléporter avant ou après l'action supplémentaire.",
             ],
           },
         ],

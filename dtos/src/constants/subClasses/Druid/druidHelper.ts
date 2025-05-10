@@ -331,7 +331,7 @@ export function createCircleOfTheLandSubclass(
           paragraphs: [
             {
               content: [
-                "À partir du niveau 2, vous pouvez récupérer une partie de votre énergie magique en méditant et en communion avec la nature. Lors d'un repos court, vous choisissez les emplacements de sorts dépensés à récupérer. Le niveau combiné des emplacements de sorts peut être inférieur ou égal à la moitié de votre niveau de druide (arrondi au supérieur), et aucun emplacement ne peut être de niveau 6 ou supérieur. Vous ne pouvez pas réutiliser cette capacité avant d'avoir terminé un repos long.",
+                "À partir du niveau 2, vous pouvez récupérer une partie de votre énergie magique en méditant et en communion avec la nature. Lors d'un court repos, vous choisissez les emplacements de sorts dépensés à récupérer. Le niveau combiné des emplacements de sorts peut être inférieur ou égal à la moitié de votre niveau de druide (arrondi au supérieur), et aucun emplacement ne peut être de niveau 6 ou supérieur. Vous ne pouvez pas réutiliser cette capacité avant d'avoir terminé un long repos.",
                 "Par exemple, un druide de niveau 4 peut récupérer jusqu'à deux niveaux d'emplacements de sorts. Vous pouvez récupérer soit un emplacement de niveau 2, soit deux emplacements de niveau 1.",
               ],
             },

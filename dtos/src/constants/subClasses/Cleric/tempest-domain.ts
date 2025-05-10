@@ -92,7 +92,7 @@ export const TEMPEST_DOMAIN: SubClass = {
           {
             content: [
               "Au niveau 1, vous pouvez également repousser les attaquants avec force. Lorsqu'une créature visible à 5 pieds ou moins de vous vous attaque, vous pouvez utiliser votre réaction pour lui faire effectuer un jet de sauvegarde de Dextérité. La créature subit 2d8 dégâts de foudre ou de tonnerre (au choix) en cas d'échec, et la moitié de ces dégâts en cas de réussite.",
-              "Vous pouvez utiliser cette capacité un nombre de fois égal à votre modificateur de Sagesse (au moins une fois). Vous récupérez toutes les utilisations dépensées à la fin d'un repos long.",
+              "Vous pouvez utiliser cette capacité un nombre de fois égal à votre modificateur de Sagesse (au moins une fois). Vous récupérez toutes les utilisations dépensées à la fin d'un long repos.",
             ],
           },
         ],

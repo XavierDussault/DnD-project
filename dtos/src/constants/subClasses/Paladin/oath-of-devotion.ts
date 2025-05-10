@@ -91,7 +91,7 @@ export const OATH_OF_DEVOTION: SubClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 7, vous et les créatures alliées à moins de 3 mètres de vous ne pouvez pas être charmés lorsque vous êtes conscient.",
+              "À partir du niveau 7, vous et les créatures alliées à moins de 10 pieds de vous ne pouvez pas être charmés lorsque vous êtes conscient.",
               "Au niveau 18, la portée de cette aura augmente à 30 pieds.",
             ],
           },
@@ -139,7 +139,7 @@ export const OATH_OF_DEVOTION: SubClass = {
         paragraphs: [
           {
             content: [
-              "Au niveau 20, par une action, vous pouvez émettre une aura de soleil. Pendant 1 minute, une lumière vive rayonne de vous dans un rayon de 9 mètres, et une faible lumière brille à 30 pieds au-delà.",
+              "Au niveau 20, par une action, vous pouvez émettre une aura de soleil. Pendant 1 minute, une lumière vive rayonne de vous dans un rayon de 30 pieds, et une faible lumière brille à 30 pieds au-delà.",
               "À chaque fois qu'une créature ennemie commence son tour dans la lumière vive, la créature subit 10 dégâts radiants.",
               "De plus, pendant toute la durée, vous bénéficiez d'un avantage sur les jets de sauvegarde contre les sorts lancés par les démons ou les morts-vivants.",
               "Une fois que vous avez utilisé cette abilité, vous ne pouvez plus l'utiliser tant que vous n'avez pas terminé un long repos.",

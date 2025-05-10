@@ -94,14 +94,14 @@ export const ARCANE_TRICKSTER: SubClass = {
           {
             title: "Emplacements de sorts",
             content: [
-              "Le tableau de lancement de sorts de l'Arnaqueur arcanique indique le nombre d'emplacements de sorts dont vous disposez pour lancer vos sorts de magicien de niveau 1 et supérieur. Pour lancer un de ces sorts, vous devez dépenser un emplacement de son niveau ou supérieur. Vous récupérez tous les emplacements de sorts dépensés à la fin d'un repos long.",
+              "Le tableau de lancement de sorts de l'Arnaqueur arcanique indique le nombre d'emplacements de sorts dont vous disposez pour lancer vos sorts de magicien de niveau 1 et supérieur. Pour lancer un de ces sorts, vous devez dépenser un emplacement de son niveau ou supérieur. Vous récupérez tous les emplacements de sorts dépensés à la fin d'un long repos.",
               "Par exemple, si vous connaissez le sort de niveau 1 Charme-personne et que vous avez un emplacement de sort de niveau 1 et un emplacement de sort de niveau 2 disponibles, vous pouvez lancer Charme-personne en utilisant l'un ou l'autre emplacement.",
             ],
           },
           {
             title: "Sorts connus de niveau 1 ou plus",
             content: [
-              "Vous connaissez trois sorts de sorcier de niveau 1 de votre choix, dont deux que vous devez choisir parmi les sorts d'enchantement et d'illusion de la liste des sorts de magicien.",
+              "Vous connaissez trois sorts de magicien de niveau 1 de votre choix, dont deux que vous devez choisir parmi les sorts d'enchantement et d'illusion de la liste des sorts de magicien.",
               "La colonne Sorts connus du tableau de lancement de sorts de l'Arnaqueur arcanique indique quand vous apprenez davantage de sorts de magicien de niveau 1 ou supérieur. Chacun de ces sorts doit être un enchantement ou une illusion de votre choix, et doit être d'un niveau pour lequel vous disposez d'emplacements de sort. Par exemple, lorsque vous atteignez le niveau 7 dans cette classe, vous pouvez apprendre un nouveau sort de niveau 1 ou 2.",
               "Les sorts que vous apprenez aux niveaux 8, 14 et 20 peuvent provenir de n'importe quelle école de magie.",
               "À chaque fois que vous gagnez un niveau dans cette classe, vous pouvez remplacer un sort de magicien que vous connaissez par un autre de votre choix, issu de la liste des sorts de magicien. Le nouveau sort doit être d'un niveau pour lequel vous disposez d'emplacements de sorts, et il doit s'agir d'un sort d'enchantement ou d'illusion, sauf si vous remplacez un sort acquis aux niveaux 3, 8, 14 ou 20, quelle que soit l'école de magie.",
@@ -192,7 +192,7 @@ export const ARCANE_TRICKSTER: SubClass = {
         paragraphs: [
           {
             content: [
-              "Au niveau 13, vous obtenez la capacité de distraire vos cibles avec votre Main de Mage . Par une action bonus à votre tour, vous pouvez désigner une créature à 1,50 mètre ou moins de la main spectrale créée par le sort. Cela vous confère un avantage sur vos jets d'attaque contre cette créature jusqu'à la fin du tour.",
+              "Au niveau 13, vous obtenez la capacité de distraire vos cibles avec votre Main de Mage . Par une action bonus à votre tour, vous pouvez désigner une créature à 5 pieds ou moins de la main spectrale créée par le sort. Cela vous confère un avantage sur vos jets d'attaque contre cette créature jusqu'à la fin du tour.",
             ],
           },
         ],

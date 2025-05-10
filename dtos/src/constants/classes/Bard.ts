@@ -326,7 +326,7 @@ export const BARD_2014: CharacterClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 6, vous récupérez toutes vos utilisations de l'Inspiration bardique lorsque vous terminez un repos court ou long.",
+              "À partir du niveau 6, vous récupérez toutes vos utilisations de l'Inspiration bardique lorsque vous terminez un court ou long repos.",
             ],
           },
         ],

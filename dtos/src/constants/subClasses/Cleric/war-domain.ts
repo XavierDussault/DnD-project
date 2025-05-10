@@ -92,7 +92,7 @@ export const WAR_DOMAIN: SubClass = {
           {
             content: [
               "Dès le niveau 1, votre dieu vous envoie des éclairs d'inspiration pendant que vous êtes au combat. Lorsque vous utilisez l'action Attaquer, vous pouvez effectuer une attaque d'arme en tant qu'action bonus.",
-              "Vous pouvez utiliser cette capacité un nombre de fois égal à votre modificateur de Sagesse (au moins une fois). Vous récupérez toutes les utilisations dépensées à la fin d'un repos long.",
+              "Vous pouvez utiliser cette capacité un nombre de fois égal à votre modificateur de Sagesse (au moins une fois). Vous récupérez toutes les utilisations dépensées à la fin d'un long repos.",
             ],
           },
         ],

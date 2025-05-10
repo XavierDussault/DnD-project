@@ -25,7 +25,7 @@ export const MULTIATTACKS: MultiAttack[] = [
       paragraphs: [
         {
           content: [
-            "Vous pouvez utiliser votre action pour effectuer une attaque à distance contre n'importe quel nombre de créatures dans un rayon de 3 mètres autour d'un point visible à portée de votre arme. Vous devez avoir des munitions pour chaque cible, comme d'habitude, et effectuer un jet d'attaque distinct pour chaque cible.",
+            "Vous pouvez utiliser votre action pour effectuer une attaque à distance contre n'importe quel nombre de créatures dans un rayon de 10 pieds autour d'un point visible à portée de votre arme. Vous devez avoir des munitions pour chaque cible, comme d'habitude, et effectuer un jet d'attaque distinct pour chaque cible.",
           ],
         },
       ],
@@ -46,7 +46,7 @@ export const MULTIATTACKS: MultiAttack[] = [
       paragraphs: [
         {
           content: [
-            "Vous pouvez utiliser votre action pour effectuer des attaques au corps à corps contre n'importe quelle créature dans un rayon de 1,50 mètre autour de vous, avec un jet d'attaque distinct pour chaque cible.",
+            "Vous pouvez utiliser votre action pour effectuer des attaques au corps à corps contre n'importe quelle créature dans un rayon de 5 pieds autour de vous, avec un jet d'attaque distinct pour chaque cible.",
           ],
         },
       ],

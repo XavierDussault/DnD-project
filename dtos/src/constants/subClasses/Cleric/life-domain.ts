@@ -113,7 +113,7 @@ export const LIFE_DOMAIN: SubClass = {
           {
             content: [
               "À partir du niveau 2, vous pouvez utiliser votre Canalisation d'énergie divine pour soigner les blessés graves.",
-              "Comme action, vous présentez votre symbole sacré et invoquez une énergie curative capable de restaurer un nombre de points de vie égal à cinq fois votre niveau de prêtre. Choisissez des créatures situées à moins de 9 mètres de vous et répartissez ces points de vie entre elles. Cette aptitude ne peut restaurer une créature qu'à la moitié de son maximum de points de vie. Vous ne pouvez pas l'utiliser sur un mort-vivant ou une créature artificielle.",
+              "Comme action, vous présentez votre symbole sacré et invoquez une énergie curative capable de restaurer un nombre de points de vie égal à cinq fois votre niveau de prêtre. Choisissez des créatures situées à moins de 30 pieds de vous et répartissez ces points de vie entre elles. Cette aptitude ne peut restaurer une créature qu'à la moitié de son maximum de points de vie. Vous ne pouvez pas l'utiliser sur un mort-vivant ou une créature artificielle.",
             ],
           },
         ],

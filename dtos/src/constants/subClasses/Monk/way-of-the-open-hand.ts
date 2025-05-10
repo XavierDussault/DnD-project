@@ -33,7 +33,7 @@ export const WAY_OF_THE_OPEN_HAND: SubClass = {
               "Dès que vous choisissez cette tradition au niveau 3, vous pouvez manipuler le ki de votre ennemi en maîtrisant le vôtre. Chaque fois que vous touchez une créature avec l'une des attaques conférées par votre Déluge de Coups, vous pouvez lui infliger l'un des effets suivants :",
               createUnorderedListDescription([
                 "Il doit réussir un jet de sauvegarde de Dextérité ou être mis à terre.",
-                "Il doit effectuer un jet de sauvegarde de Force. En cas d'échec, vous pouvez le repousser jusqu'à 4,5 mètres de vous.",
+                "Il doit effectuer un jet de sauvegarde de Force. En cas d'échec, vous pouvez le repousser jusqu'à 15 pieds de vous.",
                 "Il ne peut pas prendre de réactions jusqu'à la fin de votre prochain tour.",
               ]),
             ],
@@ -57,7 +57,7 @@ export const WAY_OF_THE_OPEN_HAND: SubClass = {
         paragraphs: [
           {
             content: [
-              "Au niveau 6, vous obtenez la capacité de vous soigner. Par une action, vous pouvez récupérer un nombre de points de vie égal à trois fois votre niveau de moine. Vous devez terminer un repos long avant de pouvoir réutiliser cette capacité.",
+              "Au niveau 6, vous obtenez la capacité de vous soigner. Par une action, vous pouvez récupérer un nombre de points de vie égal à trois fois votre niveau de moine. Vous devez terminer un long repos avant de pouvoir réutiliser cette capacité.",
             ],
           },
         ],
@@ -79,7 +79,7 @@ export const WAY_OF_THE_OPEN_HAND: SubClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 11, vous pouvez entrer dans une méditation spéciale qui vous enveloppe d'une aura de paix. À la fin d'un repos long, vous bénéficiez de l'effet du sort Sanctuaire qui dure jusqu'au début de votre prochain repos long (le sort peut se terminer plus tôt que d'habitude). Le DC du jet de sauvegarde est égal à 8 + votre modificateur de Sagesse + votre bonus de maîtrise.",
+              "À partir du niveau 11, vous pouvez entrer dans une méditation spéciale qui vous enveloppe d'une aura de paix. À la fin d'un long repos, vous bénéficiez de l'effet du sort Sanctuaire qui dure jusqu'au début de votre prochain long repos (le sort peut se terminer plus tôt que d'habitude). Le DC du jet de sauvegarde est égal à 8 + votre modificateur de Sagesse + votre bonus de maîtrise.",
             ],
           },
         ],

@@ -43,7 +43,7 @@ export const BAIT_AND_SWITCH: Maneuver = {
     paragraphs: [
       {
         content: [
-          "Lorsque vous êtes à moins de 5 pieds d'une créature lors de votre tour, vous pouvez dépenser un dé de supériorité et échanger votre place avec elle, à condition de vous déplacer d'au moins 1,50 mètre et que la créature soit consentante et non neutralisée. Ce mouvement ne provoque pas d'attaques d'opportunité.",
+          "Lorsque vous êtes à moins de 5 pieds d'une créature lors de votre tour, vous pouvez dépenser un dé de supériorité et échanger votre place avec elle, à condition de vous déplacer d'au moins 5 pieds et que la créature soit consentante et non neutralisée. Ce mouvement ne provoque pas d'attaques d'opportunité.",
           "Lancez le dé de supériorité. Jusqu'au début de votre prochain tour, vous ou l'autre créature (à votre choix) bénéficiez d'un bonus à la AC égal au résultat obtenu.",
         ],
       },
@@ -198,7 +198,7 @@ export const FEINTING_ATTACK: Maneuver = {
     paragraphs: [
       {
         content: [
-          "Vous pouvez dépenser un dé de supériorité et utiliser une action bonus à votre tour pour feinter, en choisissant comme cible une créature à 1,50 mètre ou moins de vous. Vous bénéficiez de l'avantage sur votre prochain jet d'attaque contre cette créature ce tour-ci. Si cette attaque touche, ajoutez le dé de supériorité à son jet de dégâts.",
+          "Vous pouvez dépenser un dé de supériorité et utiliser une action bonus à votre tour pour feinter, en choisissant comme cible une créature à 5 pieds ou moins de vous. Vous bénéficiez de l'avantage sur votre prochain jet d'attaque contre cette créature ce tour-ci. Si cette attaque touche, ajoutez le dé de supériorité à son jet de dégâts.",
         ],
       },
     ],

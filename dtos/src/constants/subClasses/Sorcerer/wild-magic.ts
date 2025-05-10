@@ -48,7 +48,7 @@ export const WILD_MAGIC: SubClass = {
         paragraphs: [
           {
             content: [
-              "Dès le niveau 1, vous pouvez manipuler les forces du hasard et du chaos pour obtenir l'avantage sur un jet d'attaque, un test de caractéristique ou un jet de sauvegarde. Une fois cette opération effectuée, vous devez terminer un repos long avant de pouvoir réutiliser cette capacité.",
+              "Dès le niveau 1, vous pouvez manipuler les forces du hasard et du chaos pour obtenir l'avantage sur un jet d'attaque, un test de caractéristique ou un jet de sauvegarde. Une fois cette opération effectuée, vous devez terminer un long repos avant de pouvoir réutiliser cette capacité.",
               "À tout moment avant de récupérer l'usage de cette capacité, le DM peut vous demander d'effectuer un jet sur la table de Pic de magie sauvage immédiatement après avoir lancé un sort d'ensorceleur de niveau 1 ou supérieur. Vous récupérez alors l'usage de cette capacité.",
             ],
           },
