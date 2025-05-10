@@ -21,6 +21,7 @@ import {
   filterPreciseLevelsSpells,
   filterSpellClass,
 } from "~dtos/utils/spellsUtils";
+import { WARLOCK_SUBCLASSES } from "../subClasses/Warlock/warlock-subclasses";
 
 export const WARLOCK_2014: CharacterClass = {
   type: ClassName.WARLOCK,
@@ -54,7 +55,7 @@ export const WARLOCK_2014: CharacterClass = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   spellCastingMethod: "learned",
-  subclasses: [],
+  subclasses: WARLOCK_SUBCLASSES,
   table: {
     columns: [
       {
@@ -105,7 +106,7 @@ export const WARLOCK_2014: CharacterClass = {
   features: [
     {
       name: ClassFeatureName.SUBCLASS,
-      levels: [1, 6, 10, 14],
+      levels: [1],
       descriptionEn: {
         paragraphs: [
           {
@@ -182,13 +183,13 @@ export const WARLOCK_2014: CharacterClass = {
           {
             title: "Tours de magie",
             content: [
-              "Au niveau 1, vous connaissez quatre tours de magie de sorcier de votre choix dans la liste des sorts de sorcier. Vous apprenez des petits sorts de sorcier supplémentaires de votre choix aux niveaux supérieurs, comme indiqué dans la colonne Cantrips connus du tableau des sorciers.",
+              "Au niveau 1, vous connaissez quatre tours de magie de démoniste de votre choix dans la liste des sorts de démoniste. Vous apprenez des petits sorts de démoniste supplémentaires de votre choix aux niveaux supérieurs, comme indiqué dans la colonne Cantrips connus du tableau des démonistes.",
             ],
           },
           {
             title: "Aptitude de lancement de sorts",
             content: [
-              "Le tableau des démonistes indique le nombre d'emplacements de sorts dont vous disposez pour lancer vos sorts de démoniste du niveau 1 au 5ème. Le tableau indique également le niveau de ces emplacements ; tous vos emplacements de sorts sont du même niveau. Pour lancer un de vos démonistes sorts de 1er niveau ou supérieur, vous devez dépenser un emplacement de sort. Vous récupérez tous les emplacements de sorts de Magie du Pacte dépensés lorsque vous terminez un repos court ou long.",
+              "Le tableau des démonistes indique le nombre d'emplacements de sorts dont vous disposez pour lancer vos sorts de démoniste du niveau 1 au 5ème. Le tableau indique également le niveau de ces emplacements ; tous vos emplacements de sorts sont du même niveau. Pour lancer un de vos démonistes sorts de 1er niveau ou supérieur, vous devez dépenser un emplacement de sort. Vous récupérez tous les emplacements de sorts de Magie du Pacte dépensés lorsque vous terminez un court ou long repos.",
               "Par exemple, lorsque vous êtes de niveau 5, vous disposez de deux emplacements de sort de niveau 3. Pour lancer le sort éclair de sorcière de niveau 1, vous devez dépenser un de ces emplacements, et vous le lancez comme un sort de niveau 3.",
             ],
           },
@@ -317,7 +318,7 @@ export const WARLOCK_2014: CharacterClass = {
             title: "Pacte du grimoire",
             content: [
               "Votre patron vous donne un grimoire appelé Livre des Ombres. Lorsque vous obtenez cette fonctionnalité, choisissez trois sorts mineurs dans la liste de sorts de n'importe quelle classe (les trois ne doivent pas nécessairement provenir de la même liste). Tant que le livre est sur vous, vous pouvez lancez ces sorts mineurs à volonté. Ils ne comptent pas dans votre nombre de sorts mineurs connus. S'ils n'apparaissent pas dans la liste des sorts de démoniste, ce sont néanmoins des sorts de démoniste pour vous.",
-              "Si vous perdez votre Livre des Ombres, vous pouvez effectuer une cérémonie d'une heure pour recevoir un remplaçant de votre mécène. Cette cérémonie peut être effectuée pendant un repos court ou long, et elle détruit le livre précédent. Le livre se transforme en cendres lorsque vous mourez.",
+              "Si vous perdez votre Livre des Ombres, vous pouvez effectuer une cérémonie d'une heure pour recevoir un remplaçant de votre mécène. Cette cérémonie peut être effectuée pendant un court ou long repos, et elle détruit le livre précédent. Le livre se transforme en cendres lorsque vous mourez.",
             ],
           },
         ],
@@ -409,7 +410,7 @@ export const WARLOCK_2014: CharacterClass = {
             content: [
               "Au niveau 13, votre patron vous confère un secret magique appelé arcane. Choisissez un sort de niveau 7 dans la liste des sorts du démoniste comme arcane.",
               "Vous pouvez lancer votre sort d'arcane une fois sans dépenser d'emplacement de sort. Vous devez terminer un long repos avant de pouvoir le refaire.",
-              "Aux niveaux supérieurs, vous gagnez plus de sorts de sorcier de votre choix qui peuvent être lancés de cette manière : un sort de niveau 8 au niveau 15 et un sort de niveau 9 au niveau 17. Vous récupérez toutes les utilisations de votre Arcane mystique lorsque vous terminez un long repos.",
+              "Aux niveaux supérieurs, vous gagnez plus de sorts de démoniste de votre choix qui peuvent être lancés de cette manière : un sort de niveau 8 au niveau 15 et un sort de niveau 9 au niveau 17. Vous récupérez toutes les utilisations de votre Arcane mystique lorsque vous terminez un long repos.",
             ],
           },
         ],
@@ -453,7 +454,7 @@ export const WARLOCK_2014: CharacterClass = {
             content: [
               "Au niveau 15, votre patron vous confère un secret magique appelé arcane. Choisissez un sort de niveau 8 dans la liste des sorts du démoniste comme arcane.",
               "Vous pouvez lancer votre sort d'arcane une fois sans dépenser d'emplacement de sort. Vous devez terminer un long repos avant de pouvoir le refaire.",
-              "Au niveau 17, vous obtenez un sort de sorcier de niveau 9 de votre choix qui peut être lancé de cette manière. Vous récupérez toutes les utilisations de votre Arcane mystique lorsque vous terminez un long repos.",
+              "Au niveau 17, vous obtenez un sort de démoniste de niveau 9 de votre choix qui peut être lancé de cette manière. Vous récupérez toutes les utilisations de votre Arcane mystique lorsque vous terminez un long repos.",
             ],
           },
         ],
