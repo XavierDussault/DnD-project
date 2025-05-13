@@ -7,8 +7,14 @@ import {
   findMaxSpellLevel,
   findReferenceSpell,
 } from '~dtos/utils/spellsUtils';
-import { CharacterClass } from '~dtos/constants/classes/character-class';
+import {
+  CharacterClass,
+  SubClass,
+} from '~dtos/constants/classes/character-class';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
+import { findReferenceSubClass } from '~dtos/constants/classes/utils/utils';
+import { SubClassName } from '~dtos/enums/subclass-name';
+import { SubClassFeatureName } from '~dtos/enums/subclass-feature-name';
 
 @Injectable()
 export class CharacterChoiceService {
@@ -24,7 +30,10 @@ export class CharacterChoiceService {
       level: request.level,
     };
     const proficiencyKey = this.findProficiencyKey(request.id);
-    const isSpellChoice = newChoice.id.includes('spell.');
+    const isSpellChoice =
+      newChoice.id.includes('spell.') &&
+      !newChoice.id.includes(SubClassFeatureName.BONUS_CANTRIP);
+    const isSubClass = newChoice.id.includes('subclass.');
     const existingChoice: Choice | undefined = character.choices[
       request.section
     ].find((choice: Choice) => choice.id === newChoice.id);
@@ -52,6 +61,45 @@ export class CharacterChoiceService {
             (spell) => !equalsSpell(spell, { name: existingChoice.value }),
           );
         }
+      } else if (isSubClass) {
+        const previousSubclass = findReferenceSubClass(
+          existingChoice.value as SubClassName,
+        );
+        this.removeSubclassProficiencies(character, previousSubclass);
+
+        character.choices.classSelection.forEach((choice) => {
+          if (
+            previousSubclass.features.some((feature) =>
+              choice.id.includes(feature.name),
+            )
+          ) {
+            const proficiencyKey = this.findProficiencyKey(choice.id);
+            if (proficiencyKey) {
+              this.proficiencyService.updateProficiencies(
+                character,
+                proficiencyKey,
+                choice.value,
+              );
+            }
+          }
+          character.spells = character.spells.filter(
+            (spell) => !equalsSpell(spell, { name: choice.value }),
+          );
+        });
+
+        character.choices.classSelection =
+          character.choices.classSelection.filter((choice) => {
+            return !previousSubclass.features.some((feature) =>
+              choice.id.includes(feature.name),
+            );
+          });
+
+        if (newChoice.value) {
+          const newsSubclass = findReferenceSubClass(
+            newChoice.value as SubClassName,
+          );
+          this.addSubclassProficiencies(character, newsSubclass);
+        }
       }
     } else if (newChoice.value) {
       character.choices[request.section].push(newChoice);
@@ -64,6 +112,9 @@ export class CharacterChoiceService {
         );
       } else if (isSpellChoice) {
         character.spells.push(findReferenceSpell(newChoice.value as SpellName));
+      } else if (isSubClass) {
+        const subclass = findReferenceSubClass(newChoice.value as SubClassName);
+        this.addSubclassProficiencies(character, subclass);
       }
     }
   }
@@ -168,5 +219,43 @@ export class CharacterChoiceService {
       'languages',
     ];
     return keys.find((key) => input.includes(key));
+  }
+
+  private addSubclassProficiencies(character: Character, subclass: SubClass) {
+    if (subclass.proficienciesUpgrades) {
+      Object.entries(subclass.proficienciesUpgrades).forEach(
+        ([key, proficiencies]) => {
+          if (key !== 'skillsOptions') {
+            proficiencies.forEach((proficiency) =>
+              this.proficiencyService.addProficiency(
+                character,
+                key as keyof Proficiencies,
+                proficiency.name ?? proficiency,
+              ),
+            );
+          }
+        },
+      );
+    }
+  }
+  private removeSubclassProficiencies(
+    character: Character,
+    subclass: SubClass,
+  ) {
+    if (subclass.proficienciesUpgrades) {
+      Object.entries(subclass.proficienciesUpgrades).forEach(
+        ([key, proficiencies]) => {
+          if (key !== 'skillsOptions') {
+            proficiencies.forEach((proficiency) =>
+              this.proficiencyService.updateProficiencies(
+                character,
+                key as keyof Proficiencies,
+                proficiency.name ?? proficiency,
+              ),
+            );
+          }
+        },
+      );
+    }
   }
 }

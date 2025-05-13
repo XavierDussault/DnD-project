@@ -41,10 +41,7 @@ export interface SubClass extends Class, DescriptionText {
     action: "expend" | "learn" | "prepare";
     spells: SpellName[];
   }[];
-  proficienciesUpgrades?: {
-    level: number;
-    proficiencies: ProficienciesOptions;
-  }[];
+  proficienciesUpgrades?: ProficienciesOptions;
   table?: ClassTable;
 }
 
@@ -78,6 +75,7 @@ export interface Feature extends DescriptionText {
   name: ClassFeatureName | SubClassFeatureName;
   level: number;
   options?: OptionGroup[];
+  isSubclassFeature: boolean;
 }
 
 export interface ClassTableColumn {
