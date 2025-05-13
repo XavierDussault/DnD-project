@@ -77,11 +77,12 @@ export function translateOptionText(type: string, option: string) {
   return text[option] ?? option;
 }
 
-export function mapAndSortClassFeatures(
-  featuresList: ClassFeature[],
+function mapClassFeatures(
+  allFeatures: ClassFeature[],
+  subclassFeatures: ClassFeature[] = [],
 ): Feature[] {
-  const features: Feature[] = featuresList
-    ? featuresList.flatMap((cf) =>
+  return allFeatures
+    ? allFeatures.flatMap((cf) =>
         cf.levels.map((level) => ({
           level,
           name: cf.name,
@@ -100,15 +101,36 @@ export function mapAndSortClassFeatures(
               times: choice.updgrades.times,
             },
           })),
+          isSubclassFeature: subclassFeatures.includes(cf),
         })),
       )
     : [];
+}
 
-  features.sort((a, b) =>
-    a.level === b.level ? a.name.localeCompare(b.name) : a.level - b.level,
-  );
+function sortClassFeatures(allFeatures: Feature[]): Feature[] {
+  return allFeatures.sort((a, b) => {
+    if (a.level !== b.level) {
+      return a.level - b.level;
+    }
 
-  return features;
+    if (a.isSubclassFeature && !b.isSubclassFeature) {
+      return 1;
+    }
+    if (!a.isSubclassFeature && b.isSubclassFeature) {
+      return -1;
+    }
+
+    return a.name.localeCompare(b.name);
+  });
+}
+
+export function mapAndSortClassFeatures(
+  allFeatures: ClassFeature[],
+  subclassFeatures: ClassFeature[] = [],
+): Feature[] {
+  const features = mapClassFeatures(allFeatures, subclassFeatures);
+
+  return sortClassFeatures(features);
 }
 
 export function buildHpFeature(
@@ -148,6 +170,7 @@ export function buildHpFeature(
         },
       ],
     },
+    isSubclassFeature: false,
   };
 }
 
@@ -390,6 +413,7 @@ export function buildProficiencyFeature(
         },
       },
     ],
+    isSubclassFeature: false,
   };
 
   return feature;
