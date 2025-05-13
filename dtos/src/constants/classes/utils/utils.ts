@@ -11,6 +11,8 @@ import { THIEVES_TOOLS } from "~dtos/enums/tools/tool";
 import { CHOOSABLE_LANGUAGES } from "~dtos/enums/languages/languages";
 import { Metamagic } from "~dtos/enums/metamagic";
 import { AbilityScores } from "~dtos/dto/character-dto";
+import { SubClassName } from "~dtos/enums/subclass-name";
+import { SUBCLASSES } from "~dtos/constants/subClasses/subclasses";
 
 const getAbilityOptions: Option[] = Object.values(Ability).map((ability) => ({
   value: ability,
@@ -163,6 +165,16 @@ export function findReferenceClass(className: ClassName, edition: number) {
   return CLASSES.find(
     (characterClass) =>
       characterClass.type === className && characterClass.edition === edition,
+  );
+}
+
+export function findReferenceSubClass(
+  subclassName: SubClassName,
+  edition = 2014,
+) {
+  return SUBCLASSES.find(
+    (subclass) =>
+      subclass.name === subclassName && subclass.edition === edition,
   );
 }
 
