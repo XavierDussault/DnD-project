@@ -145,11 +145,15 @@ function FeatureSelection({ characterId = "" }: Props) {
           (characterSubclass) => characterSubclass?.name === subClassName,
         );
 
+        const subclassFeatures = subClass?.features ?? [];
+
         const sortedFeatures = characterClass
           ? mapAndSortClassFeatures(
-              characterClass.features.concat(subClass?.features ?? []),
+              characterClass.features.concat(subclassFeatures),
+              subclassFeatures,
             )
           : [];
+
         const unlockedFeatures = sortedFeatures.filter(
           (feature) => feature.level <= classLevel.level,
         );
@@ -179,18 +183,21 @@ function FeatureSelection({ characterId = "" }: Props) {
                 setShowRemoveClassModal(true);
               }}
             />
-            {characterClass?.table && (
-              <ClassTableComponent
-                classTable={characterClass?.table}
-                lang={i18n.language}
-              />
-            )}
-
-            {subClass?.table && (
-              <ClassTableComponent
-                classTable={subClass?.table}
-                lang={i18n.language}
-              />
+            {(characterClass?.table || subClass?.table) && (
+              <div className="flex  flex-col gap-2">
+                {characterClass?.table && (
+                  <ClassTableComponent
+                    classTable={characterClass?.table}
+                    lang={i18n.language}
+                  />
+                )}
+                {subClass?.table && (
+                  <ClassTableComponent
+                    classTable={subClass?.table}
+                    lang={i18n.language}
+                  />
+                )}
+              </div>
             )}
 
             <CharacterClassProvider

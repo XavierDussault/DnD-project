@@ -3,6 +3,7 @@ import SpellManagementText from "@/locales/interfaces/CharacterBuilder/ClassName
 import SpellSection from "./SpellSection";
 import { useState } from "react";
 import { useCharacterSpellContext } from "../hooks/useCharacterSpellContext";
+import { useSubClassSpells } from "../hooks/useSubClassSpells";
 
 export enum SectionIds {
   KNOWN_SPELLS = "knownSpells",
@@ -19,8 +20,13 @@ export default function SpellManagementTabBody() {
     returnObjects: true,
   });
 
-  const { character, isPreparedCaster, isSpellbookUser } =
+  const { character, classLevel, subClass, isPreparedCaster, isSpellbookUser } =
     useCharacterSpellContext();
+  const { leanedSpells, additionalCantrips } = useSubClassSpells(
+    classLevel,
+    subClass,
+    character,
+  );
 
   const [openedSection, setOpenedSection] = useState<string>();
 
@@ -36,7 +42,7 @@ export default function SpellManagementTabBody() {
 
   return (
     character && (
-      <div className="mt-5">
+      <div>
         <SpellSection
           sectionId={SectionIds.KNOWN_SPELLS}
           headerText={
@@ -44,7 +50,11 @@ export default function SpellManagementTabBody() {
               ? TEXT.sections.preparedSpells
               : TEXT.sections.knownSpells
           }
-          headerExtra={`(${character.spells.length})`}
+          headerExtra={`(${
+            character.spells.length +
+            leanedSpells.length +
+            additionalCantrips.length
+          })`}
           handleEvent={handleEvent}
           isOpen={isOpenedSection(SectionIds.KNOWN_SPELLS)}
           hasFilters={false}
@@ -54,7 +64,11 @@ export default function SpellManagementTabBody() {
           <SpellSection
             sectionId={SectionIds.SPELLBOOK}
             headerText={TEXT.sections.spellbook}
-            headerExtra={`(${character.spellbook.length})`}
+            headerExtra={`(${
+              character.spellbook.length +
+              leanedSpells.length +
+              additionalCantrips.length
+            })`}
             handleEvent={handleEvent}
             isOpen={isOpenedSection(SectionIds.SPELLBOOK)}
           />

@@ -2,9 +2,11 @@ import SpellManagementText from "@/locales/interfaces/CharacterBuilder/ClassName
 import { SectionIds } from "./SpellManagementTabBody";
 import { useEffect, useState } from "react";
 import {
+  equalsSpell,
   filterHigherLevels,
   filterSpellClass,
   findMaxSpellLevel,
+  findReferenceSpell,
   getMaxSpellsToLearn,
   sortSpells,
 } from "~dtos/utils/spellsUtils";
@@ -13,6 +15,7 @@ import { ALL_SPELLS } from "~dtos/constants/spells/spell";
 import SpellFilters from "./SpellFilters/SpellFilters";
 import SpellList from "./SpellList";
 import { useCharacterSpellContext } from "../hooks/useCharacterSpellContext";
+import { useSubClassSpells } from "../hooks/useSubClassSpells";
 
 interface Props {
   readonly hasFilters: boolean;
@@ -23,6 +26,7 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
   const {
     character,
     classLevel,
+    subClass,
     referenceClass,
     spellCastingMethod,
     isPreparedCaster,
@@ -36,6 +40,8 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
   const TEXT: SpellManagementText = t("spellManagement", {
     returnObjects: true,
   });
+  const { leanedSpells, expendableSpells, additionalCantrips } =
+    useSubClassSpells(classLevel, subClass, character);
 
   const lang = i18n.language;
   const maxSpellLevel = referenceClass
@@ -54,11 +60,22 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
   function getSpellList() {
     switch (sectionId) {
       case SectionIds.ADD_SPELL:
-        return learnableSpells;
+        return [learnableSpells, expendableSpells, additionalCantrips]
+          .flat()
+          .filter(
+            (spell) =>
+              !leanedSpells
+                .concat(additionalCantrips)
+                .some((leanedSpell) => equalsSpell(spell, leanedSpell)),
+          );
       case SectionIds.SPELLBOOK:
         return character?.spellbook;
       default:
-        return character?.spells;
+        return [
+          character?.spells ?? [],
+          leanedSpells,
+          additionalCantrips,
+        ].flat();
     }
   }
 

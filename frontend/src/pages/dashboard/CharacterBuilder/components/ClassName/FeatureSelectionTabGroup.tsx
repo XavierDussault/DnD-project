@@ -4,6 +4,8 @@ import { useState } from "react";
 import ClassFeatureTabBody from "./partials/ClassFeature/ClassFeatureTabBody";
 import SpellManagementTabBody from "./partials/SpellsManagement/SpellManagementTabBody";
 import { CharacterSpellProvider } from "./partials/context/CharacterSpellContext";
+import { useCharacterClassContext } from "./partials/hooks/useCharacterClassContext";
+import { useSubClassSpells } from "./partials/hooks/useSubClassSpells";
 
 interface Props {
   readonly tabsText: BuilderClassNameText["tabs"];
@@ -15,6 +17,8 @@ export default function FeatureSelectionTabGroup({
   hasSpellCasting,
 }: Props) {
   const [selectedIndex, setSelectedIndex] = useState<number | undefined>(0);
+  const { classLevel, subClass } = useCharacterClassContext();
+  const { leanedSpells } = useSubClassSpells(classLevel, subClass);
 
   return (
     <div className=" mb-[15px]">
@@ -38,7 +42,7 @@ export default function FeatureSelectionTabGroup({
                     {tabsText.classFeatures}
                   </Tab.Button>
                 </Tab>
-                {hasSpellCasting && (
+                {(hasSpellCasting || leanedSpells.length > 0) && (
                   <Tab className="flex-none">
                     <Tab.Button
                       className={`py-2 ${
