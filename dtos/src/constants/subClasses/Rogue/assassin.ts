@@ -8,18 +8,13 @@ export const ASSASSIN: SubClass = {
   name: SubClassName.ASSASSIN,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  proficienciesUpgrades: [
-    {
-      level: 3,
-      proficiencies: {
-        armor: [],
-        weapons: [],
-        tools: [DISGUISE_KIT, POISONER_KIT],
-        saves: [],
-        skillsOptions: { types: [], maxOptions: 0 },
-      },
-    },
-  ],
+  proficienciesUpgrades: {
+    armor: [],
+    weapons: [],
+    tools: [DISGUISE_KIT, POISONER_KIT],
+    saves: [],
+    skillsOptions: { types: [], maxOptions: 0 },
+  },
   features: [
     {
       name: SubClassFeatureName.BONUS_PROFICIENCIES,

@@ -111,7 +111,7 @@ export const PATH_OF_THE_TOTEM_WARRIOR: SubClass = {
     },
     {
       name: SubClassFeatureName.SPIRIT_WALKER,
-      levels: [14],
+      levels: [10],
       descriptionEn: {
         paragraphs: [
           {

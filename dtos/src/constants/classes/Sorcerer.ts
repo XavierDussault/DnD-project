@@ -289,7 +289,7 @@ export const SORCERER_2014: CharacterClass = {
     },
     {
       name: ClassFeatureName.METAMAGIC,
-      levels: [3, 10, 17],
+      levels: [3],
       options: [
         {
           section: "classSelection",

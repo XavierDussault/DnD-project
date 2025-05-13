@@ -336,7 +336,7 @@ export const ROGUE_2014: CharacterClass = {
     },
     {
       name: ClassFeatureName.ELUSIVE,
-      levels: [15],
+      levels: [18],
       descriptionEn: {
         paragraphs: [
           {

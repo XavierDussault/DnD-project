@@ -39,18 +39,13 @@ export const TEMPEST_DOMAIN: SubClass = {
       spells: [SpellName.DESTRUCTIVE_WAVE, SpellName.INSECT_PLAGUE],
     },
   ],
-  proficienciesUpgrades: [
-    {
-      level: 1,
-      proficiencies: {
-        armor: [ArmorType.HEAVY],
-        saves: [],
-        skillsOptions: { types: [], maxOptions: 0 },
-        tools: [],
-        weapons: [WeaponCategory.MARTIAL],
-      },
-    },
-  ],
+  proficienciesUpgrades: {
+    armor: [ArmorType.HEAVY],
+    saves: [],
+    skillsOptions: { types: [], maxOptions: 0 },
+    tools: [],
+    weapons: [WeaponCategory.MARTIAL],
+  },
   features: [
     {
       name: SubClassFeatureName.BONUS_PROFICIENCIES,

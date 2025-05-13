@@ -1,4 +1,5 @@
 import { SubClass } from "~dtos/constants/classes/character-class";
+import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
@@ -8,6 +9,24 @@ export const THE_GREAT_OLD_ONE: SubClass = {
   name: SubClassName.THE_GREAT_OLD_ONE,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  spellsUpgrades: [
+    {
+      action: "expend",
+      level: 0,
+      spells: [
+        SpellName.DISSONANT_WHISPERS,
+        SpellName.TASHAS_HIDEOUS_LAUGHTER,
+        SpellName.DETECT_THOUGHTS,
+        SpellName.PHANTASMAL_FORCE,
+        SpellName.CLAIRVOYANCE,
+        SpellName.SENDING,
+        SpellName.DOMINATE_BEAST,
+        SpellName.EVARDS_BLACK_TENTACLES,
+        SpellName.DOMINATE_PERSON,
+        SpellName.TELEKINESIS,
+      ],
+    },
+  ],
   features: [
     {
       name: SubClassFeatureName.AWAKENED_MIND,

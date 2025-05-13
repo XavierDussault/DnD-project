@@ -144,7 +144,6 @@ export const ELDRITCH_KNIGHT: SubClass = {
     {
       name: SubClassFeatureName.WAR_MAGIC,
       levels: [7],
-      options: getFightingStyleOptionGroups(ClassName.FIGHTER).optionGroups,
       descriptionEn: {
         paragraphs: [
           {

@@ -39,18 +39,14 @@ export const WAR_DOMAIN: SubClass = {
       spells: [SpellName.FLAME_STRIKE, SpellName.HOLD_MONSTER],
     },
   ],
-  proficienciesUpgrades: [
-    {
-      level: 1,
-      proficiencies: {
-        armor: [ArmorType.HEAVY],
-        saves: [],
-        skillsOptions: { types: [], maxOptions: 0 },
-        tools: [],
-        weapons: [WeaponCategory.MARTIAL],
-      },
-    },
-  ],
+  proficienciesUpgrades: {
+    armor: [ArmorType.HEAVY],
+    saves: [],
+    skillsOptions: { types: [], maxOptions: 0 },
+    tools: [],
+    weapons: [WeaponCategory.MARTIAL],
+  },
+
   features: [
     {
       name: SubClassFeatureName.BONUS_PROFICIENCIES,

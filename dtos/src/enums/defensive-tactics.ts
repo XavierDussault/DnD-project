@@ -2,7 +2,7 @@ import DescriptionText from "~dtos/utils/DescriptionText";
 
 export enum DefensiveTacticsName {
   ESCAPE_THE_HORDE = "Escape the Horde",
-  MULTIATTACK_DEFENSE = "Multiattack Deense",
+  MULTIATTACK_DEFENSE = "Multiattack Defense",
   STEEL_WILL = "Steel Will",
 }
 

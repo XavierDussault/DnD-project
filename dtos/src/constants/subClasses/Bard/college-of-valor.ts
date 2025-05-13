@@ -10,21 +10,16 @@ export const VALOR: SubClass = {
   name: SubClassName.COLLEGE_OF_VALOR,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  proficienciesUpgrades: [
-    {
-      level: 3,
-      proficiencies: {
-        saves: [],
-        armor: [ArmorType.MEDIUM, ArmorType.SHIELDS],
-        weapons: [WeaponCategory.MARTIAL],
-        tools: [],
-        skillsOptions: {
-          types: [],
-          maxOptions: 0,
-        },
-      },
+  proficienciesUpgrades: {
+    saves: [],
+    armor: [ArmorType.MEDIUM, ArmorType.SHIELDS],
+    weapons: [WeaponCategory.MARTIAL],
+    tools: [],
+    skillsOptions: {
+      types: [],
+      maxOptions: 0,
     },
-  ],
+  },
   features: [
     {
       name: SubClassFeatureName.BONUS_PROFICIENCIES,
