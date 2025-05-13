@@ -41,11 +41,15 @@ function ClassFeatureTabBody() {
   const { character, classLevel, referenceClass, subClass } =
     useCharacterClassContext();
 
+  const subclassFeatures = subClass?.features ?? [];
+
   const sortedFeatures = referenceClass
     ? mapAndSortClassFeatures(
-        referenceClass.features.concat(subClass?.features ?? []),
+        referenceClass.features.concat(subclassFeatures),
+        subclassFeatures,
       )
     : [];
+
   const unlockedFeatures = sortedFeatures.filter(
     (feature) => feature.level <= classLevel.level,
   );

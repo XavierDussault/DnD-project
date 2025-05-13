@@ -16,6 +16,7 @@ export interface SpellCardProps {
   readonly onLearnClicked: (spell: Spell) => void;
   readonly onDeleteClicked: (spell: Spell) => void;
   readonly sectionId: SectionIds;
+  readonly alwaysReady: boolean;
 }
 export default function SpellCard({
   spell,
@@ -27,6 +28,7 @@ export default function SpellCard({
   onLearnClicked,
   onDeleteClicked,
   sectionId,
+  alwaysReady,
 }: SpellCardProps) {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -44,6 +46,7 @@ export default function SpellCard({
         onLearnClicked={() => onLearnClicked(spell)}
         onDeleteClicked={() => onDeleteClicked(spell)}
         sectionId={sectionId}
+        alwaysReady={alwaysReady}
       />
       {isOpen && (
         <SpellDescription spell={spell} lang={lang} text={text.description} />

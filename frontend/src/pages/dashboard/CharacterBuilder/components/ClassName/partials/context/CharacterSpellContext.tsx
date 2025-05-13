@@ -7,9 +7,10 @@ export function CharacterSpellProvider({
 }: Readonly<{
   children: JSX.Element | JSX.Element[];
 }>) {
-  const { referenceClass, character, classLevel } = useCharacterClassContext();
+  const { referenceClass, character, classLevel, subClass } =
+    useCharacterClassContext();
 
-  const spellCastingMethod = referenceClass?.spellCastingMethod || "learned";
+  const spellCastingMethod = referenceClass?.spellCastingMethod ?? "learned";
   const isSpellbookUser = spellCastingMethod === "spellbook";
   const isPreparedCaster = spellCastingMethod === "prepared";
 
@@ -21,6 +22,7 @@ export function CharacterSpellProvider({
       character,
       classLevel,
       referenceClass,
+      subClass,
     }),
     [
       spellCastingMethod,
@@ -29,6 +31,7 @@ export function CharacterSpellProvider({
       character,
       classLevel,
       referenceClass,
+      subClass,
     ],
   );
 

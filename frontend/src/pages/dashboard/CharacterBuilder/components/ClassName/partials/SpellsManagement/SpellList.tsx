@@ -83,6 +83,7 @@ export default function SpellList({
           spellcastingMethod={spellcastingMethod}
           canLearn={numberUnderThisLevel < maxPossible}
           sectionId={sectionId}
+          alwaysReady={spells.includes(spell)}
         />
       );
     })

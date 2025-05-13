@@ -3,9 +3,11 @@ import Lucide from "@/components/Base/Lucide";
 import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
 import { Feature, OptionGroup } from "~dtos/constants/classes/character-class";
+import { ClassLevel } from "~dtos/dto/character-dto";
 
 interface Props {
   readonly feature: Feature;
+  readonly classLevel: ClassLevel;
   readonly text: ClassModalText["features"];
   readonly optionsGroup?: OptionGroup[];
   readonly onOpen: (value: boolean) => void;
@@ -15,6 +17,7 @@ interface Props {
 
 function ClassFeatureHeader({
   feature,
+  classLevel,
   text,
   optionsGroup = [],
   onOpen,
@@ -23,7 +26,10 @@ function ClassFeatureHeader({
 }: Props) {
   let choicesAmount = 0;
   optionsGroup.forEach((choice) => {
-    if (choice.updgrades.level === feature.level) {
+    if (
+      choice.updgrades.level >= feature.level &&
+      choice.updgrades.level <= classLevel.level
+    ) {
       choicesAmount += choice.updgrades.times;
     }
   });

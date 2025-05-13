@@ -56,6 +56,7 @@ function ClassFeature({
     <div>
       <ClassFeatureHeader
         feature={feature}
+        classLevel={classLevel}
         text={text}
         optionsGroup={optionsGroup}
         onOpen={(value) => setIsOpen(value)}

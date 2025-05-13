@@ -26,7 +26,7 @@ export default function SpellDescription({ spell, lang, text }: Props) {
               {text.labels.castingTime}:
             </p>
             <p className="m-0 text-sm text-[#12181c] opacity-90">
-              {text.values.castingTime(spell.duration)}
+              {text.values.castingTime(spell.castingTime)}
             </p>
           </div>
           <div className="my-1.5 flex">

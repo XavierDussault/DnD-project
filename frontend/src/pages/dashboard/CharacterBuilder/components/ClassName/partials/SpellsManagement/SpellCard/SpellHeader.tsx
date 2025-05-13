@@ -22,6 +22,7 @@ export default function SpellHeader({
   onLearnClicked,
   onDeleteClicked,
   sectionId,
+  alwaysReady,
 }: Props) {
   const handleEvents = () => {
     onOpen(!isOpen);
@@ -96,7 +97,7 @@ export default function SpellHeader({
   const renderSpellActionButton = () => {
     const buttonText = getButtonText();
 
-    if (!buttonText && sectionId !== SectionIds.ADD_SPELL) {
+    if ((!buttonText && sectionId !== SectionIds.ADD_SPELL) || alwaysReady) {
       return null;
     }
 
