@@ -266,7 +266,7 @@ export const DRUID_2014: CharacterClass = {
     },
     {
       name: ClassFeatureName.SUBCLASS,
-      levels: [2, 6, 10, 14],
+      levels: [2],
       descriptionEn: {
         paragraphs: [
           {

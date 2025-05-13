@@ -606,7 +606,7 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
   [SubClassFeatureName.INDESTRUCTIBLE_LIFE]: "Vie indestructible",
   [SubClassFeatureName.ABJURATION_SAVANT]: "Abjurateur érudit",
   [SubClassFeatureName.ARCANE_WARD]: "Potection magique",
-  [SubClassFeatureName.PROJECTED_WARD]: "Tansmission de protection",
+  [SubClassFeatureName.PROJECTED_WARD]: "Transmission de protection",
   [SubClassFeatureName.IMPROVED_ABJURATION]: "Abjuration améliorée",
   [SubClassFeatureName.SPELL_RESISTANCE]: "Résistance aux sorts",
   [SubClassFeatureName.TRAINING_IN_WAR_AND_SONG]:

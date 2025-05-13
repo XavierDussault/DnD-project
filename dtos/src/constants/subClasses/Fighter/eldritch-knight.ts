@@ -85,7 +85,7 @@ export const ELDRITCH_KNIGHT: SubClass = {
           {
             title: "Tours de magie",
             content: [
-              "Vous apprenez deux sorts mineurs de votre choix parmi la liste de sorts de magicien . Vous apprenez un sort mineur supplémentaire de votre choix au niveau 10.",
+              "Vous apprenez deux sorts mineurs de votre choix parmi la liste de sorts de magicien . Vous apprenez un tour de magie supplémentaire de votre choix au niveau 10.",
             ],
           },
           {
@@ -98,7 +98,7 @@ export const ELDRITCH_KNIGHT: SubClass = {
           {
             title: "Sorts connus de niveau 1 ou plus",
             content: [
-              "Vous connaissez trois sorts de sorcier de niveau 1 de votre choix, dont deux que vous devez choisir parmi les sorts d'abjuration et d'évocation de la liste des sorts de magicien.",
+              "Vous connaissez trois sorts de magicien de niveau 1 de votre choix, dont deux que vous devez choisir parmi les sorts d'abjuration et d'évocation de la liste des sorts de magicien.",
               "La colonne Sorts connus du tableau de lancement de sorts du Chevalier Eldritch indique quand vous apprenez des sorts de magicien de niveau 1 ou supérieur. Chacun de ces sorts doit être un sort d'abjuration ou d'évocation de votre choix, et doit être d'un niveau pour lequel vous disposez d'emplacements de sort. Par exemple, lorsque vous atteignez le niveau 7 dans cette classe, vous pouvez apprendre un nouveau sort de niveau 1 ou 2.",
               "Les sorts que vous apprenez aux niveaux 8, 14 et 20 peuvent provenir de n'importe quelle école de magie.",
               "À chaque fois que vous gagnez un niveau dans cette classe, vous pouvez remplacer un sort de magicien que vous connaissez par un autre de votre choix, issu de la liste des sorts de magicien. Le nouveau sort doit être d'un niveau pour lequel vous disposez d'emplacements de sorts, et il doit s'agir d'un sort d'abjuration ou d'évocation, sauf si vous remplacez un sort acquis aux niveaux 3, 8, 14 ou 20, quelle que soit l'école de magie.",
@@ -158,7 +158,7 @@ export const ELDRITCH_KNIGHT: SubClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 7, lorsque vous utilisez votre action pour lancer un tour de passe-passe, vous pouvez effectuer une attaque d'arme comme action bonus.",
+              "À partir du niveau 7, lorsque vous utilisez votre action pour lancer un tour de magie, vous pouvez effectuer une attaque d'arme comme action bonus.",
             ],
           },
         ],

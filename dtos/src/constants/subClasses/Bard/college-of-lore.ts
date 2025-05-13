@@ -92,7 +92,7 @@ export const LORE: SubClass = {
         paragraphs: [
           {
             content: [
-              "Au niveau 6, vous apprenez deux sorts de votre choix, quelle que soit la classe. Le sort choisi doit être d'un niveau que vous pouvez lancer, comme indiqué dans la table de barde, ou être un sort mineur. Les sorts choisis comptent comme des sorts de barde pour vous, mais ne sont pas comptabilisés dans le nombre de sorts de barde que vous connaissez.",
+              "Au niveau 6, vous apprenez deux sorts de votre choix, quelle que soit la classe. Le sort choisi doit être d'un niveau que vous pouvez lancer, comme indiqué dans la table de barde, ou être un tour de magie. Les sorts choisis comptent comme des sorts de barde pour vous, mais ne sont pas comptabilisés dans le nombre de sorts de barde que vous connaissez.",
             ],
           },
         ],

@@ -111,7 +111,7 @@ export const FIGHTER_2014: CharacterClass = {
     },
     {
       name: ClassFeatureName.SUBCLASS,
-      levels: [3, 7, 10, 15, 18],
+      levels: [3],
       descriptionEn: {
         paragraphs: [
           {
