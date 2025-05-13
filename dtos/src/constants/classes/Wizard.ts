@@ -14,6 +14,7 @@ import {
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { getAbilityScoresImprovementInformations } from "./utils/utils";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
+import { WIZARD_SUBCLASSES } from "../subClasses/Wizard/wizard-subclasses";
 
 export const WIZARD_2014: CharacterClass = {
   type: ClassName.WIZARD,
@@ -45,7 +46,7 @@ export const WIZARD_2014: CharacterClass = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   spellCastingMethod: "spellbook",
-  subclasses: [],
+  subclasses: WIZARD_SUBCLASSES,
   table: {
     columns: [
       {
@@ -202,7 +203,7 @@ export const WIZARD_2014: CharacterClass = {
     },
     {
       name: ClassFeatureName.SUBCLASS,
-      levels: [2, 6, 10, 14],
+      levels: [2],
       descriptionEn: {
         paragraphs: [
           {
