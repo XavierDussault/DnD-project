@@ -31,7 +31,7 @@ export const SORCERER_2014: CharacterClass = {
   hitDie: 6,
   primaryAbility: Ability.CHARISMA,
   proficiencies: {
-    saves: [Ability.CONSTITUTION, Ability.CHARISMA],
+    savingThrows: [Ability.CONSTITUTION, Ability.CHARISMA],
     armor: [],
     weapons: [
       WeaponGroup.DAGGER,
@@ -41,7 +41,7 @@ export const SORCERER_2014: CharacterClass = {
       WeaponGroup.LIGHT_CROSSBOW,
     ],
     tools: [],
-    skillsOptions: {
+    skills: {
       types: [ARCANA, DECEPTION, INSIGHT, INTIMIDATION, PERSUASION, RELIGION],
       maxOptions: 2,
     },

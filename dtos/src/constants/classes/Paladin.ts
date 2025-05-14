@@ -29,7 +29,7 @@ export const PALADIN_2014: CharacterClass = {
   hitDie: 10,
   primaryAbility: [Ability.STRENGTH, Ability.CHARISMA],
   proficiencies: {
-    saves: [Ability.WISDOM, Ability.CHARISMA],
+    savingThrows: [Ability.WISDOM, Ability.CHARISMA],
     armor: [
       ArmorType.LIGHT,
       ArmorType.MEDIUM,
@@ -38,7 +38,7 @@ export const PALADIN_2014: CharacterClass = {
     ],
     weapons: [WeaponCategory.SIMPLE, WeaponCategory.MARTIAL],
     tools: [],
-    skillsOptions: {
+    skills: {
       types: [ATHLETICS, INSIGHT, INTIMIDATION, MEDICINE, PERSUASION, RELIGION],
       maxOptions: 2,
     },

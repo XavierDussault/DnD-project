@@ -22,11 +22,11 @@ export const CLERIC_2014: CharacterClass = {
   hitDie: 8,
   primaryAbility: Ability.WISDOM,
   proficiencies: {
-    saves: [Ability.WISDOM, Ability.CHARISMA],
+    savingThrows: [Ability.WISDOM, Ability.CHARISMA],
     armor: [ArmorType.LIGHT, ArmorType.MEDIUM, ArmorType.SHIELDS],
     weapons: [WeaponCategory.SIMPLE],
     tools: [],
-    skillsOptions: {
+    skills: {
       types: [HISTORY, INSIGHT, MEDICINE, PERSUASION, RELIGION],
       maxOptions: 2,
     },

@@ -37,11 +37,11 @@ export const RANGER_2014: CharacterClass = {
   hitDie: 10,
   primaryAbility: [Ability.DEXTERITY, Ability.WISDOM],
   proficiencies: {
-    saves: [Ability.STRENGTH, Ability.DEXTERITY],
+    savingThrows: [Ability.STRENGTH, Ability.DEXTERITY],
     armor: [ArmorType.LIGHT, ArmorType.MEDIUM, ArmorType.SHIELDS],
     weapons: [WeaponCategory.SIMPLE, WeaponCategory.MARTIAL],
     tools: [],
-    skillsOptions: {
+    skills: {
       types: [
         ANIMAL_HANDLING,
         ATHLETICS,

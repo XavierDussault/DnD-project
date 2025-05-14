@@ -32,7 +32,7 @@ export const MONK_2014: CharacterClass = {
   hitDie: 8,
   primaryAbility: [Ability.DEXTERITY, Ability.WISDOM],
   proficiencies: {
-    saves: [Ability.DEXTERITY, Ability.WISDOM],
+    savingThrows: [Ability.DEXTERITY, Ability.WISDOM],
     armor: [],
     weapons: [WeaponCategory.SIMPLE, WeaponGroup.SHORTSWORD],
     tools: {
@@ -43,7 +43,7 @@ export const MONK_2014: CharacterClass = {
       ),
       maxOptions: 1,
     },
-    skillsOptions: {
+    skills: {
       types: [ACROBATICS, ATHLETICS, HISTORY, INSIGHT, RELIGION, STEALTH],
       maxOptions: 2,
     },

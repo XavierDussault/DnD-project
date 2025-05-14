@@ -31,7 +31,7 @@ export const FIGHTER_2014: CharacterClass = {
   hitDie: 10,
   primaryAbility: { or: [Ability.STRENGTH, Ability.DEXTERITY] },
   proficiencies: {
-    saves: [Ability.STRENGTH, Ability.CONSTITUTION],
+    savingThrows: [Ability.STRENGTH, Ability.CONSTITUTION],
     armor: [
       ArmorType.LIGHT,
       ArmorType.MEDIUM,
@@ -40,7 +40,7 @@ export const FIGHTER_2014: CharacterClass = {
     ],
     weapons: [WeaponCategory.SIMPLE, WeaponCategory.MARTIAL],
     tools: [],
-    skillsOptions: {
+    skills: {
       types: [
         ACROBATICS,
         ANIMAL_HANDLING,

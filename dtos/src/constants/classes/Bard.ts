@@ -29,7 +29,7 @@ export const BARD_2014: CharacterClass = {
   hitDie: 8,
   primaryAbility: Ability.CHARISMA,
   proficiencies: {
-    saves: [Ability.DEXTERITY, Ability.CHARISMA],
+    savingThrows: [Ability.DEXTERITY, Ability.CHARISMA],
     armor: [ArmorType.LIGHT],
     weapons: [
       WeaponCategory.SIMPLE,
@@ -44,7 +44,7 @@ export const BARD_2014: CharacterClass = {
       ),
       maxOptions: 3,
     },
-    skillsOptions: {
+    skills: {
       types: SKILLS,
       maxOptions: 3,
     },

@@ -41,8 +41,8 @@ export const WAR_DOMAIN: SubClass = {
   ],
   proficienciesUpgrades: {
     armor: [ArmorType.HEAVY],
-    saves: [],
-    skillsOptions: { types: [], maxOptions: 0 },
+    savingThrows: [],
+    skills: { types: [], maxOptions: 0 },
     tools: [],
     weapons: [WeaponCategory.MARTIAL],
   },

@@ -12,8 +12,8 @@ export const ASSASSIN: SubClass = {
     armor: [],
     weapons: [],
     tools: [DISGUISE_KIT, POISONER_KIT],
-    saves: [],
-    skillsOptions: { types: [], maxOptions: 0 },
+    savingThrows: [],
+    skills: { types: [], maxOptions: 0 },
   },
   features: [
     {

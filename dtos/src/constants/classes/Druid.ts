@@ -35,7 +35,7 @@ export const DRUID_2014: CharacterClass = {
   hitDie: 8,
   primaryAbility: Ability.WISDOM,
   proficiencies: {
-    saves: [Ability.INTELLIGENCE, Ability.WISDOM],
+    savingThrows: [Ability.INTELLIGENCE, Ability.WISDOM],
     armor: [ArmorType.LIGHT, ArmorType.MEDIUM, ArmorType.SHIELDS],
     weapons: [
       WeaponGroup.CLUB,
@@ -50,7 +50,7 @@ export const DRUID_2014: CharacterClass = {
       WeaponGroup.SPEAR,
     ],
     tools: [HERBALISM_KIT],
-    skillsOptions: {
+    skills: {
       types: [
         ARCANA,
         ANIMAL_HANDLING,

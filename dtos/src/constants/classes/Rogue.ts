@@ -39,7 +39,7 @@ export const ROGUE_2014: CharacterClass = {
   hitDie: 8,
   primaryAbility: Ability.DEXTERITY,
   proficiencies: {
-    saves: [Ability.DEXTERITY, Ability.INTELLIGENCE],
+    savingThrows: [Ability.DEXTERITY, Ability.INTELLIGENCE],
     armor: [ArmorType.LIGHT],
     weapons: [
       WeaponCategory.SIMPLE,
@@ -49,7 +49,7 @@ export const ROGUE_2014: CharacterClass = {
       WeaponGroup.SHORTSWORD,
     ],
     tools: [THIEVES_TOOLS],
-    skillsOptions: {
+    skills: {
       types: [
         ACROBATICS,
         ATHLETICS,

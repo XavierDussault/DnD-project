@@ -27,7 +27,7 @@ export const WIZARD_2014: CharacterClass = {
   hitDie: 6,
   primaryAbility: Ability.INTELLIGENCE,
   proficiencies: {
-    saves: [Ability.INTELLIGENCE, Ability.WISDOM],
+    savingThrows: [Ability.INTELLIGENCE, Ability.WISDOM],
     armor: [],
     weapons: [
       WeaponGroup.DAGGER,
@@ -37,7 +37,7 @@ export const WIZARD_2014: CharacterClass = {
       WeaponGroup.LIGHT_CROSSBOW,
     ],
     tools: [],
-    skillsOptions: {
+    skills: {
       types: [ARCANA, HISTORY, INSIGHT, INVESTIGATION, MEDICINE, RELIGION],
       maxOptions: 2,
     },

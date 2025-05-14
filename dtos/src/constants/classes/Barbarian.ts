@@ -26,11 +26,11 @@ export const BARBARIAN_2014: CharacterClass = {
   hitDie: 12,
   primaryAbility: Ability.STRENGTH,
   proficiencies: {
-    saves: [Ability.STRENGTH, Ability.CONSTITUTION],
+    savingThrows: [Ability.STRENGTH, Ability.CONSTITUTION],
     armor: [ArmorType.LIGHT, ArmorType.MEDIUM, ArmorType.SHIELDS],
     weapons: [WeaponCategory.SIMPLE, WeaponCategory.MARTIAL],
     tools: [],
-    skillsOptions: {
+    skills: {
       types: [
         ANIMAL_HANDLING,
         ATHLETICS,

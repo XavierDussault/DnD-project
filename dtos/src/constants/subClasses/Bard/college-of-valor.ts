@@ -11,11 +11,11 @@ export const VALOR: SubClass = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   proficienciesUpgrades: {
-    saves: [],
+    savingThrows: [],
     armor: [ArmorType.MEDIUM, ArmorType.SHIELDS],
     weapons: [WeaponCategory.MARTIAL],
     tools: [],
-    skillsOptions: {
+    skills: {
       types: [],
       maxOptions: 0,
     },

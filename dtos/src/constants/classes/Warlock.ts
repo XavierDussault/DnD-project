@@ -34,11 +34,11 @@ export const WARLOCK_2014: CharacterClass = {
   hitDie: 8,
   primaryAbility: Ability.CHARISMA,
   proficiencies: {
-    saves: [Ability.WISDOM, Ability.CHARISMA],
+    savingThrows: [Ability.WISDOM, Ability.CHARISMA],
     armor: [ArmorType.LIGHT],
     weapons: [WeaponCategory.SIMPLE],
     tools: [],
-    skillsOptions: {
+    skills: {
       types: [
         ARCANA,
         DECEPTION,
