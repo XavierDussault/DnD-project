@@ -81,7 +81,6 @@ export class CharacterProficiencyService {
 
   addClassProficiencies(character: Character, referenceClass: CharacterClass) {
     // TODO comprendre la logique de multiclass
-
     character.proficiencies = {
       ...character.proficiencies,
       armor: [
@@ -94,7 +93,7 @@ export class CharacterProficiencyService {
       ],
       savingThrows: [
         ...character.proficiencies.savingThrows,
-        ...referenceClass.proficiencies.saves,
+        ...referenceClass.proficiencies.savingThrows,
       ],
       tools: Array.isArray(referenceClass.proficiencies.tools)
         ? [
@@ -110,12 +109,22 @@ export class CharacterProficiencyService {
     character: Character,
     referenceClass: CharacterClass,
   ) {
-    character.proficiencies.armor = character.proficiencies.armor.filter(
-      (armor) => !referenceClass.proficiencies.armor.includes(armor),
-    );
-    character.proficiencies.weapons = character.proficiencies.weapons.filter(
-      (weapons) => !referenceClass.proficiencies.weapons.includes(weapons),
-    );
+    Object.keys(referenceClass.proficiencies).forEach((key) => {
+      character.proficiencies[key] = character.proficiencies[key].filter(
+        (proficiency) => {
+          if (Array.isArray(referenceClass.proficiencies[key])) {
+            return !referenceClass.proficiencies[key].includes(proficiency);
+          }
+          return (
+            referenceClass.proficiencies.tools as {
+              types: Tool[];
+              maxOptions: number;
+            }
+          ).types.includes(proficiency as unknown as Tool);
+        },
+      );
+    });
+
     character.proficiencies.tools = character.proficiencies.tools.filter(
       (tools) => {
         if (Array.isArray(referenceClass.proficiencies.tools)) {
@@ -123,15 +132,6 @@ export class CharacterProficiencyService {
         }
         return referenceClass.proficiencies.tools.types.includes(tools);
       },
-    );
-    character.proficiencies.savingThrows =
-      character.proficiencies.savingThrows.filter(
-        (savingThrows) =>
-          !referenceClass.proficiencies.saves.includes(savingThrows),
-      );
-    character.proficiencies.skills = character.proficiencies.skills.filter(
-      (skills) =>
-        !referenceClass.proficiencies.skillsOptions.types.includes(skills),
     );
 
     character.choices.classSelection.forEach((choice) => {
