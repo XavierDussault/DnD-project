@@ -7,6 +7,8 @@ import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
 import { filterPreciseLevelsSpells } from "~dtos/utils/spellsUtils";
 import { SpellCastingMethod } from "~dtos/constants/classes/character-class";
 import { SectionIds } from "./SpellManagementTabBody";
+import { useSubClassSpells } from "../hooks/useSubClassSpells";
+import { useCharacterClassContext } from "../hooks/useCharacterClassContext";
 
 interface Props {
   readonly spells: Spell[];
@@ -34,6 +36,13 @@ export default function SpellList({
   sectionId,
 }: Props) {
   const { learnSpell, removeSpell } = useCharacter(character?.id);
+  const { classLevel, subClass } = useCharacterClassContext();
+  const { leanedSpells, additionalCantrips } = useSubClassSpells(
+    classLevel,
+    subClass,
+    character,
+  );
+
   const isSpellbookList =
     sectionId === SectionIds.ADD_SPELL && spellcastingMethod === "spellbook";
   const addSpell = (spell: Spell) => {
@@ -83,7 +92,7 @@ export default function SpellList({
           spellcastingMethod={spellcastingMethod}
           canLearn={numberUnderThisLevel < maxPossible}
           sectionId={sectionId}
-          alwaysReady={spells.includes(spell)}
+          alwaysReady={[...leanedSpells, ...additionalCantrips].includes(spell)}
         />
       );
     })
