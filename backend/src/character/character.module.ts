@@ -10,6 +10,7 @@ import { MongoCharacterRepository } from './infrastructure/persistence/mongo-cha
 import { FindAccountModule } from 'src/account/find-account.module';
 import { CharacterChoiceService } from './application/character-choices.service';
 import { CharacterProficiencyService } from './application/character-proficiencies.service';
+import { CharacterSpellService } from './application/character-spells.service';
 
 @Module({
   controllers: [CharacterController],
@@ -18,6 +19,7 @@ import { CharacterProficiencyService } from './application/character-proficienci
     CharacterAssembler,
     CharacterService,
     CharacterChoiceService,
+    CharacterSpellService,
     CharacterProficiencyService,
     { provide: CharacterRepository, useClass: MongoCharacterRepository },
   ],
