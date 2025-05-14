@@ -34,7 +34,7 @@ function ClassModalDescription({
   }
 
   const savingThrowsText: string[] =
-    characterClass?.proficiencies.saves.map(
+    characterClass?.proficiencies.savingThrows.map(
       (ability) => text.abilities[ability],
     ) ?? [];
   return (
