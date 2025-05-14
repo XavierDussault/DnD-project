@@ -81,26 +81,35 @@ export class CharacterProficiencyService {
 
   addClassProficiencies(character: Character, referenceClass: CharacterClass) {
     // TODO comprendre la logique de multiclass
+
+    const mergeProficiencies = <T>(
+      characterProficiencies: T[],
+      classProficiencies: T[] | { types: T[]; maxOptions: number },
+    ): T[] => {
+      if (Array.isArray(classProficiencies)) {
+        return [...characterProficiencies, ...classProficiencies];
+      }
+      return characterProficiencies;
+    };
+
     character.proficiencies = {
       ...character.proficiencies,
-      armor: [
-        ...character.proficiencies.armor,
-        ...referenceClass.proficiencies.armor,
-      ],
-      weapons: [
-        ...character.proficiencies.weapons,
-        ...referenceClass.proficiencies.weapons,
-      ],
-      savingThrows: [
-        ...character.proficiencies.savingThrows,
-        ...referenceClass.proficiencies.savingThrows,
-      ],
-      tools: Array.isArray(referenceClass.proficiencies.tools)
-        ? [
-            ...character.proficiencies.tools,
-            ...referenceClass.proficiencies.tools,
-          ]
-        : character.proficiencies.tools,
+      armor: mergeProficiencies(
+        character.proficiencies.armor,
+        referenceClass.proficiencies.armor,
+      ),
+      weapons: mergeProficiencies(
+        character.proficiencies.weapons,
+        referenceClass.proficiencies.weapons,
+      ),
+      savingThrows: mergeProficiencies(
+        character.proficiencies.savingThrows,
+        referenceClass.proficiencies.savingThrows,
+      ),
+      tools: mergeProficiencies(
+        character.proficiencies.tools,
+        referenceClass.proficiencies.tools,
+      ),
       skills: character.proficiencies.skills,
     };
   }
