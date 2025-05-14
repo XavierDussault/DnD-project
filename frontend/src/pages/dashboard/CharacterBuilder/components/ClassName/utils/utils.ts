@@ -346,12 +346,12 @@ export function buildProficiencyFeature(
             )}`,
             `<strong>Saving Throws:</strong> ${formatSavingThrows(
               proficienciesText.ability,
-              characterClass.proficiencies.saves,
+              characterClass.proficiencies.savingThrows,
             )}`,
             `<strong>Skills:</strong> ${formatSkills(
               proficienciesText.skills,
               lang,
-              characterClass.proficiencies.skillsOptions,
+              characterClass.proficiencies.skills,
             )}`,
           ],
         },
@@ -384,12 +384,12 @@ export function buildProficiencyFeature(
             )}`,
             `<strong>Jets de sauvegarde:</strong> ${formatSavingThrows(
               proficienciesText.ability,
-              characterClass.proficiencies.saves,
+              characterClass.proficiencies.savingThrows,
             )}`,
             `<strong>Habiletés:</strong> ${formatSkills(
               proficienciesText.skills,
               lang,
-              characterClass.proficiencies.skillsOptions,
+              characterClass.proficiencies.skills,
             )}`,
           ],
         },
@@ -401,15 +401,13 @@ export function buildProficiencyFeature(
         section: "classSelection",
         type: "skills",
         isInfinite: false,
-        options: characterClass.proficiencies.skillsOptions.types.map(
-          (option) => ({
-            text: proficienciesText.skills[option.name as keyof SkillsText],
-            value: option.name,
-          }),
-        ),
+        options: characterClass.proficiencies.skills.types.map((option) => ({
+          text: proficienciesText.skills[option.name as keyof SkillsText],
+          value: option.name,
+        })),
         updgrades: {
           level: 1,
-          times: characterClass.proficiencies.skillsOptions.maxOptions,
+          times: characterClass.proficiencies.skills.maxOptions,
         },
       },
     ],

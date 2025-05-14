@@ -58,14 +58,15 @@ export function getAvailableOptions(
   const allSelectedValues = getSelectedChoices(selectedOptions);
 
   if (optionGroup.type === "expertise") {
-    const proficiencies = character?.proficiencies;
+    const skillsProficiencies = character?.proficiencies.skills;
 
     const skillOptions = optionGroup.options.filter(
       (option) =>
-        (!selectedOptions?.classSelection.some((choice) =>
-          choice.id.includes("expertise"),
-        ) &&
-          proficiencies?.skills.some((skill) => skill.name === option.value)) ||
+        (skillsProficiencies?.some((skill) => skill.name === option.value) &&
+          !selectedOptions?.classSelection.some(
+            (choice) =>
+              choice.id.includes("expertise.") && choice.value === option.value,
+          )) ||
         option.value === currentValue,
     );
 
