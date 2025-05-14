@@ -97,11 +97,11 @@ export interface ClassTable {
 export type SpellCastingMethod = "learned" | "prepared" | "spellbook";
 
 interface ProficienciesOptions {
-  saves: Ability[];
+  savingThrows: Ability[];
   armor: ArmorType[];
   weapons: (WeaponCategory | WeaponGroup)[];
   tools: Tool[] | { types: Tool[]; maxOptions: number };
-  skillsOptions: { types: Skill[]; maxOptions: number };
+  skills: { types: Skill[]; maxOptions: number };
 }
 export interface CharacterClass extends Class {
   type: ClassName;
