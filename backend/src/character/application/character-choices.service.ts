@@ -2,11 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import { UpdateChoiceRequest } from '~dtos/requests/character/update-choice-request';
 import { CharacterProficiencyService } from './character-proficiencies.service';
 import { Character, Choice, Proficiencies } from '../domain/character';
-import {
-  equalsSpell,
-  findMaxSpellLevel,
-  findReferenceSpell,
-} from '~dtos/utils/spellsUtils';
+import { findMaxSpellLevel, findReferenceSpell } from '~dtos/utils/spellsUtils';
 import {
   CharacterClass,
   SubClass,
@@ -15,6 +11,7 @@ import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
 import { findReferenceSubClass } from '~dtos/constants/classes/utils/utils';
 import { SubClassName } from '~dtos/enums/subclass-name';
 import { SubClassFeatureName } from '~dtos/enums/subclass-feature-name';
+import { removeItem } from './character.utils';
 
 @Injectable()
 export class CharacterChoiceService {
@@ -29,7 +26,6 @@ export class CharacterChoiceService {
       value: request.value,
       level: request.level,
     };
-    const proficiencyKey = this.findProficiencyKey(request.id);
     const isSpellChoice =
       newChoice.id.includes('spell.') &&
       !newChoice.id.includes(SubClassFeatureName.BONUS_CANTRIP);
@@ -38,84 +34,12 @@ export class CharacterChoiceService {
       request.section
     ].find((choice: Choice) => choice.id === newChoice.id);
 
-    if (existingChoice) {
-      this.updateChoices(character, request.section, request.id, request.value);
-      if (proficiencyKey) {
-        this.proficiencyService.updateProficiencies(
-          character,
-          proficiencyKey,
-          existingChoice.value,
-          request.value,
-        );
-      } else if (isSpellChoice) {
-        if (newChoice.value) {
-          character.spells = character.spells.filter(
-            (spell) => !equalsSpell(spell, { name: existingChoice.value }),
-          );
+    this.handleProficiencyChoice(character, existingChoice, newChoice, request);
 
-          character.spells.push(
-            findReferenceSpell(newChoice.value as SpellName),
-          );
-        } else {
-          character.spells = character.spells.filter(
-            (spell) => !equalsSpell(spell, { name: existingChoice.value }),
-          );
-        }
-      } else if (isSubClass) {
-        const previousSubclass = findReferenceSubClass(
-          existingChoice.value as SubClassName,
-        );
-        this.removeSubclassProficiencies(character, previousSubclass);
-
-        character.choices.classSelection.forEach((choice) => {
-          if (
-            previousSubclass.features.some((feature) =>
-              choice.id.includes(feature.name),
-            )
-          ) {
-            const proficiencyKey = this.findProficiencyKey(choice.id);
-            if (proficiencyKey) {
-              this.proficiencyService.updateProficiencies(
-                character,
-                proficiencyKey,
-                choice.value,
-              );
-            }
-          }
-          character.spells = character.spells.filter(
-            (spell) => !equalsSpell(spell, { name: choice.value }),
-          );
-        });
-
-        character.choices.classSelection =
-          character.choices.classSelection.filter((choice) => {
-            return !previousSubclass.features.some((feature) =>
-              choice.id.includes(feature.name),
-            );
-          });
-
-        if (newChoice.value) {
-          const newsSubclass = findReferenceSubClass(
-            newChoice.value as SubClassName,
-          );
-          this.addSubclassProficiencies(character, newsSubclass);
-        }
-      }
-    } else if (newChoice.value) {
-      character.choices[request.section].push(newChoice);
-
-      if (proficiencyKey) {
-        this.proficiencyService.addProficiency(
-          character,
-          proficiencyKey,
-          newChoice.value,
-        );
-      } else if (isSpellChoice) {
-        character.spells.push(findReferenceSpell(newChoice.value as SpellName));
-      } else if (isSubClass) {
-        const subclass = findReferenceSubClass(newChoice.value as SubClassName);
-        this.addSubclassProficiencies(character, subclass);
-      }
+    if (isSpellChoice) {
+      this.handleSpellChoice(character, existingChoice, newChoice);
+    } else if (isSubClass) {
+      this.handleSubclassChoice(character, existingChoice, newChoice);
     }
   }
 
@@ -155,13 +79,17 @@ export class CharacterChoiceService {
       },
     );
 
-    character.spells = character.spells.filter((spell) =>
-      this.findHigherLevelSpells(
-        referenceClass,
-        newLevel,
-        spell.name,
-        spell.edition,
-      ),
+    character.spells = character.spells.filter(
+      (spell) =>
+        this.findHigherLevelSpells(
+          referenceClass,
+          newLevel,
+          spell.name,
+          spell.edition,
+        ) &&
+        character.choices.classSelection.some(
+          (choice) => choice.value === spell.name,
+        ),
     );
   }
 
@@ -171,17 +99,92 @@ export class CharacterChoiceService {
 
   private updateChoices(
     character: Character,
-    section: string,
-    id: string,
-    newValue?: string,
+    { section, id, value }: UpdateChoiceRequest,
+    oldValue: string,
   ) {
-    const choices: Choice[] = character.choices[section];
-    const oldValue = choices.find((choice) => choice.id === id)?.value;
-    character.choices[section] = newValue
-      ? choices.map((choice: Choice) =>
-          choice.id === id ? { ...choice, value: newValue } : choice,
+    if (oldValue === 'Humanoid') {
+      character.choices[section] = character.choices[section].filter(
+        (choice) => !choice.id.includes('humanoid') && choice.id !== id,
+      );
+    }
+    character.choices[section] = value
+      ? character.choices[section].map((choice: Choice) =>
+          choice.id === id ? { ...choice, value } : choice,
         )
-      : this.removeChildrenChoices(id, choices, oldValue);
+      : character.choices[section].filter((choice: Choice) => choice.id !== id);
+  }
+
+  private handleProficiencyChoice(
+    character: Character,
+    existingChoice: Choice,
+    newChoice: Choice,
+    request: UpdateChoiceRequest,
+  ) {
+    const proficiencyKey = this.findProficiencyKey(request.id);
+
+    if (existingChoice) {
+      this.updateChoices(character, request, existingChoice.value);
+
+      if (proficiencyKey) {
+        this.proficiencyService.updateProficiencies(
+          character,
+          proficiencyKey,
+          existingChoice.value,
+          request.value,
+        );
+      }
+    } else if (newChoice.value) {
+      character.choices[request.section].push(newChoice);
+      if (proficiencyKey) {
+        this.proficiencyService.addProficiency(
+          character,
+          proficiencyKey,
+          newChoice.value,
+        );
+      }
+    }
+  }
+
+  private handleSpellChoice(
+    character: Character,
+    existingChoice: Choice,
+    newChoice: Choice,
+  ) {
+    if (existingChoice) {
+      character.spells = removeItem(
+        character.spells,
+        (spell) => spell.name === existingChoice.value,
+      );
+    } else if (newChoice.value) {
+      character.spells.push(findReferenceSpell(newChoice.value as SpellName));
+    }
+  }
+
+  private handleSubclassChoice(
+    character: Character,
+    existingChoice: Choice,
+    newChoice: Choice,
+  ) {
+    if (existingChoice) {
+      const previousSubclass = findReferenceSubClass(
+        existingChoice.value as SubClassName,
+      );
+
+      this.removeSubclassProficiencies(character, previousSubclass);
+      character.choices.classSelection =
+        character.choices.classSelection.filter(
+          (choice) =>
+            !previousSubclass.features.some((feature) =>
+              choice.id.includes(feature.name),
+            ),
+        );
+    }
+    if (newChoice.value) {
+      const newSubclass = findReferenceSubClass(
+        newChoice.value as SubClassName,
+      );
+      this.addSubclassProficiencies(character, newSubclass);
+    }
   }
 
   private findHigherLevelSpells(
@@ -194,19 +197,6 @@ export class CharacterChoiceService {
 
     const maxSpellLevel = findMaxSpellLevel(referenceClass, newLevel);
     return matchingSpell?.level <= maxSpellLevel;
-  }
-
-  private removeChildrenChoices(
-    id: string,
-    choices: Choice[],
-    oldValue?: string,
-  ) {
-    if (oldValue === 'Humanoid') {
-      return choices.filter(
-        (choice) => !choice.id.includes('humanoid') && choice.id !== id,
-      );
-    }
-    return choices.filter((choice: Choice) => choice.id !== id);
   }
 
   private findProficiencyKey(input: string): keyof Proficiencies | undefined {
@@ -225,7 +215,7 @@ export class CharacterChoiceService {
     if (subclass.proficienciesUpgrades) {
       Object.entries(subclass.proficienciesUpgrades).forEach(
         ([key, proficiencies]) => {
-          if (key !== 'skillsOptions') {
+          if (key !== 'skills') {
             proficiencies.forEach((proficiency) =>
               this.proficiencyService.addProficiency(
                 character,
@@ -245,7 +235,7 @@ export class CharacterChoiceService {
     if (subclass.proficienciesUpgrades) {
       Object.entries(subclass.proficienciesUpgrades).forEach(
         ([key, proficiencies]) => {
-          if (key !== 'skillsOptions') {
+          if (key !== 'skills') {
             proficiencies.forEach((proficiency) =>
               this.proficiencyService.updateProficiencies(
                 character,
