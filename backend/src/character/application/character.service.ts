@@ -17,9 +17,9 @@ import { CharacterChoiceService } from './character-choices.service';
 import { CharacterProficiencyService } from './character-proficiencies.service';
 import { CharacterClass } from '~dtos/constants/classes/character-class';
 import { SpellRequest } from '../api/requests/spell-request';
-import { equalsSpell, findReferenceSpell } from '~dtos/utils/spellsUtils';
+import { findReferenceSpell } from '~dtos/utils/spellsUtils';
 import { Ability } from '~dtos/enums/ability';
-import Spell from '~dtos/constants/spells/spell';
+import { CharacterSpellService } from './character-spells.service';
 @Injectable()
 export class CharacterService {
   private static readonly BASE_ABILITY_SCORE = 10;
@@ -34,11 +34,12 @@ export class CharacterService {
     private readonly proficiencyService: CharacterProficiencyService,
     @Inject(CharacterChoiceService)
     private readonly choiceService: CharacterChoiceService,
+    @Inject(CharacterSpellService)
+    private readonly spellService: CharacterSpellService,
   ) {}
 
   async createCharacter(userId: string) {
     const account = await this.accountRepository.findByUserId(userId);
-
     const createdCharacter = await this.characterRepository.save(
       CharacterService.createNewCharacter(account),
     );
@@ -54,19 +55,16 @@ export class CharacterService {
     const characters = await this.characterRepository.findByAccountId(
       account.id,
     );
-
     return this.characterAssembler.toDtos(characters);
   }
 
   async findCharacterById(characterId: string) {
     const character = await this.characterRepository.findById(characterId);
-
     return this.characterAssembler.toDto(character);
   }
 
   async updateCharacterName(userId: string, characterId: string, name: string) {
     const account = await this.accountRepository.findByUserId(userId);
-
     const character = await this.characterRepository.findById(characterId);
 
     character.name =
@@ -113,9 +111,7 @@ export class CharacterService {
 
   async updateCharacterXp(characterId: string, xp: number) {
     const character = await this.characterRepository.findById(characterId);
-
     character.xp = xp;
-
     return this.updateCharacter(character);
   }
 
@@ -166,9 +162,11 @@ export class CharacterService {
     character.classes = character.classes.filter(
       (characterClass) => characterClass.name !== className,
     );
+
     this.proficiencyService.clearClassProficiencies(character, referenceClass);
 
     this.choiceService.clearAllChoices(character);
+
     character.spells = [];
     character.spellbook = [];
     return this.updateCharacter(character);
@@ -179,7 +177,9 @@ export class CharacterService {
     request: UpdateChoiceRequest,
   ) {
     const character = await this.characterRepository.findById(characterId);
+
     this.choiceService.updateCharacterChoice(character, request);
+
     return this.updateCharacter(character);
   }
 
@@ -191,12 +191,12 @@ export class CharacterService {
       referenceSpell.level === 0 || request.spellbook;
     const shouldAddToSpells = referenceSpell.level === 0 || !request.spellbook;
 
-    if (shouldAddToSpellbook && !character.spellbook.includes(referenceSpell)) {
-      character.spellbook = [...character.spellbook, referenceSpell];
+    if (shouldAddToSpellbook) {
+      this.spellService.addSpell(character, request.name);
     }
 
-    if (shouldAddToSpells && !character.spells.includes(referenceSpell)) {
-      character.spells = [...character.spells, referenceSpell];
+    if (shouldAddToSpells) {
+      this.spellService.addSpell(character, request.name);
     }
 
     return this.updateCharacter(character);
@@ -205,17 +205,12 @@ export class CharacterService {
   async removeSpell(characterId: string, request: SpellRequest) {
     const character = await this.characterRepository.findById(characterId);
 
-    const removeFromList = (spellList: Spell[]) =>
-      spellList.filter(
-        (spell) =>
-          !equalsSpell(spell, { name: request.name, edition: request.edition }),
-      );
-
     if (request.spellbook) {
-      character.spellbook = removeFromList(character.spellbook);
+      this.spellService.removeSpell(character, request.name);
     }
 
-    character.spells = removeFromList(character.spells);
+    this.spellService.removeSpell(character, request.name);
+
     character.choices.classSelection = character.choices.classSelection.filter(
       (choice) => choice.value !== request.name,
     );
@@ -225,7 +220,6 @@ export class CharacterService {
 
   private async updateCharacter(character: Character) {
     const updatedCharacter = await this.characterRepository.save(character);
-
     return this.characterAssembler.toDto(updatedCharacter);
   }
 
