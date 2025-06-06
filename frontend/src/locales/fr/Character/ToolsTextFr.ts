@@ -43,4 +43,6 @@ export const ToolsTextFr: ToolsText = {
   "Forgery kit": "Kit de contrefaçon",
   "Herbalism kit": "Kit d'herboriste",
   "Poisoner's kit": "Kit d'empoisonneur",
+  "Vehicles (Land)": "Véhicules (Terrestres)",
+  "Vehicles (Water)": "Véhicules (Aquatiques)",
 };

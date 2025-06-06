@@ -50,4 +50,6 @@ export default interface ToolsText {
   "Herbalism kit": string;
   "Navigator's tools": string;
   "Poisoner's kit": string;
+  "Vehicles (Land)": string;
+  "Vehicles (Water)": string;
 }
