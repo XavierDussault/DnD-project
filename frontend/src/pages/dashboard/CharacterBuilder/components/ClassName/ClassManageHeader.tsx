@@ -1,10 +1,12 @@
 import { SelectField } from "@/components/SelectField";
 import CharacterClassText from "@/locales/interfaces/Character/CharacterClassText";
 import { CharacterClass } from "~dtos/constants/classes/character-class";
+import { Character } from "~dtos/dto/character-dto";
 import { ClassName } from "~dtos/enums/class-name";
 import { UpdateClassLevelRequest } from "~dtos/requests/character/update-class-level-request";
 
 interface Props {
+  readonly character: Character;
   readonly classNames: CharacterClassText;
   readonly characterClass?: CharacterClass;
   readonly levelLabel: string;
@@ -14,6 +16,7 @@ interface Props {
 }
 
 function ClassManageHeader({
+  character,
   classNames,
   characterClass = undefined,
   levelLabel,
@@ -21,7 +24,14 @@ function ClassManageHeader({
   onApplyUpdate,
   onRemoveClass,
 }: Props) {
-  const levelOptions = Array.from({ length: 20 }, (_, i) => {
+  let maxLevel = 20;
+  character.classes.forEach((classLevel) => {
+    if (classLevel.name !== characterClass?.type) {
+      maxLevel -= classLevel.level;
+    }
+  });
+
+  const levelOptions = Array.from({ length: maxLevel }, (_, i) => {
     const value = i + 1;
     return { value: value.toString(), text: value.toString() };
   });
@@ -59,6 +69,7 @@ function ClassManageHeader({
             className="relative size-6 cursor-pointer before:relative before:left-1/2 before:top-1/2 before:ml-[-8px] before:block before:size-4 before:bg-charsheet-atlas-red before:bg-[length:50px_16px] before:content-[''] before:[background-position-x:-34px]"
             aria-label="Remove Class"
             onClick={() => onRemoveClass()}
+            type="button"
           />
         </div>
       </div>
