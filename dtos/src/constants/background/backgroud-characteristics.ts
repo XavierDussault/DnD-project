@@ -40,11 +40,11 @@ export const ACOLYTE_CHARACTERISTICS: BackgroundCharacteristics = {
   ideals: [
     {
       en: "<strong>Tradition.</strong> The ancient traditions of worship and sacrifice must be preserved and upheld. (Lawful)",
-      fr: "<strong>Tradition.</strong> Les anciennes traditions de culte et de sacrifice doivent être préservées et maintenues. (Légal)",
+      fr: "<strong>Tradition.</strong> Les anciennes traditions de culte et de sacrifice doivent être préservées et maintenues. (Loyal)",
     },
     {
       en: "<strong>Charity.</strong> I always try to help those in need, no matter what the personal cost. (Good)",
-      fr: "<strong>Charité.</strong> J'essaie toujours d'aider ceux qui sont dans le besoin, quel qu'en soit le prix personnel. (Bien)",
+      fr: "<strong>Charité.</strong> J'essaie toujours d'aider ceux qui sont dans le besoin, quel qu'en soit le prix personnel. (Bon)",
     },
     {
       en: "<strong>Change.</strong> We must help bring about the changes the gods are constantly working in the world. (Chaotic)",
@@ -52,15 +52,15 @@ export const ACOLYTE_CHARACTERISTICS: BackgroundCharacteristics = {
     },
     {
       en: "<strong>Power.</strong> I hope to one day rise to the top of my faith's religious hierarchy. (Lawful)",
-      fr: "<strong>Pouvoir.</strong> J'espère un jour atteindre le sommet de la hiérarchie religieuse de ma foi. (Légal)",
+      fr: "<strong>Pouvoir.</strong> J'espère un jour atteindre le sommet de la hiérarchie religieuse de ma foi. (Loyal)",
     },
     {
       en: "<strong>Faith.</strong> I trust that my deity will guide my actions. I have faith that if I work hard, things will go well. (Lawful)",
-      fr: "<strong>Foi.</strong> J'ai confiance que ma divinité guidera mes actions. J'ai confiance que si je travaille dur, tout ira bien. (Légal)",
+      fr: "<strong>Foi.</strong> J'ai confiance que ma divinité guidera mes actions. J'ai confiance que si je travaille dur, tout ira bien. (Loyal)",
     },
     {
       en: "<strong>Aspiration.</strong> I seek to prove myself worthy of my god's favor by matching my actions against their teachings. (Any)",
-      fr: "<strong>Aspiration.</strong> Je cherche à me montrer digne de la faveur de mon dieu en adaptant mes actions à ses enseignements. (Tout)",
+      fr: "<strong>Aspiration.</strong> Je cherche à me montrer digne de la faveur de mon dieu en adaptant mes actions à ses enseignements. (N'importe lequel)",
     },
   ],
   bonds: [
@@ -178,11 +178,11 @@ export const CHARLATAN_CHARACTERISTICS: BackgroundCharacteristics = {
     },
     {
       en: "<strong>Fairness.</strong> I never target people who can't afford to lose a few coins. (Lawful)",
-      fr: "<strong>Équité.</strong> Je ne cible jamais ceux qui ne peuvent pas se permettre de perdre quelques pièces. (Légal)",
+      fr: "<strong>Équité.</strong> Je ne cible jamais ceux qui ne peuvent pas se permettre de perdre quelques pièces. (Loyal)",
     },
     {
       en: "<strong>Charity.</strong> I distribute the money I acquire to the people who really need it. (Good)",
-      fr: "<strong>Charité.</strong> Je distribue l'argent que je gagne à ceux qui en ont vraiment besoin. (Bien)",
+      fr: "<strong>Charité.</strong> Je distribue l'argent que je gagne à ceux qui en ont vraiment besoin. (Bon)",
     },
     {
       en: "<strong>Creativity.</strong> I never run the same con twice. (Chaotic)",
@@ -190,11 +190,11 @@ export const CHARLATAN_CHARACTERISTICS: BackgroundCharacteristics = {
     },
     {
       en: "<strong>Friendship.</strong> Material goods come and go. Bonds of friendship last forever. (Good)",
-      fr: "<strong>Autrui.</strong> Les biens matériels vont et viennent. Les liens d'amitié durent éternellement. (Bien)",
+      fr: "<strong>Autrui.</strong> Les biens matériels vont et viennent. Les liens d'amitié durent éternellement. (Bon)",
     },
     {
       en: "<strong>Aspiration.</strong> I'm determined to make something of myself. (Any)",
-      fr: "<strong>Aspiration.</strong> Je suis déterminé à réussir. (Tout)",
+      fr: "<strong>Aspiration.</strong> Je suis déterminé à réussir. (N'importe lequel)",
     },
   ],
   bonds: [
@@ -308,7 +308,7 @@ export const CRIMINAL_CHARACTERISTICS: BackgroundCharacteristics = {
   ideals: [
     {
       en: "<strong>Honor.</strong> I don't steal from others in the trade. (Lawful)",
-      fr: "<strong>Honneur.</strong> Je ne vole pas les autres dans le commerce. (Légal)",
+      fr: "<strong>Honneur.</strong> Je ne vole pas les autres dans le commerce. (Loyal)",
     },
     {
       en: "<strong>Freedom.</strong> Chains are meant to be broken, as are those who would forge them. (Chaotic)",
@@ -316,11 +316,11 @@ export const CRIMINAL_CHARACTERISTICS: BackgroundCharacteristics = {
     },
     {
       en: "<strong>Charity.</strong> I steal from the wealthy so that I can help people in need. (Good)",
-      fr: "<strong>Charité.</strong> Je vole les riches pour aider les nécessiteux. (Bien)",
+      fr: "<strong>Charité.</strong> Je vole les riches pour aider les nécessiteux. (Bon)",
     },
     {
       en: "<strong>Greed.</strong> I will do whatever it takes to become wealthy. (Evil)",
-      fr: "<strong>Avidité.</strong> Je ferai tout pour devenir riche. (Mal)",
+      fr: "<strong>Avidité.</strong> Je ferai tout pour devenir riche. (Mauvais)",
     },
     {
       en: "<strong>People.</strong> I'm loyal to my friends, not to any ideals, and everyone else can take a trip down the Styx for all I care. (Neutral)",
@@ -442,11 +442,11 @@ export const ENTERTAINER_CHARACTERISTICS: BackgroundCharacteristics = {
   ideals: [
     {
       en: "<strong>Beauty.</strong> When I perform, I make the world better than it was. (Good)",
-      fr: "<strong>Honesty.</strong> Quand je joue, je rends le monde meilleur. (Bien)",
+      fr: "<strong>Honesty.</strong> Quand je joue, je rends le monde meilleur. (Bon)",
     },
     {
       en: "<strong>Tradition.</strong> The stories, legends, and songs of the past must never be forgotten, for they teach us who we are. (Lawful)",
-      fr: "<strong>Tradition.</strong> Les histoires, légendes et chants du passé ne doivent jamais être oubliés, car ils nous apprennent qui nous sommes. (Légal)",
+      fr: "<strong>Tradition.</strong> Les histoires, légendes et chants du passé ne doivent jamais être oubliés, car ils nous apprennent qui nous sommes. (Loyal)",
     },
     {
       en: "<strong>Creativity.</strong> The world is in need of new ideas and bold action. (Chaotic)",
@@ -454,7 +454,7 @@ export const ENTERTAINER_CHARACTERISTICS: BackgroundCharacteristics = {
     },
     {
       en: "<strong>Greed.</strong> I'm only in it for the money and fame. (Evil)",
-      fr: "<strong>Avidité.</strong> Je ne suis là que pour l'argent et la gloire. (Mal)",
+      fr: "<strong>Avidité.</strong> Je ne suis là que pour l'argent et la gloire. (Mauvais)",
     },
     {
       en: "<strong>People.</strong> I like seeing the smiles on people's faces when I perform. That's all that matters. (Neutral)",
@@ -462,7 +462,7 @@ export const ENTERTAINER_CHARACTERISTICS: BackgroundCharacteristics = {
     },
     {
       en: "<strong>Honesty.</strong> Art should reflect the soul; it should come from within and reveal who we really are. (Any)",
-      fr: "<strong>Honnêteté.</strong> L'art doit refléter l'âme ; il doit venir de l'intérieur et révéler qui nous sommes vraiment. (Tout)",
+      fr: "<strong>Honnêteté.</strong> L'art doit refléter l'âme ; il doit venir de l'intérieur et révéler qui nous sommes vraiment. (N'importe lequel)",
     },
   ],
   bonds: [
@@ -576,11 +576,11 @@ export const FOLK_HERO_CHARACTERISTICS: BackgroundCharacteristics = {
   ideals: [
     {
       en: "<strong>Respect.</strong> People deserve to be treated with dignity and respect. (Good)",
-      fr: "<strong>Respect.</strong> Chacun mérite d'être traité avec dignité et respect. (Bien)",
+      fr: "<strong>Respect.</strong> Chacun mérite d'être traité avec dignité et respect. (Bon)",
     },
     {
       en: "<strong>Fairness.</strong> No one should get preferential treatment before the law, and no one is above the law. (Lawful)",
-      fr: "<strong>Équité.</strong> Nul ne devrait bénéficier d'un traitement de faveur devant la loi, et nul n'est au-dessus de la loi. (Légal)",
+      fr: "<strong>Équité.</strong> Nul ne devrait bénéficier d'un traitement de faveur devant la loi, et nul n'est au-dessus de la loi. (Loyal)",
     },
     {
       en: "<strong>Freedom.</strong> Tyrants must not be allowed to oppress the people. (Chaotic)",
@@ -588,7 +588,7 @@ export const FOLK_HERO_CHARACTERISTICS: BackgroundCharacteristics = {
     },
     {
       en: "<strong>Might.</strong> If I become strong, I can take what I want – what I deserve. (Evil)",
-      fr: "<strong>Puissance.</strong> Si je deviens fort, je pourrai prendre ce que je veux – ce que je mérite. (Mal)",
+      fr: "<strong>Puissance.</strong> Si je deviens fort, je pourrai prendre ce que je veux – ce que je mérite. (Mauvais)",
     },
     {
       en: "<strong>Sincerity.</strong> There's no good in pretending to be something I'm not. (Neutral)",
@@ -710,11 +710,11 @@ export const GUILD_ARTISAN_CHARACTERISTICS: BackgroundCharacteristics = {
   ideals: [
     {
       en: "<strong>Community.</strong> It is the duty of all civilized people to strengthen the bonds of community and the security of civilization. (Lawful)",
-      fr: "<strong>Communauté.</strong> Il est du devoir de tout peuple civilisé de renforcer les liens communautaires et la sécurité de la civilisation. (Légal)",
+      fr: "<strong>Communauté.</strong> Il est du devoir de tout peuple civilisé de renforcer les liens communautaires et la sécurité de la civilisation. (Loyal)",
     },
     {
       en: "<strong>Generosity.</strong> My talents were given to me so that I could use them to benefit the world. (Good)",
-      fr: "<strong>Générosité.</strong> Mes talents m'ont été donnés pour que je puisse les mettre au service du monde. (Bien)",
+      fr: "<strong>Générosité.</strong> Mes talents m'ont été donnés pour que je puisse les mettre au service du monde. (Bon)",
     },
     {
       en: "<strong>Freedom.</strong> Everyone should be free to pursue his or her own livelihood. (Chaotic)",
@@ -722,7 +722,7 @@ export const GUILD_ARTISAN_CHARACTERISTICS: BackgroundCharacteristics = {
     },
     {
       en: "<strong>Greed.</strong> I'm only in it for the money. (Evil)",
-      fr: "<strong>Avidité.</strong> Je ne suis là que pour l'argent. (Mal)",
+      fr: "<strong>Avidité.</strong> Je ne suis là que pour l'argent. (Mauvais)",
     },
     {
       en: "<strong>People.</strong> I'm committed to the people I care about, not to ideals. (Neutral)",
@@ -730,7 +730,7 @@ export const GUILD_ARTISAN_CHARACTERISTICS: BackgroundCharacteristics = {
     },
     {
       en: "<strong>Aspiration.</strong> I work hard to be the best there is at my craft. (Any)",
-      fr: "<strong>Aspiration.</strong> Je travaille dur pour être le meilleur dans mon domaine. (Tout)",
+      fr: "<strong>Aspiration.</strong> Je travaille dur pour être le meilleur dans mon domaine. (N'importe lequel)",
     },
   ],
   bonds: [
@@ -844,11 +844,11 @@ export const HERMIT_CHARACTERISTICS: BackgroundCharacteristics = {
   ideals: [
     {
       en: "<strong>Greater Good.</strong> My gifts are meant to be shared with all, not used for my own benefit. (Good)",
-      fr: "<strong>Le plus grand bien.</strong> Mes dons sont destinés à être partagés avec tous, et non utilisés à mon profit personnel. (Bien)",
+      fr: "<strong>Le plus grand bien.</strong> Mes dons sont destinés à être partagés avec tous, et non utilisés à mon profit personnel. (Bon)",
     },
     {
       en: "<strong>Logic.</strong> Emotions must not cloud our sense of what is right and true, or our logical thinking. (Lawful)",
-      fr: "<strong>Logique.</strong> Les émotions ne doivent pas obscurcir notre sens du juste et du vrai, ni notre raisonnement logique. (Légal)",
+      fr: "<strong>Logique.</strong> Les émotions ne doivent pas obscurcir notre sens du juste et du vrai, ni notre raisonnement logique. (Loyal)",
     },
     {
       en: "<strong>Free Thinking.</strong> Inquiry and curiosity are the pillars of progress. (Chaotic)",
@@ -856,7 +856,7 @@ export const HERMIT_CHARACTERISTICS: BackgroundCharacteristics = {
     },
     {
       en: "<strong>Power.</strong> Solitude and contemplation are paths toward mystical or magical power. (Evil)",
-      fr: "<strong>Puissance.</strong> La solitude et la contemplation sont des voies vers le pouvoir mystique ou magique. (Mal)",
+      fr: "<strong>Puissance.</strong> La solitude et la contemplation sont des voies vers le pouvoir mystique ou magique. (Mauvais)",
     },
     {
       en: "<strong>Live and Let Live.</strong> Meddling in the affairs of others only causes trouble. (Neutral)",
@@ -978,11 +978,11 @@ export const NOBLE_CHARACTERISTICS: BackgroundCharacteristics = {
   ideals: [
     {
       en: "<strong>Respect.</strong> My gifts are meant to be shared with all, not used for my own benefit. (Good)",
-      fr: "<strong>Respect.</strong> Je mérite le respect de par ma position, mais chacun, quel que soit son statut, mérite d'être traité avec dignité. (Bien)",
+      fr: "<strong>Respect.</strong> Je mérite le respect de par ma position, mais chacun, quel que soit son statut, mérite d'être traité avec dignité. (Bon)",
     },
     {
       en: "<strong>Responsibility.</strong> Emotions must not cloud our sense of what is right and true, or our logical thinking. (Lawful)",
-      fr: "<strong>Responsabilité.</strong> Il est de mon devoir de respecter l'autorité de mes supérieurs, tout comme mes subordonnés doivent respecter la mienne. (Légal)",
+      fr: "<strong>Responsabilité.</strong> Il est de mon devoir de respecter l'autorité de mes supérieurs, tout comme mes subordonnés doivent respecter la mienne. (Loyal)",
     },
     {
       en: "<strong>Independence.</strong> Inquiry and curiosity are the pillars of progress. (Chaotic)",
@@ -990,7 +990,7 @@ export const NOBLE_CHARACTERISTICS: BackgroundCharacteristics = {
     },
     {
       en: "<strong>Power.</strong> Solitude and contemplation are paths toward mystical or magical power. (Evil)",
-      fr: "<strong>Pouvoir.</strong> Si je parviens à obtenir plus de pouvoir, personne ne me dira quoi faire. (Mal)",
+      fr: "<strong>Pouvoir.</strong> Si je parviens à obtenir plus de pouvoir, personne ne me dira quoi faire. (Mauvais)",
     },
     {
       en: "<strong>Family.</strong> Meddling in the affairs of others only causes trouble. (Neutral)",
@@ -998,7 +998,7 @@ export const NOBLE_CHARACTERISTICS: BackgroundCharacteristics = {
     },
     {
       en: "<strong>Noble Obligation.</strong> If you know yourself, there's nothing left to know. (Any)",
-      fr: "<strong>Noble devoir.</strong> Il est de mon devoir de protéger et de prendre soin de mes subordonnés. (Bien)",
+      fr: "<strong>Noble devoir.</strong> Il est de mon devoir de protéger et de prendre soin de mes subordonnés. (Bon)",
     },
   ],
   bonds: [
@@ -1116,15 +1116,15 @@ export const OUTLANDER_CHARACTERISTICS: BackgroundCharacteristics = {
     },
     {
       en: "<strong>Greater Good.</strong> It is each person's responsibility to make the most happiness for the whole tribe. (Good)",
-      fr: "<strong>Le plus grand bien.</strong> Il est de la responsabilité de chacun de contribuer au bonheur de toute la tribu. (Bien)",
+      fr: "<strong>Le plus grand bien.</strong> Il est de la responsabilité de chacun de contribuer au bonheur de toute la tribu. (Bon)",
     },
     {
       en: "<strong>Honor.</strong> If I dishonor myself, I dishonor my whole clan. (Lawful)",
-      fr: "<strong>Honneur.</strong> Si je me déshonore, je déshonore tout mon clan. (Légal)",
+      fr: "<strong>Honneur.</strong> Si je me déshonore, je déshonore tout mon clan. (Loyal)",
     },
     {
       en: "<strong>Might.</strong> The strongest are meant to rule. (Evil)",
-      fr: "<strong>Puissance.</strong> Les plus forts sont censés régner. (Mal)",
+      fr: "<strong>Puissance.</strong> Les plus forts sont censés régner. (Mauvais)",
     },
     {
       en: "<strong>Nature.</strong> The natural world is more important than all the constructs of civilization. (Neutral)",
@@ -1246,11 +1246,11 @@ export const SAILOR_CHARACTERISTICS: BackgroundCharacteristics = {
   ideals: [
     {
       en: "<strong>Respect.</strong> The thing that keeps a ship together is mutual respect between captain and crew. (Good)",
-      fr: "<strong>Respect.</strong> Ce qui maintient la cohésion d'un navire, c'est le respect mutuel entre le capitaine et l'équipage. (Bien)",
+      fr: "<strong>Respect.</strong> Ce qui maintient la cohésion d'un navire, c'est le respect mutuel entre le capitaine et l'équipage. (Bon)",
     },
     {
       en: "<strong>Fairness.</strong> We all do the work, so we all share in the rewards. (Lawful)",
-      fr: "<strong>Équité.</strong> Nous travaillons tous ensemble, nous en partageons donc tous les bénéfices. (Légal)",
+      fr: "<strong>Équité.</strong> Nous travaillons tous ensemble, nous en partageons donc tous les bénéfices. (Loyal)",
     },
     {
       en: "<strong>Freedom.</strong> The sea is freedom-the freedom to go anywhere and do anything. (Chaotic)",
@@ -1258,7 +1258,7 @@ export const SAILOR_CHARACTERISTICS: BackgroundCharacteristics = {
     },
     {
       en: "<strong>Mastery.</strong> I'm a predator, and the other ships on the sea are my prey. (Evil)",
-      fr: "<strong>Domination.</strong> Je suis un prédateur, et les autres navires en mer sont mes proies. (Mal)",
+      fr: "<strong>Domination.</strong> Je suis un prédateur, et les autres navires en mer sont mes proies. (Mauvais)",
     },
     {
       en: "<strong>People.</strong> I'm committed to my crewmates, not to ideals. (Neutral)",
@@ -1266,7 +1266,7 @@ export const SAILOR_CHARACTERISTICS: BackgroundCharacteristics = {
     },
     {
       en: "<strong>Aspiration.</strong> Someday I'll own my own ship and chart my own destiny. (Any)",
-      fr: "<strong>Aspiration.</strong> Un jour, je serai maître de mon propre navire et je tracerai mon propre destin. (Tout)",
+      fr: "<strong>Aspiration.</strong> Un jour, je serai maître de mon propre navire et je tracerai mon propre destin. (N'importe lequel)",
     },
   ],
   bonds: [
@@ -1388,7 +1388,7 @@ export const SAGE_CHARACTERISTICS: BackgroundCharacteristics = {
     },
     {
       en: "<strong>Logic.</strong> Emotions must not cloud our logical thinking. (Lawful)",
-      fr: "<strong>Logique.</strong> Les émotions ne doivent pas obscurcir notre raisonnement logique. (Légal)",
+      fr: "<strong>Logique.</strong> Les émotions ne doivent pas obscurcir notre raisonnement logique. (Loyal)",
     },
     {
       en: "<strong>No Limits.</strong> Nothing should fetter the infinite possibility inherent in all existence. (Chaotic)",
@@ -1396,11 +1396,11 @@ export const SAGE_CHARACTERISTICS: BackgroundCharacteristics = {
     },
     {
       en: "<strong>Power.</strong> Knowledge is the path to power and domination. (Evil)",
-      fr: "<strong>Pouvoir.</strong> La connaissance est la voie du pouvoir et de la domination. (Mal)",
+      fr: "<strong>Pouvoir.</strong> La connaissance est la voie du pouvoir et de la domination. (Mauvais)",
     },
     {
       en: "<strong>Self-Improvement.</strong> The goal of a life of study is the betterment of oneself. (Any)",
-      fr: "<strong>Amélioration de soi.</strong> Le but d'une vie d'étude est de s'améliorer soi-même. (Tout)",
+      fr: "<strong>Amélioration de soi.</strong> Le but d'une vie d'étude est de s'améliorer soi-même. (N'importe lequel)",
     },
   ],
   bonds: [
@@ -1514,11 +1514,11 @@ export const SOLDIER_CHARACTERISTICS: BackgroundCharacteristics = {
   ideals: [
     {
       en: "<strong>Greater Good.</strong> Our lot is to lay down our lives in defense of others. (Good)",
-      fr: "<strong>Le plus grand bien.</strong> Notre destin est de donner notre vie pour défendre les autres. (Bien)",
+      fr: "<strong>Le plus grand bien.</strong> Notre destin est de donner notre vie pour défendre les autres. (Bon)",
     },
     {
       en: "<strong>Responsibility.</strong> I do what I must and obey just authority. (Lawful)",
-      fr: "<strong>Responsabilité.</strong> Je fais ce que je dois et obéis à l'autorité légitime. (Légal)",
+      fr: "<strong>Responsabilité.</strong> Je fais ce que je dois et obéis à l'autorité légitime. (Loyal)",
     },
     {
       en: "<strong>Independence.</strong> When people follow orders blindly, they embrace a kind of tyranny. (Chaotic)",
@@ -1526,7 +1526,7 @@ export const SOLDIER_CHARACTERISTICS: BackgroundCharacteristics = {
     },
     {
       en: "<strong>Might.</strong> In life as in war, the stronger force wins. (Evil)",
-      fr: "<strong>Puissance.</strong> Dans la vie comme à la guerre, c'est le plus fort qui l'emporte. (Le Mal)",
+      fr: "<strong>Puissance.</strong> Dans la vie comme à la guerre, c'est le plus fort qui l'emporte. (Mauvais)",
     },
     {
       en: "<strong>Live and Let Live.</strong> Ideals aren't worth killing over or going to war for. (Neutral)",
@@ -1534,7 +1534,7 @@ export const SOLDIER_CHARACTERISTICS: BackgroundCharacteristics = {
     },
     {
       en: "<strong>Nation.</strong> My city, nation, or people are all that matter. (Any)",
-      fr: "<strong>Nation.</strong> Ma ville, ma nation ou mon peuple sont tout ce qui compte. (Tout)",
+      fr: "<strong>Nation.</strong> Ma ville, ma nation ou mon peuple sont tout ce qui compte. (N'importe lequel)",
     },
   ],
   bonds: [
@@ -1648,11 +1648,11 @@ export const URCHIN_CHARACTERISTICS: BackgroundCharacteristics = {
   ideals: [
     {
       en: "<strong>Respect.</strong> All people, rich or poor, deserve respect. (Good)",
-      fr: "<strong>Respect.</strong> Tous, riches ou pauvres, méritent le respect. (Bien)",
+      fr: "<strong>Respect.</strong> Tous, riches ou pauvres, méritent le respect. (Bon)",
     },
     {
       en: "<strong>Community.</strong> We have to take care of each other, because no one else is going to do it. (Lawful)",
-      fr: "<strong>Communauté.</strong> Nous devons prendre soin les uns des autres, car personne d'autre ne le fera. (Légal)",
+      fr: "<strong>Communauté.</strong> Nous devons prendre soin les uns des autres, car personne d'autre ne le fera. (Loyal)",
     },
     {
       en: "<strong>Change.</strong> The low are lifted up, and the high and mighty are brought down. Change is the nature of things. (Chaotic)",
@@ -1660,7 +1660,7 @@ export const URCHIN_CHARACTERISTICS: BackgroundCharacteristics = {
     },
     {
       en: "<strong>Retribution.</strong> The rich need to be shown what life and death are like in the gutters. (Evil)",
-      fr: "<strong>Représailles.</strong> Il faut montrer aux riches ce que sont la vie et la mort dans les caniveaux. (Le Mal)",
+      fr: "<strong>Représailles.</strong> Il faut montrer aux riches ce que sont la vie et la mort dans les caniveaux. (Mauvais)",
     },
     {
       en: "<strong>People.</strong> I help the people who help me-that's what keeps us alive. (Neutral)",
@@ -1668,7 +1668,7 @@ export const URCHIN_CHARACTERISTICS: BackgroundCharacteristics = {
     },
     {
       en: "<strong>Aspiration.</strong> I'm going to prove that I'm worthy of a better life. (Any)",
-      fr: "<strong>Aspiration.</strong> Je vais prouver que je mérite une vie meilleure. (Toute)",
+      fr: "<strong>Aspiration.</strong> Je vais prouver que je mérite une vie meilleure. (N'importe lequel)",
     },
   ],
   bonds: [
