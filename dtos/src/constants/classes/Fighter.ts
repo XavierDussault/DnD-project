@@ -17,7 +17,7 @@ import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import {
   getAbilityScoresImprovementInformations,
   getFightingStyleInformations,
-} from "./utils/utils";
+} from "../utils/classes-utils";
 import { FIGHTER_SUBCLASSES } from "../subClasses/Fighter/fighter-subclasses";
 
 export const FIGHTER_2014: CharacterClass = {

@@ -34,6 +34,8 @@ import {
   THIEVES_TOOLS,
   THREE_DRAGON_ANTE_SET,
   TINKER_TOOLS,
+  VEHICULES_LAND,
+  VEHICULES_WATER,
   VIOL,
   WEAVER_TOOLS,
   WOODCARVER_TOOLS,
@@ -82,4 +84,6 @@ export const ToolsTextEn: ToolsText = {
   "Forgery kit": FORGERY_KIT.name,
   "Herbalism kit": HERBALISM_KIT.name,
   "Poisoner's kit": POISONER_KIT.name,
+  "Vehicles (Land)": VEHICULES_LAND.name,
+  "Vehicles (Water)": VEHICULES_WATER.name,
 };

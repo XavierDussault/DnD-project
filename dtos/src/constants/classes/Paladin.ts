@@ -16,7 +16,7 @@ import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import {
   getAbilityScoresImprovementInformations,
   getFightingStyleInformations,
-} from "./utils/utils";
+} from "../utils/classes-utils";
 import { HALFCASTER_SPELL_SLOTS } from "./spellSlots";
 import { PALADIN_SUBLASSES } from "../subClasses/Paladin/paladin-subclasses";
 

@@ -271,7 +271,20 @@ export const POISONER_KIT: Tool = {
   weight: 2,
 };
 
-// Export array of all tools for easy access
+export const VEHICULES_LAND: Tool = {
+  name: "Vehicles (Land)",
+  category: ToolCategory.OTHER,
+  cost: { value: 0, currency: MoneyType.GOLD },
+  weight: 0,
+};
+
+export const VEHICULES_WATER: Tool = {
+  name: "Vehicles (Water)",
+  category: ToolCategory.OTHER,
+  cost: { value: 0, currency: MoneyType.GOLD },
+  weight: 0,
+};
+
 export const ALL_TOOLS: Tool[] = [
   ALCHEMIST_SUPPLIES,
   BREWER_SUPPLIES,
@@ -310,4 +323,6 @@ export const ALL_TOOLS: Tool[] = [
   HERBALISM_KIT,
   NAVIGATOR_TOOLS,
   POISONER_KIT,
+  VEHICULES_LAND,
+  VEHICULES_WATER,
 ];

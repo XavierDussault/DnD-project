@@ -1,7 +1,7 @@
 import {
   findReferenceClass,
   getAbilityScoreModifier,
-} from "~dtos/constants/classes/utils/utils";
+} from "~dtos/constants/utils/classes-utils";
 import { AbilityScores, Character } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
 import { HitPointsManagement } from "~dtos/enums/hit-points-management";

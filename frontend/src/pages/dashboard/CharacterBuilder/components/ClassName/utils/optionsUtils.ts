@@ -20,7 +20,7 @@ import {
   equalsSpell,
 } from "~dtos/utils/spellsUtils";
 import { translateOptionText } from "./utils";
-import { findReferenceClass } from "~dtos/constants/classes/utils/utils";
+import { findReferenceClass } from "~dtos/constants/utils/classes-utils";
 import { Ability } from "~dtos/enums/ability";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { ELEMENT_DISCIPLINES } from "~dtos/enums/four-elements-disciplines/four-elements-disciplines";

@@ -14,7 +14,7 @@ import {
 } from "../skills";
 import { Source } from "~dtos/enums/source";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
-import { getAbilityScoresImprovementInformations } from "./utils/utils";
+import { getAbilityScoresImprovementInformations } from "../utils/classes-utils";
 import { PactBoon } from "~dtos/enums/pact-boon";
 import { ALL_SPELLS } from "../spells/spell";
 import {

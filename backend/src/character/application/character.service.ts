@@ -12,7 +12,7 @@ import { ClassName } from '~dtos/enums/class-name';
 import { UpdateHpRequest } from '../api/requests/update-hp-request';
 import { UpdateChoiceRequest } from '../api/requests/update-choice-request';
 import { Account } from 'src/account/domain/account';
-import { findReferenceClass } from '~dtos/constants/classes/utils/utils';
+import { findReferenceClass } from '~dtos/constants/utils/classes-utils';
 import { CharacterChoiceService } from './character-choices.service';
 import { CharacterProficiencyService } from './character-proficiencies.service';
 import { CharacterClass } from '~dtos/constants/classes/character-class';

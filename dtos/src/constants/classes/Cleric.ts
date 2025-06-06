@@ -6,7 +6,7 @@ import { WeaponCategory } from "~dtos/enums/weapons/weapon-classification";
 import { HISTORY, INSIGHT, MEDICINE, PERSUASION, RELIGION } from "../skills";
 import { Source } from "~dtos/enums/source";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
-import { getAbilityScoresImprovementInformations } from "./utils/utils";
+import { getAbilityScoresImprovementInformations } from "../utils/classes-utils";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
 import { CLERIC_SUBLASSES } from "../subClasses/Cleric/cleric-subclasses";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";

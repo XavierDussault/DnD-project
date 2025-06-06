@@ -8,7 +8,7 @@ import {
   SubClass,
 } from '~dtos/constants/classes/character-class';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
-import { findReferenceSubClass } from '~dtos/constants/classes/utils/utils';
+import { findReferenceSubClass } from '~dtos/constants/utils/classes-utils';
 import { SubClassName } from '~dtos/enums/subclass-name';
 import { SubClassFeatureName } from '~dtos/enums/subclass-feature-name';
 import { removeItem } from './character.utils';

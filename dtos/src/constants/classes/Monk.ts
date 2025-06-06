@@ -17,7 +17,7 @@ import {
   STEALTH,
 } from "../skills";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
-import { getAbilityScoresImprovementInformations } from "./utils/utils";
+import { getAbilityScoresImprovementInformations } from "../utils/classes-utils";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 import { MONK_SUBCLASSES } from "../subClasses/Monk/monk-subclasses";
 

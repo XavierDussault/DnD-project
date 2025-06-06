@@ -21,7 +21,7 @@ import { ROGUE_2014 } from "./Rogue";
 import { SORCERER_2014 } from "./Sorcerer";
 import { WARLOCK_2014 } from "./Warlock";
 import { WIZARD_2014 } from "./Wizard";
-import DescriptionText from "~dtos/utils/DescriptionText";
+import DescriptionText, { ShortDescription } from "~dtos/utils/DescriptionText";
 import { SubClassName } from "~dtos/enums/subclass-name";
 import { SpellName } from "../spells/basic-rules-2014/spell-name";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
@@ -80,7 +80,7 @@ export interface Feature extends DescriptionText {
 
 export interface ClassTableColumn {
   key: string;
-  title: { fr: string; en: string };
+  title: ShortDescription;
   values: (string | number)[];
 }
 
@@ -112,7 +112,7 @@ export interface CharacterClass extends Class {
   primaryAbility: Ability | Ability[] | { or: Ability[] };
   proficiencies: ProficienciesOptions;
   spellCastingMethod?: SpellCastingMethod;
-  // startingEquipement:???
+  // TODO startingEquipement:???
   subclasses: SubClass[];
   multiclassRequirements: Ability | Ability[] | { or: Ability[] };
   table?: ClassTable;

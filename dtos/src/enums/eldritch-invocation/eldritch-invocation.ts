@@ -1,4 +1,4 @@
-import DescriptionText from "~dtos/utils/DescriptionText";
+import DescriptionText, { ShortDescription } from "~dtos/utils/DescriptionText";
 import { EldritchInvocationName } from "./eldritch-invocation-name";
 import { PactBoon } from "../pact-boon";
 
@@ -7,7 +7,7 @@ export interface EldritchInvocation extends DescriptionText {
   prerequisities?: {
     level?: number;
     pact?: PactBoon;
-    other?: { en: string; fr: string };
+    other?: ShortDescription;
   };
 }
 

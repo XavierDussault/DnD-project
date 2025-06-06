@@ -2,7 +2,7 @@ import { CharacterClass } from "~dtos/constants/classes/character-class";
 import {
   findReferenceClass,
   getAbilityScoreModifier,
-} from "~dtos/constants/classes/utils/utils";
+} from "~dtos/constants/utils/classes-utils";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import Spell, { ALL_SPELLS } from "~dtos/constants/spells/spell";
 import { AbilityScores, ClassLevel } from "~dtos/dto/character-dto";

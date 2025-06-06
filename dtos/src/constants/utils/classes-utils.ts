@@ -5,10 +5,14 @@ import {
 import { Ability } from "~dtos/enums/ability";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
-import { OptionGroup, Option, CLASSES, ClassFeature } from "../character-class";
+import {
+  OptionGroup,
+  Option,
+  CLASSES,
+  ClassFeature,
+} from "../classes/character-class";
 import { SKILLS } from "~dtos/constants/skills";
 import { THIEVES_TOOLS } from "~dtos/enums/tools/tool";
-import { CHOOSABLE_LANGUAGES } from "~dtos/enums/languages/languages";
 import { Metamagic } from "~dtos/enums/metamagic";
 import { AbilityScores } from "~dtos/dto/character-dto";
 import { SubClassName } from "~dtos/enums/subclass-name";
@@ -144,21 +148,6 @@ export function mapMetamagic() {
     text: magic,
     value: magic,
   }));
-}
-
-export function getLanguagesChoices(): OptionGroup {
-  return {
-    section: "classSelection",
-    type: "languages",
-    isInfinite: false,
-    updgrades: { level: 0, times: 1 },
-    options: [
-      ...CHOOSABLE_LANGUAGES.map((language) => ({
-        value: language.name,
-        text: language.name,
-      })),
-    ],
-  };
 }
 
 export function findReferenceClass(className: ClassName, edition: number) {

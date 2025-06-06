@@ -18,7 +18,7 @@ import { ClassName } from "~dtos/enums/class-name";
 import ConfirmDeleteModal from "@/components/Modal/ConfirmDeleteModal";
 import ConfirmDeleteModalText from "@/locales/interfaces/Modals/ConfirmDeleteModalText";
 import ClassTableComponent from "./ClassTableComponent";
-import { findReferenceClass } from "~dtos/constants/classes/utils/utils";
+import { findReferenceClass } from "~dtos/constants/utils/classes-utils";
 import Loading from "@/components/Loading";
 import FeatureSelectionTabGroup from "./FeatureSelectionTabGroup";
 import { CharacterClassProvider } from "./partials/context/CharacterClassContext";
@@ -172,6 +172,7 @@ function FeatureSelection({ characterId = "" }: Props) {
           >
             <ClassManageHeader
               classNames={CLASSNAMES}
+              character={character}
               characterClass={characterClass}
               levelLabel={t("level")}
               index={index}

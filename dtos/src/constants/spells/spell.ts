@@ -6,7 +6,7 @@ import { AreaShape } from "./area-shape";
 import { Source } from "~dtos/enums/source";
 import { SchoolOfMagic } from "./school-of-magic";
 import { SubClassName } from "~dtos/enums/subclass-name";
-import DescriptionText from "~dtos/utils/DescriptionText";
+import DescriptionText, { ShortDescription } from "~dtos/utils/DescriptionText";
 import { CANTRIPS_2014 } from "./basic-rules-2014/cantrip";
 import { FIRST_LEVEL_SPELLS_2014 } from "./basic-rules-2014/first-level-spell";
 import { SECOND_LEVEL_SPELLS_2014 } from "./basic-rules-2014/second-level-spell";
@@ -33,7 +33,7 @@ export default interface Spell extends DescriptionText {
   area?: { distance: number; type: AreaShape };
   components: {
     values: SpellComponent[];
-    material?: { en: string; fr: string };
+    material?: ShortDescription;
   };
   duration: SpellDuration;
   concentration: boolean;

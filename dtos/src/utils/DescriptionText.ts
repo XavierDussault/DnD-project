@@ -4,3 +4,8 @@ export default interface DescriptionText {
   descriptionEn: ExplanationSectionText;
   descriptionFr: ExplanationSectionText;
 }
+
+export interface ShortDescription {
+  en: string;
+  fr: string;
+}

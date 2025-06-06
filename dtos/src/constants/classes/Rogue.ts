@@ -25,7 +25,7 @@ import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import {
   getAbilityScoresImprovementInformations,
   getExpertiseChoices,
-} from "./utils/utils";
+} from "../utils/classes-utils";
 import { ROGUE_SUBCLASSES } from "../subClasses/Rogue/rogue-subclasses";
 
 export const ROGUE_2014: CharacterClass = {

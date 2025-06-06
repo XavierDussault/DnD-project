@@ -14,7 +14,7 @@ import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import {
   getAbilityScoresImprovementInformations,
   getExpertiseChoices,
-} from "./utils/utils";
+} from "../utils/classes-utils";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
 import { BARD_SUBCLASSES } from "../subClasses/Bard/bard-subclasses";
 

@@ -3,8 +3,8 @@ import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
 import { mapManeuver } from "./fighterHelper";
-import { ALL_TOOLS } from "~dtos/enums/tools/tool";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
+import { getToolsChoices } from "~dtos/constants/utils/common-choice-utils";
 
 export const BATTLE_MASTER: SubClass = {
   name: SubClassName.BATTLE_MASTER,
@@ -74,18 +74,7 @@ export const BATTLE_MASTER: SubClass = {
     {
       name: SubClassFeatureName.STUDENT_OF_WAR,
       levels: [3],
-      options: [
-        {
-          isInfinite: false,
-          section: "classSelection",
-          type: "tools",
-          options: ALL_TOOLS.map((tool) => ({
-            text: tool.name,
-            value: tool.name,
-          })),
-          updgrades: { level: 0, times: 1 },
-        },
-      ],
+      options: [getToolsChoices("classSelection", 1)],
       descriptionEn: {
         paragraphs: [
           {

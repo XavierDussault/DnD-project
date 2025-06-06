@@ -6,7 +6,6 @@ import {
   filterHigherLevels,
   filterSpellClass,
   findMaxSpellLevel,
-  findReferenceSpell,
   getMaxSpellsToLearn,
   sortSpells,
 } from "~dtos/utils/spellsUtils";

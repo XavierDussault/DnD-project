@@ -2,8 +2,6 @@ import { SubClass } from "~dtos/constants/classes/character-class";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
-import { ClassName } from "~dtos/enums/class-name";
-import { getFightingStyleOptionGroups } from "~dtos/constants/classes/utils/utils";
 import { SUBCLASSCASTER_SPELL_SLOTS } from "~dtos/constants/classes/spellSlots";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 

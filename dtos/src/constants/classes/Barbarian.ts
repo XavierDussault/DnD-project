@@ -13,7 +13,7 @@ import {
   SURVIVAL,
 } from "../skills";
 import { CharacterClass } from "./character-class";
-import { getAbilityScoresImprovementInformations } from "./utils/utils";
+import { getAbilityScoresImprovementInformations } from "../utils/classes-utils";
 import { BARBARIAN_SUBCLASSES } from "../subClasses/Barbarian/barbarian-subclasses";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 

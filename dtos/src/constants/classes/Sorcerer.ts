@@ -15,7 +15,7 @@ import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import {
   getAbilityScoresImprovementInformations,
   mapMetamagic,
-} from "./utils/utils";
+} from "../utils/classes-utils";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 import { SORCERER_SUBCLASSES } from "../subClasses/Sorcerer/sorcerer-subclasses";

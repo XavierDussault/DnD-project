@@ -18,13 +18,13 @@ import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import {
   getAbilityScoresImprovementInformations,
   getFightingStyleInformations,
-  getLanguagesChoices,
-} from "./utils/utils";
+} from "../utils/classes-utils";
 import { Terrain } from "~dtos/enums/terrains";
 import { ENEMY_CATEGORIES } from "../../enums/enemies/enemy-category";
 import { HALFCASTER_SPELL_SLOTS } from "./spellSlots";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 import { RANGER_SUBCLASSES } from "../subClasses/Ranger/ranger-subclasses";
+import { getLanguagesChoices } from "../utils/common-choice-utils";
 
 export const RANGER_2014: CharacterClass = {
   type: ClassName.RANGER,
@@ -92,7 +92,7 @@ export const RANGER_2014: CharacterClass = {
           })),
           updgrades: { level: 0, times: 1 },
         },
-        getLanguagesChoices(),
+        getLanguagesChoices("classSelection", 1),
       ],
 
       descriptionEn: {

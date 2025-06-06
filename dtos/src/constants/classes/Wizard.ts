@@ -12,7 +12,7 @@ import {
   RELIGION,
 } from "../skills";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
-import { getAbilityScoresImprovementInformations } from "./utils/utils";
+import { getAbilityScoresImprovementInformations } from "../utils/classes-utils";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
 import { WIZARD_SUBCLASSES } from "../subClasses/Wizard/wizard-subclasses";
 
