@@ -5,7 +5,7 @@ import { OptionGroup } from "~dtos/constants/classes/character-class";
 import { Character } from "~dtos/dto/character-dto";
 import { ClassName } from "~dtos/enums/class-name";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
-import { getAvailableOptions } from "../../utils/optionsUtils";
+import { getAvailableOptions } from "../../utils/classOptionsUtils";
 import OptionDescription from "./OptionDescription";
 
 interface Props {

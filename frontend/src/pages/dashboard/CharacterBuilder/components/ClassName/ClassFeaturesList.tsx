@@ -1,6 +1,6 @@
 import { ClassFeature as Feature } from "~dtos/constants/classes/character-class";
 import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
-import { mapAndSortClassFeatures } from "./utils/utils";
+import { mapAndSortClassFeatures } from "./utils/classUtils";
 import ClassFeature from "./ClassFeature";
 
 interface Props {

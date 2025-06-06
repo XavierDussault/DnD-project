@@ -6,7 +6,7 @@ import ManageXpModalText from "@/locales/interfaces/CharacterBuilder/ClassName/M
 import XpModalProgression from "./XpModalProgression";
 import XPModalForm from "./XPModalForm";
 import { useState } from "react";
-import { getCurrentLevel } from "../../utils/utils";
+import { getCurrentLevel } from "../../utils/classUtils";
 import { useFormContext } from "react-hook-form";
 
 interface Props {

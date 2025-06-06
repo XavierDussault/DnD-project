@@ -10,7 +10,7 @@ import ManageHpModal from "./partials/HpModal/ManageHpModal";
 import { AdvancementType } from "~dtos/enums/advancement-type";
 import { HealthPoints } from "~dtos/dto/character-dto";
 import ClassManageHeader from "./ClassManageHeader";
-import { mapAndSortClassFeatures } from "./utils/utils";
+import { mapAndSortClassFeatures } from "./utils/classUtils";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import BuilderClassNameText from "@/locales/interfaces/CharacterBuilder/ClassName/BuilderClassNameText";
 import { UpdateClassLevelRequest } from "~dtos/requests/character/update-class-level-request";

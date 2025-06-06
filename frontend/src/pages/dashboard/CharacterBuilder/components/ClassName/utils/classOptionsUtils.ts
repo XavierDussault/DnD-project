@@ -1,4 +1,8 @@
-import { OptionGroup } from "~dtos/constants/classes/character-class";
+import {
+  Option,
+  OptionGroup,
+  SectionedOptions,
+} from "~dtos/constants/classes/character-class";
 import { ALL_SPELLS } from "~dtos/constants/spells/spell";
 import { Choices, Character, ClassLevel } from "~dtos/dto/character-dto";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
@@ -19,7 +23,7 @@ import {
   filterPreciseLevelsSpells,
   equalsSpell,
 } from "~dtos/utils/spellsUtils";
-import { translateOptionText } from "./utils";
+import { translateOptionText } from "./classUtils";
 import { findReferenceClass } from "~dtos/constants/utils/classes-utils";
 import { Ability } from "~dtos/enums/ability";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
@@ -42,7 +46,7 @@ export function getAvailableOptions(
   character: Character,
   selectedOptions?: Choices,
   currentValue = "",
-) {
+): Option[] | SectionedOptions[] {
   if (optionGroup.type === "abilityScores") {
     return optionGroup.options.filter(
       (option) =>

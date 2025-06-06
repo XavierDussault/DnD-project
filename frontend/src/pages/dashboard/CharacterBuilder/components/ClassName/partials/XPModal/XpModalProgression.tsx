@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { getLevelProgression } from "../../utils/utils";
+import { getLevelProgression } from "../../utils/classUtils";
 
 interface Props {
   readonly currentXp: number;

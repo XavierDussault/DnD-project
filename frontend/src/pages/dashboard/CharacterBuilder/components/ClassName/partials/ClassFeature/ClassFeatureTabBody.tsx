@@ -2,14 +2,14 @@ import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
 import { Feature } from "~dtos/constants/classes/character-class";
-import { recalculateOptions } from "../../utils/optionsUtils";
+import { recalculateOptions } from "../../utils/classOptionsUtils";
 import BuilderClassNameText from "@/locales/interfaces/CharacterBuilder/ClassName/BuilderClassNameText";
 import CharacterClassText from "@/locales/interfaces/Character/CharacterClassText";
 import {
   buildHpFeature,
   buildProficiencyFeature,
   mapAndSortClassFeatures,
-} from "../../utils/utils";
+} from "../../utils/classUtils";
 import ClassFeature from "../../ClassFeature";
 import { useCharacterClassContext } from "../hooks/useCharacterClassContext";
 
