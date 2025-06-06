@@ -113,7 +113,7 @@ function CustomSelect({
   }
 
   const renderOptions = (field: ControllerRenderProps<any, string>) => {
-    if (options[0] && "section" in options[0]) {
+    if (options[0] && "section" in options[0] && options[0].options) {
       return (options as SectionedOptions[]).map((section, sectionIndex) => {
         const sectionKey = sectionIndex;
         return (
