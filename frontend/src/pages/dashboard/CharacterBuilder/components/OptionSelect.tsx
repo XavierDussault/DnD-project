@@ -1,0 +1,105 @@
+import CustomSelect from "@/components/Select/CustomSelect";
+import { useFormContext } from "react-hook-form";
+import { OptionGroup } from "~dtos/constants/classes/character-class";
+import { Character } from "~dtos/dto/character-dto";
+import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
+import { getAvailableOptions } from "./ClassName/utils/classOptionsUtils";
+import OptionDescription from "./ClassName/partials/ClassFeature/OptionDescription";
+import FormsText from "@/locales/interfaces/FormsText";
+
+interface Props {
+  readonly id: string;
+  readonly lang: string;
+  readonly text: FormsText;
+  readonly optionGroup: OptionGroup;
+  readonly character?: Character;
+  readonly onSelectionChange?: (
+    updateChoiceRequest: UpdateChoiceRequest,
+  ) => void;
+}
+
+export default function OptionSelect({
+  id,
+  lang,
+  text,
+  optionGroup,
+  character = undefined,
+  onSelectionChange = undefined,
+}: Props) {
+  const { getValues, control } = useFormContext<Character>();
+  const values = getValues().choices.classSelection;
+
+  const currentValue = values.find((choice) => choice.id === id)?.value;
+
+  const selectedOption = optionGroup.options.find(
+    (option) => currentValue === option.value,
+  );
+
+  const handleSelectChange = (
+    newValue: string,
+    section: string,
+    type: string,
+  ) => {
+    if (onSelectionChange !== undefined) {
+      onSelectionChange({
+        id,
+        section,
+        type,
+        value: newValue,
+        level: optionGroup.updgrades.level,
+      });
+    }
+  };
+
+  const isDescribed = selectedOption && "descriptionEn" in selectedOption;
+  let description;
+  if (isDescribed) {
+    description =
+      lang === "en"
+        ? selectedOption.descriptionEn
+        : selectedOption.descriptionFr;
+  }
+
+  const optionDescription = isDescribed ? description : undefined;
+
+  const placeholdersValues =
+    optionGroup.type in text.placeholdersValues
+      ? optionGroup.type
+      : "defaultOption";
+
+  return (
+    character && (
+      <div>
+        <CustomSelect
+          control={control}
+          placeholder={text.placeholder(
+            text.placeholdersValues[
+              placeholdersValues as keyof FormsText["placeholdersValues"]
+            ],
+          )}
+          name={id}
+          id={id}
+          options={getAvailableOptions(
+            optionGroup,
+            character,
+            character?.choices,
+            currentValue,
+          )}
+          className="mt-2.5"
+          allowEmpty
+          value={currentValue}
+          onChange={(newValue) =>
+            handleSelectChange(newValue, optionGroup.section, optionGroup.type)
+          }
+        />
+        {optionDescription && (
+          <OptionDescription
+            lang={lang}
+            description={optionDescription}
+            detailText={text.details}
+          />
+        )}
+      </div>
+    )
+  );
+}
