@@ -1,14 +1,13 @@
 import Lucide from "@/components/Base/Lucide";
 import { SpellCardProps } from "./SpellCard";
-import clsx from "clsx";
-import { handleKeyboardEvent } from "@/utils/eventHelper";
 import SpellCardText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellCardText";
 import { SectionIds } from "../SpellManagementTabBody";
+import TogglableLayout, {
+  TogglableLayoutProps,
+} from "../../../../TogglableLayout";
 
-interface Props extends SpellCardProps {
+interface Props extends SpellCardProps, TogglableLayoutProps {
   readonly text: SpellCardText;
-  readonly onOpen: (value: boolean) => void;
-  readonly isOpen: boolean;
 }
 
 export default function SpellHeader({
@@ -24,10 +23,6 @@ export default function SpellHeader({
   sectionId,
   alwaysReady,
 }: Props) {
-  const handleEvents = () => {
-    onOpen(!isOpen);
-  };
-
   const HEADER_TEXT = text.header;
 
   const getButtonText = (): string | null => {
@@ -78,7 +73,7 @@ export default function SpellHeader({
 
   const renderTogglePrepareButton = (buttonText: string | null) => (
     <button
-      className={`min-w-[43px]  border-[#96bf6b] text-[8px] min-[22px] p-[5px] border rounded-[3px] inline-block uppercase transition-all duration-[50ms]  hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]
+      className={`min-w-[43px]  border-[#96bf6b] text-[8px] min-h-[22px] p-[5px] border rounded-[3px] inline-block uppercase transition-all duration-[50ms]  hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]
         ${
           isAdded
             ? "bg-[#96bf6b] text-white hover:bg-[#96bf6b] hover:text-white"
@@ -112,20 +107,7 @@ export default function SpellHeader({
   };
 
   return (
-    <div
-      aria-checked={isOpen}
-      role="switch"
-      tabIndex={0}
-      className={clsx([
-        "gap-2 text-[15px] font-medium select-none text-left list-none h-[65px] bg-clip-border p-4 relative z-[2] flex cursor-pointer items-center bg-paper-white bg-[length:100%_65px] transition-[background-image] duration-200 hover:bg-old-paper",
-        "[&.open]:bg-old-paper [&.open]:duration-100",
-        { open: isOpen },
-      ])}
-      onClick={handleEvents}
-      onKeyDown={(e) => {
-        handleKeyboardEvent(e, handleEvents);
-      }}
-    >
+    <TogglableLayout onOpen={onOpen} isOpen={isOpen}>
       <img
         className="block h-auto"
         src={spell.school.imageUrl}
@@ -207,6 +189,6 @@ export default function SpellHeader({
           }`}
         />
       </div>
-    </div>
+    </TogglableLayout>
   );
 }

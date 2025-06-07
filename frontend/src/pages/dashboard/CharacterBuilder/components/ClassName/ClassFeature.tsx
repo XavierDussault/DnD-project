@@ -5,7 +5,7 @@ import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-requ
 import { ClassName } from "~dtos/enums/class-name";
 import { Feature, OptionGroup } from "~dtos/constants/classes/character-class";
 import ClassFeatureHeader from "./partials/ClassFeature/ClassFeatureHeader";
-import ClassFeatureSelect from "./partials/ClassFeature/ClassFeatureSelect";
+import OptionSelect from "../OptionSelect";
 import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
 import { useCharacterClassContext } from "./partials/hooks/useCharacterClassContext";
 
@@ -84,15 +84,13 @@ function ClassFeature({
                   {Array(optionGroup.updgrades.times)
                     .fill(null)
                     .map((_, i) => (
-                      <ClassFeatureSelect
-                        featureName={feature.name}
+                      <OptionSelect
+                        id={`${optionGroup?.type}.${characterClassName}.${feature.name}.lv${optionGroup.updgrades.level}.${index}.${i}`}
                         key={`${optionGroup.section}-${optionGroup.type}.lv${optionGroup.updgrades.level}[${i}]`}
                         lang={lang}
                         optionGroup={optionGroup}
-                        choiceIndex={`${index}.${i}`}
-                        text={text}
+                        text={text.select}
                         character={character}
-                        characterClassName={characterClassName}
                         onSelectionChange={(value) => handleSelectChange(value)}
                       />
                     ))}

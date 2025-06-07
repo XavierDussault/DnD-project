@@ -28,6 +28,9 @@ import { findReferenceClass } from "~dtos/constants/utils/classes-utils";
 import { Ability } from "~dtos/enums/ability";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { ELEMENT_DISCIPLINES } from "~dtos/enums/four-elements-disciplines/four-elements-disciplines";
+import { BACKGROUNDS } from "~dtos/constants/background/background";
+import { BackgroundName } from "~dtos/enums/background/background-name";
+import { mapSourceToSourceCategory } from "../../Background/utils/backgroundUtils";
 
 function getSelectedChoices(selectedOptions?: Choices) {
   return new Set(
@@ -100,6 +103,26 @@ export function getAvailableOptions(
       ),
     }));
   }
+
+  if (optionGroup.type === "background") {
+    const availableOptions = optionGroup.options.filter(
+      (option) =>
+        !allSelectedValues.has(option.value) || option.value === currentValue,
+    );
+
+    return Object.values(SourceCategory).map((source) => ({
+      section: source,
+      options: availableOptions.filter((option) =>
+        BACKGROUNDS.some(
+          (background) =>
+            background.name === (option.value as BackgroundName) &&
+            source ===
+              mapSourceToSourceCategory(background.source, background.edition),
+        ),
+      ),
+    }));
+  }
+
   if (optionGroup.type === "spell") {
     const spells = character?.spells ?? [];
 

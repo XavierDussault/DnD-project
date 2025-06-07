@@ -10,6 +10,7 @@ import CharacterPreferenceForm from "@/pages/dashboard/CharacterBuilder/componen
 import HelpPage from "@/pages/dashboard/CharacterBuilder/components/HelpPage";
 import { BUILDER_ROUTES } from "@/pages/dashboard/CharacterBuilder/components/Menu/utils/builder-menu-routes";
 import ClassName from "@/pages/dashboard/CharacterBuilder/components/ClassName";
+import Background from "@/pages/dashboard/CharacterBuilder/components/Background";
 
 function Router() {
   const helpRoutes = BUILDER_ROUTES.map((route) => ({
@@ -49,6 +50,10 @@ function Router() {
                 {
                   path: "className-manage",
                   element: <ClassName />,
+                },
+                {
+                  path: "background-manage",
+                  element: <Background />,
                 },
                 ...helpRoutes,
               ],
