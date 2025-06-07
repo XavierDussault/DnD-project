@@ -12,6 +12,7 @@ import {
   WeaponGroup,
 } from "~dtos/enums/weapons/weapon-classification";
 import Spell from "~dtos/constants/spells/spell";
+import { BackgroundFeatureName } from "~dtos/enums/background/background-feature-name";
 
 export interface CharacterUpdatable {
   name: string;
@@ -31,6 +32,7 @@ export interface Character extends CharacterUpdatable {
   hitDice: string[];
   proficiencies: Proficiencies;
   abilityScores: AbilityScores;
+  background: CharacterBackground;
 }
 
 export interface PreferenceOptions {
@@ -76,3 +78,11 @@ export interface Proficiencies {
 export type AbilityScores = {
   [key in Ability]: number;
 };
+
+export interface CharacterBackground {
+  skills: Skill[];
+  tools: Tool[];
+  language: Language[];
+  feature: BackgroundFeatureName;
+  characteristics: BackgroundFeatureName;
+}
