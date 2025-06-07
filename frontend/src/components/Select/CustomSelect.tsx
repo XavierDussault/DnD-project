@@ -113,26 +113,28 @@ function CustomSelect({
   }
 
   const renderOptions = (field: ControllerRenderProps<any, string>) => {
-    if (options[0] && "section" in options[0] && options[0].options) {
+    if (options[0] && "section" in options[0]) {
       return (options as SectionedOptions[]).map((section, sectionIndex) => {
         const sectionKey = sectionIndex;
         return (
-          <div key={sectionKey}>
-            <option className="px-3 py-1 font-bold">
-              {sectionsText[section.section as keyof SectionText]}
-            </option>
-            {section.options.sort(sortOptions).map((option, index) => {
-              const optionKey = `${sectionKey}_${index}_${option.value}`;
-              return (
-                <SelectOption
-                  key={optionKey}
-                  text={option.text}
-                  isSelected={option.value === value}
-                  handleClick={() => handleOptionChange(field, option)}
-                />
-              );
-            })}
-          </div>
+          section.options.length > 0 && (
+            <div key={sectionKey}>
+              <option className="px-3 py-1 font-bold">
+                {sectionsText[section.section as keyof SectionText]}
+              </option>
+              {section.options.sort(sortOptions).map((option, index) => {
+                const optionKey = `${sectionKey}_${index}_${option.value}`;
+                return (
+                  <SelectOption
+                    key={optionKey}
+                    text={option.text}
+                    isSelected={option.value === value}
+                    handleClick={() => handleOptionChange(field, option)}
+                  />
+                );
+              })}
+            </div>
+          )
         );
       });
     }
