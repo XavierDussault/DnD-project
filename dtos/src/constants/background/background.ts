@@ -6,6 +6,7 @@ import { Source } from "~dtos/enums/source";
 import { Tool } from "~dtos/enums/tools/tool";
 import { OptionGroup } from "../classes/character-class";
 import { Language } from "~dtos/enums/languages/languages";
+import { PLAYER_HANDBOOK__2014_BACKGROUNDS } from "./player-handbook-2014-background";
 
 interface BackgroundProficiencies {
   proficiencie: (Tool | Skill | Language)[];
@@ -51,3 +52,5 @@ export interface BackgroundCharacteristics extends DescriptionText {
   bonds: ShortDescription[];
   flaws: ShortDescription[];
 }
+
+export const BACKGROUNDS = [PLAYER_HANDBOOK__2014_BACKGROUNDS].flat();
