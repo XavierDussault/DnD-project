@@ -24,12 +24,13 @@ model Account {
 }
 
 model Character {
-  id            String        @id @map("_id")
+  id            String              @id @map("_id")
   accountId     String
-  Account       Account       @relation(fields: [accountId], references: [id])
+  Account       Account             @relation(fields: [accountId], references: [id])
   name          String
   xp            Int
   classes       ClassLevel[]
+  background    CharacterBackground
   species       String?
   preferences   Preferences
   healthPoints  HeathPoints
@@ -81,8 +82,8 @@ type Proficiencies {
 }
 
 type Spell {
-  name         String
-  edition      Int
+  name    String
+  edition Int
 }
 
 type AbilityScores {
@@ -92,4 +93,12 @@ type AbilityScores {
   Intelligence Int
   Wisdom       Int
   Charisma     Int
+}
+
+type CharacterBackground {
+  skills          String[]
+  tools           String[]
+  language        String[]
+  feature         String?
+  characteristics String?
 }

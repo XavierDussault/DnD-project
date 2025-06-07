@@ -237,6 +237,13 @@ export class CharacterService {
         coinWeight: false,
       },
       healthPoints: { rolledHp: 1 },
+      background: {
+        tools: [],
+        skills: [],
+        language: [],
+        feature: null,
+        characteristics: null,
+      },
       choices: {
         classSelection: [],
         background: [],

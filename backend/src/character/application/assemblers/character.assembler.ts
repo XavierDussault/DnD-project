@@ -33,6 +33,7 @@ export class CharacterAssembler {
       character.spells,
       character.spellbook,
       this.calculateAbilityScores(character.choices, character.abilityScores),
+      character.background,
       character.species,
     );
   }

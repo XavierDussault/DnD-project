@@ -6,6 +6,7 @@ import {
   ClassLevel,
   HealthPoints,
   Proficiencies,
+  CharacterBackground,
 } from '~dtos/dto/character-dto';
 import { AbilityScores } from '../../../../../dtos/src/dto/character-dto';
 
@@ -24,6 +25,7 @@ export class CharacterDto implements Character {
     public spells: Spell[],
     public spellbook: Spell[],
     public abilityScores: AbilityScores,
+    public background: CharacterBackground,
     public species?: string,
   ) {}
 }

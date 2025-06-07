@@ -3,6 +3,7 @@ import Spell from '~dtos/constants/spells/spell';
 import { Ability } from '~dtos/enums/ability';
 import { AdvancementType } from '~dtos/enums/advancement-type';
 import { ArmorType } from '~dtos/enums/armor-type';
+import { BackgroundFeatureName } from '~dtos/enums/background/background-feature-name';
 import { ClassName } from '~dtos/enums/class-name';
 import { EncumbraceType } from '~dtos/enums/encumbrance-type';
 import { HitPointsManagement } from '~dtos/enums/hit-points-management';
@@ -19,6 +20,7 @@ export interface Character {
   accountId: string;
   xp: number;
   classes: ClassLevel[];
+  background: CharacterBackground;
   species?: string; //enum
   preferences: PreferencesOptions;
   healthPoints: HeathPoints;
@@ -72,3 +74,11 @@ export interface Proficiencies {
 export type AbilityScores = {
   [key in Ability]: number;
 };
+
+export interface CharacterBackground {
+  skills: Skill[];
+  tools: Tool[];
+  language: Language[];
+  feature: BackgroundFeatureName;
+  characteristics: BackgroundFeatureName;
+}

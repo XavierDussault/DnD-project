@@ -18,6 +18,7 @@ import { Ability } from '~dtos/enums/ability';
 import { SKILLS } from '~dtos/constants/skills';
 import { ALL_LANGUAGES } from '~dtos/enums/languages/languages';
 import Spell, { ALL_SPELLS } from '~dtos/constants/spells/spell';
+import { BackgroundFeatureName } from '~dtos/enums/background/background-feature-name';
 
 @Injectable()
 export class MongoCharacterRepository implements CharacterRepository {
@@ -30,6 +31,15 @@ export class MongoCharacterRepository implements CharacterRepository {
           name: character.name,
           preferences: character.preferences,
           classes: character.classes,
+          background: {
+            ...character.background,
+            tools: character.background.tools.map((tool) => tool.name),
+            skills: character.background.skills.map((skill) => skill.name),
+            language: character.background.language.map(
+              (language) => language.name,
+            ),
+          },
+          species: character.species,
           xp: character.xp,
           healthPoints: character.healthPoints,
           choices: character.choices,
@@ -56,6 +66,14 @@ export class MongoCharacterRepository implements CharacterRepository {
           name: character.name,
           xp: character.xp,
           classes: character.classes,
+          background: {
+            ...character.background,
+            tools: character.background.tools.map((tool) => tool.name),
+            skills: character.background.skills.map((skill) => skill.name),
+            language: character.background.language.map(
+              (language) => language.name,
+            ),
+          },
           species: character.species,
           accountId: character.accountId,
           preferences: character.preferences,
@@ -126,6 +144,24 @@ export class MongoCharacterRepository implements CharacterRepository {
     };
   }
 
+  private mapTools(tools: string[]) {
+    return tools.map((proficiency) =>
+      ALL_TOOLS.find((tool) => tool.name === proficiency),
+    );
+  }
+
+  private mapSkills(skills: string[]) {
+    return skills.map((proficiency) =>
+      SKILLS.find((skill) => skill.name === proficiency),
+    );
+  }
+
+  private mapLanguages(languages: string[]) {
+    return languages.map((proficiency) =>
+      ALL_LANGUAGES.find((language) => language.name === proficiency),
+    );
+  }
+
   private mapToCharacter(character: CharacterModel): Character {
     return {
       ...character,
@@ -157,23 +193,25 @@ export class MongoCharacterRepository implements CharacterRepository {
             WeaponCategory[formattedProficiency]
           );
         }),
-        tools: character.proficiencies.tools.map((proficiency) =>
-          ALL_TOOLS.find((tool) => tool.name === proficiency),
-        ),
+        tools: this.mapTools(character.proficiencies.tools),
         savingThrows: character.proficiencies.savingThrows.map(
           (proficiency) => Ability[proficiency.toUpperCase()],
         ),
-        skills: character.proficiencies.skills.map((proficiency) =>
-          SKILLS.find((skill) => skill.name === proficiency),
-        ),
-        languages: character.proficiencies.languages.map((proficiency) =>
-          ALL_LANGUAGES.find((language) => language.name === proficiency),
-        ),
+        skills: this.mapSkills(character.proficiencies.skills),
+        languages: this.mapLanguages(character.proficiencies.languages),
       },
       spells: character.spells.map((spell) => this.mapSpellToModel(spell)),
       spellbook: character.spellbook.map((spell) =>
         this.mapSpellToModel(spell),
       ),
+      background: {
+        feature: character.background.feature as BackgroundFeatureName,
+        characteristics: character.background
+          .characteristics as BackgroundFeatureName,
+        skills: this.mapSkills(character.background.skills),
+        tools: this.mapTools(character.background.tools),
+        language: this.mapLanguages(character.background.language),
+      },
     };
   }
 }
