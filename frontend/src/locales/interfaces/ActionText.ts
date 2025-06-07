@@ -5,4 +5,6 @@ export default interface ActionText {
   edit: string;
   view: string;
   confirm: string;
+  add: string;
+  random: string;
 }

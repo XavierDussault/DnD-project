@@ -7,4 +7,6 @@ export const ActionTextEn: ActionText = {
   edit: "Edit",
   view: "View",
   confirm: "Confirm",
+  add: "Add",
+  random: "Random",
 };

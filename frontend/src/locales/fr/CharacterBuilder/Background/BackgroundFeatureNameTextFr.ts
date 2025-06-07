@@ -1,7 +1,7 @@
 import BackgroundFeatureNameText from "@/locales/interfaces/CharacterBuilder/Background/BackgroundFeatureNameText";
 import { BackgroundFeatureName } from "~dtos/enums/background/background-feature-name";
 
-export const BackgroundFeatureNameTextEn: BackgroundFeatureNameText = {
+export const BackgroundFeatureNameTextFr: BackgroundFeatureNameText = {
   [BackgroundFeatureName.SHELTER_OF_THE_FAITHFUL]: "Abri des croyants",
   [BackgroundFeatureName.ADEPT_LINGUIST]: "Adeptelinguiste",
   [BackgroundFeatureName.HISTORICAL_KNOWLEDGE]: "Connaissances historiques",

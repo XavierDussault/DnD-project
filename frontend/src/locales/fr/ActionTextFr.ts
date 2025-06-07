@@ -7,4 +7,6 @@ export const ActionTextFr: ActionText = {
   edit: "Modifier",
   view: "Visualiser",
   confirm: "Confirmer",
+  add: "Ajouter",
+  random: "Aléatoire",
 };

@@ -1,6 +1,34 @@
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/BuilderBackgroundText";
+import { FormsTextFr } from "../FormsTextFr";
+import { SkillsTextFr } from "../Character/SkillsTextFr";
+import { NoteTextFr } from "./Background/NoteTextFr";
+import { CharacteristicsTextFr } from "./Background/CharacteristicsTextFr";
+import { ActionTextFr } from "../ActionTextFr";
+import { BackgroundFeatureNameTextFr } from "./Background/BackgroundFeatureNameTextFr";
 
 export const BuilderBackgroundTextFr: BuilderBackgroundText = {
+  title: "Choisir une origine: Historique",
+  select: FormsTextFr,
+  skills: {
+    header: "Maîtrise d'habileté",
+    values: SkillsTextFr,
+  },
+  tools: "Maîtrise d'outils",
+  language: "Maîtrise de langue",
+  feature: {
+    names: BackgroundFeatureNameTextFr,
+    subtitle: "Aptitude d'historique",
+  },
+  suggestedCharacteristics: "Personnalités suggérées",
+
+  details: "Détails du personnage",
+  physical: "Caractéristiques physiques",
+  personnalCharacteristics: "Caractéristiques personnelles",
+  notes: { ...NoteTextFr, title: "Notes" },
+  characteristics: CharacteristicsTextFr,
+  add: ActionTextFr.add,
+  edit: ActionTextFr.edit,
+  random: ActionTextFr.random,
   explanations: [
     {
       title: "Passé",

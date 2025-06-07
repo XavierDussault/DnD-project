@@ -33,7 +33,7 @@ export const BuilderClassNameTextFr: BuilderClassNameText = {
   maxHitPoints: "Max points vie",
   hitDice: "Dés de vie",
   manageHp: "Gérer les PVs",
-  tabs: { classFeatures: "Abilités de classe", spells: "Sorts" },
+  tabs: { classFeatures: "Aptitudes de classe", spells: "Sorts" },
   level: "Niveau",
   availableLater: "Disponible à plus haut niveaux",
   proficiencies: {
@@ -50,7 +50,7 @@ export const BuilderClassNameTextFr: BuilderClassNameText = {
     title: "Retirer la classe",
     message: [
       "Êtes-vous sûr de vouloir supprimer tous vos niveaux dans cette classe?",
-      "Vos points de vie seront réduits du montant fixe et les choix d'abilités de classe que vous avez faits pour les niveaux supérieurs seront perdus.",
+      "Vos points de vie seront réduits du montant fixe et les choix d'aptitude de classe que vous avez faits pour les niveaux supérieurs seront perdus.",
       "Votre total d'XP sera diminué pour correspondre à votre nouveau niveau.",
     ],
   },

@@ -1,5 +1,6 @@
 import AbilityText from "../../Character/AbilityText";
 import CharacterFeatureText from "../../Character/CharacterFeatureText";
+import FormsText from "../../FormsText";
 
 export default interface ClassModalText {
   title: string;
@@ -13,22 +14,7 @@ export default interface ClassModalText {
     level: string;
     feats: CharacterFeatureText;
     choices: string;
-    placeholder: (value: string) => string;
-    placeholdersValues: {
-      skills: string;
-      tools: string;
-      abilityScores: string;
-      fightingStyle: string;
-      favoredTerrain: string;
-      favoredEnemy: string;
-      languages: string;
-      humanoid: string;
-      expertise: string;
-      metamagic: string;
-      spell: string;
-      defaultOption: string;
-    };
-    details: string;
+    select: FormsText;
   };
   buttons: { cancelButton: string; confirmButton: string };
 }

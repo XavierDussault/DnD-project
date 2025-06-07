@@ -1,6 +1,7 @@
 import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
 import { AbilityTextEn } from "../../Character/AbilityTextEn";
 import { CharacterFeatureTextEn } from "../../Character/CharacterFeatureTextEn";
+import { FormsTextEn } from "../../FormsTextEn";
 
 export const ClassModalTextEn: ClassModalText = {
   title: "Confirm Add Class",
@@ -14,22 +15,7 @@ export const ClassModalTextEn: ClassModalText = {
     level: "Level",
     feats: CharacterFeatureTextEn,
     choices: "Choices",
-    placeholder: (value: string) => `Choose ${value}`,
-    placeholdersValues: {
-      skills: "a Skill",
-      tools: "a Tool",
-      abilityScores: "an Ability Score",
-      fightingStyle: "a Fighting Style",
-      favoredTerrain: "a Favored Terrain",
-      favoredEnemy: "a Favored Enemy",
-      languages: "a Language",
-      humanoid: "a Humanoid Race",
-      expertise: "an Expertise",
-      metamagic: "a Metamagic Option",
-      spell: "a Spell",
-      defaultOption: "an Option",
-    },
-    details: "See Details",
+    select: FormsTextEn,
   },
   buttons: {
     cancelButton: "Cancel",

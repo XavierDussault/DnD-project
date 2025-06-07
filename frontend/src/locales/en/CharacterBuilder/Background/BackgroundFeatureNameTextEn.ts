@@ -83,8 +83,7 @@ export const BackgroundFeatureNameTextEn: BackgroundFeatureNameText = {
     BackgroundFeatureName.QUANDRIX_INITIATE,
   [BackgroundFeatureName.FEARSOME_REPUTATION]:
     BackgroundFeatureName.FEARSOME_REPUTATION,
-  [BackgroundFeatureName.FORTUNATE_FAVOR]:
-    BackgroundFeatureName.FORTUNATE_FAVOR,
+  [BackgroundFeatureName.FORTUNES_FAVOR]: BackgroundFeatureName.FORTUNES_FAVOR,
   [BackgroundFeatureName.INSIDE_INFORMANT]:
     BackgroundFeatureName.INSIDE_INFORMANT,
   [BackgroundFeatureName.STILL_STANDING]: BackgroundFeatureName.STILL_STANDING,
