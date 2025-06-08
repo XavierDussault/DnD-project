@@ -12,6 +12,11 @@ import { findReferenceSubClass } from '~dtos/constants/utils/classes-utils';
 import { SubClassName } from '~dtos/enums/subclass-name';
 import { SubClassFeatureName } from '~dtos/enums/subclass-feature-name';
 import { removeItem } from './character.utils';
+import { findReferenceBackground } from '~dtos/utils/backgroundUtils';
+import { BackgroundName } from '~dtos/enums/background/background-name';
+import { Skill } from '~dtos/constants/skills';
+import { Tool } from '~dtos/enums/tools/tool';
+import { Background } from '~dtos/constants/background/background';
 
 @Injectable()
 export class CharacterChoiceService {
@@ -26,17 +31,21 @@ export class CharacterChoiceService {
       value: request.value,
       level: request.level,
     };
-    const isSpellChoice =
-      newChoice.id.includes('spell.') &&
-      !newChoice.id.includes(SubClassFeatureName.BONUS_CANTRIP);
-    const isSubClass = newChoice.id.includes('subclass.');
+
     const existingChoice: Choice | undefined = character.choices[
       request.section
     ].find((choice: Choice) => choice.id === newChoice.id);
 
     this.handleProficiencyChoice(character, existingChoice, newChoice, request);
 
-    if (isSpellChoice) {
+    const isBackgroundSection = request.type === 'background';
+    const isSpellChoice =
+      newChoice.id.includes('spell.') &&
+      !newChoice.id.includes(SubClassFeatureName.BONUS_CANTRIP);
+    const isSubClass = newChoice.id.includes('subclass.');
+    if (isBackgroundSection) {
+      this.handleBackgroundChoice(character, existingChoice, newChoice);
+    } else if (isSpellChoice) {
       this.handleSpellChoice(character, existingChoice, newChoice);
     } else if (isSubClass) {
       this.handleSubclassChoice(character, existingChoice, newChoice);
@@ -187,6 +196,46 @@ export class CharacterChoiceService {
     }
   }
 
+  private handleBackgroundChoice(
+    character: Character,
+    existingChoice: Choice,
+    newChoice: Choice,
+  ) {
+    const referenceBackground = findReferenceBackground(
+      newChoice.value as BackgroundName,
+    );
+
+    if (existingChoice) {
+      const previousBackground = findReferenceBackground(
+        existingChoice.value as BackgroundName,
+      );
+      this.removeBackgroundProficiencies(character, previousBackground);
+    }
+    if (newChoice.value) {
+      (referenceBackground.skills.proficiencie as Skill[]).forEach((skill) => {
+        if (!character.proficiencies.skills.includes(skill)) {
+          character.proficiencies.skills.push(skill);
+        }
+      });
+
+      (
+        (referenceBackground.tools
+          ? referenceBackground.tools.proficiencie
+          : []) as Tool[]
+      ).forEach((tool) => {
+        if (!character.proficiencies.tools.includes(tool)) {
+          character.proficiencies.tools.push(tool);
+        }
+      });
+    }
+    character.background.feature = referenceBackground
+      ? referenceBackground.name
+      : null;
+    character.background.characteristics = referenceBackground
+      ? referenceBackground.name
+      : null;
+  }
+
   private findHigherLevelSpells(
     referenceClass: CharacterClass,
     newLevel: number,
@@ -247,5 +296,39 @@ export class CharacterChoiceService {
         },
       );
     }
+  }
+
+  private removeBackgroundProficiencies(
+    character: Character,
+    background: Background,
+  ) {
+    character.proficiencies.skills = character.proficiencies.skills.filter(
+      (skill) =>
+        !background.skills.proficiencie.includes(skill) ||
+        character.choices.classSelection.some(
+          (choice) => choice.value === skill.name,
+        ),
+    );
+    character.proficiencies.tools = character.proficiencies.tools.filter(
+      (tool) =>
+        (!background.tools?.proficiencie.includes(tool) &&
+          !character.choices.background.some((choice) =>
+            choice.id.includes('.tools'),
+          )) ||
+        character.choices.classSelection.some(
+          (choice) => choice.value === tool.name,
+        ),
+    );
+    character.proficiencies.languages =
+      character.proficiencies.languages.filter(
+        () =>
+          !character.choices.background.some((choice) =>
+            choice.id.includes('.language'),
+          ),
+      );
+
+    character.choices.background = character.choices.background.filter(
+      (choice) => !choice.id.includes('background.'),
+    );
   }
 }

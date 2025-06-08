@@ -96,7 +96,7 @@ export interface ClassTable {
 
 export type SpellCastingMethod = "learned" | "prepared" | "spellbook";
 
-interface ProficienciesOptions {
+export interface ProficienciesOptions {
   savingThrows: Ability[];
   armor: ArmorType[];
   weapons: (WeaponCategory | WeaponGroup)[];

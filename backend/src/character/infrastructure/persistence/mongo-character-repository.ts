@@ -18,7 +18,7 @@ import { Ability } from '~dtos/enums/ability';
 import { SKILLS } from '~dtos/constants/skills';
 import { ALL_LANGUAGES } from '~dtos/enums/languages/languages';
 import Spell, { ALL_SPELLS } from '~dtos/constants/spells/spell';
-import { BackgroundFeatureName } from '~dtos/enums/background/background-feature-name';
+import { BackgroundName } from '~dtos/enums/background/background-name';
 
 @Injectable()
 export class MongoCharacterRepository implements CharacterRepository {
@@ -31,14 +31,7 @@ export class MongoCharacterRepository implements CharacterRepository {
           name: character.name,
           preferences: character.preferences,
           classes: character.classes,
-          background: {
-            ...character.background,
-            tools: character.background.tools.map((tool) => tool.name),
-            skills: character.background.skills.map((skill) => skill.name),
-            language: character.background.language.map(
-              (language) => language.name,
-            ),
-          },
+          background: character.background,
           species: character.species,
           xp: character.xp,
           healthPoints: character.healthPoints,
@@ -66,14 +59,7 @@ export class MongoCharacterRepository implements CharacterRepository {
           name: character.name,
           xp: character.xp,
           classes: character.classes,
-          background: {
-            ...character.background,
-            tools: character.background.tools.map((tool) => tool.name),
-            skills: character.background.skills.map((skill) => skill.name),
-            language: character.background.language.map(
-              (language) => language.name,
-            ),
-          },
+          background: character.background,
           species: character.species,
           accountId: character.accountId,
           preferences: character.preferences,
@@ -205,12 +191,8 @@ export class MongoCharacterRepository implements CharacterRepository {
         this.mapSpellToModel(spell),
       ),
       background: {
-        feature: character.background.feature as BackgroundFeatureName,
-        characteristics: character.background
-          .characteristics as BackgroundFeatureName,
-        skills: this.mapSkills(character.background.skills),
-        tools: this.mapTools(character.background.tools),
-        language: this.mapLanguages(character.background.language),
+        feature: character.background.feature as BackgroundName,
+        characteristics: character.background.characteristics as BackgroundName,
       },
     };
   }

@@ -376,7 +376,7 @@ export const GLADIATOR_2014: Background = {
 };
 
 export const FOLK_HERO_2014: Background = {
-  name: BackgroundName.ENTERTAINER,
+  name: BackgroundName.FOLK_HERO,
   skills: {
     proficiencie: [ANIMAL_HANDLING, SURVIVAL],
   },

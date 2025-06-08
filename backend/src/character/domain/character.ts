@@ -3,7 +3,7 @@ import Spell from '~dtos/constants/spells/spell';
 import { Ability } from '~dtos/enums/ability';
 import { AdvancementType } from '~dtos/enums/advancement-type';
 import { ArmorType } from '~dtos/enums/armor-type';
-import { BackgroundFeatureName } from '~dtos/enums/background/background-feature-name';
+import { BackgroundName } from '~dtos/enums/background/background-name';
 import { ClassName } from '~dtos/enums/class-name';
 import { EncumbraceType } from '~dtos/enums/encumbrance-type';
 import { HitPointsManagement } from '~dtos/enums/hit-points-management';
@@ -76,9 +76,6 @@ export type AbilityScores = {
 };
 
 export interface CharacterBackground {
-  skills: Skill[];
-  tools: Tool[];
-  language: Language[];
-  feature: BackgroundFeatureName;
-  characteristics: BackgroundFeatureName;
+  feature: BackgroundName;
+  characteristics: BackgroundName;
 }

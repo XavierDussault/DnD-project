@@ -96,9 +96,6 @@ type AbilityScores {
 }
 
 type CharacterBackground {
-  skills          String[]
-  tools           String[]
-  language        String[]
   feature         String?
   characteristics String?
 }

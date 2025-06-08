@@ -238,9 +238,6 @@ export class CharacterService {
       },
       healthPoints: { rolledHp: 1 },
       background: {
-        tools: [],
-        skills: [],
-        language: [],
         feature: null,
         characteristics: null,
       },

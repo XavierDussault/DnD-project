@@ -1,5 +1,8 @@
 import { Injectable } from '@nestjs/common';
-import { CharacterClass } from '~dtos/constants/classes/character-class';
+import {
+  CharacterClass,
+  ProficienciesOptions,
+} from '~dtos/constants/classes/character-class';
 import { Skill, SKILLS } from '~dtos/constants/skills';
 import { Ability } from '~dtos/enums/ability';
 import { ArmorType } from '~dtos/enums/armor-type';
@@ -120,28 +123,17 @@ export class CharacterProficiencyService {
   ) {
     Object.keys(referenceClass.proficiencies).forEach((key) => {
       character.proficiencies[key] = character.proficiencies[key].filter(
-        (proficiency) => {
+        (proficiency: ProficienciesOptions) => {
           if (Array.isArray(referenceClass.proficiencies[key])) {
             return !referenceClass.proficiencies[key].includes(proficiency);
+          } else if (!Array.isArray(referenceClass.proficiencies[key])) {
+            return referenceClass.proficiencies[key].types.includes(
+              proficiency as unknown as Tool,
+            );
           }
-          return (
-            referenceClass.proficiencies.tools as {
-              types: Tool[];
-              maxOptions: number;
-            }
-          ).types.includes(proficiency as unknown as Tool);
         },
       );
     });
-
-    character.proficiencies.tools = character.proficiencies.tools.filter(
-      (tools) => {
-        if (Array.isArray(referenceClass.proficiencies.tools)) {
-          return !referenceClass.proficiencies.tools.includes(tools);
-        }
-        return referenceClass.proficiencies.tools.types.includes(tools);
-      },
-    );
 
     character.choices.classSelection.forEach((choice) => {
       const proficiencyKey = this.findProficiencyKey(choice.id);
