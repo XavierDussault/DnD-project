@@ -23,7 +23,7 @@ import {
   filterPreciseLevelsSpells,
   equalsSpell,
 } from "~dtos/utils/spellsUtils";
-import { translateOptionText } from "./classUtils";
+import { translateOptionText } from "../../../builder.utils";
 import { findReferenceClass } from "~dtos/constants/utils/classes-utils";
 import { Ability } from "~dtos/enums/ability";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";

@@ -1,5 +1,3 @@
-import { BACKGROUNDS } from "~dtos/constants/background/background";
-import { BackgroundFeatureName } from "~dtos/enums/background/background-feature-name";
 import { Source } from "~dtos/enums/source";
 import { SourceCategory } from "~dtos/enums/source-category";
 
@@ -19,10 +17,4 @@ export function mapSourceToSourceCategory(
     default:
       return SourceCategory.EXPENDED_RULES;
   }
-}
-
-export function findReferenceBackground(featureName: BackgroundFeatureName) {
-  return BACKGROUNDS.find(
-    (background) => background.feature.backgroundFeatureName === featureName,
-  );
 }

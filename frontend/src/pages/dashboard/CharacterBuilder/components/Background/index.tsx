@@ -13,8 +13,11 @@ import PhysicalCharacteristics from "./partials/PhysicalCharacteristics/Physical
 import Notes from "./partials/Notes/Notes";
 import BackgroundFeature from "./partials/BackgroundFeature";
 import SuggestedCharacteristics from "./partials/SuggestedCharacteristics/SuggestedCharacteristics";
-import { findReferenceBackground } from "./utils/backgroundUtils";
-import { translateOptionText } from "../ClassName/utils/classUtils";
+import { translateOptionText } from "../../builder.utils";
+import { findReferenceBackground } from "~dtos/utils/backgroundUtils";
+import { Skill } from "~dtos/constants/skills";
+import { Tool } from "~dtos/enums/tools/tool";
+
 function Main() {
   const { characterId } = useRouteData();
   const { t, i18n } = useTranslation("characterBuilder");
@@ -57,6 +60,9 @@ function Main() {
   notes
   */
 
+  const referenceBackground =
+    character && findReferenceBackground(character.background.feature);
+
   const backgroundOptions: OptionGroup = {
     section: "background",
     type: "background",
@@ -73,8 +79,34 @@ function Main() {
     },
   };
 
-  const referenceBackground =
-    character && findReferenceBackground(character.background.feature);
+  const toolsOption = referenceBackground?.tools?.options
+    ? {
+        ...referenceBackground.tools.options,
+        options: referenceBackground.tools.options.options.map(
+          (toolOption: any) => ({
+            ...toolOption,
+            text: translateOptionText("tools", toolOption.value, "background"),
+          }),
+        ),
+      }
+    : undefined;
+
+  const languageOption = referenceBackground?.languages
+    ? {
+        ...referenceBackground.languages,
+        options: referenceBackground.languages.options.map(
+          (langOption: any) => ({
+            ...langOption,
+            text: translateOptionText(
+              "languages",
+              langOption.value,
+              "background",
+            ),
+          }),
+        ),
+      }
+    : undefined;
+
   // TODO add custom background option dans fields
 
   return (
@@ -93,6 +125,82 @@ function Main() {
               character={character}
               onSelectionChange={(value) => handleSelectChange(value)}
             />
+
+            {referenceBackground?.skills && (
+              <div>
+                <div>
+                  <span className="font-bold mr-[5px]">
+                    {`${BACKGROUND_TEXT.skillSection.header}:`}
+                  </span>
+                  <div className="inline">
+                    {(referenceBackground?.skills.proficiencie as Skill[])
+                      .map(
+                        (skill) =>
+                          BACKGROUND_TEXT.skillSection.values[skill.name],
+                      )
+                      .join(", ")}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {referenceBackground?.tools && (
+              <div>
+                <div>
+                  <span className="font-bold mr-[5px]">
+                    {`${BACKGROUND_TEXT.toolSection.header}:`}
+                  </span>
+                  <div className="inline">
+                    {(referenceBackground.tools.proficiencie as Tool[])
+                      .map(
+                        (tool) => BACKGROUND_TEXT.toolSection.values[tool.name],
+                      )
+                      .join(", ")}
+                  </div>
+                  {toolsOption &&
+                    Array(toolsOption.updgrades.times)
+                      .fill(null)
+                      .map((_, i) => (
+                        <OptionSelect
+                          id={`${toolsOption.section}.${toolsOption.type}.${i}`}
+                          key={`${toolsOption.section}.${toolsOption.type}.${i}`}
+                          lang={lang}
+                          optionGroup={toolsOption}
+                          text={BACKGROUND_TEXT.select}
+                          character={character}
+                          onSelectionChange={(value) =>
+                            handleSelectChange(value)
+                          }
+                        />
+                      ))}
+                </div>
+              </div>
+            )}
+
+            {referenceBackground?.languages && (
+              <div>
+                <div>
+                  <span className="font-bold mr-[5px]">
+                    {`${BACKGROUND_TEXT.language}:`}
+                  </span>
+                </div>
+                {languageOption &&
+                  Array(languageOption.updgrades.times)
+                    .fill(null)
+                    .map((_, i) => (
+                      <OptionSelect
+                        id={`${languageOption.section}.${languageOption.type}.${i}`}
+                        key={`${languageOption.section}.${languageOption.type}.${i}`}
+                        lang={lang}
+                        optionGroup={languageOption}
+                        text={BACKGROUND_TEXT.select}
+                        character={character}
+                        onSelectionChange={(value) => handleSelectChange(value)}
+                      />
+                    ))}
+              </div>
+            )}
+
             {character.background.feature && (
               <BackgroundFeature
                 text={BACKGROUND_TEXT}

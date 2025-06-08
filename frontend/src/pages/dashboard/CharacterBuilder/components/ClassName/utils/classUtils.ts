@@ -1,4 +1,3 @@
-import i18next from "i18next";
 import AbilityText from "@/locales/interfaces/Character/AbilityText";
 import ArmorText from "@/locales/interfaces/Character/ArmorText";
 import CharacterClassText from "@/locales/interfaces/Character/CharacterClassText";
@@ -13,7 +12,6 @@ import {
   ClassFeature,
   Feature,
 } from "~dtos/constants/classes/character-class";
-import { ALL_FIGHTING_STYLES } from "~dtos/constants/fighting-style";
 import { Skill, SKILLS } from "~dtos/constants/skills";
 import { xpTable } from "~dtos/constants/xp-table";
 import { Ability } from "~dtos/enums/ability";
@@ -24,7 +22,7 @@ import {
   WeaponCategory,
   WeaponGroup,
 } from "~dtos/enums/weapons/weapon-classification";
-import { FightingStyleName } from "~dtos/enums/fighting-style-name";
+import { translateOptionText } from "../../../builder.utils";
 
 export function getCurrentLevel(currentXp: number) {
   return xpTable.reduce(
@@ -53,32 +51,6 @@ export function getLevelProgression(currentXp: number) {
     previousLevelXp: previousLevelXp ?? 0,
     nextLevelXp: xpTable[currentLevel] ?? 0,
   };
-}
-
-export function translateOptionText(
-  type: string,
-  option: string,
-  section: string,
-) {
-  if (type === "fightingStyle") {
-    const matchingStyle = ALL_FIGHTING_STYLES.find(
-      (style) => style.name === (option as FightingStyleName),
-    );
-    if (matchingStyle) {
-      return i18next.language === "en"
-        ? matchingStyle.descriptionEn.title
-        : matchingStyle.descriptionFr.title;
-    }
-  }
-
-  const text: Record<string, string> = i18next.t(
-    `characterBuilder:${section}.${type}`,
-    {
-      returnObjects: true,
-    },
-  );
-
-  return text[option] ?? option;
 }
 
 function mapClassFeatures(

@@ -91,7 +91,6 @@ function ClassFeatureTabBody() {
             feature.name,
             feature.options,
           );
-          console.log(feature.options);
 
           return (
             <ClassFeature
