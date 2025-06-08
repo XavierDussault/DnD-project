@@ -55,7 +55,11 @@ export function getLevelProgression(currentXp: number) {
   };
 }
 
-export function translateOptionText(type: string, option: string) {
+export function translateOptionText(
+  type: string,
+  option: string,
+  section: string,
+) {
   if (type === "fightingStyle") {
     const matchingStyle = ALL_FIGHTING_STYLES.find(
       (style) => style.name === (option as FightingStyleName),
@@ -68,7 +72,7 @@ export function translateOptionText(type: string, option: string) {
   }
 
   const text: Record<string, string> = i18next.t(
-    `characterBuilder:className.${type}`,
+    `characterBuilder:${section}.${type}`,
     {
       returnObjects: true,
     },
@@ -93,7 +97,7 @@ function mapClassFeatures(
             options: choice.options.map((option) => ({
               ...option,
               value: option.value,
-              text: translateOptionText(choice.type, option.text),
+              text: translateOptionText(choice.type, option.text, "className"),
             })),
             updgrades: {
               level:

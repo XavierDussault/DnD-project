@@ -27,7 +27,11 @@ export default function OptionSelect({
   onSelectionChange = undefined,
 }: Props) {
   const { getValues, control } = useFormContext<Character>();
-  const values = getValues().choices.classSelection;
+  const values = [
+    getValues().choices.classSelection,
+    getValues().choices.background,
+    getValues().choices.species,
+  ].flat();
 
   const currentValue = values.find((choice) => choice.id === id)?.value;
 

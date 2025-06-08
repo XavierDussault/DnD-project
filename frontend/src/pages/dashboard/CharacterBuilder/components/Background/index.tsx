@@ -14,6 +14,7 @@ import Notes from "./partials/Notes/Notes";
 import BackgroundFeature from "./partials/BackgroundFeature";
 import SuggestedCharacteristics from "./partials/SuggestedCharacteristics/SuggestedCharacteristics";
 import { findReferenceBackground } from "./utils/backgroundUtils";
+import { translateOptionText } from "../ClassName/utils/classUtils";
 function Main() {
   const { characterId } = useRouteData();
   const { t, i18n } = useTranslation("characterBuilder");
@@ -61,7 +62,7 @@ function Main() {
     type: "background",
     isInfinite: false,
     options: BACKGROUNDS.map((background) => ({
-      text: background.name,
+      text: translateOptionText("background", background.name, "background"),
       value: background.name,
       descriptionEn: background.descriptionEn,
       descriptionFr: background.descriptionFr,
@@ -92,16 +93,20 @@ function Main() {
               character={character}
               onSelectionChange={(value) => handleSelectChange(value)}
             />
-            <BackgroundFeature
-              text={BACKGROUND_TEXT}
-              feature={referenceBackground?.feature}
-              lang={lang}
-            />
-            <SuggestedCharacteristics
-              text={BACKGROUND_TEXT}
-              characteristics={referenceBackground?.characteristics}
-              lang={lang}
-            />
+            {character.background.feature && (
+              <BackgroundFeature
+                text={BACKGROUND_TEXT}
+                feature={referenceBackground?.feature}
+                lang={lang}
+              />
+            )}
+            {character.background.characteristics && (
+              <SuggestedCharacteristics
+                text={BACKGROUND_TEXT}
+                characteristics={referenceBackground?.characteristics}
+                lang={lang}
+              />
+            )}
           </div>
           <CharacterDetails />
           <PhysicalCharacteristics />

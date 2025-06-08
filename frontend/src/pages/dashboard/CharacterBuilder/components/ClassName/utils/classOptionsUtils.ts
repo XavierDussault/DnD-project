@@ -181,7 +181,7 @@ function recalculateFavoredEnemyOptions(
         section: "classSelection",
         type: "humanoid",
         options: Object.values(HumanoidRace).map((race) => ({
-          text: translateOptionText("humanoid", race),
+          text: translateOptionText("humanoid", race, "className"),
           value: race,
         })),
         updgrades: {
@@ -211,7 +211,11 @@ function recalculateEldritchInvocationsOptions(character: Character) {
       options: ELDRITCH_INVOCATIONS.filter((invocation) =>
         filterInvocations(invocation, warlockClass.level, pactBoonChoice),
       ).map((invocation) => ({
-        text: translateOptionText("eldritchInvocation", invocation.name),
+        text: translateOptionText(
+          "eldritchInvocation",
+          invocation.name,
+          "className",
+        ),
         value: invocation.name,
         descriptionEn: invocation.descriptionEn,
         descriptionFr: invocation.descriptionFr,
@@ -254,7 +258,7 @@ function recalculateMagicalSecretsOptions(
           ...options.map((optionGroup) => ({
             ...optionGroup,
             options: filteredSpells.map((spell) => ({
-              text: translateOptionText("spell", spell.name),
+              text: translateOptionText("spell", spell.name, "className"),
               value: spell.name,
               descriptionEn: spell.descriptionEn,
               descriptionFr: spell.descriptionFr,
@@ -278,7 +282,7 @@ function recalculateSpellOptions(
         filterPreciseLevelsSpells(spell, filterLevels ?? [index + 1]),
       )
       .map((spell) => ({
-        text: translateOptionText("spell", spell.name),
+        text: translateOptionText("spell", spell.name, "className"),
         value: spell.name,
         descriptionEn: spell.descriptionEn,
         descriptionFr: spell.descriptionFr,
@@ -317,7 +321,7 @@ function recalculateSubclassOptions(classLevel: ClassLevel): OptionGroup[] {
       updgrades: { level: subclassLevel ?? 1, times: 1 },
       options:
         referenceClass?.subclasses.map((subclass) => ({
-          text: translateOptionText("subclasses", subclass.name),
+          text: translateOptionText("subclasses", subclass.name, "className"),
           value: subclass.name,
           descriptionFr: subclass.descriptionFr,
           descriptionEn: subclass.descriptionEn,
@@ -340,7 +344,11 @@ function recalculateElementDisciplineOptions(character: Character) {
         (discipline) =>
           discipline.level === undefined || discipline.level <= monkClass.level,
       ).map((discipline) => ({
-        text: translateOptionText("elementDiscipline", discipline.name),
+        text: translateOptionText(
+          "elementDiscipline",
+          discipline.name,
+          "className",
+        ),
         value: discipline.name,
         descriptionEn: discipline.descriptionEn,
         descriptionFr: discipline.descriptionFr,
