@@ -6,15 +6,17 @@ import { ActionTextEn } from "../ActionTextEn";
 import { NoteTextEn } from "./Background/NoteTextEn";
 import { CharacteristicsTextEn } from "./Background/CharacteristicsTextEn";
 import { BackgroundNameTextEn } from "./Background/BackgroundNameTextEn";
+import { ToolsTextEn } from "../Character/ToolsTextEn";
+import { LanguageTextEn } from "../Character/LanguageTextEn";
 
 export const BuilderBackgroundTextEn: BuilderBackgroundText = {
   title: "Choose Origin: Background",
   select: FormsTextEn,
-  skills: {
+  skillSection: {
     header: "Skill Proficiencies",
     values: SkillsTextEn,
   },
-  tools: "Tool Proficiencies",
+  toolSection: { header: "Tool Proficiencies", values: ToolsTextEn },
   language: "Language Proficiencies",
   feature: "Background Feature",
   suggestedCharacteristics: "Suggested Characteristics",
@@ -29,6 +31,9 @@ export const BuilderBackgroundTextEn: BuilderBackgroundText = {
   random: ActionTextEn.random,
   backgroundFeature: BackgroundFeatureNameTextEn,
   background: BackgroundNameTextEn,
+  skills: SkillsTextEn,
+  tools: ToolsTextEn,
+  languages: LanguageTextEn,
   explanations: [
     {
       title: "Background",

@@ -6,15 +6,17 @@ import { CharacteristicsTextFr } from "./Background/CharacteristicsTextFr";
 import { ActionTextFr } from "../ActionTextFr";
 import { BackgroundFeatureNameTextFr } from "./Background/BackgroundFeatureNameTextFr";
 import { BackgroundNameTextFr } from "./Background/BackgroundNameTextFr";
+import { ToolsTextFr } from "../Character/ToolsTextFr";
+import { LanguageTextFr } from "../Character/LanguageTextFr";
 
 export const BuilderBackgroundTextFr: BuilderBackgroundText = {
   title: "Choisir une origine: Historique",
   select: FormsTextFr,
-  skills: {
+  skillSection: {
     header: "Maîtrise d'habileté",
     values: SkillsTextFr,
   },
-  tools: "Maîtrise d'outils",
+  toolSection: { header: "Maîtrise d'outils", values: ToolsTextFr },
   language: "Maîtrise de langue",
   feature: "Aptitude d'historique",
   suggestedCharacteristics: "Personnalités suggérées",
@@ -29,6 +31,9 @@ export const BuilderBackgroundTextFr: BuilderBackgroundText = {
   random: ActionTextFr.random,
   backgroundFeature: BackgroundFeatureNameTextFr,
   background: BackgroundNameTextFr,
+  skills: SkillsTextFr,
+  tools: ToolsTextFr,
+  languages: LanguageTextFr,
   explanations: [
     {
       title: "Passé",

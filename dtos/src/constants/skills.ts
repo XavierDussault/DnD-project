@@ -1,94 +1,95 @@
 import { Ability } from "~dtos/enums/ability";
+import { SkillName } from "~dtos/enums/skill-name";
 
 export interface Skill {
-  name: string;
+  name: SkillName;
   modifier: Ability;
 }
 
 export const ACROBATICS: Skill = {
-  name: "Acrobatics",
+  name: SkillName.ACROBATICS,
   modifier: Ability.DEXTERITY,
 };
 
 export const ANIMAL_HANDLING: Skill = {
-  name: "Animal Handling",
+  name: SkillName.ANIMAL_HANDLING,
   modifier: Ability.WISDOM,
 };
 
 export const ARCANA: Skill = {
-  name: "Arcana",
+  name: SkillName.ARCANA,
   modifier: Ability.INTELLIGENCE,
 };
 
 export const ATHLETICS: Skill = {
-  name: "Athletics",
+  name: SkillName.ATHLETICS,
   modifier: Ability.STRENGTH,
 };
 
 export const DECEPTION: Skill = {
-  name: "Deception",
+  name: SkillName.DECEPTION,
   modifier: Ability.CHARISMA,
 };
 
 export const HISTORY: Skill = {
-  name: "History",
+  name: SkillName.HISTORY,
   modifier: Ability.INTELLIGENCE,
 };
 
 export const INSIGHT: Skill = {
-  name: "Insight",
+  name: SkillName.INSIGHT,
   modifier: Ability.WISDOM,
 };
 export const INTIMIDATION: Skill = {
-  name: "Intimidation",
+  name: SkillName.INTIMIDATION,
   modifier: Ability.CHARISMA,
 };
 
 export const INVESTIGATION: Skill = {
-  name: "Investigation",
+  name: SkillName.INVESTIGATION,
   modifier: Ability.INTELLIGENCE,
 };
 
 export const MEDICINE: Skill = {
-  name: "Medicine",
+  name: SkillName.MEDECINE,
   modifier: Ability.WISDOM,
 };
 
 export const NATURE: Skill = {
-  name: "Nature",
+  name: SkillName.NATURE,
   modifier: Ability.INTELLIGENCE,
 };
 
 export const PERCEPTION: Skill = {
-  name: "Perception",
+  name: SkillName.PERCEPTION,
   modifier: Ability.WISDOM,
 };
 export const PERFORMANCE: Skill = {
-  name: "Performance",
+  name: SkillName.PERFORMANCE,
   modifier: Ability.CHARISMA,
 };
 
 export const PERSUASION: Skill = {
-  name: "Persuasion",
+  name: SkillName.PERSUASION,
   modifier: Ability.CHARISMA,
 };
 
 export const RELIGION: Skill = {
-  name: "Religion",
+  name: SkillName.RELIGION,
   modifier: Ability.INTELLIGENCE,
 };
 
 export const SLEIGHT_OF_HAND: Skill = {
-  name: "Sleight of Hand",
+  name: SkillName.SLEIGHT_OF_HAND,
   modifier: Ability.DEXTERITY,
 };
 
 export const STEALTH: Skill = {
-  name: "Stealth",
+  name: SkillName.STEALTH,
   modifier: Ability.DEXTERITY,
 };
 export const SURVIVAL: Skill = {
-  name: "Survival",
+  name: SkillName.SURVIVAL,
   modifier: Ability.WISDOM,
 };
 

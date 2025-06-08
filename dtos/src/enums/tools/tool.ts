@@ -1,128 +1,129 @@
 import { Money } from "~dtos/dto/money";
 import { ToolCategory } from "./tool-category";
 import { MoneyType } from "../money-type";
+import { ToolName } from "./tool-name";
 
 export interface Tool {
-  name: string;
+  name: ToolName;
   category: ToolCategory;
   cost: Money;
   weight: number;
 }
 
 export const ALCHEMIST_SUPPLIES: Tool = {
-  name: "Alchemist's Supplies",
+  name: ToolName.ALCHEMIST_SUPPLIES,
   category: ToolCategory.ARTISAN,
   cost: { value: 50, currency: MoneyType.GOLD },
   weight: 8,
 };
 
 export const BREWER_SUPPLIES: Tool = {
-  name: "Brewer's Supplies",
+  name: ToolName.BREWER_SUPPLIES,
   category: ToolCategory.ARTISAN,
   cost: { value: 20, currency: MoneyType.GOLD },
   weight: 9,
 };
 
 export const CALLIGRAPHER_SUPPLIES: Tool = {
-  name: "Calligrapher's Supplies",
+  name: ToolName.CALLIGRAPHER_SUPPLIES,
   category: ToolCategory.ARTISAN,
   cost: { value: 10, currency: MoneyType.GOLD },
   weight: 5,
 };
 
 export const CARPENTER_TOOLS: Tool = {
-  name: "Carpenter's tools",
+  name: ToolName.CARPENTER_TOOLS,
   category: ToolCategory.ARTISAN,
   cost: { value: 15, currency: MoneyType.GOLD },
   weight: 6,
 };
 
 export const CARTOGRAPHER_TOOLS: Tool = {
-  name: "Cartographer's tools",
+  name: ToolName.CARTOGRAPHER_TOOLS,
   category: ToolCategory.ARTISAN,
   cost: { value: 8, currency: MoneyType.GOLD },
   weight: 6,
 };
 
 export const COBBLER_TOOLS: Tool = {
-  name: "Cobbler's tools",
+  name: ToolName.COBBLER_TOOLS,
   category: ToolCategory.ARTISAN,
   cost: { value: 5, currency: MoneyType.GOLD },
   weight: 5,
 };
 
 export const COOKING_UTENSILS: Tool = {
-  name: "Cook's Utensils",
+  name: ToolName.COOKING_UTENSILS,
   category: ToolCategory.ARTISAN,
   cost: { value: 1, currency: MoneyType.GOLD },
   weight: 8,
 };
 
 export const GLASSBLOWER_TOOLS: Tool = {
-  name: "Glassblower's tools",
+  name: ToolName.GLASSBLOWER_TOOLS,
   category: ToolCategory.ARTISAN,
   cost: { value: 30, currency: MoneyType.GOLD },
   weight: 5,
 };
 
 export const JEWELER_TOOLS: Tool = {
-  name: "Jeweler's tools",
+  name: ToolName.JEWELER_TOOLS,
   category: ToolCategory.ARTISAN,
   cost: { value: 25, currency: MoneyType.GOLD },
   weight: 2,
 };
 
 export const LEATHERWORKER_TOOLS: Tool = {
-  name: "Leatherworker's tools",
+  name: ToolName.LEATHERWORKER_TOOLS,
   category: ToolCategory.ARTISAN,
   cost: { value: 5, currency: MoneyType.GOLD },
   weight: 5,
 };
 
 export const MASON_TOOLS: Tool = {
-  name: "Mason's tools",
+  name: ToolName.MASON_TOOLS,
   category: ToolCategory.ARTISAN,
   cost: { value: 10, currency: MoneyType.GOLD },
   weight: 8,
 };
 
 export const PAINTER_SUPPLIES: Tool = {
-  name: "Painter's Supplies",
+  name: ToolName.PAINTER_SUPPLIES,
   category: ToolCategory.ARTISAN,
   cost: { value: 10, currency: MoneyType.GOLD },
   weight: 5,
 };
 
 export const POTTER_TOOLS: Tool = {
-  name: "Potter's tools",
+  name: ToolName.POTTER_TOOLS,
   category: ToolCategory.ARTISAN,
   cost: { value: 10, currency: MoneyType.GOLD },
   weight: 3,
 };
 
 export const SMITH_TOOLS: Tool = {
-  name: "Smith's tools",
+  name: ToolName.SMITH_TOOLS,
   category: ToolCategory.ARTISAN,
   cost: { value: 20, currency: MoneyType.GOLD },
   weight: 8,
 };
 
 export const TINKER_TOOLS: Tool = {
-  name: "Tinker's tools",
+  name: ToolName.TINKER_TOOLS,
   category: ToolCategory.ARTISAN,
   cost: { value: 50, currency: MoneyType.GOLD },
   weight: 10,
 };
 
 export const WEAVER_TOOLS: Tool = {
-  name: "Weaver's tools",
+  name: ToolName.WEAVER_TOOLS,
   category: ToolCategory.ARTISAN,
   cost: { value: 1, currency: MoneyType.GOLD },
   weight: 5,
 };
 
 export const WOODCARVER_TOOLS: Tool = {
-  name: "Woodcarver's tools",
+  name: ToolName.WOODCARVER_TOOLS,
   category: ToolCategory.ARTISAN,
   cost: { value: 1, currency: MoneyType.GOLD },
   weight: 5,
@@ -130,28 +131,28 @@ export const WOODCARVER_TOOLS: Tool = {
 
 // Gaming Sets
 export const DICE_SET: Tool = {
-  name: "Dice set",
+  name: ToolName.DICE_SET,
   category: ToolCategory.GAMING,
   cost: { value: 1, currency: MoneyType.SILVER },
   weight: 0,
 };
 
 export const DRAGONCHESS_SET: Tool = {
-  name: "Dragonchess set",
+  name: ToolName.DRAGONCHESS_SET,
   category: ToolCategory.GAMING,
   cost: { value: 1, currency: MoneyType.SILVER },
   weight: 0.5,
 };
 
 export const PLAYING_CARD_SET: Tool = {
-  name: "Playing card set",
+  name: ToolName.PLAYING_CARD_SET,
   category: ToolCategory.GAMING,
   cost: { value: 5, currency: MoneyType.SILVER },
   weight: 0,
 };
 
 export const THREE_DRAGON_ANTE_SET: Tool = {
-  name: "Three-Dragon Ante set",
+  name: ToolName.THREE_DRAGON_ANTE_SET,
   category: ToolCategory.GAMING,
   cost: { value: 1, currency: MoneyType.SILVER },
   weight: 0,
@@ -159,70 +160,70 @@ export const THREE_DRAGON_ANTE_SET: Tool = {
 
 // Musical Instruments
 export const BAGPIPES: Tool = {
-  name: "Bagpipes",
+  name: ToolName.BAGPIPES,
   category: ToolCategory.INSTRUMENTS,
   cost: { value: 30, currency: MoneyType.GOLD },
   weight: 6,
 };
 
 export const DRUM: Tool = {
-  name: "Drum",
+  name: ToolName.DRUM,
   category: ToolCategory.INSTRUMENTS,
   cost: { value: 6, currency: MoneyType.GOLD },
   weight: 3,
 };
 
 export const DULCIMER: Tool = {
-  name: "Dulcimer",
+  name: ToolName.DULCIMER,
   category: ToolCategory.INSTRUMENTS,
   cost: { value: 25, currency: MoneyType.GOLD },
   weight: 10,
 };
 
 export const FLUTE: Tool = {
-  name: "Flute",
+  name: ToolName.FLUTE,
   category: ToolCategory.INSTRUMENTS,
   cost: { value: 2, currency: MoneyType.GOLD },
   weight: 1,
 };
 
 export const LUTE: Tool = {
-  name: "Lute",
+  name: ToolName.LUTE,
   category: ToolCategory.INSTRUMENTS,
   cost: { value: 35, currency: MoneyType.GOLD },
   weight: 2,
 };
 
 export const LYRE: Tool = {
-  name: "Lyre",
+  name: ToolName.LYRE,
   category: ToolCategory.INSTRUMENTS,
   cost: { value: 30, currency: MoneyType.GOLD },
   weight: 2,
 };
 
 export const HORN: Tool = {
-  name: "Horn",
+  name: ToolName.HORN,
   category: ToolCategory.INSTRUMENTS,
   cost: { value: 3, currency: MoneyType.GOLD },
   weight: 2,
 };
 
 export const PAN_FLUTE: Tool = {
-  name: "Pan flute",
+  name: ToolName.PAN_FLUTE,
   category: ToolCategory.INSTRUMENTS,
   cost: { value: 12, currency: MoneyType.GOLD },
   weight: 2,
 };
 
 export const SHAWM: Tool = {
-  name: "Shawm",
+  name: ToolName.SHAWM,
   category: ToolCategory.INSTRUMENTS,
   cost: { value: 2, currency: MoneyType.GOLD },
   weight: 1,
 };
 
 export const VIOL: Tool = {
-  name: "Viol",
+  name: ToolName.VIOL,
   category: ToolCategory.INSTRUMENTS,
   cost: { value: 30, currency: MoneyType.GOLD },
   weight: 1,
@@ -230,56 +231,56 @@ export const VIOL: Tool = {
 
 // Other tools
 export const THIEVES_TOOLS: Tool = {
-  name: "Thieves' tools",
+  name: ToolName.THIEVES_TOOLS,
   category: ToolCategory.OTHER,
   cost: { value: 25, currency: MoneyType.GOLD },
   weight: 1,
 };
 
 export const DISGUISE_KIT: Tool = {
-  name: "Disguise kit",
+  name: ToolName.DISGUISE_KIT,
   category: ToolCategory.OTHER,
   cost: { value: 25, currency: MoneyType.GOLD },
   weight: 3,
 };
 
 export const FORGERY_KIT: Tool = {
-  name: "Forgery kit",
+  name: ToolName.FORGERY_KIT,
   category: ToolCategory.OTHER,
   cost: { value: 15, currency: MoneyType.GOLD },
   weight: 5,
 };
 
 export const HERBALISM_KIT: Tool = {
-  name: "Herbalism kit",
+  name: ToolName.HERBALISM_KIT,
   category: ToolCategory.OTHER,
   cost: { value: 5, currency: MoneyType.GOLD },
   weight: 3,
 };
 
 export const NAVIGATOR_TOOLS: Tool = {
-  name: "Navigator's tools",
+  name: ToolName.NAVIGATOR_TOOLS,
   category: ToolCategory.OTHER,
   cost: { value: 25, currency: MoneyType.GOLD },
   weight: 2,
 };
 
 export const POISONER_KIT: Tool = {
-  name: "Poisoner's kit",
+  name: ToolName.POISONER_KIT,
   category: ToolCategory.OTHER,
   cost: { value: 50, currency: MoneyType.GOLD },
   weight: 2,
 };
 
 export const VEHICULES_LAND: Tool = {
-  name: "Vehicles (Land)",
+  name: ToolName.VEHICULES_LAND,
   category: ToolCategory.OTHER,
   cost: { value: 0, currency: MoneyType.GOLD },
   weight: 0,
 };
 
 export const VEHICULES_WATER: Tool = {
-  name: "Vehicles (Water)",
+  name: ToolName.VEHICULES_WATER,
   category: ToolCategory.OTHER,
   cost: { value: 0, currency: MoneyType.GOLD },
   weight: 0,
@@ -290,7 +291,7 @@ export const ALL_TOOLS: Tool[] = [
   BREWER_SUPPLIES,
   CALLIGRAPHER_SUPPLIES,
   CARPENTER_TOOLS,
-  CARPENTER_TOOLS,
+  CARTOGRAPHER_TOOLS,
   COBBLER_TOOLS,
   COOKING_UTENSILS,
   GLASSBLOWER_TOOLS,

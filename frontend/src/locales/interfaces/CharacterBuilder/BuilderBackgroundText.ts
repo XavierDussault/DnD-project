@@ -5,12 +5,14 @@ import BackgroundFeatureNameText from "./Background/BackgroundFeatureNameText";
 import NoteText from "./Background/NoteText";
 import CharacteristicsText from "./Background/CharacteristicsText";
 import BackgroundNameText from "./Background/BackgroundNameText";
+import ToolsText from "../Character/ToolsText";
+import LanguageText from "../Character/LanguageText";
 
 export default interface BuilderBackgroundText {
   title: string;
   select: FormsText;
-  skills: { header: string; values: SkillsText };
-  tools: string;
+  skillSection: { header: string; values: SkillsText };
+  toolSection: { header: string; values: ToolsText };
   language: string;
   feature: string;
   suggestedCharacteristics: string;
@@ -26,5 +28,8 @@ export default interface BuilderBackgroundText {
   random: string;
   backgroundFeature: BackgroundFeatureNameText;
   background: BackgroundNameText;
+  skills: SkillsText;
+  tools: ToolsText;
+  languages: LanguageText;
   explanations: ExplanationSectionText[];
 }
