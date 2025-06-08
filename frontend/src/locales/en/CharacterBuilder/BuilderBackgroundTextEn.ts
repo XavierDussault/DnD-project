@@ -5,6 +5,7 @@ import { BackgroundFeatureNameTextEn } from "./Background/BackgroundFeatureNameT
 import { ActionTextEn } from "../ActionTextEn";
 import { NoteTextEn } from "./Background/NoteTextEn";
 import { CharacteristicsTextEn } from "./Background/CharacteristicsTextEn";
+import { BackgroundNameTextEn } from "./Background/BackgroundNameTextEn";
 
 export const BuilderBackgroundTextEn: BuilderBackgroundText = {
   title: "Choose Origin: Background",
@@ -15,10 +16,7 @@ export const BuilderBackgroundTextEn: BuilderBackgroundText = {
   },
   tools: "Tool Proficiencies",
   language: "Language Proficiencies",
-  feature: {
-    names: BackgroundFeatureNameTextEn,
-    subtitle: "Background Feature",
-  },
+  feature: "Background Feature",
   suggestedCharacteristics: "Suggested Characteristics",
 
   details: "Character Details",
@@ -29,6 +27,8 @@ export const BuilderBackgroundTextEn: BuilderBackgroundText = {
   add: ActionTextEn.add,
   edit: ActionTextEn.edit,
   random: ActionTextEn.random,
+  backgroundFeature: BackgroundFeatureNameTextEn,
+  background: BackgroundNameTextEn,
   explanations: [
     {
       title: "Background",

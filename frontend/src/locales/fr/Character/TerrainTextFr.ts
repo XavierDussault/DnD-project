@@ -2,7 +2,7 @@ import TerrainText from "@/locales/interfaces/Character/TerrainText";
 import { Terrain } from "~dtos/enums/terrains";
 
 export const TerrainTextFr: TerrainText = {
-  [Terrain.ARTIC]: "Artic",
+  [Terrain.ARTIC]: "Arctique",
   [Terrain.COAST]: "Côte",
   [Terrain.DESERT]: "Désert",
   [Terrain.FOREST]: "Forêt",

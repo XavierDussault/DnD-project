@@ -50,7 +50,7 @@ export default interface BuilderClassNameText {
   removeClassModal: ConfirmDeleteModalText;
   classNames: CharacterClassText;
   subclasses: CharacterSubClassText;
-  terrains: TerrainText;
+  favoredTerrain: TerrainText;
   favoredEnemy: EnemyTypeText;
   languages: LanguageText;
   humanoid: HumanoidRaceText;

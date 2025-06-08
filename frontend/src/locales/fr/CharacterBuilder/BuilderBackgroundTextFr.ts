@@ -5,6 +5,7 @@ import { NoteTextFr } from "./Background/NoteTextFr";
 import { CharacteristicsTextFr } from "./Background/CharacteristicsTextFr";
 import { ActionTextFr } from "../ActionTextFr";
 import { BackgroundFeatureNameTextFr } from "./Background/BackgroundFeatureNameTextFr";
+import { BackgroundNameTextFr } from "./Background/BackgroundNameTextFr";
 
 export const BuilderBackgroundTextFr: BuilderBackgroundText = {
   title: "Choisir une origine: Historique",
@@ -15,10 +16,7 @@ export const BuilderBackgroundTextFr: BuilderBackgroundText = {
   },
   tools: "Maîtrise d'outils",
   language: "Maîtrise de langue",
-  feature: {
-    names: BackgroundFeatureNameTextFr,
-    subtitle: "Aptitude d'historique",
-  },
+  feature: "Aptitude d'historique",
   suggestedCharacteristics: "Personnalités suggérées",
 
   details: "Détails du personnage",
@@ -29,6 +27,8 @@ export const BuilderBackgroundTextFr: BuilderBackgroundText = {
   add: ActionTextFr.add,
   edit: ActionTextFr.edit,
   random: ActionTextFr.random,
+  backgroundFeature: BackgroundFeatureNameTextFr,
+  background: BackgroundNameTextFr,
   explanations: [
     {
       title: "Passé",

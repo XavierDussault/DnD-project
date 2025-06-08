@@ -57,7 +57,7 @@ export const BuilderClassNameTextFr: BuilderClassNameText = {
 
   classNames: CharacterClassTextFr,
   subclasses: CharacterSubClassTextFr,
-  terrains: TerrainTextFr,
+  favoredTerrain: TerrainTextFr,
   favoredEnemy: EnemyTypeTextFr,
   languages: LanguageTextFr,
   humanoid: HumanoidRaceTextFr,

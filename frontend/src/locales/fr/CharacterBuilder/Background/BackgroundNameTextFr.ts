@@ -1,7 +1,7 @@
 import BackgroundNameText from "@/locales/interfaces/CharacterBuilder/Background/BackgroundNameText";
 import { BackgroundName } from "~dtos/enums/background/background-name";
 
-export const BackgroundNameTextFe: BackgroundNameText = {
+export const BackgroundNameTextFr: BackgroundNameText = {
   [BackgroundName.ACOLYTE]: BackgroundName.ACOLYTE,
   [BackgroundName.ACOLYTE_BALDURS_GATE]: BackgroundName.ACOLYTE_BALDURS_GATE,
   [BackgroundName.ANTHROPOLIGIST]: "Anthropologiste",

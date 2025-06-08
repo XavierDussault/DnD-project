@@ -24,8 +24,10 @@ function BackgroundFeature({ text, feature = undefined, lang }: Props) {
   return (
     <div>
       <ToggableHeader
-        title={feature ? text.feature.names[feature.backgroundFeatureName] : ""}
-        subtitles={[text.feature.subtitle]}
+        title={
+          feature ? text.backgroundFeature[feature.backgroundFeatureName] : ""
+        }
+        subtitles={[text.feature]}
         isOpen={isOpen}
         onOpen={(value) => setIsOpen(value)}
       />
