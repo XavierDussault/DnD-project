@@ -31,7 +31,7 @@ function SuggestedCharacteristics({
         onOpen={(value) => setIsOpen(value)}
       />
       {isOpen && (
-        <div className="relative px-4 pb-8 pt-5">
+        <div className="relative top-[-10px] mx-0.5 block border-x-2 border-x-[#ece9e9] bg-white px-[15px] py-5 text-sm leading-[1.7] after:absolute after:inset-x-[-2px] after:bottom-[-8px] after:h-[28px] after:bg-paper-bottom after:bg-[length:100%_28px] after:bg-no-repeat after:content-[''] ">
           {description?.paragraphs.map((paragraph, index) => {
             const key = `characteristicsDesctiption.${index}`;
             return <Paragraph key={key} paragraph={paragraph}></Paragraph>;
