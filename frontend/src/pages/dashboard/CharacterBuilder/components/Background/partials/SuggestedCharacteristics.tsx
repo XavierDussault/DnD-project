@@ -1,9 +1,9 @@
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/BuilderBackgroundText";
 import { BackgroundCharacteristics } from "~dtos/constants/background/background";
-import ToggableHeader from "../ToggableHeader";
+import ToggableHeader from "./ToggableHeader";
 import { useState } from "react";
 import CharacteristicTable from "./CharacteristicTable";
-import Paragraph from "../../../Paragraph";
+import Paragraph from "../../Paragraph";
 
 interface Props {
   readonly text: BuilderBackgroundText;

@@ -6,11 +6,11 @@ import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-requ
 import { useTranslation } from "react-i18next";
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/BuilderBackgroundText";
 import { OptionGroup } from "~dtos/constants/classes/character-class";
-import CharacterDetails from "./partials/CharacterDetails/CharacterDetails";
-import PhysicalCharacteristics from "./partials/PhysicalCharacteristics/PhysicalCharacteristics";
+import CharacterDetails from "./partials/CharacterDetails";
+import PhysicalCharacteristics from "./partials/PhysicalCharacteristics";
 import Notes from "./partials/Notes/Notes";
 import BackgroundFeature from "./partials/BackgroundFeature";
-import SuggestedCharacteristics from "./partials/SuggestedCharacteristics/SuggestedCharacteristics";
+import SuggestedCharacteristics from "./partials/SuggestedCharacteristics";
 import { translateOptionText } from "../../builder.utils";
 import { findReferenceBackground } from "~dtos/utils/backgroundUtils";
 import BackgroundProficiencies from "./partials/BackgroundProficiencies";
@@ -70,8 +70,11 @@ function Main() {
   notes
   */
 
-  const referenceBackground =
+  const referenceFeatureBackground =
     character && findReferenceBackground(character.background.feature);
+
+  const referenceCharacteristicsBackground =
+    character && findReferenceBackground(character.background.characteristics);
 
   const backgroundOptions: OptionGroup = {
     section: "background",
@@ -109,7 +112,7 @@ function Main() {
 
             <BackgroundProficiencies
               character={character}
-              referenceBackground={referenceBackground}
+              referenceBackground={referenceFeatureBackground}
               text={BACKGROUND_TEXT}
               lang={lang}
               onSelectionChange={(value) => handleSelectChange(value)}
@@ -118,27 +121,34 @@ function Main() {
             {character.background.feature && (
               <BackgroundFeature
                 text={BACKGROUND_TEXT}
-                feature={referenceBackground?.feature}
+                feature={referenceFeatureBackground?.feature}
                 lang={lang}
               />
             )}
             {character.background.characteristics && (
               <SuggestedCharacteristics
                 text={BACKGROUND_TEXT}
-                characteristics={referenceBackground?.characteristics}
+                characteristics={
+                  referenceCharacteristicsBackground?.characteristics
+                }
                 lang={lang}
               />
             )}
           </div>
-          <CharacterDetails
-            character={character}
-            text={BACKGROUND_TEXT}
-            lang={lang}
-            onHandleChange={handleCharacteristicChange}
-            onSelectionChange={(value) => handleSelectChange(value)}
-          />
-          <PhysicalCharacteristics />
-          <Notes />
+          <div className="flex flex-col gap-2">
+            <CharacterDetails
+              character={character}
+              text={BACKGROUND_TEXT}
+              lang={lang}
+              onHandleChange={handleCharacteristicChange}
+              onSelectionChange={(value) => handleSelectChange(value)}
+            />
+            <PhysicalCharacteristics
+              text={BACKGROUND_TEXT}
+              onHandleChange={handleCharacteristicChange}
+            />
+            <Notes />
+          </div>
         </>
       )}
     </div>

@@ -12,6 +12,8 @@ interface Props {
   readonly isReadonly?: boolean;
   readonly type?: string;
   readonly step?: number;
+  readonly min?: number;
+  readonly max?: number;
   readonly startContent?: string | JSX.Element;
   readonly endContent?: string | JSX.Element;
   readonly onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
