@@ -25,6 +25,7 @@ const FormInput = forwardRef((props: FormInputProps) => {
   return (
     <input
       {...register(props.name, props.rules)}
+      id={props.name}
       aria-invalid={errors[props.name] ? "true" : "false"}
       className={twMerge([
         "disabled:bg-slate-100 disabled:cursor-not-allowed dark:disabled:bg-darkmode-800/50 dark:disabled:border-transparent",

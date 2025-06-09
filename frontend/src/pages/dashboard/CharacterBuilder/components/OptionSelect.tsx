@@ -10,6 +10,7 @@ import FormsText from "@/locales/interfaces/FormsText";
 interface Props {
   readonly id: string;
   readonly lang: string;
+  readonly label?: string;
   readonly text: FormsText;
   readonly optionGroup: OptionGroup;
   readonly character?: Character;
@@ -21,6 +22,7 @@ interface Props {
 export default function OptionSelect({
   id,
   lang,
+  label,
   text,
   optionGroup,
   character = undefined,
@@ -75,6 +77,7 @@ export default function OptionSelect({
     character && (
       <div>
         <CustomSelect
+          label={label}
           control={control}
           placeholder={text.placeholder(
             text.placeholdersValues[

@@ -33,7 +33,7 @@ export function InputField({
   const { invalid, error } = getFieldState(name);
 
   return (
-    <div className="mb-4">
+    <div>
       {label && <FormLabel htmlFor={name}> {label}</FormLabel>}
       <InputGroup>
         {startContent && <InputGroup.Text>{startContent}</InputGroup.Text>}

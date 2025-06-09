@@ -166,11 +166,7 @@ function CustomSelect({
             className,
           ])}`}
         >
-          {label && (
-            <FormLabel className="mb-1 font-roboto-condensed text-base">
-              {label}
-            </FormLabel>
-          )}
+          {label && <FormLabel>{label}</FormLabel>}
 
           {description && <p className="mb-1 text-sm">{description}</p>}
           <div
