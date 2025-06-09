@@ -38,12 +38,13 @@ function ClassFeature({
     lang === "en" ? feature.descriptionEn : feature.descriptionFr;
 
   const isMissingValue = optionsGroup.some((optionGroup, index) => {
+    const upgradeLevel = optionGroup.updgrades.level ?? 0;
     return (
-      optionGroup.updgrades.level <= (classLevel?.level ?? 0) &&
+      upgradeLevel <= (classLevel?.level ?? 0) &&
       Array(optionGroup.updgrades.times)
         .fill(null)
         .some((_, i) => {
-          const id = `${optionGroup.type}.${characterClassName}.${feature.name}.lv${optionGroup.updgrades.level}.${index}.${i}`;
+          const id = `${optionGroup.type}.${characterClassName}.${feature.name}.lv${upgradeLevel}.${index}.${i}`;
           const selectedChoice = character?.choices.classSelection.find(
             (choice) => choice.id === id,
           );
@@ -75,18 +76,19 @@ function ClassFeature({
               ))}
             </div>
           </div>
-          {optionsGroup.map(
-            (optionGroup, index) =>
-              optionGroup.updgrades.level <= (classLevel?.level ?? 0) && (
+          {optionsGroup.map((optionGroup, index) => {
+            const upgradeLevel = optionGroup.updgrades.level ?? 0;
+            return (
+              upgradeLevel <= (classLevel?.level ?? 0) && (
                 <div
-                  key={`${optionGroup.section}-${optionGroup.type}.lv${optionGroup.updgrades.level}.${index}`}
+                  key={`${optionGroup.section}-${optionGroup.type}.lv$upgradeLevel}.${index}`}
                 >
                   {Array(optionGroup.updgrades.times)
                     .fill(null)
                     .map((_, i) => (
                       <OptionSelect
-                        id={`${optionGroup?.type}.${characterClassName}.${feature.name}.lv${optionGroup.updgrades.level}.${index}.${i}`}
-                        key={`${optionGroup.section}-${optionGroup.type}.lv${optionGroup.updgrades.level}[${i}]`}
+                        id={`${optionGroup?.type}.${characterClassName}.${feature.name}.lv${upgradeLevel}.${index}.${i}`}
+                        key={`${optionGroup.section}-${optionGroup.type}.lv${upgradeLevel}[${i}]`}
                         lang={lang}
                         optionGroup={optionGroup}
                         text={text.select}
@@ -95,8 +97,9 @@ function ClassFeature({
                       />
                     ))}
                 </div>
-              ),
-          )}
+              )
+            );
+          })}
         </div>
       )}
     </div>
