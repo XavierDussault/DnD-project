@@ -38,17 +38,19 @@ export class CharacterChoiceService {
 
     this.handleProficiencyChoice(character, existingChoice, newChoice, request);
 
-    const isBackgroundSection = request.type === 'background';
     const isSpellChoice =
       newChoice.id.includes('spell.') &&
       !newChoice.id.includes(SubClassFeatureName.BONUS_CANTRIP);
-    const isSubClass = newChoice.id.includes('subclass.');
-    if (isBackgroundSection) {
+
+    if (request.type === 'background') {
       this.handleBackgroundChoice(character, existingChoice, newChoice);
     } else if (isSpellChoice) {
       this.handleSpellChoice(character, existingChoice, newChoice);
-    } else if (isSubClass) {
+    } else if (newChoice.id.includes('subclass.')) {
       this.handleSubclassChoice(character, existingChoice, newChoice);
+    } else if (newChoice.id.includes('characteristics.')) {
+      character.characteristics[newChoice.id.replace('characteristics.', '')] =
+        newChoice.value;
     }
   }
 

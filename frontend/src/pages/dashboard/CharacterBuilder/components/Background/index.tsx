@@ -1,6 +1,4 @@
-import Loading from "@/components/Loading";
 import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
-
 import useRouteData from "@/pages/dashboard/Characters/hooks/useRouteData";
 import { BACKGROUNDS } from "~dtos/constants/background/background";
 import OptionSelect from "../OptionSelect";
@@ -16,6 +14,8 @@ import SuggestedCharacteristics from "./partials/SuggestedCharacteristics/Sugges
 import { translateOptionText } from "../../builder.utils";
 import { findReferenceBackground } from "~dtos/utils/backgroundUtils";
 import BackgroundProficiencies from "./partials/BackgroundProficiencies";
+import { useFormContext } from "@/hooks/useFormContext";
+import { Character } from "~dtos/dto/character-dto";
 
 function Main() {
   const { characterId } = useRouteData();
@@ -23,10 +23,33 @@ function Main() {
 
   const lang = i18n.language;
 
-  const { character, error, updateChoice } = useCharacter(characterId);
+  const { character, error, updateChoice, updateCharacteristics } =
+    useCharacter(characterId);
+
+  const { getValues, formState } = useFormContext<Character>();
 
   const handleSelectChange = (updateChoiceRequest: UpdateChoiceRequest) => {
     updateChoice(updateChoiceRequest);
+  };
+
+  const handleCharacteristicChange = () => {
+    const allValues = getValues();
+    const dirtyFields = formState.dirtyFields.characteristics ?? {};
+
+    const dirtyCharacteristics = Object.keys(dirtyFields).reduce(
+      (acc, key) => {
+        acc[key as keyof typeof allValues.characteristics] =
+          allValues.characteristics[
+            key as keyof typeof allValues.characteristics
+          ]?.trim();
+        return acc;
+      },
+      {} as Partial<typeof allValues.characteristics>,
+    );
+
+    if (Object.keys(dirtyCharacteristics).length > 0) {
+      updateCharacteristics(dirtyCharacteristics);
+    }
   };
 
   if (error) {
@@ -111,6 +134,7 @@ function Main() {
             character={character}
             text={BACKGROUND_TEXT}
             lang={lang}
+            onHandleChange={handleCharacteristicChange}
             onSelectionChange={(value) => handleSelectChange(value)}
           />
           <PhysicalCharacteristics />

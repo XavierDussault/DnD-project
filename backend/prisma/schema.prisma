@@ -24,22 +24,22 @@ model Account {
 }
 
 model Character {
-  id            String              @id @map("_id")
-  accountId     String
-  Account       Account             @relation(fields: [accountId], references: [id])
-  name          String
-  xp            Int
-  classes       ClassLevel[]
-  background    CharacterBackground
+  id              String              @id @map("_id")
+  accountId       String
+  Account         Account             @relation(fields: [accountId], references: [id])
+  name            String
+  xp              Int
+  classes         ClassLevel[]
+  background      CharacterBackground
   characteristics Characteristics
-  species       String?
-  preferences   Preferences
-  healthPoints  HeathPoints
-  choices       Choices
-  proficiencies Proficiencies
-  spells        Spell[]
-  spellbook     Spell[]
-  abilityScores AbilityScores
+  species         String?
+  preferences     Preferences
+  healthPoints    HeathPoints
+  choices         Choices
+  proficiencies   Proficiencies
+  spells          Spell[]
+  spellbook       Spell[]
+  abilityScores   AbilityScores
 }
 
 type ClassLevel {
@@ -101,19 +101,19 @@ type CharacterBackground {
   characteristics String?
 }
 
-type Characteristics{
+type Characteristics {
   personality String?
-  ideals String?
-  bonds String?
-  flaws String?
-  alignment String?
-  faith String?
-  lifestyle String?
-  hair String?
-  skin String?
-  eyes String?
-  height String?
-  weight String?
-  age String?
-  gender String?
-  }
+  ideals      String?
+  bonds       String?
+  flaws       String?
+  alignment   String?
+  faith       String?
+  lifestyle   String?
+  hair        String?
+  skin        String?
+  eyes        String?
+  height      String?
+  weight      String?
+  age         String?
+  gender      String?
+}

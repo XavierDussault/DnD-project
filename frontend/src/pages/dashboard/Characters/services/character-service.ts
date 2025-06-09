@@ -57,11 +57,12 @@ export const updateSpell = (
   data: any,
   action: "learn" | "remove",
 ) => apiPatch<Character, any>(`${API_ENDPOINT}/${id}/spells/${action}`, data);
-
 export const addClassToCharacter = (id: string, data: any) =>
   apiPatch<Character, any>(`${API_ENDPOINT}/${id}/add-class`, data);
 export const removeCharacterClass = (id: string, data: any) =>
   apiPatch<Character, any>(`${API_ENDPOINT}/${id}/remove-class`, data);
+export const updateCharacterCharacteristics = (id: string, data: any) =>
+  apiPatch<Character, any>(`${API_ENDPOINT}/${id}/characteristics`, data);
 
 export async function deleteCharacter(characterId: string) {
   await apiDelete(`${API_ENDPOINT}/${characterId}`);

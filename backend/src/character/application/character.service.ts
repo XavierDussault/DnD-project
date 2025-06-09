@@ -20,6 +20,7 @@ import { SpellRequest } from '../api/requests/spell-request';
 import { findReferenceSpell } from '~dtos/utils/spellsUtils';
 import { Ability } from '~dtos/enums/ability';
 import { CharacterSpellService } from './character-spells.service';
+import { UpdateCharacteristicsRequest } from '../api/requests/update-characteristics-request';
 @Injectable()
 export class CharacterService {
   private static readonly BASE_ABILITY_SCORE = 10;
@@ -214,6 +215,17 @@ export class CharacterService {
     character.choices.classSelection = character.choices.classSelection.filter(
       (choice) => choice.value !== request.name,
     );
+
+    return this.updateCharacter(character);
+  }
+
+  async updateCharacteristics(
+    characterId: string,
+    request: UpdateCharacteristicsRequest,
+  ) {
+    const character = await this.characterRepository.findById(characterId);
+
+    character.characteristics = { ...character.characteristics, ...request };
 
     return this.updateCharacter(character);
   }

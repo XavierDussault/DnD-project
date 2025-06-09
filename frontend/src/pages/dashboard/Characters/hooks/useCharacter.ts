@@ -11,6 +11,7 @@ import {
   updateSpell,
   addClassToCharacter,
   removeCharacterClass,
+  updateCharacterCharacteristics,
 } from "../services/character-service";
 import { Character } from "~dtos/dto/character-dto";
 import useDisplayError from "@/hooks/useDisplayError";
@@ -76,6 +77,9 @@ function useCharacter(characterId = "") {
   const removeClass = useCharacterMutation((data) =>
     removeCharacterClass(characterId, data),
   );
+  const updateCharacteristics = useCharacterMutation((data) =>
+    updateCharacterCharacteristics(characterId, data),
+  );
 
   const isPending = [
     fetchCharacterPending,
@@ -89,6 +93,7 @@ function useCharacter(characterId = "") {
     removeSpell.isPending,
     addClass.isPending,
     removeClass.isPending,
+    updateCharacteristics.isPending,
   ].some(Boolean);
 
   const error = [
@@ -103,6 +108,7 @@ function useCharacter(characterId = "") {
     removeSpell.error,
     addClass.error,
     removeClass.error,
+    updateCharacteristics.error,
   ].find((err) => err !== null && err !== undefined);
 
   return {
@@ -116,6 +122,7 @@ function useCharacter(characterId = "") {
     removeSpell: removeSpell.mutate,
     addClass: addClass.mutate,
     removeClass: removeClass.mutate,
+    updateCharacteristics: updateCharacteristics.mutate,
     character,
     isPending,
     error,

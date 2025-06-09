@@ -14,10 +14,17 @@ interface Props {
   readonly character: Character;
   readonly text: BuilderBackgroundText;
   readonly lang: string;
+  readonly onHandleChange: () => void;
   readonly onSelectionChange: (value: UpdateChoiceRequest) => void;
 }
 
-function CharacterDetails({ character, text, lang, onSelectionChange }: Props) {
+function CharacterDetails({
+  character,
+  text,
+  lang,
+  onHandleChange,
+  onSelectionChange,
+}: Props) {
   const [isOpen, setIsOpen] = useState(false);
 
   const formatCurrency = (cost: Money) => {
@@ -44,7 +51,7 @@ function CharacterDetails({ character, text, lang, onSelectionChange }: Props) {
       {isOpen && (
         <div className="gap-4 flex-col flex relative top-[-10px] mx-0.5 border-x-2 border-x-[#ece9e9] bg-white px-[15px] py-5 text-sm leading-[1.7] after:absolute after:inset-x-[-2px] after:bottom-[-8px] after:h-[28px] after:bg-paper-bottom after:bg-[length:100%_28px] after:bg-no-repeat after:content-[''] ">
           <OptionSelect
-            id={"alignment"}
+            id={"characteristics.alignment"}
             character={character}
             onSelectionChange={onSelectionChange}
             lang={lang}
@@ -65,10 +72,11 @@ function CharacterDetails({ character, text, lang, onSelectionChange }: Props) {
           <InputField
             label={text.characteristics.faith}
             name="characteristics.faith"
+            onBlur={onHandleChange}
           />
 
           <OptionSelect
-            id={"lifestyle"}
+            id={"characteristics.lifestyle"}
             character={character}
             lang={lang}
             label={text.characteristics.lifestyle}
