@@ -1,4 +1,5 @@
 import ManageHpModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ManageHpModalText";
+import { ActionTextEn } from "../../ActionTextEn";
 
 export const ManageHpModalTextEn: ManageHpModalText = {
   title: "Manage Hit Points",
@@ -40,5 +41,8 @@ export const ManageHpModalTextEn: ManageHpModalText = {
       },
     ],
   },
-  buttons: { cancelButton: "Cancel", confirmButton: "Apply" },
+  buttons: {
+    cancelButton: ActionTextEn.cancel,
+    confirmButton: ActionTextEn.save,
+  },
 };

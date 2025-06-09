@@ -38,6 +38,10 @@ export const BuilderBackgroundTextFr: BuilderBackgroundText = {
   languages: LanguageTextFr,
   alignment: AlignmentTextFr,
   lifestyle: LifestyleTextFr,
+  buttons: {
+    cancelButton: ActionTextFr.cancel,
+    confirmButton: ActionTextFr.save,
+  },
   explanations: [
     {
       title: "Passé",

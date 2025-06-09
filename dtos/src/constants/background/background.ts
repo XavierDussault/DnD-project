@@ -47,7 +47,7 @@ export interface BackgroundFeature extends DescriptionText {
 
 export interface BackgroundCharacteristics extends DescriptionText {
   name: BackgroundName;
-  personalityTraits: ShortDescription[];
+  personality: ShortDescription[];
   ideals: ShortDescription[];
   bonds: ShortDescription[];
   flaws: ShortDescription[];

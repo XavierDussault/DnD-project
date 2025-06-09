@@ -2,6 +2,7 @@ import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/Clas
 import { AbilityTextEn } from "../../Character/AbilityTextEn";
 import { CharacterFeatureTextEn } from "../../Character/CharacterFeatureTextEn";
 import { FormsTextEn } from "../../FormsTextEn";
+import { ActionTextEn } from "../../ActionTextEn";
 
 export const ClassModalTextEn: ClassModalText = {
   title: "Confirm Add Class",
@@ -18,7 +19,7 @@ export const ClassModalTextEn: ClassModalText = {
     select: FormsTextEn,
   },
   buttons: {
-    cancelButton: "Cancel",
+    cancelButton: ActionTextEn.cancel,
     confirmButton: "Add Class",
   },
 };

@@ -35,5 +35,6 @@ export default interface BuilderBackgroundText {
   languages: LanguageText;
   alignment: AlignmentText;
   lifestyle: LifestyleText;
+  buttons: { cancelButton: string; confirmButton: string };
   explanations: ExplanationSectionText[];
 }

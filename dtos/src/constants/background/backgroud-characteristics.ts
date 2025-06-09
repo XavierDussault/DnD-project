@@ -3,7 +3,7 @@ import { BackgroundCharacteristics } from "./background";
 
 export const ACOLYTE_CHARACTERISTICS: BackgroundCharacteristics = {
   name: BackgroundName.ACOLYTE,
-  personalityTraits: [
+  personality: [
     {
       en: "I idolize a particular hero of my faith, and constantly refer to that person's deeds and example.",
       fr: "J’idolâtre un héros particulier de ma foi et je fais constamment référence aux actes et à l’exemple de cette personne.",
@@ -137,7 +137,7 @@ export const ACOLYTE_CHARACTERISTICS: BackgroundCharacteristics = {
 
 export const CHARLATAN_CHARACTERISTICS: BackgroundCharacteristics = {
   name: BackgroundName.ACOLYTE,
-  personalityTraits: [
+  personality: [
     {
       en: "I fall in and out of love easily, and am always pursuing someone.",
       fr: "Je tombe et je me désaime facilement, et je suis toujours à la poursuite de quelqu'un.",
@@ -271,7 +271,7 @@ export const CHARLATAN_CHARACTERISTICS: BackgroundCharacteristics = {
 
 export const CRIMINAL_CHARACTERISTICS: BackgroundCharacteristics = {
   name: BackgroundName.CRIMINAL,
-  personalityTraits: [
+  personality: [
     {
       en: "I always have a plan for what to do when things go wrong.",
       fr: "J’ai toujours un plan pour savoir quoi faire quand les choses tournent mal.",
@@ -405,7 +405,7 @@ export const CRIMINAL_CHARACTERISTICS: BackgroundCharacteristics = {
 
 export const ENTERTAINER_CHARACTERISTICS: BackgroundCharacteristics = {
   name: BackgroundName.ENTERTAINER,
-  personalityTraits: [
+  personality: [
     {
       en: "I know a story relevant to almost every situation.",
       fr: "Je connais une histoire pertinente pour presque toutes les situations.",
@@ -539,7 +539,7 @@ export const ENTERTAINER_CHARACTERISTICS: BackgroundCharacteristics = {
 
 export const FOLK_HERO_CHARACTERISTICS: BackgroundCharacteristics = {
   name: BackgroundName.FOLK_HERO,
-  personalityTraits: [
+  personality: [
     {
       en: "I judge people by their actions, not their words.",
       fr: "Je juge les gens par leurs actes, pas par leurs paroles.",
@@ -673,7 +673,7 @@ export const FOLK_HERO_CHARACTERISTICS: BackgroundCharacteristics = {
 
 export const GUILD_ARTISAN_CHARACTERISTICS: BackgroundCharacteristics = {
   name: BackgroundName.GUILD_ARTISAN,
-  personalityTraits: [
+  personality: [
     {
       en: "I believe that anything worth doing is worth doing right. I can't help it – I'm a perfectionist.",
       fr: "Je crois que tout ce qui vaut la peine d'être fait mérite d'être bien fait. Je n'y peux rien : je suis perfectionniste.",
@@ -807,7 +807,7 @@ export const GUILD_ARTISAN_CHARACTERISTICS: BackgroundCharacteristics = {
 
 export const HERMIT_CHARACTERISTICS: BackgroundCharacteristics = {
   name: BackgroundName.HERMIT,
-  personalityTraits: [
+  personality: [
     {
       en: "I've been isolated for so long that I rarely speak, preferring gestures and the occasional grunt.",
       fr: "Je suis isolé depuis si longtemps que je parle rarement, préférant les gestes et un grognement occasionnel.",
@@ -941,7 +941,7 @@ export const HERMIT_CHARACTERISTICS: BackgroundCharacteristics = {
 
 export const NOBLE_CHARACTERISTICS: BackgroundCharacteristics = {
   name: BackgroundName.NOBLE,
-  personalityTraits: [
+  personality: [
     {
       en: "My eloquent flattery makes everyone I talk to feel like the most wonderful and important person in the world.",
       fr: "Mes flatteries éloquentes font que chaque personne à qui je parle se sent comme la personne la plus merveilleuse et la plus importante du monde.",
@@ -1075,7 +1075,7 @@ export const NOBLE_CHARACTERISTICS: BackgroundCharacteristics = {
 
 export const OUTLANDER_CHARACTERISTICS: BackgroundCharacteristics = {
   name: BackgroundName.OUTLANDER,
-  personalityTraits: [
+  personality: [
     {
       en: "I'm driven by a wanderlust that led me away from home.",
       fr: "Je suis animé par une envie de voyager qui m'a éloigné de chez moi.",
@@ -1209,7 +1209,7 @@ export const OUTLANDER_CHARACTERISTICS: BackgroundCharacteristics = {
 
 export const SAILOR_CHARACTERISTICS: BackgroundCharacteristics = {
   name: BackgroundName.SAILOR,
-  personalityTraits: [
+  personality: [
     {
       en: "My friends know they can rely on me, no matter what.",
       fr: "Mes amis savent qu’ils peuvent compter sur moi, quoi qu’il arrive.",
@@ -1343,7 +1343,7 @@ export const SAILOR_CHARACTERISTICS: BackgroundCharacteristics = {
 
 export const SAGE_CHARACTERISTICS: BackgroundCharacteristics = {
   name: BackgroundName.SAGE,
-  personalityTraits: [
+  personality: [
     {
       en: "I use polysyllabic words that convey the impression of great erudition.",
       fr: "J'utilise des mots polysyllabiques qui donnent l'impression d'une grande érudition.",
@@ -1477,7 +1477,7 @@ export const SAGE_CHARACTERISTICS: BackgroundCharacteristics = {
 
 export const SOLDIER_CHARACTERISTICS: BackgroundCharacteristics = {
   name: BackgroundName.SOLDIER,
-  personalityTraits: [
+  personality: [
     {
       en: "I'm always polite and respectful.",
       fr: "Je suis toujours poli et respectueux.",
@@ -1611,7 +1611,7 @@ export const SOLDIER_CHARACTERISTICS: BackgroundCharacteristics = {
 
 export const URCHIN_CHARACTERISTICS: BackgroundCharacteristics = {
   name: BackgroundName.URCHIN,
-  personalityTraits: [
+  personality: [
     {
       en: "I hide scraps of food and trinkets away in my pockets.",
       fr: "Je cache des restes de nourriture et des bibelots dans mes poches.",

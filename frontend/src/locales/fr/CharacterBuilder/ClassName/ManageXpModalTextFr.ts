@@ -1,4 +1,5 @@
 import ManageXpModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ManageXpModalText";
+import { ActionTextFr } from "../../ActionTextFr";
 
 export const ManageXpModalTextFr: ManageXpModalText = {
   title: "Gérer l'XP",
@@ -17,7 +18,7 @@ export const ManageXpModalTextFr: ManageXpModalText = {
   },
   newTotal: (xp, level) => `Nouveau XP total: ${xp} (niveau ${level})`,
   buttons: {
-    cancelButton: "Annuler",
-    confirmButton: "Appliquer",
+    cancelButton: ActionTextFr.cancel,
+    confirmButton: ActionTextFr.save,
   },
 };

@@ -1,4 +1,5 @@
 import ManageHpModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ManageHpModalText";
+import { ActionTextFr } from "../../ActionTextFr";
 
 export const ManageHpModalTextFr: ManageHpModalText = {
   title: "Gérer les points de vie",
@@ -40,5 +41,8 @@ export const ManageHpModalTextFr: ManageHpModalText = {
       },
     ],
   },
-  buttons: { cancelButton: "Annuler", confirmButton: "Appliquer" },
+  buttons: {
+    cancelButton: ActionTextFr.cancel,
+    confirmButton: ActionTextFr.save,
+  },
 };
