@@ -153,7 +153,7 @@ export const OATH_OF_THE_ANCIENTS: SubClass = {
                 "À chaque fois que vous lancez un sort de paladin dont le temps d'incantation est d'1 action, vous pouvez le lancer en utilisant une action bonus à la place.",
                 "Les créatures ennemies à moins de 10 pieds de vous ont un désavantage aux jets de sauvegarde contre vos sorts de paladin et vos options Canalisation d'énergie divine.",
               ]),
-              "Une fois que vous avez utilisé cette abilité, vous ne pouvez plus l'utiliser tant que vous n'avez pas terminé un long repos.",
+              "Une fois que vous avez utilisé cette aptitude, vous ne pouvez plus l'utiliser tant que vous n'avez pas terminé un long repos.",
             ],
           },
         ],

@@ -142,7 +142,7 @@ export const OATH_OF_DEVOTION: SubClass = {
               "Au niveau 20, par une action, vous pouvez émettre une aura de soleil. Pendant 1 minute, une lumière vive rayonne de vous dans un rayon de 30 pieds, et une faible lumière brille à 30 pieds au-delà.",
               "À chaque fois qu'une créature ennemie commence son tour dans la lumière vive, la créature subit 10 dégâts radiants.",
               "De plus, pendant toute la durée, vous bénéficiez d'un avantage sur les jets de sauvegarde contre les sorts lancés par les démons ou les morts-vivants.",
-              "Une fois que vous avez utilisé cette abilité, vous ne pouvez plus l'utiliser tant que vous n'avez pas terminé un long repos.",
+              "Une fois que vous avez utilisé cette aptitude, vous ne pouvez plus l'utiliser tant que vous n'avez pas terminé un long repos.",
             ],
           },
         ],

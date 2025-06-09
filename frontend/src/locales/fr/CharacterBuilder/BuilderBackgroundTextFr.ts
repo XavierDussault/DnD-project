@@ -42,6 +42,16 @@ export const BuilderBackgroundTextFr: BuilderBackgroundText = {
     cancelButton: ActionTextFr.cancel,
     confirmButton: ActionTextFr.save,
   },
+  characteristicDescriptions: {
+    personality:
+      "À quoi ressemble votre personnage? Comment ses caractéristiques, comme la Sagesse ou le Charisme, contribuent-elles à sa personnalité?",
+    ideals:
+      "Qu'est-ce qui motive votre personnage? Quelles sont ses valeurs les plus importantes? Pour quoi se bat-il?",
+    bonds:
+      "À qui votre personnage tient-il le plus? À quel endroit ressent-il un lien particulier? Quel est son bien le plus précieux?",
+    flaws:
+      "Quels sont les défauts ou les faiblesses de votre personnage? Qu'est-ce que les autres n'aiment pas chez lui? Quels traits de caractère n'apprécient-ils pas chez lui? Vous pouvez également prendre en compte ses caractéristiques.",
+  },
   explanations: [
     {
       title: "Passé",
@@ -53,12 +63,12 @@ export const BuilderBackgroundTextFr: BuilderBackgroundText = {
         },
         {
           content: [
-            "Les passés provenant de la catégorie du Core D&D donnent à votre personnage des augmentations de score d’aptitudes, une caractéristiques selon l’origine et des compétences dans des aptitudes et des outils spécifiques.",
+            "Les passés provenant de la catégorie du Core D&D donnent à votre personnage des augmentations de score d’abilités, une caractéristiques selon l’origine et des compétences dans des abilités et des outils spécifiques.",
           ],
         },
         {
           content: [
-            "Les passés provenant d’autres sources donnent à votre personnage une caractéristique supplémentaire (un avantage général) et la maîtrise de deux aptitudes, et il pourrait également vous donner des langues supplémentaires ou la compétence avec certains types d’outils.",
+            "Les passés provenant d’autres sources donnent à votre personnage une caractéristique supplémentaire (un avantage général) et la maîtrise de deux habiletés, et il pourrait également vous donner des langues supplémentaires ou la compétence avec certains types d’outils.",
           ],
         },
       ],

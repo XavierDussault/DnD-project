@@ -141,7 +141,7 @@ export const OATH_OF_VENGEANCE: SubClass = {
                 "Des ailes poussent dans votre dos et vous confèrent une vitesse de vol de 60 pieds.",
                 "Vous émettez une aura de menace dans un rayon de 30 pieds. La première fois qu'une créature ennemie pénètre dans l'aura ou y commence son tour au cours d'un combat, elle doit réussir un jet de sauvegarde de Sagesse pour ne pas avoir peur de vous pendant 1 minute ou jusqu'à ce qu'elle subisse des dégâts. Les jets d'attaque contre la créature effrayée ont l'avantage.",
               ]),
-              "Une fois que vous avez utilisé cette abilité, vous ne pouvez plus l'utiliser tant que vous n'avez pas terminé un long repos.",
+              "Une fois que vous avez utilisé cette aptitude, vous ne pouvez plus l'utiliser tant que vous n'avez pas terminé un long repos.",
             ],
           },
         ],

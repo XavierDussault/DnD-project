@@ -199,7 +199,7 @@ export const BESTOW_CURSE: Spell = {
         content: [
           "Vous touchez une créature, et cette créature doit réussir un jet de sauvegarde de Sagesse ou devenir maudite pendant la durée du sort. Lorsque vous lancez ce sort, choisissez la nature de la malédiction parmi les options suivantes :",
           createUnorderedListDescription([
-            "Choisissez une valeur d'aptitude. Tant qu'elle est maudite, la cible a un désavantage sur les tests d'aptitude et les jets de sauvegarde effectués avec cette valeur d'aptitude.",
+            "Choisissez une valeur d'abilité. Tant qu'elle est maudite, la cible a un désavantage sur les tests d'abilité et les jets de sauvegarde effectués avec cette valeur d'abilité.",
             "Tant qu'elle est maudite, la cible Tant qu'elle est maudite, la cible a un désavantage sur les jets d'attaque contre vous.",
             "Tant qu'elle est maudite, la cible doit faire un jet de sauvegarde de Sagesse au début de chacun de ses tours. Si elle échoue, elle perd son action ce tour-là sans rien faire.",
             "Tant que la cible est maudite, vos attaques et sorts infligent 1d8 dégâts nécrotiques supplémentaires à la cible.",
@@ -591,7 +591,7 @@ export const COUNTERSPELL: Spell = {
     paragraphs: [
       {
         content: [
-          "Vous tentez d'interrompre une créature en train de lancer un sort. Si la créature lance un sort de niveau 3 ou inférieur, son sort échoue et n'a aucun effet. Si elle lance un sort de niveau 4 ou supérieur, faites un test d'aptitude en utilisant votre capacité de lancement de sorts. Le DC est égal à 10 + le niveau du sort. En cas de réussite, le sort de la créature échoue et n'a aucun effet.",
+          "Vous tentez d'interrompre une créature en train de lancer un sort. Si la créature lance un sort de niveau 3 ou inférieur, son sort échoue et n'a aucun effet. Si elle lance un sort de niveau 4 ou supérieur, faites un test d'abilité en utilisant votre capacité de lancement de sorts. Le DC est égal à 10 + le niveau du sort. En cas de réussite, le sort de la créature échoue et n'a aucun effet.",
           "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 4 ou supérieur, le sort interrompu n'a aucun effet si son niveau est inférieur ou égal au niveau de l'emplacement de sort que vous avez utilisé.",
         ],
       },
@@ -762,7 +762,7 @@ export const DISPEL_MAGIC: Spell = {
     paragraphs: [
       {
         content: [
-          "Choisissez une créature, un objet ou un effet magique à portée. Tout sort de niveau 3 ou inférieur sur la cible prend fin. Pour chaque sort de niveau 4 ou supérieur sur la cible, effectuez un test d'aptitude en utilisant votre capacité de lancement de sorts. Le DC est égal à 10 + le niveau du sort. En cas de test réussi, le sort prend fin.",
+          "Choisissez une créature, un objet ou un effet magique à portée. Tout sort de niveau 3 ou inférieur sur la cible prend fin. Pour chaque sort de niveau 4 ou supérieur sur la cible, effectuez un test d'abilité en utilisant votre capacité de lancement de sorts. Le DC est égal à 10 + le niveau du sort. En cas de test réussi, le sort prend fin.",
           "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 4 ou supérieur, vous mettez automatiquement fin aux effets d'un sort sur la cible si le niveau du sort est égal ou inférieur au niveau de l'emplacement de sort que vous avez utilisé.",
         ],
       },

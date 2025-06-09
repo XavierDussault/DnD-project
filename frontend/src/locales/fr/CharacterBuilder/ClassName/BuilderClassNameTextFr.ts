@@ -80,7 +80,7 @@ export const BuilderClassNameTextFr: BuilderClassNameText = {
         },
         {
           content: [
-            "Votre personnage reçoit un certain nombre d’avantages de la classe choisie. Ces fonctionnalités sont des capacités (comme lancer des sorts) qui distinguent votre personnage des membres d’autres classes. Vous gagnez également un certain nombre de compétences: armes, aptitudes, jet de sauvegarde, et parfois des outils. Vos compétences définissent beaucoup de choses que votre personnage peut faire particulièrement bien, de l’utilisation de certaines armes à la déclaration d’un mensonge convaincant.",
+            "Votre personnage reçoit un certain nombre d’avantages de la classe choisie. Ces fonctionnalités sont des capacités (comme lancer des sorts) qui distinguent votre personnage des membres d’autres classes. Vous gagnez également un certain nombre de compétences: armes, habiletés, jet de sauvegarde, et parfois des outils. Vos compétences définissent beaucoup de choses que votre personnage peut faire particulièrement bien, de l’utilisation de certaines armes à la déclaration d’un mensonge convaincant.",
           ],
         },
       ],

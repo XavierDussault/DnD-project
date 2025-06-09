@@ -544,7 +544,7 @@ export const EYEBITE: Spell = {
           "Pendant la durée du sort, vos yeux deviennent un vide d'encre imprégné de puissance de terreur. Une créature de votre choix à 60 pieds ou moins de vous que vous pouvez voir doit réussir un jet de sauvegarde de Sagesse ou être affectée par l'un des effets suivants de votre choix pendant la durée du sort. À chacun de vos tours jusqu'à la fin du sort, vous pouvez utiliser votre action pour cibler une autre créature, mais vous ne pouvez pas cibler à nouveau une créature si elle a réussi un jet de sauvegarde contre cette incantation de morsure oculaire.",
           "<strong>Endormi.</strong> La cible tombe inconsciente. Elle se réveille si elle subit des dégâts ou si une autre créature utilise son action pour réveiller le dormeur.",
           "<strong>Paniqué.</strong> La cible a peur de vous. À chacun de ses tours, la créature effrayée doit effectuer l'action de se précipiter et s'éloigner de vous par le chemin le plus sûr et le plus court disponible, à moins qu'il n'y ait nulle part où aller. Si la cible se déplace vers un endroit à au moins 60 pieds de vous où elle ne peut plus vous voir, cet effet prend fin.",
-          "<strong>Malade.</strong> La cible a un désavantage aux jets d'attaque et aux tests d'aptitude. À la fin de chacun de ses tours, elle peut effectuer un autre jet de sauvegarde de Sagesse. Si elle réussit, l'effet prend fin.",
+          "<strong>Malade.</strong> La cible a un désavantage aux jets d'attaque et aux tests d'abilité. À la fin de chacun de ses tours, elle peut effectuer un autre jet de sauvegarde de Sagesse. Si elle réussit, l'effet prend fin.",
         ],
       },
     ],
@@ -591,7 +591,7 @@ export const FIND_THE_PATH: Spell = {
         content: [
           `Ce sort vous permet de trouver le chemin physique le plus court et le plus direct vers un lieu fixe spécifique que vous connaissez sur le même plan d'existence. Si vous nommez une destination sur un autre plan d'existence, une destination qui se déplace (comme une forteresse mobile) ou une destination qui n'est pas spécifique (comme "l'antre d'un dragon vert"), le sort échoue.`,
           "Pendant la durée du sort, tant que vous êtes sur le même plan d'existence que la destination, vous savez à quelle distance elle se trouve et dans quelle direction elle se trouve. Pendant que vous vous y rendez, chaque fois que vous avez le choix entre plusieurs chemins, vous déterminez automatiquement quel chemin est le plus court et le plus direct (mais pas nécessairement le plus sûr) vers la destination.",
-          "<strong>Écœuré.</strong> La cible a un désavantage sur les jets d'attaque et les tests d'aptitude. À la fin de chacun de ses tours, elle peut effectuer un autre jet de sauvegarde de Sagesse. Si elle réussit, l'effet prend fin.",
+          "<strong>Écœuré.</strong> La cible a un désavantage sur les jets d'attaque et les tests d'abilité. À la fin de chacun de ses tours, elle peut effectuer un autre jet de sauvegarde de Sagesse. Si elle réussit, l'effet prend fin.",
         ],
       },
     ],

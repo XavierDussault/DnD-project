@@ -8,7 +8,7 @@ export const FormsTextFr: FormsText = {
   placeholdersValues: {
     skills: "une habileté",
     tools: "un outil",
-    abilityScores: "un score d'aptitude",
+    abilityScores: "un score d'abilité",
     fightingStyle: "un style de combat",
     favoredTerrain: "un type de terrain",
     favoredEnemy: "un type d'ennemis favori",
