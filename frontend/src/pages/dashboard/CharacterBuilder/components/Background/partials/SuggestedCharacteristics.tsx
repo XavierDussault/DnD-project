@@ -38,7 +38,7 @@ function SuggestedCharacteristics({
           })}
 
           <CharacteristicTable
-            characteristics={characteristics?.personalityTraits ?? []}
+            characteristics={characteristics?.personality ?? []}
             title={text.characteristics.personality}
             addText={text.add}
             randomText={text.random}

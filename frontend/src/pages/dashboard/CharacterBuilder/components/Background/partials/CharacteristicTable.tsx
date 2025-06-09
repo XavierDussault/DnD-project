@@ -17,7 +17,7 @@ function CharacteristicTable({
   lang,
 }: Props) {
   return (
-    <Table className="mb-5 mt-2.5 w-full border-collapse border border-[#edeae8]">
+    <Table className="mb-5 mt-2.5 w-full border-collapse border border-[#edeae8] text-[15px]">
       <Table.Thead>
         <Table.Tr>
           <Table.Th className="border border-b-2 border-[#edeae8] bg-white px-2.5 py-5 text-center text-sm font-bold leading-[1.3] text-[#242527]">
