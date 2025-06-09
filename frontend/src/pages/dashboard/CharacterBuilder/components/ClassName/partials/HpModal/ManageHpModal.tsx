@@ -41,35 +41,33 @@ function ManageHpModal({
         onApplyHpChange(characterValues?.healthPoints ?? { rolledHp: 1 });
       }}
     >
-      <div className="left-0 max-h-[550px] overflow-y-auto bg-white p-5">
-        <div className="inset-0 bottom-[45px] top-[60px] overflow-y-auto">
+      <div className="inset-0 bottom-[45px] top-[60px] overflow-y-auto">
+        <div>
+          <div className="mb-[15px] text-center">
+            <div className="text-[#aaa] text-[10px] uppercase">
+              {text.maxHitPoints}
+            </div>
+            <div className="text-4xl leading-none font-bold">
+              {getMaxHitPoints(characterValues)}
+            </div>
+          </div>
+          <HpModalForm
+            text={text.form}
+            character={characterValues}
+            onValueChanged={onValueChanged}
+          />
+          <HpModalDescription
+            text={text.description}
+            character={character}
+            classNames={classNames}
+          />
           <div>
-            <div className="mb-[15px] text-center">
-              <div className="text-[#aaa] text-[10px] uppercase">
-                {text.maxHitPoints}
-              </div>
-              <div className="text-4xl leading-none font-bold">
-                {getMaxHitPoints(characterValues)}
-              </div>
-            </div>
-            <HpModalForm
-              text={text.form}
-              character={characterValues}
-              onValueChanged={onValueChanged}
-            />
-            <HpModalDescription
-              text={text.description}
-              character={character}
-              classNames={classNames}
-            />
-            <div>
-              {text.explanation.paragraphs.map((paragraph) => (
-                <Paragraph
-                  key={paragraph.content[0]?.length}
-                  paragraph={paragraph}
-                ></Paragraph>
-              ))}
-            </div>
+            {text.explanation.paragraphs.map((paragraph) => (
+              <Paragraph
+                key={paragraph.content[0]?.length}
+                paragraph={paragraph}
+              ></Paragraph>
+            ))}
           </div>
         </div>
       </div>

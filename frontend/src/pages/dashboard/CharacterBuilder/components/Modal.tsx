@@ -23,14 +23,16 @@ function Modal({
   onCloseAction,
   children = undefined,
 }: Props) {
-  const { reset } = useFormContext();
+  const { resetField } = useFormContext();
 
   const onModalClose = () => {
     setShowModal(false);
     if (onCloseAction !== undefined) {
       onCloseAction();
     }
-    reset({ setLevel: "", setXP: "", changeXp: "" });
+    resetField("setLevel");
+    resetField("setXP");
+    resetField("changeXp");
   };
 
   return (
@@ -64,7 +66,9 @@ function Modal({
             >
               <HeadlessDialog.Panel className="relative mx-auto w-[95%] transition-transform sm:w-[500px] lg:w-[500px]">
                 <ModalHeader title={title} onClose={onModalClose} />
-                {children}
+                <div className=" max-h-[550px] overflow-y-auto left-0 bg-white p-5">
+                  {children}
+                </div>
                 <ModalButtons
                   onClose={onModalClose}
                   onConfirm={() => {

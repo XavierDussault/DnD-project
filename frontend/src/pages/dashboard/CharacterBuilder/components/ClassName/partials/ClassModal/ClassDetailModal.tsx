@@ -35,20 +35,18 @@ function ClassDetailModal({
       onApplyChange={onChooseClass}
       onCloseAction={() => setSelectedClass(undefined)}
     >
-      <div className=" max-h-[550px] overflow-y-auto left-0 bg-white p-5">
-        <div>
-          <ClassModalDescription
-            text={text.description}
-            classNames={classNames}
-            characterClass={characterClass}
-            lang={lang}
-          />
-          <ClassFeaturesList
-            classFeatures={characterClass?.features}
-            lang={lang}
-            featuresText={text.features}
-          />
-        </div>
+      <div>
+        <ClassModalDescription
+          text={text.description}
+          classNames={classNames}
+          characterClass={characterClass}
+          lang={lang}
+        />
+        <ClassFeaturesList
+          classFeatures={characterClass?.features}
+          lang={lang}
+          featuresText={text.features}
+        />
       </div>
     </Modal>
   );

@@ -33,18 +33,16 @@ function ManageXpModal({
       onApplyChange={() => onApplyXpChange(newXpTotal)}
       onCloseAction={() => setNewXpTotal(currentXp)}
     >
-      <div className="left-0 max-h-[550px] overflow-y-auto bg-white p-5">
-        <div className="inset-0 bottom-[45px] top-[60px] overflow-y-auto">
-          <div>
-            <XpModalProgression currentXp={currentXp} />
-            <XPModalForm
-              text={text.form}
-              currentXp={currentXp}
-              setNewXpTotal={setNewXpTotal}
-            />
-            <div className="mt-5 border-t border-t-[#f1f1f1] pt-5 text-center font-roboto-condensed text-xl font-bold">
-              {text.newTotal(newXpTotal, newLevel)}
-            </div>
+      <div className="inset-0 bottom-[45px] top-[60px] overflow-y-auto">
+        <div>
+          <XpModalProgression currentXp={currentXp} />
+          <XPModalForm
+            text={text.form}
+            currentXp={currentXp}
+            setNewXpTotal={setNewXpTotal}
+          />
+          <div className="mt-5 border-t border-t-[#f1f1f1] pt-5 text-center font-roboto-condensed text-xl font-bold">
+            {text.newTotal(newXpTotal, newLevel)}
           </div>
         </div>
       </div>
