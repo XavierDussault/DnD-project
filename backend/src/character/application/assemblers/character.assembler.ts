@@ -25,6 +25,8 @@ export class CharacterAssembler {
       character.classes.map((classLevel) => ({
         ...classLevel,
       })),
+      character.background,
+      character.characteristics,
       this.mapPreferences(character.preferences),
       character.healthPoints,
       this.getHitDice(character.classes),
@@ -33,7 +35,6 @@ export class CharacterAssembler {
       character.spells,
       character.spellbook,
       this.calculateAbilityScores(character.choices, character.abilityScores),
-      character.background,
       character.species,
     );
   }

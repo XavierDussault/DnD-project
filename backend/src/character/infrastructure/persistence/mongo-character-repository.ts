@@ -194,6 +194,7 @@ export class MongoCharacterRepository implements CharacterRepository {
         feature: character.background.feature as BackgroundName,
         characteristics: character.background.characteristics as BackgroundName,
       },
+      characteristics: {},
     };
   }
 }

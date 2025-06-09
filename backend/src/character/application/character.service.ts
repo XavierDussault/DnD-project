@@ -241,6 +241,7 @@ export class CharacterService {
         feature: null,
         characteristics: null,
       },
+      characteristics: {},
       choices: {
         classSelection: [],
         background: [],

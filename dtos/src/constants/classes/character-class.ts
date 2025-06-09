@@ -50,7 +50,7 @@ export interface OptionGroup {
   type: string;
   isInfinite: boolean;
   options: (Option | DescribedOption)[];
-  updgrades: { level: number; times: number };
+  updgrades: { level?: number; times: number };
 }
 
 export interface Option {

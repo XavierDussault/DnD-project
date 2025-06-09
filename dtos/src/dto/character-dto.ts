@@ -33,6 +33,7 @@ export interface Character extends CharacterUpdatable {
   proficiencies: Proficiencies;
   abilityScores: AbilityScores;
   background: CharacterBackground;
+  characteristics: Characteristics;
 }
 
 export interface PreferenceOptions {
@@ -82,4 +83,21 @@ export type AbilityScores = {
 export interface CharacterBackground {
   feature: BackgroundName;
   characteristics: BackgroundName;
+}
+
+export interface Characteristics {
+  personality?: string;
+  ideals?: string;
+  bonds?: string;
+  flaws?: string;
+  alignment?: string;
+  faith?: string;
+  lifestyle?: string;
+  hair?: string;
+  skin?: string;
+  eyes?: string;
+  height?: string;
+  weight?: string;
+  age?: string;
+  gender?: string;
 }

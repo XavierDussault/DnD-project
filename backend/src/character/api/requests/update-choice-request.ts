@@ -1,4 +1,4 @@
-import { IsInt, IsString } from 'class-validator';
+import { IsInt, IsOptional, IsString } from 'class-validator';
 import { UpdateChoiceRequest as Request } from '~dtos/requests/character/update-choice-request';
 
 export class UpdateChoiceRequest implements Request {
@@ -11,5 +11,6 @@ export class UpdateChoiceRequest implements Request {
   @IsString()
   value: string;
   @IsInt()
-  level: number;
+  @IsOptional()
+  level?: number;
 }

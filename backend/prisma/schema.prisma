@@ -31,6 +31,7 @@ model Character {
   xp            Int
   classes       ClassLevel[]
   background    CharacterBackground
+  characteristics Characteristics
   species       String?
   preferences   Preferences
   healthPoints  HeathPoints
@@ -69,7 +70,7 @@ type Choices {
 type Choice {
   id    String
   value String
-  level Int
+  level Int?
 }
 
 type Proficiencies {
@@ -99,3 +100,20 @@ type CharacterBackground {
   feature         String?
   characteristics String?
 }
+
+type Characteristics{
+  personality String?
+  ideals String?
+  bonds String?
+  flaws String?
+  alignment String?
+  faith String?
+  lifestyle String?
+  hair String?
+  skin String?
+  eyes String?
+  height String?
+  weight String?
+  age String?
+  gender String?
+  }
