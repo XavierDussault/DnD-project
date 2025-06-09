@@ -1,0 +1,120 @@
+import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/BuilderBackgroundText";
+import { Background } from "~dtos/constants/background/background";
+import OptionSelect from "../../OptionSelect";
+import { Skill } from "~dtos/constants/skills";
+import { Tool } from "~dtos/enums/tools/tool";
+import { translateOptionText } from "../../../builder.utils";
+import { Character } from "~dtos/dto/character-dto";
+import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
+
+interface Props {
+  readonly character: Character;
+  readonly referenceBackground?: Background;
+  readonly text: BuilderBackgroundText;
+  readonly lang: string;
+  readonly onSelectionChange: (value: UpdateChoiceRequest) => void;
+}
+function BackgroundProficiencies({
+  character,
+  referenceBackground = undefined,
+  text,
+  lang,
+  onSelectionChange,
+}: Props) {
+  const toolsOption = referenceBackground?.tools?.options
+    ? {
+        ...referenceBackground.tools.options,
+        options: referenceBackground.tools.options.options.map(
+          (toolOption: any) => ({
+            ...toolOption,
+            text: translateOptionText("tools", toolOption.value, "background"),
+          }),
+        ),
+      }
+    : undefined;
+
+  const languageOption = referenceBackground?.languages
+    ? {
+        ...referenceBackground.languages,
+        options: referenceBackground.languages.options.map(
+          (langOption: any) => ({
+            ...langOption,
+            text: translateOptionText(
+              "languages",
+              langOption.value,
+              "background",
+            ),
+          }),
+        ),
+      }
+    : undefined;
+
+  return (
+    <>
+      {referenceBackground?.skills && (
+        <div>
+          <div>
+            <span className="font-bold mr-[5px]">
+              {`${text.skillSection.header}:`}
+            </span>
+            <div className="inline">
+              {(referenceBackground?.skills.proficiencie as Skill[])
+                .map((skill) => text.skillSection.values[skill.name])
+                .join(", ")}
+            </div>
+          </div>
+        </div>
+      )}
+      {referenceBackground?.tools && (
+        <div>
+          <div>
+            <span className="font-bold mr-[5px]">
+              {`${text.toolSection.header}:`}
+            </span>
+            <div className="inline">
+              {(referenceBackground.tools.proficiencie as Tool[])
+                .map((tool) => text.toolSection.values[tool.name])
+                .join(", ")}
+            </div>
+            {toolsOption &&
+              Array(toolsOption.updgrades.times)
+                .fill(null)
+                .map((_, i) => (
+                  <OptionSelect
+                    id={`${toolsOption.section}.${toolsOption.type}.${i}`}
+                    key={`${toolsOption.section}.${toolsOption.type}.${i}`}
+                    lang={lang}
+                    optionGroup={toolsOption}
+                    text={text.select}
+                    character={character}
+                    onSelectionChange={onSelectionChange}
+                  />
+                ))}
+          </div>
+        </div>
+      )}
+      {referenceBackground?.languages && (
+        <div>
+          <div>
+            <span className="font-bold mr-[5px]">{`${text.language}:`}</span>
+          </div>
+          {languageOption &&
+            Array(languageOption.updgrades.times)
+              .fill(null)
+              .map((_, i) => (
+                <OptionSelect
+                  id={`${languageOption.section}.${languageOption.type}.${i}`}
+                  key={`${languageOption.section}.${languageOption.type}.${i}`}
+                  lang={lang}
+                  optionGroup={languageOption}
+                  text={text.select}
+                  character={character}
+                  onSelectionChange={onSelectionChange}
+                />
+              ))}
+        </div>
+      )}
+    </>
+  );
+}
+export default BackgroundProficiencies;

@@ -15,8 +15,7 @@ import BackgroundFeature from "./partials/BackgroundFeature";
 import SuggestedCharacteristics from "./partials/SuggestedCharacteristics/SuggestedCharacteristics";
 import { translateOptionText } from "../../builder.utils";
 import { findReferenceBackground } from "~dtos/utils/backgroundUtils";
-import { Skill } from "~dtos/constants/skills";
-import { Tool } from "~dtos/enums/tools/tool";
+import BackgroundProficiencies from "./partials/BackgroundProficiencies";
 
 function Main() {
   const { characterId } = useRouteData();
@@ -24,16 +23,11 @@ function Main() {
 
   const lang = i18n.language;
 
-  const { character, isPending, error, updateChoice } =
-    useCharacter(characterId);
+  const { character, error, updateChoice } = useCharacter(characterId);
 
   const handleSelectChange = (updateChoiceRequest: UpdateChoiceRequest) => {
     updateChoice(updateChoiceRequest);
   };
-
-  if (isPending) {
-    return <Loading />;
-  }
 
   if (error) {
     throw error;
@@ -44,14 +38,7 @@ function Main() {
   });
 
   /*
-  Title
-  background Select (includes description)
 
-  skill,tool,language proficiencies (if applicable) (Custom select component)
-  background feature (header + toggable content)
-  suggested characteristics (header + toggable content)
-
-  separator
 
  (header + toggable content)
   character details
@@ -74,38 +61,9 @@ function Main() {
       descriptionFr: background.descriptionFr,
     })),
     updgrades: {
-      level: 0,
       times: 1,
     },
   };
-
-  const toolsOption = referenceBackground?.tools?.options
-    ? {
-        ...referenceBackground.tools.options,
-        options: referenceBackground.tools.options.options.map(
-          (toolOption: any) => ({
-            ...toolOption,
-            text: translateOptionText("tools", toolOption.value, "background"),
-          }),
-        ),
-      }
-    : undefined;
-
-  const languageOption = referenceBackground?.languages
-    ? {
-        ...referenceBackground.languages,
-        options: referenceBackground.languages.options.map(
-          (langOption: any) => ({
-            ...langOption,
-            text: translateOptionText(
-              "languages",
-              langOption.value,
-              "background",
-            ),
-          }),
-        ),
-      }
-    : undefined;
 
   // TODO add custom background option dans fields
 
@@ -126,80 +84,13 @@ function Main() {
               onSelectionChange={(value) => handleSelectChange(value)}
             />
 
-            {referenceBackground?.skills && (
-              <div>
-                <div>
-                  <span className="font-bold mr-[5px]">
-                    {`${BACKGROUND_TEXT.skillSection.header}:`}
-                  </span>
-                  <div className="inline">
-                    {(referenceBackground?.skills.proficiencie as Skill[])
-                      .map(
-                        (skill) =>
-                          BACKGROUND_TEXT.skillSection.values[skill.name],
-                      )
-                      .join(", ")}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {referenceBackground?.tools && (
-              <div>
-                <div>
-                  <span className="font-bold mr-[5px]">
-                    {`${BACKGROUND_TEXT.toolSection.header}:`}
-                  </span>
-                  <div className="inline">
-                    {(referenceBackground.tools.proficiencie as Tool[])
-                      .map(
-                        (tool) => BACKGROUND_TEXT.toolSection.values[tool.name],
-                      )
-                      .join(", ")}
-                  </div>
-                  {toolsOption &&
-                    Array(toolsOption.updgrades.times)
-                      .fill(null)
-                      .map((_, i) => (
-                        <OptionSelect
-                          id={`${toolsOption.section}.${toolsOption.type}.${i}`}
-                          key={`${toolsOption.section}.${toolsOption.type}.${i}`}
-                          lang={lang}
-                          optionGroup={toolsOption}
-                          text={BACKGROUND_TEXT.select}
-                          character={character}
-                          onSelectionChange={(value) =>
-                            handleSelectChange(value)
-                          }
-                        />
-                      ))}
-                </div>
-              </div>
-            )}
-
-            {referenceBackground?.languages && (
-              <div>
-                <div>
-                  <span className="font-bold mr-[5px]">
-                    {`${BACKGROUND_TEXT.language}:`}
-                  </span>
-                </div>
-                {languageOption &&
-                  Array(languageOption.updgrades.times)
-                    .fill(null)
-                    .map((_, i) => (
-                      <OptionSelect
-                        id={`${languageOption.section}.${languageOption.type}.${i}`}
-                        key={`${languageOption.section}.${languageOption.type}.${i}`}
-                        lang={lang}
-                        optionGroup={languageOption}
-                        text={BACKGROUND_TEXT.select}
-                        character={character}
-                        onSelectionChange={(value) => handleSelectChange(value)}
-                      />
-                    ))}
-              </div>
-            )}
+            <BackgroundProficiencies
+              character={character}
+              referenceBackground={referenceBackground}
+              text={BACKGROUND_TEXT}
+              lang={lang}
+              onSelectionChange={(value) => handleSelectChange(value)}
+            />
 
             {character.background.feature && (
               <BackgroundFeature
@@ -216,7 +107,12 @@ function Main() {
               />
             )}
           </div>
-          <CharacterDetails />
+          <CharacterDetails
+            character={character}
+            text={BACKGROUND_TEXT}
+            lang={lang}
+            onSelectionChange={(value) => handleSelectChange(value)}
+          />
           <PhysicalCharacteristics />
           <Notes />
         </>
