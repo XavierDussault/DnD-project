@@ -1,7 +1,7 @@
 export enum MoneyType {
-  COPPER = "cp",
-  SILVER = "sp",
-  ELECTRUM = "ep",
-  GOLD = "gp",
-  PLATINUM = "pp",
+  COPPER = "CP",
+  SILVER = "SP",
+  ELECTRUM = "EP",
+  GOLD = "GP",
+  PLATINUM = "PP",
 }
