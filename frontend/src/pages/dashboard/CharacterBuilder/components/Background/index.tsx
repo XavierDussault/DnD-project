@@ -16,6 +16,7 @@ import { findReferenceBackground } from "~dtos/utils/backgroundUtils";
 import BackgroundProficiencies from "./partials/BackgroundProficiencies";
 import { useFormContext } from "@/hooks/useFormContext";
 import { Character } from "~dtos/dto/character-dto";
+import PersonalCharacteristics from "./partials/PersonalCharacteristics";
 
 function Main() {
   const { characterId } = useRouteData();
@@ -125,15 +126,16 @@ function Main() {
                 lang={lang}
               />
             )}
-            {character.background.characteristics && (
-              <SuggestedCharacteristics
-                text={BACKGROUND_TEXT}
-                characteristics={
-                  referenceCharacteristicsBackground?.characteristics
-                }
-                lang={lang}
-              />
-            )}
+            {character.background.characteristics &&
+              referenceCharacteristicsBackground && (
+                <SuggestedCharacteristics
+                  text={BACKGROUND_TEXT}
+                  characteristics={
+                    referenceCharacteristicsBackground?.characteristics
+                  }
+                  lang={lang}
+                />
+              )}
           </div>
           <div className="flex flex-col gap-2">
             <CharacterDetails
@@ -146,6 +148,14 @@ function Main() {
             <PhysicalCharacteristics
               text={BACKGROUND_TEXT}
               onHandleChange={handleCharacteristicChange}
+            />
+            <PersonalCharacteristics
+              text={BACKGROUND_TEXT}
+              character={character}
+              lang={lang}
+              characteristics={
+                referenceCharacteristicsBackground?.characteristics
+              }
             />
             <Notes />
           </div>
