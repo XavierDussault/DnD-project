@@ -8,6 +8,8 @@ import { CharacteristicsTextEn } from "./Background/CharacteristicsTextEn";
 import { BackgroundNameTextEn } from "./Background/BackgroundNameTextEn";
 import { ToolsTextEn } from "../Character/ToolsTextEn";
 import { LanguageTextEn } from "../Character/LanguageTextEn";
+import { AlignmentTextEn } from "../Character/AlignmentTextEn";
+import { LifestyleTextEn } from "../Character/LifestyleTextEn";
 
 export const BuilderBackgroundTextEn: BuilderBackgroundText = {
   title: "Choose Origin: Background",
@@ -34,6 +36,8 @@ export const BuilderBackgroundTextEn: BuilderBackgroundText = {
   skills: SkillsTextEn,
   tools: ToolsTextEn,
   languages: LanguageTextEn,
+  alignment: AlignmentTextEn,
+  lifestyle: LifestyleTextEn,
   explanations: [
     {
       title: "Background",

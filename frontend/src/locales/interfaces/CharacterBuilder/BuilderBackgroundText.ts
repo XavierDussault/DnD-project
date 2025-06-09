@@ -7,6 +7,8 @@ import CharacteristicsText from "./Background/CharacteristicsText";
 import BackgroundNameText from "./Background/BackgroundNameText";
 import ToolsText from "../Character/ToolsText";
 import LanguageText from "../Character/LanguageText";
+import AlignmentText from "../Character/AlignmentText";
+import LifestyleText from "../Character/LifestyleText";
 
 export default interface BuilderBackgroundText {
   title: string;
@@ -31,5 +33,7 @@ export default interface BuilderBackgroundText {
   skills: SkillsText;
   tools: ToolsText;
   languages: LanguageText;
+  alignment: AlignmentText;
+  lifestyle: LifestyleText;
   explanations: ExplanationSectionText[];
 }
