@@ -36,11 +36,9 @@ export function getLevelProgression(currentXp: number) {
   const previousLevelXp = xpTable[level - 1] ?? 0;
   const currentLevelXp = xpTable[level] ?? 0;
 
-  const progression =
-    previousLevelXp && currentLevelXp
-      ? ((previousLevelXp - currentXp) / (previousLevelXp - currentLevelXp)) *
-        100
-      : 0;
+  const progression = currentLevelXp
+    ? ((previousLevelXp - currentXp) / (previousLevelXp - currentLevelXp)) * 100
+    : 0;
 
   const currentLevel = level === 20 ? 19 : level;
 

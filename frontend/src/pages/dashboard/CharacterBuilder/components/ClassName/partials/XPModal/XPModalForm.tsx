@@ -2,7 +2,7 @@ import { useState } from "react";
 import clsx from "clsx";
 import { SelectField } from "@/components/SelectField";
 import ManageXpModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ManageXpModalText";
-import { FormInput } from "@/components/Base/Form";
+import { FormInput, FormLabel } from "@/components/Base/Form";
 import { useFormContext } from "@/hooks/useFormContext";
 import { xpTable } from "~dtos/constants/xp-table";
 
@@ -40,19 +40,21 @@ function XPModalForm({ text, currentXp, setNewXpTotal }: Props) {
               setValue("setLevel", value);
               setValue("setXp", "");
               setValue("changeXp", "");
-              setNewXpTotal(xpTable[parseInt(value) - 1] ?? 1);
+              setNewXpTotal(xpTable[parseInt(value, 10) - 1] ?? 1);
             }}
           />
         </div>
       </div>
       <div className="mb-2.5 flex w-1/2 items-center justify-end">
         <div className="font-roboto-condensed text-sm font-bold">
+          <FormLabel htmlFor={"setXP"}> {text.setXp}</FormLabel>
           <FormInput
             name="setXP"
             type="number"
+            min={0}
             onChange={(e) => {
               const { value } = e.currentTarget;
-              const numericValue = parseInt(value);
+              const numericValue = parseInt(value, 10);
 
               setValue("setLevel", "--");
               setValue("setXP", value);

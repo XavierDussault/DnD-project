@@ -29,7 +29,7 @@ function XpModalProgression({ currentXp }: Props) {
             <span className="block bg-[#5f6473]">
               <span
                 className="relative block h-[3px] bg-[#c53131]"
-                style={{ width: progression }}
+                style={{ width: `${progression}%` }}
               >
                 <span className="absolute right-0 top-0 before:absolute before:left-[-3px] before:top-[-3px] before:block before:size-[9px] before:rounded-full before:bg-[#c53131] before:content-['']">
                   <span className="absolute bottom-full left-[-8px] mb-1 text-xs">

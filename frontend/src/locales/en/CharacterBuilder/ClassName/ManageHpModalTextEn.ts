@@ -1,7 +1,7 @@
 import ManageHpModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ManageHpModalText";
 
 export const ManageHpModalTextEn: ManageHpModalText = {
-  title: "Gérer les points de vie",
+  title: "Manage Hit Points",
   maxHitPoints: "Maximum Hit Points",
   form: {
     fixedHp: "Fixed HP",
