@@ -52,6 +52,7 @@ export const BuilderBackgroundTextEn: BuilderBackgroundText = {
     flaws:
       "What are your character's vices or weaknesses? What do other people not like about them? What traits do they not like about themself? You can also consider their Ability Scores here.",
   },
+  suggestions: "Suggestions",
   explanations: [
     {
       title: "Background",

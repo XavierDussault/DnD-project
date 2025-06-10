@@ -42,5 +42,6 @@ export default interface BuilderBackgroundText {
     bonds: string;
     flaws: string;
   };
+  suggestions: string;
   explanations: ExplanationSectionText[];
 }

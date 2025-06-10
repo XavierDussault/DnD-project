@@ -4,6 +4,8 @@ import CharacteristicTable from "./partials/CharacteristicTable";
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/BuilderBackgroundText";
 import { Character } from "~dtos/dto/character-dto";
 import { ShortDescription } from "~dtos/utils/DescriptionText";
+import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
+import { useFormContext } from "@/hooks/useFormContext";
 
 interface Props {
   readonly title: string;
@@ -26,40 +28,52 @@ function CharacteristicsModal({
   showCharacteristicsModal,
   setShowCharacteristicsModal,
 }: Props) {
+  const { updateCharacteristics } = useCharacter(character.id);
+  const { getValues } = useFormContext<Character>();
+
+  const handleUpdateCharacteristics = () => {
+    updateCharacteristics({
+      [sectionKey]: getValues().characteristics[sectionKey],
+    });
+  };
+
   return (
     <Modal
       title={title}
       buttonsText={text.buttons}
       showModal={showCharacteristicsModal}
       setShowModal={setShowCharacteristicsModal}
-      onApplyChange={function (): void {
-        throw new Error("Function not implemented.");
-      }}
+      onApplyChange={handleUpdateCharacteristics}
     >
       <div>
         <TextArea
           label={text.characteristics[sectionKey]}
           rows={1}
-          placeholder="Add traits here..."
-          name={"characteristics.personality"}
+          placeholder={`Add ${text.characteristics[
+            sectionKey
+          ].toLocaleLowerCase(lang)} here...`}
+          name={`characteristics.${sectionKey}`}
         />
         <div className="box-border">
           <div className="text-base leading-4">
             <div className="mt-5">
-              What is your character like? How do their Ability Scores, like
-              Wisdom or Charisma, contribute to their personality?
+              {text.characteristicDescriptions[sectionKey]}
             </div>
-            <div className="description-suggestion-heading">Suggestions</div>
             {characteristics && (
-              <div className="ct-suggestions-table">
+              <>
+                <div className="font-roboto-condensed text-sm font-bold mt-5 mb-2.5 uppercase">
+                  {text.suggestions}
+                </div>
                 <CharacteristicTable
                   characteristics={characteristics}
                   title={text.characteristics.personality}
                   addText={text.add}
                   randomText={text.random}
                   lang={lang}
+                  character={character}
+                  sectionKey={sectionKey}
                 />
-              </div>
+              </>
             )}
           </div>
         </div>

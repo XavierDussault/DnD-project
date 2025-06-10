@@ -52,6 +52,7 @@ export const BuilderBackgroundTextFr: BuilderBackgroundText = {
     flaws:
       "Quels sont les défauts ou les faiblesses de votre personnage? Qu'est-ce que les autres n'aiment pas chez lui? Quels traits de caractère n'apprécient-ils pas chez lui? Vous pouvez également prendre en compte ses caractéristiques.",
   },
+  suggestions: "Suggestions",
   explanations: [
     {
       title: "Passé",

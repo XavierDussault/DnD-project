@@ -4,15 +4,18 @@ import ToggableHeader from "./ToggableHeader";
 import { useState } from "react";
 import CharacteristicTable from "./CharacteristicTable";
 import Paragraph from "../../Paragraph";
+import { Character } from "~dtos/dto/character-dto";
 
 interface Props {
   readonly text: BuilderBackgroundText;
+  readonly character: Character;
   readonly characteristics?: BackgroundCharacteristics;
   readonly lang: string;
 }
 
 function SuggestedCharacteristics({
   text,
+  character,
   characteristics = undefined,
   lang,
 }: Props) {
@@ -43,6 +46,8 @@ function SuggestedCharacteristics({
             addText={text.add}
             randomText={text.random}
             lang={lang}
+            character={character}
+            sectionKey="personality"
           />
           <CharacteristicTable
             characteristics={characteristics?.ideals ?? []}
@@ -50,6 +55,8 @@ function SuggestedCharacteristics({
             addText={text.add}
             randomText={text.random}
             lang={lang}
+            character={character}
+            sectionKey="ideals"
           />
           <CharacteristicTable
             characteristics={characteristics?.bonds ?? []}
@@ -57,6 +64,8 @@ function SuggestedCharacteristics({
             addText={text.add}
             randomText={text.random}
             lang={lang}
+            character={character}
+            sectionKey="bonds"
           />
           <CharacteristicTable
             characteristics={characteristics?.flaws ?? []}
@@ -64,6 +73,8 @@ function SuggestedCharacteristics({
             addText={text.add}
             randomText={text.random}
             lang={lang}
+            character={character}
+            sectionKey="flaws"
           />
         </div>
       )}

@@ -63,10 +63,7 @@ function Main() {
 
   /*
 
-
  (header + toggable content)
-  character details
-  physical characteristics
   personal characteristics
   notes
   */
@@ -130,6 +127,7 @@ function Main() {
               referenceCharacteristicsBackground && (
                 <SuggestedCharacteristics
                   text={BACKGROUND_TEXT}
+                  character={character}
                   characteristics={
                     referenceCharacteristicsBackground?.characteristics
                   }

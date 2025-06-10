@@ -1,9 +1,15 @@
 import Table from "@/components/Base/Table";
+import { Trans } from "react-i18next";
 import { ShortDescription } from "~dtos/utils/DescriptionText";
+import parse from "html-react-parser";
+import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
+import { Character } from "~dtos/dto/character-dto";
 
 interface Props {
   readonly title: string;
+  readonly character: Character;
   readonly characteristics: ShortDescription[];
+  readonly sectionKey: "personality" | "ideals" | "bonds" | "flaws";
   readonly addText: string;
   readonly randomText: string;
   readonly lang: string;
@@ -11,11 +17,23 @@ interface Props {
 
 function CharacteristicTable({
   title,
+  character,
   addText,
   randomText,
   characteristics,
+  sectionKey,
   lang,
 }: Props) {
+  const { updateCharacteristics } = useCharacter(character.id);
+
+  const handleUpdateCharacteristics = (value: string) => {
+    updateCharacteristics({
+      [sectionKey]: (character.characteristics[sectionKey] ?? "").concat(
+        character.characteristics[sectionKey] ? `\n${value}` : value,
+      ),
+    });
+  };
+
   return (
     <Table className="mb-5 mt-2.5 w-full border-collapse border border-[#edeae8] text-[15px]">
       <Table.Thead>
@@ -30,6 +48,18 @@ function CharacteristicTable({
             <button
               className="font-normal inline-block min-h-[22px] min-w-[43px] rounded-[3px] border border-transparent bg-[#c53131] p-[5px] text-[8px] uppercase text-white transition-all duration-[50ms]  hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] "
               type="button"
+              onClick={() => {
+                const randomIndex = Math.floor(
+                  Math.random() * characteristics.length,
+                );
+                const characteristic = characteristics[randomIndex] ?? {
+                  en: "",
+                  fr: "",
+                };
+                handleUpdateCharacteristics(
+                  lang === "en" ? characteristic.en : characteristic.fr,
+                );
+              }}
             >
               {randomText}
             </button>
@@ -43,12 +73,23 @@ function CharacteristicTable({
             <Table.Tr key={key}>
               <Table.Td>{index + 1}</Table.Td>
               <Table.Td>
-                {lang === "en" ? characteristic.en : characteristic.fr}
+                <Trans>
+                  <p className="mx-0 mb-3.5 list-disc font-roboto font-normal">
+                    {parse(
+                      lang === "en" ? characteristic.en : characteristic.fr,
+                    )}
+                  </p>
+                </Trans>
               </Table.Td>
               <Table.Td>
                 <button
                   className="font-normal inline-block min-h-[22px] min-w-[43px] rounded-[3px] border border-transparent bg-[#c53131] p-[5px] text-[8px] uppercase text-white transition-all duration-[50ms]  hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] "
                   type="button"
+                  onClick={() =>
+                    handleUpdateCharacteristics(
+                      lang === "en" ? characteristic.en : characteristic.fr,
+                    )
+                  }
                 >
                   {addText}
                 </button>

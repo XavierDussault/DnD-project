@@ -3,6 +3,8 @@ import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Builder
 import CharacteristicsModal from "./CharacteristicsModal";
 import { Character } from "~dtos/dto/character-dto";
 import { ShortDescription } from "~dtos/utils/DescriptionText";
+import { Trans } from "react-i18next";
+import parse from "html-react-parser";
 
 interface Props {
   readonly text: BuilderBackgroundText;
@@ -37,14 +39,18 @@ function PersonalCharacteristicsSection({
       </header>
       {character.characteristics[sectionKey] && (
         <div className="whitespace-pre-wrap pt-2.5">
-          {character.characteristics[sectionKey]}
+          <Trans>
+            <p className="mx-0 mb-3.5 list-disc font-roboto font-normal whitespace-pre-wrap">
+              {parse(character.characteristics[sectionKey])}
+            </p>
+          </Trans>
         </div>
       )}
 
       <CharacteristicsModal
         title={`${
           character.characteristics[sectionKey] ? text.edit : text.add
-        } ${text.characteristics.personality}`}
+        } ${text.characteristics[sectionKey]}`}
         sectionKey={sectionKey}
         text={text}
         character={character}
