@@ -14,6 +14,7 @@ import { HitPointsManagement } from "~dtos/enums/hit-points-management";
 import { EncumbraceType } from "~dtos/enums/encumbrance-type";
 import Lucide from "@/components/Base/Lucide";
 import useRouteData from "../Characters/hooks/useRouteData";
+import { useEffect } from "react";
 
 function Main() {
   const { characterId, page } = useRouteData();
@@ -46,8 +47,30 @@ function Main() {
           choices: { classSelection: [], background: [], species: [] },
           spells: [],
           spellbook: [],
+          characteristics: {
+            age: "",
+            alignment: "",
+            bonds: "",
+            eyes: "",
+            faith: "",
+            flaws: "",
+            gender: "",
+            hair: "",
+            height: "",
+            ideals: "",
+            lifestyle: "",
+            personality: "",
+            skin: "",
+            weight: "",
+          },
         },
   });
+
+  useEffect(() => {
+    if (character) {
+      formProps.reset({ ...character });
+    }
+  }, [character]);
 
   const { t } = useTranslation("characterBuilder");
 

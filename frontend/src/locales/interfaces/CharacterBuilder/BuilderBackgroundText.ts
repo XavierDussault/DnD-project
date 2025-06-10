@@ -36,6 +36,7 @@ export default interface BuilderBackgroundText {
   alignment: AlignmentText;
   lifestyle: LifestyleText;
   buttons: { cancelButton: string; confirmButton: string };
+  textAreaPlaceHolder: (value: string) => string;
   characteristicDescriptions: {
     personality: string;
     ideals: string;

@@ -23,6 +23,7 @@ export interface CharacterUpdatable {
   choices: Choices;
   spells: Spell[];
   spellbook: Spell[];
+  characteristics: Characteristics;
 }
 
 export interface Character extends CharacterUpdatable {
@@ -33,7 +34,6 @@ export interface Character extends CharacterUpdatable {
   proficiencies: Proficiencies;
   abilityScores: AbilityScores;
   background: CharacterBackground;
-  characteristics: Characteristics;
 }
 
 export interface PreferenceOptions {

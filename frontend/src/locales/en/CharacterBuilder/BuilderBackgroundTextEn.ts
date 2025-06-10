@@ -42,6 +42,8 @@ export const BuilderBackgroundTextEn: BuilderBackgroundText = {
     cancelButton: ActionTextEn.cancel,
     confirmButton: ActionTextEn.save,
   },
+  textAreaPlaceHolder: (value: string) =>
+    `Add ${value.toLocaleLowerCase("en")} here...`,
   characteristicDescriptions: {
     personality:
       "What is your character like? How do their Ability Scores, like Wisdom or Charisma, contribute to their personality?",

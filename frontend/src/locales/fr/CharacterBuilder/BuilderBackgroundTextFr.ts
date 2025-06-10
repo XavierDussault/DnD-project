@@ -42,6 +42,7 @@ export const BuilderBackgroundTextFr: BuilderBackgroundText = {
     cancelButton: ActionTextFr.cancel,
     confirmButton: ActionTextFr.save,
   },
+  textAreaPlaceHolder: (value: string) => `${value} ici...`,
   characteristicDescriptions: {
     personality:
       "À quoi ressemble votre personnage? Comment ses caractéristiques, comme la Sagesse ou le Charisme, contribuent-elles à sa personnalité?",

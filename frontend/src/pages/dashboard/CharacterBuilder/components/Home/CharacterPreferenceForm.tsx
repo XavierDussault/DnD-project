@@ -9,7 +9,7 @@ import {
 import { FormSwitch } from "@/components/Base/Form";
 import { useFormContext } from "react-hook-form";
 import { CharacterUpdatable } from "~dtos/dto/character-dto";
-import { useEffect, useState, useCallback } from "react";
+import { useCallback } from "react";
 import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
 import Loading from "@/components/Loading";
 import useRouteData from "@/pages/dashboard/Characters/hooks/useRouteData";
@@ -25,30 +25,11 @@ function CharacterPreferenceForm() {
 
   const characterPreferences = getValues().preferences;
 
-  const [preferences, setPreferences] = useState({
-    advancementType: "",
-    hitPointType: "",
-    encumbranceType: "",
-    coinWeight: false,
-  });
-
-  useEffect(() => {
-    if (characterPreferences) {
-      setPreferences({
-        advancementType: characterPreferences.advancementType || "",
-        hitPointType: characterPreferences.hitPointType || "",
-        encumbranceType: characterPreferences.encumbranceType || "",
-        coinWeight: characterPreferences.coinWeight ?? false,
-      });
-    }
-  }, [characterPreferences]);
-
   const changePreferences = useCallback(
     (field: string, value: string | boolean) => {
-      setPreferences((prev) => ({ ...prev, [field]: value }));
-      updatePreferences({ ...preferences, [field]: value });
+      updatePreferences({ ...getValues().preferences, [field]: value });
     },
-    [updatePreferences, preferences],
+    [updatePreferences],
   );
 
   if (isPending) {
@@ -68,7 +49,7 @@ function CharacterPreferenceForm() {
           description={PAGE_TEXT.advancement.description}
           options={getAdvancementTypes(i18n.language)}
           control={control}
-          value={preferences.advancementType}
+          value={characterPreferences.advancementType}
           onChange={(value) => changePreferences("advancementType", value)}
         />
         <CustomSelect
@@ -78,7 +59,7 @@ function CharacterPreferenceForm() {
           description={PAGE_TEXT.hitPoints.description}
           options={getHitPointTypes(i18n.language)}
           control={control}
-          value={preferences.hitPointType}
+          value={characterPreferences.hitPointType}
           onChange={(value) => changePreferences("hitPointType", value)}
         />
         <CustomSelect
@@ -88,7 +69,7 @@ function CharacterPreferenceForm() {
           description={PAGE_TEXT.encumbrance.description}
           options={getEncumbranceType(i18n.language)}
           control={control}
-          value={preferences.encumbranceType}
+          value={characterPreferences.encumbranceType}
           onChange={(value) => changePreferences("encumbranceType", value)}
         />
         <FormSwitch className="flex flex-col gap-1 items-start">
@@ -99,9 +80,8 @@ function CharacterPreferenceForm() {
           <FormSwitch.Input
             name="preferences.coinWeight"
             type="checkbox"
-            checked={preferences.coinWeight}
             onChange={() =>
-              changePreferences("coinWeight", !preferences.coinWeight)
+              changePreferences("coinWeight", !characterPreferences.coinWeight)
             }
           />
         </FormSwitch>

@@ -1,11 +1,15 @@
-import { useContext, forwardRef } from "react";
+import { useContext, forwardRef, useEffect, useRef } from "react";
 import { twMerge } from "tailwind-merge";
 import { formInlineContext } from "../FormInline";
 import { inputGroupContext } from "../InputGroup";
+import { useFormContext } from "@/hooks/useFormContext";
+import { RegisterOptions } from "react-hook-form";
 
 interface FormTextareaProps extends React.ComponentPropsWithoutRef<"textarea"> {
   formTextareaSize?: "sm" | "lg";
   rounded?: boolean;
+  name: string;
+  rules?: RegisterOptions;
 }
 
 type FormTextareaRef = React.ComponentPropsWithRef<"textarea">["ref"];
@@ -14,11 +18,34 @@ const FormTextarea = forwardRef(
   (props: FormTextareaProps, ref: FormTextareaRef) => {
     const formInline = useContext(formInlineContext);
     const inputGroup = useContext(inputGroupContext);
+    const { register } = useFormContext();
     const { formTextareaSize, rounded, ...computedProps } = props;
+
+    const innerRef = useRef<HTMLTextAreaElement>(null);
+
+    useEffect(() => {
+      const textarea = innerRef.current;
+      if (textarea) {
+        textarea.style.height = "auto";
+        textarea.style.height = `${textarea.scrollHeight}px`;
+      }
+    }, [props.value]);
+
     return (
       <textarea
+        id={props.name}
+        {...register(props.name, props.rules)}
         {...computedProps}
-        ref={ref}
+        ref={(el) => {
+          if (typeof ref === "function") {
+            ref(el);
+          } else if (ref) {
+            (
+              ref as React.MutableRefObject<HTMLTextAreaElement | null>
+            ).current = el;
+          }
+          innerRef.current = el;
+        }}
         className={twMerge([
           "disabled:bg-slate-100 disabled:cursor-not-allowed dark:disabled:bg-darkmode-800/50 dark:disabled:border-transparent",
           "[&[readonly]]:bg-slate-100 [&[readonly]]:cursor-not-allowed [&[readonly]]:dark:bg-darkmode-800/50 [&[readonly]]:dark:border-transparent",

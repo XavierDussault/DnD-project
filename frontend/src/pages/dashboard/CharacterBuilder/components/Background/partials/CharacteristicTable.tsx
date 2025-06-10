@@ -74,7 +74,7 @@ function CharacteristicTable({
               <Table.Td>{index + 1}</Table.Td>
               <Table.Td>
                 <Trans>
-                  <p className="mx-0 mb-3.5 list-disc font-roboto font-normal">
+                  <p className="m-0 list-disc font-roboto font-normal">
                     {parse(
                       lang === "en" ? characteristic.en : characteristic.fr,
                     )}

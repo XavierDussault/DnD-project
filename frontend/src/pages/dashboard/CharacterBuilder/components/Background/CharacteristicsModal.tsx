@@ -2,7 +2,7 @@ import { TextArea } from "@/components/Base/Form/TextArea";
 import Modal from "../Modal";
 import CharacteristicTable from "./partials/CharacteristicTable";
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/BuilderBackgroundText";
-import { Character } from "~dtos/dto/character-dto";
+import { Character, CharacterUpdatable } from "~dtos/dto/character-dto";
 import { ShortDescription } from "~dtos/utils/DescriptionText";
 import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
 import { useFormContext } from "@/hooks/useFormContext";
@@ -29,11 +29,11 @@ function CharacteristicsModal({
   setShowCharacteristicsModal,
 }: Props) {
   const { updateCharacteristics } = useCharacter(character.id);
-  const { getValues } = useFormContext<Character>();
+  const { getValues } = useFormContext<CharacterUpdatable>();
 
   const handleUpdateCharacteristics = () => {
     updateCharacteristics({
-      [sectionKey]: getValues().characteristics[sectionKey],
+      [sectionKey]: getValues().characteristics?.[sectionKey]?.trim(),
     });
   };
 
@@ -49,13 +49,14 @@ function CharacteristicsModal({
         <TextArea
           label={text.characteristics[sectionKey]}
           rows={1}
-          placeholder={`Add ${text.characteristics[
-            sectionKey
-          ].toLocaleLowerCase(lang)} here...`}
+          placeholder={text.textAreaPlaceHolder(
+            text.characteristics[sectionKey],
+          )}
           name={`characteristics.${sectionKey}`}
+          defaultValue={character.characteristics[sectionKey]}
         />
         <div className="box-border">
-          <div className="text-base leading-4">
+          <div className="text-sm leading-4">
             <div className="mt-5">
               {text.characteristicDescriptions[sectionKey]}
             </div>
