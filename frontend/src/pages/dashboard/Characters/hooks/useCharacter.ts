@@ -12,6 +12,7 @@ import {
   addClassToCharacter,
   removeCharacterClass,
   updateCharacterCharacteristics,
+  updateCharacterNotes,
 } from "../services/character-service";
 import { Character } from "~dtos/dto/character-dto";
 import useDisplayError from "@/hooks/useDisplayError";
@@ -80,6 +81,9 @@ function useCharacter(characterId = "") {
   const updateCharacteristics = useCharacterMutation((data) =>
     updateCharacterCharacteristics(characterId, data),
   );
+  const updateNotes = useCharacterMutation((data) =>
+    updateCharacterNotes(characterId, data),
+  );
 
   const isPending = [
     fetchCharacterPending,
@@ -94,6 +98,7 @@ function useCharacter(characterId = "") {
     addClass.isPending,
     removeClass.isPending,
     updateCharacteristics.isPending,
+    updateNotes.isPending,
   ].some(Boolean);
 
   const error = [
@@ -109,6 +114,7 @@ function useCharacter(characterId = "") {
     addClass.error,
     removeClass.error,
     updateCharacteristics.error,
+    updateNotes.error,
   ].find((err) => err !== null && err !== undefined);
 
   return {
@@ -123,6 +129,7 @@ function useCharacter(characterId = "") {
     addClass: addClass.mutate,
     removeClass: removeClass.mutate,
     updateCharacteristics: updateCharacteristics.mutate,
+    updateNotes: updateNotes.mutate,
     character,
     isPending,
     error,

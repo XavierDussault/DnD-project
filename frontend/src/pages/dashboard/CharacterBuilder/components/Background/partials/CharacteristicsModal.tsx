@@ -53,7 +53,6 @@ function CharacteristicsModal({
             text.characteristics[sectionKey],
           )}
           name={`characteristics.${sectionKey}`}
-          defaultValue={character.characteristics[sectionKey]}
         />
         <div className="box-border">
           <div className="text-sm leading-4">

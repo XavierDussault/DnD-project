@@ -27,11 +27,11 @@ function NotesModal({
   showNotesModal,
   setNotesModal,
 }: Props) {
-  const { updateCharacteristics } = useCharacter(character.id);
+  const { updateNotes } = useCharacter(character.id);
   const { getValues } = useFormContext<CharacterUpdatable>();
 
   const handleUpdateNotes = () => {
-    updateCharacteristics({
+    updateNotes({
       [sectionKey]: getValues().notes?.[sectionKey]?.trim(),
     });
   };
@@ -50,7 +50,6 @@ function NotesModal({
           rows={1}
           placeholder={text.textAreaPlaceHolder(text.notes[sectionKey])}
           name={`notes.${sectionKey}`}
-          defaultValue={character.notes[sectionKey]}
         />
         <div className="box-border">
           <div className="text-sm leading-4">

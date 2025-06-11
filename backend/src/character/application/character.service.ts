@@ -21,6 +21,7 @@ import { findReferenceSpell } from '~dtos/utils/spellsUtils';
 import { Ability } from '~dtos/enums/ability';
 import { CharacterSpellService } from './character-spells.service';
 import { UpdateCharacteristicsRequest } from '../api/requests/update-characteristics-request';
+import { UpdateNotesRequest } from '../api/requests/update-notes-request';
 @Injectable()
 export class CharacterService {
   private static readonly BASE_ABILITY_SCORE = 10;
@@ -226,6 +227,14 @@ export class CharacterService {
     const character = await this.characterRepository.findById(characterId);
 
     character.characteristics = { ...character.characteristics, ...request };
+
+    return this.updateCharacter(character);
+  }
+
+  async updateNotes(characterId: string, request: UpdateNotesRequest) {
+    const character = await this.characterRepository.findById(characterId);
+
+    character.notes = { ...character.notes, ...request };
 
     return this.updateCharacter(character);
   }
