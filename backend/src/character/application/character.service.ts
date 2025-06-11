@@ -254,6 +254,7 @@ export class CharacterService {
         characteristics: null,
       },
       characteristics: {},
+      notes: {},
       choices: {
         classSelection: [],
         background: [],

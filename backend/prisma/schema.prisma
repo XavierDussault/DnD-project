@@ -32,6 +32,7 @@ model Character {
   classes         ClassLevel[]
   background      CharacterBackground
   characteristics Characteristics
+  notes           Notes
   species         String?
   preferences     Preferences
   healthPoints    HeathPoints
@@ -116,4 +117,12 @@ type Characteristics {
   weight      String?
   age         String?
   gender      String?
+}
+
+type Notes {
+  organizations String?
+  allies        String?
+  enemies       String?
+  backstory     String?
+  other         String?
 }

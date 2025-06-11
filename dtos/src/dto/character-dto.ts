@@ -24,6 +24,7 @@ export interface CharacterUpdatable {
   spells: Spell[];
   spellbook: Spell[];
   characteristics: Characteristics;
+  notes: CharacterNotes;
 }
 
 export interface Character extends CharacterUpdatable {
@@ -100,4 +101,12 @@ export interface Characteristics {
   weight?: string;
   age?: string;
   gender?: string;
+}
+
+export interface CharacterNotes {
+  organizations?: string;
+  allies?: string;
+  enemies?: string;
+  backstory?: string;
+  other?: string;
 }

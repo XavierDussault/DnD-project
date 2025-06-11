@@ -27,6 +27,7 @@ export class CharacterAssembler {
       })),
       character.background,
       character.characteristics,
+      character.notes,
       this.mapPreferences(character.preferences),
       character.healthPoints,
       this.getHitDice(character.classes),

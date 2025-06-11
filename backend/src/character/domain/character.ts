@@ -1,5 +1,6 @@
 import { Skill } from '~dtos/constants/skills';
 import Spell from '~dtos/constants/spells/spell';
+import { Characteristics, CharacterNotes } from '~dtos/dto/character-dto';
 import { Ability } from '~dtos/enums/ability';
 import { AdvancementType } from '~dtos/enums/advancement-type';
 import { ArmorType } from '~dtos/enums/armor-type';
@@ -22,6 +23,7 @@ export interface Character {
   classes: ClassLevel[];
   background: CharacterBackground;
   characteristics: Characteristics;
+  notes: CharacterNotes;
   species?: string; //enum
   preferences: PreferencesOptions;
   healthPoints: HeathPoints;
@@ -79,21 +81,4 @@ export type AbilityScores = {
 export interface CharacterBackground {
   feature: BackgroundName;
   characteristics: BackgroundName;
-}
-
-export interface Characteristics {
-  personality?: string;
-  ideals?: string;
-  bonds?: string;
-  flaws?: string;
-  alignment?: string;
-  faith?: string;
-  lifestyle?: string;
-  hair?: string;
-  skin?: string;
-  eyes?: string;
-  height?: string;
-  weight?: string;
-  age?: string;
-  gender?: string;
 }

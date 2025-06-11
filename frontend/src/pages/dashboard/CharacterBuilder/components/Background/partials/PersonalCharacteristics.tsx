@@ -3,7 +3,7 @@ import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Builder
 import { BackgroundCharacteristics } from "~dtos/constants/background/background";
 import ToggableHeader from "./ToggableHeader";
 import { Character } from "~dtos/dto/character-dto";
-import PersonalCharacteristicsSection from "../PersonalCharacteristicsSection";
+import PersonalCharacteristicsSection from "./PersonalCharacteristicsSection";
 import { ShortDescription } from "~dtos/utils/DescriptionText";
 
 interface Props {

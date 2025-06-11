@@ -33,6 +33,7 @@ export class MongoCharacterRepository implements CharacterRepository {
           classes: character.classes,
           background: character.background,
           characteristics: character.characteristics,
+          notes: character.notes,
           species: character.species,
           xp: character.xp,
           healthPoints: character.healthPoints,
@@ -62,6 +63,7 @@ export class MongoCharacterRepository implements CharacterRepository {
           classes: character.classes,
           background: character.background,
           characteristics: character.characteristics,
+          notes: character.notes,
           species: character.species,
           accountId: character.accountId,
           preferences: character.preferences,
@@ -197,6 +199,7 @@ export class MongoCharacterRepository implements CharacterRepository {
         characteristics: character.background.characteristics as BackgroundName,
       },
       characteristics: character.characteristics,
+      notes: character.notes,
     };
   }
 }

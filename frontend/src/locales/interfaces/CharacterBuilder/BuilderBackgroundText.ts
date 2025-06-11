@@ -43,6 +43,7 @@ export default interface BuilderBackgroundText {
     bonds: string;
     flaws: string;
   };
+  notesDescriptions: NoteText;
   suggestions: string;
   explanations: ExplanationSectionText[];
 }

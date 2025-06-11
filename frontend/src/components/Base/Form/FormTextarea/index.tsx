@@ -12,23 +12,25 @@ interface FormTextareaProps extends React.ComponentPropsWithoutRef<"textarea"> {
   rules?: RegisterOptions;
 }
 
-type FormTextareaRef = React.ComponentPropsWithRef<"textarea">["ref"];
-
-const FormTextarea = forwardRef(
-  (props: FormTextareaProps, ref: FormTextareaRef) => {
+const FormTextarea = forwardRef<HTMLTextAreaElement, FormTextareaProps>(
+  (props, ref) => {
     const formInline = useContext(formInlineContext);
     const inputGroup = useContext(inputGroupContext);
     const { register } = useFormContext();
     const { formTextareaSize, rounded, ...computedProps } = props;
 
-    const innerRef = useRef<HTMLTextAreaElement>(null);
+    const innerRef = useRef<HTMLTextAreaElement | null>(null);
 
-    useEffect(() => {
+    const resize = () => {
       const textarea = innerRef.current;
       if (textarea) {
         textarea.style.height = "auto";
         textarea.style.height = `${textarea.scrollHeight}px`;
       }
+    };
+
+    useEffect(() => {
+      resize();
     }, [props.value]);
 
     return (
@@ -37,21 +39,28 @@ const FormTextarea = forwardRef(
         {...register(props.name, props.rules)}
         {...computedProps}
         ref={(el) => {
+          innerRef.current = el;
+
           if (typeof ref === "function") {
             ref(el);
           } else if (ref) {
-            (
-              ref as React.MutableRefObject<HTMLTextAreaElement | null>
-            ).current = el;
+            try {
+              (
+                ref as React.MutableRefObject<HTMLTextAreaElement | null>
+              ).current = el;
+            } catch {}
           }
-          innerRef.current = el;
+
+          if (el) {
+            el.style.height = `${el.scrollHeight}px`;
+          }
         }}
         className={twMerge([
           "disabled:bg-slate-100 disabled:cursor-not-allowed dark:disabled:bg-darkmode-800/50 dark:disabled:border-transparent",
           "[&[readonly]]:bg-slate-100 [&[readonly]]:cursor-not-allowed [&[readonly]]:dark:bg-darkmode-800/50 [&[readonly]]:dark:border-transparent",
-          "resize-none transition duration-200 ease-in-out w-full text-sm border-slate-300/60 shadow-sm rounded-md placeholder:text-slate-400/90 focus:ring-4 focus:ring-primary focus:ring-opacity-20 focus:border-primary focus:border-opacity-40 dark:bg-darkmode-800 dark:border-transparent dark:focus:ring-slate-700 dark:focus:ring-opacity-50 dark:placeholder:text-slate-500/80",
-          props.formTextareaSize == "sm" && "text-xs py-1.5 px-2",
-          props.formTextareaSize == "lg" && "text-lg py-1.5 px-4",
+          "h-auto resize-none transition duration-200 ease-in-out w-full text-sm border-slate-300/60 shadow-sm rounded-md placeholder:text-slate-400/90 focus:ring-4 focus:ring-primary focus:ring-opacity-20 focus:border-primary focus:border-opacity-40 dark:bg-darkmode-800 dark:border-transparent dark:focus:ring-slate-700 dark:focus:ring-opacity-50 dark:placeholder:text-slate-500/80",
+          props.formTextareaSize === "sm" && "text-xs py-1.5 px-2",
+          props.formTextareaSize === "lg" && "text-lg py-1.5 px-4",
           props.rounded && "rounded-full",
           formInline && "flex-1",
           inputGroup &&

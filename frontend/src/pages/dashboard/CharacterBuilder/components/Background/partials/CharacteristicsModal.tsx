@@ -1,11 +1,11 @@
 import { TextArea } from "@/components/Base/Form/TextArea";
-import Modal from "../Modal";
-import CharacteristicTable from "./partials/CharacteristicTable";
+import Modal from "../../Modal";
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/BuilderBackgroundText";
 import { Character, CharacterUpdatable } from "~dtos/dto/character-dto";
 import { ShortDescription } from "~dtos/utils/DescriptionText";
 import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
 import { useFormContext } from "@/hooks/useFormContext";
+import CharacteristicTable from "./CharacteristicTable";
 
 interface Props {
   readonly title: string;
@@ -23,7 +23,7 @@ function CharacteristicsModal({
   sectionKey,
   text,
   character,
-  characteristics,
+  characteristics = [],
   lang,
   showCharacteristicsModal,
   setShowCharacteristicsModal,
@@ -62,7 +62,7 @@ function CharacteristicsModal({
             </div>
             {characteristics && (
               <>
-                <div className="font-roboto-condensed text-sm font-bold mt-5 mb-2.5 uppercase">
+                <div className="mb-2.5 mt-5 font-roboto-condensed text-sm font-bold uppercase">
                   {text.suggestions}
                 </div>
                 <CharacteristicTable

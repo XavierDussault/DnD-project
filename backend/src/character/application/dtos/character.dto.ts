@@ -8,6 +8,7 @@ import {
   Proficiencies,
   CharacterBackground,
   Characteristics,
+  CharacterNotes,
 } from '~dtos/dto/character-dto';
 import { AbilityScores } from '../../../../../dtos/src/dto/character-dto';
 
@@ -20,6 +21,7 @@ export class CharacterDto implements Character {
     public classes: ClassLevel[],
     public background: CharacterBackground,
     public characteristics: Characteristics,
+    public notes: CharacterNotes,
     public preferences: PreferenceOptions,
     public healthPoints: HealthPoints,
     public hitDice: string[],

@@ -8,7 +8,7 @@ import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Builder
 import { OptionGroup } from "~dtos/constants/classes/character-class";
 import CharacterDetails from "./partials/CharacterDetails";
 import PhysicalCharacteristics from "./partials/PhysicalCharacteristics";
-import Notes from "./partials/Notes/Notes";
+import Notes from "./partials/Notes";
 import BackgroundFeature from "./partials/BackgroundFeature";
 import SuggestedCharacteristics from "./partials/SuggestedCharacteristics";
 import { translateOptionText } from "../../builder.utils";
@@ -60,13 +60,6 @@ function Main() {
   const BACKGROUND_TEXT: BuilderBackgroundText = t("background", {
     returnObjects: true,
   });
-
-  /*
-
- (header + toggable content)
-  personal characteristics
-  notes
-  */
 
   const referenceFeatureBackground =
     character && findReferenceBackground(character.background.feature);
@@ -155,7 +148,7 @@ function Main() {
                 referenceCharacteristicsBackground?.characteristics
               }
             />
-            <Notes />
+            <Notes text={BACKGROUND_TEXT} character={character} />
           </div>
         </>
       )}
