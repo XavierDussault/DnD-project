@@ -1,27 +1,20 @@
 import { BackgroundName } from "~dtos/enums/background/background-name";
-import { Skill } from "../skills";
 import DescriptionText, { ShortDescription } from "~dtos/utils/DescriptionText";
 import { BackgroundFeatureName } from "~dtos/enums/background/background-feature-name";
 import { Source } from "~dtos/enums/source";
-import { Tool } from "~dtos/enums/tools/tool";
 import { OptionGroup } from "../classes/character-class";
-import { Language } from "~dtos/enums/languages/languages";
 import { PLAYER_HANDBOOK__2014_BACKGROUNDS } from "./player-handbook-2014-background";
-
-interface BackgroundProficiencies {
-  proficiencie: (Tool | Skill | Language)[];
-  options?: OptionGroup;
-}
+import { ProficienciesSelection } from "../proficienciesSelection";
 
 type ProficiencyAlternative = {
-  tools?: BackgroundProficiencies;
-  languages?: BackgroundProficiencies;
+  tools?: ProficienciesSelection;
+  languages?: ProficienciesSelection;
 };
 
 export interface Background extends DescriptionText {
   name: BackgroundName;
-  skills: BackgroundProficiencies;
-  tools?: BackgroundProficiencies & {
+  skills: ProficienciesSelection;
+  tools?: ProficienciesSelection & {
     alternatives?: ProficiencyAlternative[];
   };
   languages?: OptionGroup & {
