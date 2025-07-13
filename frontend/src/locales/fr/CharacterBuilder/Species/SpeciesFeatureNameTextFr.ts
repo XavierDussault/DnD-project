@@ -1,0 +1,51 @@
+import SpeciesFeatureNameText from "@/locales/interfaces/CharacterBuilder/Species/SpeciesFeatureNameText";
+import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
+
+export const SpeciesFeatureNameTextFr: SpeciesFeatureNameText = {
+  [SpeciesFeatureName.DARKVISION]: "Vision dans le noir",
+  [SpeciesFeatureName.DWARVEN_RESILIENCE]: "Résistance naine",
+  [SpeciesFeatureName.DWARVEN_COMBAT_TRAINING]: "Entraînement aux armes naines",
+  [SpeciesFeatureName.TOOL_PROFICIENCY]: "Maîtrise des outils",
+  [SpeciesFeatureName.STONECUNNING]: "Connaissance de la pierre",
+  [SpeciesFeatureName.ABILITY_SCORE_INCREASE]:
+    "Augmentation des scores d'abilités",
+  [SpeciesFeatureName.DWARVEN_TOUGHNESS]: "Ténacité naine",
+  [SpeciesFeatureName.DWARVEN_ARMOR_TRAINING]:
+    "Formation au port des armures naines",
+  [SpeciesFeatureName.KEEN_SENSES]: "Sens aiguisés",
+  [SpeciesFeatureName.FEY_ANCESTRY]: "Ascendance féérique",
+  [SpeciesFeatureName.TRANCE]: "Transe",
+  [SpeciesFeatureName.ELF_WEAPON_TRAINING]: "Entraînementaux armes elfiques",
+  [SpeciesFeatureName.CANTRIP]: "Tour de magie",
+  [SpeciesFeatureName.EXTRA_LANGUAGE]: "Langue supplémentaire",
+  [SpeciesFeatureName.FLEET_OF_FOOT]: "Piedléger",
+  [SpeciesFeatureName.MASK_OF_THE_WILD]: "Cachette naturelle",
+  [SpeciesFeatureName.SUPERIOR_DARKVISION]: "Vision dans le noir supérieure",
+  [SpeciesFeatureName.SUNLIGHT_SENSITIVITY]:
+    "Sensibilité à la lumière du soleil",
+  [SpeciesFeatureName.DROW_MAGIC]: "Magie drow",
+  [SpeciesFeatureName.DROW_WEAPON_TRAINING]: "Entraînement aux armes drows",
+  [SpeciesFeatureName.LUCKY]: "Chanceux",
+  [SpeciesFeatureName.BRAVE]: SpeciesFeatureName.BRAVE,
+  [SpeciesFeatureName.HALFLING_NIMBLENESS]: "Agilité halfeline",
+  [SpeciesFeatureName.NATURALLY_STEALTHY]: "Discrétion naturelle",
+  [SpeciesFeatureName.STOUT_RESILIENCE]: "Résilience des robustes",
+  [SpeciesFeatureName.LANGUAGES]: "Langues",
+  [SpeciesFeatureName.SKILLS]: "Habiletés",
+  [SpeciesFeatureName.FEAT]: "Don",
+  [SpeciesFeatureName.DRACONIC_ANCESTRY]: "Ascendance draconique",
+  [SpeciesFeatureName.BREATH_WEAPON]: "Souffle",
+  [SpeciesFeatureName.DAMAGE_RESISTANCE]: "Résistance aux dégats",
+  [SpeciesFeatureName.GNOME_CUNNING]: "Ruse gnome",
+  [SpeciesFeatureName.NATURAL_ILLUSIONIST]: "Illusionniste-né",
+  [SpeciesFeatureName.SPEAK_WITH_SMALL_BEASTS]:
+    "Communication avec les petits animaux",
+  [SpeciesFeatureName.ARTIFICERS_LORE]: "COnnaissance en ingénierie",
+  [SpeciesFeatureName.TINKER]: "Bricoleur",
+  [SpeciesFeatureName.SKILL_VERSATILITY]: "Polyvalence",
+  [SpeciesFeatureName.MENACING]: "Menaçant",
+  [SpeciesFeatureName.RELENTLESS_ENDURANCE]: "Acharnement",
+  [SpeciesFeatureName.SAVAGE_ATTACKS]: "Sauvagerie",
+  [SpeciesFeatureName.HELLISH_RESISTANCE]: "Résistance infernale",
+  [SpeciesFeatureName.INFERNAL_LEGACY]: "Ascendance infernale",
+};
