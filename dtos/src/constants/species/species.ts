@@ -9,6 +9,7 @@ import { SpellName } from "../spells/basic-rules-2014/spell-name";
 import { SpeciesName } from "~dtos/enums/species/species-name";
 import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
 import { Size } from "~dtos/enums/size";
+import { PLAYER_HANDBOOK_2014_SPECIES } from "./species-handbook-2014";
 
 export interface SpecieCore extends DescriptionText {
   name: SpeciesName;
@@ -44,3 +45,5 @@ export interface SpeciesFeature extends DescriptionText {
   }[];
   spells?: { level: number; spellName: SpellName }[] | OptionGroup;
 }
+
+export const SPECIES = [PLAYER_HANDBOOK_2014_SPECIES].flat();
