@@ -121,7 +121,7 @@ export const BEGUILING_INFLUENCE: EldritchInvocation = {
     paragraphs: [
       {
         content: [
-          "Vous acquérez la maîtrise des compétences de tromperie et de persuasion.",
+          "Vous acquérez la maîtrise des habiletés de Tromperie et de Persuasion.",
         ],
       },
     ],
