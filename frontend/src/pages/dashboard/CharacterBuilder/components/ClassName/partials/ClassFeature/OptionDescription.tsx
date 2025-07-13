@@ -52,7 +52,7 @@ function OptionDescription({
 
       {isDescriptionOpen &&
         description?.paragraphs.map((paragraph, index) => {
-          const key = `feat-paragraph-${lang}${index}`;
+          const key = `feat-description-paragraph-${lang}${index}`;
           return <Paragraph key={key} paragraph={paragraph} />;
         })}
     </div>

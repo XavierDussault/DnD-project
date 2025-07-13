@@ -12,7 +12,7 @@ interface Props {
   readonly hasSpellCasting: boolean;
 }
 
-export default function FeatureSelectionTabGroup({
+export default function ClassFeatureSelectionTabGroup({
   tabsText,
   hasSpellCasting,
 }: Props) {

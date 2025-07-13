@@ -1,8 +1,9 @@
 import { OptionGroup } from "~dtos/constants/classes/character-class";
-import { SpeciesFeature } from "~dtos/constants/species/species";
+import { SPECIES, SpeciesFeature } from "~dtos/constants/species/species";
 import { Ability } from "~dtos/enums/ability";
 import { CHOOSABLE_LANGUAGES, Language } from "~dtos/enums/languages/languages";
 import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
+import { SpeciesName } from "~dtos/enums/species/species-name";
 
 export function createDarkvisionFeature(
   distance: number,
@@ -153,4 +154,24 @@ export function createLanguagesFeature(
       ],
     },
   };
+}
+
+export function findReferenceSpecie(specieName: SpeciesName, edition = 2014) {
+  return SPECIES.find((specie) =>
+    specie.subSpecies.length > 0
+      ? specie.subSpecies.find(
+          (subSpecie) =>
+            subSpecie.name === specieName && subSpecie.edition === edition,
+        )
+      : specie.name === specieName && specie.edition === edition,
+  );
+}
+
+export function findParentSpecie(specieName: SpeciesName, edition = 2014) {
+  return SPECIES.find((specie) =>
+    specie.subSpecies.some(
+      (subSpecie) =>
+        subSpecie.name === specieName && subSpecie.edition === edition,
+    ),
+  );
 }

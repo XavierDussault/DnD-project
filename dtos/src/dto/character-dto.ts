@@ -13,11 +13,12 @@ import {
 } from "~dtos/enums/weapons/weapon-classification";
 import Spell from "~dtos/constants/spells/spell";
 import { BackgroundName } from "~dtos/enums/background/background-name";
+import { SpeciesName } from "~dtos/enums/species/species-name";
 
 export interface CharacterUpdatable {
   name: string;
   xp: number;
-  species?: string;
+  species?: CharacterSpecie;
   preferences: PreferenceOptions;
   healthPoints: HealthPoints;
   choices: Choices;
@@ -42,6 +43,11 @@ export interface PreferenceOptions {
   hitPointType: HitPointsManagement;
   encumbranceType: EncumbraceType;
   coinWeight: boolean;
+}
+
+export interface CharacterSpecie {
+  name: SpeciesName;
+  edition: number;
 }
 
 export interface ClassLevel {

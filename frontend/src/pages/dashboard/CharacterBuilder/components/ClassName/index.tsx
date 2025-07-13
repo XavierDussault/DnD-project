@@ -1,7 +1,7 @@
 import Loading from "@/components/Loading";
 import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
 import ClassSelection from "./ClassSelection";
-import FeatureSelection from "./FeatureSelection";
+import ClassFeatureSelection from "./ClassFeatureSelection";
 import useRouteData from "@/pages/dashboard/Characters/hooks/useRouteData";
 
 function Main() {
@@ -17,7 +17,7 @@ function Main() {
   }
 
   return character?.classes && character?.classes?.length > 0 ? (
-    <FeatureSelection characterId={characterId} />
+    <ClassFeatureSelection characterId={characterId} />
   ) : (
     <ClassSelection characterId={characterId}></ClassSelection>
   );

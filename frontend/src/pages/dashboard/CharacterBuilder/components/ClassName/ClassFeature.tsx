@@ -70,7 +70,7 @@ function ClassFeature({
             <div>
               {descriptions.paragraphs.map((paragraph, index) => (
                 <Paragraph
-                  key={`feat-paragraph-${lang}-${index}`}
+                  key={`classfeat-paragraph-${lang}-${index}`}
                   paragraph={paragraph}
                 />
               ))}
@@ -81,7 +81,7 @@ function ClassFeature({
             return (
               upgradeLevel <= (classLevel?.level ?? 0) && (
                 <div
-                  key={`${optionGroup.section}-${optionGroup.type}.lv$upgradeLevel}.${index}`}
+                  key={`${optionGroup.section}-${optionGroup.type}.lv${upgradeLevel}.${index}`}
                 >
                   {Array(optionGroup.updgrades.times)
                     .fill(null)

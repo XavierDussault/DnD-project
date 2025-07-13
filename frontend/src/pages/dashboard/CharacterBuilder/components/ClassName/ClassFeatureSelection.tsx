@@ -20,14 +20,14 @@ import ConfirmDeleteModalText from "@/locales/interfaces/Modals/ConfirmDeleteMod
 import ClassTableComponent from "./ClassTableComponent";
 import { findReferenceClass } from "~dtos/constants/utils/classes-utils";
 import Loading from "@/components/Loading";
-import FeatureSelectionTabGroup from "./FeatureSelectionTabGroup";
+import ClassFeatureSelectionTabGroup from "./ClassFeatureSelectionTabGroup";
 import { CharacterClassProvider } from "./partials/context/CharacterClassContext";
 
 interface Props {
   readonly characterId?: string;
 }
 
-function FeatureSelection({ characterId = "" }: Props) {
+function ClassFeatureSelection({ characterId = "" }: Props) {
   const {
     character,
     updateXp,
@@ -205,7 +205,7 @@ function FeatureSelection({ characterId = "" }: Props) {
               character={character}
               classLevel={classLevel}
             >
-              <FeatureSelectionTabGroup
+              <ClassFeatureSelectionTabGroup
                 tabsText={tabsText}
                 hasSpellCasting={hasSpellCasting}
               />
@@ -246,4 +246,4 @@ function FeatureSelection({ characterId = "" }: Props) {
   );
 }
 
-export default FeatureSelection;
+export default ClassFeatureSelection;

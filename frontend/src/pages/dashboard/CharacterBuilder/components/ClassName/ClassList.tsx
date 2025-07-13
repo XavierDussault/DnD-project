@@ -2,6 +2,7 @@ import { CharacterClass } from "~dtos/constants/classes/character-class";
 import ClassButton from "./ClassButton";
 import { useState } from "react";
 import Lucide from "@/components/Base/Lucide";
+import { handleKeyboardEvent } from "@/utils/eventHelper";
 
 interface Props {
   readonly classList: CharacterClass[];
@@ -22,12 +23,7 @@ function ClassList({ classList, title, setSelectedClass }: Props) {
         role="switch"
         aria-checked={isOpen}
         tabIndex={0}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            setIsOpen(!isOpen);
-          }
-        }}
+        onKeyDown={(e) => handleKeyboardEvent(e, () => setIsOpen(!isOpen))}
       >
         <div>
           <h3 className="text-2xl m-0 font-bold">{title}</h3>
