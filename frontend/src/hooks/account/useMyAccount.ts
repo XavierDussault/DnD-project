@@ -8,6 +8,7 @@ import { MY_ACCOUNT_KEY } from "@/utils/query-keys";
 function useMyAccount() {
   const QUERY_KEY = MY_ACCOUNT_KEY;
   const { showBoundary } = useErrorBoundary();
+  const queryClient = useQueryClient();
 
   const {
     data,
@@ -16,16 +17,16 @@ function useMyAccount() {
   } = useQuery({
     queryKey: QUERY_KEY,
     queryFn: getMyAccount,
+    staleTime: 1000 * 60 * 10,
     retry(failureCount, error: AxiosError) {
       return error.response?.status !== 403 && failureCount < 2;
     },
+    placeholderData: () => queryClient.getQueryData(QUERY_KEY),
   });
 
   if (getMyAccountError && getMyAccountError.response?.status === 403) {
     showBoundary(getMyAccountError);
   }
-
-  const queryClient = useQueryClient();
 
   const {
     mutate: update,
@@ -38,14 +39,15 @@ function useMyAccount() {
         onboarded: account.onboarded,
         userName: account.userName,
       }),
-    onSuccess: (updatedAccount: Account) =>
-      queryClient.setQueryData(QUERY_KEY, updatedAccount),
+    onSuccess: (updatedAccount: Account) => {
+      queryClient.setQueryData(QUERY_KEY, updatedAccount);
+    },
   });
 
   return {
-    myAccount: data,
     update,
-    isAccountPending: getMyAccountPending ?? updatePending,
+    myAccount: data,
+    isAccountPending: getMyAccountPending || updatePending,
     error: getMyAccountError ?? updateError,
   };
 }

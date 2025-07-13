@@ -30,6 +30,11 @@ function useCharacter(characterId = "") {
   } = useQuery({
     queryKey: QUERY_KEY,
     queryFn: () => getCharacter(characterId),
+    staleTime: 1000 * 60 * 10,
+    retry(failureCount, newError: AxiosError) {
+      return newError.response?.status !== 403 && failureCount < 2;
+    },
+    placeholderData: () => queryClient.getQueryData(QUERY_KEY),
   });
 
   const onHandleSuccess = (updatedCharacter: Character) =>
