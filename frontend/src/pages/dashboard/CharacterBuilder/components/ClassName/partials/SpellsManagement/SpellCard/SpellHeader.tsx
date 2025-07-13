@@ -1,4 +1,3 @@
-import Lucide from "@/components/Base/Lucide";
 import { SpellCardProps } from "./SpellCard";
 import SpellCardText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellCardText";
 import { SectionIds } from "../SpellManagementTabBody";
@@ -109,7 +108,7 @@ export default function SpellHeader({
   return (
     <TogglableLayout onOpen={onOpen} isOpen={isOpen}>
       <img
-        className="block h-auto"
+        className="block h-auto mr-2"
         src={spell.school.imageUrl}
         alt={`Icon for the ${spell.school.name} school of magic`}
         width="32"
@@ -180,14 +179,6 @@ export default function SpellHeader({
         <div className="ml-auto">
           <div className="text-xs">{renderSpellActionButton()}</div>
         </div>
-        <Lucide
-          icon="ChevronDown"
-          strokeWidth={2}
-          size={28}
-          className={`ml-[5px] cursor-pointer transition-all duration-200 ${
-            !isOpen ? "rotate-180" : ""
-          }`}
-        />
       </div>
     </TogglableLayout>
   );
