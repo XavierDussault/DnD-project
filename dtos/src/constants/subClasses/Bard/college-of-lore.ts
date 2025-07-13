@@ -39,7 +39,7 @@ export const LORE: SubClass = {
         paragraphs: [
           {
             content: [
-              "Lorsque vous rejoignez le Collège du Savoir au niveau 3, vous maîtrisez trois compétences de votre choix.",
+              "Lorsque vous rejoignez le Collège du Savoir au niveau 3, vous maîtrisez trois habiletés de votre choix.",
             ],
           },
         ],

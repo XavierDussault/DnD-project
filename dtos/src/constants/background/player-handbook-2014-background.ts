@@ -269,7 +269,7 @@ export const SPY_2014: Background = {
     paragraphs: [
       {
         content: [
-          "Bien que vos compétences ne soient pas très différentes de celles d'un cambrioleur ou d'un contrebandier, vous les avez apprises et pratiquées dans un contexte très différent : celui d'agent d'espionnage. Vous étiez peut-être un agent de la Couronne officiellement reconnu, ou peut-être avez-vous vendu les secrets que vous avez découverts au plus offrant.",
+          "Bien que vos capacités ne soient pas très différentes de celles d'un cambrioleur ou d'un contrebandier, vous les avez apprises et pratiquées dans un contexte très différent : celui d'agent d'espionnage. Vous étiez peut-être un agent de la Couronne officiellement reconnu, ou peut-être avez-vous vendu les secrets que vous avez découverts au plus offrant.",
         ],
       },
     ],

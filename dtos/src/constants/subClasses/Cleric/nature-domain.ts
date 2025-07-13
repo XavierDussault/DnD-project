@@ -67,7 +67,7 @@ export const NATURE_DOMAIN: SubClass = {
         paragraphs: [
           {
             content: [
-              "Au niveau 1, vous apprenez un sort de votre choix parmi la liste de sorts de druide. Ce sort compte comme un sort de clerc pour vous, mais il n'est pas comptabilisé dans le nombre de sorts de clerc que vous connaissez. Vous maîtrisez également l'une des compétences suivantes: Dressage, Nature ou Survie.",
+              "Au niveau 1, vous apprenez un sort de votre choix parmi la liste de sorts de druide. Ce sort compte comme un sort de clerc pour vous, mais il n'est pas comptabilisé dans le nombre de sorts de clerc que vous connaissez. Vous maîtrisez également l'une des habiletés suivantes: Dressage, Nature ou Survie.",
             ],
           },
         ],

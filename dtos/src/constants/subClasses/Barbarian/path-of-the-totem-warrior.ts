@@ -102,7 +102,7 @@ export const PATH_OF_THE_TOTEM_WARRIOR: SubClass = {
               "<strong>Ours.</strong> Vous gagnez la puissance d'un ours. Votre capacité de charge (charge maximale et portance maximale incluses) est doublée, et vous bénéficiez d'un avantage aux tests de Force effectués pour pousser, tirer, soulever ou briser des objets.",
               "<strong>Aigle.</strong> Vous gagnez la vue d'un aigle. Vous pouvez voir jusqu'à 1 miel sans difficulté, discernant les moindres détails comme si vous regardiez quelque chose à moins de 100 pieds de vous. De plus, la faible luminosité ne désavantage pas vos tests de Sagesse (Perception).",
               "<strong>Wapiti.</strong> Que vous soyez monté ou à pied, votre vitesse de déplacement est doublée, tout comme celle de dix compagnons maximum lorsqu'ils se trouvent à moins de 60 pieds de vous et que vous n'êtes pas neutralisé. L'esprit de l'Wapiti vous aide à parcourir de longues distances rapidement.",
-              "<strong>Tigre.</strong> Vous maîtrisez deux compétences parmi les suivantes: Athlétisme, Acrobaties, Discrétion et Survie. L'esprit félin aiguise votre instinct de survie.",
+              "<strong>Tigre.</strong> Vous maîtrisez deux habiletés parmi les suivantes: Athlétisme, Acrobaties, Discrétion et Survie. L'esprit félin aiguise votre instinct de survie.",
               "<strong>Loup.</strong> Vous acquérez le sens de la chasse d'un loup. Vous pouvez traquer d'autres créatures tout en vous déplaçant rapidement, et vous déplacer furtivement tout en vous déplaçant à vitesse normale.",
             ],
           },

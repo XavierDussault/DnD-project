@@ -134,7 +134,7 @@ export const THIEF: SubClass = {
     paragraphs: [
       {
         content: [
-          "Vous perfectionnez vos compétences dans l'art du vol. Les cambrioleurs, bandits, voleurs à la tire et autres criminels suivent généralement cet archétype, tout comme les roublards qui préfèrent se considérer comme des chercheurs de trésors, des explorateurs, des fouilleurs et des enquêteurs professionnels. En plus d'améliorer votre agilité et votre furtivité, vous acquérez des compétences utiles pour fouiller des ruines antiques, lire des langues inconnues et utiliser des objets magiques habituellement inaccessibles.",
+          "Vous perfectionnez vos habiletés dans l'art du vol. Les cambrioleurs, bandits, voleurs à la tire et autres criminels suivent généralement cet archétype, tout comme les roublards qui préfèrent se considérer comme des chercheurs de trésors, des explorateurs, des fouilleurs et des enquêteurs professionnels. En plus d'améliorer votre agilité et votre furtivité, vous acquérez des habiletés utiles pour fouiller des ruines antiques, lire des langues inconnues et utiliser des objets magiques habituellement inaccessibles.",
         ],
       },
     ],

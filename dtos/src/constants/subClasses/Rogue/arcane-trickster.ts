@@ -238,7 +238,7 @@ export const ARCANE_TRICKSTER: SubClass = {
     paragraphs: [
       {
         content: [
-          "Certains voleurs perfectionnent leurs compétences de furtivité et d'agilité grâce à la magie, apprenant des tours d'enchantement et d'illusion. Parmi ces voleurs, on trouve des pickpockets et des cambrioleurs, mais aussi des farceurs, des fauteurs de troubles et un nombre important d'aventuriers.",
+          "Certains voleurs perfectionnent leurs habiletés de furtivité et d'agilité grâce à la magie, apprenant des tours d'enchantement et d'illusion. Parmi ces voleurs, on trouve des pickpockets et des cambrioleurs, mais aussi des farceurs, des fauteurs de troubles et un nombre important d'aventuriers.",
         ],
       },
     ],
