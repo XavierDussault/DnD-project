@@ -33,7 +33,7 @@ model Character {
   background      CharacterBackground
   characteristics Characteristics
   notes           Notes
-  species         String?
+  species         CharacterSpecie?
   preferences     Preferences
   healthPoints    HeathPoints
   choices         Choices
@@ -41,6 +41,11 @@ model Character {
   spells          Spell[]
   spellbook       Spell[]
   abilityScores   AbilityScores
+}
+
+type CharacterSpecie {
+  name    String
+  edition Int
 }
 
 type ClassLevel {

@@ -9,6 +9,7 @@ import { ClassName } from '~dtos/enums/class-name';
 import { EncumbraceType } from '~dtos/enums/encumbrance-type';
 import { HitPointsManagement } from '~dtos/enums/hit-points-management';
 import { Language } from '~dtos/enums/languages/languages';
+import { SpeciesName } from '~dtos/enums/species/species-name';
 import { Tool } from '~dtos/enums/tools/tool';
 import {
   WeaponCategory,
@@ -24,7 +25,7 @@ export interface Character {
   background: CharacterBackground;
   characteristics: Characteristics;
   notes: CharacterNotes;
-  species?: string; //enum
+  species?: CharacterSpecie;
   preferences: PreferencesOptions;
   healthPoints: HeathPoints;
   choices: Choices;
@@ -39,6 +40,11 @@ export interface PreferencesOptions {
   hitPointType: HitPointsManagement;
   encumbranceType: EncumbraceType;
   coinWeight: boolean;
+}
+
+export interface CharacterSpecie {
+  name: SpeciesName;
+  edition: number;
 }
 
 export interface ClassLevel {

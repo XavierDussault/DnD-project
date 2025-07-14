@@ -160,6 +160,7 @@ export class MongoCharacterRepository implements CharacterRepository {
         level: classLevel.level,
         edition: classLevel.edition,
       })),
+      species: undefined,
       preferences: {
         advancementType:
           AdvancementType[character.preferences.advancementType.toUpperCase()],
