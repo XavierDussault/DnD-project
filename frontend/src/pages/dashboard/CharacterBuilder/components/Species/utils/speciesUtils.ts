@@ -1,4 +1,5 @@
 import { Specie, SpeciesFeature } from "~dtos/constants/species/species";
+import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
 import { SpeciesName } from "~dtos/enums/species/species-name";
 import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
 
@@ -7,6 +8,16 @@ export function mergeSpeciesFeatures(
   subSpecieName?: SpeciesName,
 ): SpeciesFeature[] {
   const subSpecie = specie?.subSpecies.find((ss) => ss.name === subSpecieName);
+
+  if (subSpecieName === SpeciesName.HUMAN_VARIANT) {
+    return specie
+      ? mergeFeaturesOptions(
+          specie.features.filter(
+            (feat) => feat.name !== SpeciesFeatureName.ABILITY_SCORE_INCREASE,
+          ),
+        ).concat(subSpecie ? mergeFeaturesOptions(subSpecie.features) : [])
+      : [];
+  }
 
   return specie
     ? mergeFeaturesOptions(specie.features).concat(

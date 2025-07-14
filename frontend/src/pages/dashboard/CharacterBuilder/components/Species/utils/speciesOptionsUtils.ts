@@ -8,7 +8,7 @@ function recalculateFeatOptions(
   options?: OptionGroup[],
 ): OptionGroup[] | undefined {
   const featChoice = character.choices?.species.find((choice) =>
-    choice.id.includes("Feat."),
+    choice.id.includes(SpeciesFeatureName.FEAT),
   );
 
   const referenceFeat = FEATS.find((feat) => feat.name === featChoice?.value);
