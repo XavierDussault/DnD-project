@@ -5,7 +5,7 @@ import { Specie, SpecieCore } from "~dtos/constants/species/species";
 
 interface Props {
   readonly specie: Specie;
-  readonly setSelectedSpecie: (val: SpecieCore) => void;
+  readonly setSelectedSpecie: (val: SpecieCore | Specie) => void;
 }
 
 export default function SpeciesOptions({ specie, setSelectedSpecie }: Props) {
@@ -26,7 +26,7 @@ export default function SpeciesOptions({ specie, setSelectedSpecie }: Props) {
       />
       {specie.subSpecies.length > 0 && isSublistOpen && (
         <SpeciesButtons
-          setSelectedSpecie={() => setSelectedSpecie(specie)}
+          setSelectedSpecie={setSelectedSpecie}
           speciesList={specie.subSpecies}
         />
       )}

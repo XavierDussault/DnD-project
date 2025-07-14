@@ -2,13 +2,13 @@ import { Source } from "~dtos/enums/source";
 import SpeciesList from "./SpeciesList";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
 import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
 import Loading from "@/components/Loading";
-import { SpecieCore, SPECIES } from "~dtos/constants/species/species";
+import { Specie, SpecieCore, SPECIES } from "~dtos/constants/species/species";
 import { CharacterSpecieProvider } from "./partials/context/CharacterSpecieContext";
 import SpecieDetailModal from "./partials/SpecieModal/SpecieDetailModal";
 import SpeciesNameText from "@/locales/interfaces/CharacterBuilder/Species/SpeciesNameText";
+import SpecieModalText from "@/locales/interfaces/CharacterBuilder/Species/SpecieModalText";
 
 interface Props {
   readonly characterId?: string;
@@ -18,14 +18,16 @@ function SpeciesSelection({ characterId = "" }: Props) {
   const { t, i18n } = useTranslation("characterBuilder", {
     keyPrefix: "species",
   });
-  const MODAL_TEXT: ClassModalText = t("classModal", { returnObjects: true });
-  const SPECIES_NAMES: SpeciesNameText = t("classNames", {
+  const MODAL_TEXT: SpecieModalText = t("specieModal", {
+    returnObjects: true,
+  });
+  const SPECIES_NAMES: SpeciesNameText = t("species", {
     returnObjects: true,
   });
 
   const { character, addClass, isPending } = useCharacter(characterId);
 
-  const [selectedSpecie, setSelectedSpecie] = useState<SpecieCore>();
+  const [selectedSpecie, setSelectedSpecie] = useState<SpecieCore | Specie>();
   const [showChooseSpecieModal, setShowChooseSpecieModal] = useState(false);
 
   const actualSpecies = SPECIES.filter((specie) => specie.edition === 2024);

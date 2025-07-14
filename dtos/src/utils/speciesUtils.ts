@@ -169,9 +169,18 @@ export function findReferenceSpecie(specieName: SpeciesName, edition = 2014) {
 
 export function findParentSpecie(specieName: SpeciesName, edition = 2014) {
   return SPECIES.find((specie) =>
-    specie.subSpecies.some(
-      (subSpecie) =>
-        subSpecie.name === specieName && subSpecie.edition === edition,
-    ),
+    specie.subSpecies.length > 0
+      ? specie.subSpecies.some(
+          (subSpecie) =>
+            subSpecie.name === specieName && subSpecie.edition === edition,
+        )
+      : specie.name === specieName && specie.edition === edition,
   );
+}
+
+export function findGlobalSpecie(specieName: SpeciesName, edition = 2014) {
+  return {
+    referenceSpecies: findReferenceSpecie(specieName, edition),
+    parentSpecies: findParentSpecie(specieName, edition),
+  };
 }

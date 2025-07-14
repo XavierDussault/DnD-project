@@ -1,13 +1,13 @@
-import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
 import { OptionGroup } from "~dtos/constants/classes/character-class";
 import TogglableLayout, {
   TogglableLayoutProps,
 } from "../../../TogglableLayout";
 import { SpeciesFeature } from "~dtos/constants/species/species";
+import SpecieModalText from "@/locales/interfaces/CharacterBuilder/Species/SpecieModalText";
 
 interface Props extends TogglableLayoutProps {
   readonly feature: SpeciesFeature;
-  readonly text: ClassModalText["features"];
+  readonly text: SpecieModalText["features"];
   readonly optionsGroup?: OptionGroup[];
 }
 
@@ -42,7 +42,6 @@ function SpecieFeatureHeader({
                   {choicesAmount} {text.choices}
                 </span>
               )}
-              <span>{text.level}</span>
             </div>
           </div>
         </div>

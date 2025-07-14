@@ -7,7 +7,7 @@ import SpeciesOptions from "./SpeciesOptions";
 interface Props {
   readonly speciesList: Specie[];
   readonly title: string;
-  readonly setSelectedSpecie: (val: SpecieCore) => void;
+  readonly setSelectedSpecie: (val: SpecieCore | Specie) => void;
 }
 
 function SpeciesList({ speciesList, title, setSelectedSpecie }: Props) {

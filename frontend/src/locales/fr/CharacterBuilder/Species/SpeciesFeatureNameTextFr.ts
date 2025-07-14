@@ -18,7 +18,7 @@ export const SpeciesFeatureNameTextFr: SpeciesFeatureNameText = {
   [SpeciesFeatureName.ELF_WEAPON_TRAINING]: "Entraînementaux armes elfiques",
   [SpeciesFeatureName.CANTRIP]: "Tour de magie",
   [SpeciesFeatureName.EXTRA_LANGUAGE]: "Langue supplémentaire",
-  [SpeciesFeatureName.FLEET_OF_FOOT]: "Piedléger",
+  [SpeciesFeatureName.FLEET_OF_FOOT]: "Pied léger",
   [SpeciesFeatureName.MASK_OF_THE_WILD]: "Cachette naturelle",
   [SpeciesFeatureName.SUPERIOR_DARKVISION]: "Vision dans le noir supérieure",
   [SpeciesFeatureName.SUNLIGHT_SENSITIVITY]:

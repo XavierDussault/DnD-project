@@ -1,11 +1,11 @@
-import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
 import { SpeciesFeature as Feature } from "~dtos/constants/species/species";
 import SpeciesFeature from "./SpeciesFeature";
+import SpecieModalText from "@/locales/interfaces/CharacterBuilder/Species/SpecieModalText";
 
 interface Props {
   readonly speciesFeature?: Feature[];
   readonly lang: string;
-  readonly featuresText: ClassModalText["features"];
+  readonly featuresText: SpecieModalText["features"];
 }
 
 function SpeciesFeaturesList({

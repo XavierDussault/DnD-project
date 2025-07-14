@@ -1,6 +1,6 @@
 import { useState } from "react";
 import Paragraph from "../Paragraph";
-import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
+import SpecieModalText from "@/locales/interfaces/CharacterBuilder/Species/SpecieModalText";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
 import { SpeciesFeature as Feature } from "~dtos/constants/species/species";
 import OptionSelect from "../OptionSelect";
@@ -14,7 +14,7 @@ interface Props {
   readonly feature: Feature;
   readonly characterSpecie?: SpeciesName;
   readonly lang: string;
-  readonly text: ClassModalText["features"];
+  readonly text: SpecieModalText["features"];
   readonly optionsGroup?: OptionGroup[];
 }
 

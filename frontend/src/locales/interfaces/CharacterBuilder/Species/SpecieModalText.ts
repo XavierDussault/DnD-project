@@ -3,7 +3,7 @@ import SpeciesFeatureNameText from "./SpeciesFeatureNameText";
 
 export default interface SpecieModalText {
   title: string;
-  traits: string;
+  description: { traits: (name: string) => string };
   features: {
     feats: SpeciesFeatureNameText;
     choices: string;
