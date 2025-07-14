@@ -2,7 +2,7 @@ export enum SpeciesFeatureName {
   DARKVISION = "Darkvision",
   DWARVEN_RESILIENCE = "Dwarven Resilience",
   DWARVEN_COMBAT_TRAINING = "Dwarven Combat Training",
-  TOOL_PROFICIENCY = "Too Proficiency",
+  TOOL_PROFICIENCY = "Tool Proficiency",
   STONECUNNING = "Stonecunning",
   ABILITY_SCORE_INCREASE = "Ability Score Increase",
   DWARVEN_TOUGHNESS = "Dwarven Thoughness",
