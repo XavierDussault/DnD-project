@@ -6,7 +6,7 @@ import SpecieModalText from "@/locales/interfaces/CharacterBuilder/Species/Speci
 
 function SpecieFeatureTabBody() {
   const { t, i18n } = useTranslation("characterBuilder", {
-    keyPrefix: "className",
+    keyPrefix: "species",
   });
 
   const SPECIE_MODAL_FEATURES_TEXT: SpecieModalText["features"] = t(
@@ -27,7 +27,7 @@ function SpecieFeatureTabBody() {
     character && (
       <div>
         <SpeciesFeaturesList
-          speciesFeature={speciesFeature}
+          speciesFeatures={speciesFeature}
           lang={i18n.language}
           featuresText={SPECIE_MODAL_FEATURES_TEXT}
         />

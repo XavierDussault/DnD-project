@@ -7,7 +7,6 @@ export function mergeSpeciesFeatures(
   subSpecieName?: SpeciesName,
 ): SpeciesFeature[] {
   const subSpecie = specie?.subSpecies.find((ss) => ss.name === subSpecieName);
-  console.log(specie, subSpecie);
 
   return specie
     ? specie.features.concat(subSpecie ? subSpecie.features : [])

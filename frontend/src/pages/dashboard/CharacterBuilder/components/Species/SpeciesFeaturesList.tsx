@@ -3,17 +3,17 @@ import SpeciesFeature from "./SpeciesFeature";
 import SpecieModalText from "@/locales/interfaces/CharacterBuilder/Species/SpecieModalText";
 
 interface Props {
-  readonly speciesFeature?: Feature[];
+  readonly speciesFeatures?: Feature[];
   readonly lang: string;
   readonly featuresText: SpecieModalText["features"];
 }
 
 function SpeciesFeaturesList({
-  speciesFeature = [],
+  speciesFeatures = [],
   lang,
   featuresText,
 }: Props) {
-  return speciesFeature.map((feat) => (
+  return speciesFeatures.map((feat) => (
     <SpeciesFeature
       key={feat.name}
       feature={feat}

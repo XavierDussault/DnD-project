@@ -4,11 +4,11 @@ import SpeciesFeaturesList from "../../SpeciesFeaturesList";
 import { Specie, SpecieCore } from "~dtos/constants/species/species";
 import SpeciesNameText from "@/locales/interfaces/CharacterBuilder/Species/SpeciesNameText";
 import SpecieModalText from "@/locales/interfaces/CharacterBuilder/Species/SpecieModalText";
-import { findGlobalSpecie } from "~dtos/utils/speciesUtils";
 import {
   mergeSpeciesDescriptions,
   mergeSpeciesFeatures,
 } from "../../utils/speciesUtils";
+import { SpeciesName } from "~dtos/enums/species/species-name";
 
 interface Props {
   readonly characterSpecie?: SpecieCore | Specie;
@@ -32,9 +32,8 @@ function SpecieDetailModal({
   lang,
 }: Props) {
   const { parentSpecies } = characterSpecie
-    ? findGlobalSpecie(characterSpecie?.name, characterSpecie?.edition)
+    ? findGlobalSpecies(characterSpecie?.name, characterSpecie?.edition)
     : { parentSpecies: undefined };
-  console.log({ characterSpecie, parentSpecies });
 
   const speciesFeature = mergeSpeciesFeatures(
     parentSpecies,
@@ -58,7 +57,7 @@ function SpecieDetailModal({
     >
       <div>
         <SpecieModalDescription
-          text={text.description}
+          traitsFn={text.traits}
           species={species}
           speciesFeatureNames={text.features.feats}
           speciesDescriptions={speciesDescription}
@@ -66,7 +65,7 @@ function SpecieDetailModal({
           characterSpecie={characterSpecie}
         />
         <SpeciesFeaturesList
-          speciesFeature={speciesFeature}
+          speciesFeatures={speciesFeature}
           lang={lang}
           featuresText={text.features}
         />
@@ -76,3 +75,9 @@ function SpecieDetailModal({
 }
 
 export default SpecieDetailModal;
+function findGlobalSpecies(
+  name: SpeciesName,
+  edition: number,
+): { parentSpecies: any } {
+  throw new Error("Function not implemented.");
+}

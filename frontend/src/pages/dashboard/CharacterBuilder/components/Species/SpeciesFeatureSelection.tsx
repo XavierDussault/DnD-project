@@ -1,34 +1,45 @@
 import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
 import { useTranslation } from "react-i18next";
-import { useState } from "react";
-import BuilderClassNameText from "@/locales/interfaces/CharacterBuilder/ClassName/BuilderClassNameText";
-import { ClassName } from "~dtos/enums/class-name";
-import ConfirmDeleteModal from "@/components/Modal/ConfirmDeleteModal";
-import ConfirmDeleteModalText from "@/locales/interfaces/Modals/ConfirmDeleteModalText";
 import Loading from "@/components/Loading";
 import { CharacterSpecieProvider } from "./partials/context/CharacterSpecieContext";
 import SpeciesFeatureSelectionTabGroup from "./SpeciesFeatureSelectionTabGroup";
+import BuilderSpeciesText from "@/locales/interfaces/CharacterBuilder/Species/BuilderSpeciesText";
+import {
+  mergeSpeciesDescriptions,
+  mergeSpeciesFeatures,
+} from "./utils/speciesUtils";
+import { findGlobalSpecies } from "~dtos/utils/speciesUtils";
+import Paragraph from "../Paragraph";
+import { SpeciesName } from "~dtos/enums/species/species-name";
 
 interface Props {
   readonly characterId?: string;
 }
 
 function SpeciesFeatureSelection({ characterId = "" }: Props) {
-  const { character, removeClass, isPending } = useCharacter(characterId);
-  const { t } = useTranslation("characterBuilder", {
-    keyPrefix: "className",
-  });
+  const { character, isPending } = useCharacter(characterId);
+  const { t, i18n } = useTranslation("characterBuilder");
 
-  const DELETE_MODAL_TEXT: ConfirmDeleteModalText = t("removeClassModal", {
+  const TEXT: BuilderSpeciesText = t("species", {
     returnObjects: true,
   });
 
-  const tabsText: BuilderClassNameText["tabs"] = t("tabs", {
-    returnObjects: true,
-  });
+  const characterSpecie = character?.species;
 
-  const [showRemoveClassModal, setShowRemoveClassModal] = useState(false);
-  const [selectedClassName, setSelectedClassName] = useState<ClassName>();
+  const { referenceSpecies, parentSpecies } = characterSpecie
+    ? findGlobalSpecies(characterSpecie?.name, characterSpecie?.edition)
+    : { parentSpecies: undefined };
+
+  const speciesFeatures = mergeSpeciesFeatures(
+    parentSpecies,
+    characterSpecie?.name,
+  );
+
+  const speciesDescriptions = mergeSpeciesDescriptions(
+    i18n.language,
+    parentSpecies,
+    characterSpecie?.name,
+  );
 
   if (isPending) {
     return <Loading />;
@@ -38,37 +49,58 @@ function SpeciesFeatureSelection({ characterId = "" }: Props) {
     <>
       <div className="mb-5 border-b border-b-black pb-5 md:flex md:items-center">
         <div className="md:flex-1 md:pr-[30px]">
-          <div className="mb-5 flex  items-center border-b border-b-[#f1f1f1] pb-5 md:mb-0 md:flex-col md:items-start md:border-b-0 md:pb-0">
-            <div className="flex-1 text-[15px] leading-6">
-              <div className="font-roboto-condensed text-xl font-bold">
-                {t("characterLevel")}: {character?.level}
+          <div className="mb-5 flex items-center border-b border-b-[#f1f1f1] pb-5 md:mb-0 md:flex-col md:items-start md:border-b-0 md:pb-0">
+            <div>
+              <div className="float-right mb-2.5 ml-2.5 box-border">
+                <div className="box-border">
+                  <img
+                    className="rounded-[3px] size-[100px]"
+                    src={referenceSpecies?.image}
+                    alt=""
+                  />
+                </div>
+                <div className="text-[#1c9aef] cursor-pointer mt-2.5 text-center">
+                  Change Species
+                </div>
+              </div>
+              <div className="mt-0  text-left text-2xl leading-[1.2] mb-4 ">
+                {characterSpecie?.name}
+              </div>
+              <div className="text-base leading-[1.5]">
+                {speciesDescriptions.map(
+                  (description) =>
+                    description?.paragraphs.map((paragraph) => (
+                      <Paragraph
+                        key={`species-desc-${speciesDescriptions.indexOf(
+                          description,
+                        )}-${description.paragraphs.indexOf(paragraph)}`}
+                        paragraph={paragraph}
+                      />
+                    )),
+                )}
+              </div>
+              <div className="mt-4 text-sm leading-[1.5]">
+                <p className="text-sm font-bold">
+                  {`${TEXT.specieModal.traits(
+                    TEXT.species[characterSpecie?.name ?? SpeciesName.HUMAN],
+                  )}: `}
+                  <span className="font-normal">
+                    {speciesFeatures
+                      .map((feat) => TEXT.features[feat.name])
+                      .join(", ")}
+                  </span>
+                </p>
               </div>
             </div>
           </div>
-        </div>
-        <div className="md:max-w-[60%]">
-          <div className="flex md:m-0 md:items-center md:rounded-[3px] md:border md:border-[#e1e1e1] md:bg-white md:p-2.5 "></div>
         </div>
       </div>
 
       <div className="border-b border-b-[#f1f1f1] my-5 pb-1 relative">
         <CharacterSpecieProvider character={character}>
-          <SpeciesFeatureSelectionTabGroup tabsText={tabsText} />
+          <SpeciesFeatureSelectionTabGroup tabsText={TEXT.tabs} />
         </CharacterSpecieProvider>
       </div>
-
-      <ConfirmDeleteModal
-        text={DELETE_MODAL_TEXT}
-        showDeleteModal={showRemoveClassModal}
-        setConfirmDelete={() => {
-          if (selectedClassName) {
-            removeClass({ className: selectedClassName });
-            setSelectedClassName(undefined);
-            setShowRemoveClassModal(false);
-          }
-        }}
-        setShowDeleteModal={setShowRemoveClassModal}
-      />
     </>
   );
 }

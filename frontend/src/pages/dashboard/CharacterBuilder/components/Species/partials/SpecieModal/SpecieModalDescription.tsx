@@ -1,6 +1,5 @@
 import { SpecieCore, SpeciesFeature } from "~dtos/constants/species/species";
 import SpeciesNameText from "@/locales/interfaces/CharacterBuilder/Species/SpeciesNameText";
-import SpecieModalText from "@/locales/interfaces/CharacterBuilder/Species/SpecieModalText";
 import Paragraph from "../../../Paragraph";
 import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
 import { SpeciesName } from "~dtos/enums/species/species-name";
@@ -8,7 +7,7 @@ import SpeciesFeatureNameText from "@/locales/interfaces/CharacterBuilder/Specie
 
 interface Props {
   readonly characterSpecie?: SpecieCore;
-  readonly text: SpecieModalText["description"];
+  readonly traitsFn: (name: string) => string;
   readonly species: SpeciesNameText;
   readonly speciesDescriptions: ExplanationSectionText[];
   readonly speciesFeatures: SpeciesFeature[];
@@ -17,7 +16,7 @@ interface Props {
 
 function SpecieModalDescription({
   characterSpecie = undefined,
-  text,
+  traitsFn,
   species,
   speciesDescriptions,
   speciesFeatures,
@@ -55,7 +54,7 @@ function SpecieModalDescription({
       </div>
       <div>
         <p className="text-sm font-bold">
-          {`${text.traits(tanslatedSpecieName)}: `}
+          {`${traitsFn(tanslatedSpecieName)}: `}
           <span className="font-normal">
             {speciesFeatures
               .map((feat) => speciesFeatureNames[feat.name])

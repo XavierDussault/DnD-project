@@ -1,10 +1,10 @@
 import Tab from "@/components/Base/Headless/Tab";
-import BuilderClassNameText from "@/locales/interfaces/CharacterBuilder/ClassName/BuilderClassNameText";
 import { useState } from "react";
 import SpecieFeatureTabBody from "./partials/SpecieFeature/SpecieFeatureTabBody";
+import BuilderSpeciesText from "@/locales/interfaces/CharacterBuilder/Species/BuilderSpeciesText";
 
 interface Props {
-  readonly tabsText: BuilderClassNameText["tabs"];
+  readonly tabsText: BuilderSpeciesText["tabs"];
 }
 
 export default function FeatureSelectionTabGroup({ tabsText }: Props) {
@@ -29,7 +29,7 @@ export default function FeatureSelectionTabGroup({ tabsText }: Props) {
                       })
                     }
                   >
-                    {tabsText.classFeatures}
+                    {tabsText.speciesTraits}
                   </Tab.Button>
                 </Tab>
               </Tab.List>

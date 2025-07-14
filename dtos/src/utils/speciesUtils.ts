@@ -178,7 +178,7 @@ export function findParentSpecie(specieName: SpeciesName, edition = 2014) {
   );
 }
 
-export function findGlobalSpecie(specieName: SpeciesName, edition = 2014) {
+export function findGlobalSpecies(specieName: SpeciesName, edition = 2014) {
   return {
     referenceSpecies: findReferenceSpecie(specieName, edition),
     parentSpecies: findParentSpecie(specieName, edition),

@@ -25,7 +25,7 @@ function SpeciesSelection({ characterId = "" }: Props) {
     returnObjects: true,
   });
 
-  const { character, addClass, isPending } = useCharacter(characterId);
+  const { character, changeSpecies, isPending } = useCharacter(characterId);
 
   const [selectedSpecie, setSelectedSpecie] = useState<SpecieCore | Specie>();
   const [showChooseSpecieModal, setShowChooseSpecieModal] = useState(false);
@@ -43,8 +43,8 @@ function SpeciesSelection({ characterId = "" }: Props) {
   // TODO change call for addSpecies
   function onChooseSpecie() {
     if (selectedSpecie) {
-      addClass({
-        className: selectedSpecie?.name,
+      changeSpecies({
+        speciesName: selectedSpecie?.name,
         edition: selectedSpecie.edition,
       });
     }
