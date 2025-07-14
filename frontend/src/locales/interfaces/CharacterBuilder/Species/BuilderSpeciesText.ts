@@ -10,10 +10,12 @@ import SpeciesFeatureNameText from "./SpeciesFeatureNameText";
 export default interface BuilderSpeciesText {
   chooseTitle: string;
   changeTitle: string;
+  changeSpecies: string;
   coreRules: string;
   legacy: string;
   otherSource: string;
   expendedRules: string;
+  tabs: { speciesTraits: string; originManager: string };
   specieModal: SpecieModalText;
   species: SpeciesNameText;
   features: SpeciesFeatureNameText;

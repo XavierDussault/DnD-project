@@ -10,10 +10,15 @@ import { DragonColorTextFr } from "./DragonColorTextFr";
 export const BuilderSpeciesTextFr: BuilderSpeciesText = {
   chooseTitle: "Choisir l'origine: Espèce",
   changeTitle: "Changer l'origine: Espèce",
+  changeSpecies: "Changer d'espèce",
   coreRules: "Règles de base",
   legacy: "Ancienne règles (inclus les règles de 2014)",
   otherSource: "Autre source",
   expendedRules: "Règles étendues",
+  tabs: {
+    speciesTraits: "Traits d'espèce",
+    originManager: "Gestionnaire d'origine",
+  },
   specieModal: SpecieModalTextFr,
   species: SpeciesNameTextFr,
   features: SpeciesFeatureNameTextFr,

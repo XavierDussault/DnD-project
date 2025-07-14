@@ -10,10 +10,12 @@ import { SpecieModalTextEn } from "./SpecieModalTextEn";
 export const BuilderSpeciesTextEn: BuilderSpeciesText = {
   chooseTitle: "Choose Origin: Species",
   changeTitle: "Change Origin: Species",
+  changeSpecies: "Change Species",
   coreRules: "Core Rules",
   legacy: "Legacy (includes 2014 rules)",
   otherSource: "Other Source",
   expendedRules: "Expended Rules",
+  tabs: { speciesTraits: "Species Traits", originManager: "Origin Manager" },
   specieModal: SpecieModalTextEn,
   species: SpeciesNameTextEn,
   features: SpeciesFeatureNameTextEn,

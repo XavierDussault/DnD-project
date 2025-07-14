@@ -5,7 +5,7 @@ import { ActionTextFr } from "../../ActionTextFr";
 
 export const SpecieModalTextFr: SpecieModalText = {
   title: "Confirmer l'espèce",
-  description: { traits: (name) => `Traits ${name}` },
+  traits: (name) => `Traits ${name}`,
   features: {
     feats: SpeciesFeatureNameTextFr,
     choices: "Choix",
