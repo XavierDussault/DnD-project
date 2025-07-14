@@ -9,8 +9,10 @@ import {
   mergeSpeciesFeatures,
 } from "../../utils/speciesUtils";
 import { findGlobalSpecies } from "~dtos/utils/speciesUtils";
+import { Character } from "~dtos/dto/character-dto";
 
 interface Props {
+  readonly character?: Character;
   readonly characterSpecie?: SpecieCore | Specie;
   readonly showChooseSpecieModal: boolean;
   readonly setShowChooseSpecieModal: (val: boolean) => void;
@@ -22,6 +24,7 @@ interface Props {
 }
 
 function SpecieDetailModal({
+  character = undefined,
   characterSpecie = undefined,
   showChooseSpecieModal,
   setShowChooseSpecieModal,
@@ -65,6 +68,7 @@ function SpecieDetailModal({
           characterSpecie={characterSpecie}
         />
         <SpeciesFeaturesList
+          character={character}
           speciesFeatures={speciesFeature}
           lang={lang}
           featuresText={text.features}

@@ -87,6 +87,7 @@ function SpeciesSelection() {
       )}
       <CharacterSpecieProvider>
         <SpecieDetailModal
+          character={character}
           characterSpecie={selectedSpecie}
           setShowChooseSpecieModal={setShowChooseSpecieModal}
           text={MODAL_TEXT}

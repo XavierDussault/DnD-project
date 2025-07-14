@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
 import { Feature } from "~dtos/constants/classes/character-class";
-import { recalculateOptions } from "../../utils/classOptionsUtils";
+import { recalculateClassOptions } from "../../utils/classOptionsUtils";
 import BuilderClassNameText from "@/locales/interfaces/CharacterBuilder/ClassName/BuilderClassNameText";
 import CharacterClassText from "@/locales/interfaces/Character/CharacterClassText";
 import {
@@ -85,7 +85,7 @@ function ClassFeatureTabBody() {
           />
         )}
         {unlockedFeatures?.map((feature: Feature) => {
-          const recalculatedOptions = recalculateOptions(
+          const recalculatedOptions = recalculateClassOptions(
             character,
             classLevel,
             feature.name,

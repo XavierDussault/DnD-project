@@ -29,7 +29,7 @@ export enum SpeciesFeatureName {
   FEAT = "Feat",
   DRACONIC_ANCESTRY = "Draconic Ancestry",
   BREATH_WEAPON = "Breath Weapon",
-  DAMAGE_RESISTANCE = "DamageResistance",
+  DAMAGE_RESISTANCE = "Damage Resistance",
   GNOME_CUNNING = "Gnome Cunning",
   NATURAL_ILLUSIONIST = "Natural Illusionist",
   SPEAK_WITH_SMALL_BEASTS = "Speak with Small Beasts",

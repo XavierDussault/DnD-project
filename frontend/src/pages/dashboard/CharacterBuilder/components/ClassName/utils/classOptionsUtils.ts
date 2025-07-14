@@ -23,7 +23,10 @@ import {
   filterPreciseLevelsSpells,
   equalsSpell,
 } from "~dtos/utils/spellsUtils";
-import { translateOptionText } from "../../../builder.utils";
+import {
+  getSelectedChoices,
+  translateOptionText,
+} from "../../../builder.utils";
 import { findReferenceClass } from "~dtos/constants/utils/classes-utils";
 import { Ability } from "~dtos/enums/ability";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
@@ -31,18 +34,6 @@ import { ELEMENT_DISCIPLINES } from "~dtos/enums/four-elements-disciplines/four-
 import { BACKGROUNDS } from "~dtos/constants/background/background";
 import { BackgroundName } from "~dtos/enums/background/background-name";
 import { mapSourceToSourceCategory } from "../../Background/utils/backgroundUtils";
-
-function getSelectedChoices(selectedOptions?: Choices) {
-  return new Set(
-    selectedOptions
-      ? [
-          ...selectedOptions.classSelection,
-          ...selectedOptions.background,
-          ...selectedOptions.species,
-        ].map((selectedOption) => selectedOption.value)
-      : [],
-  );
-}
 
 export function getAvailableOptions(
   optionGroup: OptionGroup,
@@ -365,7 +356,7 @@ function recalculateElementDisciplineOptions(character: Character) {
   return [];
 }
 
-export function recalculateOptions(
+export function recalculateClassOptions(
   character: Character,
   classLevel: ClassLevel,
   featureName: ClassFeatureName | SubClassFeatureName,

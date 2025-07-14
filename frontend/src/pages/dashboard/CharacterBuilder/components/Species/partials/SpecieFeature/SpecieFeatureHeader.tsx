@@ -38,7 +38,7 @@ function SpecieFeatureHeader({
             </div>
             <div className="mt-[3px] flex flex-wrap overflow-hidden text-ellipsis font-roboto text-[11px] leading-none text-[#12181ca3]">
               {choicesAmount > 0 && (
-                <span className="after:px-[5px] after:py-0 after:content-['•'] ">
+                <span>
                   {choicesAmount} {text.choices}
                 </span>
               )}

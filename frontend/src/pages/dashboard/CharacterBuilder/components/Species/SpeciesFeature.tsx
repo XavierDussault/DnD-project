@@ -38,14 +38,12 @@ function SpeciesFeature({
   const descriptions =
     lang === "en" ? feature.descriptionEn : feature.descriptionFr;
 
-  // TODO verify if it works with all options
   const isMissingValue = optionsGroup.some((optionGroup, index) => {
-    const upgradeLevel = optionGroup.updgrades.level ?? 0;
     return Array(optionGroup.updgrades.times)
       .fill(null)
       .some((_, i) => {
-        const id = `${optionGroup.type}.${characterSpecie}.${feature.name}.lv${upgradeLevel}.${index}.${i}`;
-        const selectedChoice = character?.choices.classSelection.find(
+        const id = `${optionGroup?.type}.${characterSpecie}.${feature.name}.${index}.${i}`;
+        const selectedChoice = character?.choices.species.find(
           (choice) => choice.id === id,
         );
         return !selectedChoice?.value;

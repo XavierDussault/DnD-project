@@ -626,14 +626,14 @@ export const FEAT: SpeciesFeature = {
   descriptionEn: {
     paragraphs: [
       {
-        content: ["You gain proficiency in one skill of your choice."],
+        content: ["You gain one Feat of your choice."],
       },
     ],
   },
   descriptionFr: {
     paragraphs: [
       {
-        content: ["Vous maîtrisez une habileté de votre choix."],
+        content: ["Vous obtenez un don de votre choix."],
       },
     ],
   },

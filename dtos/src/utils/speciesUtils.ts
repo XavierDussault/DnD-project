@@ -104,11 +104,10 @@ export function createAbilityScoreIncreaseFeature(
                 inc.abilities.length === 6
                   ? "toutes les abilités"
                   : inc.abilities
-                      ?.map(
-                        (ability) =>
-                          `<strong>${ability
-                            .substring(0, 3)
-                            .toUpperCase()}</strong>`,
+                      ?.map((ability) =>
+                        `<strong>${ability
+                          .substring(0, 3)
+                          .toUpperCase()}</strong>`.replace("STR", "FOR"),
                       )
                       .join(", ") ?? "chaque abilité";
               return `Augmente le score de ${abilityList} de ${inc.score}.`;

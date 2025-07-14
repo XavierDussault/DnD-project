@@ -60,7 +60,7 @@ function SpeciesFeatureSelection() {
           <div className="mb-5 flex items-center border-b border-b-[#f1f1f1] pb-5 md:mb-0 md:flex-col md:items-start md:border-b-0 md:pb-0">
             <div>
               <div className="float-right mb-2.5 ml-2.5 box-border">
-                <div className="box-border">
+                <div className="flex justify-center">
                   <img
                     className="rounded-[3px] size-[100px]"
                     src={referenceSpecies?.image}
@@ -76,7 +76,7 @@ function SpeciesFeatureSelection() {
                 </div>
               </div>
               <div className="mt-0  text-left text-2xl leading-[1.2] mb-4 ">
-                {characterSpecie?.name}
+                {TEXT.species[characterSpecie?.name ?? SpeciesName.HUMAN]}
               </div>
               <div className="text-base leading-[1.5]">
                 {speciesDescriptions.map(

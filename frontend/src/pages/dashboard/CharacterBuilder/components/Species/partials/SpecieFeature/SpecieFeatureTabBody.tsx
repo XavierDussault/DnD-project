@@ -27,9 +27,11 @@ function SpecieFeatureTabBody() {
     character && (
       <div>
         <SpeciesFeaturesList
+          character={character}
           speciesFeatures={speciesFeature}
           lang={i18n.language}
           featuresText={SPECIE_MODAL_FEATURES_TEXT}
+          canChoose
         />
       </div>
     )

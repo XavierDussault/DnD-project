@@ -9,8 +9,26 @@ export function mergeSpeciesFeatures(
   const subSpecie = specie?.subSpecies.find((ss) => ss.name === subSpecieName);
 
   return specie
-    ? specie.features.concat(subSpecie ? subSpecie.features : [])
+    ? mergeFeaturesOptions(specie.features).concat(
+        subSpecie ? mergeFeaturesOptions(subSpecie.features) : [],
+      )
     : [];
+}
+
+function mergeFeaturesOptions(features: SpeciesFeature[]): SpeciesFeature[] {
+  return features.map((feat) => ({
+    ...feat,
+    options: [
+      feat.options ?? [],
+      feat.abilityIncrease?.flatMap((inc) => inc.options ?? []) ?? [],
+      feat.armor?.options ?? [],
+      feat.language?.options ?? [],
+      feat.skill?.options ?? [],
+      feat.spells && "options" in feat.spells ? feat.spells : [],
+      feat.tool?.options ?? [],
+      feat.weapon?.options ?? [],
+    ].flat(),
+  }));
 }
 
 export function mergeSpeciesDescriptions(
