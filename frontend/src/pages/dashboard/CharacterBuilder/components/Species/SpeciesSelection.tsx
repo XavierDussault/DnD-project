@@ -16,14 +16,14 @@ interface Props {
 
 function SpeciesSelection({ characterId = "" }: Props) {
   const { t, i18n } = useTranslation("characterBuilder", {
-    keyPrefix: "className",
+    keyPrefix: "species",
   });
   const MODAL_TEXT: ClassModalText = t("classModal", { returnObjects: true });
   const SPECIES_NAMES: SpeciesNameText = t("classNames", {
     returnObjects: true,
   });
 
-  const { addClass, isPending } = useCharacter(characterId);
+  const { character, addClass, isPending } = useCharacter(characterId);
 
   const [selectedSpecie, setSelectedSpecie] = useState<SpecieCore>();
   const [showChooseSpecieModal, setShowChooseSpecieModal] = useState(false);
@@ -38,7 +38,7 @@ function SpeciesSelection({ characterId = "" }: Props) {
     setShowChooseSpecieModal(selectedSpecie !== undefined);
   }, [selectedSpecie]);
 
-  // TODO change call for addSpecie
+  // TODO change call for addSpecies
   function onChooseSpecie() {
     if (selectedSpecie) {
       addClass({
@@ -54,7 +54,9 @@ function SpeciesSelection({ characterId = "" }: Props) {
 
   return (
     <>
-      <h2 className="text-2xl font-normal m-0">{t("title")}</h2>
+      <h2 className="text-2xl font-normal m-0">
+        {t(character?.species ? "changeTitle" : "chooseTitle")}
+      </h2>
       {actualSpecies.length > 0 && (
         <SpeciesList
           speciesList={actualSpecies}

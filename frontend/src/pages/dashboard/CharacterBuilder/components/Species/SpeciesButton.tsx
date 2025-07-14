@@ -7,11 +7,19 @@ interface Props {
   readonly specie: SpecieCore;
   readonly onClick: () => void;
   readonly isParent?: boolean;
+  readonly isParentOpen?: boolean;
+  readonly subSpeciesCount?: number;
 }
 
-function SpeciesButton({ specie, onClick, isParent = false }: Props) {
+function SpeciesButton({
+  specie,
+  onClick,
+  isParent = false,
+  isParentOpen = false,
+  subSpeciesCount = 0,
+}: Props) {
   const { t } = useTranslation("characterBuilder", {
-    keyPrefix: "className.classNames",
+    keyPrefix: "species.species",
   });
 
   return (
@@ -28,8 +36,11 @@ function SpeciesButton({ specie, onClick, isParent = false }: Props) {
       />
       <div>
         <header className="flex items-center">
-          <h3 className="text-lg font-bold uppercase">
+          <h3 className="text-lg font-bold uppercase text-left">
             {t(specie?.name ?? SpeciesName.HUMAN)}
+            {subSpeciesCount > 1 && (
+              <span className="text-[#75838b] font-normal ml-1">{`(${subSpeciesCount})`}</span>
+            )}
           </h3>
         </header>
         <div className="m-0 text-xs leading-none">
@@ -42,8 +53,10 @@ function SpeciesButton({ specie, onClick, isParent = false }: Props) {
         icon="ChevronRight"
         strokeWidth={2}
         size={32}
-        className={`ml-auto ${
-          isParent ? "text-[#4b8ed7]" : "rotate-90 text-[#a2acb2]"
+        className={`ml-auto transition-all duration-200 ${
+          isParent
+            ? `text-[#a2acb2] ${isParentOpen ? "-rotate-90" : "rotate-90"}`
+            : "text-[#4b8ed7]"
         }`}
       />
     </button>

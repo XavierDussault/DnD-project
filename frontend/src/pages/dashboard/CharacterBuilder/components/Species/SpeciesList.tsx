@@ -1,9 +1,8 @@
-import SpeciesButton from "./SpeciesButton";
 import { useState } from "react";
 import Lucide from "@/components/Base/Lucide";
 import { Specie, SpecieCore } from "~dtos/constants/species/species";
-import SpeciesButtons from "./SpeciesButtons";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
+import SpeciesOptions from "./SpeciesOptions";
 
 interface Props {
   readonly speciesList: Specie[];
@@ -41,25 +40,13 @@ function SpeciesList({ speciesList, title, setSelectedSpecie }: Props) {
 
       {isOpen && (
         <div className="relative px-4 pb-4 transition-[height] duration-300">
-          <div className="flex flex-col gap-1">
-            {speciesList.map((specie) => {
-              return (
-                <div>
-                  <SpeciesButton
-                    key={`${specie.name} ${specie.edition}`}
-                    specie={specie}
-                    onClick={() => setSelectedSpecie(specie)}
-                    isParent={specie.subSpecies.length > 0}
-                  />
-                  {specie.subSpecies.length > 0 && (
-                    <SpeciesButtons
-                      setSelectedSpecie={() => setSelectedSpecie(specie)}
-                      speciesList={specie.subSpecies}
-                    />
-                  )}
-                </div>
-              );
-            })}
+          <div className="flex flex-col gap-2">
+            {speciesList.map((specie) => (
+              <SpeciesOptions
+                specie={specie}
+                setSelectedSpecie={setSelectedSpecie}
+              />
+            ))}
           </div>
         </div>
       )}

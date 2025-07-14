@@ -8,7 +8,7 @@ interface Props {
 
 function SpeciesButtons({ speciesList, setSelectedSpecie }: Props) {
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex flex-col gap-2 mb-3 ml-5">
       {speciesList.map((specie) => {
         return (
           <SpeciesButton

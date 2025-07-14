@@ -11,7 +11,7 @@ interface Props {
 export default function SpeciesOptions({ specie, setSelectedSpecie }: Props) {
   const [isSublistOpen, setIsSublistOpen] = useState(false);
   return (
-    <div>
+    <div className="flex flex-col gap-2">
       <SpeciesButton
         key={`${specie.name} ${specie.edition}`}
         specie={specie}
@@ -21,6 +21,8 @@ export default function SpeciesOptions({ specie, setSelectedSpecie }: Props) {
             : setSelectedSpecie(specie)
         }
         isParent={specie.subSpecies.length > 0}
+        isParentOpen={isSublistOpen}
+        subSpeciesCount={specie.subSpecies.length}
       />
       {specie.subSpecies.length > 0 && isSublistOpen && (
         <SpeciesButtons
