@@ -19,6 +19,7 @@ import { SKILLS } from '~dtos/constants/skills';
 import { ALL_LANGUAGES } from '~dtos/enums/languages/languages';
 import Spell, { ALL_SPELLS } from '~dtos/constants/spells/spell';
 import { BackgroundName } from '~dtos/enums/background/background-name';
+import { SpeciesName } from '~dtos/enums/species/species-name';
 
 @Injectable()
 export class MongoCharacterRepository implements CharacterRepository {
@@ -160,7 +161,15 @@ export class MongoCharacterRepository implements CharacterRepository {
         level: classLevel.level,
         edition: classLevel.edition,
       })),
-      species: undefined,
+      species: {
+        name: SpeciesName[
+          character.species.name
+            .replace('-', '_')
+            .replace(' ', '_')
+            .toUpperCase()
+        ],
+        edition: character.species.edition,
+      },
       preferences: {
         advancementType:
           AdvancementType[character.preferences.advancementType.toUpperCase()],

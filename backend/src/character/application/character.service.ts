@@ -22,6 +22,7 @@ import { Ability } from '~dtos/enums/ability';
 import { CharacterSpellService } from './character-spells.service';
 import { UpdateCharacteristicsRequest } from '../api/requests/update-characteristics-request';
 import { UpdateNotesRequest } from '../api/requests/update-notes-request';
+import { SpeciesName } from '~dtos/enums/species/species-name';
 @Injectable()
 export class CharacterService {
   private static readonly BASE_ABILITY_SCORE = 10;
@@ -236,6 +237,26 @@ export class CharacterService {
 
     character.notes = { ...character.notes, ...request };
 
+    return this.updateCharacter(character);
+  }
+
+  async changeSpecies(
+    characterId: string,
+    speciesName: SpeciesName,
+    edition: number,
+  ) {
+    const character = await this.characterRepository.findById(characterId);
+
+    /*     const { referenceClass } = this.getReferenceClass(
+      character,
+      speciesName,
+      edition,
+    ); */
+
+    character.species = { name: speciesName, edition };
+
+    /*     this.proficiencyService.addClassProficiencies(character, referenceClass);
+     */
     return this.updateCharacter(character);
   }
 

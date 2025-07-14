@@ -23,6 +23,7 @@ import { UpdateChoiceRequest } from './requests/update-choice-request';
 import { SpellRequest } from './requests/spell-request';
 import { UpdateCharacteristicsRequest } from './requests/update-characteristics-request';
 import { UpdateNotesRequest } from './requests/update-notes-request';
+import { ChangeSpeciesRequest } from './requests/change-species-request';
 
 @Controller('characters')
 export class CharacterController {
@@ -215,6 +216,20 @@ export class CharacterController {
     const character = await this.characterService.updateNotes(
       characterId,
       request,
+    );
+    return res.status(HttpStatus.OK).json(character);
+  }
+
+  @Patch(':characterId/species')
+  async updateSpecies(
+    @Param('characterId') characterId: string,
+    @Body() { speciesName, edition }: ChangeSpeciesRequest,
+    @Res() res: Response,
+  ) {
+    const character = await this.characterService.changeSpecies(
+      characterId,
+      speciesName,
+      edition,
     );
     return res.status(HttpStatus.OK).json(character);
   }
