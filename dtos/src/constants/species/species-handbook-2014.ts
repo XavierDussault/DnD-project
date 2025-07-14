@@ -533,7 +533,7 @@ const HUMAN: Specie = {
 const DRAGONORN: Specie = {
   name: SpeciesName.DRAGONORN,
   image:
-    "https://www.dndbeyond.com/avatars/316/819/636620994416798583.jpeg?width=1000&height=1000&fit=bounds&quality=95&auto=webp",
+    "https://www.dndbeyond.com/avatars/9/361/636327455772826858.jpeg?width=1000&height=1000&fit=bounds&quality=95&auto=webp",
   edition: 2014,
   source: Source.PLAYER_HANDBOOK,
   size: Size.MEDIUM,
@@ -751,7 +751,7 @@ const HALF_ELF: Specie = {
 const HALF_ORC: Specie = {
   name: SpeciesName.HALF_ORC,
   image:
-    "https://www.dndbeyond.com/avatars/316/819/636620994416798583.jpeg?width=1000&height=1000&fit=bounds&quality=95&auto=webp",
+    "https://www.dndbeyond.com/avatars/9/385/636327460616726799.jpeg?width=1000&height=1000&fit=bounds&quality=95&auto=webp",
   edition: 2014,
   source: Source.PLAYER_HANDBOOK,
   size: Size.MEDIUM,
