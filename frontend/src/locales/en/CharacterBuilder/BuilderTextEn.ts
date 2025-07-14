@@ -2,8 +2,8 @@ import BuilderText from "@/locales/interfaces/CharacterBuilder/BuilderText";
 import { BuilderHomeTextEn } from "./BuilderHomeTextEn";
 import { BuilderMenuTextEn } from "./BuilderMenuTextEn";
 import { BuilderClassNameTextEn } from "./ClassName/BuilderClassNameTextEn";
-import { BuilderBackgroundTextEn } from "./BuilderBackgroundTextEn";
-import { BuilderSpeciesTextEn } from "./BuilderSpeciesTextEn";
+import { BuilderBackgroundTextEn } from "./Background/BuilderBackgroundTextEn";
+import { BuilderSpeciesTextEn } from "./Species/BuilderSpeciesTextEn";
 import { BuilderEquipmentTextEn } from "./BuilderEquipmentTextEn";
 import { BuilderAbilityScoresTextEn } from "./BuilderAbilityScoresTextEn";
 

@@ -1,10 +1,10 @@
 import BuilderAbilityScoresText from "./BuilderAbilityScoresText";
-import BuilderBackgroundText from "./BuilderBackgroundText";
+import BuilderBackgroundText from "./Background/BuilderBackgroundText";
 import BuilderClassNameText from "./ClassName/BuilderClassNameText";
 import BuilderEquipmentText from "./BuilderEquipmentText";
 import BuilderHomeText from "./BuilderHomeText";
 import BuilderMenuText from "./BuilderMenuText";
-import BuilderSpeciesText from "./BuilderSpeciesText";
+import BuilderSpeciesText from "./Species/BuilderSpeciesText";
 
 export default interface BuilderText {
   characterName: { label: string; default: string };

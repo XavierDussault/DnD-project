@@ -1,6 +1,26 @@
-import BuilderSpeciesText from "@/locales/interfaces/CharacterBuilder/BuilderSpeciesText";
+import BuilderSpeciesText from "@/locales/interfaces/CharacterBuilder/Species/BuilderSpeciesText";
+import { SpecieModalTextFr } from "./SpecieModalTextFr";
+import { SpeciesNameTextFr } from "./SpeciesNameTextFr";
+import { SpeciesFeatureNameTextFr } from "./SpeciesFeatureNameTextFr";
+import { SkillsTextFr } from "../../Character/SkillsTextFr";
+import { ToolsTextFr } from "../../Character/ToolsTextFr";
+import { LanguageTextFr } from "../../Character/LanguageTextFr";
+import { DragonColorTextFr } from "./DragonColorTextFr";
 
 export const BuilderSpeciesTextFr: BuilderSpeciesText = {
+  chooseTitle: "Choisir l'origine: Espèce",
+  changeTitle: "Changer l'origine: Espèce",
+  coreRules: "Règles de base",
+  legacy: "Ancienne règles (inclus les règles de 2014)",
+  otherSource: "Autre source",
+  expendedRules: "Règles étendues",
+  specieModal: SpecieModalTextFr,
+  species: SpeciesNameTextFr,
+  features: SpeciesFeatureNameTextFr,
+  skills: SkillsTextFr,
+  tools: ToolsTextFr,
+  languages: LanguageTextFr,
+  dragonColor: DragonColorTextFr,
   explanations: [
     {
       title: "Choisissez votre espèce",

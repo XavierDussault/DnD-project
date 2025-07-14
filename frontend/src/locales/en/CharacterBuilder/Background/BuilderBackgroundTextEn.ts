@@ -1,15 +1,15 @@
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/BuilderBackgroundText";
-import { FormsTextEn } from "../FormsTextEn";
-import { SkillsTextEn } from "../Character/SkillsTextEn";
-import { BackgroundFeatureNameTextEn } from "./Background/BackgroundFeatureNameTextEn";
-import { ActionTextEn } from "../ActionTextEn";
-import { NoteTextEn } from "./Background/NoteTextEn";
-import { CharacteristicsTextEn } from "./Background/CharacteristicsTextEn";
-import { BackgroundNameTextEn } from "./Background/BackgroundNameTextEn";
-import { ToolsTextEn } from "../Character/ToolsTextEn";
-import { LanguageTextEn } from "../Character/LanguageTextEn";
-import { AlignmentTextEn } from "../Character/AlignmentTextEn";
-import { LifestyleTextEn } from "../Character/LifestyleTextEn";
+import { FormsTextEn } from "../../FormsTextEn";
+import { SkillsTextEn } from "../../Character/SkillsTextEn";
+import { BackgroundFeatureNameTextEn } from "./BackgroundFeatureNameTextEn";
+import { ActionTextEn } from "../../ActionTextEn";
+import { NoteTextEn } from "./NoteTextEn";
+import { CharacteristicsTextEn } from "./CharacteristicsTextEn";
+import { BackgroundNameTextEn } from "./BackgroundNameTextEn";
+import { ToolsTextEn } from "../../Character/ToolsTextEn";
+import { LanguageTextEn } from "../../Character/LanguageTextEn";
+import { AlignmentTextEn } from "../../Character/AlignmentTextEn";
+import { LifestyleTextEn } from "../../Character/LifestyleTextEn";
 
 export const BuilderBackgroundTextEn: BuilderBackgroundText = {
   title: "Choose Origin: Background",

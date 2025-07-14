@@ -1,9 +1,9 @@
 import BuilderText from "@/locales/interfaces/CharacterBuilder/BuilderText";
 import { BuilderHomeTextFr } from "./BuilderHomeTextFr";
 import { BuilderMenuTextFr } from "./BuilderMenuTextFr";
-import { BuilderBackgroundTextFr } from "./BuilderBackgroundTextFr";
+import { BuilderBackgroundTextFr } from "./Background/BuilderBackgroundTextFr";
 import { BuilderClassNameTextFr } from "./ClassName/BuilderClassNameTextFr";
-import { BuilderSpeciesTextFr } from "./BuilderSpeciesTextFr";
+import { BuilderSpeciesTextFr } from "./Species/BuilderSpeciesTextFr";
 import { BuilderEquipmentTextFr } from "./BuilderEquipmentTextFr";
 import { BuilderAbilityScoresTextFr } from "./BuilderAbilityScoresTextFr";
 
