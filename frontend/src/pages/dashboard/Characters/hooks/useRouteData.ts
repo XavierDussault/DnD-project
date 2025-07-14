@@ -6,5 +6,5 @@ export default function useRouteData() {
 
   const page = splittedPath[splittedPath.length - 1];
   const characterId = splittedPath[splittedPath.length - 2];
-  return { characterId, page };
+  return { characterId: characterId ?? "#", page };
 }

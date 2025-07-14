@@ -76,16 +76,18 @@ export function createAbilityScoreIncreaseFeature(
       paragraphs: [
         {
           content: increases.map((inc) => {
-            if (inc.abilities) {
+            if (inc.abilities.length) {
               const abilityList =
-                inc.abilities
-                  .map(
-                    (ability) =>
-                      `<strong>${ability
-                        .substring(0, 3)
-                        .toUpperCase()}</strong>`,
-                  )
-                  .join(", ") ?? "all abilities";
+                inc.abilities.length === 6
+                  ? "all ability"
+                  : inc.abilities
+                      .map(
+                        (ability) =>
+                          `<strong>${ability
+                            .substring(0, 3)
+                            .toUpperCase()}</strong>`,
+                      )
+                      .join(", ") ?? "all abilities";
               return `Increase ${abilityList} score(s) by ${inc.score}.`;
             }
             return `${inc.options?.updgrades.times} different ability scores of your choice increase by ${inc.score}.`;
@@ -97,16 +99,18 @@ export function createAbilityScoreIncreaseFeature(
       paragraphs: [
         {
           content: increases.map((inc) => {
-            if (inc.abilities) {
+            if (inc.abilities.length) {
               const abilityList =
-                inc.abilities
-                  ?.map(
-                    (ability) =>
-                      `<strong>${ability
-                        .substring(0, 3)
-                        .toUpperCase()}</strong>`,
-                  )
-                  .join(", ") ?? "chaque abilité";
+                inc.abilities.length === 6
+                  ? "toutes les abilités"
+                  : inc.abilities
+                      ?.map(
+                        (ability) =>
+                          `<strong>${ability
+                            .substring(0, 3)
+                            .toUpperCase()}</strong>`,
+                      )
+                      .join(", ") ?? "chaque abilité";
               return `Augmente le score de ${abilityList} de ${inc.score}.`;
             }
             return `Le score de ${inc.options?.updgrades.times} abilités de votre choix augmente de ${inc.score}.`;
@@ -157,13 +161,17 @@ export function createLanguagesFeature(
 }
 
 export function findReferenceSpecie(specieName: SpeciesName, edition = 2014) {
-  return SPECIES.find((specie) =>
-    specie.subSpecies.length > 0
-      ? specie.subSpecies.find(
-          (subSpecie) =>
-            subSpecie.name === specieName && subSpecie.edition === edition,
-        )
-      : specie.name === specieName && specie.edition === edition,
+  const parent = findParentSpecie(specieName, edition);
+
+  if (!parent) {
+    return;
+  }
+
+  return (
+    parent.subSpecies.find(
+      (subSpecie) =>
+        subSpecie.name === specieName && subSpecie.edition === edition,
+    ) ?? parent
   );
 }
 

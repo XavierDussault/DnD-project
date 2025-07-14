@@ -18,7 +18,6 @@ import { SpeciesName } from "~dtos/enums/species/species-name";
 export interface CharacterUpdatable {
   name: string;
   xp: number;
-  species?: CharacterSpecie;
   preferences: PreferenceOptions;
   healthPoints: HealthPoints;
   choices: Choices;
@@ -30,6 +29,7 @@ export interface CharacterUpdatable {
 
 export interface Character extends CharacterUpdatable {
   id: string;
+  species?: CharacterSpecie;
   level: number;
   classes: ClassLevel[];
   hitDice: string[];

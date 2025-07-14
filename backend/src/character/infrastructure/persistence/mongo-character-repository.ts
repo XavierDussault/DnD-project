@@ -162,21 +162,21 @@ export class MongoCharacterRepository implements CharacterRepository {
         edition: classLevel.edition,
       })),
       species: {
-        name: SpeciesName[
-          character.species.name
-            .replace('-', '_')
-            .replace(' ', '_')
-            .toUpperCase()
-        ],
+        name: Object.values(SpeciesName).find(
+          (name) => name === character.species?.name,
+        ),
         edition: character.species.edition,
       },
       preferences: {
-        advancementType:
-          AdvancementType[character.preferences.advancementType.toUpperCase()],
-        hitPointType:
-          HitPointsManagement[character.preferences.hitPointType.toUpperCase()],
-        encumbranceType:
-          EncumbraceType[character.preferences.encumbranceType.toUpperCase()],
+        advancementType: Object.values(AdvancementType).find(
+          (type) => type === character.preferences.advancementType,
+        ),
+        hitPointType: Object.values(HitPointsManagement).find(
+          (type) => type === character.preferences.hitPointType,
+        ),
+        encumbranceType: Object.values(EncumbraceType).find(
+          (type) => type === character.preferences.encumbranceType,
+        ),
         coinWeight: character.preferences.coinWeight,
       },
       proficiencies: {

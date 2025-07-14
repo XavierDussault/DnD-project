@@ -8,7 +8,7 @@ import {
   mergeSpeciesDescriptions,
   mergeSpeciesFeatures,
 } from "../../utils/speciesUtils";
-import { SpeciesName } from "~dtos/enums/species/species-name";
+import { findGlobalSpecies } from "~dtos/utils/speciesUtils";
 
 interface Props {
   readonly characterSpecie?: SpecieCore | Specie;
@@ -75,9 +75,3 @@ function SpecieDetailModal({
 }
 
 export default SpecieDetailModal;
-function findGlobalSpecies(
-  name: SpeciesName,
-  edition: number,
-): { parentSpecies: any } {
-  throw new Error("Function not implemented.");
-}

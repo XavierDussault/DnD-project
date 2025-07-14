@@ -9,12 +9,12 @@ import { CharacterSpecieProvider } from "./partials/context/CharacterSpecieConte
 import SpecieDetailModal from "./partials/SpecieModal/SpecieDetailModal";
 import SpeciesNameText from "@/locales/interfaces/CharacterBuilder/Species/SpeciesNameText";
 import SpecieModalText from "@/locales/interfaces/CharacterBuilder/Species/SpecieModalText";
+import useRouteData from "@/pages/dashboard/Characters/hooks/useRouteData";
+import { useNavigate } from "react-router-dom";
 
-interface Props {
-  readonly characterId?: string;
-}
+function SpeciesSelection() {
+  const { characterId } = useRouteData();
 
-function SpeciesSelection({ characterId = "" }: Props) {
   const { t, i18n } = useTranslation("characterBuilder", {
     keyPrefix: "species",
   });
@@ -26,7 +26,7 @@ function SpeciesSelection({ characterId = "" }: Props) {
   });
 
   const { character, changeSpecies, isPending } = useCharacter(characterId);
-
+  const navigate = useNavigate();
   const [selectedSpecie, setSelectedSpecie] = useState<SpecieCore | Specie>();
   const [showChooseSpecieModal, setShowChooseSpecieModal] = useState(false);
 
@@ -36,17 +36,22 @@ function SpeciesSelection({ characterId = "" }: Props) {
     (specie) => specie.source !== Source.PLAYER_HANDBOOK,
   );
 
+  const handleNavigate = () =>
+    navigate(`/characters/builder/${characterId}/species-manage`);
+
   useEffect(() => {
     setShowChooseSpecieModal(selectedSpecie !== undefined);
   }, [selectedSpecie]);
 
-  // TODO change call for addSpecies
   function onChooseSpecie() {
     if (selectedSpecie) {
-      changeSpecies({
-        speciesName: selectedSpecie?.name,
-        edition: selectedSpecie.edition,
-      });
+      changeSpecies(
+        {
+          speciesName: selectedSpecie?.name,
+          edition: selectedSpecie.edition,
+        },
+        { onSuccess: handleNavigate },
+      );
     }
   }
 

@@ -25,6 +25,8 @@ function Main() {
   const previousPage = BUILDER_ROUTES[pageIndex - 1];
   const nextPage = BUILDER_ROUTES[pageIndex + 1];
 
+  const canNavigate = pageIndex !== -1;
+
   const { showBoundary } = useErrorBoundary();
   const { character, updateName, isPending, error } = useCharacter(characterId);
 
@@ -36,7 +38,6 @@ function Main() {
       : {
           name: "",
           xp: 0,
-          species: "",
           preferences: {
             advancementType: AdvancementType.XP,
             hitPointType: HitPointsManagement.FIXED,
@@ -98,10 +99,17 @@ function Main() {
                     page?.includes("manage") ? "manage" : "help"
                   }`
                 }
+                onClick={(e) => {
+                  if (!canNavigate) {
+                    e.preventDefault();
+                  }
+                }}
               >
                 <div
                   className={`fixed right-1/2  top-[245px] mr-[340px] flex cursor-pointer items-center rounded-[3px] bg-[#1c9aef] text-white opacity-40 transition-all duration-200 hover:opacity-100 ${
-                    previousPage ? "" : "bg-[#eaeaea] text-[#777777]"
+                    previousPage && canNavigate
+                      ? ""
+                      : "bg-[#eaeaea] text-[#777777]"
                   }`}
                 >
                   <div className="flex items-center justify-center size-[35px]">
@@ -121,10 +129,15 @@ function Main() {
                   page?.includes("manage") ? "manage" : "help"
                 }`
               }
+              onClick={(e) => {
+                if (!canNavigate) {
+                  e.preventDefault();
+                }
+              }}
             >
               <div
                 className={`fixed left-1/2  top-[245px] ml-[340px]  xl:ml-[420px] flex cursor-pointer items-center rounded-[3px] bg-[#1c9aef] text-white opacity-40 transition-all duration-200 hover:opacity-100 ${
-                  nextPage ? "" : "bg-[#eaeaea] text-[#777777]"
+                  nextPage && canNavigate ? "" : "bg-[#eaeaea] text-[#777777]"
                 }`}
               >
                 <div className="box-content max-w-0 overflow-hidden text-center text-xs uppercase  transition-all duration-200 hover:ml-2.5 hover:max-w-[200px]">

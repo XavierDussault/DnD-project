@@ -11,13 +11,18 @@ import {
 import { findGlobalSpecies } from "~dtos/utils/speciesUtils";
 import Paragraph from "../Paragraph";
 import { SpeciesName } from "~dtos/enums/species/species-name";
+import { useNavigate } from "react-router-dom";
+import useRouteData from "@/pages/dashboard/Characters/hooks/useRouteData";
+import { useRequireSpecies } from "./partials/hooks/useRequireSpecie";
+import { handleKeyboardEvent } from "@/utils/eventHelper";
 
-interface Props {
-  readonly characterId?: string;
-}
-
-function SpeciesFeatureSelection({ characterId = "" }: Props) {
+function SpeciesFeatureSelection() {
+  const { characterId } = useRouteData();
   const { character, isPending } = useCharacter(characterId);
+
+  useRequireSpecies(characterId, character);
+
+  const navigate = useNavigate();
   const { t, i18n } = useTranslation("characterBuilder");
 
   const TEXT: BuilderSpeciesText = t("species", {
@@ -28,7 +33,7 @@ function SpeciesFeatureSelection({ characterId = "" }: Props) {
 
   const { referenceSpecies, parentSpecies } = characterSpecie
     ? findGlobalSpecies(characterSpecie?.name, characterSpecie?.edition)
-    : { parentSpecies: undefined };
+    : { referenceSpecies: undefined, parentSpecies: undefined };
 
   const speciesFeatures = mergeSpeciesFeatures(
     parentSpecies,
@@ -40,6 +45,9 @@ function SpeciesFeatureSelection({ characterId = "" }: Props) {
     parentSpecies,
     characterSpecie?.name,
   );
+
+  const handleNavigate = () =>
+    navigate(`/characters/builder/${characterId}/species-manage-choose`);
 
   if (isPending) {
     return <Loading />;
@@ -59,8 +67,12 @@ function SpeciesFeatureSelection({ characterId = "" }: Props) {
                     alt=""
                   />
                 </div>
-                <div className="text-[#1c9aef] cursor-pointer mt-2.5 text-center">
-                  Change Species
+                <div
+                  className="text-[#1c9aef] cursor-pointer mt-2.5 text-center"
+                  onClick={handleNavigate}
+                  onKeyDown={(e) => handleKeyboardEvent(e, handleNavigate)}
+                >
+                  {TEXT.changeSpecies}
                 </div>
               </div>
               <div className="mt-0  text-left text-2xl leading-[1.2] mb-4 ">
