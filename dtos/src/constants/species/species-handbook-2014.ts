@@ -452,26 +452,22 @@ const HUMAN_VARIANT: SpecieCore = {
   source: Source.PLAYER_HANDBOOK,
   // TODO replace ability increase from parent
   features: [
-    createAbilityScoreIncreaseFeature(
-      [
-        {
-          abilities: [],
-          score: 1,
-          options: {
-            isInfinite: false,
-            section: "species",
-            type: "abilityScores",
-            options: Object.values(Ability).map((ability) => ({
-              text: ability,
-              value: ability,
-            })),
-            updgrades: { times: 2 },
-          },
+    createAbilityScoreIncreaseFeature([
+      {
+        abilities: [],
+        score: 1,
+        options: {
+          isInfinite: false,
+          section: "species",
+          type: "abilityScores",
+          options: Object.values(Ability).map((ability) => ({
+            text: ability,
+            value: ability,
+          })),
+          updgrades: { times: 2 },
         },
-      ],
-      "",
-      "",
-    ),
+      },
+    ]),
     SKILLS,
     FEAT,
   ],
