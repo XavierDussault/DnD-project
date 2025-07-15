@@ -24,23 +24,28 @@ model Account {
 }
 
 model Character {
-  id              String              @id @map("_id")
-  accountId       String
-  Account         Account             @relation(fields: [accountId], references: [id])
-  name            String
-  xp              Int
-  classes         ClassLevel[]
-  background      CharacterBackground
-  characteristics Characteristics
-  notes           Notes
-  species         CharacterSpecie?
-  preferences     Preferences
-  healthPoints    HeathPoints
-  choices         Choices
-  proficiencies   Proficiencies
-  spells          Spell[]
-  spellbook       Spell[]
-  abilityScores   AbilityScores
+  id                 String              @id @map("_id")
+  accountId          String
+  Account            Account             @relation(fields: [accountId], references: [id])
+  name               String
+  xp                 Int
+  classes            ClassLevel[]
+  background         CharacterBackground
+  characteristics    Characteristics
+  notes              Notes
+  species            CharacterSpecie?
+  preferences        Preferences
+  healthPoints       HeathPoints
+  choices            Choices
+  proficiencies      Proficiencies
+  spells             Spell[]
+  spellbook          Spell[]
+  abilityScores      AbilityScores
+  darkvision         Int
+  speed              Int?
+  size               String?
+  conditionAdvantage String[]
+  damageResistance   String[]
 }
 
 type CharacterSpecie {

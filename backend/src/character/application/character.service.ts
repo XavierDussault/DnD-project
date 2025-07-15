@@ -23,6 +23,7 @@ import { CharacterSpellService } from './character-spells.service';
 import { UpdateCharacteristicsRequest } from '../api/requests/update-characteristics-request';
 import { UpdateNotesRequest } from '../api/requests/update-notes-request';
 import { SpeciesName } from '~dtos/enums/species/species-name';
+import { findGlobalSpecies } from '~dtos/utils/speciesUtils';
 @Injectable()
 export class CharacterService {
   private static readonly BASE_ABILITY_SCORE = 10;
@@ -247,16 +248,19 @@ export class CharacterService {
   ) {
     const character = await this.characterRepository.findById(characterId);
 
-    /*     const { referenceClass } = this.getReferenceClass(
-      character,
-      speciesName,
+    const { referenceSpecies, parentSpecies } = findGlobalSpecies({
+      name: speciesName,
       edition,
-    ); */
+    });
 
     character.species = { name: speciesName, edition };
 
-    /*     this.proficiencyService.addClassProficiencies(character, referenceClass);
-     */
+    this.proficiencyService.updateSpeciesProficiencies(
+      character,
+      referenceSpecies,
+      parentSpecies,
+    );
+
     return this.updateCharacter(character);
   }
 
@@ -308,6 +312,9 @@ export class CharacterService {
         [Ability.WISDOM]: this.BASE_ABILITY_SCORE,
         [Ability.CHARISMA]: this.BASE_ABILITY_SCORE,
       },
+      darkvision: 0,
+      conditionAdvantage: [],
+      damageResistance: [],
     };
   }
 

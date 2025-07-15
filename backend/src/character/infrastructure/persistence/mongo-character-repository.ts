@@ -20,6 +20,9 @@ import { ALL_LANGUAGES } from '~dtos/enums/languages/languages';
 import Spell, { ALL_SPELLS } from '~dtos/constants/spells/spell';
 import { BackgroundName } from '~dtos/enums/background/background-name';
 import { SpeciesName } from '~dtos/enums/species/species-name';
+import { Size } from '~dtos/enums/size';
+import { Condition } from '~dtos/enums/conditions';
+import { DamageType } from '~dtos/enums/damage-type';
 
 @Injectable()
 export class MongoCharacterRepository implements CharacterRepository {
@@ -56,6 +59,11 @@ export class MongoCharacterRepository implements CharacterRepository {
             edition: spell.edition,
           })),
           abilityScores: character.abilityScores,
+          darkvision: character.darkvision,
+          speed: character.speed,
+          size: character.size,
+          conditionAdvantage: character.conditionAdvantage,
+          damageResistance: character.damageResistance,
         },
         create: {
           id: character.id,
@@ -86,6 +94,11 @@ export class MongoCharacterRepository implements CharacterRepository {
             this.mapSpellModelToDatabaseObject(spell),
           ),
           abilityScores: character.abilityScores,
+          darkvision: 0,
+          speed: character.speed,
+          size: character.size,
+          conditionAdvantage: character.conditionAdvantage,
+          damageResistance: character.damageResistance,
         },
       });
       return this.mapToCharacter(savedValue);
@@ -161,12 +174,17 @@ export class MongoCharacterRepository implements CharacterRepository {
         level: classLevel.level,
         edition: classLevel.edition,
       })),
-      species: {
-        name: Object.values(SpeciesName).find(
-          (name) => name === character.species?.name,
-        ),
-        edition: character.species.edition,
-      },
+      size: Object.values(Size).find(
+        (name) => name === character.species?.name,
+      ),
+      species: character.species
+        ? {
+            name: Object.values(SpeciesName).find(
+              (name) => name === character.species?.name,
+            ),
+            edition: character.species.edition,
+          }
+        : undefined,
       preferences: {
         advancementType: Object.values(AdvancementType).find(
           (type) => type === character.preferences.advancementType,
@@ -180,8 +198,8 @@ export class MongoCharacterRepository implements CharacterRepository {
         coinWeight: character.preferences.coinWeight,
       },
       proficiencies: {
-        armor: character.proficiencies.armor.map(
-          (proficiency) => ArmorType[proficiency.toUpperCase()],
+        armor: character.proficiencies.armor.map((proficiency) =>
+          Object.values(ArmorType).find((type) => type === proficiency),
         ),
         weapons: character.proficiencies.weapons.map((proficiency) => {
           const formattedProficiency = proficiency
@@ -210,6 +228,12 @@ export class MongoCharacterRepository implements CharacterRepository {
       },
       characteristics: character.characteristics,
       notes: character.notes,
+      conditionAdvantage: character.conditionAdvantage.map((advantage) =>
+        Object.values(Condition).find((condition) => condition === advantage),
+      ),
+      damageResistance: character.damageResistance.map((resistance) =>
+        Object.values(DamageType).find((damage) => damage === resistance),
+      ),
     };
   }
 }

@@ -14,6 +14,9 @@ import {
 import Spell from "~dtos/constants/spells/spell";
 import { BackgroundName } from "~dtos/enums/background/background-name";
 import { SpeciesName } from "~dtos/enums/species/species-name";
+import { Size } from "~dtos/enums/size";
+import { Condition } from "~dtos/enums/conditions";
+import { DamageType } from "~dtos/enums/damage-type";
 
 export interface CharacterUpdatable {
   name: string;
@@ -36,6 +39,11 @@ export interface Character extends CharacterUpdatable {
   proficiencies: Proficiencies;
   abilityScores: AbilityScores;
   background: CharacterBackground;
+  darkvision: number;
+  speed?: number;
+  size?: Size;
+  conditionAdvantage: Condition[];
+  damageResistance: DamageType[];
 }
 
 export interface PreferenceOptions {

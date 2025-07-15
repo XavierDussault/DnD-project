@@ -12,6 +12,9 @@ import {
   CharacterSpecie,
 } from '~dtos/dto/character-dto';
 import { AbilityScores } from '../../../../../dtos/src/dto/character-dto';
+import { Size } from '~dtos/enums/size';
+import { Condition } from '~dtos/enums/conditions';
+import { DamageType } from '~dtos/enums/damage-type';
 
 export class CharacterDto implements Character {
   constructor(
@@ -31,6 +34,11 @@ export class CharacterDto implements Character {
     public spells: Spell[],
     public spellbook: Spell[],
     public abilityScores: AbilityScores,
+    public darkvision: number,
+    public conditionAdvantage: Condition[],
+    public damageResistance: DamageType[],
     public species?: CharacterSpecie,
+    public speed?: number,
+    public size?: Size,
   ) {}
 }

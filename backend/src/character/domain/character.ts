@@ -6,9 +6,12 @@ import { AdvancementType } from '~dtos/enums/advancement-type';
 import { ArmorType } from '~dtos/enums/armor-type';
 import { BackgroundName } from '~dtos/enums/background/background-name';
 import { ClassName } from '~dtos/enums/class-name';
+import { Condition } from '~dtos/enums/conditions';
+import { DamageType } from '~dtos/enums/damage-type';
 import { EncumbraceType } from '~dtos/enums/encumbrance-type';
 import { HitPointsManagement } from '~dtos/enums/hit-points-management';
 import { Language } from '~dtos/enums/languages/languages';
+import { Size } from '~dtos/enums/size';
 import { SpeciesName } from '~dtos/enums/species/species-name';
 import { Tool } from '~dtos/enums/tools/tool';
 import {
@@ -33,6 +36,11 @@ export interface Character {
   spells: Spell[];
   spellbook: Spell[];
   abilityScores: AbilityScores;
+  darkvision: number;
+  speed?: number;
+  size?: Size;
+  conditionAdvantage: Condition[];
+  damageResistance: DamageType[];
 }
 
 export interface PreferencesOptions {

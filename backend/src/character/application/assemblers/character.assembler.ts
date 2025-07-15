@@ -36,7 +36,12 @@ export class CharacterAssembler {
       character.spells,
       character.spellbook,
       this.calculateAbilityScores(character.choices, character.abilityScores),
+      character.darkvision,
+      character.conditionAdvantage,
+      character.damageResistance,
       character.species,
+      character.speed,
+      character.size,
     );
   }
 
