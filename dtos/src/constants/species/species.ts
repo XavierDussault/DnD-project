@@ -29,10 +29,10 @@ export interface Specie extends SpecieCore {
 export interface SpeciesFeature extends DescriptionText {
   name: SpeciesFeatureName;
   options?: OptionGroup[];
-  skill?: ProficienciesSelection;
-  tool?: ProficienciesSelection;
-  language?: ProficienciesSelection;
-  weapon?: ProficienciesSelection;
+  skills?: ProficienciesSelection;
+  tools?: ProficienciesSelection;
+  languages?: ProficienciesSelection;
+  weapons?: ProficienciesSelection;
   armor?: ProficienciesSelection;
   darkvision?: number;
   speed?: number;

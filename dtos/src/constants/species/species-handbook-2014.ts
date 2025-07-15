@@ -6,7 +6,7 @@ import {
   createDarkvisionFeature,
   createLanguagesFeature,
   createSuperiorDarkvisionFeature,
-} from "~dtos/utils/speciesUtils";
+} from "~dtos/constants/utils/species-feature-utils";
 import { Ability } from "~dtos/enums/ability";
 import {
   ARTIFICERS_LORE,
@@ -99,7 +99,7 @@ const MOUNTAIN_DWARF: SpecieCore = {
   source: Source.PLAYER_HANDBOOK,
   features: [
     createAbilityScoreIncreaseFeature([
-      { abilities: [Ability.STRENGTH], score: 2 },
+      { abilities: [Ability.STRENGTH], score: 1 },
     ]),
     DWARVEN_ARMOR_TRAINING,
   ],

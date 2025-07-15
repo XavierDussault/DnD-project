@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useCharacterSpecieContext } from "../hooks/useCharacterSpecieContext";
-import { mergeSpeciesFeatures } from "../../utils/speciesUtils";
+import { mergeSpeciesFeatures } from "~dtos/utils/speciesUtils";
 import SpeciesFeaturesList from "../../SpeciesFeaturesList";
 import SpecieModalText from "@/locales/interfaces/CharacterBuilder/Species/SpecieModalText";
 

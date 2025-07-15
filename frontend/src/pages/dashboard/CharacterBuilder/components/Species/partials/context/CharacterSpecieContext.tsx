@@ -16,17 +16,11 @@ export function CharacterSpecieProvider({
   children,
 }: ProviderProps) {
   const referenceSpecie = character?.species
-    ? findReferenceSpecie(
-        character?.species?.name,
-        character?.species?.edition ?? 2014,
-      )
+    ? findReferenceSpecie(character?.species)
     : undefined;
 
   const parentSpecie = character?.species
-    ? findParentSpecie(
-        character?.species?.name,
-        character?.species?.edition ?? 2014,
-      )
+    ? findParentSpecie(character?.species)
     : undefined;
 
   const contextValue = useMemo(

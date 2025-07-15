@@ -28,8 +28,6 @@ function SpeciesFeaturesList({
         feat.options,
       );
 
-      console.log(feat.options, recalculatedOptions);
-
       return (
         <SpeciesFeature
           key={speciesFeatures.indexOf(feat)}

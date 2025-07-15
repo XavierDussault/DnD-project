@@ -4,11 +4,11 @@ import Loading from "@/components/Loading";
 import { CharacterSpecieProvider } from "./partials/context/CharacterSpecieContext";
 import SpeciesFeatureSelectionTabGroup from "./SpeciesFeatureSelectionTabGroup";
 import BuilderSpeciesText from "@/locales/interfaces/CharacterBuilder/Species/BuilderSpeciesText";
+import { mergeSpeciesDescriptions } from "./utils/speciesUtils";
 import {
-  mergeSpeciesDescriptions,
+  findGlobalSpecies,
   mergeSpeciesFeatures,
-} from "./utils/speciesUtils";
-import { findGlobalSpecies } from "~dtos/utils/speciesUtils";
+} from "~dtos/utils/speciesUtils";
 import Paragraph from "../Paragraph";
 import { SpeciesName } from "~dtos/enums/species/species-name";
 import { useNavigate } from "react-router-dom";
@@ -32,7 +32,7 @@ function SpeciesFeatureSelection() {
   const characterSpecie = character?.species;
 
   const { referenceSpecies, parentSpecies } = characterSpecie
-    ? findGlobalSpecies(characterSpecie?.name, characterSpecie?.edition)
+    ? findGlobalSpecies(characterSpecie)
     : { referenceSpecies: undefined, parentSpecies: undefined };
 
   const speciesFeatures = mergeSpeciesFeatures(

@@ -4,11 +4,11 @@ import SpeciesFeaturesList from "../../SpeciesFeaturesList";
 import { Specie, SpecieCore } from "~dtos/constants/species/species";
 import SpeciesNameText from "@/locales/interfaces/CharacterBuilder/Species/SpeciesNameText";
 import SpecieModalText from "@/locales/interfaces/CharacterBuilder/Species/SpecieModalText";
+import { mergeSpeciesDescriptions } from "../../utils/speciesUtils";
 import {
-  mergeSpeciesDescriptions,
+  findGlobalSpecies,
   mergeSpeciesFeatures,
-} from "../../utils/speciesUtils";
-import { findGlobalSpecies } from "~dtos/utils/speciesUtils";
+} from "~dtos/utils/speciesUtils";
 import { Character } from "~dtos/dto/character-dto";
 
 interface Props {
@@ -35,7 +35,7 @@ function SpecieDetailModal({
   lang,
 }: Props) {
   const { parentSpecies } = characterSpecie
-    ? findGlobalSpecies(characterSpecie?.name, characterSpecie?.edition)
+    ? findGlobalSpecies(characterSpecie)
     : { parentSpecies: undefined };
 
   const speciesFeature = mergeSpeciesFeatures(

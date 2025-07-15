@@ -51,7 +51,7 @@ export const DWARVEN_RESILIENCE: SpeciesFeature = {
 
 export const DWARVEN_COMBAT_TRAINING: SpeciesFeature = {
   name: SpeciesFeatureName.DWARVEN_COMBAT_TRAINING,
-  weapon: {
+  weapons: {
     proficiencie: [
       WeaponGroup.BATTLEAXE,
       WeaponGroup.HANDAXE,
@@ -81,7 +81,7 @@ export const DWARVEN_COMBAT_TRAINING: SpeciesFeature = {
 
 export const TOOL_PROFICIENCY: SpeciesFeature = {
   name: SpeciesFeatureName.TOOL_PROFICIENCY,
-  tool: {
+  tools: {
     proficiencie: [],
     options: {
       isInfinite: false,
@@ -224,7 +224,7 @@ export const TRANCE: SpeciesFeature = {
 
 export const KEEN_SENSES: SpeciesFeature = {
   name: SpeciesFeatureName.KEEN_SENSES,
-  skill: { proficiencie: [PERCEPTION] },
+  skills: { proficiencie: [PERCEPTION] },
   descriptionEn: {
     paragraphs: [
       {
@@ -292,7 +292,7 @@ export const DROW_MAGIC: SpeciesFeature = {
 
 export const DROW_WEAPON_TRAINING: SpeciesFeature = {
   name: SpeciesFeatureName.DROW_WEAPON_TRAINING,
-  weapon: {
+  weapons: {
     proficiencie: [
       WeaponGroup.RAPIER,
       WeaponGroup.SHORTSWORD,
@@ -359,7 +359,7 @@ export const CANTRIP: SpeciesFeature = {
 
 export const ELF_WEAPON_TRAINING: SpeciesFeature = {
   name: SpeciesFeatureName.ELF_WEAPON_TRAINING,
-  weapon: {
+  weapons: {
     proficiencie: [
       WeaponGroup.LONGSWORD,
       WeaponGroup.SHORTSWORD,
@@ -389,7 +389,7 @@ export const ELF_WEAPON_TRAINING: SpeciesFeature = {
 
 export const EXTRA_LANGUAGE: SpeciesFeature = {
   name: SpeciesFeatureName.EXTRA_LANGUAGE,
-  language: {
+  languages: {
     proficiencie: [],
     options: {
       isInfinite: false,
@@ -578,7 +578,7 @@ export const STOUT_RESILIENCE: SpeciesFeature = {
 
 export const SKILLS: SpeciesFeature = {
   name: SpeciesFeatureName.SKILLS,
-  skill: {
+  skills: {
     proficiencie: [],
     options: {
       isInfinite: false,
@@ -871,7 +871,7 @@ export const TINKER: SpeciesFeature = {
 
 export const SKILL_VERSATILITY: SpeciesFeature = {
   name: SpeciesFeatureName.SKILL_VERSATILITY,
-  skill: {
+  skills: {
     proficiencie: [],
     options: {
       isInfinite: false,
@@ -902,7 +902,7 @@ export const SKILL_VERSATILITY: SpeciesFeature = {
 
 export const MENACING: SpeciesFeature = {
   name: SpeciesFeatureName.MENACING,
-  skill: {
+  skills: {
     proficiencie: [INTIMIDATION],
   },
   descriptionEn: {
