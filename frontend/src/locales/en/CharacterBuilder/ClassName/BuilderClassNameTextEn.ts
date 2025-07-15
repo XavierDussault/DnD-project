@@ -25,7 +25,7 @@ import { HunterFeatsTextEn } from "../../Character/HunterFeatsTextEn";
 export const BuilderClassNameTextEn: BuilderClassNameText = {
   title: "Choose a Class",
   coreRules: "Core Rules",
-  legacy: "Legacy (includes 2014 rules)",
+  legacy: "2014 Core Rules",
   otherSource: "Other Source",
   characterLevel: "Character Level",
   manageXp: "Manage XP",

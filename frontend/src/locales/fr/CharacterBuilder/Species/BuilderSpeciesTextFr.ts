@@ -12,7 +12,7 @@ export const BuilderSpeciesTextFr: BuilderSpeciesText = {
   changeTitle: "Changer l'origine: Espèce",
   changeSpecies: "Changer d'espèce",
   coreRules: "Règles de base",
-  legacy: "Ancienne règles (inclus les règles de 2014)",
+  legacy: "Règles de base 2014",
   otherSource: "Autre source",
   expendedRules: "Règles étendues",
   tabs: {

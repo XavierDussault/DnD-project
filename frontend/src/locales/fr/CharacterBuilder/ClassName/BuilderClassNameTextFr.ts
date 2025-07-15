@@ -25,7 +25,7 @@ import { HunterFeatsTextFr } from "../../Character/HunterFeatsTextFr";
 export const BuilderClassNameTextFr: BuilderClassNameText = {
   title: "Choisir une classe",
   coreRules: "Règles de base",
-  legacy: "Ancienne règles (inclus les règles de 2014)",
+  legacy: "Règles de base 2014",
   otherSource: "Autre source",
   characterLevel: "Niveau du personnage",
   manageXp: "Gérer l'XP",

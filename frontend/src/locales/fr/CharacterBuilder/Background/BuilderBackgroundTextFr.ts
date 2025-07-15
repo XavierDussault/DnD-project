@@ -1,4 +1,4 @@
-import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/BuilderBackgroundText";
+import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
 import { FormsTextFr } from "../../FormsTextFr";
 import { SkillsTextFr } from "../../Character/SkillsTextFr";
 import { NoteTextFr } from "./NoteTextFr";
