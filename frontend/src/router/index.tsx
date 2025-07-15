@@ -12,7 +12,7 @@ import { BUILDER_ROUTES } from "@/pages/dashboard/CharacterBuilder/components/Me
 import ClassName from "@/pages/dashboard/CharacterBuilder/components/ClassName";
 import Background from "@/pages/dashboard/CharacterBuilder/components/Background";
 import SpeciesSelection from "@/pages/dashboard/CharacterBuilder/components/Species/SpeciesSelection";
-import SpeciesFeatureSelection from "@/pages/dashboard/CharacterBuilder/components/Species/SpeciesFeatureSelection";
+import Species from "@/pages/dashboard/CharacterBuilder/components/Species";
 
 function Router() {
   const helpRoutes = BUILDER_ROUTES.map((route) => ({
@@ -59,7 +59,7 @@ function Router() {
                 },
                 {
                   path: "species-manage",
-                  element: <SpeciesFeatureSelection />,
+                  element: <Species />,
                 },
                 {
                   path: "species-manage-choose",
