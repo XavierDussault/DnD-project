@@ -1,6 +1,6 @@
 import { TextArea } from "@/components/Base/Form/TextArea";
 import Modal from "../../Modal";
-import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/BuilderBackgroundText";
+import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
 import { Character, CharacterUpdatable } from "~dtos/dto/character-dto";
 import { ShortDescription } from "~dtos/utils/DescriptionText";
 import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";

@@ -110,7 +110,7 @@ export function CharacterTableRow({
         <div className="mt-0.5 whitespace-nowrap text-xs text-slate-500" />
       </Table.Td>
       <Table.Td className="border-dashed py-4 dark:bg-darkmode-600">
-        {character.species ?? t("attributes.noSpecies")}
+        {character.species?.name ?? t("attributes.noSpecies")}
         <div className="mt-0.5 whitespace-nowrap text-xs text-slate-500" />
       </Table.Td>
       <Table.Td className="border-dashed py-4 dark:bg-darkmode-600">

@@ -1,4 +1,4 @@
-import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/BuilderBackgroundText";
+import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
 import { BackgroundCharacteristics } from "~dtos/constants/background/background";
 import ToggableHeader from "./ToggableHeader";
 import { useState } from "react";

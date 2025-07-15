@@ -1,6 +1,6 @@
 import { Trans } from "react-i18next";
 import parse from "html-react-parser";
-import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/BuilderBackgroundText";
+import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
 
 interface Props {
   readonly text: BuilderBackgroundText;

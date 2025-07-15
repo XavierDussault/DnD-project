@@ -1,5 +1,5 @@
 import { TextArea } from "@/components/Base/Form/TextArea";
-import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/BuilderBackgroundText";
+import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
 import { Character, CharacterUpdatable } from "~dtos/dto/character-dto";
 import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
 import { useFormContext } from "@/hooks/useFormContext";

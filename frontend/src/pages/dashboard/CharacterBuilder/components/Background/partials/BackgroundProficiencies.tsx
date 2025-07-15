@@ -1,4 +1,4 @@
-import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/BuilderBackgroundText";
+import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
 import { Background } from "~dtos/constants/background/background";
 import OptionSelect from "../../OptionSelect";
 import { Skill } from "~dtos/constants/skills";

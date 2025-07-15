@@ -4,7 +4,7 @@ import { BACKGROUNDS } from "~dtos/constants/background/background";
 import OptionSelect from "../OptionSelect";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
 import { useTranslation } from "react-i18next";
-import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/BuilderBackgroundText";
+import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
 import { OptionGroup } from "~dtos/constants/classes/character-class";
 import CharacterDetails from "./partials/CharacterDetails";
 import PhysicalCharacteristics from "./partials/PhysicalCharacteristics";

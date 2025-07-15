@@ -1,5 +1,5 @@
 import { useState } from "react";
-import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/BuilderBackgroundText";
+import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
 import { Character } from "~dtos/dto/character-dto";
 import NotesModal from "./NotesModal";
 import BackgroundModalSectionPreview from "./BackgroundModalSectionPreview";

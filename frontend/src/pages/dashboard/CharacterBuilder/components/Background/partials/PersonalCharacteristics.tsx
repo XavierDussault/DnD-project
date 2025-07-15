@@ -1,5 +1,5 @@
 import { useState } from "react";
-import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/BuilderBackgroundText";
+import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
 import { BackgroundCharacteristics } from "~dtos/constants/background/background";
 import ToggableHeader from "./ToggableHeader";
 import { Character } from "~dtos/dto/character-dto";
