@@ -13,9 +13,26 @@ import {
   WeaponGroup,
 } from '~dtos/enums/weapons/weapon-classification';
 import { Character, Proficiencies } from '../domain/character';
+import { Specie, SpecieCore } from '~dtos/constants/species/species';
+import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
+import { ProficienciesSelection } from '~dtos/constants/proficienciesSelection';
+import {
+  findGlobalSpecies,
+  mergeSpeciesFeatures,
+} from '~dtos/utils/speciesUtils';
+import { AbilityScores } from '@prisma/client';
 
 @Injectable()
 export class CharacterProficiencyService {
+  PROFICIENCY_KEYS = [
+    'armor',
+    'weapons',
+    'languages',
+    'savingThrows',
+    'skills',
+    'tools',
+  ];
+
   updateProficiencies(
     character: Character,
     key: string,
@@ -141,5 +158,113 @@ export class CharacterProficiencyService {
         this.updateProficiencies(character, proficiencyKey, choice.value);
       }
     });
+  }
+
+  updateSpeciesProficiencies(
+    character: Character,
+    referenceSpecies: SpecieCore,
+    parentSpecies: Specie,
+  ) {
+    const { referenceSpecies: oldReference, parentSpecies: oldParent } =
+      findGlobalSpecies(character.species);
+
+    const oldSpeciesFeatures = mergeSpeciesFeatures(
+      oldParent,
+      parentSpecies.name,
+    );
+
+    const newSpeciesFeatures = mergeSpeciesFeatures(
+      parentSpecies,
+      referenceSpecies.name,
+    );
+
+    oldSpeciesFeatures.forEach((feat) => {
+      this.PROFICIENCY_KEYS.forEach((key) => {
+        const proficienciesSelection: ProficienciesSelection = feat[key];
+        const featureProficiencies = proficienciesSelection?.proficiencie ?? [];
+        const parentProficiencies = oldParent[key]?.proficiencie ?? [];
+
+        const toRemove = [...featureProficiencies, ...parentProficiencies];
+
+        character.proficiencies[key] = character.proficiencies[key].filter(
+          (proficiency) => !toRemove.includes(proficiency),
+        );
+      });
+    });
+
+    this.PROFICIENCY_KEYS.forEach((key) => {
+      const merged = parentSpecies[key]?.proficiencie
+        ? [...parentSpecies[key].proficiencie]
+        : [];
+
+      newSpeciesFeatures.forEach((feat) => {
+        const proficienciesSelection: ProficienciesSelection = feat[key];
+        if (proficienciesSelection) {
+          merged.push(...proficienciesSelection.proficiencie);
+        }
+      });
+
+      const unique = Array.from(
+        new Map(
+          merged.map((item) => [item?.name ?? item?.type ?? item, item]),
+        ).values(),
+      );
+
+      character.proficiencies[key] = unique;
+    });
+
+    character.proficiencies.languages = Array.from(
+      new Map(
+        character.proficiencies.languages.map((item) => [
+          item?.name ?? item,
+          item,
+        ]),
+      ).values(),
+    );
+
+    const fleetOfFootFeature = newSpeciesFeatures.find(
+      (feat) => feat.name === SpeciesFeatureName.FLEET_OF_FOOT,
+    );
+
+    const darkvisionFeature = newSpeciesFeatures.reduce(
+      (max, feat) =>
+        feat.darkvision &&
+        (typeof max?.darkvision !== 'number' ||
+          feat.darkvision > (max.darkvision ?? 0))
+          ? feat
+          : max,
+      undefined as (typeof newSpeciesFeatures)[number] | undefined,
+    );
+
+    character.speed = fleetOfFootFeature
+      ? fleetOfFootFeature.speed
+      : parentSpecies.speed;
+    character.size = parentSpecies.size;
+    character.darkvision = darkvisionFeature?.darkvision ?? 0;
+    character.conditionAdvantage = newSpeciesFeatures.flatMap(
+      (feat) => feat.conditionAdvantage ?? [],
+    );
+    character.damageResistance = newSpeciesFeatures.flatMap(
+      (feat) => feat.damageResistance ?? [],
+    );
+
+    const abilityScores: AbilityScores = {
+      Strength: 10,
+      Dexterity: 10,
+      Constitution: 10,
+      Intelligence: 10,
+      Wisdom: 10,
+      Charisma: 10,
+    };
+
+    newSpeciesFeatures
+      .flatMap((feat) => feat.abilityIncrease ?? [])
+      .forEach((inc) => {
+        inc.abilities.forEach((ability) => {
+          abilityScores[ability] = (abilityScores[ability] ?? 10) + inc.score;
+        });
+      });
+
+    character.abilityScores = abilityScores;
   }
 }
