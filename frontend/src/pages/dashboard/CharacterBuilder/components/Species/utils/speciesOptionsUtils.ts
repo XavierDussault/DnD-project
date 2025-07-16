@@ -3,6 +3,7 @@ import { Character } from "~dtos/dto/character-dto";
 import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
 import { FEATS } from "~dtos/constants/feats";
 
+// TODO check prerequesite condition
 function recalculateFeatOptions(
   character: Character,
   options?: OptionGroup[],
