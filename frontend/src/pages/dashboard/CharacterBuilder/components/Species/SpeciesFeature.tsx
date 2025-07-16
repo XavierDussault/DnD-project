@@ -12,7 +12,7 @@ import { SpeciesName } from "~dtos/enums/species/species-name";
 
 interface Props {
   readonly feature: Feature;
-  readonly characterSpecie?: SpeciesName;
+  readonly characterSpecies?: SpeciesName;
   readonly lang: string;
   readonly text: SpecieModalText["features"];
   readonly optionsGroup?: OptionGroup[];
@@ -20,7 +20,7 @@ interface Props {
 
 function SpeciesFeature({
   feature,
-  characterSpecie = undefined,
+  characterSpecies = undefined,
   lang,
   text,
   optionsGroup = [],
@@ -42,7 +42,7 @@ function SpeciesFeature({
     return Array(optionGroup.updgrades.times)
       .fill(null)
       .some((_, i) => {
-        const id = `${optionGroup?.type}.${characterSpecie}.${feature.name}.${index}.${i}`;
+        const id = `${optionGroup?.type}.${characterSpecies}.${feature.name}.${index}.${i}`;
         const selectedChoice = character?.choices.species.find(
           (choice) => choice.id === id,
         );
@@ -78,7 +78,7 @@ function SpeciesFeature({
                 .fill(null)
                 .map((_, i) => (
                   <OptionSelect
-                    id={`${optionGroup?.type}.${characterSpecie}.${feature.name}.${index}.${i}`}
+                    id={`${optionGroup?.type}.${characterSpecies}.${feature.name}.${index}.${i}`}
                     key={`${optionGroup.section}-${optionGroup.type}[${i}]`}
                     lang={lang}
                     optionGroup={optionGroup}

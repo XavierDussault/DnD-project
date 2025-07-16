@@ -22,7 +22,7 @@ export default function SpellManagementTabBody() {
 
   const { character, classLevel, subClass, isPreparedCaster, isSpellbookUser } =
     useCharacterSpellContext();
-  const { leanedSpells, additionalCantrips } = useSubClassSpells(
+  const { learnedSpells, additionalCantrips } = useSubClassSpells(
     classLevel,
     subClass,
     character,
@@ -52,7 +52,7 @@ export default function SpellManagementTabBody() {
           }
           headerExtra={`(${
             character.spells.length +
-            leanedSpells.length +
+            learnedSpells.length +
             additionalCantrips.length
           })`}
           handleEvent={handleEvent}
@@ -66,7 +66,7 @@ export default function SpellManagementTabBody() {
             headerText={TEXT.sections.spellbook}
             headerExtra={`(${
               character.spellbook.length +
-              leanedSpells.length +
+              learnedSpells.length +
               additionalCantrips.length
             })`}
             handleEvent={handleEvent}

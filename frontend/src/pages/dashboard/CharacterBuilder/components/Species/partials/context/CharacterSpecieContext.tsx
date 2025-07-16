@@ -1,10 +1,7 @@
 import { useMemo } from "react";
 import { Character } from "~dtos/dto/character-dto";
 import { CharacterSpecieContext } from "../hooks/useCharacterSpecieContext";
-import {
-  findParentSpecie,
-  findReferenceSpecie,
-} from "~dtos/utils/speciesUtils";
+import { findGlobalSpecies } from "~dtos/utils/speciesUtils";
 
 interface ProviderProps {
   readonly character?: Character;
@@ -15,17 +12,13 @@ export function CharacterSpecieProvider({
   character = undefined,
   children,
 }: ProviderProps) {
-  const referenceSpecie = character?.species
-    ? findReferenceSpecie(character?.species)
-    : undefined;
-
-  const parentSpecie = character?.species
-    ? findParentSpecie(character?.species)
-    : undefined;
+  const { referenceSpecies, parentSpecies } = character?.species
+    ? findGlobalSpecies(character.species)
+    : { referenceSpecies: undefined, parentSpecies: undefined };
 
   const contextValue = useMemo(
-    () => ({ character, referenceSpecie, parentSpecie }),
-    [character, referenceSpecie, parentSpecie],
+    () => ({ character, referenceSpecies, parentSpecies }),
+    [character, referenceSpecies, parentSpecies],
   );
 
   return (

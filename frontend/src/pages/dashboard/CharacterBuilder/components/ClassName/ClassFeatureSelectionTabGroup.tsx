@@ -18,7 +18,7 @@ export default function ClassFeatureSelectionTabGroup({
 }: Props) {
   const [selectedIndex, setSelectedIndex] = useState<number | undefined>(0);
   const { classLevel, subClass } = useCharacterClassContext();
-  const { leanedSpells } = useSubClassSpells(classLevel, subClass);
+  const { learnedSpells } = useSubClassSpells(classLevel, subClass);
 
   return (
     <div className=" mb-[15px]">
@@ -42,7 +42,7 @@ export default function ClassFeatureSelectionTabGroup({
                     {tabsText.classFeatures}
                   </Tab.Button>
                 </Tab>
-                {(hasSpellCasting || leanedSpells.length > 0) && (
+                {(hasSpellCasting || learnedSpells.length > 0) && (
                   <Tab className="flex-none">
                     <Tab.Button
                       className={`py-2 ${

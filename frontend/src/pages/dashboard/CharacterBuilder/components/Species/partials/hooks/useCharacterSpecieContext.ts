@@ -4,8 +4,8 @@ import { Character } from "~dtos/dto/character-dto";
 
 export interface CharacterSpecieContextProps {
   readonly character?: Character;
-  readonly referenceSpecie?: SpecieCore;
-  readonly parentSpecie?: Specie;
+  readonly referenceSpecies?: SpecieCore;
+  readonly parentSpecies?: Specie;
 }
 
 export const CharacterSpecieContext =

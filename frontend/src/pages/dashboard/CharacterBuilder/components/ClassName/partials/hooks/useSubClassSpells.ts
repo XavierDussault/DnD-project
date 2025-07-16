@@ -9,7 +9,7 @@ export const useSubClassSpells = (
   subClass?: SubClass,
   character?: Character,
 ) => {
-  const spellsUpgades = subClass?.spellsUpgrades ?? [];
+  const spellsUpgrades = subClass?.spellsUpgrades ?? [];
 
   const additionalCantrips =
     character?.choices.classSelection
@@ -17,7 +17,7 @@ export const useSubClassSpells = (
       .map((choice) => findReferenceSpell(choice.value as SpellName))
       .filter((spell) => spell !== undefined) ?? [];
 
-  const leanedSpells = spellsUpgades
+  const learnedSpells = spellsUpgrades
     .filter(
       (upgrade) =>
         upgrade.action === "learn" && upgrade.level <= classLevel.level,
@@ -27,7 +27,7 @@ export const useSubClassSpells = (
     )
     .filter((spell) => spell !== undefined);
 
-  const expendableSpells = spellsUpgades
+  const expendableSpells = spellsUpgrades
     .filter(
       (upgrade) =>
         upgrade.action === "expend" && upgrade.level <= classLevel.level,
@@ -37,5 +37,5 @@ export const useSubClassSpells = (
     )
     .filter((spell) => spell !== undefined);
 
-  return { leanedSpells, expendableSpells, additionalCantrips };
+  return { learnedSpells, expendableSpells, additionalCantrips };
 };

@@ -39,7 +39,7 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
   const TEXT: SpellManagementText = t("spellManagement", {
     returnObjects: true,
   });
-  const { leanedSpells, expendableSpells, additionalCantrips } =
+  const { learnedSpells, expendableSpells, additionalCantrips } =
     useSubClassSpells(classLevel, subClass, character);
 
   const lang = i18n.language;
@@ -63,7 +63,7 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
           .flat()
           .filter(
             (spell) =>
-              !leanedSpells
+              !learnedSpells
                 .concat(additionalCantrips)
                 .some((leanedSpell) => equalsSpell(spell, leanedSpell)),
           );
@@ -72,7 +72,7 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
       default:
         return [
           character?.spells ?? [],
-          leanedSpells,
+          learnedSpells,
           additionalCantrips,
         ].flat();
     }

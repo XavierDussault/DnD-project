@@ -55,7 +55,7 @@ export const DWARVEN_COMBAT_TRAINING: SpeciesFeature = {
     proficiencie: [
       WeaponGroup.BATTLEAXE,
       WeaponGroup.HANDAXE,
-      WeaponGroup.LIGHTHAMMER,
+      WeaponGroup.LIGHT_HAMMER,
       WeaponGroup.WARHAMMER,
     ],
   },

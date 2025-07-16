@@ -37,7 +37,7 @@ export default function SpellList({
 }: Props) {
   const { learnSpell, removeSpell } = useCharacter(character?.id);
   const { classLevel, subClass } = useCharacterClassContext();
-  const { leanedSpells, additionalCantrips } = useSubClassSpells(
+  const { learnedSpells, additionalCantrips } = useSubClassSpells(
     classLevel,
     subClass,
     character,
@@ -92,7 +92,9 @@ export default function SpellList({
           spellcastingMethod={spellcastingMethod}
           canLearn={numberUnderThisLevel < maxPossible}
           sectionId={sectionId}
-          alwaysReady={[...leanedSpells, ...additionalCantrips].includes(spell)}
+          alwaysReady={[...learnedSpells, ...additionalCantrips].includes(
+            spell,
+          )}
         />
       );
     })
