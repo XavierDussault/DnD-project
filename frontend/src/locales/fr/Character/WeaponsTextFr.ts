@@ -21,7 +21,7 @@ export const WeaponsTextFr: WeaponsText = {
   [WeaponGroup.HANDAXE]: "Hachette",
   [WeaponGroup.JAVELIN]: "Javelot",
   [WeaponGroup.LANCE]: "Lance d’arçon",
-  [WeaponGroup.LIGHTHAMMER]: "Marteau léger",
+  [WeaponGroup.LIGHT_HAMMER]: "Marteau léger",
   [WeaponGroup.LONGSWORD]: "Épée longue",
   [WeaponGroup.MACE]: "Masse",
   [WeaponGroup.MAUL]: "Maillet",

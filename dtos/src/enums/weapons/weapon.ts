@@ -171,7 +171,7 @@ export const WEAPONS: Weapon[] = [
     properties: [WeaponProperty.AMMUNITION, WeaponProperty.LOADING],
   },
   {
-    group: WeaponGroup.LIGHTHAMMER,
+    group: WeaponGroup.LIGHT_HAMMER,
     type: WeaponType.MELEE,
     category: WeaponCategory.SIMPLE,
     cost: { value: 2, currency: MoneyType.GOLD },

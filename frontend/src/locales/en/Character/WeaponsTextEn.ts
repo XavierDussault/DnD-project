@@ -21,7 +21,7 @@ export const WeaponsTextEn: WeaponsText = {
   [WeaponGroup.HANDAXE]: WeaponGroup.HANDAXE,
   [WeaponGroup.JAVELIN]: WeaponGroup.JAVELIN,
   [WeaponGroup.LANCE]: WeaponGroup.LANCE,
-  [WeaponGroup.LIGHTHAMMER]: WeaponGroup.LIGHTHAMMER,
+  [WeaponGroup.LIGHT_HAMMER]: WeaponGroup.LIGHT_HAMMER,
   [WeaponGroup.LONGSWORD]: WeaponGroup.LONGSWORD,
   [WeaponGroup.MACE]: WeaponGroup.MACE,
   [WeaponGroup.MAUL]: WeaponGroup.MAUL,
