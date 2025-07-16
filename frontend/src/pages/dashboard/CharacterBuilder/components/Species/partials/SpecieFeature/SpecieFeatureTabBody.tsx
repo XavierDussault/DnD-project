@@ -16,11 +16,11 @@ function SpecieFeatureTabBody() {
     },
   );
 
-  const { character, referenceSpecie, parentSpecie } =
+  const { character, referenceSpecies, parentSpecies } =
     useCharacterSpecieContext();
 
-  const speciesFeature = referenceSpecie
-    ? mergeSpeciesFeatures(parentSpecie, referenceSpecie?.name)
+  const speciesFeature = referenceSpecies
+    ? mergeSpeciesFeatures(parentSpecies, referenceSpecies?.name)
     : [];
 
   return (
@@ -32,6 +32,7 @@ function SpecieFeatureTabBody() {
           lang={i18n.language}
           featuresText={SPECIE_MODAL_FEATURES_TEXT}
           canChoose
+          characterSpecies={referenceSpecies?.name}
         />
       </div>
     )
