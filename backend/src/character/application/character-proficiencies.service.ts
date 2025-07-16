@@ -138,12 +138,27 @@ export class CharacterProficiencyService {
     character: Character,
     referenceClass: CharacterClass,
   ) {
+    const otherSectionsChoices = [
+      character.choices.background,
+      character.choices.species,
+    ].flat();
+
     Object.keys(referenceClass.proficiencies).forEach((key) => {
       character.proficiencies[key] = character.proficiencies[key].filter(
         (proficiency: ProficienciesOptions) => {
-          if (Array.isArray(referenceClass.proficiencies[key])) {
+          if (
+            Array.isArray(referenceClass.proficiencies[key]) &&
+            !otherSectionsChoices.some((choice) =>
+              proficiency[key].includes(choice.value),
+            )
+          ) {
             return !referenceClass.proficiencies[key].includes(proficiency);
-          } else if (!Array.isArray(referenceClass.proficiencies[key])) {
+          } else if (
+            !Array.isArray(referenceClass.proficiencies[key]) &&
+            !otherSectionsChoices.some((choice) =>
+              proficiency[key].types.includes(choice.value),
+            )
+          ) {
             return referenceClass.proficiencies[key].types.includes(
               proficiency as unknown as Tool,
             );
@@ -170,7 +185,7 @@ export class CharacterProficiencyService {
 
     const oldSpeciesFeatures = mergeSpeciesFeatures(
       oldParent,
-      parentSpecies.name,
+      oldReference.name,
     );
 
     const newSpeciesFeatures = mergeSpeciesFeatures(

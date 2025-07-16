@@ -169,7 +169,7 @@ export class CharacterService {
 
     this.proficiencyService.clearClassProficiencies(character, referenceClass);
 
-    this.choiceService.clearAllChoices(character);
+    this.choiceService.clearAllSectionChoices(character, 'species');
 
     character.spells = [];
     character.spellbook = [];
@@ -260,6 +260,8 @@ export class CharacterService {
       referenceSpecies,
       parentSpecies,
     );
+
+    this.choiceService.clearAllSectionChoices(character, 'species');
 
     return this.updateCharacter(character);
   }

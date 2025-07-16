@@ -17,6 +17,7 @@ import { BackgroundName } from '~dtos/enums/background/background-name';
 import { Skill } from '~dtos/constants/skills';
 import { Tool } from '~dtos/enums/tools/tool';
 import { Background } from '~dtos/constants/background/background';
+import { Choices } from '~dtos/dto/character-dto';
 
 @Injectable()
 export class CharacterChoiceService {
@@ -104,8 +105,8 @@ export class CharacterChoiceService {
     );
   }
 
-  clearAllChoices(character: Character) {
-    character.choices = { classSelection: [], background: [], species: [] };
+  clearAllSectionChoices(character: Character, section: keyof Choices) {
+    character.choices = { ...character.choices, [section]: [] };
   }
 
   private updateChoices(
@@ -304,12 +305,15 @@ export class CharacterChoiceService {
     character: Character,
     background: Background,
   ) {
+    const otherSectionsChoices = [
+      character.choices.classSelection,
+      character.choices.species,
+    ].flat();
+
     character.proficiencies.skills = character.proficiencies.skills.filter(
       (skill) =>
         !background.skills.proficiencie.includes(skill) ||
-        character.choices.classSelection.some(
-          (choice) => choice.value === skill.name,
-        ),
+        otherSectionsChoices.some((choice) => choice.value === skill.name),
     );
     character.proficiencies.tools = character.proficiencies.tools.filter(
       (tool) =>
@@ -317,9 +321,7 @@ export class CharacterChoiceService {
           !character.choices.background.some((choice) =>
             choice.id.includes('.tools'),
           )) ||
-        character.choices.classSelection.some(
-          (choice) => choice.value === tool.name,
-        ),
+        otherSectionsChoices.some((choice) => choice.value === tool.name),
     );
     character.proficiencies.languages =
       character.proficiencies.languages.filter(
