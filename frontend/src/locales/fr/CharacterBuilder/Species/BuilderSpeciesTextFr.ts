@@ -6,6 +6,11 @@ import { SkillsTextFr } from "../../Character/SkillsTextFr";
 import { ToolsTextFr } from "../../Character/ToolsTextFr";
 import { LanguageTextFr } from "../../Character/LanguageTextFr";
 import { DragonColorTextFr } from "./DragonColorTextFr";
+import { AbilityTextFr } from "../../Character/AbilityTextFr";
+import { FeatTextFr } from "../../Character/FeatTextFr";
+import { DamageTypeTextFr } from "../../Character/DamageTypeTextFr";
+import { SpellTextFr } from "../../Character/SpellTextFr";
+import { ManeuverTextFr } from "../../Character/ManeuverTextFr";
 
 export const BuilderSpeciesTextFr: BuilderSpeciesText = {
   chooseTitle: "Choisir l'origine: Espèce",
@@ -22,6 +27,11 @@ export const BuilderSpeciesTextFr: BuilderSpeciesText = {
   specieModal: SpecieModalTextFr,
   species: SpeciesNameTextFr,
   features: SpeciesFeatureNameTextFr,
+  abilityScores: AbilityTextFr,
+  feats: FeatTextFr,
+  damageType: DamageTypeTextFr,
+  maneuver: ManeuverTextFr,
+  spell: SpellTextFr,
   skills: SkillsTextFr,
   tools: ToolsTextFr,
   languages: LanguageTextFr,

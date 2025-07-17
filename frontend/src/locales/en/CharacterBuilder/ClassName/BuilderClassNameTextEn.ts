@@ -14,13 +14,15 @@ import { LanguageTextEn } from "../../Character/LanguageTextEn";
 import { HumanoidRaceTextEn } from "../../Enemy/HumanoidRaceTextEn";
 import { MetamagicTextEn } from "../../Character/MetamagicTextEn";
 import { PactBoonTextEn } from "../../Character/PactBoonTextEn";
-import { EldritchInvovationEn as EldritchInvocationEn } from "../../Character/EldritchInvocationTextEn";
+import { EldritchInvocationEn } from "../../Character/EldritchInvocationTextEn";
 import { SpellTextEn } from "../../Character/SpellTextEn";
 import { SpellManagementTextEn } from "./SpellManagement/SpellManagementTextEn";
 import { CharacterSubClassTextEn } from "../../Character/CharacterSubClassTextEn";
 import { ManeuverTextEn } from "../../Character/ManeuverTextEn";
 import { FourElementsDisciplineTextEn } from "../../Character/FourElementsDisciplineTextEn";
 import { HunterFeatsTextEn } from "../../Character/HunterFeatsTextEn";
+import { FeatTextEn } from "../../Character/FeatTextEn";
+import { DamageTypeTextEn } from "../../Character/DamageTypeTextEn";
 
 export const BuilderClassNameTextEn: BuilderClassNameText = {
   title: "Choose a Class",
@@ -59,6 +61,11 @@ export const BuilderClassNameTextEn: BuilderClassNameText = {
   favoredTerrain: TerrainTextEn,
   favoredEnemy: EnemyTypeTextEn,
   languages: LanguageTextEn,
+  feats: FeatTextEn,
+  skills: SkillsTextEn,
+  tools: ToolsTextEn,
+  abilityScores: AbilityTextEn,
+  damageType: DamageTypeTextEn,
   humanoid: HumanoidRaceTextEn,
   metamagic: MetamagicTextEn,
   pactBoon: PactBoonTextEn,

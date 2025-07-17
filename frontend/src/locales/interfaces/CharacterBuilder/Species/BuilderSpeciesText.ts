@@ -6,6 +6,11 @@ import ToolsText from "../../Character/ToolsText";
 import DragonColorText from "./DragonColorText";
 import SpeciesNameText from "./SpeciesNameText";
 import SpeciesFeatureNameText from "./SpeciesFeatureNameText";
+import AbilityText from "../../Character/AbilityText";
+import FeatText from "../../Character/FeatText";
+import DamageTypeText from "../../Character/DamageTypeText";
+import SpellText from "../../Character/SpellText";
+import ManeuverText from "../../Character/ManeuverText";
 
 export default interface BuilderSpeciesText {
   chooseTitle: string;
@@ -17,11 +22,16 @@ export default interface BuilderSpeciesText {
   expendedRules: string;
   tabs: { speciesTraits: string; originManager: string };
   specieModal: SpecieModalText;
+  abilityScores: AbilityText;
   species: SpeciesNameText;
   features: SpeciesFeatureNameText;
   skills: SkillsText;
+  feats: FeatText;
+  damageType: DamageTypeText;
   tools: ToolsText;
   languages: LanguageText;
   dragonColor: DragonColorText;
+  maneuver: ManeuverText;
+  spell: SpellText;
   explanations: ExplanationSectionText[];
 }

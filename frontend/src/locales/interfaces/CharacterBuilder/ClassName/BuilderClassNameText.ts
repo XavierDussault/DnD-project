@@ -22,6 +22,8 @@ import CharacterSubClassText from "../../Character/CharacterSubClassText";
 import ManeuverText from "../../Character/ManeuverText";
 import FourElementsDisciplineText from "../../Character/FourElementsDisciplineText";
 import HunterFeatsText from "../../Character/HunterFeatsText";
+import FeatText from "../../Character/FeatText";
+import DamageTypeText from "../../Character/DamageTypeText";
 
 export default interface BuilderClassNameText {
   title: string;
@@ -52,6 +54,11 @@ export default interface BuilderClassNameText {
   subclasses: CharacterSubClassText;
   favoredTerrain: TerrainText;
   favoredEnemy: EnemyTypeText;
+  skills: SkillsText;
+  tools: ToolsText;
+  feats: FeatText;
+  damageType: DamageTypeText;
+  abilityScores: AbilityText;
   languages: LanguageText;
   humanoid: HumanoidRaceText;
   metamagic: MetamagicText;

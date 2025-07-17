@@ -8,8 +8,8 @@ export const DragonColorTextFr: DragonColorText = {
   [DragonColor.BRONZE]: "Bronze",
   [DragonColor.COPPER]: "Cuivre",
   [DragonColor.GOLD]: "Or",
-  [DragonColor.GREEN]: "Argent",
+  [DragonColor.GREEN]: "Vert",
   [DragonColor.RED]: "Rouge",
-  [DragonColor.SILVER]: "Silver",
+  [DragonColor.SILVER]: "Argent",
   [DragonColor.WHITE]: "Blanc",
 };

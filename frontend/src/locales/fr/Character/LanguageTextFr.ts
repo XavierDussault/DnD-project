@@ -4,7 +4,7 @@ import { LanguageName } from "~dtos/enums/languages/language-name";
 export const LanguageTextFr: LanguageText = {
   [LanguageName.ABYSSAL]: LanguageName.ABYSSAL,
   [LanguageName.CELESTIAL]: "Céleste",
-  [LanguageName.COMMON]: "Communune",
+  [LanguageName.COMMON]: "Commune",
   [LanguageName.DEEP_SPEECH]: "Langage profond",
   [LanguageName.DRACONIC]: "Draconique",
   [LanguageName.DRUIDIC]: "Druidique",

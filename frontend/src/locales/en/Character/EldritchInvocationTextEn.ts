@@ -1,7 +1,7 @@
 import EldritchInvocationText from "@/locales/interfaces/Character/EldritchInvocationText";
 import { EldritchInvocationName } from "~dtos/enums/eldritch-invocation/eldritch-invocation-name";
 
-export const EldritchInvovationEn: EldritchInvocationText = {
+export const EldritchInvocationEn: EldritchInvocationText = {
   [EldritchInvocationName.AGONIZING_BLAST]:
     EldritchInvocationName.AGONIZING_BLAST,
   [EldritchInvocationName.ARMOR_OF_SHADOWS]:
