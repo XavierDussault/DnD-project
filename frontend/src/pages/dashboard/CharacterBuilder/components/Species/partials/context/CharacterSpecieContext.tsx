@@ -3,9 +3,8 @@ import { Character } from "~dtos/dto/character-dto";
 import { CharacterSpecieContext } from "../hooks/useCharacterSpecieContext";
 import { findGlobalSpecies } from "~dtos/utils/speciesUtils";
 
-interface ProviderProps {
+interface ProviderProps extends React.PropsWithChildren {
   readonly character?: Character;
-  readonly children: JSX.Element | JSX.Element[];
 }
 
 export function CharacterSpecieProvider({
