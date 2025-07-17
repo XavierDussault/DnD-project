@@ -18,11 +18,6 @@ import { AbilityScores } from "~dtos/dto/character-dto";
 import { SubClassName } from "~dtos/enums/subclass-name";
 import { SUBCLASSES } from "~dtos/constants/subClasses/subclasses";
 
-const getAbilityOptions: Option[] = Object.values(Ability).map((ability) => ({
-  value: ability,
-  text: ability,
-}));
-
 export function getAbilityScoresImprovementInformations(): ClassFeature {
   return {
     name: ClassFeatureName.ABILITY_SCORE_IMPROVEMENT,
@@ -33,7 +28,10 @@ export function getAbilityScoresImprovementInformations(): ClassFeature {
         type: "abilityScores",
         isInfinite: true,
         updgrades: { level: 0, times: 2 },
-        options: getAbilityOptions,
+        options: Object.values(Ability).map((ability) => ({
+          value: ability,
+          text: ability,
+        })),
       },
     ],
     descriptionEn: {
