@@ -9,6 +9,7 @@ import { OptionGroup } from "~dtos/constants/classes/character-class";
 import SpecieFeatureHeader from "./partials/SpecieFeature/SpecieFeatureHeader";
 import { useCharacterSpecieContext } from "./partials/hooks/useCharacterSpecieContext";
 import { SpeciesName } from "~dtos/enums/species/species-name";
+import { translateOptionText } from "../../builder.utils";
 
 interface Props {
   readonly feature: Feature;
@@ -81,7 +82,17 @@ function SpeciesFeature({
                     id={`${optionGroup?.type}.${characterSpecies}.${feature.name}.${index}.${i}`}
                     key={`${optionGroup.section}-${optionGroup.type}[${i}]`}
                     lang={lang}
-                    optionGroup={optionGroup}
+                    optionGroup={{
+                      ...optionGroup,
+                      options: optionGroup.options.map((option) => ({
+                        value: option.value,
+                        text: translateOptionText(
+                          optionGroup.type,
+                          option.value,
+                          optionGroup.section,
+                        ),
+                      })),
+                    }}
                     text={text.select}
                     character={character}
                     onSelectionChange={(value) => handleSelectChange(value)}

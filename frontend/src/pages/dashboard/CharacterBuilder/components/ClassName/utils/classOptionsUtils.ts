@@ -58,22 +58,38 @@ export function getAvailableOptions(
   if (optionGroup.type === "expertise") {
     const skillsProficiencies = character?.proficiencies.skills;
 
-    const skillOptions = optionGroup.options.filter(
-      (option) =>
-        (skillsProficiencies?.some((skill) => skill.name === option.value) &&
-          !selectedOptions?.classSelection.some(
-            (choice) =>
-              choice.id.includes("expertise.") && choice.value === option.value,
-          )) ||
-        option.value === currentValue,
-    );
+    const skillOptions = optionGroup.options
+      .filter(
+        (option) =>
+          (skillsProficiencies?.some((skill) => skill.name === option.value) &&
+            !selectedOptions?.classSelection.some(
+              (choice) =>
+                choice.id.includes("expertise.") &&
+                choice.value === option.value,
+            )) ||
+          option.value === currentValue,
+      )
+      .map((option) => ({
+        value: option.value,
+        text: translateOptionText("skills", option.value, "className"),
+      }));
 
     const thievesToolOption = optionGroup.options.find(
       (option) => option.value === THIEVES_TOOLS.name,
     );
 
     return thievesToolOption && !allSelectedValues.has(THIEVES_TOOLS.name)
-      ? [...skillOptions, thievesToolOption]
+      ? [
+          ...skillOptions,
+          {
+            ...thievesToolOption,
+            text: translateOptionText(
+              "tools",
+              thievesToolOption.value,
+              "className",
+            ),
+          },
+        ]
       : skillOptions;
   }
 

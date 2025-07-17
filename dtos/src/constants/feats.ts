@@ -357,7 +357,7 @@ const ELEMENTAL_ADEPT: Feat = {
     {
       isInfinite: false,
       section: "species",
-      type: FeatName.ELEMENTAL_ADEPT,
+      type: "damageType",
       options: [
         DamageType.ACID,
         DamageType.COLD,

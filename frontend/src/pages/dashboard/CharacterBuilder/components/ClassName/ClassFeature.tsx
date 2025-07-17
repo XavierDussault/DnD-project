@@ -33,7 +33,6 @@ function ClassFeature({
   const handleSelectChange = (updateChoiceRequest: UpdateChoiceRequest) => {
     updateChoice(updateChoiceRequest);
   };
-
   const descriptions =
     lang === "en" ? feature.descriptionEn : feature.descriptionFr;
 

@@ -613,7 +613,7 @@ export const FEAT: SpeciesFeature = {
     {
       isInfinite: false,
       section: "species",
-      type: "feat",
+      type: "feats",
       options: FEATS.map((feat) => ({
         text: feat.name,
         value: feat.name,
@@ -645,7 +645,7 @@ export const DRACONIC_ANCESTRY: SpeciesFeature = {
     {
       isInfinite: false,
       section: "species",
-      type: "draconic-ancestry",
+      type: "dragonColor",
       options: DRACONIC_ANCESTRIES.map((ancestry) => ({
         text: ancestry.color,
         value: ancestry.color,
@@ -685,16 +685,16 @@ export const DRACONIC_ANCESTRY: SpeciesFeature = {
           createDescriptionTable(
             ["Dragon", "Type de dégats", "Souffle"],
             [
-              ["Argent", "Cold", "15 ft. cone (Con. save)"],
-              ["Blanc", "Cold", "15 ft. cone (Con. save)"],
-              ["Bleu", "Lightning", "5 by 30 ft. line (Dex. save)"],
-              ["Bronze", "Lightning", "5 by 30 ft. line (Dex. save)"],
-              ["Cuivre", "Acid", "5 by 30 ft. line (Dex. save)"],
-              ["Laiton", "Fire", "5 by 30 ft. line (Dex. save)"],
-              ["Noir", "Acid", "5 by 30 ft. line (Dex. save)"],
-              ["Or", "Fire", "15 ft. cone (Dex. save)"],
-              ["Rouge", "Fire", "15 ft. cone (Dex. save)"],
-              ["Vert", "Poison", "15 ft. cone (Con. save)"],
+              ["Argent", "Froid", "cône de 15 pieds (sauvegarde Con.)"],
+              ["Blanc", "Froid", "cône de 15 pieds (sauvegarde Con.)"],
+              ["Bleu", "Foudre", "ligne de 5 par 30 pieds (sauvegarde Dex.)"],
+              ["Bronze", "Foudre", "ligne de 5 par 30 pieds (sauvegarde Dex.)"],
+              ["Cuivre", "Acide", "ligne de 5 par 30 pieds (sauvegarde Dex.)"],
+              ["Laiton", "Feu", "ligne de 5 par 30 pieds (sauvegarde Dex.)"],
+              ["Noir", "Acide", "ligne de 5 par 30 pieds (sauvegarde Dex.)"],
+              ["Or", "Feu", "cône de 15 pieds (sauvegarde Dex.)"],
+              ["Rouge", "Feu", "cône de 15 pieds (sauvegarde Dex.)"],
+              ["Vert", "Poison", "cône de 15 pieds (sauvegarde Con.)"],
             ],
           ),
         ],

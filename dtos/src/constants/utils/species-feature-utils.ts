@@ -132,8 +132,8 @@ export function createLanguagesFeature(
         isInfinite: false,
         section: "species",
         type: "languages",
-        options: CHOOSABLE_LANGUAGES.filter((language) =>
-          baseLanguages.includes(language),
+        options: CHOOSABLE_LANGUAGES.filter(
+          (language) => !baseLanguages.includes(language),
         ).map((language) => ({
           text: language.name,
           value: language.name,
