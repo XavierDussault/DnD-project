@@ -1,0 +1,83 @@
+import { CharacterClass } from "~dtos/constants/classes/character-class";
+import {
+  findReferenceClass,
+  getAbilityScoreModifier,
+} from "~dtos/constants/utils/classes-utils";
+import { AbilityScores, ClassLevel } from "~dtos/dto/character-dto";
+import { Ability } from "~dtos/enums/ability";
+import { ClassName } from "~dtos/enums/class-name";
+
+const SPELLCASTING_ABILITIES = [
+  Ability.CHARISMA,
+  Ability.INTELLIGENCE,
+  Ability.WISDOM,
+];
+
+function getMaxCantrips(level: number, characterClass?: CharacterClass) {
+  const cantripsColumn =
+    characterClass?.table?.columns?.find(
+      (column) => column.key === "cantrips",
+    ) ?? undefined;
+  return cantripsColumn ? (cantripsColumn.values[level - 1] as number) ?? 0 : 0;
+}
+
+function getMaxSpellsKnown(
+  { name, level }: ClassLevel,
+  abilityScores: AbilityScores,
+  characterClass?: CharacterClass,
+) {
+  const spellKnowColumn =
+    characterClass?.table?.columns?.find((column) => column.key === "spells") ??
+    undefined;
+
+  if (spellKnowColumn) {
+    return (spellKnowColumn.values[level - 1] as number) ?? 0;
+  }
+
+  const spellSlotsColumns = characterClass?.table?.spellsSlotsColumns;
+
+  if (spellSlotsColumns?.length === 9) {
+    const spellCasingAbility = Array.isArray(characterClass?.primaryAbility)
+      ? characterClass?.primaryAbility.find((ability) =>
+          SPELLCASTING_ABILITIES.includes(ability),
+        )
+      : (characterClass?.primaryAbility as Ability);
+
+    const spellcastingMod = spellCasingAbility
+      ? getAbilityScoreModifier(Ability.CHARISMA, abilityScores)
+      : 0;
+    const modifierSpellCount = spellcastingMod >= 0 ? spellcastingMod : 0;
+
+    return modifierSpellCount + level;
+  }
+
+  if (name === ClassName.PALADIN) {
+    const paladinSpellcastingMod = getAbilityScoreModifier(
+      Ability.CHARISMA,
+      abilityScores,
+    );
+    const modifierSpellCount =
+      paladinSpellcastingMod >= 0 ? paladinSpellcastingMod : 0;
+    const spellCount = modifierSpellCount + Math.floor(level / 2);
+    return spellCount > 0 ? spellCount : 1;
+  }
+  return 0;
+}
+
+export function getMaxSpellsToLearn(
+  classLevel: ClassLevel,
+  abilityScores: AbilityScores,
+) {
+  const referenceClass = findReferenceClass(
+    classLevel.name,
+    classLevel.edition,
+  );
+  const maxCantrips = getMaxCantrips(classLevel.level, referenceClass);
+  const maxSpells = getMaxSpellsKnown(
+    classLevel,
+    abilityScores,
+    referenceClass,
+  );
+
+  return { maxCantrips, maxSpells };
+}

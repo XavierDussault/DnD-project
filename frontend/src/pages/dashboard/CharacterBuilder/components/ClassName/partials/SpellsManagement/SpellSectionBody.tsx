@@ -6,7 +6,6 @@ import {
   filterHigherLevels,
   filterSpellClass,
   findMaxSpellLevel,
-  getMaxSpellsToLearn,
   sortSpells,
 } from "~dtos/utils/spellsUtils";
 import { useTranslation } from "react-i18next";
@@ -15,6 +14,7 @@ import SpellFilters from "./SpellFilters/SpellFilters";
 import SpellList from "./SpellList";
 import { useCharacterSpellContext } from "../hooks/useCharacterSpellContext";
 import { useSubClassSpells } from "../hooks/useSubClassSpells";
+import { getMaxSpellsToLearn } from "../../utils/spellUtils";
 
 interface Props {
   readonly hasFilters: boolean;
