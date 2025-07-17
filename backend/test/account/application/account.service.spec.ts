@@ -1,11 +1,12 @@
 import { AccountService } from 'src/account/application/account.service';
 import { AuthUser } from 'src/auth/domain/auth-user';
-import { AccountAssembler } from 'src/account/application/assemblers/account-assemblers';
+import { AccountAssembler } from 'src/account/application/assemblers/account.assembler';
 import { AccountRepository } from 'src/account/domain/account-repository';
 import { Test } from '@nestjs/testing';
 import { composeMockers, overrideDb } from 'test/module-fixtures';
 import { createAccount } from '../domain/account.fixture';
 import { createAccountDto } from './account-dto.fixture';
+import { AccountNotFoundException } from 'src/account/domain/exceptions/account-not-found-exception';
 
 describe('AccountService', () => {
   const CURRENT_USER = { uid: 'user-id', email: 'user-email' };
@@ -34,7 +35,7 @@ describe('AccountService', () => {
   });
 
   describe('getCurrentUserAccount', () => {
-    it('should return the account DTO ', async () => {
+    it('should return the account DTO', async () => {
       const account = createAccount();
       accountRepository.findByUserId.mockResolvedValue(account);
 
@@ -42,7 +43,41 @@ describe('AccountService', () => {
 
       expect(result).toEqual(createAccountDto(account));
     });
+
+    it('should throw AccountNotFoundException if no account matches user ID', async () => {
+      accountRepository.findByUserId.mockResolvedValue(null);
+
+      await expect(accountService.getCurrentUserAccount()).rejects.toThrow(
+        AccountNotFoundException,
+      );
+    });
   });
 
-  //TODO test update function
+  describe('updateAccount', () => {
+    const updateRequest = { userName: 'newName', onboarded: true };
+
+    it('should update an existing account and return the updated DTO', async () => {
+      const existingAccount = createAccount();
+      const updatedAccount = { ...existingAccount, ...updateRequest };
+      const expectedDto = createAccountDto(updatedAccount);
+
+      accountRepository.findById.mockResolvedValue(existingAccount);
+      accountRepository.save.mockResolvedValue(updatedAccount);
+
+      const result = await accountService.updateAccount(
+        existingAccount.id,
+        updateRequest,
+      );
+
+      expect(result).toEqual(expectedDto);
+    });
+
+    it('should return AccountNotFoundException if no account match UserId', async () => {
+      accountRepository.findByUserId.mockResolvedValue(null);
+
+      await expect(
+        accountService.updateAccount('random-id', updateRequest),
+      ).rejects.toThrow(AccountNotFoundException);
+    });
+  });
 });

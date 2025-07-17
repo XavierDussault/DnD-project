@@ -14,8 +14,4 @@ export class AccountAssembler {
       account.createdAt,
     );
   }
-
-  toDtos(accounts: Account[]) {
-    return accounts.map((account) => this.toDto(account));
-  }
 }

@@ -1,5 +1,6 @@
 import { MockFactory, TestingModuleBuilder } from '@nestjs/testing';
 import { AccountRepository } from 'src/account/domain/account-repository';
+import { FindAccountModule } from 'src/account/find-account.module';
 import { ExternalAuthModule } from 'src/auth/external-auth.module';
 import { GoogleOAuth2 } from 'src/auth/infrastructure/google-oauth2';
 import { BaseConfig } from 'src/config/base.config';
@@ -36,15 +37,42 @@ export const overrideAuth: ModuleFixture = (builder) => {
 export const overrideLogger = () => {
   return (token) => {
     if (token === RequestLogger) {
-      return {};
+      return {
+        error: jest.fn(),
+        log: jest.fn(),
+        warn: jest.fn(),
+      };
     }
   };
 };
 
+export const overrideRepoModules = (builder) => {
+  builder.overrideModule(FindAccountModule).useModule(
+    class M {
+      static register() {
+        return {
+          module: M,
+          providers: [
+            {
+              provide: AccountRepository,
+              useValue: {
+                findByUserId: jest.fn(),
+                save: jest.fn(),
+                findById: jest.fn(),
+                existsForUser: jest.fn(),
+              },
+            },
+          ],
+          exports: [AccountRepository],
+        };
+      }
+    }.register(),
+  );
+};
+
 export const overrideDb: ModuleFixture = (builder) => {
   builder.overrideModule(PrismaModule).useModule(class M {});
-  // .overrideProvider(TaskRepository)
-  // .useValue({});
+
   return (token) => {
     if (token === PrismaService) {
       return {};

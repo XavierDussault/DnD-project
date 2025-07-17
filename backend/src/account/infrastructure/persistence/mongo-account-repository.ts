@@ -1,7 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { Account } from 'src/account/domain/account';
 import { AccountRepository } from 'src/account/domain/account-repository';
-import { AccountNotFoundException } from 'src/account/domain/exceptions/account-not-found-exception';
 import { PrismaService } from 'src/prisma/prisma.service';
 
 @Injectable()
@@ -30,27 +29,15 @@ export class MongoAccountRepository implements AccountRepository {
   }
 
   async findByUserId(userId: string) {
-    const account = await this.prisma.account.findUnique({
+    return await this.prisma.account.findUnique({
       where: { userId },
     });
-
-    if (!account) {
-      throw new AccountNotFoundException();
-    }
-
-    return account;
   }
 
   async findById(id: string): Promise<Account> {
-    const account = await this.prisma.account.findUnique({
+    return await this.prisma.account.findUnique({
       where: { id },
     });
-
-    if (!account) {
-      throw new AccountNotFoundException();
-    }
-
-    return account;
   }
 
   async existsForUser(email: string) {

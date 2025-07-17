@@ -3,6 +3,7 @@ import { AccountRepository } from 'src/account/domain/account-repository';
 import { AuthUser } from 'src/auth/domain/auth-user';
 import { AccountAssembler } from './assemblers/account.assembler';
 import { UpdateAccountRequest } from '../api/requests/update-account-request';
+import { AccountNotFoundException } from '../domain/exceptions/account-not-found-exception';
 
 @Injectable()
 export class AccountService {
@@ -15,11 +16,20 @@ export class AccountService {
 
   async getCurrentUserAccount() {
     const account = await this.accountRepository.findByUserId(this.user.uid);
+
+    if (!account) {
+      throw new AccountNotFoundException();
+    }
+
     return this.accountAssembler.toDto(account);
   }
 
-  async update(accountId: string, updateRequest: UpdateAccountRequest) {
+  async updateAccount(accountId: string, updateRequest: UpdateAccountRequest) {
     const account = await this.accountRepository.findById(accountId);
+
+    if (!account) {
+      throw new AccountNotFoundException();
+    }
 
     account.userName = updateRequest.userName;
     account.onboarded = updateRequest.onboarded;

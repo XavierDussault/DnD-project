@@ -7,6 +7,7 @@ export function createAccountDto(account: Account) {
     account.userId,
     account.userName,
     account.email,
+    account.onboarded,
     account.createdAt,
   );
 }

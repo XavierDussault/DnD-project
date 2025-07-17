@@ -27,7 +27,7 @@ export class AccountController {
     @Body() request: UpdateAccountRequest,
     @Res() res: Response,
   ) {
-    const account = await this.accountService.update(accountId, request);
+    const account = await this.accountService.updateAccount(accountId, request);
     return res.status(HttpStatus.OK).json(account);
   }
 }

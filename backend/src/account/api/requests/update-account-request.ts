@@ -1,4 +1,4 @@
-import { IsArray, IsBoolean, IsNotEmpty, IsOptional } from 'class-validator';
+import { IsBoolean, IsNotEmpty, IsOptional } from 'class-validator';
 import { UpdateAccountRequest as Request } from '~dtos/requests/update-account-request';
 
 export class UpdateAccountRequest implements Request {
