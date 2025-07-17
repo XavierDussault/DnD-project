@@ -16,18 +16,15 @@ export class AccountController {
   constructor(private readonly accountService: AccountService) {}
 
   @Get('me')
-  async me(@Res() res: Response) {
-    const account = await this.accountService.getCurrentUserAccount();
-    return res.status(HttpStatus.OK).json(account);
+  async me() {
+    return await this.accountService.getCurrentUserAccount();
   }
 
   @Put(':id')
   async update(
     @Param('id') accountId: string,
     @Body() request: UpdateAccountRequest,
-    @Res() res: Response,
   ) {
-    const account = await this.accountService.updateAccount(accountId, request);
-    return res.status(HttpStatus.OK).json(account);
+    return this.accountService.updateAccount(accountId, request);
   }
 }
