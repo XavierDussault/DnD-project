@@ -31,9 +31,17 @@ function SpeciesSelection() {
   const [selectedSpecie, setSelectedSpecie] = useState<SpecieCore | Specie>();
   const [showChooseSpecieModal, setShowChooseSpecieModal] = useState(false);
 
-  const actualSpecies = SPECIES.filter((specie) => specie.edition === 2024);
-  const legacySpecies = SPECIES.filter((specie) => specie.edition === 2014);
-  const otherSourcesSpecies = SPECIES.filter(
+  const sortedSpecies = SPECIES.sort((a, b) =>
+    SPECIES_NAMES[a.name].localeCompare(SPECIES_NAMES[b.name]),
+  );
+
+  const actualSpecies = sortedSpecies.filter(
+    (specie) => specie.edition === 2024,
+  );
+  const legacySpecies = sortedSpecies.filter(
+    (specie) => specie.edition === 2014,
+  );
+  const otherSourcesSpecies = sortedSpecies.filter(
     (specie) => specie.source !== Source.PLAYER_HANDBOOK,
   );
 
