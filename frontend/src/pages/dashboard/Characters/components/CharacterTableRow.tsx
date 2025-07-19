@@ -9,6 +9,7 @@ import { Character } from "~dtos/dto/character-dto";
 import CharacterClassText from "@/locales/interfaces/Character/CharacterClassText";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
 import Loading from "@/components/Loading";
+import SpeciesNameText from "@/locales/interfaces/CharacterBuilder/Species/SpeciesNameText";
 
 interface Props {
   readonly character: Character;
@@ -25,6 +26,10 @@ export function CharacterTableRow({
   const classNames: CharacterClassText = t(`classNames`, {
     returnObjects: true,
   });
+  const species: SpeciesNameText = t(`species`, {
+    returnObjects: true,
+  });
+
   const menuButtonRef = createRef<HTMLDivElement>();
   const [menuPlacement, setMenuPlacement] = useState<"top-end" | "bottom-end">(
     "bottom-end",
@@ -110,7 +115,9 @@ export function CharacterTableRow({
         <div className="mt-0.5 whitespace-nowrap text-xs text-slate-500" />
       </Table.Td>
       <Table.Td className="border-dashed py-4 dark:bg-darkmode-600">
-        {character.species?.name ?? t("attributes.noSpecies")}
+        {character.species?.name
+          ? species[character.species?.name]
+          : t("attributes.noSpecies")}
         <div className="mt-0.5 whitespace-nowrap text-xs text-slate-500" />
       </Table.Td>
       <Table.Td className="border-dashed py-4 dark:bg-darkmode-600">

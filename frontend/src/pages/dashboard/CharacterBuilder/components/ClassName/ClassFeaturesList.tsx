@@ -1,7 +1,6 @@
-import { ClassFeature as Feature } from "~dtos/constants/classes/character-class";
 import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
-import { mapAndSortClassFeatures } from "./utils/classUtils";
 import ClassFeature from "./ClassFeature";
+import { Feature } from "~dtos/constants/classes/character-class";
 
 interface Props {
   readonly classFeatures?: Feature[];
@@ -9,8 +8,8 @@ interface Props {
   readonly featuresText: ClassModalText["features"];
 }
 
-function ClassFeaturesList({ classFeatures, lang, featuresText }: Props) {
-  return mapAndSortClassFeatures(classFeatures ?? []).map((feat) => (
+function ClassFeaturesList({ classFeatures = [], lang, featuresText }: Props) {
+  return classFeatures.map((feat) => (
     <ClassFeature
       key={`${feat.level}.${feat.name}`}
       feature={feat}

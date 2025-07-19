@@ -8,7 +8,7 @@ import {
   SubClass,
 } from '~dtos/constants/classes/character-class';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
-import { findReferenceSubClass } from '~dtos/constants/utils/classes-utils';
+import { findReferenceSubClass } from '~dtos/utils/classNameUtils';
 import { SubClassName } from '~dtos/enums/subclass-name';
 import { SubClassFeatureName } from '~dtos/enums/subclass-feature-name';
 import { removeItem } from './character.utils';
@@ -62,7 +62,9 @@ export class CharacterChoiceService {
   ) {
     character.choices.classSelection.forEach((choice) => {
       if (newLevel < choice.level) {
-        const proficiencyKey = this.findProficiencyKey(choice.id);
+        const proficiencyKey = this.proficiencyService.findProficiencyKey(
+          choice.id,
+        );
         if (proficiencyKey) {
           this.proficiencyService.updateProficiencies(
             character,
@@ -132,7 +134,9 @@ export class CharacterChoiceService {
     newChoice: Choice,
     request: UpdateChoiceRequest,
   ) {
-    const proficiencyKey = this.findProficiencyKey(request.id);
+    const proficiencyKey = this.proficiencyService.findProficiencyKey(
+      request.id,
+    );
 
     if (existingChoice) {
       this.updateChoices(character, request, existingChoice.value);
@@ -249,18 +253,6 @@ export class CharacterChoiceService {
 
     const maxSpellLevel = findMaxSpellLevel(referenceClass, newLevel);
     return matchingSpell?.level <= maxSpellLevel;
-  }
-
-  private findProficiencyKey(input: string): keyof Proficiencies | undefined {
-    const keys: (keyof Proficiencies)[] = [
-      'armor',
-      'savingThrows',
-      'skills',
-      'tools',
-      'weapons',
-      'languages',
-    ];
-    return keys.find((key) => input.includes(key));
   }
 
   private addSubclassProficiencies(character: Character, subclass: SubClass) {

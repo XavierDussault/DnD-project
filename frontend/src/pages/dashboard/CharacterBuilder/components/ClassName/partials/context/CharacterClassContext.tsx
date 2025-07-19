@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { findReferenceClass } from "~dtos/constants/utils/classes-utils";
+import { findReferenceClass } from "~dtos/utils/classNameUtils";
 import { Character, ClassLevel } from "~dtos/dto/character-dto";
 import { CharacterClassContext } from "../hooks/useCharacterClassContext";
 

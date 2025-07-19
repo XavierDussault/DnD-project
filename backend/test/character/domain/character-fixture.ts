@@ -1,18 +1,41 @@
 import { Character } from 'src/character/domain/character';
+import { AdvancementType } from '~dtos/enums/advancement-type';
+import { EncumbraceType } from '~dtos/enums/encumbrance-type';
+import { HitPointsManagement } from '~dtos/enums/hit-points-management';
 
-export function createCharacter(character: Partial<Character>): Character {
+export function createCharacterFixture(
+  character: Partial<Character>,
+): Character {
   return {
     id: 'character-id',
     accountId: 'account-id',
     xp: 0,
     classes: [],
-    background: undefined,
-    characteristics: undefined,
-    notes: undefined,
-    preferences: undefined,
-    healthPoints: undefined,
-    choices: undefined,
-    proficiencies: undefined,
+    background: { characteristics: null, feature: null },
+    characteristics: {},
+    notes: {
+      allies: '',
+      backstory: '',
+      enemies: '',
+      organizations: '',
+      other: '',
+    },
+    preferences: {
+      advancementType: AdvancementType.XP,
+      coinWeight: false,
+      encumbranceType: EncumbraceType.USE,
+      hitPointType: HitPointsManagement.FIXED,
+    },
+    healthPoints: { rolledHp: 0, hpModifier: 0, overrideHp: 0 },
+    choices: { background: [], classSelection: [], species: [] },
+    proficiencies: {
+      armor: [],
+      languages: [],
+      savingThrows: [],
+      skills: [],
+      tools: [],
+      weapons: [],
+    },
     spells: [],
     spellbook: [],
     abilityScores: undefined,

@@ -18,7 +18,7 @@ import { ClassName } from "~dtos/enums/class-name";
 import ConfirmDeleteModal from "@/components/Modal/ConfirmDeleteModal";
 import ConfirmDeleteModalText from "@/locales/interfaces/Modals/ConfirmDeleteModalText";
 import ClassTableComponent from "./ClassTableComponent";
-import { findReferenceClass } from "~dtos/constants/utils/classes-utils";
+import { findReferenceClass } from "~dtos/utils/classNameUtils";
 import Loading from "@/components/Loading";
 import ClassFeatureSelectionTabGroup from "./ClassFeatureSelectionTabGroup";
 import { CharacterClassProvider } from "./partials/context/CharacterClassContext";
