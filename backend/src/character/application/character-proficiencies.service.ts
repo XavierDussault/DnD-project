@@ -12,7 +12,7 @@ import {
   WeaponCategory,
   WeaponGroup,
 } from '~dtos/enums/weapons/weapon-classification';
-import { Character, Proficiencies } from '../domain/character';
+import { Character, Choices, Proficiencies } from '../domain/character';
 import { Specie, SpecieCore } from '~dtos/constants/species/species';
 import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
 import { ProficienciesSelection } from '~dtos/constants/proficienciesSelection';
@@ -21,158 +21,100 @@ import {
   mergeSpeciesFeatures,
 } from '~dtos/utils/speciesUtils';
 import { AbilityScores } from '@prisma/client';
+import { findReferenceBackground } from '~dtos/utils/backgroundUtils';
+import { findReferenceClass } from '~dtos/utils/classNameUtils';
 
+type ProficiencyKey = keyof Proficiencies;
+type ProficiencyTypes =
+  | ArmorType
+  | WeaponCategory
+  | WeaponGroup
+  | Tool
+  | Language
+  | Ability
+  | Skill;
 @Injectable()
 export class CharacterProficiencyService {
-  PROFICIENCY_KEYS = [
+  private PROFICIENCY_KEYS: ProficiencyKey[] = [
     'armor',
     'weapons',
+    'tools',
     'languages',
     'savingThrows',
     'skills',
-    'tools',
   ];
+
+  private PROFICIENCY_SOURCES = {
+    armor: Object.values(ArmorType),
+    weapons: [...Object.values(WeaponCategory), ...Object.values(WeaponGroup)],
+    tools: ALL_TOOLS,
+    languages: ALL_LANGUAGES,
+    savingThrows: Object.values(Ability),
+    skills: SKILLS,
+  };
 
   updateProficiencies(
     character: Character,
-    key: string,
+    key: ProficiencyKey,
     oldValue: string,
     newValue?: string,
   ) {
-    const sources = {
-      tools: ALL_TOOLS,
-      skills: SKILLS,
-      languages: ALL_LANGUAGES,
-    };
-    const source = sources[key] || null;
+    const proficiencyList = this.getProficiencyMap(character)[key];
 
-    const proficiencyList = character.proficiencies[key];
-
-    if (source) {
-      character.proficiencies[key] = newValue
-        ? proficiencyList.map((item) =>
-            item.name === oldValue
-              ? source.find(
-                  (proficiency: Skill | Tool | Language) =>
-                    proficiency.name === newValue,
-                )
-              : item,
-          )
-        : proficiencyList.filter((item) => item.name !== oldValue);
-    } else {
-      character.proficiencies[key] = newValue
-        ? proficiencyList.map((item) => (item === oldValue ? newValue : item))
-        : proficiencyList.filter((item) => item !== oldValue);
-    }
+    character.proficiencies[key] = newValue
+      ? proficiencyList.map((item) =>
+          this.matchProficiencyValue(item, oldValue)
+            ? this.getSourceProficiency(key, newValue)
+            : item,
+        )
+      : proficiencyList.filter(
+          (item) => this.getProficiencyValue(item) !== oldValue,
+        );
   }
 
-  addProficiency(character: Character, key: string, value: string) {
-    const sources = {
-      tools: ALL_TOOLS,
-      skills: SKILLS,
-      languages: ALL_LANGUAGES,
-    };
-    const source = sources[key] || null;
+  addProficiency(character: Character, key: ProficiencyKey, value: string) {
+    const proficiency = this.getSourceProficiency(key, value);
 
-    if (source) {
-      const proficiency = source.find((item) => item.name === value);
-      if (proficiency) {
-        character.proficiencies[key].push(proficiency);
+    if (proficiency) {
+      const targetArray = this.getProficiencyMap(character)[key];
+
+      if (targetArray && !targetArray.includes(proficiency as never)) {
+        targetArray.push(proficiency as never);
       }
-    } else {
-      character.proficiencies[key].push(
-        value as ArmorType | Ability | WeaponCategory | WeaponGroup,
-      );
     }
   }
 
-  findProficiencyKey(input: string) {
-    const keys = Object.keys({
-      armor: [],
-      savingThrows: [],
-      skills: [],
-      tools: [],
-      weapons: [],
-      languages: [],
-    } as Proficiencies) as (keyof Proficiencies)[];
-
-    return keys.find((key) => input.includes(key));
+  findProficiencyKey(input: string): ProficiencyKey | undefined {
+    return this.PROFICIENCY_KEYS.find((key) => input.includes(key));
   }
 
   addClassProficiencies(character: Character, referenceClass: CharacterClass) {
     // TODO comprendre la logique de multiclass
 
-    const mergeProficiencies = <T>(
-      characterProficiencies: T[],
-      classProficiencies: T[] | { types: T[]; maxOptions: number },
-    ): T[] => {
-      if (Array.isArray(classProficiencies)) {
-        return [...characterProficiencies, ...classProficiencies];
-      }
-      return characterProficiencies;
-    };
+    this.PROFICIENCY_KEYS.forEach((key) => {
+      const classProficiencies = referenceClass.proficiencies[key];
 
-    character.proficiencies = {
-      ...character.proficiencies,
-      armor: mergeProficiencies(
-        character.proficiencies.armor,
-        referenceClass.proficiencies.armor,
-      ),
-      weapons: mergeProficiencies(
-        character.proficiencies.weapons,
-        referenceClass.proficiencies.weapons,
-      ),
-      savingThrows: mergeProficiencies(
-        character.proficiencies.savingThrows,
-        referenceClass.proficiencies.savingThrows,
-      ),
-      tools: mergeProficiencies(
-        character.proficiencies.tools,
-        referenceClass.proficiencies.tools,
-      ),
-      skills: character.proficiencies.skills,
-    };
+      if (Array.isArray(classProficiencies)) {
+        classProficiencies.forEach((item) => {
+          this.addProficiency(character, key, this.getProficiencyValue(item));
+        });
+      }
+    });
   }
 
   clearClassProficiencies(
     character: Character,
     referenceClass: CharacterClass,
   ) {
-    const otherSectionsChoices = [
-      character.choices.background,
-      character.choices.species,
-    ].flat();
+    // TODO check for background and species base proficiencies
 
-    Object.keys(referenceClass.proficiencies).forEach((key) => {
-      character.proficiencies[key] = character.proficiencies[key].filter(
-        (proficiency: ProficienciesOptions) => {
-          if (
-            Array.isArray(referenceClass.proficiencies[key]) &&
-            !otherSectionsChoices.some((choice) =>
-              proficiency[key].includes(choice.value),
-            )
-          ) {
-            return !referenceClass.proficiencies[key].includes(proficiency);
-          } else if (
-            !Array.isArray(referenceClass.proficiencies[key]) &&
-            !otherSectionsChoices.some((choice) =>
-              proficiency[key].types.includes(choice.value),
-            )
-          ) {
-            return referenceClass.proficiencies[key].types.includes(
-              proficiency as unknown as Tool,
-            );
-          }
-        },
-      );
-    });
+    this.removeProficienciesFromSource(
+      referenceClass.proficiencies,
+      character,
+      'classSelection',
+    );
 
-    character.choices.classSelection.forEach((choice) => {
-      const proficiencyKey = this.findProficiencyKey(choice.id);
-      if (proficiencyKey) {
-        this.updateProficiencies(character, proficiencyKey, choice.value);
-      }
-    });
+    this.removeSectionChoices(character, 'classSelection');
   }
 
   updateSpeciesProficiencies(
@@ -185,77 +127,53 @@ export class CharacterProficiencyService {
 
     const oldSpeciesFeatures = mergeSpeciesFeatures(
       oldParent,
-      oldReference.name,
+      oldReference?.name,
+    );
+    const newSpeciesFeatures = parentSpecies.features.concat(
+      referenceSpecies.features,
     );
 
-    const newSpeciesFeatures = mergeSpeciesFeatures(
-      parentSpecies,
-      referenceSpecies.name,
+    const oldProficiencies = oldSpeciesFeatures.flatMap((feat) =>
+      this.PROFICIENCY_KEYS.flatMap((key) => feat[key]?.proficiencie ?? []),
     );
 
-    oldSpeciesFeatures.forEach((feat) => {
-      this.PROFICIENCY_KEYS.forEach((key) => {
-        const proficienciesSelection: ProficienciesSelection = feat[key];
-        const featureProficiencies = proficienciesSelection?.proficiencie ?? [];
-        const parentProficiencies = oldParent[key]?.proficiencie ?? [];
+    this.removeProficienciesFromSource(
+      [oldProficiencies, oldParent?.languages.proficiencie ?? []].flat(),
+      character,
+      'species',
+    );
 
-        const toRemove = [...featureProficiencies, ...parentProficiencies];
-
-        character.proficiencies[key] = character.proficiencies[key].filter(
-          (proficiency) => !toRemove.includes(proficiency),
-        );
-      });
-    });
+    this.removeSectionChoices(character, 'species');
 
     this.PROFICIENCY_KEYS.forEach((key) => {
-      const merged = parentSpecies[key]?.proficiencie
-        ? [...parentSpecies[key].proficiencie]
-        : [];
+      const allProficiencies = [
+        ...(parentSpecies[key]?.proficiencie ?? []),
+        ...newSpeciesFeatures.flatMap((feat) => feat[key]?.proficiencie ?? []),
+      ];
+      const current = this.getProficiencyMap(character)[key];
 
-      newSpeciesFeatures.forEach((feat) => {
-        const proficienciesSelection: ProficienciesSelection = feat[key];
-        if (proficienciesSelection) {
-          merged.push(...proficienciesSelection.proficiencie);
+      allProficiencies.forEach((prof) => {
+        const profValue = this.getProficiencyValue(prof);
+        if (!current.some((p) => this.getProficiencyValue(p) === profValue)) {
+          current.push(prof as never);
         }
       });
-
-      const unique = Array.from(
-        new Map(
-          merged.map((item) => [item?.name ?? item?.type ?? item, item]),
-        ).values(),
-      );
-
-      character.proficiencies[key] = unique;
     });
 
-    character.proficiencies.languages = Array.from(
-      new Map(
-        character.proficiencies.languages.map((item) => [
-          item?.name ?? item,
-          item,
-        ]),
-      ).values(),
-    );
-
+    // TODO move following in SpeciesService
     const fleetOfFootFeature = newSpeciesFeatures.find(
       (feat) => feat.name === SpeciesFeatureName.FLEET_OF_FOOT,
     );
+    character.speed = fleetOfFootFeature?.speed ?? parentSpecies.speed;
 
-    const darkvisionFeature = newSpeciesFeatures.reduce(
-      (max, feat) =>
-        feat.darkvision &&
-        (typeof max?.darkvision !== 'number' ||
-          feat.darkvision > (max.darkvision ?? 0))
-          ? feat
-          : max,
-      undefined as (typeof newSpeciesFeatures)[number] | undefined,
+    const maxDarkvision = Math.max(
+      0,
+      ...newSpeciesFeatures.map((feat) => feat.darkvision ?? 0),
     );
+    character.darkvision = maxDarkvision;
 
-    character.speed = fleetOfFootFeature
-      ? fleetOfFootFeature.speed
-      : parentSpecies.speed;
     character.size = parentSpecies.size;
-    character.darkvision = darkvisionFeature?.darkvision ?? 0;
+
     character.conditionAdvantage = newSpeciesFeatures.flatMap(
       (feat) => feat.conditionAdvantage ?? [],
     );
@@ -276,10 +194,159 @@ export class CharacterProficiencyService {
       .flatMap((feat) => feat.abilityIncrease ?? [])
       .forEach((inc) => {
         inc.abilities.forEach((ability) => {
-          abilityScores[ability] = (abilityScores[ability] ?? 10) + inc.score;
+          abilityScores[ability] = abilityScores[ability] + inc.score;
         });
       });
 
     character.abilityScores = abilityScores;
+  }
+
+  private getProficiencyMap(character: Character) {
+    return {
+      armor: character.proficiencies.armor as ArmorType[],
+      weapons: character.proficiencies.weapons as (
+        | WeaponCategory
+        | WeaponGroup
+      )[],
+      tools: character.proficiencies.tools as Tool[],
+      languages: character.proficiencies.languages as Language[],
+      savingThrows: character.proficiencies.savingThrows as Ability[],
+      skills: character.proficiencies.skills as Skill[],
+    } satisfies Record<ProficiencyKey, unknown[]>;
+  }
+
+  private matchProficiencyValue(
+    item: ProficiencyTypes,
+    value: string,
+  ): boolean {
+    return this.getProficiencyValue(item) === value;
+  }
+
+  private getProficiencyValue(item: ProficiencyTypes): string {
+    return typeof item === 'object' && 'name' in item ? item.name : item;
+  }
+
+  private getSourceProficiency(key: ProficiencyKey, value: string) {
+    return this.PROFICIENCY_SOURCES[key].find((item) =>
+      this.matchProficiencyValue(item, value),
+    );
+  }
+
+  private getPreservedProficiencies(
+    character: Character,
+    key: ProficiencyKey,
+    excludedSection?: keyof Choices,
+  ): Set<string> {
+    // TODO adapt to work in any section
+
+    const includeSection = (section: keyof Choices) =>
+      section !== excludedSection;
+
+    const otherChoices = [
+      includeSection('classSelection') ? character.choices.classSelection : [],
+      includeSection('background') ? character.choices.background : [],
+      includeSection('species') ? character.choices.species : [],
+    ].flat();
+
+    const referenceClasses = character.classes.map((classLevel) =>
+      findReferenceClass(classLevel.name, classLevel.edition),
+    );
+
+    const referenceBackground = findReferenceBackground(
+      character.background.feature,
+    );
+    const { referenceSpecies, parentSpecies } = findGlobalSpecies(
+      character.species,
+    );
+    const speciesFeatures = mergeSpeciesFeatures(
+      parentSpecies,
+      referenceSpecies?.name,
+    );
+
+    const fromChoices = otherChoices
+      .filter((choice) => this.findProficiencyKey(choice.id) === key)
+      .map((choice) =>
+        this.getProficiencyValue(this.getSourceProficiency(key, choice.value)),
+      );
+
+    // TODO MULTICLASS
+    const fromClasses = includeSection('classSelection')
+      ? referenceClasses.flatMap(
+          (characterClass) => characterClass.proficiencies[key] ?? [],
+        )
+      : [];
+
+    const fromBackground = includeSection('background')
+      ? referenceBackground?.[key]?.proficiencie ?? []
+      : [];
+
+    const fromSpecies = includeSection('species')
+      ? parentSpecies?.[key]?.proficiencie ?? []
+      : [];
+
+    const fromSpeciesFeatures = includeSection('species')
+      ? speciesFeatures.flatMap((feat) => feat[key]?.proficiencie ?? [])
+      : [];
+
+    const all = [
+      fromChoices,
+      fromClasses,
+      fromBackground,
+      fromSpecies,
+      fromSpeciesFeatures,
+    ].flat();
+
+    return new Set(all.map((item) => this.getProficiencyValue(item)));
+  }
+
+  private removeProficienciesFromSource(
+    source: ProficienciesOptions | ProficiencyTypes[],
+    character: Character,
+    preservedFrom: keyof Choices,
+  ) {
+    this.PROFICIENCY_KEYS.forEach((key) => {
+      const current = this.getProficiencyMap(character)[key];
+
+      const preservedValues = this.getPreservedProficiencies(
+        character,
+        key,
+        preservedFrom,
+      );
+
+      const sourceProficiencies: ProficiencyTypes[] = Array.isArray(source)
+        ? source
+        : Array.isArray(source[key])
+        ? source[key]!
+        : [];
+
+      const filtered = current.filter(
+        (item) =>
+          !sourceProficiencies.some(
+            (prof) =>
+              this.getProficiencyValue(prof) ===
+                this.getProficiencyValue(item) &&
+              !preservedValues.has(this.getProficiencyValue(item)),
+          ),
+      );
+
+      (character.proficiencies[key] as typeof filtered) = filtered;
+    });
+  }
+
+  private removeSectionChoices(character: Character, section: keyof Choices) {
+    character.choices[section].forEach((choice) => {
+      const key = this.findProficiencyKey(choice.id);
+
+      if (key) {
+        const preservedValues = this.getPreservedProficiencies(
+          character,
+          key,
+          section,
+        );
+        if (!preservedValues.has(choice.value)) {
+          this.updateProficiencies(character, key, choice.value);
+        }
+      }
+    });
   }
 }

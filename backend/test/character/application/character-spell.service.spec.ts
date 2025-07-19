@@ -1,9 +1,8 @@
 import { Test } from '@nestjs/testing';
 import { CharacterSpellService } from 'src/character/application/character-spells.service';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
-import { createCharacter } from '../domain/character-fixture';
+import { createCharacterFixture } from '../domain/character-fixture';
 import { Character } from 'src/character/domain/character';
-import Spell from '~dtos/constants/spells/spell';
 import { findReferenceSpell } from '~dtos/utils/spellsUtils';
 
 describe('CharacterSpellService', () => {
@@ -18,15 +17,11 @@ describe('CharacterSpellService', () => {
     const module = await moduleSetup.compile();
 
     spellService = module.get<CharacterSpellService>(CharacterSpellService);
+    character = createCharacterFixture({});
   });
 
-  beforeEach(() => {
-    spellService = new CharacterSpellService();
-
-    character = createCharacter({});
-  });
   describe('addSpell', () => {
-    it('should call add spell to character.spells', () => {
+    it('should add spell to character.spells', () => {
       const spellName = SpellName.ACID_SPLASH;
       const refSpell = findReferenceSpell(spellName);
 

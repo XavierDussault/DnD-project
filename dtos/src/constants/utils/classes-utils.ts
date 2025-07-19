@@ -5,18 +5,11 @@ import {
 import { Ability } from "~dtos/enums/ability";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
-import {
-  OptionGroup,
-  Option,
-  CLASSES,
-  ClassFeature,
-} from "../classes/character-class";
+import { OptionGroup, Option, ClassFeature } from "../classes/character-class";
 import { SKILLS } from "~dtos/constants/skills";
 import { THIEVES_TOOLS } from "~dtos/enums/tools/tool";
 import { Metamagic } from "~dtos/enums/metamagic";
 import { AbilityScores } from "~dtos/dto/character-dto";
-import { SubClassName } from "~dtos/enums/subclass-name";
-import { SUBCLASSES } from "~dtos/constants/subClasses/subclasses";
 
 export function getAbilityScoresImprovementInformations(): ClassFeature {
   return {
@@ -146,23 +139,6 @@ export function mapMetamagic() {
     text: magic,
     value: magic,
   }));
-}
-
-export function findReferenceClass(className: ClassName, edition: number) {
-  return CLASSES.find(
-    (characterClass) =>
-      characterClass.type === className && characterClass.edition === edition,
-  );
-}
-
-export function findReferenceSubClass(
-  subclassName: SubClassName,
-  edition = 2014,
-) {
-  return SUBCLASSES.find(
-    (subclass) =>
-      subclass.name === subclassName && subclass.edition === edition,
-  );
 }
 
 export function getAbilityScoreModifier(

@@ -7,10 +7,10 @@ import { CharacterSpecie } from "~dtos/dto/character-dto";
 import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
 import { SpeciesName } from "~dtos/enums/species/species-name";
 
-export function findReferenceSpecie(species: CharacterSpecie) {
+export function findReferenceSpecie(species?: CharacterSpecie) {
   const parent = findParentSpecie(species);
 
-  if (!parent) {
+  if (!parent || !species) {
     return;
   }
 
@@ -23,7 +23,10 @@ export function findReferenceSpecie(species: CharacterSpecie) {
   );
 }
 
-export function findParentSpecie(species: CharacterSpecie) {
+export function findParentSpecie(species?: CharacterSpecie) {
+  if (!species) {
+    return;
+  }
   return SPECIES.find((specie) =>
     specie.subSpecies.length > 0
       ? specie.subSpecies.some(
@@ -35,7 +38,14 @@ export function findParentSpecie(species: CharacterSpecie) {
   );
 }
 
-export function findGlobalSpecies(species: CharacterSpecie) {
+export function findGlobalSpecies(species?: CharacterSpecie) {
+  if (!species) {
+    return {
+      referenceSpecies: undefined,
+      parentSpecies: undefined,
+    };
+  }
+
   return {
     referenceSpecies: findReferenceSpecie(species),
     parentSpecies: findParentSpecie(species),

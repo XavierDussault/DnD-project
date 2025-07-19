@@ -12,7 +12,7 @@ import { ClassName } from '~dtos/enums/class-name';
 import { UpdateHpRequest } from '../api/requests/update-hp-request';
 import { UpdateChoiceRequest } from '../api/requests/update-choice-request';
 import { Account } from 'src/account/domain/account';
-import { findReferenceClass } from '~dtos/constants/utils/classes-utils';
+import { findReferenceClass } from '~dtos/utils/classNameUtils';
 import { CharacterChoiceService } from './character-choices.service';
 import { CharacterProficiencyService } from './character-proficiencies.service';
 import { CharacterClass } from '~dtos/constants/classes/character-class';
@@ -169,7 +169,7 @@ export class CharacterService {
 
     this.proficiencyService.clearClassProficiencies(character, referenceClass);
 
-    this.choiceService.clearAllSectionChoices(character, 'species');
+    this.choiceService.clearAllSectionChoices(character, 'classSelection');
 
     character.spells = [];
     character.spellbook = [];
@@ -253,13 +253,13 @@ export class CharacterService {
       edition,
     });
 
-    character.species = { name: speciesName, edition };
-
     this.proficiencyService.updateSpeciesProficiencies(
       character,
       referenceSpecies,
       parentSpecies,
     );
+
+    character.species = { name: speciesName, edition };
 
     this.choiceService.clearAllSectionChoices(character, 'species');
 
