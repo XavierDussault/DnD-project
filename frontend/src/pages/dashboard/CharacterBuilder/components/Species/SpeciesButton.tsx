@@ -25,7 +25,7 @@ function SpeciesButton({
 
   const { referenceSpecies } = useCharacterSpecieContext();
 
-  const isChosen = referenceSpecies?.name === specie.name;
+  const isChosen = referenceSpecies === specie;
 
   return (
     <button

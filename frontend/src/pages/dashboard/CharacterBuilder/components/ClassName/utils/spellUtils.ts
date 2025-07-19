@@ -1,8 +1,6 @@
 import { CharacterClass } from "~dtos/constants/classes/character-class";
-import {
-  findReferenceClass,
-  getAbilityScoreModifier,
-} from "~dtos/constants/utils/classes-utils";
+import { findReferenceClass } from "~dtos/utils/classNameUtils";
+import { getAbilityScoreModifier } from "~dtos/constants/utils/classes-utils";
 import { AbilityScores, ClassLevel } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
 import { ClassName } from "~dtos/enums/class-name";

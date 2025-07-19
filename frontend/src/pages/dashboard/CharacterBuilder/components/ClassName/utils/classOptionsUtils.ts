@@ -27,7 +27,7 @@ import {
   getSelectedChoices,
   translateOptionText,
 } from "../../../builder.utils";
-import { findReferenceClass } from "~dtos/constants/utils/classes-utils";
+import { findReferenceClass } from "~dtos/utils/classNameUtils";
 import { Ability } from "~dtos/enums/ability";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { ELEMENT_DISCIPLINES } from "~dtos/enums/four-elements-disciplines/four-elements-disciplines";

@@ -2,15 +2,18 @@ import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/Clas
 import { CharacterClass } from "~dtos/constants/classes/character-class";
 import ClassModalDescription from "./ClassModalDescription";
 import ClassFeaturesList from "../../ClassFeaturesList";
-import CharacterClassText from "@/locales/interfaces/Character/CharacterClassText";
 import Modal from "../../../Modal";
+import {
+  buildHpFeature,
+  buildProficiencyFeature,
+  mapAndSortClassFeatures,
+} from "../../utils/classUtils";
 
 interface Props {
   readonly characterClass?: CharacterClass;
   readonly showChooseClassModal: boolean;
   readonly setShowChooseClassModal: (val: boolean) => void;
   readonly text: ClassModalText;
-  readonly classNames: CharacterClassText;
   readonly setSelectedClass: (val: CharacterClass | undefined) => void;
   readonly onChooseClass: () => void;
   readonly lang: string;
@@ -21,11 +24,16 @@ function ClassDetailModal({
   showChooseClassModal,
   setShowChooseClassModal,
   text,
-  classNames,
   setSelectedClass,
   onChooseClass,
   lang,
 }: Props) {
+  const hpfeature = buildHpFeature(text.classNames, characterClass);
+  const proficiencyfeature = buildProficiencyFeature(
+    text.proficiencies,
+    lang,
+    characterClass,
+  );
   return (
     <Modal
       title={text.title}
@@ -38,12 +46,16 @@ function ClassDetailModal({
       <div>
         <ClassModalDescription
           text={text.description}
-          classNames={classNames}
+          classNames={text.classNames}
           characterClass={characterClass}
           lang={lang}
         />
         <ClassFeaturesList
-          classFeatures={characterClass?.features}
+          classFeatures={[
+            hpfeature,
+            proficiencyfeature,
+            ...mapAndSortClassFeatures(characterClass?.features ?? []),
+          ].filter((feature) => feature !== undefined)}
           lang={lang}
           featuresText={text.features}
         />
