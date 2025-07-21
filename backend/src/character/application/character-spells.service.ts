@@ -2,18 +2,19 @@ import { equalsSpell, findReferenceSpell } from '~dtos/utils/spellsUtils';
 import { Character } from '../domain/character';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
 import { addOrUpdateItem, removeItem } from './character.utils';
+import Spell from '~dtos/constants/spells/spell';
 
 export class CharacterSpellService {
-  addSpell(character: Character, spellName: SpellName) {
-    character.spells = addOrUpdateItem(
-      character.spells,
+  addSpell(spellList: Spell[], spellName: SpellName) {
+    return addOrUpdateItem(
+      spellList,
       (spell) => spell.name === spellName,
       findReferenceSpell(spellName),
     );
   }
 
-  removeSpell(character: Character, spellName: SpellName) {
-    character.spells = removeItem(character.spells, (spell) =>
+  removeSpell(spellList: Spell[], spellName: SpellName) {
+    return removeItem(spellList, (spell) =>
       equalsSpell(spell, findReferenceSpell(spellName)),
     );
   }

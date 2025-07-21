@@ -6,7 +6,6 @@ import { Character } from 'src/character/domain/character';
 import { findReferenceSpell } from '~dtos/utils/spellsUtils';
 
 describe('CharacterSpellService', () => {
-  let character: Character;
   let spellService: CharacterSpellService;
 
   beforeEach(async () => {
@@ -17,44 +16,44 @@ describe('CharacterSpellService', () => {
     const module = await moduleSetup.compile();
 
     spellService = module.get<CharacterSpellService>(CharacterSpellService);
-    character = createCharacterFixture();
   });
 
   describe('addSpell', () => {
     it('should add spell to character.spells', () => {
       const spellName = SpellName.ACID_SPLASH;
       const refSpell = findReferenceSpell(spellName);
+      let spellList = [];
 
-      spellService.addSpell(character, spellName);
+      spellList = spellService.addSpell(spellList, spellName);
 
-      expect(character.spells).toEqual([refSpell]);
+      expect(spellList).toEqual([refSpell]);
     });
 
-    it('should keep same spells in character.spells if add existing spell', () => {
+    it('should keep same spells in spellList if add existing spell', () => {
       const spellName = SpellName.ACID_SPLASH;
       const refSpell = findReferenceSpell(spellName);
 
-      character.spells = [refSpell];
+      let spellList = [refSpell];
 
-      spellService.addSpell(character, spellName);
+      spellList = spellService.addSpell(spellList, spellName);
 
-      expect(character.spells).toEqual([refSpell]);
+      expect(spellList).toEqual([refSpell]);
     });
   });
 
   describe('removeSpell', () => {
-    it('should remove spell from character.spells', () => {
+    it('should remove spell from spellList', () => {
       const spellName = SpellName.ACID_SPLASH;
       const originalSpells = [spellName, SpellName.AID].map((spellName) =>
         findReferenceSpell(spellName),
       );
       const filteredSpells = [originalSpells[1]];
 
-      character.spells = originalSpells;
+      let spellList = originalSpells;
 
-      spellService.removeSpell(character, spellName);
+      spellList = spellService.removeSpell(spellList, spellName);
 
-      expect(character.spells).toEqual(filteredSpells);
+      expect(spellList).toEqual(filteredSpells);
     });
   });
 });
