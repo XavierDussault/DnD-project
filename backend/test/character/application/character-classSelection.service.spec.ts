@@ -1,0 +1,198 @@
+import { ClassName } from '~dtos/enums/class-name';
+import { CharacterClassSelectionService } from 'src/character/application/character-classSelection.service';
+import { CharacterChoiceService } from 'src/character/application/character-choices.service';
+import { CharacterProficiencyService } from 'src/character/application/character-proficiencies.service';
+import { CharacterSpellService } from 'src/character/application/character-spells.service';
+import { createCharacterFixture } from '../domain/character-fixture';
+import { SpellRequest } from 'src/character/api/requests/spell-request';
+import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
+import { findReferenceSpell } from '~dtos/utils/spellsUtils';
+import { Test } from '@nestjs/testing';
+
+describe('CharacterClassSelectionService', () => {
+  let classService: CharacterClassSelectionService;
+  const choiceService = {
+    removeHigherLevelChoices: jest.fn(),
+    clearAllSectionChoices: jest.fn(),
+  };
+  const proficiencyService = {
+    clearClassProficiencies: jest.fn(),
+    addClassProficiencies: jest.fn(),
+  };
+  const spellService = { addSpell: jest.fn(), removeSpell: jest.fn() };
+
+  beforeEach(async () => {
+    const moduleSetup = Test.createTestingModule({
+      providers: [
+        CharacterClassSelectionService,
+        {
+          provide: CharacterChoiceService,
+          useValue: choiceService,
+        },
+        { provide: CharacterProficiencyService, useValue: proficiencyService },
+        { provide: CharacterSpellService, useValue: spellService },
+      ],
+    });
+
+    const module = await moduleSetup.compile();
+
+    classService = module.get<CharacterClassSelectionService>(
+      CharacterClassSelectionService,
+    );
+  });
+
+  describe('addCharacterClass', () => {
+    it('should add a character class and proficiencies', async () => {
+      const character = createCharacterFixture();
+      await classService.addCharacterClass(
+        character,
+        ClassName.BARBARIAN,
+        2014,
+      );
+
+      expect(character.classes).toHaveLength(1);
+      expect(proficiencyService.addClassProficiencies).toHaveBeenCalled();
+    });
+  });
+  describe('updateCharacterXp', () => {
+    it('should update character XP', async () => {
+      const character = createCharacterFixture();
+      await classService.updateCharacterXp(character, 500);
+      expect(character.xp).toBe(500);
+    });
+  });
+  describe('updateCharacterHp', () => {
+    it('should update character HP fields', async () => {
+      const character = createCharacterFixture();
+      await classService.updateCharacterHp(character, {
+        rolledHp: 20,
+        hpModifier: 3,
+        overrideHp: 30,
+      });
+      expect(character.healthPoints).toEqual({
+        rolledHp: 20,
+        hpModifier: 3,
+        overrideHp: 30,
+      });
+    });
+  });
+  describe('updateCharacterClassLevel', () => {
+    it('should update class level and remove higher level choices', async () => {
+      const character = createCharacterFixture({
+        classes: [{ name: ClassName.BARD, level: 5, edition: 2014 }],
+      });
+      await classService.updateCharacterClassLevel(
+        character,
+        ClassName.BARD,
+        3,
+      );
+
+      expect(choiceService.removeHigherLevelChoices).toHaveBeenCalled();
+      expect(character.classes[0].level).toBe(3);
+    });
+  });
+  describe('removeCharacterClass', () => {
+    it('should remove a class, clear proficiencies, choices and spells', async () => {
+      const character = createCharacterFixture({
+        classes: [{ name: ClassName.CLERIC, level: 2, edition: 2014 }],
+        spells: [findReferenceSpell(SpellName.CURE_WOUNDS, 2014)],
+        spellbook: [findReferenceSpell(SpellName.CURE_WOUNDS, 2014)],
+      });
+
+      await classService.removeCharacterClass(character, ClassName.CLERIC);
+
+      expect(character.classes).toHaveLength(0);
+      expect(proficiencyService.clearClassProficiencies).toHaveBeenCalled();
+      expect(choiceService.clearAllSectionChoices).toHaveBeenCalledWith(
+        character,
+        'classSelection',
+      );
+      expect(character.spells).toEqual([]);
+      expect(character.spellbook).toEqual([]);
+    });
+  });
+  describe('learnSpell', () => {
+    it('should learn a spell and add it twice if cantrip', async () => {
+      const character = createCharacterFixture();
+      const request: SpellRequest = {
+        name: SpellName.FIRE_BOLT,
+        edition: 2014,
+        spellbook: false,
+      };
+
+      await classService.learnSpell(character, request);
+      expect(spellService.addSpell).toHaveBeenCalledTimes(2);
+    });
+
+    it('should add a spell once to spells if not cantrip', async () => {
+      const character = createCharacterFixture();
+      const request: SpellRequest = {
+        name: SpellName.FIREBALL,
+        edition: 2014,
+        spellbook: false,
+      };
+
+      await classService.learnSpell(character, request);
+      expect(spellService.addSpell).toHaveBeenCalledTimes(1);
+    });
+
+    it('should add a spell once to spellBook if not cantrip and Spellbook in request', async () => {
+      const character = createCharacterFixture();
+      const request: SpellRequest = {
+        name: SpellName.FIREBALL,
+        edition: 2014,
+        spellbook: true,
+      };
+
+      await classService.learnSpell(character, request);
+      expect(spellService.addSpell).toHaveBeenCalledTimes(1);
+    });
+  });
+  describe('removeSpell', () => {
+    it('should remove a spell only from known spells if request is not for SpellBook', async () => {
+      const character = createCharacterFixture({
+        choices: {
+          classSelection: [{ id: 'some', level: 0, value: 'Fireball' }],
+          species: [],
+          background: [],
+        },
+        spells: [findReferenceSpell(SpellName.FIREBALL, 2014)],
+        spellbook: [findReferenceSpell(SpellName.FIREBALL, 2014)],
+      });
+
+      const request: SpellRequest = {
+        name: SpellName.FIREBALL,
+        edition: 2014,
+        spellbook: false,
+      };
+
+      await classService.removeSpell(character, request);
+
+      expect(character.choices.classSelection).toHaveLength(0);
+      expect(spellService.removeSpell).toHaveBeenCalledTimes(2);
+    });
+
+    it('should remove a spell from spellbook and known spells if request is for SpellBook', async () => {
+      const character = createCharacterFixture({
+        choices: {
+          classSelection: [{ id: 'some', level: 0, value: 'Fireball' }],
+          species: [],
+          background: [],
+        },
+        spells: [findReferenceSpell(SpellName.FIREBALL, 2014)],
+        spellbook: [findReferenceSpell(SpellName.FIREBALL, 2014)],
+      });
+
+      const request: SpellRequest = {
+        name: SpellName.FIREBALL,
+        edition: 2014,
+        spellbook: true,
+      };
+
+      await classService.removeSpell(character, request);
+
+      expect(character.choices.classSelection).toHaveLength(0);
+      expect(spellService.removeSpell).toHaveBeenCalledTimes(1);
+    });
+  });
+});

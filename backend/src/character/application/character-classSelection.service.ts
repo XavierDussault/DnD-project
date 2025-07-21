@@ -39,6 +39,8 @@ export class CharacterClassSelectionService {
   }
 
   async updateCharacterXp(character: Character, xp: number) {
+    // should update max level available
+    //TODO add character.maxLevel
     character.xp = xp;
   }
 
@@ -53,6 +55,10 @@ export class CharacterClassSelectionService {
     className: ClassName,
     newLevel: number,
   ) {
+    // should update xp/maxLevel if totalLevel > maxLevel
+    // xp = 950/lv3  newLevel = 5 => change XP +maxLevel
+    // xp = 950/lv3  newLevel = 3 => keep Xp
+
     const { matchingClass, referenceClass } = this.getReferenceClass(
       character,
       className,
@@ -96,20 +102,31 @@ export class CharacterClassSelectionService {
     const shouldAddToSpells = referenceSpell.level === 0 || !request.spellbook;
 
     if (shouldAddToSpellbook) {
-      this.spellService.addSpell(character, request.name);
+      character.spellbook = this.spellService.addSpell(
+        character.spellbook,
+        request.name,
+      );
     }
 
     if (shouldAddToSpells) {
-      this.spellService.addSpell(character, request.name);
+      character.spells = this.spellService.addSpell(
+        character.spells,
+        request.name,
+      );
     }
   }
 
   async removeSpell(character: Character, request: SpellRequest) {
-    if (request.spellbook) {
-      this.spellService.removeSpell(character, request.name);
+    if (!request.spellbook) {
+      character.spells = this.spellService.removeSpell(
+        character.spells,
+        request.name,
+      );
     }
-
-    this.spellService.removeSpell(character, request.name);
+    character.spellbook = this.spellService.removeSpell(
+      character.spellbook,
+      request.name,
+    );
 
     character.choices.classSelection = character.choices.classSelection.filter(
       (choice) => choice.value !== request.name,
