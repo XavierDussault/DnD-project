@@ -7,7 +7,7 @@ import { AdvancementType } from '~dtos/enums/advancement-type';
 import { HitPointsManagement } from '~dtos/enums/hit-points-management';
 import { EncumbraceType } from '~dtos/enums/encumbrance-type';
 import { ClassName } from '~dtos/enums/class-name';
-import { CharacterNotFoundExcption } from 'src/character/domain/exceptions/character-not-found-exception';
+import { CharacterNotFoundException } from 'src/character/domain/exceptions/character-not-found-exception';
 import { ArmorType } from '~dtos/enums/armor-type';
 import {
   WeaponCategory,
@@ -123,7 +123,7 @@ export class MongoCharacterRepository implements CharacterRepository {
     });
 
     if (character === null) {
-      throw new CharacterNotFoundExcption();
+      throw new CharacterNotFoundException();
     }
 
     return this.mapToCharacter(character);
