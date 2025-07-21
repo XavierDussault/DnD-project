@@ -19,6 +19,7 @@ import { SubclassChoiceHandler } from './application/choice-handlers/subclass-ch
 import { CHOICE_HANDLERS } from './choice-handler.token';
 import { CharacterClassSelectionService } from './application/character-classSelection.service';
 import { CharacterBackgroundService } from './application/character-background.service';
+import { CharacterSpeciesService } from './application/character-species.service';
 
 @Module({
   controllers: [CharacterController],
@@ -32,7 +33,7 @@ import { CharacterBackgroundService } from './application/character-background.s
     { provide: CharacterRepository, useClass: MongoCharacterRepository },
     CharacterClassSelectionService,
     CharacterBackgroundService,
-    CharacterService,
+    CharacterSpeciesService,
     ProficiencyChoiceHandler,
     BackgroundChoiceHandler,
     SpellChoiceHandler,
