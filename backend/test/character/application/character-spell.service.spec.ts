@@ -17,7 +17,7 @@ describe('CharacterSpellService', () => {
     const module = await moduleSetup.compile();
 
     spellService = module.get<CharacterSpellService>(CharacterSpellService);
-    character = createCharacterFixture({});
+    character = createCharacterFixture();
   });
 
   describe('addSpell', () => {

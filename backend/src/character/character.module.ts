@@ -11,6 +11,12 @@ import { FindAccountModule } from 'src/account/find-account.module';
 import { CharacterChoiceService } from './application/character-choices.service';
 import { CharacterProficiencyService } from './application/character-proficiencies.service';
 import { CharacterSpellService } from './application/character-spells.service';
+import { ProficiencyChoiceHandler } from './application/choice-handlers/proficiency-choice.handler';
+import { BackgroundChoiceHandler } from './application/choice-handlers/background-choice.handler';
+import { CharacteristicsChoiceHandler } from './application/choice-handlers/characteristics-choice.handler';
+import { SpellChoiceHandler } from './application/choice-handlers/spell-choice.handler';
+import { SubclassChoiceHandler } from './application/choice-handlers/subclass-choice.handler';
+import { CHOICE_HANDLERS } from './choice-handler.token';
 
 @Module({
   controllers: [CharacterController],
@@ -22,6 +28,28 @@ import { CharacterSpellService } from './application/character-spells.service';
     CharacterSpellService,
     CharacterProficiencyService,
     { provide: CharacterRepository, useClass: MongoCharacterRepository },
+    ProficiencyChoiceHandler,
+    BackgroundChoiceHandler,
+    SpellChoiceHandler,
+    SubclassChoiceHandler,
+    CharacteristicsChoiceHandler,
+    {
+      provide: CHOICE_HANDLERS,
+      useFactory: (
+        profHandler: ProficiencyChoiceHandler,
+        bgHandler: BackgroundChoiceHandler,
+        spellHandler: SpellChoiceHandler,
+        subclassHandler: SubclassChoiceHandler,
+        charHandler: CharacteristicsChoiceHandler,
+      ) => [profHandler, bgHandler, spellHandler, subclassHandler, charHandler],
+      inject: [
+        ProficiencyChoiceHandler,
+        BackgroundChoiceHandler,
+        SpellChoiceHandler,
+        SubclassChoiceHandler,
+        CharacteristicsChoiceHandler,
+      ],
+    },
   ],
   exports: [],
 })

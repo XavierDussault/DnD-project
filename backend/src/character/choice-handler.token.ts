@@ -1,0 +1,1 @@
+export const CHOICE_HANDLERS = 'CHOICE_HANDLERS';
