@@ -1,0 +1,193 @@
+import { CharacterService } from 'src/character/application/character.service';
+import { createCharacterFixture } from '../domain/character-fixture';
+import { CharacterRepository } from 'src/character/domain/character-repository';
+import { AccountRepository } from 'src/account/domain/account-repository';
+import { CharacterAssembler } from 'src/character/application/assemblers/character.assembler';
+import { Test } from '@nestjs/testing';
+import { CharacterClassSelectionService } from 'src/character/application/character-classSelection.service';
+import { CharacterBackgroundService } from 'src/character/application/character-background.service';
+import { CharacterSpeciesService } from 'src/character/application/character-species.service';
+import { CharacterChoiceService } from 'src/character/application/character-choices.service';
+import { AccountNotFoundException } from 'src/account/domain/exceptions/account-not-found-exception';
+import { CharacterNotFoundException } from 'src/character/domain/exceptions/character-not-found-exception';
+import { Character } from 'src/character/domain/character';
+import { UpdatePreferencesRequest } from 'src/character/api/requests/update-preferences-request';
+import { AdvancementType } from '~dtos/enums/advancement-type';
+import { HitPointsManagement } from '~dtos/enums/hit-points-management';
+import { EncumbraceType } from '~dtos/enums/encumbrance-type';
+
+describe('CharacterService', () => {
+  let service: CharacterService;
+  const characterRepository = {
+    save: jest.fn(),
+    deleteById: jest.fn(),
+    findByAccountId: jest.fn(),
+    findById: jest.fn(),
+  };
+  const accountRepository = { findByUserId: jest.fn() };
+  const assembler = { toDto: jest.fn(), toDtos: jest.fn() };
+  let character: Character;
+  beforeEach(async () => {
+    character = createCharacterFixture();
+
+    const moduleSetup = Test.createTestingModule({
+      providers: [
+        CharacterService,
+        { provide: CharacterAssembler, useValue: assembler },
+        {
+          provide: CharacterClassSelectionService,
+          useValue: {},
+        },
+        { provide: CharacterBackgroundService, useValue: {} },
+        { provide: CharacterSpeciesService, useValue: {} },
+        { provide: CharacterChoiceService, useValue: {} },
+        { provide: AccountRepository, useValue: accountRepository },
+        { provide: CharacterRepository, useValue: characterRepository },
+      ],
+    });
+
+    const module = await moduleSetup.compile();
+
+    service = module.get<CharacterService>(CharacterService);
+  });
+
+  describe('createCharacter', () => {
+    it('should create and return a new character', async () => {
+      const userId = 'user-id';
+      const account = { id: 'account-id', userName: 'John' };
+      const savedCharacter = { ...character };
+
+      accountRepository.findByUserId.mockResolvedValue(account);
+      characterRepository.save.mockResolvedValue(savedCharacter);
+
+      await service.createCharacter(userId);
+
+      expect(accountRepository.findByUserId).toHaveBeenCalledWith(userId);
+      expect(characterRepository.save).toHaveBeenCalled();
+      expect(assembler.toDto).toHaveBeenCalledWith(savedCharacter);
+    });
+  });
+
+  describe('findMyCharacters', () => {
+    it('should throw AccountNotFoundException if no account is found', async () => {
+      accountRepository.findByUserId.mockResolvedValue(null);
+
+      await expect(service.findMyCharacters('user-id')).rejects.toThrow(
+        AccountNotFoundException,
+      );
+    });
+
+    it('should return characterDtos if account is found', async () => {
+      const account = { id: 'account-id', userName: 'John' };
+
+      accountRepository.findByUserId.mockResolvedValue(account);
+      characterRepository.findByAccountId.mockResolvedValue([character]);
+
+      await service.findMyCharacters('user-id');
+
+      expect(assembler.toDtos).toHaveBeenCalledWith([character]);
+    });
+  });
+  describe('findCharacterById', () => {
+    it('should return character expectedDto for a valid character ID', async () => {
+      characterRepository.findById.mockResolvedValue(character);
+
+      await service.findCharacterById('character-id');
+
+      expect(assembler.toDto).toHaveBeenCalledWith(character);
+    });
+    it('should throw if character is not found', async () => {
+      characterRepository.findById.mockResolvedValue(null);
+
+      await expect(service.findCharacterById('not-found-id')).rejects.toThrow(
+        CharacterNotFoundException,
+      );
+    });
+  });
+
+  describe('updateCharacterName', () => {
+    it('should throw if character is not found via getAndUpdateCharacter', async () => {
+      accountRepository.findByUserId.mockResolvedValue({
+        userName: 'Test account',
+      });
+      characterRepository.findById.mockResolvedValue(null);
+
+      await expect(
+        service.updateCharacterName('user-id', 'not-found-id', 'newName'),
+      ).rejects.toThrow(CharacterNotFoundException);
+    });
+
+    it('should assign new name if not empty when trimed', async () => {
+      const newName = 'newName';
+
+      accountRepository.findByUserId.mockResolvedValue({
+        userName: 'Test account',
+      });
+      characterRepository.findById.mockResolvedValue(character);
+      characterRepository.save.mockResolvedValue({
+        name: newName,
+        ...character,
+      });
+      await service.updateCharacterName('user-id', 'not-found-id', newName);
+      expect(assembler.toDto).toHaveBeenCalledWith(
+        createCharacterFixture({
+          name: newName,
+          ...character,
+        }),
+      );
+    });
+
+    it('should assign default name if empty when trimed', async () => {
+      const userName = 'test account';
+
+      const expectedName = `${userName}'s character`;
+
+      accountRepository.findByUserId.mockResolvedValue({
+        userName,
+      });
+      characterRepository.findById.mockResolvedValue(character);
+      characterRepository.save.mockResolvedValue({
+        name: expectedName,
+        ...character,
+      });
+      await service.updateCharacterName('user-id', 'not-found-id', '  ');
+
+      expect(assembler.toDto).toHaveBeenCalledWith(
+        createCharacterFixture({
+          name: expectedName,
+          ...character,
+        }),
+      );
+    });
+    describe('updateCharacterName', () => {
+      it('should update character preferences', async () => {
+        const character = createCharacterFixture();
+        const savedCharacter: Character = {
+          ...character,
+          preferences: {
+            advancementType: AdvancementType.MILESTONE,
+            hitPointType: HitPointsManagement.MANUAL,
+            encumbranceType: EncumbraceType.IGNORE,
+            coinWeight: true,
+          },
+        };
+
+        characterRepository.findById.mockResolvedValue(character);
+        characterRepository.save.mockResolvedValue(savedCharacter);
+
+        const request: UpdatePreferencesRequest = {
+          advancementType: AdvancementType.MILESTONE,
+          hitPointType: HitPointsManagement.MANUAL,
+          encumbranceType: EncumbraceType.IGNORE,
+          coinWeight: true,
+        };
+
+        await service.updateCharacterPreferences(character.id, request);
+
+        expect(character.preferences).toEqual(request);
+        expect(characterRepository.save).toHaveBeenCalledWith(character);
+        expect(assembler.toDto).toHaveBeenCalledWith(savedCharacter);
+      });
+    });
+  });
+});
