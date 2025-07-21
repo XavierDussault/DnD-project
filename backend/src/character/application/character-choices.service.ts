@@ -72,31 +72,13 @@ export class CharacterChoiceService {
       (choice) => choice.level <= newLevel,
     );
 
-    character.choices.classSelection = character.choices.classSelection.filter(
-      (choice) => {
-        if (choice.id.includes('spell.')) {
-          return this.findHigherLevelSpells(
-            referenceClass,
-            newLevel,
-            choice.value as SpellName,
-          );
-        }
-
-        return true;
-      },
-    );
-
-    character.spells = character.spells.filter(
-      (spell) =>
-        this.findHigherLevelSpells(
-          referenceClass,
-          newLevel,
-          spell.name,
-          spell.edition,
-        ) &&
-        character.choices.classSelection.some(
-          (choice) => choice.value === spell.name,
-        ),
+    character.spells = character.spells.filter((spell) =>
+      this.findHigherLevelSpells(
+        referenceClass,
+        newLevel,
+        spell.name,
+        spell.edition,
+      ),
     );
   }
 
@@ -111,7 +93,9 @@ export class CharacterChoiceService {
   ) {
     if (oldValue === 'Humanoid') {
       character.choices[section] = character.choices[section].filter(
-        (choice) => !choice.id.includes('humanoid') && choice.id !== id,
+        (choice) =>
+          !choice.id.includes('humanoid') ||
+          (choice.id.includes('humanoid') && choice.id === id),
       );
     }
     character.choices[section] = value

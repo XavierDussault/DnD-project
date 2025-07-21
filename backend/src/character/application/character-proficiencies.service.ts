@@ -16,7 +16,6 @@ import {
 import { Character, Choices, Proficiencies } from '../domain/character';
 import { Specie, SpecieCore } from '~dtos/constants/species/species';
 import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
-import { ProficienciesSelection } from '~dtos/constants/proficienciesSelection';
 import {
   findGlobalSpecies,
   mergeSpeciesFeatures,
