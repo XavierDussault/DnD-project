@@ -4,7 +4,7 @@ import { EncumbraceType } from '~dtos/enums/encumbrance-type';
 import { HitPointsManagement } from '~dtos/enums/hit-points-management';
 
 export function createCharacterFixture(
-  character: Partial<Character>,
+  character?: Partial<Character>,
 ): Character {
   return {
     id: 'character-id',

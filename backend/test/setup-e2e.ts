@@ -1,11 +1,4 @@
-// test/utils/setup-e2e.ts
-
-import {
-  INestApplication,
-  ValidationPipe,
-  Provider,
-  Type,
-} from '@nestjs/common';
+import { ValidationPipe, Provider, Type } from '@nestjs/common';
 import { Test, TestingModuleBuilder } from '@nestjs/testing';
 import { APP_FILTER } from '@nestjs/core';
 import { AppExceptionFilter } from 'src/errors/api/app.exception-filter';
@@ -13,7 +6,6 @@ import {
   composeMockers,
   overrideAuth,
   overrideDb,
-  overrideLogger,
   overrideConfigs,
   overrideRepoModules,
 } from './module-fixtures';

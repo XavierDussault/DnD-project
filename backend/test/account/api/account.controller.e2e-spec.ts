@@ -1,11 +1,9 @@
-import { HttpStatus, INestApplication, ValidationPipe } from '@nestjs/common';
-import { Test } from '@nestjs/testing';
+import { HttpStatus, INestApplication } from '@nestjs/common';
 import { AccountModule } from 'src/account/account.module';
 import { AccountService } from 'src/account/application/account.service';
 import * as request from 'supertest';
 import { AccountRepository } from 'src/account/domain/account-repository';
 import { AccountAssembler } from 'src/account/application/assemblers/account.assembler';
-
 import { createAccount } from '../domain/account.fixture';
 import { createAccountDto } from '../application/account-dto.fixture';
 import { setupE2ETest } from 'test/setup-e2e';

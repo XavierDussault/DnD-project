@@ -1,7 +1,11 @@
-import { CharacterClass } from '~dtos/constants/classes/character-class';
+import {
+  CharacterClass,
+  SubClass,
+} from '~dtos/constants/classes/character-class';
 import { Ability } from '~dtos/enums/ability';
 import { ClassName } from '~dtos/enums/class-name';
 import { Source } from '~dtos/enums/source';
+import { SubClassName } from '~dtos/enums/subclass-name';
 
 export function createCharacterClassFixture(
   characterClass: Partial<CharacterClass> = {},
@@ -26,5 +30,19 @@ export function createCharacterClassFixture(
     features: [],
     subclasses: [],
     ...characterClass,
+  };
+}
+
+export function createSublassFixture(
+  subClass: Partial<SubClass> = {},
+): SubClass {
+  return {
+    name: SubClassName.ALCHEMIST,
+    source: Source.PLAYER_HANDBOOK,
+    edition: 2014,
+    features: [],
+    descriptionEn: { paragraphs: [{ content: [] }] },
+    descriptionFr: { paragraphs: [{ content: [] }] },
+    ...subClass,
   };
 }
