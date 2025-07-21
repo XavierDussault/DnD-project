@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import {
   CharacterClass,
   ProficienciesOptions,
+  SubClass,
 } from '~dtos/constants/classes/character-class';
 import { Skill, SKILLS } from '~dtos/constants/skills';
 import { Ability } from '~dtos/enums/ability';
@@ -23,6 +24,7 @@ import {
 import { AbilityScores } from '@prisma/client';
 import { findReferenceBackground } from '~dtos/utils/backgroundUtils';
 import { findReferenceClass } from '~dtos/utils/classNameUtils';
+import { Background } from '~dtos/constants/background/background';
 
 type ProficiencyKey = keyof Proficiencies;
 type ProficiencyTypes =
@@ -201,6 +203,65 @@ export class CharacterProficiencyService {
     character.abilityScores = abilityScores;
   }
 
+  addSubclassProficiencies(character: Character, subclass: SubClass) {
+    if (!subclass.proficienciesUpgrades) {
+      return;
+    }
+
+    Object.entries(subclass.proficienciesUpgrades).forEach(
+      ([key, proficiencies]) => {
+        if (key !== 'skills') {
+          proficiencies.forEach((proficiency) => {
+            this.addProficiency(
+              character,
+              key as ProficiencyKey,
+              this.getProficiencyValue(proficiency),
+            );
+          });
+        }
+      },
+    );
+  }
+
+  removeSubclassProficiencies(character: Character, subclass: SubClass) {
+    if (!subclass.proficienciesUpgrades) {
+      return;
+    }
+
+    this.removeProficienciesFromSource(
+      subclass.proficienciesUpgrades,
+      character,
+    );
+  }
+
+  addBackgroundProficiencies(character: Character, background: Background) {
+    if (!background) {
+      return;
+    }
+
+    background.skills.proficiencie.forEach((skill) => {
+      this.addProficiency(character, 'skills', this.getProficiencyValue(skill));
+    });
+
+    background.tools?.proficiencie?.forEach((tool) => {
+      this.addProficiency(character, 'tools', this.getProficiencyValue(tool));
+    });
+  }
+
+  removeBackgroundProficiencies(character: Character, background: Background) {
+    if (!background) {
+      return;
+    }
+
+    this.removeProficienciesFromSource(
+      [
+        background.skills.proficiencie,
+        background.tools?.proficiencie ?? [],
+      ].flat(),
+      character,
+    );
+  }
+
   private getProficiencyMap(character: Character) {
     return {
       armor: character.proficiencies.armor as ArmorType[],
@@ -302,7 +363,7 @@ export class CharacterProficiencyService {
   private removeProficienciesFromSource(
     source: ProficienciesOptions | ProficiencyTypes[],
     character: Character,
-    preservedFrom: keyof Choices,
+    preservedFrom?: keyof Choices,
   ) {
     this.PROFICIENCY_KEYS.forEach((key) => {
       const current = this.getProficiencyMap(character)[key];

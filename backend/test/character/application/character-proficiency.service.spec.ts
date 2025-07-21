@@ -33,12 +33,16 @@ import {
   createSpeciesFeatureFixture,
   createSpeciesFixture,
 } from '../domain/species-fixture';
-import { createCharacterClassFixture } from '../domain/characterClass-fixture';
+import {
+  createCharacterClassFixture,
+  createSublassFixture,
+} from '../domain/characterClass-fixture';
 import { ClassName } from '~dtos/enums/class-name';
 import { Size } from '~dtos/enums/size';
 import { Condition } from '~dtos/enums/conditions';
 import { DamageType } from '~dtos/enums/damage-type';
 import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
+import { Background } from '~dtos/constants/background/background';
 
 describe('CharacterProficiencyService', () => {
   let proficiencyService: CharacterProficiencyService;
@@ -205,7 +209,7 @@ describe('CharacterProficiencyService', () => {
   describe('addProficiency', () => {
     let character: Character;
     beforeEach(async () => {
-      character = createCharacterFixture({});
+      character = createCharacterFixture();
     });
 
     it('should add new armor to proficiencies', () => {
@@ -296,7 +300,7 @@ describe('CharacterProficiencyService', () => {
   describe('addClassProficiencies', () => {
     let character: Character;
     beforeEach(async () => {
-      character = createCharacterFixture({});
+      character = createCharacterFixture();
     });
 
     it('should add armor proficiency from class', () => {
@@ -536,7 +540,7 @@ describe('CharacterProficiencyService', () => {
     });
 
     it('should only add new proficiencies if no previous species', () => {
-      const character = createCharacterFixture({});
+      const character = createCharacterFixture();
       referenceSpecies = createSpeciesCoreFixture({
         features: [
           createSpeciesFeatureFixture({
@@ -944,6 +948,168 @@ describe('CharacterProficiencyService', () => {
         [Ability.WISDOM]: 10,
         [Ability.CHARISMA]: 14,
       } satisfies AbilityScores);
+    });
+  });
+  describe('addSubclassProficiencies', () => {
+    it('should add all subclass proficiencies except skills', () => {
+      const subclass = createSublassFixture({
+        proficienciesUpgrades: {
+          armor: [ArmorType.HEAVY],
+          tools: [THIEVES_TOOLS],
+          weapons: [WeaponGroup.BATTLEAXE],
+          skills: { types: [], maxOptions: 0 },
+          savingThrows: [],
+        },
+      });
+
+      const character = createCharacterFixture();
+
+      proficiencyService.addSubclassProficiencies(character, subclass);
+
+      expect(character.proficiencies.armor).toContain(ArmorType.HEAVY);
+      expect(character.proficiencies.tools).toContain(THIEVES_TOOLS);
+      expect(character.proficiencies.weapons).toContain(WeaponGroup.BATTLEAXE);
+      expect(character.proficiencies.skills).not.toContain(DECEPTION);
+    });
+
+    it('should not throw if no proficienciesUpgrades defined', () => {
+      const subclass = createSublassFixture();
+      const character = createCharacterFixture();
+
+      expect(() =>
+        proficiencyService.addSubclassProficiencies(character, subclass),
+      ).not.toThrow();
+    });
+  });
+
+  describe('removeSubclassProficiencies', () => {
+    it('should remove proficiencies added by subclass', () => {
+      const subclass = createSublassFixture({
+        proficienciesUpgrades: {
+          armor: [ArmorType.LIGHT],
+          tools: [COBBLER_TOOLS],
+          weapons: [WeaponCategory.SIMPLE],
+          skills: { types: [], maxOptions: 0 },
+          savingThrows: [],
+        },
+      });
+
+      const character = createCharacterFixture({
+        proficiencies: {
+          armor: [ArmorType.LIGHT],
+          tools: [COBBLER_TOOLS],
+          weapons: [WeaponCategory.SIMPLE],
+          skills: [],
+          savingThrows: [],
+          languages: [],
+        },
+      });
+
+      proficiencyService.removeSubclassProficiencies(character, subclass);
+
+      expect(character.proficiencies.armor).not.toContain(ArmorType.LIGHT);
+      expect(character.proficiencies.tools).not.toContain(COBBLER_TOOLS);
+      expect(character.proficiencies.weapons).not.toContain(
+        WeaponCategory.SIMPLE,
+      );
+    });
+
+    it('should not throw if no proficienciesUpgrades defined', () => {
+      const subclass = createSublassFixture();
+      const character = createCharacterFixture();
+
+      expect(() =>
+        proficiencyService.removeSubclassProficiencies(character, subclass),
+      ).not.toThrow();
+    });
+  });
+
+  describe('addBackgroundProficiencies', () => {
+    it('should add skills and tools from background', () => {
+      const character = createCharacterFixture();
+      const background = {
+        skills: { proficiencie: [INSIGHT, PERCEPTION] },
+        tools: { proficiencie: [COBBLER_TOOLS] },
+      } as Background;
+
+      proficiencyService.addBackgroundProficiencies(character, background);
+
+      expect(character.proficiencies.skills).toEqual(
+        expect.arrayContaining([INSIGHT, PERCEPTION]),
+      );
+      expect(character.proficiencies.tools).toEqual(
+        expect.arrayContaining([COBBLER_TOOLS]),
+      );
+    });
+
+    it('should handle background without tools', () => {
+      const character = createCharacterFixture();
+      const background = {
+        skills: { proficiencie: [DECEPTION] },
+      } as Background;
+
+      proficiencyService.addBackgroundProficiencies(character, background);
+
+      expect(character.proficiencies.skills).toEqual(
+        expect.arrayContaining([DECEPTION]),
+      );
+      expect(character.proficiencies.tools).toEqual([]);
+    });
+
+    it('should do nothing if background is undefined', () => {
+      const character = createCharacterFixture();
+
+      expect(() =>
+        proficiencyService.addBackgroundProficiencies(character, undefined),
+      ).not.toThrow();
+
+      expect(character.proficiencies.skills).toEqual([]);
+      expect(character.proficiencies.tools).toEqual([]);
+    });
+  });
+
+  describe('removeBackgroundProficiencies', () => {
+    it('should remove skills and tools from background', () => {
+      const character = createCharacterFixture({
+        proficiencies: {
+          skills: [INSIGHT, PERCEPTION],
+          tools: [COBBLER_TOOLS, TINKER_TOOLS],
+          armor: [],
+          weapons: [],
+          savingThrows: [],
+          languages: [],
+        },
+      });
+
+      const background = {
+        skills: { proficiencie: [PERCEPTION] },
+        tools: { proficiencie: [TINKER_TOOLS] },
+      } as Background;
+
+      proficiencyService.removeBackgroundProficiencies(character, background);
+
+      expect(character.proficiencies.skills).toEqual([INSIGHT]);
+      expect(character.proficiencies.tools).toEqual([COBBLER_TOOLS]);
+    });
+
+    it('should do nothing if background is undefined', () => {
+      const character = createCharacterFixture({
+        proficiencies: {
+          skills: [INSIGHT],
+          tools: [COBBLER_TOOLS],
+          armor: [],
+          weapons: [],
+          savingThrows: [],
+          languages: [],
+        },
+      });
+
+      expect(() =>
+        proficiencyService.removeBackgroundProficiencies(character, undefined),
+      ).not.toThrow();
+
+      expect(character.proficiencies.skills).toEqual([INSIGHT]);
+      expect(character.proficiencies.tools).toEqual([COBBLER_TOOLS]);
     });
   });
 });
