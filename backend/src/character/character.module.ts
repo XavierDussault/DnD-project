@@ -20,12 +20,14 @@ import { CHOICE_HANDLERS } from './choice-handler.token';
 import { CharacterClassSelectionService } from './application/character-classSelection.service';
 import { CharacterBackgroundService } from './application/character-background.service';
 import { CharacterSpeciesService } from './application/character-species.service';
+import { CharacterStatsService } from './application/character-stats.service';
 
 @Module({
   controllers: [CharacterController],
   imports: [PrismaModule, ClsModule.forFeature(AuthUser), FindAccountModule],
   providers: [
     CharacterAssembler,
+    CharacterStatsService,
     CharacterService,
     CharacterChoiceService,
     CharacterSpellService,

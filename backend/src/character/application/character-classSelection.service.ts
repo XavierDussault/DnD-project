@@ -9,6 +9,7 @@ import { SpellRequest } from '../api/requests/spell-request';
 import { findReferenceSpell } from '~dtos/utils/spellsUtils';
 import { CharacterSpellService } from './character-spells.service';
 import { CharacterChoiceService } from './character-choices.service';
+import { XP_TABLE } from '~dtos/constants/xp-table';
 @Injectable()
 export class CharacterClassSelectionService {
   constructor(
@@ -39,9 +40,11 @@ export class CharacterClassSelectionService {
   }
 
   async updateCharacterXp(character: Character, xp: number) {
-    // should update max level available
-    //TODO add character.maxLevel
+    const { level, proficiencyBonus } = this.getLevelInfo(xp);
+
     character.xp = xp;
+    character.maxLevel = level;
+    character.proficiencyBonus = proficiencyBonus;
   }
 
   async updateCharacterHp(character: Character, request: UpdateHpRequest) {
@@ -55,10 +58,6 @@ export class CharacterClassSelectionService {
     className: ClassName,
     newLevel: number,
   ) {
-    // should update xp/maxLevel if totalLevel > maxLevel
-    // xp = 950/lv3  newLevel = 5 => change XP +maxLevel
-    // xp = 950/lv3  newLevel = 3 => keep Xp
-
     const { matchingClass, referenceClass } = this.getReferenceClass(
       character,
       className,
@@ -77,6 +76,15 @@ export class CharacterClassSelectionService {
         ? { name: className, level: newLevel, edition: characterClass.edition }
         : characterClass,
     );
+
+    const totalClassLevel = character.classes.reduce(
+      (sum, classLevel) => sum + classLevel.level,
+      0,
+    );
+
+    if (totalClassLevel > character.maxLevel) {
+      this.updateCharacterXp(character, XP_TABLE[totalClassLevel - 1]);
+    }
   }
 
   async removeCharacterClass(character: Character, className: ClassName) {
@@ -152,5 +160,18 @@ export class CharacterClassSelectionService {
     }
 
     return { matchingClass: null, referenceClass };
+  }
+
+  private getLevelInfo(xp: number) {
+    let level = 20;
+
+    for (let i = 0; i < XP_TABLE.length; i += 1) {
+      if (xp >= XP_TABLE[i]) {
+        level = i + 1;
+      }
+    }
+
+    const proficiencyBonus = Math.ceil(level / 4) + 1;
+    return { level, proficiencyBonus };
   }
 }

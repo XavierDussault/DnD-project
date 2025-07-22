@@ -23,6 +23,8 @@ export interface Character {
   id: string;
   name?: string;
   accountId: string;
+  maxLevel: number;
+  proficiencyBonus: number;
   xp: number;
   classes: ClassLevel[];
   background: CharacterBackground;

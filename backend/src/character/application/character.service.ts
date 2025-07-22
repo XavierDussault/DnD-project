@@ -187,6 +187,8 @@ export class CharacterService {
       id: randomUUID(),
       accountId: account.id,
       name: `${account.userName}'s character`,
+      maxLevel: 1,
+      proficiencyBonus: 2,
       xp: 0,
       classes: [],
       preferences: {
