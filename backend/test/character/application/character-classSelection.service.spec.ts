@@ -8,6 +8,7 @@ import { SpellRequest } from 'src/character/api/requests/spell-request';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
 import { findReferenceSpell } from '~dtos/utils/spellsUtils';
 import { Test } from '@nestjs/testing';
+import { XP_TABLE } from '~dtos/constants/xp-table';
 
 describe('CharacterClassSelectionService', () => {
   let classService: CharacterClassSelectionService;
@@ -60,6 +61,29 @@ describe('CharacterClassSelectionService', () => {
       await classService.updateCharacterXp(character, 500);
       expect(character.xp).toBe(500);
     });
+    it('should update maxLevel correctly for given XP', async () => {
+      const character = createCharacterFixture();
+      await classService.updateCharacterXp(character, 300); // Level 2 selon xpTable standard
+      expect(character.maxLevel).toBe(2);
+    });
+
+    it('should update proficiencyBonus based on new level', async () => {
+      const character = createCharacterFixture();
+      expect(character.proficiencyBonus).toBe(2);
+
+      await classService.updateCharacterXp(character, 6500);
+      expect(character.proficiencyBonus).toBe(3);
+
+      await classService.updateCharacterXp(character, 85000);
+      expect(character.proficiencyBonus).toBe(4);
+    });
+
+    it('should handle level 20 max cap', async () => {
+      const character = createCharacterFixture();
+      await classService.updateCharacterXp(character, 355000);
+      expect(character.maxLevel).toBe(20);
+      expect(character.proficiencyBonus).toBe(6);
+    });
   });
   describe('updateCharacterHp', () => {
     it('should update character HP fields', async () => {
@@ -89,6 +113,61 @@ describe('CharacterClassSelectionService', () => {
 
       expect(choiceService.removeHigherLevelChoices).toHaveBeenCalled();
       expect(character.classes[0].level).toBe(3);
+    });
+    it('should not update XP if totalClassLevel is less than or equal to maxLevel', async () => {
+      const character = createCharacterFixture({
+        classes: [{ name: ClassName.BARD, level: 2, edition: 2014 }],
+        maxLevel: 3,
+      });
+
+      const updateXpSpy = jest.spyOn(classService, 'updateCharacterXp');
+
+      await classService.updateCharacterClassLevel(
+        character,
+        ClassName.BARD,
+        2,
+      );
+
+      expect(updateXpSpy).not.toHaveBeenCalled();
+    });
+    it('should update XP if totalClassLevel exceeds maxLevel', async () => {
+      const character = createCharacterFixture({
+        classes: [{ name: ClassName.BARD, level: 2, edition: 2014 }],
+        maxLevel: 2,
+      });
+
+      const updateXpSpy = jest
+        .spyOn(classService, 'updateCharacterXp')
+        .mockResolvedValue();
+
+      await classService.updateCharacterClassLevel(
+        character,
+        ClassName.BARD,
+        3,
+      );
+
+      expect(updateXpSpy).toHaveBeenCalledWith(character, XP_TABLE[2]);
+    });
+    it('should calculate totalClassLevel correctly and update XP if needed', async () => {
+      const character = createCharacterFixture({
+        classes: [
+          { name: ClassName.BARD, level: 5, edition: 2014 },
+          { name: ClassName.WIZARD, level: 5, edition: 2014 },
+        ],
+        maxLevel: 9,
+      });
+
+      const updateXpSpy = jest
+        .spyOn(classService, 'updateCharacterXp')
+        .mockResolvedValue();
+
+      await classService.updateCharacterClassLevel(
+        character,
+        ClassName.BARD,
+        6,
+      ); // totalLevel = 11
+
+      expect(updateXpSpy).toHaveBeenCalledWith(character, XP_TABLE[10]);
     });
   });
   describe('removeCharacterClass', () => {

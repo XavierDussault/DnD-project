@@ -8,7 +8,8 @@ export function createCharacterDtoFixture(
   return {
     id: character.id,
     name: character.name,
-    level: 1,
+    maxLevel: 1,
+    proficiencyBonus: 2,
     background: { ...character.background },
     characteristics: { ...character.characteristics },
     notes: { ...character.notes },
