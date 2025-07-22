@@ -4,7 +4,7 @@ import { SelectField } from "@/components/SelectField";
 import ManageXpModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ManageXpModalText";
 import { FormInput, FormLabel } from "@/components/Base/Form";
 import { useFormContext } from "@/hooks/useFormContext";
-import { xpTable } from "~dtos/constants/xp-table";
+import { XP_TABLE } from "~dtos/constants/xp-table";
 
 interface Props {
   readonly text: ManageXpModalText["form"];
@@ -40,7 +40,7 @@ function XPModalForm({ text, currentXp, setNewXpTotal }: Props) {
               setValue("setLevel", value);
               setValue("setXp", "");
               setValue("changeXp", "");
-              setNewXpTotal(xpTable[parseInt(value, 10) - 1] ?? 1);
+              setNewXpTotal(XP_TABLE[parseInt(value, 10) - 1] ?? 1);
             }}
           />
         </div>

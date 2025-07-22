@@ -13,7 +13,7 @@ import {
   Feature,
 } from "~dtos/constants/classes/character-class";
 import { Skill, SKILLS } from "~dtos/constants/skills";
-import { xpTable } from "~dtos/constants/xp-table";
+import { XP_TABLE } from "~dtos/constants/xp-table";
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
@@ -25,7 +25,7 @@ import {
 import { translateOptionText } from "../../../builder.utils";
 
 export function getCurrentLevel(currentXp: number) {
-  return xpTable.reduce(
+  return XP_TABLE.reduce(
     (level, requiredXP, i) => (currentXp >= requiredXP ? i + 1 : level),
     20,
   );
@@ -33,8 +33,8 @@ export function getCurrentLevel(currentXp: number) {
 
 export function getLevelProgression(currentXp: number) {
   const level = getCurrentLevel(currentXp);
-  const previousLevelXp = xpTable[level - 1] ?? 0;
-  const currentLevelXp = xpTable[level] ?? 0;
+  const previousLevelXp = XP_TABLE[level - 1] ?? 0;
+  const currentLevelXp = XP_TABLE[level] ?? 0;
 
   const progression = currentLevelXp
     ? ((previousLevelXp - currentXp) / (previousLevelXp - currentLevelXp)) * 100
@@ -47,7 +47,7 @@ export function getLevelProgression(currentXp: number) {
     progression,
     nextLevel: level + 1,
     previousLevelXp: previousLevelXp ?? 0,
-    nextLevelXp: xpTable[currentLevel] ?? 0,
+    nextLevelXp: XP_TABLE[currentLevel] ?? 0,
   };
 }
 
