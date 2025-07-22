@@ -1,0 +1,99 @@
+import { CharacterAssembler } from 'src/character/application/assemblers/character.assembler';
+import { CharacterStatsService } from 'src/character/application/character-stats.service';
+import { Character } from 'src/character/domain/character';
+import { Ability } from '~dtos/enums/ability';
+import { createCharacterFixture } from '../../domain/character-fixture';
+import { ClassName } from '~dtos/enums/class-name';
+import { SpeciesName } from '~dtos/enums/species/species-name';
+import { Size } from '~dtos/enums/size';
+
+describe('CharacterAssembler', () => {
+  let assembler: CharacterAssembler;
+  let characterStatsService: jest.Mocked<CharacterStatsService>;
+
+  beforeEach(() => {
+    characterStatsService = {
+      getHitDice: jest.fn(),
+      calculateAbilityScores: jest.fn(),
+    } as unknown as jest.Mocked<CharacterStatsService>;
+
+    assembler = new CharacterAssembler(characterStatsService);
+  });
+
+  describe('toDto', () => {
+    it('should convert character to DTO with stats service data', () => {
+      const character = createCharacterFixture({
+        id: 'character-id',
+        name: 'Hero',
+        xp: 100,
+        maxLevel: 3,
+        proficiencyBonus: 2,
+        classes: [{ name: ClassName.WIZARD, level: 2, edition: 2014 }],
+        species: { name: SpeciesName.FOREST_GNOME, edition: 2014 },
+        speed: 30,
+        size: Size.SMALL,
+      });
+
+      const fakeHitDice = ['2d6'];
+      const fakeAbilities = {
+        [Ability.STRENGTH]: 10,
+        [Ability.DEXTERITY]: 11,
+        [Ability.CONSTITUTION]: 12,
+        [Ability.INTELLIGENCE]: 13,
+        [Ability.WISDOM]: 14,
+        [Ability.CHARISMA]: 15,
+      };
+
+      characterStatsService.getHitDice.mockReturnValue(fakeHitDice);
+      characterStatsService.calculateAbilityScores.mockReturnValue(
+        fakeAbilities,
+      );
+
+      const dto = assembler.toDto(character);
+
+      expect(dto.id).toEqual('character-id');
+      expect(dto.name).toEqual('Hero');
+      expect(dto.xp).toEqual(100);
+      expect(dto.maxLevel).toEqual(3);
+      expect(dto.proficiencyBonus).toEqual(2);
+      expect(dto.hitDice).toEqual(fakeHitDice);
+      expect(dto.abilityScores).toEqual(fakeAbilities);
+      expect(dto.species).toEqual({ edition: 2014, name: 'Forest Gnome' });
+      expect(dto.speed).toEqual(30);
+      expect(dto.size).toEqual(Size.SMALL);
+
+      expect(characterStatsService.getHitDice).toHaveBeenCalledWith(
+        character.classes,
+      );
+      expect(characterStatsService.calculateAbilityScores).toHaveBeenCalledWith(
+        character.choices,
+        character.abilityScores,
+      );
+    });
+  });
+
+  describe('toDtos', () => {
+    it('should map characters to DTOs', () => {
+      const characters: Character[] = [
+        createCharacterFixture({ id: 'char1' }),
+        createCharacterFixture({ id: 'char2' }),
+      ];
+
+      characterStatsService.getHitDice.mockReturnValue([]);
+      characterStatsService.calculateAbilityScores.mockReturnValue({
+        [Ability.STRENGTH]: 10,
+        [Ability.DEXTERITY]: 10,
+        [Ability.CONSTITUTION]: 10,
+        [Ability.INTELLIGENCE]: 10,
+        [Ability.WISDOM]: 10,
+        [Ability.CHARISMA]: 10,
+      });
+
+      const result = assembler.toDtos(characters);
+
+      expect(result).toHaveLength(2);
+      expect(result[0].id).toEqual('char1');
+      expect(result[1].id).toEqual('char2');
+    });
+  });
+});
