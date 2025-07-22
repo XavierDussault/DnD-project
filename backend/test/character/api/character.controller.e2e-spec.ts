@@ -1,0 +1,661 @@
+import { INestApplication, HttpStatus } from '@nestjs/common';
+import * as request from 'supertest';
+import { setupE2ETest } from 'test/setup-e2e';
+import { CharacterModule } from 'src/character/character.module';
+import { CharacterRepository } from 'src/character/domain/character-repository';
+import { AccountRepository } from 'src/account/domain/account-repository';
+import { CharacterAssembler } from 'src/character/application/assemblers/character.assembler';
+import { CharacterService } from 'src/character/application/character.service';
+import { createCharacterDtoFixture } from '../application/character-dto.fixture';
+import { createCharacterFixture } from '../domain/character-fixture';
+import { createAccountFixture } from 'test/account/domain/account.fixture';
+import { CharacterClassSelectionService } from 'src/character/application/character-classSelection.service';
+import { CharacterBackgroundService } from 'src/character/application/character-background.service';
+import { CharacterSpeciesService } from 'src/character/application/character-species.service';
+import { CharacterProficiencyService } from 'src/character/application/character-proficiencies.service';
+import { CharacterChoiceService } from 'src/character/application/character-choices.service';
+import { CharacterSpellService } from 'src/character/application/character-spells.service';
+import { CHOICE_HANDLERS } from 'src/character/choice-handler.token';
+import { AdvancementType } from '~dtos/enums/advancement-type';
+import { HitPointsManagement } from '~dtos/enums/hit-points-management';
+import { EncumbraceType } from '~dtos/enums/encumbrance-type';
+import { ClassName } from '~dtos/enums/class-name';
+import { Character } from 'src/character/domain/character';
+import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
+import { findReferenceSpell } from '~dtos/utils/spellsUtils';
+import { SpeciesName } from '~dtos/enums/species/species-name';
+
+describe('CharacterController (e2e)', () => {
+  let app: INestApplication;
+  let characterRepository: jest.Mocked<CharacterRepository>;
+  let accountRepository: jest.Mocked<AccountRepository>;
+  let character: Character;
+  const account = createAccountFixture();
+
+  beforeAll(async () => {
+    const { app: application, get } = await setupE2ETest({
+      module: CharacterModule,
+      providers: [
+        CharacterAssembler,
+        CharacterService,
+        CharacterClassSelectionService,
+        CharacterBackgroundService,
+        CharacterSpeciesService,
+        CharacterProficiencyService,
+        CharacterChoiceService,
+        CharacterSpellService,
+        { provide: CHOICE_HANDLERS, useValue: [] },
+      ],
+      useMockers: true,
+      overrides: (builder) => {
+        builder.overrideProvider(CharacterRepository).useValue({
+          save: jest.fn(),
+          findByAccountId: jest.fn(),
+          findById: jest.fn(),
+          deleteById: jest.fn(),
+        });
+      },
+    });
+
+    app = application;
+    characterRepository = get(CharacterRepository);
+    accountRepository = get(AccountRepository);
+  });
+
+  beforeEach(() => {
+    character = createCharacterFixture();
+  });
+
+  describe('POST /characters', () => {
+    it('should create a new character', async () => {
+      accountRepository.findByUserId.mockResolvedValue(account);
+      characterRepository.save.mockResolvedValue(character);
+
+      const res = await request(app.getHttpServer())
+        .post('/characters')
+        .expect(HttpStatus.CREATED);
+
+      expect(res.body).toEqual({ ...createCharacterDtoFixture(character) });
+    });
+  });
+
+  describe('DELETE /characters/:id', () => {
+    it('should delete character', async () => {
+      characterRepository.deleteById.mockResolvedValue(undefined);
+
+      await request(app.getHttpServer())
+        .delete(`/characters/${character.id}`)
+        .expect(HttpStatus.NO_CONTENT);
+    });
+  });
+
+  describe('GET /characters', () => {
+    it('should return user characters', async () => {
+      accountRepository.findByUserId.mockResolvedValue(account);
+      characterRepository.findByAccountId.mockResolvedValue([character]);
+
+      const res = await request(app.getHttpServer())
+        .get('/characters')
+        .expect(HttpStatus.OK);
+
+      expect(res.body).toEqual([createCharacterDtoFixture(character)]);
+    });
+  });
+
+  describe('GET /characters/:id', () => {
+    it('should return character by id', async () => {
+      characterRepository.findById.mockResolvedValue(character);
+
+      const res = await request(app.getHttpServer())
+        .get(`/characters/${character.id}`)
+        .expect(HttpStatus.OK);
+
+      expect(res.body).toEqual(createCharacterDtoFixture(character));
+    });
+  });
+
+  describe('PATCH /characters/:id/name', () => {
+    const newName = 'newName';
+
+    it('should change character name', async () => {
+      accountRepository.findByUserId.mockResolvedValue(account);
+      characterRepository.findById.mockResolvedValue(character);
+      characterRepository.save.mockResolvedValue(character);
+
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/name`)
+        .send({ name: newName })
+        .expect(HttpStatus.OK);
+
+      expect(res.body.name).toEqual(createCharacterDtoFixture(character).name);
+    });
+
+    it('should return 400 if request is invalid', async () => {
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/name`)
+        .send({ name: true })
+        .expect(HttpStatus.BAD_REQUEST);
+
+      expect(res.body.message).toContain('name must be a string');
+    });
+  });
+
+  describe('PATCH /characters/:id/preferences', () => {
+    const req = {
+      advancementType: AdvancementType.MILESTONE,
+      hitPointType: HitPointsManagement.FIXED,
+      encumbranceType: EncumbraceType.IGNORE,
+      coinWeight: true,
+    };
+    it('should change character preferences', async () => {
+      characterRepository.findById.mockResolvedValue(character);
+      characterRepository.save.mockResolvedValue(character);
+
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/preferences`)
+        .send(req)
+        .expect(HttpStatus.OK);
+
+      expect(res.body.preferences).toEqual(
+        createCharacterDtoFixture(character).preferences,
+      );
+    });
+
+    it('should return 400 if request is invalid', async () => {
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/preferences`)
+        .send({ ...req, coinWeight: 'test' })
+        .expect(HttpStatus.BAD_REQUEST);
+
+      expect(res.body.message).toContain('coinWeight must be a boolean value');
+    });
+  });
+
+  describe('PATCH /characters/:id/add-class', () => {
+    const req = { className: ClassName.DRUID, edition: 2014 };
+
+    it('should add character class', async () => {
+      characterRepository.findById.mockResolvedValue(character);
+      characterRepository.save.mockResolvedValue(character);
+
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/add-class`)
+        .send(req)
+        .expect(HttpStatus.OK);
+
+      expect(res.body.classes).toEqual(
+        createCharacterDtoFixture(character).classes,
+      );
+    });
+  });
+
+  describe('PATCH /characters/:id/xp', () => {
+    const req = { xp: 500 };
+
+    it('should update character xp', async () => {
+      characterRepository.findById.mockResolvedValue(character);
+      characterRepository.save.mockResolvedValue(character);
+
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/xp`)
+        .send(req)
+        .expect(HttpStatus.OK);
+
+      expect(res.body.xp).toEqual(createCharacterDtoFixture(character).xp);
+    });
+
+    it('should return 400 if request is invalid', async () => {
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/xp`)
+        .send({ xp: 'xp' })
+        .expect(HttpStatus.BAD_REQUEST);
+
+      expect(res.body.message).toContain(
+        'xp must be a number conforming to the specified constraints',
+      );
+    });
+  });
+
+  describe('PATCH /characters/:id/hp', () => {
+    const req = { rolledHp: 65 };
+
+    it('should update character hp', async () => {
+      characterRepository.findById.mockResolvedValue(character);
+      characterRepository.save.mockResolvedValue(character);
+
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/hp`)
+        .send(req)
+        .expect(HttpStatus.OK);
+
+      expect(res.body.healthPoints).toEqual(
+        createCharacterDtoFixture(character).healthPoints,
+      );
+    });
+
+    it('should return 400 if request is invalid', async () => {
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/hp`)
+        .send({ rolledHp: 'hp' })
+        .expect(HttpStatus.BAD_REQUEST);
+
+      expect(res.body.message).toContain(
+        'rolledHp must be a number conforming to the specified constraints',
+      );
+    });
+  });
+
+  describe('PATCH /characters/:id/class-level', () => {
+    const req = { className: ClassName.DRUID, level: 4 };
+
+    it('should update character class-level', async () => {
+      character.classes = [{ name: ClassName.DRUID, level: 1, edition: 2014 }];
+      characterRepository.findById.mockResolvedValue(character);
+      characterRepository.save.mockResolvedValue(character);
+
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/class-level`)
+        .send(req)
+        .expect(HttpStatus.OK);
+
+      expect(res.body.classes).toEqual(
+        createCharacterDtoFixture(character).classes,
+      );
+    });
+
+    it('should return 400 if request is invalid', async () => {
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/class-level`)
+        .send({ ...req, level: 'level' })
+        .expect(HttpStatus.BAD_REQUEST);
+
+      expect(res.body.message).toContain(
+        'level must be a number conforming to the specified constraints',
+      );
+    });
+  });
+
+  describe('PATCH /characters/:id/remove-class', () => {
+    const req = { className: ClassName.DRUID, edition: 2014 };
+
+    it('should remove character class', async () => {
+      character.classes = [{ name: ClassName.DRUID, level: 1, edition: 2014 }];
+
+      characterRepository.findById.mockResolvedValue(character);
+      characterRepository.save.mockResolvedValue(character);
+
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/remove-class`)
+        .send(req)
+        .expect(HttpStatus.OK);
+
+      expect(res.body.classes).toEqual(
+        createCharacterDtoFixture(character).classes,
+      );
+    });
+  });
+
+  describe('PATCH /characters/:id/choice', () => {
+    let req = {
+      id: 'background',
+      section: 'background',
+      type: 'background',
+      value: '',
+    };
+    it('should handle background choice', async () => {
+      character.choices = {
+        background: [{ id: 'background', level: 0, value: 'Acolyte' }],
+        classSelection: [],
+        species: [],
+      };
+
+      characterRepository.findById.mockResolvedValue(character);
+      characterRepository.save.mockResolvedValue(character);
+
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/choice`)
+        .send(req)
+        .expect(HttpStatus.OK);
+
+      expect(res.body).toEqual(createCharacterDtoFixture(character));
+    });
+
+    it('should handle charcteristics choice', async () => {
+      req = {
+        id: 'characteristics.alignment',
+        section: 'background',
+        type: 'alignment',
+        value: 'Neutral',
+      };
+      character.choices = {
+        background: [
+          { id: 'characteristics.alignment', level: 0, value: 'Loyal Good' },
+        ],
+        classSelection: [],
+        species: [],
+      };
+
+      characterRepository.findById.mockResolvedValue(character);
+      characterRepository.save.mockResolvedValue(character);
+
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/choice`)
+        .send(req)
+        .expect(HttpStatus.OK);
+
+      expect(res.body.characteristics).toEqual(
+        createCharacterDtoFixture(character).characteristics,
+      );
+    });
+
+    it('should handle proficiency choice', async () => {
+      req = {
+        id: 'skills.test',
+        section: 'classSelection',
+        type: 'skills',
+        value: 'Stealth',
+      };
+      character.choices = {
+        background: [],
+        classSelection: [
+          { id: 'skills.test', level: 0, value: 'Intimidation' },
+        ],
+        species: [],
+      };
+
+      characterRepository.findById.mockResolvedValue(character);
+      characterRepository.save.mockResolvedValue(character);
+
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/choice`)
+        .send(req)
+        .expect(HttpStatus.OK);
+
+      expect(res.body).toEqual(createCharacterDtoFixture(character));
+    });
+
+    it('should handle spell choice', async () => {
+      req = {
+        id: 'spell.test',
+        section: 'classSelection',
+        type: 'spell',
+        value: 'Fireball',
+      };
+
+      character.choices = {
+        background: [],
+        classSelection: [{ id: 'spell.test', level: 0, value: 'Wish' }],
+        species: [],
+      };
+
+      characterRepository.findById.mockResolvedValue(character);
+      characterRepository.save.mockResolvedValue(character);
+
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/choice`)
+        .send(req)
+        .expect(HttpStatus.OK);
+
+      expect(res.body).toEqual(createCharacterDtoFixture(character));
+    });
+
+    it('should handle subclass choice', async () => {
+      req = {
+        id: 'subclass.test',
+        section: 'classSelection',
+        type: 'subclass',
+        value: 'Assassin',
+      };
+
+      character.choices = {
+        background: [],
+        classSelection: [
+          { id: 'subclass.test', level: 0, value: 'Path of the Berserker' },
+        ],
+        species: [],
+      };
+
+      characterRepository.findById.mockResolvedValue(character);
+      characterRepository.save.mockResolvedValue(character);
+
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/choice`)
+        .send(req)
+        .expect(HttpStatus.OK);
+
+      expect(res.body).toEqual(createCharacterDtoFixture(character));
+    });
+
+    it('should return 400 if choice cannot be handled', async () => {
+      characterRepository.findById.mockResolvedValue(character);
+
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/choice`)
+        .send({
+          id: 'background',
+          section: 'background',
+          type: 'test',
+          value: '',
+        })
+        .expect(HttpStatus.BAD_REQUEST);
+
+      expect(res.body.message).toContain('Could not handle choice');
+    });
+
+    it('should return 400 if request is invalid', async () => {
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/choice`)
+        .send({ ...req, id: true })
+        .expect(HttpStatus.BAD_REQUEST);
+
+      expect(res.body.message).toContain('id must be a string');
+    });
+  });
+
+  describe('PATCH /characters/:id/spells/learn', () => {
+    const req = {
+      name: SpellName.ANTILIFE_SHELL,
+      edition: 2014,
+      spellbook: true,
+    };
+
+    it('should add character spell', async () => {
+      const newSpell = findReferenceSpell(req.name, req.edition);
+
+      characterRepository.findById.mockResolvedValue(character);
+      characterRepository.save.mockResolvedValue(character);
+
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/spells/learn`)
+        .send(req)
+        .expect(HttpStatus.OK);
+
+      expect(res.body.spells).toEqual(
+        createCharacterDtoFixture(character).spells,
+      );
+    });
+  });
+
+  describe('PATCH /characters/:id/spells/remove', () => {
+    const req = {
+      name: SpellName.ANTILIFE_SHELL,
+      edition: 2014,
+      spellbook: true,
+    };
+
+    it('should remove character spell', async () => {
+      const spell = findReferenceSpell(req.name, req.edition);
+
+      character.spells = [spell];
+
+      characterRepository.findById.mockResolvedValue(character);
+      characterRepository.save.mockResolvedValue(character);
+
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/spells/remove`)
+        .send(req)
+        .expect(HttpStatus.OK);
+
+      expect(res.body.spells).toEqual(
+        createCharacterDtoFixture(character).spells,
+      );
+    });
+  });
+
+  describe('PATCH /characters/:id/characteristics', () => {
+    const req = {
+      hair: 'brown',
+    };
+
+    it('should update character characteristics', async () => {
+      characterRepository.findById.mockResolvedValue(character);
+      characterRepository.save.mockResolvedValue(character);
+
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/characteristics`)
+        .send(req)
+        .expect(HttpStatus.OK);
+
+      expect(res.body.characteristics).toEqual(
+        createCharacterDtoFixture(character).characteristics,
+      );
+    });
+
+    it('should return 400 if request is invalid', async () => {
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/characteristics`)
+        .send({ hair: true })
+        .expect(HttpStatus.BAD_REQUEST);
+
+      expect(res.body.message).toContain('hair must be a string');
+    });
+  });
+
+  describe('PATCH /characters/:id/notes', () => {
+    const req = {
+      backstory: 'test',
+    };
+
+    it('should update character notes', async () => {
+      characterRepository.findById.mockResolvedValue(character);
+      characterRepository.save.mockResolvedValue(character);
+
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/notes`)
+        .send(req)
+        .expect(HttpStatus.OK);
+
+      expect(res.body.notes).toEqual(
+        createCharacterDtoFixture(character).notes,
+      );
+    });
+
+    it('should return 400 if request is invalid', async () => {
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/notes`)
+        .send({ backstory: true })
+        .expect(HttpStatus.BAD_REQUEST);
+
+      expect(res.body.message).toContain('backstory must be a string');
+    });
+  });
+
+  describe('PATCH /characters/:id/species', () => {
+    const req = {
+      speciesName: SpeciesName.HILL_DWARF,
+      edition: 2014,
+    };
+
+    it('should update character species', async () => {
+      character.species = { name: SpeciesName.DRAGONORN, edition: 2014 };
+
+      characterRepository.findById.mockResolvedValue(character);
+      characterRepository.save.mockResolvedValue(character);
+
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/species`)
+        .send(req)
+        .expect(HttpStatus.OK);
+
+      expect(res.body).toEqual(createCharacterDtoFixture(character));
+    });
+
+    it('should return 400 if request is invalid', async () => {
+      characterRepository.findById.mockResolvedValue(character);
+      characterRepository.save.mockResolvedValue(character);
+
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/species`)
+        .send({ ...req, edition: true })
+        .expect(HttpStatus.BAD_REQUEST);
+
+      expect(res.body.message).toContain(
+        'edition must be a number conforming to the specified constraints',
+      );
+    });
+  });
+
+  describe('common Request validation', () => {
+    describe('ChangeClassRequest', () => {
+      it('should return 400 if request is invalid', async () => {
+        const req = { className: ClassName.DRUID, edition: 2014 };
+
+        const res = await request(app.getHttpServer())
+          .patch(`/characters/${character.id}/add-class`)
+          .send({ ...req, className: 'someName' })
+          .expect(HttpStatus.BAD_REQUEST);
+
+        expect(res.body.message).toContain(
+          'className must be one of the following values: Artificer, Barbarian, Bard, Cleric, Druid, Fighter, Monk, Paladin, Ranger, Rogue, Sorcerer, Warlock, Wizard',
+        );
+      });
+    });
+
+    describe('SpellRequest', () => {
+      it('should return 400 if request is invalid', async () => {
+        const req = {
+          name: SpellName.ANTILIFE_SHELL,
+          edition: 2014,
+          spellbook: true,
+        };
+
+        const res = await request(app.getHttpServer())
+          .patch(`/characters/${character.id}/spells/learn`)
+          .send({ ...req, spellbook: 'spellbook' })
+          .expect(HttpStatus.BAD_REQUEST);
+
+        expect(res.body.message).toContain('spellbook must be a boolean value');
+      });
+    });
+  });
+
+  describe('Not found errors', () => {
+    const newName = 'newName';
+    it('should return 404 if account not found', async () => {
+      accountRepository.findByUserId.mockResolvedValue(null);
+
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/name`)
+        .send({ name: newName })
+        .expect(HttpStatus.NOT_FOUND);
+
+      expect(res.body.message).toEqual('Account not found');
+    });
+
+    it('should return 404 if character not found', async () => {
+      accountRepository.findByUserId.mockResolvedValue(account);
+      characterRepository.findById.mockResolvedValue(null);
+
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/not-found-id/name`)
+        .send({ name: newName })
+        .expect(HttpStatus.NOT_FOUND);
+
+      expect(res.body.message).toEqual('Character not found');
+    });
+  });
+
+  afterAll(async () => {
+    await app.close();
+  });
+});
