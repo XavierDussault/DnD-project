@@ -1,13 +1,4 @@
-import {
-  Body,
-  Controller,
-  Get,
-  HttpStatus,
-  Param,
-  Put,
-  Res,
-} from '@nestjs/common';
-import { Response } from 'express';
+import { Body, Controller, Get, Param, Put } from '@nestjs/common';
 import { AccountService } from '../application/account.service';
 import { UpdateAccountRequest } from './requests/update-account-request';
 
