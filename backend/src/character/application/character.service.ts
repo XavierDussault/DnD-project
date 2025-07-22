@@ -45,7 +45,8 @@ export class CharacterService {
   ) {}
 
   async createCharacter(userId: string) {
-    const account = await this.accountRepository.findByUserId(userId);
+    const account = await this.getAccount(userId);
+
     const createdCharacter = await this.characterRepository.save(
       CharacterService.createNewCharacter(account),
     );
@@ -57,30 +58,25 @@ export class CharacterService {
   }
 
   async findMyCharacters(userId: string) {
-    const account = await this.accountRepository.findByUserId(userId);
-    if (!account) {
-      throw new AccountNotFoundException();
-    }
+    const account = await this.getAccount(userId);
 
     const characters = await this.characterRepository.findByAccountId(
       account.id,
     );
+
     return this.characterAssembler.toDtos(characters);
   }
 
   async findCharacterById(characterId: string) {
-    const character = await this.characterRepository.findById(characterId);
-
-    if (!character) {
-      throw new CharacterNotFoundException();
-    }
+    const character = await this.getCharacter(characterId);
 
     return this.characterAssembler.toDto(character);
   }
 
   async updateCharacterName(userId: string, characterId: string, name: string) {
-    const account = await this.accountRepository.findByUserId(userId);
-    await this.getAndUpdateCharacter(characterId, (character) => {
+    const account = await this.getAccount(userId);
+
+    return await this.getAndUpdateCharacter(characterId, (character) => {
       character.name =
         name.trim().length !== 0 ? name : `${account.userName}'s character`;
     });
@@ -90,7 +86,7 @@ export class CharacterService {
     characterId: string,
     request: UpdatePreferencesRequest,
   ) {
-    await this.getAndUpdateCharacter(characterId, (character) => {
+    return await this.getAndUpdateCharacter(characterId, (character) => {
       character.preferences.advancementType = request.advancementType;
       character.preferences.hitPointType = request.hitPointType;
       character.preferences.encumbranceType = request.encumbranceType;
@@ -103,19 +99,19 @@ export class CharacterService {
     className: ClassName,
     edition: number,
   ) {
-    await this.getAndUpdateCharacter(characterId, (character) =>
+    return await this.getAndUpdateCharacter(characterId, (character) =>
       this.classService.addCharacterClass(character, className, edition),
     );
   }
 
   async updateCharacterXp(characterId: string, xp: number) {
-    await this.getAndUpdateCharacter(characterId, (character) =>
+    return await this.getAndUpdateCharacter(characterId, (character) =>
       this.classService.updateCharacterXp(character, xp),
     );
   }
 
   async updateCharacterHp(characterId: string, request: UpdateHpRequest) {
-    await this.getAndUpdateCharacter(characterId, (character) =>
+    return await this.getAndUpdateCharacter(characterId, (character) =>
       this.classService.updateCharacterHp(character, request),
     );
   }
@@ -125,7 +121,7 @@ export class CharacterService {
     className: ClassName,
     newLevel: number,
   ) {
-    await this.getAndUpdateCharacter(characterId, (character) =>
+    return await this.getAndUpdateCharacter(characterId, (character) =>
       this.classService.updateCharacterClassLevel(
         character,
         className,
@@ -135,7 +131,7 @@ export class CharacterService {
   }
 
   async removeCharacterClass(characterId: string, className: ClassName) {
-    await this.getAndUpdateCharacter(characterId, (character) =>
+    return await this.getAndUpdateCharacter(characterId, (character) =>
       this.classService.removeCharacterClass(character, className),
     );
   }
@@ -144,19 +140,19 @@ export class CharacterService {
     characterId: string,
     request: UpdateChoiceRequest,
   ) {
-    await this.getAndUpdateCharacter(characterId, (character) =>
-      this.choiceService.updateCharacterChoice(character, request),
-    );
+    return await this.getAndUpdateCharacter(characterId, (character) => {
+      this.choiceService.updateCharacterChoice(character, request);
+    });
   }
 
   async learnSpell(characterId: string, request: SpellRequest) {
-    await this.getAndUpdateCharacter(characterId, (character) =>
+    return await this.getAndUpdateCharacter(characterId, (character) =>
       this.classService.learnSpell(character, request),
     );
   }
 
   async removeSpell(characterId: string, request: SpellRequest) {
-    await this.getAndUpdateCharacter(characterId, (character) =>
+    return await this.getAndUpdateCharacter(characterId, (character) =>
       this.classService.removeSpell(character, request),
     );
   }
@@ -165,13 +161,13 @@ export class CharacterService {
     characterId: string,
     request: UpdateCharacteristicsRequest,
   ) {
-    await this.getAndUpdateCharacter(characterId, (character) =>
+    return await this.getAndUpdateCharacter(characterId, (character) =>
       this.backgroundService.updateCharacteristics(character, request),
     );
   }
 
   async updateNotes(characterId: string, request: UpdateNotesRequest) {
-    await this.getAndUpdateCharacter(characterId, (character) =>
+    return await this.getAndUpdateCharacter(characterId, (character) =>
       this.backgroundService.updateNotes(character, request),
     );
   }
@@ -181,7 +177,7 @@ export class CharacterService {
     speciesName: SpeciesName,
     edition: number,
   ) {
-    await this.getAndUpdateCharacter(characterId, (character) =>
+    return await this.getAndUpdateCharacter(characterId, (character) =>
       this.speciesService.changeSpecies(character, speciesName, edition),
     );
   }
@@ -235,15 +231,28 @@ export class CharacterService {
     };
   }
 
-  private async getAndUpdateCharacter(
-    characterId: string,
-    operation: (character: Character) => void | Promise<void>,
-  ): Promise<CharacterDto> {
+  private async getAccount(userId: string) {
+    const account = await this.accountRepository.findByUserId(userId);
+    if (!account) {
+      throw new AccountNotFoundException();
+    }
+    return account;
+  }
+
+  private async getCharacter(characterId: string) {
     const character = await this.characterRepository.findById(characterId);
 
     if (!character) {
       throw new CharacterNotFoundException();
     }
+    return character;
+  }
+
+  private async getAndUpdateCharacter(
+    characterId: string,
+    operation: (character: Character) => void | Promise<void>,
+  ): Promise<CharacterDto> {
+    const character = await this.getCharacter(characterId);
 
     await operation(character);
 
