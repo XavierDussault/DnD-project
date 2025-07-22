@@ -4,7 +4,7 @@ import { AccountService } from 'src/account/application/account.service';
 import * as request from 'supertest';
 import { AccountRepository } from 'src/account/domain/account-repository';
 import { AccountAssembler } from 'src/account/application/assemblers/account.assembler';
-import { createAccount } from '../domain/account.fixture';
+import { createAccountFixture } from '../domain/account.fixture';
 import { createAccountDto } from '../application/account-dto.fixture';
 import { setupE2ETest } from 'test/setup-e2e';
 
@@ -25,7 +25,7 @@ describe('AccountController (e2e)', () => {
     accountRepository = get(AccountRepository);
   });
 
-  const account = createAccount();
+  const account = createAccountFixture();
 
   describe('GET /accounts/me', () => {
     it('should return the current user account', async () => {
@@ -41,6 +41,16 @@ describe('AccountController (e2e)', () => {
       };
 
       expect(response.body).toEqual(expected);
+    });
+
+    it('should return 404 if account not found', async () => {
+      accountRepository.findByUserId.mockResolvedValue(null);
+
+      const response = await request(app.getHttpServer())
+        .get('/accounts/me')
+        .expect(HttpStatus.NOT_FOUND);
+
+      expect(response.body.message).toEqual('Account not found');
     });
   });
 

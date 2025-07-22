@@ -1,6 +1,6 @@
 import { Account } from 'src/account/domain/account';
 
-export function createAccount(
+export function createAccountFixture(
   email = 'email',
   userName = 'username',
   onboarded = false,
