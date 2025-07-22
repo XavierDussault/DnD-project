@@ -10,6 +10,8 @@ export function createCharacterFixture(
     id: 'character-id',
     accountId: 'account-id',
     xp: 0,
+    maxLevel: 1,
+    proficiencyBonus: 2,
     classes: [],
     background: { characteristics: null, feature: null },
     characteristics: {},
