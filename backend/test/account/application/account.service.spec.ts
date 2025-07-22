@@ -4,7 +4,7 @@ import { AccountAssembler } from 'src/account/application/assemblers/account.ass
 import { AccountRepository } from 'src/account/domain/account-repository';
 import { Test } from '@nestjs/testing';
 import { composeMockers, overrideDb } from 'test/module-fixtures';
-import { createAccount } from '../domain/account.fixture';
+import { createAccountFixture } from '../domain/account.fixture';
 import { createAccountDto } from './account-dto.fixture';
 import { AccountNotFoundException } from 'src/account/domain/exceptions/account-not-found-exception';
 
@@ -36,7 +36,7 @@ describe('AccountService', () => {
 
   describe('getCurrentUserAccount', () => {
     it('should return the account DTO', async () => {
-      const account = createAccount();
+      const account = createAccountFixture();
       accountRepository.findByUserId.mockResolvedValue(account);
 
       const result = await accountService.getCurrentUserAccount();
@@ -57,7 +57,7 @@ describe('AccountService', () => {
     const updateRequest = { userName: 'newName', onboarded: true };
 
     it('should update an existing account and return the updated DTO', async () => {
-      const existingAccount = createAccount();
+      const existingAccount = createAccountFixture();
       const updatedAccount = { ...existingAccount, ...updateRequest };
       const expectedDto = createAccountDto(updatedAccount);
 
