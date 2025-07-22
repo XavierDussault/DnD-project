@@ -33,7 +33,8 @@ export interface CharacterUpdatable {
 export interface Character extends CharacterUpdatable {
   id: string;
   species?: CharacterSpecie;
-  level: number;
+  maxLevel: number;
+  proficiencyBonus: number;
   classes: ClassLevel[];
   hitDice: string[];
   proficiencies: Proficiencies;

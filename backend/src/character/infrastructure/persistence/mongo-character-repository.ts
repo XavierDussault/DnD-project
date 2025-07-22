@@ -39,6 +39,8 @@ export class MongoCharacterRepository implements CharacterRepository {
           characteristics: character.characteristics,
           notes: character.notes,
           species: character.species,
+          maxLevel: character.maxLevel,
+          proficiencyBonus: character.proficiencyBonus,
           xp: character.xp,
           healthPoints: character.healthPoints,
           choices: character.choices,
@@ -68,6 +70,8 @@ export class MongoCharacterRepository implements CharacterRepository {
         create: {
           id: character.id,
           name: character.name,
+          maxLevel: character.maxLevel,
+          proficiencyBonus: character.proficiencyBonus,
           xp: character.xp,
           classes: character.classes,
           background: character.background,

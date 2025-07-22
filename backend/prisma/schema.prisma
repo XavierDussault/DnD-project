@@ -28,6 +28,8 @@ model Character {
   accountId          String
   Account            Account             @relation(fields: [accountId], references: [id])
   name               String
+  maxLevel           Int
+  proficiencyBonus   Int
   xp                 Int
   classes            ClassLevel[]
   background         CharacterBackground
