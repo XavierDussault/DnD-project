@@ -24,6 +24,7 @@ import { Character } from 'src/character/domain/character';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
 import { findReferenceSpell } from '~dtos/utils/spellsUtils';
 import { SpeciesName } from '~dtos/enums/species/species-name';
+import { CharacterStatsService } from 'src/character/application/character-stats.service';
 
 describe('CharacterController (e2e)', () => {
   let app: INestApplication;
@@ -37,6 +38,7 @@ describe('CharacterController (e2e)', () => {
       module: CharacterModule,
       providers: [
         CharacterAssembler,
+        CharacterStatsService,
         CharacterService,
         CharacterClassSelectionService,
         CharacterBackgroundService,
