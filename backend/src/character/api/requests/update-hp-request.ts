@@ -5,7 +5,9 @@ export class UpdateHpRequest implements Request {
   @IsNumber()
   rolledHp: number;
   @IsOptional()
+  @IsNumber()
   hpModifier?: number;
   @IsOptional()
+  @IsNumber()
   overrideHp?: number;
 }
