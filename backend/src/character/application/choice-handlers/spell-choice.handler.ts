@@ -5,6 +5,7 @@ import { UpdateChoiceRequest } from 'src/character/api/requests/update-choice-re
 import { Character, Choice, Choices } from 'src/character/domain/character';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
 import { CharacterSpellService } from '../character-spells.service';
+import { equalsSpell, findReferenceSpell } from '~dtos/utils/spellsUtils';
 
 @Injectable()
 export class SpellChoiceHandler implements ChoiceHandler {
@@ -28,12 +29,28 @@ export class SpellChoiceHandler implements ChoiceHandler {
   ): void {
     if (existingChoice) {
       this.spellService.removeSpell(
-        character,
+        character.spells,
         existingChoice.value as SpellName,
       );
+      if (
+        character.spellbook.find((spell) =>
+          equalsSpell(
+            spell,
+            findReferenceSpell(existingChoice.value as SpellName),
+          ),
+        )
+      ) {
+        this.spellService.removeSpell(
+          character.spellbook,
+          existingChoice.value as SpellName,
+        );
+      }
     }
     if (newChoice.value) {
-      this.spellService.addSpell(character, newChoice.value as SpellName);
+      this.spellService.addSpell(
+        character.spells,
+        newChoice.value as SpellName,
+      );
     }
   }
 }

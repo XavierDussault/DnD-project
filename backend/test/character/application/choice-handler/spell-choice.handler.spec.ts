@@ -5,6 +5,8 @@ import { Character } from 'src/character/domain/character';
 import { createCharacterFixture } from 'test/character/domain/character-fixture';
 import { UpdateChoiceRequest } from 'src/character/api/requests/update-choice-request';
 import { SubClassFeatureName } from '~dtos/enums/subclass-feature-name';
+import { findReferenceSpell } from '~dtos/utils/spellsUtils';
+import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
 
 describe('SpellChoiceHandler', () => {
   let handler: SpellChoiceHandler;
@@ -70,7 +72,9 @@ describe('SpellChoiceHandler', () => {
     let character: Character;
 
     beforeEach(() => {
-      character = createCharacterFixture();
+      character = createCharacterFixture({
+        spellbook: [findReferenceSpell(SpellName.FIRE_BOLT)],
+      });
     });
 
     it('should remove existing spell and add new spell', () => {
@@ -89,11 +93,17 @@ describe('SpellChoiceHandler', () => {
       handler.handle(character, 'classSelection', newChoice, existingChoice);
 
       expect(spellService.removeSpell).toHaveBeenCalledWith(
-        character,
+        character.spells,
         'Fire Bolt',
       );
+
+      expect(spellService.removeSpell).toHaveBeenCalledWith(
+        character.spellbook,
+        'Fire Bolt',
+      );
+
       expect(spellService.addSpell).toHaveBeenCalledWith(
-        character,
+        character.spells,
         'Magic Missile',
       );
     });
@@ -109,7 +119,7 @@ describe('SpellChoiceHandler', () => {
 
       expect(spellService.removeSpell).not.toHaveBeenCalled();
       expect(spellService.addSpell).toHaveBeenCalledWith(
-        character,
+        character.spells,
         'Magic Missile',
       );
     });
