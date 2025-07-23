@@ -3,6 +3,8 @@ import { getAbilityScoreModifier } from "~dtos/constants/utils/classes-utils";
 import { AbilityScores, Character } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
 import { HitPointsManagement } from "~dtos/enums/hit-points-management";
+import { SpeciesName } from "~dtos/enums/species/species-name";
+import { FeatName } from "~dtos/enums/feat-name";
 
 export const getTextFromValue = (
   arr: {
@@ -16,22 +18,67 @@ export function getAverageHitDieValue(hitDie: number) {
   return hitDie / 2 + 0.5;
 }
 
-export function getFixedHp(character?: Character) {
-  if (!character?.classes) {
-    return 0;
-  }
+function getCommonHpValues(character: Character) {
   const constitutionModifier = getAbilityScoreModifier(
     Ability.CONSTITUTION,
     character.abilityScores,
   );
   const baseClass = character.classes[0];
+  let firstLevelHp = 0;
+  if (baseClass) {
+    const matchingBaseClass = findReferenceClass(
+      baseClass.name,
+      baseClass.edition,
+    );
+
+    const baseHitDie = matchingBaseClass ? matchingBaseClass.hitDie : 0;
+    firstLevelHp = matchingBaseClass ? baseHitDie + constitutionModifier : 0;
+  }
+
+  const levelSum = character.classes.reduce(
+    (total, classLevel) => total + classLevel.level,
+    0,
+  );
+
+  const dwarvenToughnessHp =
+    character?.species?.name === SpeciesName.HILL_DWARF ? levelSum : 0;
+
+  const toughFeatureHp = [
+    character?.choices.classSelection,
+    character?.choices.background,
+    character?.choices.species,
+  ]
+    .flat()
+    .some((choice) => choice?.value.includes(FeatName.TOUGH))
+    ? levelSum * 2
+    : 0;
+
+  return {
+    baseClass,
+    constitutionModifier,
+    firstLevelHp,
+    dwarvenToughnessHp,
+    toughFeatureHp,
+  };
+}
+
+export function getFixedHp(character?: Character) {
+  if (!character?.classes) {
+    return 0;
+  }
+  const {
+    baseClass,
+    constitutionModifier,
+    firstLevelHp,
+    dwarvenToughnessHp,
+    toughFeatureHp,
+  } = getCommonHpValues(character);
+
   const matchingBaseClass = baseClass
     ? findReferenceClass(baseClass.name, baseClass.edition)
     : undefined;
   const baseHitDie = matchingBaseClass ? matchingBaseClass.hitDie : 0;
-  const firstLevelHp = matchingBaseClass
-    ? matchingBaseClass.hitDie + constitutionModifier
-    : 0;
+
   const firstClassBonusHp = baseClass
     ? (baseClass.level - 1) *
       (Math.ceil(getAverageHitDieValue(baseHitDie)) + constitutionModifier)
@@ -56,10 +103,42 @@ export function getFixedHp(character?: Character) {
     multiClassBonusHp += bonusHp;
   });
 
-  return firstLevelHp + firstClassBonusHp + multiClassBonusHp;
+  return (
+    firstLevelHp +
+    firstClassBonusHp +
+    multiClassBonusHp +
+    dwarvenToughnessHp +
+    toughFeatureHp
+  );
 }
 
-export function getMaxHitPoints(character?: Character): number {
+export function getRolledHp(character: Character): number {
+  if (!character?.classes) {
+    return 0;
+  }
+  const levelSum = character.classes.reduce(
+    (total, classLevel) => total + classLevel.level,
+    0,
+  );
+  const {
+    baseClass,
+    constitutionModifier,
+    firstLevelHp,
+    dwarvenToughnessHp,
+    toughFeatureHp,
+  } = getCommonHpValues(character);
+  const allModifiers = dwarvenToughnessHp + toughFeatureHp;
+  if (baseClass) {
+    return (
+      (baseClass.level > 1
+        ? character.healthPoints.rolledHp + levelSum * constitutionModifier
+        : firstLevelHp) + allModifiers
+    );
+  }
+  return firstLevelHp + allModifiers;
+}
+
+export function getMaxHitPoints(character: Character): number {
   if (character?.healthPoints.overrideHp) {
     return character?.healthPoints.overrideHp;
   }
@@ -67,9 +146,8 @@ export function getMaxHitPoints(character?: Character): number {
 
   const maxValue =
     (character?.preferences.hitPointType === HitPointsManagement.MANUAL
-      ? character.healthPoints.rolledHp
+      ? getRolledHp(character)
       : getFixedHp(character)) + hpModifierValue;
-
   return maxValue > 0 ? maxValue : 1;
 }
 
@@ -77,18 +155,19 @@ export function getTotalAverageHp(character?: Character) {
   if (!character) {
     return 0;
   }
-  const constitutionModifier = getAbilityScoreModifier(
-    Ability.CONSTITUTION,
-    character.abilityScores,
-  );
-  const baseClass = character.classes[0];
+  const {
+    baseClass,
+    constitutionModifier,
+    firstLevelHp,
+    dwarvenToughnessHp,
+    toughFeatureHp,
+  } = getCommonHpValues(character);
+
   const matchingBaseClass = baseClass
     ? findReferenceClass(baseClass.name, baseClass.edition)
     : undefined;
   const baseHitDie = matchingBaseClass ? matchingBaseClass.hitDie : 0;
-  const firstLevelHp = matchingBaseClass
-    ? matchingBaseClass.hitDie + constitutionModifier
-    : 0;
+
   const firstClassBonusHp = baseClass
     ? Math.floor(
         (baseClass.level - 1) *
@@ -116,21 +195,41 @@ export function getTotalAverageHp(character?: Character) {
     multiClassBonusHp += bonusHp;
   });
 
-  return firstLevelHp + firstClassBonusHp + multiClassBonusHp;
+  return (
+    firstLevelHp +
+    firstClassBonusHp +
+    multiClassBonusHp +
+    dwarvenToughnessHp +
+    toughFeatureHp
+  );
 }
 
-export function getTotalPossibleHp(
+function sumHitDice(
   hitDice: string[],
-  abilityScores: AbilityScores,
-) {
-  let totalPossibleHp = 0;
+  transform: (count: number, die: number) => number,
+): number {
+  return hitDice.reduce((total, hitDie) => {
+    const [countStr, dieStr] = hitDie.split("d");
+    const count = parseInt(countStr ?? "0", 10);
+    const die = parseInt(dieStr ?? "0", 10);
+    return total + transform(count, die);
+  }, 0);
+}
 
-  hitDice.forEach((hitDie) => {
-    const diceValues = hitDie.split("d");
-    totalPossibleHp +=
-      parseInt(diceValues[0] ?? "0", 10) *
-      (parseInt(diceValues[1] ?? "0", 10) +
-        getAbilityScoreModifier(Ability.CONSTITUTION, abilityScores));
-  });
-  return totalPossibleHp;
+export function getTotalPossibleRolledHp(hitDice: string[]) {
+  return sumHitDice(hitDice, (count, die) => count * die);
+}
+
+export function getTotalPossibleHp(character: Character) {
+  const { constitutionModifier, dwarvenToughnessHp, toughFeatureHp } =
+    getCommonHpValues(character);
+
+  return (
+    sumHitDice(
+      character.hitDice,
+      (count, die) => count * (die + constitutionModifier),
+    ) +
+    dwarvenToughnessHp +
+    toughFeatureHp
+  );
 }

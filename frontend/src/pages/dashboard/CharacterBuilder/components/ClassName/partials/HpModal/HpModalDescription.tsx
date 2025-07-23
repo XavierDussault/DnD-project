@@ -54,9 +54,7 @@ function HpModalDescription({
             <span className="mr-2 font-roboto-condensed font-bold">
               {text.potentialValues.totalPossible}:
             </span>
-            <span>
-              {getTotalPossibleHp(character.hitDice, character.abilityScores)}
-            </span>
+            <span>{getTotalPossibleHp(character)}</span>
           </div>
         </div>
       </div>

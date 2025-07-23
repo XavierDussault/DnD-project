@@ -9,7 +9,7 @@ import { useState } from "react";
 import Modal from "../../../Modal";
 
 interface Props {
-  readonly character?: Character;
+  readonly character: Character;
   readonly showManageHpModal: boolean;
   readonly setShowManageHpModal: (val: boolean) => void;
   readonly text: ManageHpModalText;

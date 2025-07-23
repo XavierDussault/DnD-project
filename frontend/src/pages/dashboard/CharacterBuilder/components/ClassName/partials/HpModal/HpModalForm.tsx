@@ -1,7 +1,10 @@
 import { InputField } from "@/components/Base/Form/InputField";
 import { useFormContext } from "@/hooks/useFormContext";
 import ManageHpModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ManageHpModalText";
-import { getFixedHp } from "@/pages/dashboard/Characters/utils/utils";
+import {
+  getFixedHp,
+  getTotalPossibleRolledHp,
+} from "@/pages/dashboard/Characters/utils/utils";
 import { Character } from "~dtos/dto/character-dto";
 import { HitPointsManagement } from "~dtos/enums/hit-points-management";
 
@@ -37,9 +40,16 @@ function HpModalForm({ text, character = undefined, onValueChanged }: Props) {
                 const numericValue = value.length
                   ? parseInt(value, 10)
                   : undefined;
+                const maxValue = getTotalPossibleRolledHp(
+                  character?.hitDice ?? [],
+                );
+                const cappedValue =
+                  numericValue && numericValue < maxValue
+                    ? numericValue
+                    : maxValue;
                 setValue(
                   "healthPoints.rolledHp",
-                  numericValue && numericValue > 0 ? numericValue : 1,
+                  cappedValue > 0 ? cappedValue : 1,
                 );
                 onValueChanged(characterValues);
               }}
