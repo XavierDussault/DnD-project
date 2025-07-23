@@ -54,12 +54,12 @@ function CharacteristicsModal({
           )}
           name={`characteristics.${sectionKey}`}
         />
-        <div className="box-border">
-          <div className="text-sm leading-4">
-            <div className="mt-5">
-              {text.characteristicDescriptions[sectionKey]}
-            </div>
-            {characteristics && (
+        {characteristics.length > 0 && (
+          <div className="box-border">
+            <div className="text-sm leading-4">
+              <div className="mt-5">
+                {text.characteristicDescriptions[sectionKey]}
+              </div>
               <>
                 <div className="mb-2.5 mt-5 font-roboto-condensed text-sm font-bold uppercase">
                   {text.suggestions}
@@ -74,9 +74,9 @@ function CharacteristicsModal({
                   sectionKey={sectionKey}
                 />
               </>
-            )}
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </Modal>
   );
