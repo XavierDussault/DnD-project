@@ -53,7 +53,7 @@ export function getAvailableOptions(
     return optionGroup.options;
   }
 
-  const allSelectedValues = getSelectedChoices(selectedOptions);
+  const allSelectedValues = getSelectedChoices(character, selectedOptions);
 
   if (optionGroup.type === "expertise") {
     const skillsProficiencies = character?.proficiencies.skills;
@@ -171,7 +171,7 @@ function recalculateFavoredEnemyOptions(
   character: Character,
   options?: OptionGroup[],
 ): OptionGroup[] | undefined {
-  const allSelectedValues = getSelectedChoices(character.choices);
+  const allSelectedValues = getSelectedChoices(character, character.choices);
   const humanoidChoice = character.choices?.classSelection.find(
     (choice) => choice.value === "Humanoid",
   );

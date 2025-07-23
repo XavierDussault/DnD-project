@@ -39,8 +39,12 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
   const TEXT: SpellManagementText = t("spellManagement", {
     returnObjects: true,
   });
-  const { learnedSpells, expendableSpells, additionalCantrips } =
-    useSubClassSpells(classLevel, subClass, character);
+  const {
+    learnedSpells,
+    expendableSpells,
+    additionalCantrips,
+    additionalSpells,
+  } = useSubClassSpells(classLevel, subClass, character);
 
   const lang = i18n.language;
   const maxSpellLevel = referenceClass
@@ -73,7 +77,7 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
         return [
           character?.spells ?? [],
           learnedSpells,
-          additionalCantrips,
+          additionalSpells,
         ].flat();
     }
   }

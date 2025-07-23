@@ -22,11 +22,8 @@ export default function SpellManagementTabBody() {
 
   const { character, classLevel, subClass, isPreparedCaster, isSpellbookUser } =
     useCharacterSpellContext();
-  const { learnedSpells, additionalCantrips } = useSubClassSpells(
-    classLevel,
-    subClass,
-    character,
-  );
+  const { learnedSpells, additionalCantrips, additionalSpells } =
+    useSubClassSpells(classLevel, subClass, character);
 
   const [openedSection, setOpenedSection] = useState<string>();
 
@@ -53,7 +50,7 @@ export default function SpellManagementTabBody() {
           headerExtra={`(${
             character.spells.length +
             learnedSpells.length +
-            additionalCantrips.length
+            additionalSpells.length
           })`}
           handleEvent={handleEvent}
           isOpen={isOpenedSection(SectionIds.KNOWN_SPELLS)}
