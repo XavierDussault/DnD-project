@@ -17,6 +17,12 @@ export const useSubClassSpells = (
       .map((choice) => findReferenceSpell(choice.value as SpellName))
       .filter((spell) => spell !== undefined) ?? [];
 
+  const additionalSpells =
+    character?.choices.classSelection
+      .filter((choice) => choice.id.includes("spell."))
+      .map((choice) => findReferenceSpell(choice.value as SpellName))
+      .filter((spell) => spell !== undefined) ?? [];
+
   const learnedSpells = spellsUpgrades
     .filter(
       (upgrade) =>
@@ -37,5 +43,10 @@ export const useSubClassSpells = (
     )
     .filter((spell) => spell !== undefined);
 
-  return { learnedSpells, expendableSpells, additionalCantrips };
+  return {
+    learnedSpells,
+    expendableSpells,
+    additionalCantrips,
+    additionalSpells,
+  };
 };
