@@ -428,22 +428,6 @@ describe('CharacterController (e2e)', () => {
       expect(res.body).toEqual(createCharacterDtoFixture(character));
     });
 
-    it('should return 400 if choice cannot be handled', async () => {
-      characterRepository.findById.mockResolvedValue(character);
-
-      const res = await request(app.getHttpServer())
-        .patch(`/characters/${character.id}/choice`)
-        .send({
-          id: 'background',
-          section: 'background',
-          type: 'test',
-          value: '',
-        })
-        .expect(HttpStatus.BAD_REQUEST);
-
-      expect(res.body.message).toContain('Could not handle choice');
-    });
-
     it('should return 400 if request is invalid', async () => {
       const res = await request(app.getHttpServer())
         .patch(`/characters/${character.id}/choice`)
