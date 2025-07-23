@@ -29,6 +29,12 @@ export class BackgroundChoiceHandler implements ChoiceHandler {
     const referenceBackground = findReferenceBackground(
       newChoice.value as BackgroundName,
     );
+    character.background.feature = referenceBackground
+      ? referenceBackground.name
+      : null;
+    character.background.characteristics = referenceBackground
+      ? referenceBackground.name
+      : null;
 
     if (existingChoice) {
       const previousBackground = findReferenceBackground(
@@ -49,11 +55,5 @@ export class BackgroundChoiceHandler implements ChoiceHandler {
         referenceBackground,
       );
     }
-    character.background.feature = referenceBackground
-      ? referenceBackground.name
-      : null;
-    character.background.characteristics = referenceBackground
-      ? referenceBackground.name
-      : null;
   }
 }

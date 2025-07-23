@@ -7,7 +7,6 @@ import { CharacterClass } from '~dtos/constants/classes/character-class';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
 import { Choices } from '~dtos/dto/character-dto';
 import { ChoiceHandler } from './choice-handlers/choice.handler';
-import { UnhandledChoiceException } from '../domain/exceptions/unhandled-choice-exception';
 import { CHOICE_HANDLERS } from '../choice-handler.token';
 
 @Injectable()
@@ -30,21 +29,20 @@ export class CharacterChoiceService {
       request.section
     ].find((choice: Choice) => choice.id === newChoice.id);
 
-    const handler = this.handlers.find((h) => h.supports(request));
-    if (!handler) {
-      throw new UnhandledChoiceException();
-    }
-
-    handler.handle(
-      character,
-      request.section as keyof Choices,
-      newChoice,
-      existingChoice,
-    );
     if (existingChoice) {
       this.updateChoices(character, request, existingChoice.value);
     } else {
       character.choices[request.section].push(newChoice);
+    }
+
+    const handler = this.handlers.find((h) => h.supports(request));
+    if (handler) {
+      handler.handle(
+        character,
+        request.section as keyof Choices,
+        newChoice,
+        existingChoice,
+      );
     }
   }
 

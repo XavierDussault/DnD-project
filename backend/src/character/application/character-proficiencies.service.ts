@@ -22,8 +22,12 @@ import {
 } from '~dtos/utils/speciesUtils';
 import { AbilityScores } from '@prisma/client';
 import { findReferenceBackground } from '~dtos/utils/backgroundUtils';
-import { findReferenceClass } from '~dtos/utils/classNameUtils';
+import {
+  findReferenceClass,
+  findReferenceSubClass,
+} from '~dtos/utils/classNameUtils';
 import { Background } from '~dtos/constants/background/background';
+import { SubClassName } from '~dtos/enums/subclass-name';
 
 type ProficiencyKey = keyof Proficiencies;
 type ProficiencyTypes =
@@ -62,15 +66,24 @@ export class CharacterProficiencyService {
   ) {
     const proficiencyList = this.getProficiencyMap(character)[key];
 
-    character.proficiencies[key] = newValue
-      ? proficiencyList.map((item) =>
-          this.matchProficiencyValue(item, oldValue)
-            ? this.getSourceProficiency(key, newValue)
-            : item,
-        )
-      : proficiencyList.filter(
-          (item) => this.getProficiencyValue(item) !== oldValue,
-        );
+    const preservedProficiencies = this.getPreservedProficiencies(
+      character,
+      key,
+    );
+
+    if (preservedProficiencies.has(oldValue) && newValue) {
+      this.addProficiency(character, key, newValue);
+    } else {
+      character.proficiencies[key] = newValue
+        ? proficiencyList.map((item) =>
+            this.matchProficiencyValue(item, oldValue)
+              ? this.getSourceProficiency(key, newValue)
+              : item,
+          )
+        : proficiencyList.filter(
+            (item) => this.getProficiencyValue(item) !== oldValue,
+          );
+    }
   }
 
   addProficiency(character: Character, key: ProficiencyKey, value: string) {
@@ -107,8 +120,17 @@ export class CharacterProficiencyService {
     character: Character,
     referenceClass: CharacterClass,
   ) {
-    // TODO check for background and species base proficiencies
+    const subclassChoice = character.choices.classSelection.find((choice) =>
+      choice.id.includes('subclass'),
+    );
 
+    if (subclassChoice) {
+      const previousSubclass = findReferenceSubClass(
+        subclassChoice.value as SubClassName,
+        referenceClass.edition,
+      );
+      this.removeSubclassProficiencies(character, previousSubclass);
+    }
     this.removeProficienciesFromSource(
       referenceClass.proficiencies,
       character,
@@ -130,8 +152,9 @@ export class CharacterProficiencyService {
       oldParent,
       oldReference?.name,
     );
-    const newSpeciesFeatures = parentSpecies.features.concat(
-      referenceSpecies.features,
+    const newSpeciesFeatures = mergeSpeciesFeatures(
+      parentSpecies,
+      referenceSpecies.name,
     );
 
     const oldProficiencies = oldSpeciesFeatures.flatMap((feat) =>
@@ -160,46 +183,6 @@ export class CharacterProficiencyService {
         }
       });
     });
-
-    // TODO move following in SpeciesService
-    const fleetOfFootFeature = newSpeciesFeatures.find(
-      (feat) => feat.name === SpeciesFeatureName.FLEET_OF_FOOT,
-    );
-    character.speed = fleetOfFootFeature?.speed ?? parentSpecies.speed;
-
-    const maxDarkvision = Math.max(
-      0,
-      ...newSpeciesFeatures.map((feat) => feat.darkvision ?? 0),
-    );
-    character.darkvision = maxDarkvision;
-
-    character.size = parentSpecies.size;
-
-    character.conditionAdvantage = newSpeciesFeatures.flatMap(
-      (feat) => feat.conditionAdvantage ?? [],
-    );
-    character.damageResistance = newSpeciesFeatures.flatMap(
-      (feat) => feat.damageResistance ?? [],
-    );
-
-    const abilityScores: AbilityScores = {
-      Strength: 10,
-      Dexterity: 10,
-      Constitution: 10,
-      Intelligence: 10,
-      Wisdom: 10,
-      Charisma: 10,
-    };
-
-    newSpeciesFeatures
-      .flatMap((feat) => feat.abilityIncrease ?? [])
-      .forEach((inc) => {
-        inc.abilities.forEach((ability) => {
-          abilityScores[ability] = abilityScores[ability] + inc.score;
-        });
-      });
-
-    character.abilityScores = abilityScores;
   }
 
   addSubclassProficiencies(character: Character, subclass: SubClass) {
@@ -259,6 +242,8 @@ export class CharacterProficiencyService {
       ].flat(),
       character,
     );
+
+    this.removeSectionChoices(character, 'background');
   }
 
   private getProficiencyMap(character: Character) {
@@ -297,8 +282,6 @@ export class CharacterProficiencyService {
     key: ProficiencyKey,
     excludedSection?: keyof Choices,
   ): Set<string> {
-    // TODO adapt to work in any section
-
     const includeSection = (section: keyof Choices) =>
       section !== excludedSection;
 
@@ -376,7 +359,7 @@ export class CharacterProficiencyService {
       const sourceProficiencies: ProficiencyTypes[] = Array.isArray(source)
         ? source
         : Array.isArray(source[key])
-        ? source[key]!
+        ? source[key]
         : [];
 
       const filtered = current.filter(

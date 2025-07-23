@@ -92,8 +92,6 @@ describe('ProficiencyChoiceHandler', () => {
 
       handler.handle(character, 'classSelection', newChoice);
 
-      expect(character.choices.classSelection).toContain(newChoice);
-
       expect(proficiencyService.addProficiency).toHaveBeenCalledWith(
         character,
         'skills',

@@ -17,7 +17,7 @@ export class ProficiencyChoiceHandler implements ChoiceHandler {
 
   handle(
     character: Character,
-    section: keyof Choices,
+    _section: keyof Choices,
     newChoice: Choice,
     existingChoice?: Choice,
   ): void {
@@ -36,7 +36,6 @@ export class ProficiencyChoiceHandler implements ChoiceHandler {
         newChoice.value,
       );
     } else if (newChoice.value) {
-      character.choices[section].push(newChoice);
       this.proficiencyService.addProficiency(
         character,
         proficiencyKey,

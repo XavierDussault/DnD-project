@@ -37,6 +37,12 @@ export class CharacterClassSelectionService {
     ];
 
     this.proficiencyService.addClassProficiencies(character, referenceClass);
+
+    const totalClassLevel = character.classes.reduce(
+      (sum, classLevel) => sum + classLevel.level,
+      0,
+    );
+    this.updateCharacterXp(character, XP_TABLE[totalClassLevel - 1]);
   }
 
   async updateCharacterXp(character: Character, xp: number) {
@@ -100,6 +106,12 @@ export class CharacterClassSelectionService {
 
     character.spells = [];
     character.spellbook = [];
+
+    const totalClassLevel = character.classes.reduce(
+      (sum, classLevel) => sum + classLevel.level,
+      0,
+    );
+    this.updateCharacterXp(character, XP_TABLE[totalClassLevel - 1] ?? 0);
   }
 
   async learnSpell(character: Character, request: SpellRequest) {

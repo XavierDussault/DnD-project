@@ -523,7 +523,7 @@ describe('CharacterProficiencyService', () => {
     let characterProficiencies: Proficiencies;
     beforeEach(() => {
       referenceSpecies = createSpeciesCoreFixture({});
-      parentSpecies = createSpeciesFixture({});
+      parentSpecies = createSpeciesFixture({ subSpecies: [referenceSpecies] });
 
       characterProficiencies = {
         armor: [ArmorType.LIGHT, ArmorType.MEDIUM],
@@ -541,42 +541,39 @@ describe('CharacterProficiencyService', () => {
 
     it('should only add new proficiencies if no previous species', () => {
       const character = createCharacterFixture();
-      referenceSpecies = createSpeciesCoreFixture({
-        features: [
-          createSpeciesFeatureFixture({
-            armor: { proficiencie: [ArmorType.LIGHT] },
-          }),
-          createSpeciesFeatureFixture({
-            tools: { proficiencie: [THIEVES_TOOLS] },
-          }),
-          createSpeciesFeatureFixture({
-            weapons: { proficiencie: [WeaponCategory.MARTIAL] },
-          }),
-          createSpeciesFeatureFixture({
-            weapons: { proficiencie: [WeaponGroup.CLUB] },
-          }),
-          createSpeciesFeatureFixture({
-            skills: { proficiencie: [PERCEPTION] },
-          }),
-          createSpeciesFeatureFixture({
-            languages: { proficiencie: [ELVISH] },
-          }),
-        ],
-      });
-      parentSpecies = createSpeciesFixture({
-        features: [
-          createSpeciesFeatureFixture({
-            armor: { proficiencie: [ArmorType.MEDIUM] },
-          }),
-          createSpeciesFeatureFixture({
-            weapons: { proficiencie: [WeaponGroup.SHORTBOW] },
-          }),
-          createSpeciesFeatureFixture({
-            skills: { proficiencie: [INSIGHT] },
-          }),
-        ],
-        languages: { proficiencie: [COMMON] },
-      });
+      referenceSpecies.features = [
+        createSpeciesFeatureFixture({
+          armor: { proficiencie: [ArmorType.LIGHT] },
+        }),
+        createSpeciesFeatureFixture({
+          tools: { proficiencie: [THIEVES_TOOLS] },
+        }),
+        createSpeciesFeatureFixture({
+          weapons: { proficiencie: [WeaponCategory.MARTIAL] },
+        }),
+        createSpeciesFeatureFixture({
+          weapons: { proficiencie: [WeaponGroup.CLUB] },
+        }),
+        createSpeciesFeatureFixture({
+          skills: { proficiencie: [PERCEPTION] },
+        }),
+        createSpeciesFeatureFixture({
+          languages: { proficiencie: [ELVISH] },
+        }),
+      ];
+
+      parentSpecies.features = [
+        createSpeciesFeatureFixture({
+          armor: { proficiencie: [ArmorType.MEDIUM] },
+        }),
+        createSpeciesFeatureFixture({
+          weapons: { proficiencie: [WeaponGroup.SHORTBOW] },
+        }),
+        createSpeciesFeatureFixture({
+          skills: { proficiencie: [INSIGHT] },
+        }),
+      ];
+      parentSpecies.languages = { proficiencie: [COMMON] };
       proficiencyService.updateSpeciesProficiencies(
         character,
         referenceSpecies,
@@ -807,147 +804,6 @@ describe('CharacterProficiencyService', () => {
       expect(character.proficiencies.savingThrows).toEqual(
         expect.arrayContaining([Ability.DEXTERITY, Ability.WISDOM]),
       );
-    });
-
-    // TODO move following in SpeciesService
-    it('should assign parent species speed', () => {
-      const character = createCharacterFixture({
-        proficiencies: characterProficiencies,
-      });
-      parentSpecies.speed = 30;
-      proficiencyService.updateSpeciesProficiencies(
-        character,
-        referenceSpecies,
-        parentSpecies,
-      );
-
-      expect(character.speed).toEqual(30);
-    });
-
-    it('should assign fleet of foot speed when having feature', () => {
-      const character = createCharacterFixture({
-        proficiencies: characterProficiencies,
-      });
-      parentSpecies.speed = 30;
-      referenceSpecies.features = [
-        createSpeciesFeatureFixture({
-          name: SpeciesFeatureName.FLEET_OF_FOOT,
-          speed: 35,
-        }),
-      ];
-      proficiencyService.updateSpeciesProficiencies(
-        character,
-        referenceSpecies,
-        parentSpecies,
-      );
-
-      expect(character.speed).toEqual(35);
-    });
-
-    it('should assign greatest dakvision value', () => {
-      const character = createCharacterFixture({
-        proficiencies: characterProficiencies,
-      });
-      parentSpecies.features = [
-        createSpeciesFeatureFixture({ darkvision: 60 }),
-      ];
-      referenceSpecies.features = [
-        createSpeciesFeatureFixture({ darkvision: 120 }),
-      ];
-      proficiencyService.updateSpeciesProficiencies(
-        character,
-        referenceSpecies,
-        parentSpecies,
-      );
-
-      expect(character.darkvision).toEqual(120);
-    });
-
-    it('should assign species size', () => {
-      const character = createCharacterFixture({
-        proficiencies: characterProficiencies,
-      });
-      parentSpecies.size = Size.MEDIUM;
-
-      proficiencyService.updateSpeciesProficiencies(
-        character,
-        referenceSpecies,
-        parentSpecies,
-      );
-
-      expect(character.size).toEqual(Size.MEDIUM);
-    });
-
-    it('should assign species condition advantage and resistances', () => {
-      const character = createCharacterFixture({
-        proficiencies: characterProficiencies,
-      });
-
-      parentSpecies.features = [
-        createSpeciesFeatureFixture({
-          conditionAdvantage: [Condition.POISONED],
-        }),
-      ];
-      referenceSpecies.features = [
-        createSpeciesFeatureFixture({
-          damageResistance: [DamageType.POISON],
-        }),
-      ];
-
-      proficiencyService.updateSpeciesProficiencies(
-        character,
-        referenceSpecies,
-        parentSpecies,
-      );
-
-      expect(character.conditionAdvantage).toEqual([Condition.POISONED]);
-      expect(character.damageResistance).toEqual([DamageType.POISON]);
-    });
-
-    it('should reassign abilityScores with total modifiers', () => {
-      const character = createCharacterFixture({
-        proficiencies: characterProficiencies,
-      });
-
-      parentSpecies.features = [
-        createSpeciesFeatureFixture({
-          abilityIncrease: [
-            { abilities: [Ability.CHARISMA, Ability.INTELLIGENCE], score: 2 },
-          ],
-        }),
-        createSpeciesFeatureFixture({
-          abilityIncrease: [{ abilities: [Ability.CHARISMA], score: 1 }],
-        }),
-      ];
-      referenceSpecies.features = [
-        createSpeciesFeatureFixture({
-          abilityIncrease: [
-            {
-              abilities: [
-                Ability.CONSTITUTION,
-                Ability.STRENGTH,
-                Ability.CHARISMA,
-              ],
-              score: 1,
-            },
-          ],
-        }),
-      ];
-
-      proficiencyService.updateSpeciesProficiencies(
-        character,
-        referenceSpecies,
-        parentSpecies,
-      );
-
-      expect(character.abilityScores).toEqual({
-        [Ability.STRENGTH]: 11,
-        [Ability.DEXTERITY]: 10,
-        [Ability.CONSTITUTION]: 11,
-        [Ability.INTELLIGENCE]: 12,
-        [Ability.WISDOM]: 10,
-        [Ability.CHARISMA]: 14,
-      } satisfies AbilityScores);
     });
   });
   describe('addSubclassProficiencies', () => {

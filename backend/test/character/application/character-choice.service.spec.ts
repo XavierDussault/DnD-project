@@ -2,7 +2,6 @@ import { UpdateChoiceRequest } from 'src/character/api/requests/update-choice-re
 import { CharacterChoiceService } from 'src/character/application/character-choices.service';
 import { CharacterProficiencyService } from 'src/character/application/character-proficiencies.service';
 import { Character } from 'src/character/domain/character';
-import { UnhandledChoiceException } from 'src/character/domain/exceptions/unhandled-choice-exception';
 import { CharacterClass } from '~dtos/constants/classes/character-class';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
 import { createCharacterFixture } from '../domain/character-fixture';
@@ -43,23 +42,6 @@ describe('CharacterChoiceService', () => {
       expect(mockHandler.handle).toHaveBeenCalled();
       expect(character.choices.classSelection).toHaveLength(1);
       expect(character.choices.classSelection[0].value).toBe('SomeValue');
-    });
-
-    it('should throw UnhandledChoiceException if no handler found', () => {
-      const character: Character = createCharacterFixture();
-      const request = {
-        id: 'test',
-        value: 'val',
-        section: 'classSelection',
-        level: 1,
-        type: 'test',
-      };
-
-      (mockHandler.supports as jest.Mock).mockReturnValue(false);
-
-      expect(() =>
-        choiceService.updateCharacterChoice(character, request),
-      ).toThrow(UnhandledChoiceException);
     });
 
     it('should update an existing choice if it exists (non-Humanoid)', () => {
