@@ -12,7 +12,7 @@ export function createSpeciesCoreFixture(
   speciesCore: Partial<SpecieCore> = {},
 ): SpecieCore {
   return {
-    name: SpeciesName.DWARF,
+    name: SpeciesName.DROW,
     features: [],
     source: Source.PLAYER_HANDBOOK,
     edition: 2014,
@@ -29,7 +29,7 @@ export function createSpeciesFixture(species: Partial<Specie> = {}): Specie {
     size: Size.TINY,
     speed: 0,
     languages: undefined,
-    name: SpeciesName.DWARF,
+    name: SpeciesName.ELF,
     features: [],
     source: Source.PLAYER_HANDBOOK,
     edition: 2014,
