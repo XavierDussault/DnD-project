@@ -25,7 +25,7 @@ export const HUNTER: SubClass = {
             text: prey.name,
             value: prey.name,
           })),
-          updgrades: { level: 3, times: 1 },
+          upgrades: { level: 3, times: 1 },
         },
       ],
       descriptionEn: {
@@ -60,7 +60,7 @@ export const HUNTER: SubClass = {
             text: tactic.name,
             value: tactic.name,
           })),
-          updgrades: { level: 7, times: 1 },
+          upgrades: { level: 7, times: 1 },
         },
       ],
       descriptionEn: {
@@ -95,7 +95,7 @@ export const HUNTER: SubClass = {
             text: multiattack.name,
             value: multiattack.name,
           })),
-          updgrades: { level: 11, times: 1 },
+          upgrades: { level: 11, times: 1 },
         },
       ],
       descriptionEn: {
@@ -130,7 +130,7 @@ export const HUNTER: SubClass = {
             text: defense.name,
             value: defense.name,
           })),
-          updgrades: { level: 15, times: 1 },
+          upgrades: { level: 15, times: 1 },
         },
       ],
       descriptionEn: {

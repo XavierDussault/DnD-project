@@ -23,9 +23,9 @@ function ClassFeatureHeader({
 }: Props) {
   let choicesAmount = 0;
   optionsGroup.forEach((choice) => {
-    const upgradeLevel = choice.updgrades.level ?? 0;
+    const upgradeLevel = choice.upgrades.level ?? 0;
     if (upgradeLevel >= feature.level && upgradeLevel <= classLevel.level) {
-      choicesAmount += choice.updgrades.times;
+      choicesAmount += choice.upgrades.times;
     }
   });
 

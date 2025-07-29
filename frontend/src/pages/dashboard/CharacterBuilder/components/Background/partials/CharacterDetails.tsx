@@ -65,7 +65,7 @@ function CharacterDetails({
                 text: translateOptionText("alignment", alignment, "background"),
                 value: alignment,
               })),
-              updgrades: { times: 1 },
+              upgrades: { times: 1 },
             }}
           />
 
@@ -94,7 +94,7 @@ function CharacterDetails({
                 )} ${formatCurrency(lifestyle.cost)}`,
                 value: lifestyle.name,
               })),
-              updgrades: { times: 1 },
+              upgrades: { times: 1 },
             }}
           />
         </div>

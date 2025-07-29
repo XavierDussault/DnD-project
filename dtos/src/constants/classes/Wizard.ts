@@ -130,13 +130,13 @@ export const WIZARD_2014: CharacterClass = {
           {
             title: "Tours de magie",
             content: [
-              "Au niveau 1, vous connaissez trois tours de magie de votre choix dans la liste des sorts du magicien. Vous apprenez des sorts mineurs supplémentaires de votre choix aux niveaux supérieurs, comme indiqué dans la colonne Cantrips connus du tableau des magiciens.",
+              "Au niveau 1, vous connaissez trois tours de magie de votre choix dans la liste des sorts du magicien. Vous apprenez des tours de magie supplémentaires de votre choix aux niveaux supérieurs, comme indiqué dans la colonne Cantrips connus du tableau des magiciens.",
             ],
           },
           {
             title: "Livre de sorts",
             content: [
-              "Au niveau 1, vous disposez d'un livre de sorts contenant six sorts de magicien de niveau 1 de votre choix. Votre livre de sorts est le référentiel des sorts de magicien que vous connaissez, à l'exception de vos sorts mineurs, qui sont fixés dans votre esprit.",
+              "Au niveau 1, vous disposez d'un livre de sorts contenant six sorts de magicien de niveau 1 de votre choix. Votre livre de sorts est le référentiel des sorts de magicien que vous connaissez, à l'exception de vos tours de magie, qui sont fixés dans votre esprit.",
             ],
           },
           {
@@ -238,14 +238,14 @@ export const WIZARD_2014: CharacterClass = {
           section: "classSelection",
           type: "spellMastery",
           options: [],
-          updgrades: { level: 0, times: 1 },
+          upgrades: { level: 0, times: 1 },
         },
         {
           isInfinite: false,
           section: "classSelection",
           type: "spellMastery",
           options: [],
-          updgrades: { level: 0, times: 1 },
+          upgrades: { level: 0, times: 1 },
         },
       ],
       descriptionEn: {
@@ -278,7 +278,7 @@ export const WIZARD_2014: CharacterClass = {
           section: "classSelection",
           type: "signatureSpell",
           options: [],
-          updgrades: { level: 0, times: 2 },
+          upgrades: { level: 0, times: 2 },
         },
       ],
       descriptionEn: {

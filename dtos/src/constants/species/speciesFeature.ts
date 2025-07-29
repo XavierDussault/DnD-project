@@ -91,7 +91,7 @@ export const TOOL_PROFICIENCY: SpeciesFeature = {
         value: tool.name,
       })),
       type: "tools",
-      updgrades: { times: 1 },
+      upgrades: { times: 1 },
     },
   },
   descriptionEn: {
@@ -283,7 +283,7 @@ export const DROW_MAGIC: SpeciesFeature = {
     paragraphs: [
       {
         content: [
-          "Vous connaissez le sort mineur Lumières dansantes . Au niveau 3, vous pouvez lancer le sort Lueur féerique une fois avec cette aptitude et retrouver cette capacité à la fin d'un long repos. Au niveau 5, vous pouvez lancer le sort Ténèbres une fois et retrouver cette capacité à la fin d'un repos long. Le Charisme est votre capacité d'incantation pour ces sorts.",
+          "Vous connaissez le tour de magie Lumières dansantes . Au niveau 3, vous pouvez lancer le sort Lueur féerique une fois avec cette aptitude et retrouver cette capacité à la fin d'un long repos. Au niveau 5, vous pouvez lancer le sort Ténèbres une fois et retrouver cette capacité à la fin d'un repos long. Le Charisme est votre capacité d'incantation pour ces sorts.",
         ],
       },
     ],
@@ -335,7 +335,7 @@ export const CANTRIP: SpeciesFeature = {
       descriptionEn: spell.descriptionEn,
       descriptionFr: spell.descriptionFr,
     })),
-    updgrades: { times: 1 },
+    upgrades: { times: 1 },
   },
   descriptionEn: {
     paragraphs: [
@@ -399,7 +399,7 @@ export const EXTRA_LANGUAGE: SpeciesFeature = {
         text: language.name,
         value: language.name,
       })),
-      updgrades: { times: 1 },
+      upgrades: { times: 1 },
     },
   },
   descriptionEn: {
@@ -588,7 +588,7 @@ export const SKILLS: SpeciesFeature = {
         text: skill.name,
         value: skill.name,
       })),
-      updgrades: { times: 1 },
+      upgrades: { times: 1 },
     },
   },
   descriptionEn: {
@@ -620,7 +620,7 @@ export const FEAT: SpeciesFeature = {
         descriptionEn: feat.descriptionEn,
         descriptionFr: feat.descriptionFr,
       })),
-      updgrades: { times: 1 },
+      upgrades: { times: 1 },
     },
   ],
   descriptionEn: {
@@ -650,7 +650,7 @@ export const DRACONIC_ANCESTRY: SpeciesFeature = {
         text: ancestry.color,
         value: ancestry.color,
       })),
-      updgrades: { times: 1 },
+      upgrades: { times: 1 },
     },
   ],
   descriptionEn: {
@@ -881,7 +881,7 @@ export const SKILL_VERSATILITY: SpeciesFeature = {
         text: skill.name,
         value: skill.name,
       })),
-      updgrades: { times: 2 },
+      upgrades: { times: 2 },
     },
   },
   descriptionEn: {

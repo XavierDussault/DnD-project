@@ -83,7 +83,7 @@ export const ELDRITCH_KNIGHT: SubClass = {
           {
             title: "Tours de magie",
             content: [
-              "Vous apprenez deux sorts mineurs de votre choix parmi la liste de sorts de magicien . Vous apprenez un tour de magie supplémentaire de votre choix au niveau 10.",
+              "Vous apprenez deux tours de magie de votre choix parmi la liste de sorts de magicien . Vous apprenez un tour de magie supplémentaire de votre choix au niveau 10.",
             ],
           },
           {

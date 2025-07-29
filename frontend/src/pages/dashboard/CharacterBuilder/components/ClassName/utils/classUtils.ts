@@ -71,8 +71,8 @@ function mapClassFeatures(
             })),
             updgrades: {
               level:
-                choice.updgrades.level !== 0 ? choice.updgrades.level : level,
-              times: choice.updgrades.times,
+                choice.upgrades.level !== 0 ? choice.upgrades.level : level,
+              times: choice.upgrades.times,
             },
           })),
           isSubclassFeature: subclassFeatures.includes(cf),
@@ -279,7 +279,7 @@ export function buildProficiencyFeature(
         text: proficienciesText.tools[option.name as keyof ToolsText],
         value: option.name,
       })),
-      updgrades: {
+      upgrades: {
         level: 1,
         times: characterClass.proficiencies.tools.maxOptions,
       },
@@ -379,7 +379,7 @@ export function buildProficiencyFeature(
           text: proficienciesText.skills[option.name as keyof SkillsText],
           value: option.name,
         })),
-        updgrades: {
+        upgrades: {
           level: 1,
           times: characterClass.proficiencies.skills.maxOptions,
         },

@@ -20,7 +20,7 @@ export const LORE: SubClass = {
           options: [
             ...SKILLS.map((skill) => ({ text: skill.name, value: skill.name })),
           ],
-          updgrades: {
+          upgrades: {
             level: 0,
             times: 3,
           },
@@ -76,7 +76,7 @@ export const LORE: SubClass = {
           section: "classSelection",
           type: "spell",
           options: [],
-          updgrades: { level: 0, times: 2 },
+          upgrades: { level: 0, times: 2 },
         },
       ],
       descriptionEn: {

@@ -68,7 +68,7 @@ export const SCHOOL_OF_EVOCATION: SubClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 6, vos sorts mineurs infligeant des dégâts affectent même les créatures qui évitent l'effet. Lorsqu'une créature réussit un jet de sauvegarde contre votre tour de magie, elle subit la moitié des dégâts du tour de magie (si applicable), mais ne subit aucun effet supplémentaire.",
+              "À partir du niveau 6, vos tours de magie infligeant des dégâts affectent même les créatures qui évitent l'effet. Lorsqu'une créature réussit un jet de sauvegarde contre votre tour de magie, elle subit la moitié des dégâts du tour de magie (si applicable), mais ne subit aucun effet supplémentaire.",
             ],
           },
         ],

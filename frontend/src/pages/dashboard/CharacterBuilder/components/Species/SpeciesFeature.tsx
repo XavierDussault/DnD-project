@@ -40,7 +40,7 @@ function SpeciesFeature({
     lang === "en" ? feature.descriptionEn : feature.descriptionFr;
 
   const isMissingValue = optionsGroup.some((optionGroup, index) => {
-    return Array(optionGroup.updgrades.times)
+    return Array(optionGroup.upgrades.times)
       .fill(null)
       .some((_, i) => {
         const id = `${optionGroup?.type}.${characterSpecies}.${feature.name}.${index}.${i}`;
@@ -75,7 +75,7 @@ function SpeciesFeature({
           </div>
           {optionsGroup.map((optionGroup, index) => (
             <div key={`${optionGroup.section}-${optionGroup.type}.${index}`}>
-              {Array(optionGroup.updgrades.times)
+              {Array(optionGroup.upgrades.times)
                 .fill(null)
                 .map((_, i) => (
                   <OptionSelect

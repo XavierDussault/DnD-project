@@ -179,7 +179,7 @@ function recalculateFavoredEnemyOptions(
   if (
     options &&
     allSelectedValues.has("Humanoid") &&
-    options[0]?.updgrades.level === humanoidChoice?.level
+    options[0]?.upgrades.level === humanoidChoice?.level
   ) {
     return [
       ...options,
@@ -191,7 +191,7 @@ function recalculateFavoredEnemyOptions(
           text: translateOptionText("humanoid", race, "className"),
           value: race,
         })),
-        updgrades: {
+        upgrades: {
           level: humanoidChoice?.level ?? 0,
           times: 2,
         },
@@ -227,7 +227,7 @@ function recalculateEldritchInvocationsOptions(character: Character) {
         descriptionEn: invocation.descriptionEn,
         descriptionFr: invocation.descriptionFr,
       })),
-      updgrades: { level, times },
+      upgrades: { level, times },
     });
     return [
       baseChoices(2, 2),
@@ -325,7 +325,7 @@ function recalculateSubclassOptions(classLevel: ClassLevel): OptionGroup[] {
       isInfinite: false,
       type: "subclass",
       section: "classSelection",
-      updgrades: { level: subclassLevel ?? 1, times: 1 },
+      upgrades: { level: subclassLevel ?? 1, times: 1 },
       options:
         referenceClass?.subclasses.map((subclass) => ({
           text: translateOptionText("subclasses", subclass.name, "className"),
@@ -360,7 +360,7 @@ function recalculateElementDisciplineOptions(character: Character) {
         descriptionEn: discipline.descriptionEn,
         descriptionFr: discipline.descriptionFr,
       })),
-      updgrades: { level, times },
+      upgrades: { level, times },
     });
     return [
       baseChoices(3, 2),

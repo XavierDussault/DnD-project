@@ -77,7 +77,7 @@ function BackgroundProficiencies({
                 .join(", ")}
             </div>
             {toolsOption &&
-              Array(toolsOption.updgrades.times)
+              Array(toolsOption.upgrades.times)
                 .fill(null)
                 .map((_, i) => (
                   <OptionSelect
@@ -99,7 +99,7 @@ function BackgroundProficiencies({
             <span className="font-bold mr-[5px]">{`${text.language}:`}</span>
           </div>
           {languageOption &&
-            Array(languageOption.updgrades.times)
+            Array(languageOption.upgrades.times)
               .fill(null)
               .map((_, i) => (
                 <OptionSelect

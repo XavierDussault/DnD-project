@@ -90,7 +90,7 @@ export const RANGER_2014: CharacterClass = {
             text: ennemyCategory.name,
             value: ennemyCategory.name,
           })),
-          updgrades: { level: 0, times: 1 },
+          upgrades: { level: 0, times: 1 },
         },
         getLanguagesChoices("classSelection", 1),
       ],
@@ -130,7 +130,7 @@ export const RANGER_2014: CharacterClass = {
           section: "classSelection",
           type: "favoredTerrain",
           isInfinite: false,
-          updgrades: { level: 0, times: 1 },
+          upgrades: { level: 0, times: 1 },
           options: Object.values(Terrain).map((terrain) => ({
             value: terrain,
             text: terrain,

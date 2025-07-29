@@ -51,7 +51,7 @@ export const NATURE_DOMAIN: SubClass = {
             text: skill.name,
             value: skill.name,
           })),
-          updgrades: { level: 0, times: 2 },
+          upgrades: { level: 0, times: 2 },
         },
       ],
       descriptionEn: {

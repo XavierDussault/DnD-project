@@ -89,7 +89,7 @@ export function createAbilityScoreIncreaseFeature(
                       .join(", ") ?? "all abilities";
               return `Increase ${abilityList} score(s) by ${inc.score}.`;
             }
-            return `${inc.options?.updgrades.times} different ability scores of your choice increase by ${inc.score}.`;
+            return `${inc.options?.upgrades.times} different ability scores of your choice increase by ${inc.score}.`;
           }),
         },
       ],
@@ -111,7 +111,7 @@ export function createAbilityScoreIncreaseFeature(
                       .join(", ") ?? "chaque abilité";
               return `Augmente le score de ${abilityList} de ${inc.score}.`;
             }
-            return `Le score de ${inc.options?.updgrades.times} abilités de votre choix augmente de ${inc.score}.`;
+            return `Le score de ${inc.options?.upgrades.times} abilités de votre choix augmente de ${inc.score}.`;
           }),
         },
       ],
@@ -138,7 +138,7 @@ export function createLanguagesFeature(
           text: language.name,
           value: language.name,
         })),
-        updgrades: { times: 1 },
+        upgrades: { times: 1 },
       },
     },
     descriptionEn: {

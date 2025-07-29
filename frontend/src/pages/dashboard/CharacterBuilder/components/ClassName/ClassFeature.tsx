@@ -37,10 +37,10 @@ function ClassFeature({
     lang === "en" ? feature.descriptionEn : feature.descriptionFr;
 
   const isMissingValue = optionsGroup.some((optionGroup, index) => {
-    const upgradeLevel = optionGroup.updgrades.level ?? 0;
+    const upgradeLevel = optionGroup.upgrades.level ?? 0;
     return (
       upgradeLevel <= (classLevel?.level ?? 0) &&
-      Array(optionGroup.updgrades.times)
+      Array(optionGroup.upgrades.times)
         .fill(null)
         .some((_, i) => {
           const id = `${optionGroup.type}.${characterClassName}.${feature.name}.lv${upgradeLevel}.${index}.${i}`;
@@ -76,13 +76,13 @@ function ClassFeature({
             </div>
           </div>
           {optionsGroup.map((optionGroup, index) => {
-            const upgradeLevel = optionGroup.updgrades.level ?? 0;
+            const upgradeLevel = optionGroup.upgrades.level ?? 0;
             return (
               upgradeLevel <= (classLevel?.level ?? 0) && (
                 <div
                   key={`${optionGroup.section}-${optionGroup.type}.lv${upgradeLevel}.${index}`}
                 >
-                  {Array(optionGroup.updgrades.times)
+                  {Array(optionGroup.upgrades.times)
                     .fill(null)
                     .map((_, i) => (
                       <OptionSelect

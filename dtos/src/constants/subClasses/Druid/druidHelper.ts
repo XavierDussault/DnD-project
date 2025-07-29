@@ -292,7 +292,7 @@ export function createCircleOfTheLandSubclass(
               descriptionEn: spell.descriptionEn,
               descriptionFr: spell.descriptionFr,
             })),
-            updgrades: { level: 0, times: 1 },
+            upgrades: { level: 0, times: 1 },
           },
         ],
         descriptionEn: {

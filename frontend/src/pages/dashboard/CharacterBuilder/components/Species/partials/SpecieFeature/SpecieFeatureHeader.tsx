@@ -21,7 +21,7 @@ function SpecieFeatureHeader({
 }: Props) {
   let choicesAmount = 0;
   optionsGroup.forEach((choice) => {
-    choicesAmount += choice.updgrades.times;
+    choicesAmount += choice.upgrades.times;
   });
 
   return (

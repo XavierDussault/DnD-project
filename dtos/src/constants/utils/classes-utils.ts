@@ -20,7 +20,7 @@ export function getAbilityScoresImprovementInformations(): ClassFeature {
         section: "classSelection",
         type: "abilityScores",
         isInfinite: true,
-        updgrades: { level: 0, times: 2 },
+        upgrades: { level: 0, times: 2 },
         options: Object.values(Ability).map((ability) => ({
           value: ability,
           text: ability,
@@ -67,7 +67,7 @@ export function getFightingStyleOptionGroups(className: ClassName): {
         section: "classSelection",
         type: "fightingStyle",
         isInfinite: false,
-        updgrades: { level: 0, times: 1 },
+        upgrades: { level: 0, times: 1 },
         options: availableOptions,
       },
     ] as OptionGroup[],
@@ -122,7 +122,7 @@ export function getExpertiseChoices(className: ClassName): OptionGroup[] {
       section: "classSelection",
       type: "expertise",
       isInfinite: false,
-      updgrades: { level: 0, times: 2 },
+      upgrades: { level: 0, times: 2 },
       options: [
         ...SKILLS.map((skill) => ({
           value: skill.name,

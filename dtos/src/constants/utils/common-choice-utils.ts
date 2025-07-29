@@ -15,7 +15,7 @@ export function getLanguagesChoices(
       value: language.name,
       text: language.name,
     })),
-    updgrades: { level: 0, times },
+    upgrades: { level: 0, times },
   };
 }
 
@@ -34,6 +34,6 @@ export function getToolsChoices(
       value: tool.name,
       text: tool.name,
     })),
-    updgrades: { level: 0, times },
+    upgrades: { level: 0, times },
   };
 }

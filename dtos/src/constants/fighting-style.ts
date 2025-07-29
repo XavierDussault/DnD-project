@@ -41,7 +41,7 @@ export const BLESSED_WARRIOR: FightingStyle = {
   descriptionFr: {
     title: "Guerrier béni",
     content: [
-      "Vous apprenez deux tours de magie de votre choix dans la liste des sorts de clerc. Ils comptent comme des sorts de paladin pour vous, et Charisme est votre capacité de lancement de sorts pour eux. Chaque fois que vous gagnez un niveau dans cette classe, vous pouvez remplacer l'un de ces sorts mineurs par un autre. de la liste des sorts de clerc",
+      "Vous apprenez deux tours de magie de votre choix dans la liste des sorts de clerc. Ils comptent comme des sorts de paladin pour vous, et Charisme est votre capacité de lancement de sorts pour eux. Chaque fois que vous gagnez un niveau dans cette classe, vous pouvez remplacer l'un de ces tours de magie par un autre. de la liste des sorts de clerc",
     ],
   },
 };
@@ -93,7 +93,7 @@ export const DRUIDIC_WARRIOR: FightingStyle = {
   descriptionFr: {
     title: "Guerrier druidique",
     content: [
-      "Vous apprenez deux sorts mineurs de votre choix dans la liste des sorts du druide. Ils comptent comme des sorts de rôdeur pour vous, et la Sagesse est votre capacité de lancement de sorts pour eux. Chaque fois que vous gagnez un niveau dans cette classe, vous pouvez remplacer l'un de ces sorts mineurs par un autre tour de magie. de la liste des sorts du druide.",
+      "Vous apprenez deux tours de magie de votre choix dans la liste des sorts du druide. Ils comptent comme des sorts de rôdeur pour vous, et la Sagesse est votre capacité de lancement de sorts pour eux. Chaque fois que vous gagnez un niveau dans cette classe, vous pouvez remplacer l'un de ces tours de magie par un autre tour de magie. de la liste des sorts du druide.",
     ],
   },
 };

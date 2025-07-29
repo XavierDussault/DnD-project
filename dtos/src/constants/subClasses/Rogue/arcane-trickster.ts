@@ -88,7 +88,7 @@ export const ARCANE_TRICKSTER: SubClass = {
           {
             title: "Tours de magie",
             content: [
-              "Vous apprenez trois sorts mineurs : Main de Mage et deux autres de votre choix parmi la liste de sorts de magicien . Vous apprenez un autre tour de magie de magicien de votre choix au niveau 10.",
+              "Vous apprenez trois tours de magie : Main de Mage et deux autres de votre choix parmi la liste de sorts de magicien . Vous apprenez un autre tour de magie de magicien de votre choix au niveau 10.",
             ],
           },
           {

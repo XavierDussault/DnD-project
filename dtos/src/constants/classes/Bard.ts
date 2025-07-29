@@ -363,7 +363,7 @@ export const BARD_2014: CharacterClass = {
           section: "classSelection",
           type: "spell",
           options: [],
-          updgrades: { level: 0, times: 2 },
+          upgrades: { level: 0, times: 2 },
         },
       ],
       descriptionEn: {
