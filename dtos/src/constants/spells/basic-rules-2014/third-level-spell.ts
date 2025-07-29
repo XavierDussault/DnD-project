@@ -2365,6 +2365,7 @@ export const VAMPIRIC_TOUCH: Spell = {
   school: NECROMANCY,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  attackRoll: true,
   available: [
     ClassName.WARLOCK,
     ClassName.WIZARD,

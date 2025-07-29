@@ -756,6 +756,7 @@ export const CONTAGION: Spell = {
   save: Ability.CONSTITUTION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  attackRoll: true,
   available: [
     ClassName.CLERIC,
     ClassName.DRUID,
@@ -943,6 +944,7 @@ export const DISPEL_EVIL_AND_GOOD: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.CLERIC, ClassName.PALADIN],
+  attackRoll: true,
   descriptionEn: {
     paragraphs: [
       {

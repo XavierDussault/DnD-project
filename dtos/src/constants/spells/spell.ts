@@ -42,6 +42,7 @@ export default interface Spell extends DescriptionText {
   source: Source;
   edition?: 2014 | 2024;
   available: (ClassName | SubClassName)[];
+  attackRoll?: boolean;
 }
 
 export const SPELLS_2014: Spell[] = [

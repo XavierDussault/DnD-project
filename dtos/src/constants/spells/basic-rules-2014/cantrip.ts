@@ -104,6 +104,7 @@ export const CHILL_TOUCH: Spell = {
   concentration: false,
   school: NECROMANCY,
   source: Source.PLAYER_HANDBOOK,
+  attackRoll: true,
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WARLOCK, ClassName.WIZARD],
   descriptionEn: {
@@ -240,6 +241,7 @@ export const ELDRITCH_BLAST: Spell = {
   concentration: false,
   school: EVOCATION,
   source: Source.PLAYER_HANDBOOK,
+  attackRoll: true,
   edition: 2014,
   available: [ClassName.WARLOCK],
   descriptionEn: {
@@ -321,6 +323,7 @@ export const FIRE_BOLT: Spell = {
   concentration: false,
   school: EVOCATION,
   source: Source.PLAYER_HANDBOOK,
+  attackRoll: true,
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WIZARD, ClassName.ARTIFICER],
   descriptionEn: {
@@ -740,6 +743,7 @@ export const PRODUCE_FLAME: Spell = {
   concentration: false,
   school: CONJURATION,
   source: Source.PLAYER_HANDBOOK,
+  attackRoll: true,
   edition: 2014,
   available: [ClassName.DRUID],
   descriptionEn: {
@@ -779,6 +783,7 @@ export const RAY_OF_FROST: Spell = {
   concentration: false,
   school: EVOCATION,
   source: Source.PLAYER_HANDBOOK,
+  attackRoll: true,
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WIZARD, ClassName.ARTIFICER],
   descriptionEn: {
@@ -902,6 +907,7 @@ export const SHILLELAGH: Spell = {
   concentration: false,
   school: TRANSMUTATION,
   source: Source.PLAYER_HANDBOOK,
+  attackRoll: true,
   edition: 2014,
   available: [ClassName.DRUID],
   descriptionEn: {
@@ -937,6 +943,7 @@ export const SHOCKING_GRASP: Spell = {
   concentration: false,
   school: EVOCATION,
   source: Source.PLAYER_HANDBOOK,
+  attackRoll: true,
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WIZARD, ClassName.ARTIFICER],
   descriptionEn: {
@@ -1070,6 +1077,7 @@ export const THORN_WHIP: Spell = {
   concentration: false,
   school: TRANSMUTATION,
   source: Source.PLAYER_HANDBOOK,
+  attackRoll: true,
   edition: 2014,
   available: [ClassName.DRUID, ClassName.ARTIFICER],
   descriptionEn: {

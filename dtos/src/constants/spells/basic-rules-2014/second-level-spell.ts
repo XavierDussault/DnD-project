@@ -1134,6 +1134,7 @@ export const FLAME_BLADE: Spell = {
   school: EVOCATION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  attackRoll: true,
   available: [ClassName.DRUID],
   descriptionEn: {
     paragraphs: [
@@ -1839,6 +1840,7 @@ export const MELFS_ACID_ARROW: Spell = {
   school: TRANSMUTATION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  attackRoll: true,
   available: [ClassName.WIZARD],
   descriptionEn: {
     paragraphs: [
@@ -2262,6 +2264,7 @@ export const RAY_OF_ENFEEBLEMENT: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.WARLOCK, ClassName.ARTIFICER],
+  attackRoll: true,
   descriptionEn: {
     paragraphs: [
       {
@@ -2347,6 +2350,7 @@ export const SCORCHING_RAY: Spell = {
   school: EVOCATION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  attackRoll: true,
   available: [
     ClassName.SORCERER,
     ClassName.WIZARD,
@@ -2651,6 +2655,7 @@ export const SPIRITUAL_WEAPON: Spell = {
   school: EVOCATION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  attackRoll: true,
   available: [
     ClassName.CLERIC,
     SubClassName.LIFE_DOMAIN,

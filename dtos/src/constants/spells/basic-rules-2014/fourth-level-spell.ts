@@ -1427,6 +1427,7 @@ export const MORDENKAINENS_FAITHFUL_HOUND: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.WIZARD, ClassName.ARTIFICER],
+  attackRoll: true,
   descriptionEn: {
     paragraphs: [
       {

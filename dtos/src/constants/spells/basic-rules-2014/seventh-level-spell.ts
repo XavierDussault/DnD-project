@@ -457,6 +457,7 @@ export const MORDENKAINENS_SWORD: Spell = {
   school: EVOCATION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  attackRoll: true,
   available: [ClassName.BARD, ClassName.WIZARD],
   descriptionEn: {
     paragraphs: [

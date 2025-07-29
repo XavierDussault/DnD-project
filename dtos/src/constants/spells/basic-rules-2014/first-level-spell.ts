@@ -426,6 +426,7 @@ export const CHROMATIC_ORB: Spell = {
   save: Ability.WISDOM,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  attackRoll: true,
   available: [ClassName.SORCERER, ClassName.WIZARD],
   descriptionEn: {
     paragraphs: [
@@ -1487,6 +1488,7 @@ export const GUIDING_BOLT: Spell = {
   school: EVOCATION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  attackRoll: true,
   available: [
     ClassName.CLERIC,
     SubClassName.OATH_OF_GLORY,
@@ -1882,6 +1884,7 @@ export const INFLICT_WOUNDS: Spell = {
   school: NECROMANCY,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  attackRoll: true,
   available: [
     ClassName.CLERIC,
     SubClassName.OATHBREAKER,
@@ -2201,6 +2204,7 @@ export const RAY_OF_SICKNESS: Spell = {
   save: Ability.CONSTITUTION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  attackRoll: true,
   available: [ClassName.SORCERER, ClassName.WIZARD],
   descriptionEn: {
     paragraphs: [
@@ -2801,6 +2805,7 @@ export const WITCH_BOLT: Spell = {
   school: EVOCATION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  attackRoll: true,
   available: [ClassName.SORCERER, ClassName.WARLOCK, ClassName.WIZARD],
   descriptionEn: {
     paragraphs: [
