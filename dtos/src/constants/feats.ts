@@ -16,6 +16,8 @@ import {
 import { ClassName } from "~dtos/enums/class-name";
 import { mapManeuver } from "./subClasses/Fighter/fighterHelper";
 import { WEAPONS } from "~dtos/enums/weapons/weapon";
+import { ALL_TOOLS } from "~dtos/enums/tools/tool";
+import { SKILLS } from "./skills";
 
 // TODO apply proficiencies, and other choices (choose ...)
 
@@ -70,6 +72,7 @@ const ACTOR: Feat = {
   },
 };
 
+// TODO initiative +5
 const ALERT: Feat = {
   name: FeatName.ALERT,
   source: Source.PLAYER_HANDBOOK,
@@ -120,7 +123,7 @@ const ATHLETE: Feat = {
           text: ability,
           value: ability,
         })),
-        updgrades: { times: 1 },
+        upgrades: { times: 1 },
       },
     },
   ],
@@ -287,10 +290,10 @@ const DUNGEON_DELVER: Feat = {
         content: [
           "Alert to the hidden traps and secret doors found in many dungeons, you gain the following benefits:",
           createUnorderedListDescription([
-            "Vous avez un avantage sur les tests de Sagesse (Perception) et d'Intelligence (Investigation) effectués pour détecter la présence de portes secrètes.",
-            "Vous avez un avantage sur les jets de sauvegarde effectués pour éviter ou résister aux pièges.",
-            "Vous avez une résistance aux dégâts infligés par les pièges.",
-            "Voyager à un rythme rapide n'impose pas la pénalité normale de -5 sur votre score passif de Sagesse (Perception).",
+            "You have advantage on Wisdom (Perception) and Intelligence (Investigation) checks made to detect the presence of secret doors.",
+            "You have advantage on saving throws made to avoid or resist traps.",
+            "You have resistance to the damage dealt by traps.",
+            "Travelling at a fast pace doesn't impose the normal -5 penalty on your passive Wisdom (Perception) score.",
           ]),
         ],
       },
@@ -302,10 +305,10 @@ const DUNGEON_DELVER: Feat = {
         content: [
           "Toujours à l'affût des pièges dissimulés et des portes secrètes dont sont truffés les donjons, vous bénéficiez des avantages suivants:",
           createUnorderedListDescription([
-            "You have advantage on Wisdom (Perception) and Intelligence (Investigation) checks made to detect the presence of secret doors.",
-            "You have advantage on saving throws made to avoid or resist traps.",
-            "You have resistance to the damage dealt by traps.",
-            "Travelling at a fast pace doesn't impose the normal -5 penalty on your passive Wisdom (Perception) score.",
+            "Vous avez un avantage sur les tests de Sagesse (Perception) et d'Intelligence (Investigation) effectués pour détecter la présence de portes secrètes.",
+            "Vous avez un avantage sur les jets de sauvegarde effectués pour éviter ou résister aux pièges.",
+            "Vous avez une résistance aux dégâts infligés par les pièges.",
+            "Voyager à un rythme rapide n'impose pas la pénalité normale de -5 sur votre score passif de Sagesse (Perception).",
           ]),
         ],
       },
@@ -365,7 +368,7 @@ const ELEMENTAL_ADEPT: Feat = {
         DamageType.LIGHTNING,
         DamageType.THUNDER,
       ].map((damage) => ({ text: damage, value: damage })),
-      updgrades: { times: 1 },
+      upgrades: { times: 1 },
     },
   ],
   prerequesite: {
@@ -483,7 +486,7 @@ const HEALER: Feat = {
           "You are an able physician, allowing you to mend wounds quickly and get your allies back in the fight. You gain the following benefits:",
           createUnorderedListDescription([
             "When you use a healer's kit to stabilize a dying creature, that creature also regains 1 hit point.",
-            "As an action. you can spend one use of a healer's kit to tend to a creature and restore 1d6 + 4 hit points to it, plus additional hit points equal to the creature's maximum number of Hit Dice. The creature can't regain hit points from this feat again until it finishes a short or long rest.",
+            "As an action, you can spend one use of a healer's kit to tend to a creature and restore 1d6 + 4 hit points to it, plus additional hit points equal to the creature's maximum number of Hit Dice. The creature can't regain hit points from this feat again until it finishes a short or long rest.",
           ]),
         ],
       },
@@ -681,7 +684,7 @@ const LIGHTLY_ARMORED: Feat = {
           text: ability,
           value: ability,
         })),
-        updgrades: { times: 1 },
+        upgrades: { times: 1 },
       },
     },
   ],
@@ -726,7 +729,7 @@ const LINGUIST: Feat = {
         text: language.name,
         value: language.name,
       })),
-      updgrades: { times: 3 },
+      upgrades: { times: 3 },
     },
   ],
   abilityIncrease: [
@@ -850,7 +853,7 @@ const MAGIC_INITIATE_BARD: Feat = {
         descriptionEn: spell.descriptionEn,
         descriptionFr: spell.descriptionFr,
       })),
-      updgrades: {
+      upgrades: {
         times: 2,
       },
     },
@@ -868,7 +871,7 @@ const MAGIC_INITIATE_BARD: Feat = {
         descriptionEn: spell.descriptionEn,
         descriptionFr: spell.descriptionFr,
       })),
-      updgrades: {
+      upgrades: {
         times: 1,
       },
     },
@@ -893,7 +896,7 @@ const MAGIC_INITIATE_BARD: Feat = {
         content: [
           "Vous obtenez les avantages suivants:",
           createUnorderedListDescription([
-            "Vous apprendrez deux sorts mineurs de votre choix parmi la liste de sorts de cette classe.",
+            "Vous apprendrez deux tours de magie de votre choix parmi la liste de sorts de cette classe.",
             "De plus, choisissez un sort de niveau 1 à apprendre dans cette même liste. Grâce à ce don, vous pouvez lancer le sort une fois à son niveau le plus bas, et vous devez terminer un repos long avant de pouvoir le lancer à nouveau de cette manière.",
             "Le Charisme est votre capacité à lancer ces sorts.",
           ]),
@@ -922,7 +925,7 @@ const MAGIC_INITIATE_CLERIC: Feat = {
         descriptionEn: spell.descriptionEn,
         descriptionFr: spell.descriptionFr,
       })),
-      updgrades: {
+      upgrades: {
         times: 2,
       },
     },
@@ -940,7 +943,7 @@ const MAGIC_INITIATE_CLERIC: Feat = {
         descriptionEn: spell.descriptionEn,
         descriptionFr: spell.descriptionFr,
       })),
-      updgrades: {
+      upgrades: {
         times: 1,
       },
     },
@@ -965,7 +968,7 @@ const MAGIC_INITIATE_CLERIC: Feat = {
         content: [
           "Vous obtenez les avantages suivants:",
           createUnorderedListDescription([
-            "Vous apprendrez deux sorts mineurs de votre choix parmi la liste de sorts de cette classe.",
+            "Vous apprendrez deux tours de magie de votre choix parmi la liste de sorts de cette classe.",
             "De plus, choisissez un sort de niveau 1 à apprendre dans cette même liste. Grâce à ce don, vous pouvez lancer le sort une fois à son niveau le plus bas, et vous devez terminer un repos long avant de pouvoir le lancer à nouveau de cette manière.",
             "La Sagesse est votre capacité à lancer ces sorts.",
           ]),
@@ -994,7 +997,7 @@ const MAGIC_INITIATE_DRUID: Feat = {
         descriptionEn: spell.descriptionEn,
         descriptionFr: spell.descriptionFr,
       })),
-      updgrades: {
+      upgrades: {
         times: 2,
       },
     },
@@ -1012,7 +1015,7 @@ const MAGIC_INITIATE_DRUID: Feat = {
         descriptionEn: spell.descriptionEn,
         descriptionFr: spell.descriptionFr,
       })),
-      updgrades: {
+      upgrades: {
         times: 1,
       },
     },
@@ -1037,7 +1040,7 @@ const MAGIC_INITIATE_DRUID: Feat = {
         content: [
           "Vous obtenez les avantages suivants:",
           createUnorderedListDescription([
-            "Vous apprendrez deux sorts mineurs de votre choix parmi la liste de sorts de cette classe.",
+            "Vous apprendrez deux tours de magie de votre choix parmi la liste de sorts de cette classe.",
             "De plus, choisissez un sort de niveau 1 à apprendre dans cette même liste. Grâce à ce don, vous pouvez lancer le sort une fois à son niveau le plus bas, et vous devez terminer un repos long avant de pouvoir le lancer à nouveau de cette manière.",
             "La Sagesse est votre capacité à lancer ces sorts.",
           ]),
@@ -1066,7 +1069,7 @@ const MAGIC_INITIATE_SORCERER: Feat = {
         descriptionEn: spell.descriptionEn,
         descriptionFr: spell.descriptionFr,
       })),
-      updgrades: {
+      upgrades: {
         times: 2,
       },
     },
@@ -1084,7 +1087,7 @@ const MAGIC_INITIATE_SORCERER: Feat = {
         descriptionEn: spell.descriptionEn,
         descriptionFr: spell.descriptionFr,
       })),
-      updgrades: {
+      upgrades: {
         times: 1,
       },
     },
@@ -1109,7 +1112,7 @@ const MAGIC_INITIATE_SORCERER: Feat = {
         content: [
           "Vous obtenez les avantages suivants:",
           createUnorderedListDescription([
-            "Vous apprendrez deux sorts mineurs de votre choix parmi la liste de sorts de cette classe.",
+            "Vous apprendrez deux tours de magie de votre choix parmi la liste de sorts de cette classe.",
             "De plus, choisissez un sort de niveau 1 à apprendre dans cette même liste. Grâce à ce don, vous pouvez lancer le sort une fois à son niveau le plus bas, et vous devez terminer un repos long avant de pouvoir le lancer à nouveau de cette manière.",
             "Le Charisme est votre capacité à lancer ces sorts.",
           ]),
@@ -1138,7 +1141,7 @@ const MAGIC_INITIATE_WARLOCK: Feat = {
         descriptionEn: spell.descriptionEn,
         descriptionFr: spell.descriptionFr,
       })),
-      updgrades: {
+      upgrades: {
         times: 2,
       },
     },
@@ -1156,7 +1159,7 @@ const MAGIC_INITIATE_WARLOCK: Feat = {
         descriptionEn: spell.descriptionEn,
         descriptionFr: spell.descriptionFr,
       })),
-      updgrades: {
+      upgrades: {
         times: 1,
       },
     },
@@ -1181,7 +1184,7 @@ const MAGIC_INITIATE_WARLOCK: Feat = {
         content: [
           "Vous obtenez les avantages suivants:",
           createUnorderedListDescription([
-            "Vous apprendrez deux sorts mineurs de votre choix parmi la liste de sorts de cette classe.",
+            "Vous apprendrez deux tours de magie de votre choix parmi la liste de sorts de cette classe.",
             "De plus, choisissez un sort de niveau 1 à apprendre dans cette même liste. Grâce à ce don, vous pouvez lancer le sort une fois à son niveau le plus bas, et vous devez terminer un repos long avant de pouvoir le lancer à nouveau de cette manière.",
             "Le Charisme est votre capacité à lancer ces sorts.",
           ]),
@@ -1210,7 +1213,7 @@ const MAGIC_INITIATE_WIZARD: Feat = {
         descriptionEn: spell.descriptionEn,
         descriptionFr: spell.descriptionFr,
       })),
-      updgrades: {
+      upgrades: {
         times: 2,
       },
     },
@@ -1228,7 +1231,7 @@ const MAGIC_INITIATE_WIZARD: Feat = {
         descriptionEn: spell.descriptionEn,
         descriptionFr: spell.descriptionFr,
       })),
-      updgrades: {
+      upgrades: {
         times: 1,
       },
     },
@@ -1253,7 +1256,7 @@ const MAGIC_INITIATE_WIZARD: Feat = {
         content: [
           "Vous obtenez les avantages suivants:",
           createUnorderedListDescription([
-            "Vous apprendrez deux sorts mineurs de votre choix parmi la liste de sorts de cette classe.",
+            "Vous apprendrez deux tours de magie de votre choix parmi la liste de sorts de cette classe.",
             "De plus, choisissez un sort de niveau 1 à apprendre dans cette même liste. Grâce à ce don, vous pouvez lancer le sort une fois à son niveau le plus bas, et vous devez terminer un repos long avant de pouvoir le lancer à nouveau de cette manière.",
             "L'Intelligence est votre capacité à lancer ces sorts.",
           ]),
@@ -1272,7 +1275,7 @@ const MARTIAL_ADEPT: Feat = {
       section: "species",
       type: "maneuver",
       isInfinite: false,
-      updgrades: { times: 2 },
+      upgrades: { times: 2 },
       options: mapManeuver(),
     },
   ],
@@ -1342,7 +1345,7 @@ const MEDIUM_ARMOR_MASTER: Feat = {
   },
 };
 
-// TODO
+// TODO +10 feet
 const MOBILE: Feat = {
   name: FeatName.MOBILE,
   source: Source.PLAYER_HANDBOOK,
@@ -1473,7 +1476,7 @@ const OBSERVANT: Feat = {
           text: ability,
           value: ability,
         })),
-        updgrades: { times: 1 },
+        upgrades: { times: 1 },
       },
     },
   ],
@@ -1551,12 +1554,12 @@ const RESILIENT: Feat = {
       options: {
         isInfinite: true,
         section: "species",
-        type: "abilityScores",
+        type: "resilient",
         options: Object.values(Ability).map((ability) => ({
           text: ability,
           value: ability,
         })),
-        updgrades: { times: 1 },
+        upgrades: { times: 1 },
       },
     },
   ],
@@ -1613,7 +1616,7 @@ const RITUAL_CASTER_BARD: Feat = {
         descriptionEn: spell.descriptionEn,
         descriptionFr: spell.descriptionFr,
       })),
-      updgrades: { times: 2 },
+      upgrades: { times: 2 },
     },
   ],
   source: Source.PLAYER_HANDBOOK,
@@ -1667,7 +1670,7 @@ const RITUAL_CASTER_CLERIC: Feat = {
         descriptionEn: spell.descriptionEn,
         descriptionFr: spell.descriptionFr,
       })),
-      updgrades: { times: 2 },
+      upgrades: { times: 2 },
     },
   ],
   source: Source.PLAYER_HANDBOOK,
@@ -1721,7 +1724,7 @@ const RITUAL_CASTER_DRUID: Feat = {
         descriptionEn: spell.descriptionEn,
         descriptionFr: spell.descriptionFr,
       })),
-      updgrades: { times: 2 },
+      upgrades: { times: 2 },
     },
   ],
   source: Source.PLAYER_HANDBOOK,
@@ -1775,7 +1778,7 @@ const RITUAL_CASTER_SORCERER: Feat = {
         descriptionEn: spell.descriptionEn,
         descriptionFr: spell.descriptionFr,
       })),
-      updgrades: { times: 2 },
+      upgrades: { times: 2 },
     },
   ],
   source: Source.PLAYER_HANDBOOK,
@@ -1829,7 +1832,7 @@ const RITUAL_CASTER_WARLOCK: Feat = {
         descriptionEn: spell.descriptionEn,
         descriptionFr: spell.descriptionFr,
       })),
-      updgrades: { times: 2 },
+      upgrades: { times: 2 },
     },
   ],
   source: Source.PLAYER_HANDBOOK,
@@ -1883,7 +1886,7 @@ const RITUAL_CASTER_WIZARD: Feat = {
         descriptionEn: spell.descriptionEn,
         descriptionFr: spell.descriptionFr,
       })),
-      updgrades: { times: 2 },
+      upgrades: { times: 2 },
     },
   ],
   source: Source.PLAYER_HANDBOOK,
@@ -2043,6 +2046,26 @@ const SKILLED: Feat = {
   name: FeatName.SKILLED,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  options: [
+    {
+      isInfinite: false,
+      section: "species",
+      type: "proficiency",
+      options: [
+        ...SKILLS.map((skill) => ({
+          text: skill.name,
+          value: skill.name,
+          type: "skill",
+        })),
+        ...ALL_TOOLS.map((tool) => ({
+          text: tool.name,
+          value: tool.name,
+          type: "tool",
+        })),
+      ],
+      upgrades: { times: 3 },
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -2102,14 +2125,32 @@ const SKULKER: Feat = {
   },
 };
 
-// TODO
-const SPELL_SNIPER: Feat = {
-  name: FeatName.SPELL_SNIPER,
+const SPELL_SNIPER_BARD: Feat = {
+  name: FeatName.SPELL_SNIPER_BARD,
   prerequesite: {
     en: "The ability to cast at least one spell",
     fr: "La capacité à lancer au moins un sort",
     condition: (character) => character.spells.length > 0,
   },
+  options: [
+    {
+      isInfinite: false,
+      section: "species",
+      type: "spell",
+      options: ALL_SPELLS.filter(
+        (spell) =>
+          filterPreciseLevelsSpells(spell, [0]) &&
+          filterSpellClass(spell, ClassName.BARD) &&
+          spell.attackRoll,
+      ).map((spell) => ({
+        text: spell.name,
+        value: spell.name,
+        descriptionEn: spell.descriptionEn,
+        descriptionFr: spell.descriptionFr,
+      })),
+      upgrades: { times: 1 },
+    },
+  ],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   descriptionEn: {
@@ -2120,7 +2161,7 @@ const SPELL_SNIPER: Feat = {
           createUnorderedListDescription([
             "When you cast a spell that requires you to make an attack roll, the spell's range is doubled.",
             "Your ranged spell attacks ignore half cover and three-quarters cover.",
-            "You learn one cantrip that requires an attack roll. Choose the cantrip from the bard, cleric, druid, sorcerer, warlock, or wizard spell list. Your spellcasting ability for this cantrip depends on the spell list you chose from: Charisma for bard, sorcerer, and warlock; Wisdom for cleric or druid; or Intelligence for wizard.",
+            "You learn one cantrip that requires an attack roll. Your spellcasting ability for this cantrip is Charisma.",
           ]),
         ],
       },
@@ -2134,7 +2175,297 @@ const SPELL_SNIPER: Feat = {
           createUnorderedListDescription([
             "Lorsque vous lancez un sort qui nécessite un jet d'attaque, la portée du sort est doublée.",
             "Vos attaques de sorts à distance ignorent la demi-couverture et les trois quarts de couverture.",
-            "Vous apprenez un sort mineur nécessitant un jet d'attaque. Choisissez-le dans la liste de sorts de barde, de prêtre, de druide, de sorcier, de démoniste ou de magicien. Votre capacité à lancer ce sort mineur dépend de la liste de sorts choisie : Charisme pour le barde, le sorcier et le démoniste ; Sagesse pour le prêtre ou le druide ; ou Intelligence pour le magicien.",
+            "Vous apprenez un tour de magie nécessitant un jet d'attaque. Choisissez-le dans la liste de sorts de barde, de prêtre, de druide, de sorcier, de démoniste ou de magicien. Votre capacité à lancer ce tour de magie dépend de la liste de sorts choisie : Charisme pour le barde, le sorcier et le démoniste ; Sagesse pour le prêtre ou le druide ; ou Intelligence pour le magicien.",
+          ]),
+        ],
+      },
+    ],
+  },
+};
+
+const SPELL_SNIPER_CLERIC: Feat = {
+  name: FeatName.SPELL_SNIPER_CLERIC,
+  prerequesite: {
+    en: "The ability to cast at least one spell",
+    fr: "La capacité à lancer au moins un sort",
+    condition: (character) => character.spells.length > 0,
+  },
+  options: [
+    {
+      isInfinite: false,
+      section: "species",
+      type: "spell",
+      options: ALL_SPELLS.filter(
+        (spell) =>
+          filterPreciseLevelsSpells(spell, [0]) &&
+          filterSpellClass(spell, ClassName.CLERIC) &&
+          spell.attackRoll,
+      ).map((spell) => ({
+        text: spell.name,
+        value: spell.name,
+        descriptionEn: spell.descriptionEn,
+        descriptionFr: spell.descriptionFr,
+      })),
+      upgrades: { times: 1 },
+    },
+  ],
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "You have learned techniques to enhance your attacks with certain kinds of spells, gaining the following benefits:",
+          createUnorderedListDescription([
+            "When you cast a spell that requires you to make an attack roll, the spell's range is doubled.",
+            "Your ranged spell attacks ignore half cover and three-quarters cover.",
+            "You learn one cantrip that requires an attack roll. Your spellcasting ability for this cantrip is Wisdom.",
+          ]),
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Vous avez appris des techniques pour améliorer vos attaques avec certains types de sorts, obtenant les avantages suivants :",
+          createUnorderedListDescription([
+            "Lorsque vous lancez un sort qui nécessite un jet d'attaque, la portée du sort est doublée.",
+            "Vos attaques de sorts à distance ignorent la demi-couverture et les trois quarts de couverture.",
+            "Vous apprenez un tour de magie nécessitant un jet d'attaque. Votre capacité à lancer ce tour de magie est la Sagesse",
+          ]),
+        ],
+      },
+    ],
+  },
+};
+
+const SPELL_SNIPER_DRUID: Feat = {
+  name: FeatName.SPELL_SNIPER_DRUID,
+  prerequesite: {
+    en: "The ability to cast at least one spell",
+    fr: "La capacité à lancer au moins un sort",
+    condition: (character) => character.spells.length > 0,
+  },
+  options: [
+    {
+      isInfinite: false,
+      section: "species",
+      type: "spell",
+      options: ALL_SPELLS.filter(
+        (spell) =>
+          filterPreciseLevelsSpells(spell, [0]) &&
+          filterSpellClass(spell, ClassName.DRUID) &&
+          spell.attackRoll,
+      ).map((spell) => ({
+        text: spell.name,
+        value: spell.name,
+        descriptionEn: spell.descriptionEn,
+        descriptionFr: spell.descriptionFr,
+      })),
+      upgrades: { times: 1 },
+    },
+  ],
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "You have learned techniques to enhance your attacks with certain kinds of spells, gaining the following benefits:",
+          createUnorderedListDescription([
+            "When you cast a spell that requires you to make an attack roll, the spell's range is doubled.",
+            "Your ranged spell attacks ignore half cover and three-quarters cover.",
+            "You learn one cantrip that requires an attack roll. Your spellcasting ability for this cantrip is Wisdom.",
+          ]),
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Vous avez appris des techniques pour améliorer vos attaques avec certains types de sorts, obtenant les avantages suivants :",
+          createUnorderedListDescription([
+            "Lorsque vous lancez un sort qui nécessite un jet d'attaque, la portée du sort est doublée.",
+            "Vos attaques de sorts à distance ignorent la demi-couverture et les trois quarts de couverture.",
+            "Vous apprenez un tour de magie nécessitant un jet d'attaque. Votre capacité à lancer ce tour de magie est la Sagesse",
+          ]),
+        ],
+      },
+    ],
+  },
+};
+
+const SPELL_SNIPER_SORCERER: Feat = {
+  name: FeatName.SPELL_SNIPER_SORCERER,
+  prerequesite: {
+    en: "The ability to cast at least one spell",
+    fr: "La capacité à lancer au moins un sort",
+    condition: (character) => character.spells.length > 0,
+  },
+  options: [
+    {
+      isInfinite: false,
+      section: "species",
+      type: "spell",
+      options: ALL_SPELLS.filter(
+        (spell) =>
+          filterPreciseLevelsSpells(spell, [0]) &&
+          filterSpellClass(spell, ClassName.SORCERER) &&
+          spell.attackRoll,
+      ).map((spell) => ({
+        text: spell.name,
+        value: spell.name,
+        descriptionEn: spell.descriptionEn,
+        descriptionFr: spell.descriptionFr,
+      })),
+      upgrades: { times: 1 },
+    },
+  ],
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "You have learned techniques to enhance your attacks with certain kinds of spells, gaining the following benefits:",
+          createUnorderedListDescription([
+            "When you cast a spell that requires you to make an attack roll, the spell's range is doubled.",
+            "Your ranged spell attacks ignore half cover and three-quarters cover.",
+            "You learn one cantrip that requires an attack roll. Your spellcasting ability for this cantrip is Charisma.",
+          ]),
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Vous avez appris des techniques pour améliorer vos attaques avec certains types de sorts, obtenant les avantages suivants :",
+          createUnorderedListDescription([
+            "Lorsque vous lancez un sort qui nécessite un jet d'attaque, la portée du sort est doublée.",
+            "Vos attaques de sorts à distance ignorent la demi-couverture et les trois quarts de couverture.",
+            "Vous apprenez un tour de magie nécessitant un jet d'attaque. Votre capacité à lancer ce tour de magie est le Charisme",
+          ]),
+        ],
+      },
+    ],
+  },
+};
+
+const SPELL_SNIPER_WARLOCK: Feat = {
+  name: FeatName.SPELL_SNIPER_WARLOCK,
+  prerequesite: {
+    en: "The ability to cast at least one spell",
+    fr: "La capacité à lancer au moins un sort",
+    condition: (character) => character.spells.length > 0,
+  },
+  options: [
+    {
+      isInfinite: false,
+      section: "species",
+      type: "spell",
+      options: ALL_SPELLS.filter(
+        (spell) =>
+          filterPreciseLevelsSpells(spell, [0]) &&
+          filterSpellClass(spell, ClassName.WARLOCK) &&
+          spell.attackRoll,
+      ).map((spell) => ({
+        text: spell.name,
+        value: spell.name,
+        descriptionEn: spell.descriptionEn,
+        descriptionFr: spell.descriptionFr,
+      })),
+      upgrades: { times: 1 },
+    },
+  ],
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "You have learned techniques to enhance your attacks with certain kinds of spells, gaining the following benefits:",
+          createUnorderedListDescription([
+            "When you cast a spell that requires you to make an attack roll, the spell's range is doubled.",
+            "Your ranged spell attacks ignore half cover and three-quarters cover.",
+            "You learn one cantrip that requires an attack roll. Your spellcasting ability for this cantrip is Charisma.",
+          ]),
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Vous avez appris des techniques pour améliorer vos attaques avec certains types de sorts, obtenant les avantages suivants :",
+          createUnorderedListDescription([
+            "Lorsque vous lancez un sort qui nécessite un jet d'attaque, la portée du sort est doublée.",
+            "Vos attaques de sorts à distance ignorent la demi-couverture et les trois quarts de couverture.",
+            "Vous apprenez un tour de magie nécessitant un jet d'attaque. Votre capacité à lancer ce tour de magie est le Charisme",
+          ]),
+        ],
+      },
+    ],
+  },
+};
+
+const SPELL_SNIPER_WIZARD: Feat = {
+  name: FeatName.SPELL_SNIPER_WIZARD,
+  prerequesite: {
+    en: "The ability to cast at least one spell",
+    fr: "La capacité à lancer au moins un sort",
+    condition: (character) => character.spells.length > 0,
+  },
+  options: [
+    {
+      isInfinite: false,
+      section: "species",
+      type: "spell",
+      options: ALL_SPELLS.filter(
+        (spell) =>
+          filterPreciseLevelsSpells(spell, [0]) &&
+          filterSpellClass(spell, ClassName.WIZARD) &&
+          spell.attackRoll,
+      ).map((spell) => ({
+        text: spell.name,
+        value: spell.name,
+        descriptionEn: spell.descriptionEn,
+        descriptionFr: spell.descriptionFr,
+      })),
+      upgrades: { times: 1 },
+    },
+  ],
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "You have learned techniques to enhance your attacks with certain kinds of spells, gaining the following benefits:",
+          createUnorderedListDescription([
+            "When you cast a spell that requires you to make an attack roll, the spell's range is doubled.",
+            "Your ranged spell attacks ignore half cover and three-quarters cover.",
+            "You learn one cantrip that requires an attack roll. Your spellcasting ability for this cantrip is Intelligence.",
+          ]),
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Vous avez appris des techniques pour améliorer vos attaques avec certains types de sorts, obtenant les avantages suivants :",
+          createUnorderedListDescription([
+            "Lorsque vous lancez un sort qui nécessite un jet d'attaque, la portée du sort est doublée.",
+            "Vos attaques de sorts à distance ignorent la demi-couverture et les trois quarts de couverture.",
+            "Vous apprenez un tour de magie nécessitant un jet d'attaque. Votre capacité à lancer ce tour de magie est l'Intelligence",
           ]),
         ],
       },
@@ -2159,7 +2490,7 @@ const TAVERN_BRAWLER: Feat = {
           text: ability,
           value: ability,
         })),
-        updgrades: { times: 1 },
+        upgrades: { times: 1 },
       },
     },
   ],
@@ -2195,7 +2526,6 @@ const TAVERN_BRAWLER: Feat = {
   },
 };
 
-// TODO
 const TOUGH: Feat = {
   name: FeatName.TOUGH,
   source: Source.PLAYER_HANDBOOK,
@@ -2272,7 +2602,7 @@ const WEAPON_MASTER: Feat = {
         text: weapon.type,
         value: weapon.type,
       })),
-      updgrades: { times: 4 },
+      upgrades: { times: 4 },
     },
   ],
   abilityIncrease: [
@@ -2287,7 +2617,7 @@ const WEAPON_MASTER: Feat = {
           text: ability,
           value: ability,
         })),
-        updgrades: { times: 1 },
+        upgrades: { times: 1 },
       },
     },
   ],
@@ -2367,7 +2697,12 @@ export const FEATS: Feat[] = [
   SHIELD_MASTER,
   SKILLED,
   SKULKER,
-  SPELL_SNIPER,
+  SPELL_SNIPER_BARD,
+  SPELL_SNIPER_CLERIC,
+  SPELL_SNIPER_DRUID,
+  SPELL_SNIPER_SORCERER,
+  SPELL_SNIPER_WARLOCK,
+  SPELL_SNIPER_WIZARD,
   TAVERN_BRAWLER,
   TOUGH,
   WAR_CASTER,

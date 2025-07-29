@@ -77,7 +77,7 @@ function Main() {
       descriptionEn: background.descriptionEn,
       descriptionFr: background.descriptionFr,
     })),
-    updgrades: {
+    upgrades: {
       times: 1,
     },
   };
