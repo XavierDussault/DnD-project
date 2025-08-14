@@ -21,6 +21,8 @@ import { CharacterClassSelectionService } from './application/character-classSel
 import { CharacterBackgroundService } from './application/character-background.service';
 import { CharacterSpeciesService } from './application/character-species.service';
 import { CharacterStatsService } from './application/character-stats.service';
+import { FeatChoiceHandler } from './application/choice-handlers/feats-choice.handler';
+import { GeneralChoiceHandler } from './application/choice-handlers/general-choice.handler';
 
 @Module({
   controllers: [CharacterController],
@@ -41,6 +43,8 @@ import { CharacterStatsService } from './application/character-stats.service';
     SpellChoiceHandler,
     SubclassChoiceHandler,
     CharacteristicsChoiceHandler,
+    FeatChoiceHandler,
+    GeneralChoiceHandler,
     {
       provide: CHOICE_HANDLERS,
       useFactory: (
@@ -49,13 +53,25 @@ import { CharacterStatsService } from './application/character-stats.service';
         spellHandler: SpellChoiceHandler,
         subclassHandler: SubclassChoiceHandler,
         charHandler: CharacteristicsChoiceHandler,
-      ) => [profHandler, bgHandler, spellHandler, subclassHandler, charHandler],
+        featsHandler: FeatChoiceHandler,
+        generalHandler: GeneralChoiceHandler,
+      ) => [
+        profHandler,
+        bgHandler,
+        spellHandler,
+        subclassHandler,
+        charHandler,
+        featsHandler,
+        generalHandler,
+      ],
       inject: [
         ProficiencyChoiceHandler,
         BackgroundChoiceHandler,
         SpellChoiceHandler,
         SubclassChoiceHandler,
         CharacteristicsChoiceHandler,
+        FeatChoiceHandler,
+        GeneralChoiceHandler,
       ],
     },
   ],
