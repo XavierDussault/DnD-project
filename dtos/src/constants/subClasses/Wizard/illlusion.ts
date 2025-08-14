@@ -30,6 +30,7 @@ export const SCHOOL_OF_ILLUSION: SubClass = {
         ],
       },
     },
+    // TODO
     {
       name: SubClassFeatureName.IMPROVED_MINOR_ILLUSION,
       levels: [2],

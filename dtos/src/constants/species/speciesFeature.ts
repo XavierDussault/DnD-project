@@ -18,12 +18,12 @@ import {
 } from "~dtos/utils/spellsUtils";
 import { ClassName } from "~dtos/enums/class-name";
 import { CHOOSABLE_LANGUAGES } from "~dtos/enums/languages/languages";
-import { FEATS } from "../feats";
 import {
   createDescriptionTable,
   createUnorderedListDescription,
 } from "~dtos/utils/descriptionsUtils";
 import { DRACONIC_ANCESTRIES } from "~dtos/enums/draconic-ancestry/draconicAncestry";
+import { getFeatOptions } from "../utils/common-choice-utils";
 
 export const DWARVEN_RESILIENCE: SpeciesFeature = {
   name: SpeciesFeatureName.DWARVEN_RESILIENCE,
@@ -609,20 +609,7 @@ export const SKILLS: SpeciesFeature = {
 
 export const FEAT: SpeciesFeature = {
   name: SpeciesFeatureName.FEAT,
-  options: [
-    {
-      isInfinite: false,
-      section: "species",
-      type: "feats",
-      options: FEATS.map((feat) => ({
-        text: feat.name,
-        value: feat.name,
-        descriptionEn: feat.descriptionEn,
-        descriptionFr: feat.descriptionFr,
-      })),
-      upgrades: { times: 1 },
-    },
-  ],
+  options: getFeatOptions("species"),
   descriptionEn: {
     paragraphs: [
       {
@@ -725,7 +712,6 @@ export const BREATH_WEAPON: SpeciesFeature = {
   },
 };
 
-// TODO add resistance matching with choice of ancestry
 export const DAMAGE_RESISTANCE: SpeciesFeature = {
   name: SpeciesFeatureName.DAMAGE_RESISTANCE,
   descriptionEn: {
