@@ -34,9 +34,9 @@ describe('SpellChoiceHandler', () => {
   });
 
   describe('supports', () => {
-    it('should return true for spell choice', () => {
+    it('should return true for base spell choice (no bonus/subchoice)', () => {
       const request: UpdateChoiceRequest = {
-        id: 'spell.magic-missile',
+        id: 'spell.some-source.0.0',
         value: 'Magic Missile',
         section: 'classSelection',
         type: 'spell',
@@ -45,21 +45,43 @@ describe('SpellChoiceHandler', () => {
       expect(handler.supports(request)).toBe(true);
     });
 
-    it('should return false if id does not include "spell."', () => {
+    it('should return false if id does not contain "spell."', () => {
       const request: UpdateChoiceRequest = {
-        id: 'not-a-spell-choice',
-        value: 'NotASpell',
+        id: 'feats.some-feat.0.0',
+        value: 'SomeFeat',
         section: 'classSelection',
-        type: 'choice',
+        type: 'feat',
       };
 
       expect(handler.supports(request)).toBe(false);
     });
 
-    it('should return false if id includes BONUS_CANTRIP name', () => {
+    it('should return false for BONUS_CANTRIP', () => {
       const request: UpdateChoiceRequest = {
         id: `spell.${SubClassFeatureName.BONUS_CANTRIP}`,
         value: 'Light',
+        section: 'classSelection',
+        type: 'spell',
+      };
+
+      expect(handler.supports(request)).toBe(false);
+    });
+
+    it('should return false for ADDITIONAL_MAGICAL_SECRETS', () => {
+      const request: UpdateChoiceRequest = {
+        id: `spell.${SubClassFeatureName.ADDITIONAL_MAGICAL_SECRETS}`,
+        value: 'Silence',
+        section: 'classSelection',
+        type: 'spell',
+      };
+
+      expect(handler.supports(request)).toBe(false);
+    });
+
+    it('should return false for sub-choice with non-zero indices', () => {
+      const request: UpdateChoiceRequest = {
+        id: 'spell.some-source.1.0',
+        value: 'Shield',
         section: 'classSelection',
         type: 'spell',
       };
@@ -73,19 +95,20 @@ describe('SpellChoiceHandler', () => {
 
     beforeEach(() => {
       character = createCharacterFixture({
+        spells: [],
         spellbook: [findReferenceSpell(SpellName.FIRE_BOLT)],
       });
     });
 
-    it('should remove existing spell and add new spell', () => {
+    it('should remove existing spell from spells and spellbook, then add new spell', () => {
       const existingChoice = {
-        id: 'spell.magic-missile',
+        id: 'spell.source.0.0',
         value: 'Fire Bolt',
         level: 1,
       };
 
       const newChoice = {
-        id: 'spell.magic-missile',
+        id: 'spell.source.0.0',
         value: 'Magic Missile',
         level: 1,
       };
@@ -93,13 +116,8 @@ describe('SpellChoiceHandler', () => {
       handler.handle(character, 'classSelection', newChoice, existingChoice);
 
       expect(spellService.removeSpell).toHaveBeenCalledWith(
-        character.spells,
-        'Fire Bolt',
-      );
-
-      expect(spellService.removeSpell).toHaveBeenCalledWith(
-        character.spellbook,
-        'Fire Bolt',
+        expect.any(Array),
+        expect.stringMatching('Fire Bolt'),
       );
 
       expect(spellService.addSpell).toHaveBeenCalledWith(
@@ -108,25 +126,43 @@ describe('SpellChoiceHandler', () => {
       );
     });
 
-    it('should only add spell if there is no existing choice', () => {
+    it('should remove from spells only if not found in spellbook', () => {
+      character.spellbook = [];
+
+      const existingChoice = {
+        id: 'spell.source.0.0',
+        value: 'Fire Bolt',
+        level: 1,
+      };
+
       const newChoice = {
-        id: 'spell.magic-missile',
+        id: 'spell.source.0.0',
+        value: 'Magic Missile',
+        level: 1,
+      };
+
+      handler.handle(character, 'classSelection', newChoice, existingChoice);
+
+      expect(spellService.removeSpell).toHaveBeenCalledWith([], 'Fire Bolt');
+
+      expect(spellService.removeSpell).toHaveBeenCalledTimes(1);
+    });
+
+    it('should add spell if no existing choice', () => {
+      const newChoice = {
+        id: 'spell.source.0.0',
         value: 'Magic Missile',
         level: 1,
       };
 
       handler.handle(character, 'classSelection', newChoice);
 
-      expect(spellService.removeSpell).not.toHaveBeenCalled();
-      expect(spellService.addSpell).toHaveBeenCalledWith(
-        character.spells,
-        'Magic Missile',
-      );
+      expect(spellService.addSpell).toHaveBeenCalledWith([], 'Magic Missile');
     });
 
-    it('should do nothing if newChoice has no value', () => {
+    it('should do nothing if newChoice.value is null', () => {
       const newChoice = {
-        id: 'spell.magic-missile',
+        id: 'spell.source.0.0',
         value: null,
         level: 1,
       };

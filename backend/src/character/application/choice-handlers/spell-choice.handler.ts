@@ -6,6 +6,7 @@ import { Character, Choice, Choices } from 'src/character/domain/character';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
 import { CharacterSpellService } from '../character-spells.service';
 import { equalsSpell, findReferenceSpell } from '~dtos/utils/spellsUtils';
+import { FEATS } from '~dtos/constants/feats';
 
 @Injectable()
 export class SpellChoiceHandler implements ChoiceHandler {
@@ -15,9 +16,14 @@ export class SpellChoiceHandler implements ChoiceHandler {
   ) {}
 
   supports(request: UpdateChoiceRequest): boolean {
+    const parts = request.id.split('.');
+    const lastTwo = parts.slice(-2).map(Number);
+
     return (
       request.id.includes('spell.') &&
-      !request.id.includes(SubClassFeatureName.BONUS_CANTRIP)
+      !request.id.includes(SubClassFeatureName.BONUS_CANTRIP) &&
+      !request.id.includes(SubClassFeatureName.ADDITIONAL_MAGICAL_SECRETS) &&
+      !lastTwo.some((n) => n > 0)
     );
   }
 
@@ -28,7 +34,7 @@ export class SpellChoiceHandler implements ChoiceHandler {
     existingChoice?: Choice,
   ): void {
     if (existingChoice) {
-      this.spellService.removeSpell(
+      character.spells = this.spellService.removeSpell(
         character.spells,
         existingChoice.value as SpellName,
       );
@@ -40,14 +46,14 @@ export class SpellChoiceHandler implements ChoiceHandler {
           ),
         )
       ) {
-        this.spellService.removeSpell(
+        character.spellbook = this.spellService.removeSpell(
           character.spellbook,
           existingChoice.value as SpellName,
         );
       }
     }
     if (newChoice.value) {
-      this.spellService.addSpell(
+      character.spells = this.spellService.addSpell(
         character.spells,
         newChoice.value as SpellName,
       );
