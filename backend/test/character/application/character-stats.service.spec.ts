@@ -2,6 +2,9 @@ import { Ability } from '~dtos/enums/ability';
 import { CLASSES } from '~dtos/constants/classes/character-class';
 import { ClassName } from '~dtos/enums/class-name';
 import { CharacterStatsService } from 'src/character/application/character-stats.service';
+import { createCharacterFixture } from '../domain/character-fixture';
+import { SpeciesName } from '~dtos/enums/species/species-name';
+import { FeatName } from '~dtos/enums/feat-name';
 
 describe('CharacterStatsService', () => {
   let service: CharacterStatsService;
@@ -120,6 +123,58 @@ describe('CharacterStatsService', () => {
 
       const result = service.calculateAbilityScores(choices, abilityScores);
       expect(result).toEqual(abilityScores);
+    });
+  });
+
+  describe('calculateSpedd', () => {
+    it('should use species base speed if no Fleet of Foot and no Mobile feat', () => {
+      const character = createCharacterFixture({
+        species: { name: SpeciesName.DROW, edition: 2014 },
+      });
+
+      const result = service.calculateSpeed(character);
+      expect(result).toBe(30);
+    });
+
+    it('should use Fleet of Foot speed if present', () => {
+      const character = createCharacterFixture({
+        species: { name: SpeciesName.WOOD_ELF, edition: 2014 },
+      });
+
+      const result = service.calculateSpeed(character);
+      expect(result).toBe(35);
+    });
+
+    it('should add +10 if Mobile feat is selected', () => {
+      const character = createCharacterFixture({
+        species: { name: SpeciesName.HUMAN, edition: 2014 },
+        choices: {
+          classSelection: [],
+          species: [
+            { id: `feats.Human.Feat.0.0`, value: FeatName.MOBILE, level: 0 },
+          ],
+          background: [],
+        },
+      });
+
+      const result = service.calculateSpeed(character);
+      expect(result).toBe(40);
+    });
+
+    it('should combine Fleet of Foot and Mobile feat', () => {
+      const character = createCharacterFixture({
+        species: { name: SpeciesName.WOOD_ELF, edition: 2014 },
+        choices: {
+          classSelection: [
+            { id: `feats.Wood Elf.Feat.0.0`, value: FeatName.MOBILE, level: 0 },
+          ],
+          species: [],
+          background: [],
+        },
+      });
+
+      const result = service.calculateSpeed(character);
+      expect(result).toBe(45);
     });
   });
 });

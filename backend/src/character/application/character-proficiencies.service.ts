@@ -28,6 +28,7 @@ import {
 } from '~dtos/utils/classNameUtils';
 import { Background } from '~dtos/constants/background/background';
 import { SubClassName } from '~dtos/enums/subclass-name';
+import { Feat, FEATS } from '~dtos/constants/feats';
 
 type ProficiencyKey = keyof Proficiencies;
 type ProficiencyTypes =
@@ -244,6 +245,54 @@ export class CharacterProficiencyService {
     );
 
     this.removeSectionChoices(character, 'background');
+  }
+
+  clearFeatArmorProficiencies(
+    character: Character,
+    section: keyof Choices,
+    armor: ArmorType[],
+  ) {
+    const key: ProficiencyKey = 'armor';
+    const preserved = this.getPreservedProficiencies(
+      character,
+      'armor',
+      section,
+    );
+
+    armor.forEach((armor) => {
+      const value = this.getProficiencyValue(
+        this.getSourceProficiency(key, armor),
+      );
+
+      if (value && !preserved.has(value)) {
+        character.proficiencies[key] = this.getProficiencyMap(character)[
+          key
+        ].filter((prof) => this.getProficiencyValue(prof) !== value) as never[];
+      }
+    });
+  }
+
+  clearFeatProficiencies(character: Character, section: keyof Choices) {
+    const featChoices = character.choices[section].filter((choice) =>
+      FEATS.some((feat) => choice.id.includes(feat.name)),
+    );
+
+    for (const key of this.PROFICIENCY_KEYS) {
+      const preserved = this.getPreservedProficiencies(character, key, section);
+      for (const choice of featChoices) {
+        const value = this.getProficiencyValue(
+          this.getSourceProficiency(key, choice.value),
+        );
+
+        if (value && !preserved.has(value)) {
+          character.proficiencies[key] = this.getProficiencyMap(character)[
+            key
+          ].filter(
+            (prof) => this.getProficiencyValue(prof) !== value,
+          ) as never[];
+        }
+      }
+    }
   }
 
   private getProficiencyMap(character: Character) {

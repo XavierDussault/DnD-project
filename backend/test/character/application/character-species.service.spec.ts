@@ -91,19 +91,6 @@ describe('CharacterSpeciesService', () => {
       expect(character.speed).toEqual(30);
     });
 
-    it('should assign fleet of foot speed when having feature', () => {
-      const character = createCharacterFixture();
-      referenceSpecies.name = SpeciesName.WOOD_ELF;
-
-      speciesService.changeSpecies(
-        character,
-        referenceSpecies.name,
-        referenceSpecies.edition,
-      );
-
-      expect(character.speed).toEqual(35);
-    });
-
     it('should assign greatest dakvision value', () => {
       const character = createCharacterFixture();
 

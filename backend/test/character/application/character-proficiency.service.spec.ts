@@ -19,11 +19,7 @@ import {
 } from '~dtos/enums/weapons/weapon-classification';
 import { ArmorType } from '~dtos/enums/armor-type';
 import { COMMON, DRACONIC, ELVISH, ORC } from '~dtos/enums/languages/languages';
-import {
-  AbilityScores,
-  Character,
-  Proficiencies,
-} from 'src/character/domain/character';
+import { Character, Proficiencies } from 'src/character/domain/character';
 import { CharacterClass } from '~dtos/constants/classes/character-class';
 import { BackgroundName } from '~dtos/enums/background/background-name';
 import { SpeciesName } from '~dtos/enums/species/species-name';
@@ -38,11 +34,8 @@ import {
   createSublassFixture,
 } from '../domain/characterClass-fixture';
 import { ClassName } from '~dtos/enums/class-name';
-import { Size } from '~dtos/enums/size';
-import { Condition } from '~dtos/enums/conditions';
-import { DamageType } from '~dtos/enums/damage-type';
-import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
 import { Background } from '~dtos/constants/background/background';
+import { FeatName } from '~dtos/enums/feat-name';
 
 describe('CharacterProficiencyService', () => {
   let proficiencyService: CharacterProficiencyService;
@@ -966,6 +959,121 @@ describe('CharacterProficiencyService', () => {
 
       expect(character.proficiencies.skills).toEqual([INSIGHT]);
       expect(character.proficiencies.tools).toEqual([COBBLER_TOOLS]);
+    });
+  });
+
+  describe('clearFeatArmorProficiencies', () => {
+    let character: Character;
+    beforeEach(() => {
+      character = createCharacterFixture({
+        proficiencies: {
+          skills: [INSIGHT],
+          tools: [COBBLER_TOOLS],
+          armor: [ArmorType.LIGHT, ArmorType.MEDIUM],
+          weapons: [],
+          savingThrows: [],
+          languages: [],
+        },
+      });
+    });
+
+    it('should remove proficiency if not preserved', () => {
+      proficiencyService.clearFeatArmorProficiencies(character, 'species', [
+        ArmorType.LIGHT,
+      ]);
+
+      expect(character.proficiencies.armor).toEqual([ArmorType.MEDIUM]);
+    });
+
+    it('should not remove proficiency if preserved', () => {
+      character.choices.classSelection = [
+        { id: 'test', level: 0, value: ArmorType.LIGHT },
+      ];
+      proficiencyService.clearFeatArmorProficiencies(character, 'species', [
+        ArmorType.LIGHT,
+      ]);
+
+      expect(character.proficiencies.armor).toEqual([ArmorType.MEDIUM]);
+    });
+
+    it('should ignore armorType not in proficiencies', () => {
+      proficiencyService.clearFeatArmorProficiencies(character, 'species', [
+        ArmorType.HEAVY,
+      ]);
+
+      expect(character.proficiencies.armor).toEqual([
+        ArmorType.LIGHT,
+        ArmorType.MEDIUM,
+      ]);
+    });
+  });
+
+  describe('clearFeatProficiencies', () => {
+    let character: Character;
+    const section = 'species';
+
+    beforeEach(() => {
+      character = createCharacterFixture({
+        proficiencies: {
+          armor: [ArmorType.LIGHT, ArmorType.HEAVY],
+          weapons: [WeaponGroup.LONGSWORD],
+          languages: [],
+          savingThrows: [],
+          skills: [],
+          tools: [],
+        },
+      });
+    });
+
+    it('should remove proficiency from feat', () => {
+      character.choices[section] = [
+        { id: `feats.${FeatName.RESILIENT}`, value: ArmorType.LIGHT, level: 0 },
+      ];
+
+      proficiencyService.clearFeatProficiencies(character, section);
+
+      expect(character.proficiencies.armor).toEqual([ArmorType.HEAVY]);
+    });
+
+    it('should remove multiple proficiencies from feat choices', () => {
+      character.proficiencies.weapons = [WeaponGroup.SHORTSWORD];
+      character.choices[section] = [
+        { id: `feats.${FeatName.RESILIENT}`, value: ArmorType.LIGHT, level: 0 },
+        {
+          id: `feats.${FeatName.SKILLED}`,
+          value: WeaponGroup.LONGSWORD,
+          level: 0,
+        },
+      ];
+
+      proficiencyService.clearFeatProficiencies(character, section);
+
+      expect(character.proficiencies.armor).toEqual([ArmorType.HEAVY]);
+      expect(character.proficiencies.weapons).toEqual([WeaponGroup.SHORTSWORD]);
+    });
+
+    it('should keep preserved proficiencies', () => {
+      character.classes = [{ name: ClassName.DRUID, edition: 2014, level: 1 }];
+      character.choices[section] = [
+        { id: `feats.${FeatName.RESILIENT}`, value: ArmorType.LIGHT, level: 0 },
+      ];
+
+      proficiencyService.clearFeatProficiencies(character, section);
+
+      expect(character.proficiencies.armor).toEqual([
+        ArmorType.LIGHT,
+        ArmorType.HEAVY,
+      ]);
+    });
+
+    it('should not change if no choice in section', () => {
+      character.choices[section] = [
+        { id: 'species.human', value: ArmorType.LIGHT, level: 0 },
+      ];
+
+      const before = JSON.stringify(character.proficiencies);
+      proficiencyService.clearFeatProficiencies(character, section);
+      expect(JSON.stringify(character.proficiencies)).toBe(before);
     });
   });
 });
