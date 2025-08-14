@@ -2,6 +2,7 @@ import { CHOOSABLE_LANGUAGES } from "~dtos/enums/languages/languages";
 import { OptionGroup } from "../classes/character-class";
 import { ALL_TOOLS } from "~dtos/enums/tools/tool";
 import { ToolCategory } from "~dtos/enums/tools/tool-category";
+import { FEATS } from "../feats";
 
 export function getLanguagesChoices(
   section: "classSelection" | "background" | "species",
@@ -36,4 +37,23 @@ export function getToolsChoices(
     })),
     upgrades: { level: 0, times },
   };
+}
+
+export function getFeatOptions(
+  section: "classSelection" | "background" | "species",
+): OptionGroup[] {
+  return [
+    {
+      isInfinite: false,
+      section,
+      type: "feats",
+      options: FEATS.map((feat) => ({
+        text: feat.name,
+        value: feat.name,
+        descriptionEn: feat.descriptionEn,
+        descriptionFr: feat.descriptionFr,
+      })),
+      upgrades: { times: 1 },
+    },
+  ];
 }
