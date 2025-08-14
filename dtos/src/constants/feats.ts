@@ -19,8 +19,6 @@ import { WEAPONS } from "~dtos/enums/weapons/weapon";
 import { ALL_TOOLS } from "~dtos/enums/tools/tool";
 import { SKILLS } from "./skills";
 
-// TODO apply proficiencies, and other choices (choose ...)
-
 export interface Feat extends DescriptionText {
   name: FeatName;
   options?: OptionGroup[];
@@ -33,7 +31,6 @@ export interface Feat extends DescriptionText {
   abilityIncrease?: {
     abilities: Ability[];
     score: number;
-    options?: OptionGroup;
   }[];
 }
 
@@ -111,20 +108,16 @@ const ATHLETE: Feat = {
   name: FeatName.ATHLETE,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  abilityIncrease: [
+  options: [
     {
-      abilities: [],
-      score: 1,
-      options: {
-        isInfinite: true,
-        section: "species",
-        type: "abilityScores",
-        options: [Ability.STRENGTH, Ability.DEXTERITY].map((ability) => ({
-          text: ability,
-          value: ability,
-        })),
-        upgrades: { times: 1 },
-      },
+      isInfinite: true,
+      section: "species",
+      type: "abilityScores",
+      options: [Ability.STRENGTH, Ability.DEXTERITY].map((ability) => ({
+        text: ability,
+        value: ability,
+      })),
+      upgrades: { times: 1 },
     },
   ],
   descriptionEn: {
@@ -672,20 +665,16 @@ const LIGHTLY_ARMORED: Feat = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   armor: [ArmorType.LIGHT],
-  abilityIncrease: [
+  options: [
     {
-      abilities: [],
-      score: 1,
-      options: {
-        isInfinite: true,
-        section: "species",
-        type: "abilityScores",
-        options: [Ability.STRENGTH, Ability.DEXTERITY].map((ability) => ({
-          text: ability,
-          value: ability,
-        })),
-        upgrades: { times: 1 },
-      },
+      isInfinite: true,
+      section: "species",
+      type: "abilityScores",
+      options: [Ability.STRENGTH, Ability.DEXTERITY].map((ability) => ({
+        text: ability,
+        value: ability,
+      })),
+      upgrades: { times: 1 },
     },
   ],
   descriptionEn: {
@@ -1345,7 +1334,6 @@ const MEDIUM_ARMOR_MASTER: Feat = {
   },
 };
 
-// TODO +10 feet
 const MOBILE: Feat = {
   name: FeatName.MOBILE,
   source: Source.PLAYER_HANDBOOK,
@@ -1464,20 +1452,16 @@ const OBSERVANT: Feat = {
   name: FeatName.OBSERVANT,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  abilityIncrease: [
+  options: [
     {
-      abilities: [],
-      score: 1,
-      options: {
-        isInfinite: true,
-        section: "species",
-        type: "abilityScores",
-        options: [Ability.INTELLIGENCE, Ability.WISDOM].map((ability) => ({
-          text: ability,
-          value: ability,
-        })),
-        upgrades: { times: 1 },
-      },
+      isInfinite: true,
+      section: "species",
+      type: "abilityScores",
+      options: [Ability.INTELLIGENCE, Ability.WISDOM].map((ability) => ({
+        text: ability,
+        value: ability,
+      })),
+      upgrades: { times: 1 },
     },
   ],
   descriptionEn: {
@@ -1542,25 +1526,20 @@ const POLEARM_MASTER: Feat = {
   },
 };
 
-// TODO
 const RESILIENT: Feat = {
   name: FeatName.RESILIENT,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  abilityIncrease: [
+  options: [
     {
-      abilities: [],
-      score: 1,
-      options: {
-        isInfinite: true,
-        section: "species",
-        type: "resilient",
-        options: Object.values(Ability).map((ability) => ({
-          text: ability,
-          value: ability,
-        })),
-        upgrades: { times: 1 },
-      },
+      isInfinite: false,
+      section: "species",
+      type: "Resilient",
+      options: Object.values(Ability).map((ability) => ({
+        text: ability,
+        value: ability,
+      })),
+      upgrades: { times: 1 },
     },
   ],
   descriptionEn: {
@@ -2041,7 +2020,6 @@ const SHIELD_MASTER: Feat = {
   },
 };
 
-// TODO
 const SKILLED: Feat = {
   name: FeatName.SKILLED,
   source: Source.PLAYER_HANDBOOK,
@@ -2050,7 +2028,7 @@ const SKILLED: Feat = {
     {
       isInfinite: false,
       section: "species",
-      type: "proficiency",
+      type: "Skilled",
       options: [
         ...SKILLS.map((skill) => ({
           text: skill.name,
@@ -2478,20 +2456,16 @@ const TAVERN_BRAWLER: Feat = {
   name: FeatName.TAVERN_BRAWLER,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  abilityIncrease: [
+  options: [
     {
-      abilities: [],
-      score: 1,
-      options: {
-        isInfinite: true,
-        section: "species",
-        type: "abilityScores",
-        options: [Ability.STRENGTH, Ability.CONSTITUTION].map((ability) => ({
-          text: ability,
-          value: ability,
-        })),
-        upgrades: { times: 1 },
-      },
+      isInfinite: true,
+      section: "species",
+      type: "abilityScores",
+      options: [Ability.STRENGTH, Ability.CONSTITUTION].map((ability) => ({
+        text: ability,
+        value: ability,
+      })),
+      upgrades: { times: 1 },
     },
   ],
   descriptionEn: {
@@ -2595,30 +2569,24 @@ const WEAPON_MASTER: Feat = {
   edition: 2014,
   options: [
     {
+      isInfinite: true,
+      section: "species",
+      type: "abilityScores",
+      options: [Ability.STRENGTH, Ability.DEXTERITY].map((ability) => ({
+        text: ability,
+        value: ability,
+      })),
+      upgrades: { times: 1 },
+    },
+    {
       isInfinite: false,
       section: "species",
-      type: "weapon",
+      type: "weapons",
       options: WEAPONS.map((weapon) => ({
         text: weapon.type,
         value: weapon.type,
       })),
       upgrades: { times: 4 },
-    },
-  ],
-  abilityIncrease: [
-    {
-      abilities: [],
-      score: 1,
-      options: {
-        isInfinite: true,
-        section: "species",
-        type: "abilityScores",
-        options: [Ability.STRENGTH, Ability.DEXTERITY].map((ability) => ({
-          text: ability,
-          value: ability,
-        })),
-        upgrades: { times: 1 },
-      },
     },
   ],
   descriptionEn: {
