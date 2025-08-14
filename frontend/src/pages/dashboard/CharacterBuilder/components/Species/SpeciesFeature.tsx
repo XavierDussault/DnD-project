@@ -91,6 +91,14 @@ function SpeciesFeature({
                           option.value,
                           optionGroup.section,
                         ),
+                        descriptionEn:
+                          "descriptionEn" in option
+                            ? option.descriptionEn
+                            : undefined,
+                        descriptionFr:
+                          "descriptionFr" in option
+                            ? option.descriptionFr
+                            : undefined,
                       })),
                     }}
                     text={text.select}
