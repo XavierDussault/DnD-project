@@ -37,11 +37,8 @@ export default function SpellList({
 }: Props) {
   const { learnSpell, removeSpell } = useCharacter(character?.id);
   const { classLevel, subClass } = useCharacterClassContext();
-  const { learnedSpells, additionalCantrips } = useSubClassSpells(
-    classLevel,
-    subClass,
-    character,
-  );
+  const { learnedSpells, additionalCantrips, additionalSpells } =
+    useSubClassSpells(classLevel, subClass, character);
 
   const isSpellbookList =
     sectionId === SectionIds.ADD_SPELL && spellcastingMethod === "spellbook";
@@ -86,9 +83,9 @@ export default function SpellList({
           lang={lang}
           onLearnClicked={addSpell}
           onDeleteClicked={deleteSpell}
-          isAdded={characterSpells?.some(
-            (characterSpell) => characterSpell.name === spell.name,
-          )}
+          isAdded={[characterSpells ?? [], additionalSpells, additionalCantrips]
+            .flat()
+            ?.some((characterSpell) => characterSpell.name === spell.name)}
           spellcastingMethod={spellcastingMethod}
           canLearn={numberUnderThisLevel < maxPossible}
           sectionId={sectionId}
