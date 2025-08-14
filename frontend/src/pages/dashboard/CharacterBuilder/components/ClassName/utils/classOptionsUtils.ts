@@ -135,9 +135,19 @@ export function getAvailableOptions(
 
     return optionGroup.options.filter(
       (option) =>
-        option.value === currentValue ||
+        (!allSelectedValues.has(option.value) ||
+          option.value === currentValue) &&
         !spells.some((characterSpell) =>
           equalsSpell(characterSpell, { name: option.value }),
+        ),
+    );
+  }
+  if (optionGroup.type === "savingThrows" || optionGroup.type === "Resilient") {
+    return optionGroup.options.filter(
+      (option) =>
+        option.value === currentValue ||
+        !character.proficiencies.savingThrows.some(
+          (ability) => ability === option.value,
         ),
     );
   }
