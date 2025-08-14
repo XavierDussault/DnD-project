@@ -52,7 +52,10 @@ export default function SpellFilters({
 
   const toggleLevelFilter = (level: number) => {
     setSelectedLevels((prev) =>
-      prev.includes(level) ? prev.filter((l) => l !== level) : [...prev, level],
+      (prev.includes(level)
+        ? prev.filter((l) => l !== level)
+        : [...prev, level]
+      ).sort(),
     );
   };
 
