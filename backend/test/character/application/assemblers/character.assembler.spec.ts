@@ -15,6 +15,7 @@ describe('CharacterAssembler', () => {
     characterStatsService = {
       getHitDice: jest.fn(),
       calculateAbilityScores: jest.fn(),
+      calculateSpeed: jest.fn(),
     } as unknown as jest.Mocked<CharacterStatsService>;
 
     assembler = new CharacterAssembler(characterStatsService);
@@ -48,6 +49,7 @@ describe('CharacterAssembler', () => {
       characterStatsService.calculateAbilityScores.mockReturnValue(
         fakeAbilities,
       );
+      characterStatsService.calculateSpeed.mockReturnValue(30);
 
       const dto = assembler.toDto(character);
 
@@ -88,6 +90,7 @@ describe('CharacterAssembler', () => {
         [Ability.WISDOM]: 10,
         [Ability.CHARISMA]: 10,
       });
+      characterStatsService.calculateSpeed.mockReturnValue(30);
 
       const result = assembler.toDtos(characters);
 

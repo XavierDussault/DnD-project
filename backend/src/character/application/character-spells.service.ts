@@ -1,5 +1,4 @@
 import { equalsSpell, findReferenceSpell } from '~dtos/utils/spellsUtils';
-import { Character } from '../domain/character';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
 import { addOrUpdateItem, removeItem } from './character.utils';
 import Spell from '~dtos/constants/spells/spell';
