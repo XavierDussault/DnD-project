@@ -38,7 +38,7 @@ export class CharacterAssembler {
       character.conditionAdvantage,
       character.damageResistance,
       character.species,
-      character.speed,
+      this.characterStatsService.calculateSpeed(character),
       character.size,
     );
   }

@@ -9,6 +9,7 @@ import {
 } from '~dtos/utils/speciesUtils';
 import { Specie, SpecieCore } from '~dtos/constants/species/species';
 import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
+import { FeatName } from '~dtos/enums/feat-name';
 @Injectable()
 export class CharacterSpeciesService {
   constructor(
@@ -51,10 +52,7 @@ export class CharacterSpeciesService {
       referenceSpecies.name,
     );
 
-    const fleetOfFootFeature = newSpeciesFeatures.find(
-      (feat) => feat.name === SpeciesFeatureName.FLEET_OF_FOOT,
-    );
-    character.speed = fleetOfFootFeature?.speed ?? parentSpecies.speed;
+    character.speed = parentSpecies.speed;
 
     const maxDarkvision = Math.max(
       0,
