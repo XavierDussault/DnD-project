@@ -3,7 +3,7 @@ import { useFormContext } from "react-hook-form";
 import { OptionGroup } from "~dtos/constants/classes/character-class";
 import { Character } from "~dtos/dto/character-dto";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
-import { getAvailableOptions } from "./ClassName/utils/classOptionsUtils";
+import { getAvailableOptions } from "../builder.utils";
 import OptionDescription from "./ClassName/partials/ClassFeature/OptionDescription";
 import FormsText from "@/locales/interfaces/FormsText";
 
@@ -86,12 +86,7 @@ export default function OptionSelect({
           )}
           name={id}
           id={id}
-          options={getAvailableOptions(
-            optionGroup,
-            character,
-            character?.choices,
-            currentValue,
-          )}
+          options={getAvailableOptions(optionGroup, character, currentValue)}
           className="mt-2.5"
           allowEmpty
           value={currentValue}

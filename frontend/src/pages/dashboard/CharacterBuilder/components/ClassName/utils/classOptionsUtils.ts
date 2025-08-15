@@ -1,10 +1,6 @@
-import {
-  Option,
-  OptionGroup,
-  SectionedOptions,
-} from "~dtos/constants/classes/character-class";
+import { OptionGroup } from "~dtos/constants/classes/character-class";
 import { ALL_SPELLS } from "~dtos/constants/spells/spell";
-import { Choices, Character, ClassLevel } from "~dtos/dto/character-dto";
+import { Character, ClassLevel } from "~dtos/dto/character-dto";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
 import {
@@ -12,151 +8,19 @@ import {
   ELDRITCH_INVOCATIONS,
 } from "~dtos/enums/eldritch-invocation/eldritch-invocation";
 import { HumanoidRace } from "~dtos/enums/enemies/humanoid-race";
-import { LanguageName } from "~dtos/enums/languages/language-name";
-import { CHOOSABLE_LANGUAGES } from "~dtos/enums/languages/languages";
 import { PactBoon } from "~dtos/enums/pact-boon";
-import { SourceCategory } from "~dtos/enums/source-category";
-import { THIEVES_TOOLS } from "~dtos/enums/tools/tool";
 import {
   findMaxSpellLevel,
   filterHigherLevels,
   filterPreciseLevelsSpells,
-  equalsSpell,
 } from "~dtos/utils/spellsUtils";
 import {
   getSelectedChoices,
   translateOptionText,
 } from "../../../builder.utils";
 import { findReferenceClass } from "~dtos/utils/classNameUtils";
-import { Ability } from "~dtos/enums/ability";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { ELEMENT_DISCIPLINES } from "~dtos/enums/four-elements-disciplines/four-elements-disciplines";
-import { BACKGROUNDS } from "~dtos/constants/background/background";
-import { BackgroundName } from "~dtos/enums/background/background-name";
-import { mapSourceToSourceCategory } from "../../Background/utils/backgroundUtils";
-
-export function getAvailableOptions(
-  optionGroup: OptionGroup,
-  character: Character,
-  selectedOptions?: Choices,
-  currentValue = "",
-): Option[] | SectionedOptions[] {
-  if (optionGroup.type === "abilityScores") {
-    return optionGroup.options.filter(
-      (option) =>
-        option.value === currentValue ||
-        character?.abilityScores[option.value as Ability] < 20,
-    );
-  }
-
-  if (optionGroup.isInfinite) {
-    return optionGroup.options;
-  }
-
-  const allSelectedValues = getSelectedChoices(character, selectedOptions);
-
-  if (optionGroup.type === "expertise") {
-    const skillsProficiencies = character?.proficiencies.skills;
-
-    const skillOptions = optionGroup.options
-      .filter(
-        (option) =>
-          (skillsProficiencies?.some((skill) => skill.name === option.value) &&
-            !selectedOptions?.classSelection.some(
-              (choice) =>
-                choice.id.includes("expertise.") &&
-                choice.value === option.value,
-            )) ||
-          option.value === currentValue,
-      )
-      .map((option) => ({
-        value: option.value,
-        text: translateOptionText("skills", option.value, "className"),
-      }));
-
-    const thievesToolOption = optionGroup.options.find(
-      (option) => option.value === THIEVES_TOOLS.name,
-    );
-
-    return thievesToolOption && !allSelectedValues.has(THIEVES_TOOLS.name)
-      ? [
-          ...skillOptions,
-          {
-            ...thievesToolOption,
-            text: translateOptionText(
-              "tools",
-              thievesToolOption.value,
-              "className",
-            ),
-          },
-        ]
-      : skillOptions;
-  }
-
-  if (optionGroup.type === "languages") {
-    const availableOptions = optionGroup.options.filter(
-      (option) =>
-        !allSelectedValues.has(option.value) || option.value === currentValue,
-    );
-
-    return Object.values(SourceCategory).map((source) => ({
-      section: source,
-      options: availableOptions.filter((option) =>
-        CHOOSABLE_LANGUAGES.some(
-          (language) =>
-            language.name === (option.value as LanguageName) &&
-            source === language.source,
-        ),
-      ),
-    }));
-  }
-
-  if (optionGroup.type === "background") {
-    const availableOptions = optionGroup.options.filter(
-      (option) =>
-        !allSelectedValues.has(option.value) || option.value === currentValue,
-    );
-
-    return Object.values(SourceCategory).map((source) => ({
-      section: source,
-      options: availableOptions.filter((option) =>
-        BACKGROUNDS.some(
-          (background) =>
-            background.name === (option.value as BackgroundName) &&
-            source ===
-              mapSourceToSourceCategory(background.source, background.edition),
-        ),
-      ),
-    }));
-  }
-
-  if (optionGroup.type === "spell") {
-    const spells = character?.spells ?? [];
-
-    return optionGroup.options.filter(
-      (option) =>
-        (!allSelectedValues.has(option.value) ||
-          option.value === currentValue) &&
-        !spells.some((characterSpell) =>
-          equalsSpell(characterSpell, { name: option.value }),
-        ),
-    );
-  }
-  if (optionGroup.type === "savingThrows" || optionGroup.type === "Resilient") {
-    return optionGroup.options.filter(
-      (option) =>
-        option.value === currentValue ||
-        !character.proficiencies.savingThrows.some(
-          (ability) => ability === option.value,
-        ),
-    );
-  }
-
-  return optionGroup.options.filter(
-    (option) =>
-      !allSelectedValues.has(option.value) || option.value === currentValue,
-  );
-}
 
 function filterInvocations(
   invocation: EldritchInvocation,
@@ -181,7 +45,7 @@ function recalculateFavoredEnemyOptions(
   character: Character,
   options?: OptionGroup[],
 ): OptionGroup[] | undefined {
-  const allSelectedValues = getSelectedChoices(character, character.choices);
+  const allSelectedValues = getSelectedChoices(character);
   const humanoidChoice = character.choices?.classSelection.find(
     (choice) => choice.value === "Humanoid",
   );

@@ -1,24 +1,61 @@
 import i18next from "i18next";
+import { BACKGROUNDS } from "~dtos/constants/background/background";
+import {
+  OptionGroup,
+  Option,
+  SectionedOptions,
+  DescribedOption,
+} from "~dtos/constants/classes/character-class";
 import { ALL_FIGHTING_STYLES } from "~dtos/constants/fighting-style";
-import { Character, Choices } from "~dtos/dto/character-dto";
+import { Skill } from "~dtos/constants/skills";
+import { Character } from "~dtos/dto/character-dto";
+import { Ability } from "~dtos/enums/ability";
+import { ArmorType } from "~dtos/enums/armor-type";
+import { BackgroundName } from "~dtos/enums/background/background-name";
 import { FightingStyleName } from "~dtos/enums/fighting-style-name";
+import { LanguageName } from "~dtos/enums/languages/language-name";
+import { CHOOSABLE_LANGUAGES, Language } from "~dtos/enums/languages/languages";
+import { SourceCategory } from "~dtos/enums/source-category";
+import { THIEVES_TOOLS, Tool } from "~dtos/enums/tools/tool";
+import {
+  WeaponCategory,
+  WeaponGroup,
+} from "~dtos/enums/weapons/weapon-classification";
+import { equalsSpell } from "~dtos/utils/spellsUtils";
+import { mapSourceToSourceCategory } from "./components/Background/utils/backgroundUtils";
 
-export function getSelectedChoices(
-  character: Character,
-  selectedOptions?: Choices,
-): Set<string> {
+export function getSelectedChoices(character: Character): Set<string> {
+  const selectedOptions = character.choices;
+
   const selectedValues = selectedOptions
     ? [
-        ...selectedOptions.classSelection,
-        ...selectedOptions.background,
-        ...selectedOptions.species,
-      ].map((choice) => choice.value)
+        selectedOptions.classSelection,
+        selectedOptions.background,
+        selectedOptions.species,
+      ]
+        .flat()
+        .map((choice) => {
+          const type = choice.id.split(".")[0];
+
+          return `${type}:${choice.value}`;
+        })
     : [];
 
-  const proficiencies = Object.values(character.proficiencies)
-    .flat()
-    .map((value) => value.name ?? value);
-
+  const entries = Object.entries(character.proficiencies) as [
+    keyof Character["proficiencies"],
+    readonly (
+      | ArmorType
+      | WeaponCategory
+      | WeaponGroup
+      | Ability
+      | Tool
+      | Skill
+      | Language
+    )[],
+  ][];
+  const proficiencies = entries.flatMap(([type, values]) =>
+    values.map((v) => `${type}:${typeof v === "string" ? v : v.name}`),
+  );
   return new Set([...selectedValues, ...proficiencies]);
 }
 
@@ -46,4 +83,183 @@ export function translateOptionText(
   );
 
   return text[option] ?? option;
+}
+
+const keepCurrent = (option: Option, currentValue: string) =>
+  option.value === currentValue;
+
+function getAvailableAbilityScores(
+  character: Character,
+  optionGroup: OptionGroup,
+  currentValue: string,
+) {
+  return optionGroup.options.filter(
+    (option) =>
+      keepCurrent(option, currentValue) ||
+      character?.abilityScores[option.value as Ability] < 20,
+  );
+}
+
+function getAvailableExpertise(
+  character: Character,
+  optionGroup: OptionGroup,
+  currentValue: string,
+) {
+  const allSelectedValues = getSelectedChoices(character);
+
+  const skillsProficiencies = character?.proficiencies.skills;
+
+  const skillOptions = optionGroup.options
+    .filter(
+      (option) =>
+        keepCurrent(option, currentValue) ||
+        (skillsProficiencies?.some((skill) => skill.name === option.value) &&
+          !character.choices?.classSelection.some(
+            (choice) =>
+              choice.id.includes("expertise.") && choice.value === option.value,
+          )),
+    )
+    .map((option) => ({
+      value: option.value,
+      text: translateOptionText("skills", option.value, "className"),
+    }));
+
+  const thievesToolOption = optionGroup.options.find(
+    (option) => option.value === THIEVES_TOOLS.name,
+  );
+
+  const canSelectThievesTools =
+    thievesToolOption && !allSelectedValues.has(`tools:${THIEVES_TOOLS.name}`);
+
+  return canSelectThievesTools
+    ? [
+        ...skillOptions,
+        {
+          ...thievesToolOption,
+          text: translateOptionText(
+            "tools",
+            thievesToolOption.value,
+            "className",
+          ),
+        },
+      ]
+    : skillOptions;
+}
+
+function getAvailableSpells(
+  character: Character,
+  optionGroup: OptionGroup,
+  currentValue: string,
+) {
+  const spells = character?.spells ?? [];
+
+  return optionGroup.options.filter(
+    (option) =>
+      isSelectedOrCurrent(character, option, optionGroup.type, currentValue) &&
+      !spells.some((characterSpell) =>
+        equalsSpell(characterSpell, { name: option.value }),
+      ),
+  );
+}
+
+function getAvailableSavingThrows(
+  character: Character,
+  optionGroup: OptionGroup,
+  currentValue: string,
+) {
+  return optionGroup.options.filter(
+    (option) =>
+      keepCurrent(option, currentValue) ||
+      !character.proficiencies.savingThrows.some(
+        (ability) => ability === option.value,
+      ),
+  );
+}
+
+function filterPossibleChoices(
+  character: Character,
+  optionGroup: OptionGroup,
+  currentValue: string,
+) {
+  return optionGroup.options.filter((option) =>
+    isSelectedOrCurrent(character, option, optionGroup.type, currentValue),
+  );
+}
+
+const isSelectedOrCurrent = (
+  character: Character,
+  option: Option,
+  groupType: string,
+  currentValue: string,
+) => {
+  const allSelectedValues = getSelectedChoices(character);
+
+  return (
+    keepCurrent(option, currentValue) ||
+    !allSelectedValues.has(`${groupType}:${option.value}`)
+  );
+};
+
+function mapToSectionedOptions(
+  groupType: string,
+  availableOptions: (Option | DescribedOption)[],
+): Option[] | SectionedOptions[] {
+  if (groupType === "languages") {
+    return Object.values(SourceCategory).map((source) => ({
+      section: source,
+      options: availableOptions.filter((option) =>
+        CHOOSABLE_LANGUAGES.some(
+          (language) =>
+            language.name === (option.value as LanguageName) &&
+            source === language.source,
+        ),
+      ),
+    }));
+  }
+
+  if (groupType === "background") {
+    return Object.values(SourceCategory).map((source) => ({
+      section: source,
+      options: availableOptions.filter((option) =>
+        BACKGROUNDS.some(
+          (background) =>
+            background.name === (option.value as BackgroundName) &&
+            source ===
+              mapSourceToSourceCategory(background.source, background.edition),
+        ),
+      ),
+    }));
+  }
+  return availableOptions;
+}
+
+export function getAvailableOptions(
+  optionGroup: OptionGroup,
+  character: Character,
+  currentValue = "",
+) {
+  if (optionGroup.type === "abilityScores") {
+    return getAvailableAbilityScores(character, optionGroup, currentValue);
+  }
+
+  if (optionGroup.isInfinite) {
+    return optionGroup.options;
+  }
+
+  if (optionGroup.type === "expertise") {
+    return getAvailableExpertise(character, optionGroup, currentValue);
+  }
+
+  if (optionGroup.type === "spell") {
+    return getAvailableSpells(character, optionGroup, currentValue);
+  }
+
+  if (optionGroup.type === "savingThrows" || optionGroup.type === "Resilient") {
+    return getAvailableSavingThrows(character, optionGroup, currentValue);
+  }
+
+  return mapToSectionedOptions(
+    optionGroup.type,
+    filterPossibleChoices(character, optionGroup, currentValue),
+  );
 }
