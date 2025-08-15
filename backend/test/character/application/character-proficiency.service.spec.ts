@@ -304,6 +304,7 @@ describe('CharacterProficiencyService', () => {
           savingThrows: [],
           tools: [],
           skills: { types: [], maxOptions: 0 },
+          languages: [],
         },
       });
 
@@ -320,6 +321,7 @@ describe('CharacterProficiencyService', () => {
           savingThrows: [Ability.DEXTERITY],
           tools: [],
           skills: { types: [], maxOptions: 0 },
+          languages: [],
         },
       });
 
@@ -340,6 +342,7 @@ describe('CharacterProficiencyService', () => {
           savingThrows: [],
           tools: [],
           skills: { types: [], maxOptions: 0 },
+          languages: [],
         },
       });
 
@@ -360,6 +363,7 @@ describe('CharacterProficiencyService', () => {
           savingThrows: [],
           tools: [],
           skills: { types: [], maxOptions: 0 },
+          languages: [],
         },
       });
 
@@ -386,6 +390,7 @@ describe('CharacterProficiencyService', () => {
             WeaponGroup.CLUB,
           ],
           skills: { types: [], maxOptions: 0 },
+          languages: [],
         },
       });
 

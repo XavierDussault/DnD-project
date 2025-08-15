@@ -19,6 +19,8 @@ describe('CharacterClassSelectionService', () => {
   const proficiencyService = {
     clearClassProficiencies: jest.fn(),
     addClassProficiencies: jest.fn(),
+    addClassLevelProficiencies: jest.fn(),
+    removeHigherLevelProficiencies: jest.fn(),
   };
   const spellService = { addSpell: jest.fn(), removeSpell: jest.fn() };
 

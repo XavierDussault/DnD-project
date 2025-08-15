@@ -141,6 +141,36 @@ export class CharacterProficiencyService {
     this.removeSectionChoices(character, 'classSelection');
   }
 
+  addClassLevelProficiencies(
+    character: Character,
+    referenceClass: CharacterClass,
+    newLevel: number,
+  ) {
+    referenceClass.proficienciesUpgrades.forEach((upgrade) => {
+      if (upgrade.level < newLevel) {
+        this.PROFICIENCY_KEYS.forEach((key) => {
+          if (Array.isArray(upgrade.upgrades[key])) {
+            upgrade.upgrades[key].forEach((prof) =>
+              this.addProficiency(character, key, prof),
+            );
+          }
+        });
+      }
+    });
+  }
+
+  removeHigherLevelProficiencies(
+    character: Character,
+    referenceClass: CharacterClass,
+    newLevel: number,
+  ) {
+    referenceClass.proficienciesUpgrades?.forEach((upgrade) => {
+      if (upgrade.level > newLevel) {
+        this.removeProficienciesFromSource(upgrade.upgrades, character);
+      }
+    });
+  }
+
   updateSpeciesProficiencies(
     character: Character,
     referenceSpecies: SpecieCore,
@@ -193,7 +223,7 @@ export class CharacterProficiencyService {
 
     Object.entries(subclass.proficienciesUpgrades).forEach(
       ([key, proficiencies]) => {
-        if (key !== 'skills') {
+        if (Array.isArray(proficiencies)) {
           proficiencies.forEach((proficiency) => {
             this.addProficiency(
               character,
@@ -363,8 +393,10 @@ export class CharacterProficiencyService {
 
     // TODO MULTICLASS
     const fromClasses = includeSection('classSelection')
-      ? referenceClasses.flatMap(
-          (characterClass) => characterClass.proficiencies[key] ?? [],
+      ? referenceClasses.flatMap((characterClass) =>
+          Array.isArray(characterClass.proficiencies[key])
+            ? characterClass.proficiencies[key]
+            : [],
         )
       : [];
 
@@ -392,7 +424,7 @@ export class CharacterProficiencyService {
   }
 
   private removeProficienciesFromSource(
-    source: ProficienciesOptions | ProficiencyTypes[],
+    source: Partial<ProficienciesOptions> | ProficiencyTypes[],
     character: Character,
     preservedFrom?: keyof Choices,
   ) {

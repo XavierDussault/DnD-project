@@ -75,6 +75,17 @@ export class CharacterClassSelectionService {
         referenceClass,
         newLevel,
       );
+      this.proficiencyService.removeHigherLevelProficiencies(
+        character,
+        referenceClass,
+        newLevel,
+      );
+    } else {
+      this.proficiencyService.addClassLevelProficiencies(
+        character,
+        referenceClass,
+        newLevel,
+      );
     }
 
     character.classes = character.classes.map((characterClass) =>
@@ -101,6 +112,11 @@ export class CharacterClassSelectionService {
     );
 
     this.proficiencyService.clearClassProficiencies(character, referenceClass);
+    this.proficiencyService.removeHigherLevelProficiencies(
+      character,
+      referenceClass,
+      0,
+    );
 
     this.choiceService.clearAllSectionChoices(character, 'classSelection');
 
