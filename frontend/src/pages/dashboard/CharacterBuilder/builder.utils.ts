@@ -129,7 +129,8 @@ function getAvailableExpertise(
   );
 
   const canSelectThievesTools =
-    thievesToolOption && !allSelectedValues.has(`tools:${THIEVES_TOOLS.name}`);
+    thievesToolOption &&
+    !allSelectedValues.has(`expertise:${THIEVES_TOOLS.name}`);
 
   return canSelectThievesTools
     ? [
