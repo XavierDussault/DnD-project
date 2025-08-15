@@ -156,10 +156,16 @@ function getAvailableSpells(
 
   return optionGroup.options.filter(
     (option) =>
-      isSelectedOrCurrent(character, option, optionGroup.type, currentValue) &&
-      !spells.some((characterSpell) =>
-        equalsSpell(characterSpell, { name: option.value }),
-      ),
+      isNotSelectedOrIsCurrent(
+        character,
+        option,
+        optionGroup.type,
+        currentValue,
+      ) ||
+      (keepCurrent(option, currentValue) &&
+        !spells.some((characterSpell) =>
+          equalsSpell(characterSpell, { name: option.value }),
+        )),
   );
 }
 
@@ -183,11 +189,11 @@ function filterPossibleChoices(
   currentValue: string,
 ) {
   return optionGroup.options.filter((option) =>
-    isSelectedOrCurrent(character, option, optionGroup.type, currentValue),
+    isNotSelectedOrIsCurrent(character, option, optionGroup.type, currentValue),
   );
 }
 
-const isSelectedOrCurrent = (
+const isNotSelectedOrIsCurrent = (
   character: Character,
   option: Option,
   groupType: string,

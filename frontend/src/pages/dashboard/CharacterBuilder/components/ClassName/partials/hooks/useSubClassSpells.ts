@@ -6,6 +6,7 @@ import { ClassName } from "~dtos/enums/class-name";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
 import {
+  equalsSpell,
   filterHigherLevels,
   filterSpellClass,
   findMaxSpellLevel,
@@ -29,7 +30,13 @@ export const useSubClassSpells = (
     character?.choices.classSelection
       .filter((choice) => choice.id.includes("spell."))
       .map((choice) => findReferenceSpell(choice.value as SpellName))
-      .filter((spell) => spell !== undefined) ?? [];
+      .filter((spell) => spell !== undefined)
+      .filter(
+        (spell) =>
+          !character.spells.some((characterSpell) =>
+            equalsSpell(spell, characterSpell),
+          ),
+      ) ?? [];
 
   const learnedSpells = spellsUpgrades
     .filter(

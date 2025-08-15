@@ -146,7 +146,7 @@ export class CharacterProficiencyService {
     referenceClass: CharacterClass,
     newLevel: number,
   ) {
-    referenceClass.proficienciesUpgrades.forEach((upgrade) => {
+    referenceClass.proficienciesUpgrades?.forEach((upgrade) => {
       if (upgrade.level < newLevel) {
         this.PROFICIENCY_KEYS.forEach((key) => {
           if (Array.isArray(upgrade.upgrades[key])) {
