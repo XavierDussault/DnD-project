@@ -7,7 +7,7 @@ import { DRACONIC_ANCESTRIES } from '~dtos/enums/draconic-ancestry/draconicAnces
 @Injectable()
 export class GeneralChoiceHandler implements ChoiceHandler {
   supports(request: UpdateChoiceRequest): boolean {
-    return request.id.includes('dragonColor');
+    return request.id.includes('dragonColor') && request.section === 'species';
   }
 
   handle(

@@ -21,8 +21,9 @@ export class SpellChoiceHandler implements ChoiceHandler {
 
     return (
       request.id.includes('spell.') &&
-      !request.id.includes(SubClassFeatureName.BONUS_CANTRIP) &&
-      !request.id.includes(SubClassFeatureName.ADDITIONAL_MAGICAL_SECRETS) &&
+      !Object.values(SubClassFeatureName).some((featureName) =>
+        request.id.includes(featureName),
+      ) &&
       !lastTwo.some((n) => n > 0)
     );
   }
