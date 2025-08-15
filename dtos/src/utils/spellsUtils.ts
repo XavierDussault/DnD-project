@@ -1,28 +1,33 @@
-import { CharacterClass } from "~dtos/constants/classes/character-class";
+import { Class } from "~dtos/constants/classes/character-class";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import Spell, { ALL_SPELLS } from "~dtos/constants/spells/spell";
 import { ClassName } from "~dtos/enums/class-name";
 
 export function findMaxSpellLevel(
-  characterClass: CharacterClass,
+  characterClass: Class,
   currentLevel: number,
+  isSubclassCaster = false,
 ) {
-  if (characterClass.type !== ClassName.WARLOCK) {
-    const spellSlotTable = characterClass.table?.spellsSlotsColumns;
-    if (spellSlotTable) {
-      const unavailableSpellSlot = spellSlotTable?.findIndex(
-        (slots) => slots.values[currentLevel - 1] === 0,
-      );
-      return unavailableSpellSlot && unavailableSpellSlot !== -1
-        ? unavailableSpellSlot
-        : spellSlotTable.length;
-    }
-    return 0;
+  if ("type" in characterClass && characterClass.type === ClassName.WARLOCK) {
+    return (
+      (characterClass.table?.columns?.find(
+        (column) => column.key === "slotLevel",
+      )?.values[currentLevel - 1] as number) ?? 0
+    );
   }
-  return (
-    (characterClass.table?.columns?.find((column) => column.key === "slotLevel")
-      ?.values[currentLevel - 1] as number) ?? 0
-  );
+
+  const spellSlotTable = characterClass.table?.spellsSlotsColumns;
+
+  if (spellSlotTable) {
+    const unavailableSpellSlot = spellSlotTable?.findIndex(
+      (slots) => slots.values[currentLevel - (isSubclassCaster ? 3 : 1)] === 0,
+    );
+
+    return unavailableSpellSlot !== -1
+      ? unavailableSpellSlot
+      : spellSlotTable.length;
+  }
+  return 0;
 }
 
 export const filterHigherLevels = (spell: Spell, maxLevel: number): boolean =>
