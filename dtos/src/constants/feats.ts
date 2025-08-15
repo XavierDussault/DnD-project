@@ -34,6 +34,19 @@ export interface Feat extends DescriptionText {
   }[];
 }
 
+const meetAbilityScoreMinimum = (character: Character, ability: Ability) =>
+  character.abilityScores[ability] >= 13;
+
+const meetRitualCasterMinimum = (character: Character) =>
+  meetAbilityScoreMinimum(character, Ability.INTELLIGENCE) ||
+  meetAbilityScoreMinimum(character, Ability.WISDOM);
+
+const canCastSpellPrerequiite = {
+  en: "The ability to cast at least one spell",
+  fr: "La capacité à lancer au moins un sort",
+  condition: (character: Character) => character.spells.length > 0,
+};
+
 const ACTOR: Feat = {
   name: FeatName.ACTOR,
   source: Source.PLAYER_HANDBOOK,
@@ -215,7 +228,8 @@ const DEFENSIVE_DUELIST: Feat = {
   prerequesite: {
     en: "Dexterity 13 or higher",
     fr: "13 ou plus en Dextérité",
-    condition: (character) => character.abilityScores.Dexterity >= 13,
+    condition: (character) =>
+      meetAbilityScoreMinimum(character, Ability.DEXTERITY),
   },
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
@@ -364,11 +378,7 @@ const ELEMENTAL_ADEPT: Feat = {
       upgrades: { times: 1 },
     },
   ],
-  prerequesite: {
-    en: "The ability to cast at least one spell",
-    fr: "La capacité à lancer au moins un sort",
-    condition: (character) => character.spells.length > 0,
-  },
+  prerequesite: canCastSpellPrerequiite,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   descriptionEn: {
@@ -404,7 +414,8 @@ const GRAPPLER: Feat = {
   prerequesite: {
     en: "Strength 13 or higher",
     fr: "13 ou plus en Force",
-    condition: (character) => character.abilityScores.Strength >= 13,
+    condition: (character) =>
+      meetAbilityScoreMinimum(character, Ability.STRENGTH),
   },
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
@@ -594,7 +605,8 @@ const INSPIRING_LEADER: Feat = {
   prerequesite: {
     en: "Charisma 13 or higher",
     fr: "13 ou plus en Charisme",
-    condition: (character) => character.abilityScores.Charisma >= 13,
+    condition: (character) =>
+      meetAbilityScoreMinimum(character, Ability.CHARISMA),
   },
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
@@ -1575,9 +1587,7 @@ const RITUAL_CASTER_BARD: Feat = {
   prerequesite: {
     en: "Intelligence or Wisdom of 13 or higher",
     fr: "13 ou plus en Intelligence ou Sagesse",
-    condition: (character) =>
-      character.abilityScores.Intelligence >= 13 ||
-      character.abilityScores.Wisdom >= 13,
+    condition: meetRitualCasterMinimum,
   },
   options: [
     {
@@ -1629,9 +1639,7 @@ const RITUAL_CASTER_CLERIC: Feat = {
   prerequesite: {
     en: "Intelligence or Wisdom of 13 or higher",
     fr: "13 ou plus en Intelligence ou Sagesse",
-    condition: (character) =>
-      character.abilityScores.Intelligence >= 13 ||
-      character.abilityScores.Wisdom >= 13,
+    condition: meetRitualCasterMinimum,
   },
   options: [
     {
@@ -1683,9 +1691,7 @@ const RITUAL_CASTER_DRUID: Feat = {
   prerequesite: {
     en: "Intelligence or Wisdom of 13 or higher",
     fr: "13 ou plus en Intelligence ou Sagesse",
-    condition: (character) =>
-      character.abilityScores.Intelligence >= 13 ||
-      character.abilityScores.Wisdom >= 13,
+    condition: meetRitualCasterMinimum,
   },
   options: [
     {
@@ -1737,9 +1743,7 @@ const RITUAL_CASTER_SORCERER: Feat = {
   prerequesite: {
     en: "Intelligence or Wisdom of 13 or higher",
     fr: "13 ou plus en Intelligence ou Sagesse",
-    condition: (character) =>
-      character.abilityScores.Intelligence >= 13 ||
-      character.abilityScores.Wisdom >= 13,
+    condition: meetRitualCasterMinimum,
   },
   options: [
     {
@@ -1791,9 +1795,7 @@ const RITUAL_CASTER_WARLOCK: Feat = {
   prerequesite: {
     en: "Intelligence or Wisdom of 13 or higher",
     fr: "13 ou plus en Intelligence ou Sagesse",
-    condition: (character) =>
-      character.abilityScores.Intelligence >= 13 ||
-      character.abilityScores.Wisdom >= 13,
+    condition: meetRitualCasterMinimum,
   },
   options: [
     {
@@ -1845,9 +1847,7 @@ const RITUAL_CASTER_WIZARD: Feat = {
   prerequesite: {
     en: "Intelligence or Wisdom of 13 or higher",
     fr: "13 ou plus en Intelligence ou Sagesse",
-    condition: (character) =>
-      character.abilityScores.Intelligence >= 13 ||
-      character.abilityScores.Wisdom >= 13,
+    condition: meetRitualCasterMinimum,
   },
   options: [
     {
@@ -2069,7 +2069,8 @@ const SKULKER: Feat = {
   prerequesite: {
     en: "Dexterity 13 or higher",
     fr: "13 ou plus en Dextérité",
-    condition: (character) => character.abilityScores.Dexterity >= 13,
+    condition: (character) =>
+      meetAbilityScoreMinimum(character, Ability.DEXTERITY),
   },
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
@@ -2105,11 +2106,7 @@ const SKULKER: Feat = {
 
 const SPELL_SNIPER_BARD: Feat = {
   name: FeatName.SPELL_SNIPER_BARD,
-  prerequesite: {
-    en: "The ability to cast at least one spell",
-    fr: "La capacité à lancer au moins un sort",
-    condition: (character) => character.spells.length > 0,
-  },
+  prerequesite: canCastSpellPrerequiite,
   options: [
     {
       isInfinite: false,
@@ -2163,11 +2160,7 @@ const SPELL_SNIPER_BARD: Feat = {
 
 const SPELL_SNIPER_CLERIC: Feat = {
   name: FeatName.SPELL_SNIPER_CLERIC,
-  prerequesite: {
-    en: "The ability to cast at least one spell",
-    fr: "La capacité à lancer au moins un sort",
-    condition: (character) => character.spells.length > 0,
-  },
+  prerequesite: canCastSpellPrerequiite,
   options: [
     {
       isInfinite: false,
@@ -2221,11 +2214,7 @@ const SPELL_SNIPER_CLERIC: Feat = {
 
 const SPELL_SNIPER_DRUID: Feat = {
   name: FeatName.SPELL_SNIPER_DRUID,
-  prerequesite: {
-    en: "The ability to cast at least one spell",
-    fr: "La capacité à lancer au moins un sort",
-    condition: (character) => character.spells.length > 0,
-  },
+  prerequesite: canCastSpellPrerequiite,
   options: [
     {
       isInfinite: false,
@@ -2279,11 +2268,7 @@ const SPELL_SNIPER_DRUID: Feat = {
 
 const SPELL_SNIPER_SORCERER: Feat = {
   name: FeatName.SPELL_SNIPER_SORCERER,
-  prerequesite: {
-    en: "The ability to cast at least one spell",
-    fr: "La capacité à lancer au moins un sort",
-    condition: (character) => character.spells.length > 0,
-  },
+  prerequesite: canCastSpellPrerequiite,
   options: [
     {
       isInfinite: false,
@@ -2337,11 +2322,7 @@ const SPELL_SNIPER_SORCERER: Feat = {
 
 const SPELL_SNIPER_WARLOCK: Feat = {
   name: FeatName.SPELL_SNIPER_WARLOCK,
-  prerequesite: {
-    en: "The ability to cast at least one spell",
-    fr: "La capacité à lancer au moins un sort",
-    condition: (character) => character.spells.length > 0,
-  },
+  prerequesite: canCastSpellPrerequiite,
   options: [
     {
       isInfinite: false,
@@ -2395,11 +2376,7 @@ const SPELL_SNIPER_WARLOCK: Feat = {
 
 const SPELL_SNIPER_WIZARD: Feat = {
   name: FeatName.SPELL_SNIPER_WIZARD,
-  prerequesite: {
-    en: "The ability to cast at least one spell",
-    fr: "La capacité à lancer au moins un sort",
-    condition: (character) => character.spells.length > 0,
-  },
+  prerequesite: canCastSpellPrerequiite,
   options: [
     {
       isInfinite: false,
@@ -2526,11 +2503,7 @@ const TOUGH: Feat = {
 
 const WAR_CASTER: Feat = {
   name: FeatName.WAR_CASTER,
-  prerequesite: {
-    en: "The ability to cast at least one spell",
-    fr: "La capacité à lancer au moins un sort",
-    condition: (character) => character.spells.length > 0,
-  },
+  prerequesite: canCastSpellPrerequiite,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   descriptionEn: {
