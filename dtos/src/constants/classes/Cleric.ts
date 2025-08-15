@@ -30,6 +30,7 @@ export const CLERIC_2014: CharacterClass = {
       types: [HISTORY, INSIGHT, MEDICINE, PERSUASION, RELIGION],
       maxOptions: 2,
     },
+    languages: [],
   },
   multiclassRequirements: Ability.WISDOM,
   source: Source.PLAYER_HANDBOOK,

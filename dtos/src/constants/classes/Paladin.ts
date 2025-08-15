@@ -42,6 +42,7 @@ export const PALADIN_2014: CharacterClass = {
       types: [ATHLETICS, INSIGHT, INTIMIDATION, MEDICINE, PERSUASION, RELIGION],
       maxOptions: 2,
     },
+    languages: [],
   },
   multiclassRequirements: [Ability.STRENGTH, Ability.CHARISMA],
   source: Source.PLAYER_HANDBOOK,

@@ -45,6 +45,7 @@ export const SORCERER_2014: CharacterClass = {
       types: [ARCANA, DECEPTION, INSIGHT, INTIMIDATION, PERSUASION, RELIGION],
       maxOptions: 2,
     },
+    languages: [],
   },
   multiclassRequirements: Ability.STRENGTH,
   source: Source.PLAYER_HANDBOOK,

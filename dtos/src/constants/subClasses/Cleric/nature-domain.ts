@@ -6,6 +6,12 @@ import { SubClassName } from "~dtos/enums/subclass-name";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 import { getDivineStrikeFeature } from "./clericHelper";
 import { ANIMAL_HANDLING, NATURE, SURVIVAL } from "~dtos/constants/skills";
+import { ALL_SPELLS } from "~dtos/constants/spells/spell";
+import {
+  filterPreciseLevelsSpells,
+  filterSpellClass,
+} from "~dtos/utils/spellsUtils";
+import { ClassName } from "~dtos/enums/class-name";
 
 export const NATURE_DOMAIN: SubClass = {
   name: SubClassName.NATURE_DOMAIN,
@@ -46,12 +52,28 @@ export const NATURE_DOMAIN: SubClass = {
         {
           isInfinite: false,
           section: "classSelection",
+          type: "spell",
+          options: ALL_SPELLS.filter(
+            (spell) =>
+              filterPreciseLevelsSpells(spell, [0]) &&
+              filterSpellClass(spell, ClassName.DRUID),
+          ).map((spell) => ({
+            text: spell.name,
+            value: spell.name,
+            descriptionEn: spell.descriptionEn,
+            descriptionFr: spell.descriptionFr,
+          })),
+          upgrades: { level: 0, times: 1 },
+        },
+        {
+          isInfinite: false,
+          section: "classSelection",
           type: "skills",
           options: [ANIMAL_HANDLING, NATURE, SURVIVAL].map((skill) => ({
             text: skill.name,
             value: skill.name,
           })),
-          upgrades: { level: 0, times: 2 },
+          upgrades: { level: 0, times: 1 },
         },
       ],
       descriptionEn: {

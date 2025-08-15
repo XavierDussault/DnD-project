@@ -23,7 +23,7 @@ export const WAY_OF_SHADOW: SubClass = {
         paragraphs: [
           {
             content: [
-              "Starting when you choose this tradition at 3rd level, you can use your ki to duplicate the effects of certain spells. As an action, you can spend 2 ki points to cast darkness, darkvision, pass without trace, or silence, without providing material components. Additionally, you gain the minor illusion cantrip if you don't already know it.",
+              "Starting when you choose this tradition at 3rd level, you can use your ki to duplicate the effects of certain spells. As an action, you can spend 2 ki points to cast Darkness, Darkvision, Pass without trace, or Silence, without providing material components. Additionally, you gain the minor illusion cantrip if you don't already know it.",
             ],
           },
         ],
@@ -32,7 +32,7 @@ export const WAY_OF_SHADOW: SubClass = {
         paragraphs: [
           {
             content: [
-              "Dès que vous choisissez cette tradition au niveau 3, vous pouvez utiliser votre ki pour dupliquer les effets de certains sorts. Comme action, vous pouvez dépenser 2 points de ki pour lancer Ténèbres , Vision dans le noir , Passage sans trace ou Silence , sans fournir de composants matériels. De plus, vous obtenez le tourde magie Illusion mineure si vous ne le connaissez pas déjà.",
+              "Dès que vous choisissez cette tradition au niveau 3, vous pouvez utiliser votre ki pour dupliquer les effets de certains sorts. Comme action, vous pouvez dépenser 2 points de ki pour lancer Ténèbres, Vision dans le noir, Passage sans trace ou Silence, sans fournir de composants matériels. De plus, vous obtenez le tourde magie Illusion mineure si vous ne le connaissez pas déjà.",
             ],
           },
         ],

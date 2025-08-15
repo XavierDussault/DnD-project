@@ -53,6 +53,7 @@ export const FIGHTER_2014: CharacterClass = {
       ],
       maxOptions: 2,
     },
+    languages: [],
   },
   multiclassRequirements: { or: [Ability.STRENGTH, Ability.DEXTERITY] },
   source: Source.PLAYER_HANDBOOK,

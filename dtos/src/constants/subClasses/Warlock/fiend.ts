@@ -58,7 +58,7 @@ export const THE_FIEND: SubClass = {
           {
             content: [
               "Starting at 6th level, you can call on your patron to alter fate in your favor. When you make an ability check or a saving throw, you can use this feature to add a d10 to your roll. You can do so after seeing the initial roll but before any of the roll's effects occur.",
-              "Une fois que vous avez utilisé cette fonctionnalité, vous ne pouvez plus l'utiliser tant que vous n'avez pas terminé un court ou long repos.",
+              "Once you use this feature, you can't use it again until you finish a short or long rest.",
             ],
           },
         ],

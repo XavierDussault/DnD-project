@@ -23,6 +23,7 @@ import {
   createUnorderedListDescription,
 } from "~dtos/utils/descriptionsUtils";
 import { DRUID_SUBCLASSES } from "../subClasses/Druid/druid-subclasses";
+import { DRUIDIC } from "~dtos/enums/languages/languages";
 
 export const DRUID_2014: CharacterClass = {
   type: ClassName.DRUID,
@@ -63,6 +64,7 @@ export const DRUID_2014: CharacterClass = {
       ],
       maxOptions: 2,
     },
+    languages: [DRUIDIC],
   },
   multiclassRequirements: Ability.WISDOM,
   source: Source.PLAYER_HANDBOOK,

@@ -25,13 +25,33 @@ import DescriptionText, { ShortDescription } from "~dtos/utils/DescriptionText";
 import { SubClassName } from "~dtos/enums/subclass-name";
 import { SpellName } from "../spells/basic-rules-2014/spell-name";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
+import { Language } from "~dtos/enums/languages/languages";
 
 export const MULTICLASS_ABILITY_MINIMUM = 13;
 
-interface Class {
+export interface Class {
   source: Source;
   edition: 2014 | 2024;
   features: ClassFeature[];
+  table?: ClassTable;
+}
+
+export interface CharacterClass extends Class {
+  type: ClassName;
+  descriptionEn: string;
+  descriptionFr: string;
+  imageUrl: string;
+  hitDie: 6 | 8 | 10 | 12;
+  primaryAbility: Ability | Ability[] | { or: Ability[] };
+  proficiencies: ProficienciesOptions;
+  proficienciesUpgrades?: {
+    level: number;
+    upgrades: Partial<ProficienciesOptions>;
+  }[];
+  spellCastingMethod?: SpellCastingMethod;
+  // TODO startingEquipement:???
+  subclasses: SubClass[];
+  multiclassRequirements: Ability | Ability[] | { or: Ability[] };
 }
 
 export interface SubClass extends Class, DescriptionText {
@@ -41,8 +61,7 @@ export interface SubClass extends Class, DescriptionText {
     action: "expend" | "learn" | "prepare";
     spells: SpellName[];
   }[];
-  proficienciesUpgrades?: ProficienciesOptions;
-  table?: ClassTable;
+  proficienciesUpgrades?: Partial<ProficienciesOptions>;
 }
 
 export interface OptionGroup {
@@ -68,6 +87,7 @@ export interface DescribedOption extends Option, DescriptionText {}
 export interface ClassFeature extends DescriptionText {
   name: ClassFeatureName | SubClassFeatureName;
   levels: number[];
+  darkvision?: number;
   options?: OptionGroup[];
 }
 
@@ -100,22 +120,9 @@ export interface ProficienciesOptions {
   savingThrows: Ability[];
   armor: ArmorType[];
   weapons: (WeaponCategory | WeaponGroup)[];
+  languages: Language[];
   tools: Tool[] | { types: Tool[]; maxOptions: number };
   skills: { types: Skill[]; maxOptions: number };
-}
-export interface CharacterClass extends Class {
-  type: ClassName;
-  descriptionEn: string;
-  descriptionFr: string;
-  imageUrl: string;
-  hitDie: 6 | 8 | 10 | 12;
-  primaryAbility: Ability | Ability[] | { or: Ability[] };
-  proficiencies: ProficienciesOptions;
-  spellCastingMethod?: SpellCastingMethod;
-  // TODO startingEquipement:???
-  subclasses: SubClass[];
-  multiclassRequirements: Ability | Ability[] | { or: Ability[] };
-  table?: ClassTable;
 }
 
 export const CLASSES = [

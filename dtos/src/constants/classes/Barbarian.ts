@@ -41,6 +41,7 @@ export const BARBARIAN_2014: CharacterClass = {
       ],
       maxOptions: 2,
     },
+    languages: [],
   },
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
@@ -239,6 +240,7 @@ export const BARBARIAN_2014: CharacterClass = {
         ],
       },
     },
+    // TODO check equipement to add movement bonus
     {
       name: ClassFeatureName.FAST_MOVEMENT,
       levels: [5],

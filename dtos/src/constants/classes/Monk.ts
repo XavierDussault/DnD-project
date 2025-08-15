@@ -47,7 +47,14 @@ export const MONK_2014: CharacterClass = {
       types: [ACROBATICS, ATHLETICS, HISTORY, INSIGHT, RELIGION, STEALTH],
       maxOptions: 2,
     },
+    languages: [],
   },
+  proficienciesUpgrades: [
+    {
+      level: 14,
+      upgrades: { savingThrows: Object.values(Ability) },
+    },
+  ],
   multiclassRequirements: [Ability.DEXTERITY, Ability.WISDOM],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
@@ -242,7 +249,7 @@ export const MONK_2014: CharacterClass = {
     },
     {
       name: ClassFeatureName.UNARMORED_MOVEMENT,
-      levels: [2, 9],
+      levels: [2],
       descriptionEn: {
         paragraphs: [
           {

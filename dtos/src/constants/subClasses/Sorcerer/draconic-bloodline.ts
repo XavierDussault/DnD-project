@@ -1,4 +1,6 @@
 import { SubClass } from "~dtos/constants/classes/character-class";
+import { DRACONIC_ANCESTRIES } from "~dtos/enums/draconic-ancestry/draconicAncestry";
+import { DRACONIC } from "~dtos/enums/languages/languages";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
@@ -8,10 +10,23 @@ export const DRACONIC_BLOODLINE: SubClass = {
   name: SubClassName.DRACONIC_BLOODLINE,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  proficienciesUpgrades: { languages: [DRACONIC] },
   features: [
     {
       name: SubClassFeatureName.DRAGON_ANCESTOR,
       levels: [1],
+      options: [
+        {
+          isInfinite: false,
+          section: "classSelection",
+          type: "dragonColor",
+          options: DRACONIC_ANCESTRIES.map((ancestry) => ({
+            text: ancestry.color,
+            value: ancestry.color,
+          })),
+          upgrades: { times: 1 },
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {

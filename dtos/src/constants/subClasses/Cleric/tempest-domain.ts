@@ -41,9 +41,6 @@ export const TEMPEST_DOMAIN: SubClass = {
   ],
   proficienciesUpgrades: {
     armor: [ArmorType.HEAVY],
-    savingThrows: [],
-    skills: { types: [], maxOptions: 0 },
-    tools: [],
     weapons: [WeaponCategory.MARTIAL],
   },
   features: [

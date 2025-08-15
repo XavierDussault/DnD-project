@@ -124,28 +124,6 @@ export const THE_ARCHFEY: SubClass = {
         ],
       },
     },
-    {
-      name: SubClassFeatureName.DRACONIC_PRESENCE,
-      levels: [18],
-      descriptionEn: {
-        paragraphs: [
-          {
-            content: [
-              "Beginning at 18th level, you can channel the dread presence of your dragon ancestor, causing those around you to become awestruck or frightened. As an action, you can spend 5 sorcery points to draw on this power and exude an aura of awe or fear (your choice) to a distance of 60 feet. For 1 minute or until you lose your concentration (as if you were casting a concentration spell), each hostile creature that starts its turn in this aura must succeed on a Wisdom saving throw or be charmed (if you chose awe) or frightened (if you chose fear) until the aura ends. A creature that succeeds on this saving throw is immune to your aura for 24 hours.",
-            ],
-          },
-        ],
-      },
-      descriptionFr: {
-        paragraphs: [
-          {
-            content: [
-              "À partir du niveau 18, vous pouvez canaliser la présence terrifiante de votre ancêtre dragon, provoquant la stupeur ou la peur autour de vous. Par une action, vous pouvez dépenser 5 points de sorcellerie pour utiliser ce pouvoir et dégager une aura de crainte ou de peur (au choix) à une distance de 60 pieds. Pendant 1 minute ou jusqu'à ce que vous perdiez votre concentration (comme si vous lanciez un sort de concentration), chaque créature hostile qui commence son tour dans cette aura doit réussir un jet de sauvegarde de Sagesse ou être charmée (si vous avez choisi la crainte) ou effrayée (si vous avez choisi la peur) jusqu'à ce que l'aura disparaisse. Une créature qui réussit ce jet de sauvegarde est immunisée contre votre aura pendant 24 heures.",
-            ],
-          },
-        ],
-      },
-    },
   ],
   descriptionEn: {
     paragraphs: [

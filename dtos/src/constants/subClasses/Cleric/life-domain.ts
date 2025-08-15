@@ -38,13 +38,7 @@ export const LIFE_DOMAIN: SubClass = {
       spells: [SpellName.MASS_CURE_WOUNDS, SpellName.RAISE_DEAD],
     },
   ],
-  proficienciesUpgrades: {
-    armor: [ArmorType.HEAVY],
-    savingThrows: [],
-    skills: { types: [], maxOptions: 0 },
-    tools: [],
-    weapons: [],
-  },
+  proficienciesUpgrades: { armor: [ArmorType.HEAVY] },
   features: [
     {
       name: SubClassFeatureName.BONUS_PROFICIENCIES,

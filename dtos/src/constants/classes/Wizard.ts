@@ -41,6 +41,7 @@ export const WIZARD_2014: CharacterClass = {
       types: [ARCANA, HISTORY, INSIGHT, INVESTIGATION, MEDICINE, RELIGION],
       maxOptions: 2,
     },
+    languages: [],
   },
   multiclassRequirements: Ability.INTELLIGENCE,
   source: Source.PLAYER_HANDBOOK,

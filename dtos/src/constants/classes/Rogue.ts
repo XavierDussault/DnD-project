@@ -27,6 +27,7 @@ import {
   getExpertiseChoices,
 } from "../utils/classes-utils";
 import { ROGUE_SUBCLASSES } from "../subClasses/Rogue/rogue-subclasses";
+import { THIEVES_CANT } from "~dtos/enums/languages/languages";
 
 export const ROGUE_2014: CharacterClass = {
   type: ClassName.ROGUE,
@@ -65,7 +66,14 @@ export const ROGUE_2014: CharacterClass = {
       ],
       maxOptions: 4,
     },
+    languages: [THIEVES_CANT],
   },
+  proficienciesUpgrades: [
+    {
+      level: 15,
+      upgrades: { savingThrows: [Ability.WISDOM] },
+    },
+  ],
   multiclassRequirements: Ability.DEXTERITY,
   source: Source.PLAYER_HANDBOOK,
   subclasses: ROGUE_SUBCLASSES,

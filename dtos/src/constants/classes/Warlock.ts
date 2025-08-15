@@ -50,6 +50,7 @@ export const WARLOCK_2014: CharacterClass = {
       ],
       maxOptions: 2,
     },
+    languages: [],
   },
   multiclassRequirements: Ability.CHARISMA,
   source: Source.PLAYER_HANDBOOK,

@@ -54,6 +54,7 @@ export const RANGER_2014: CharacterClass = {
       ],
       maxOptions: 3,
     },
+    languages: [],
   },
   multiclassRequirements: [Ability.DEXTERITY, Ability.WISDOM],
   source: Source.PLAYER_HANDBOOK,

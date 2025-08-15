@@ -48,6 +48,7 @@ export const BARD_2014: CharacterClass = {
       types: SKILLS,
       maxOptions: 3,
     },
+    languages: [],
   },
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
@@ -62,9 +63,7 @@ export const BARD_2014: CharacterClass = {
           fr: "Tours de magie",
           en: "Cantrips Known",
         },
-        values: [
-          2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
-        ],
+        values: [2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
       },
       {
         key: "spells",
