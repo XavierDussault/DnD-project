@@ -23,6 +23,7 @@ import {
   WeaponGroup,
 } from "~dtos/enums/weapons/weapon-classification";
 import { translateOptionText } from "../../../builder.utils";
+import { ToolCategory } from "~dtos/enums/tools/tool-category";
 
 export function getCurrentLevel(currentXp: number) {
   return XP_TABLE.reduce(
@@ -69,7 +70,7 @@ function mapClassFeatures(
               value: option.value,
               text: translateOptionText(choice.type, option.text, "className"),
             })),
-            updgrades: {
+            upgrades: {
               level:
                 choice.upgrades.level !== 0 ? choice.upgrades.level : level,
               times: choice.upgrades.times,
@@ -148,11 +149,22 @@ export function buildHpFeature(
   };
 }
 
-function allSameCategory(tools: Tool[]): boolean {
-  return (
-    tools.length === 0 ||
-    tools.every((tool) => tool.category === tools[0]?.category)
-  );
+function allSameOrFullCategories(tools: Tool[]) {
+  const toolsByCategory = tools.reduce<Record<string, Tool[]>>((acc, tool) => {
+    (acc[tool.category] ??= []).push(tool);
+    return acc;
+  }, {});
+
+  const completeCategories: ToolCategory[] = [];
+
+  for (const [category, selectedTools] of Object.entries(toolsByCategory)) {
+    const allToolsInCategory = ALL_TOOLS.filter((t) => t.category === category);
+    if (selectedTools.length === allToolsInCategory.length) {
+      completeCategories.push(category as ToolCategory);
+    }
+  }
+
+  return completeCategories;
 }
 
 function formatItem<T extends ArmorText | WeaponsText>(
@@ -213,13 +225,13 @@ function formatTools(
   }
 
   const toolsOptions = tools.types;
-  if (allSameCategory(toolsOptions)) {
+  const completeCategories = allSameOrFullCategories(toolsOptions);
+  if (completeCategories.length) {
     const firstOption = toolsOptions[0];
     if (firstOption) {
-      const categoryText = text[firstOption.category];
-      return `${tools.maxOptions} ${categoryText} ${
-        lang === "en" ? "of your choice" : "de votre choix"
-      }`;
+      return `${tools.maxOptions} ${completeCategories
+        .map((cat) => text[cat])
+        .join(", ")} ${lang === "en" ? "of your choice" : "de votre choix"}`;
     }
   }
 

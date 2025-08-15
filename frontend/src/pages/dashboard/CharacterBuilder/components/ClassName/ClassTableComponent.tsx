@@ -20,6 +20,8 @@ export default function ClassTableComponent({ classTable, lang }: Props) {
     (_, i) => 20 - numberOfRows + i + 1,
   );
 
+  const indexShift = 20 - numberOfRows + 1;
+
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -93,7 +95,7 @@ export default function ClassTableComponent({ classTable, lang }: Props) {
                   {levelRow}
                 </Table.Td>
                 {classTable.columns?.map((col) => {
-                  const value = col.values[levelRow - 1];
+                  const value = col.values[levelRow - indexShift];
                   return (
                     <Table.Td
                       colSpan={1}
@@ -106,7 +108,7 @@ export default function ClassTableComponent({ classTable, lang }: Props) {
                 })}
                 {classTable.spellsSlotsColumns?.map((spellCol, index) => {
                   const id = `spell-data-lv${levelRow}-slot${index}`;
-                  const value = spellCol.values[levelRow - 1];
+                  const value = spellCol.values[levelRow - indexShift];
 
                   return (
                     <Table.Td

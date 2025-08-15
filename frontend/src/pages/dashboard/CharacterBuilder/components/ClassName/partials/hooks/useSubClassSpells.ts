@@ -1,8 +1,16 @@
 import { SubClass } from "~dtos/constants/classes/character-class";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
+import Spell, { ALL_SPELLS } from "~dtos/constants/spells/spell";
 import { Character, ClassLevel } from "~dtos/dto/character-dto";
+import { ClassName } from "~dtos/enums/class-name";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
-import { findReferenceSpell } from "~dtos/utils/spellsUtils";
+import { SubClassName } from "~dtos/enums/subclass-name";
+import {
+  filterHigherLevels,
+  filterSpellClass,
+  findMaxSpellLevel,
+  findReferenceSpell,
+} from "~dtos/utils/spellsUtils";
 
 export const useSubClassSpells = (
   classLevel: ClassLevel,
@@ -43,10 +51,28 @@ export const useSubClassSpells = (
     )
     .filter((spell) => spell !== undefined);
 
+  let subClassSpells: Spell[] = [];
+
+  if (
+    subClass?.name === SubClassName.ELDRITCH_KNIGHT ||
+    subClass?.name === SubClassName.ARCANE_TRICKSTER
+  ) {
+    const maxSpellLevel = subClass
+      ? findMaxSpellLevel(subClass, classLevel.level, true)
+      : -1;
+
+    subClassSpells = ALL_SPELLS.filter(
+      (spell) =>
+        filterHigherLevels(spell, maxSpellLevel) &&
+        filterSpellClass(spell, ClassName.WIZARD),
+    );
+  }
+
   return {
     learnedSpells,
     expendableSpells,
     additionalCantrips,
     additionalSpells,
+    subClassSpells,
   };
 };

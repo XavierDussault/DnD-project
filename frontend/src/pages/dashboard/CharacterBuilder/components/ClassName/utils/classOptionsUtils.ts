@@ -21,6 +21,7 @@ import {
 import { findReferenceClass } from "~dtos/utils/classNameUtils";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { ELEMENT_DISCIPLINES } from "~dtos/enums/four-elements-disciplines/four-elements-disciplines";
+import { FourElementsDisciplineName } from "~dtos/enums/four-elements-disciplines/four-elements-disciplines-name";
 
 function filterInvocations(
   invocation: EldritchInvocation,
@@ -223,7 +224,9 @@ function recalculateElementDisciplineOptions(character: Character) {
       type: "elementDiscipline",
       options: ELEMENT_DISCIPLINES.filter(
         (discipline) =>
-          discipline.level === undefined || discipline.level <= monkClass.level,
+          (discipline.level === undefined ||
+            discipline.level <= monkClass.level) &&
+          discipline.name !== FourElementsDisciplineName.ELEMENTAL_ATTUNEMENT,
       ).map((discipline) => ({
         text: translateOptionText(
           "elementDiscipline",
@@ -237,7 +240,7 @@ function recalculateElementDisciplineOptions(character: Character) {
       upgrades: { level, times },
     });
     return [
-      baseChoices(3, 2),
+      baseChoices(3, 1),
       ...[6, 11, 17]
         .filter((level) => level <= monkClass.level)
         .map((level) => baseChoices(level, 1)),

@@ -44,12 +44,21 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
     expendableSpells,
     additionalCantrips,
     additionalSpells,
+    subClassSpells,
   } = useSubClassSpells(classLevel, subClass, character);
 
   const lang = i18n.language;
-  const maxSpellLevel = referenceClass
-    ? findMaxSpellLevel(referenceClass, classLevel.level)
-    : -1;
+  const maxSpellLevel = Math.max(
+    referenceClass ? findMaxSpellLevel(referenceClass, classLevel.level) : -1,
+    subClass
+      ? findMaxSpellLevel(
+          subClass,
+          classLevel.level,
+          subClass?.table !== undefined,
+        )
+      : -1,
+  );
+
   const learnableSpells = sortSpells(
     ALL_SPELLS.filter(
       (spell) =>
@@ -63,7 +72,12 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
   function getSpellList() {
     switch (sectionId) {
       case SectionIds.ADD_SPELL:
-        return [learnableSpells, expendableSpells, additionalCantrips]
+        return [
+          learnableSpells,
+          expendableSpells,
+          additionalCantrips,
+          subClassSpells,
+        ]
           .flat()
           .filter(
             (spell) =>
@@ -93,7 +107,7 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
   const [filteredSpells, setFilteredSpells] = useState(spellList);
 
   const { maxCantrips, maxSpells } = character?.abilityScores
-    ? getMaxSpellsToLearn(classLevel, character.abilityScores)
+    ? getMaxSpellsToLearn(classLevel, character.abilityScores, subClass)
     : { maxCantrips: 0, maxSpells: 0 };
   function getEmptyDataText() {
     if (sectionId === SectionIds.SPELLBOOK) {
