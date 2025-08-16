@@ -23,6 +23,7 @@ import { CharacterSpeciesService } from './application/character-species.service
 import { CharacterStatsService } from './application/character-stats.service';
 import { FeatChoiceHandler } from './application/choice-handlers/feats-choice.handler';
 import { GeneralChoiceHandler } from './application/choice-handlers/general-choice.handler';
+import { ChoiceValidationService } from './application/choice-validation.service';
 
 @Module({
   controllers: [CharacterController],
@@ -32,6 +33,7 @@ import { GeneralChoiceHandler } from './application/choice-handlers/general-choi
     CharacterStatsService,
     CharacterService,
     CharacterChoiceService,
+    ChoiceValidationService,
     CharacterSpellService,
     CharacterProficiencyService,
     { provide: CharacterRepository, useClass: MongoCharacterRepository },

@@ -21,7 +21,7 @@ export class FeatChoiceHandler implements ChoiceHandler {
 
     return (
       request.id.includes('feats.') ||
-      this.isFeatSubChoice(request.type) ||
+      this.isFeatSubChoice(request.id) ||
       lastTwo.some((n) => n > 0)
     );
   }
@@ -156,7 +156,7 @@ export class FeatChoiceHandler implements ChoiceHandler {
     return section1 === section2 && choice1 === choice2;
   }
 
-  private isFeatSubChoice(type: string): boolean {
-    return FEATS.some((feat) => feat.name.includes(type));
+  private isFeatSubChoice(choiceId: string): boolean {
+    return FEATS.some((feat) => choiceId.includes(feat.name));
   }
 }

@@ -1,24 +1,38 @@
-import DescriptionText, { ShortDescription } from "~dtos/utils/DescriptionText";
+import DescriptionText from "~dtos/utils/DescriptionText";
 import { EldritchInvocationName } from "./eldritch-invocation-name";
 import { PactBoon } from "../pact-boon";
+import { Character } from "~dtos/dto/character-dto";
+import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
+import { ClassName } from "../class-name";
 
 export interface EldritchInvocation extends DescriptionText {
   name: EldritchInvocationName;
-  prerequisities?: {
-    level?: number;
-    pact?: PactBoon;
-    other?: ShortDescription;
-  };
+  prerequisities?: (character: Character) => boolean;
 }
+
+const meetsEldritchBlastCondition = (character: Character) =>
+  character.spells.some((spell) => spell.name === SpellName.ELDRITCH_BLAST) ||
+  [character.choices.classSelection, character.choices.species]
+    .flat()
+    .some((choice) => choice.value === SpellName.ELDRITCH_BLAST);
+
+const meetsLevelCondition = (character: Character, level: number) => {
+  return (
+    (character.classes.find(
+      (characterClass) => characterClass.name === ClassName.WARLOCK,
+    )?.level ?? 0) >= level
+  );
+};
+
+const meetsPactCondition = (character: Character, pact: PactBoon) => {
+  return character.choices.classSelection.some(
+    (characterChoice) => characterChoice.value === pact,
+  );
+};
 
 export const AGONIZING_BLAST: EldritchInvocation = {
   name: EldritchInvocationName.AGONIZING_BLAST,
-  prerequisities: {
-    other: {
-      en: "eldritch blast cantrip",
-      fr: "Tour de magie Explosion occulte",
-    },
-  },
+  prerequisities: meetsEldritchBlastCondition,
   descriptionEn: {
     paragraphs: [
       {
@@ -63,7 +77,7 @@ export const ARMOR_OF_SHADOWS: EldritchInvocation = {
 
 export const ASCENDANT_STEP: EldritchInvocation = {
   name: EldritchInvocationName.ASCENDANT_STEP,
-  prerequisities: { level: 9 },
+  prerequisities: (character) => meetsLevelCondition(character, 9),
   descriptionEn: {
     paragraphs: [
       {
@@ -130,7 +144,7 @@ export const BEGUILING_INFLUENCE: EldritchInvocation = {
 
 export const BEWITCHING_WHISPERS: EldritchInvocation = {
   name: EldritchInvocationName.BEWITCHING_WHISPERS,
-  prerequisities: { level: 7 },
+  prerequisities: (character) => meetsLevelCondition(character, 7),
   descriptionEn: {
     paragraphs: [
       {
@@ -153,7 +167,7 @@ export const BEWITCHING_WHISPERS: EldritchInvocation = {
 
 export const BOOK_OF_ANCIENT_SECRETS: EldritchInvocation = {
   name: EldritchInvocationName.BOOK_OF_ANCIENT_SECRETS,
-  prerequisities: { pact: PactBoon.TOME },
+  prerequisities: (character) => meetsPactCondition(character, PactBoon.TOME),
   descriptionEn: {
     paragraphs: [
       {
@@ -178,7 +192,9 @@ export const BOOK_OF_ANCIENT_SECRETS: EldritchInvocation = {
 
 export const CHAINS_OF_CARCERI: EldritchInvocation = {
   name: EldritchInvocationName.CHAINS_OF_CARCERI,
-  prerequisities: { level: 15, pact: PactBoon.CHAIN },
+  prerequisities: (character) =>
+    meetsLevelCondition(character, 15) &&
+    meetsPactCondition(character, PactBoon.CHAIN),
   descriptionEn: {
     paragraphs: [
       {
@@ -223,7 +239,7 @@ export const DEVILS_SIGHT: EldritchInvocation = {
 
 export const DREADFUL_WORD: EldritchInvocation = {
   name: EldritchInvocationName.DREADFUL_WORD,
-  prerequisities: { level: 7 },
+  prerequisities: (character) => meetsLevelCondition(character, 7),
   descriptionEn: {
     paragraphs: [
       {
@@ -268,12 +284,7 @@ export const ELDRITCH_SIGHT: EldritchInvocation = {
 
 export const ELDRITCH_SPEAR: EldritchInvocation = {
   name: EldritchInvocationName.ELDRITCH_SPEAR,
-  prerequisities: {
-    other: {
-      en: "eldritch blast cantrip",
-      fr: "Tour de magie Explosion occulte",
-    },
-  },
+  prerequisities: meetsEldritchBlastCondition,
   descriptionEn: {
     paragraphs: [
       {
@@ -356,7 +367,9 @@ export const GAZE_OF_TWO_MINDS: EldritchInvocation = {
 
 export const LIFEDRINKER: EldritchInvocation = {
   name: EldritchInvocationName.LIFEDRINKER,
-  prerequisities: { level: 12, pact: PactBoon.BLADE },
+  prerequisities: (character) =>
+    meetsLevelCondition(character, 12) &&
+    meetsPactCondition(character, PactBoon.BLADE),
   descriptionEn: {
     paragraphs: [
       {
@@ -401,7 +414,7 @@ export const MASK_OF_MANY_FACES: EldritchInvocation = {
 
 export const MASTER_OF_MYRIAD_FORMS: EldritchInvocation = {
   name: EldritchInvocationName.MASTER_OF_MYRIAD_FORMS,
-  prerequisities: { level: 15 },
+  prerequisities: (character) => meetsLevelCondition(character, 15),
   descriptionEn: {
     paragraphs: [
       {
@@ -424,7 +437,7 @@ export const MASTER_OF_MYRIAD_FORMS: EldritchInvocation = {
 
 export const MINIONS_OF_CHAOS: EldritchInvocation = {
   name: EldritchInvocationName.MINIONS_OF_CHAOS,
-  prerequisities: { level: 9 },
+  prerequisities: (character) => meetsLevelCondition(character, 9),
   descriptionEn: {
     paragraphs: [
       {
@@ -447,7 +460,7 @@ export const MINIONS_OF_CHAOS: EldritchInvocation = {
 
 export const MIRE_THE_MIND: EldritchInvocation = {
   name: EldritchInvocationName.MIRE_THE_MIND,
-  prerequisities: { level: 5 },
+  prerequisities: (character) => meetsLevelCondition(character, 5),
   descriptionEn: {
     paragraphs: [
       {
@@ -492,7 +505,7 @@ export const MISTY_VISION: EldritchInvocation = {
 
 export const ONE_WITH_SHADOWS: EldritchInvocation = {
   name: EldritchInvocationName.ONE_WITH_SHADOWS,
-  prerequisities: { level: 5 },
+  prerequisities: (character) => meetsLevelCondition(character, 5),
   descriptionEn: {
     paragraphs: [
       {
@@ -515,7 +528,7 @@ export const ONE_WITH_SHADOWS: EldritchInvocation = {
 
 export const OTHERWORDLY_LEAP: EldritchInvocation = {
   name: EldritchInvocationName.OTHERWORDLY_LEAP,
-  prerequisities: { level: 9 },
+  prerequisities: (character) => meetsLevelCondition(character, 9),
   descriptionEn: {
     paragraphs: [
       {
@@ -538,12 +551,7 @@ export const OTHERWORDLY_LEAP: EldritchInvocation = {
 
 export const REPELLING_BLAST: EldritchInvocation = {
   name: EldritchInvocationName.REPELLING_BLAST,
-  prerequisities: {
-    other: {
-      en: "eldritch blast cantrip",
-      fr: "Tour de magie Explosion occulte",
-    },
-  },
+  prerequisities: meetsEldritchBlastCondition,
   descriptionEn: {
     paragraphs: [
       {
@@ -566,7 +574,7 @@ export const REPELLING_BLAST: EldritchInvocation = {
 
 export const SCULPTOR_OF_FLESH: EldritchInvocation = {
   name: EldritchInvocationName.SCULPTOR_OF_FLESH,
-  prerequisities: { level: 7 },
+  prerequisities: (character) => meetsLevelCondition(character, 7),
   descriptionEn: {
     paragraphs: [
       {
@@ -589,7 +597,7 @@ export const SCULPTOR_OF_FLESH: EldritchInvocation = {
 
 export const SIGN_OF_ILL_OMEN: EldritchInvocation = {
   name: EldritchInvocationName.SIGN_OF_ILL_OMEN,
-  prerequisities: { level: 5 },
+  prerequisities: (character) => meetsLevelCondition(character, 5),
   descriptionEn: {
     paragraphs: [
       {
@@ -634,7 +642,9 @@ export const THIEF_OF_FIVE_FATES: EldritchInvocation = {
 
 export const THIRSTING_BLADE: EldritchInvocation = {
   name: EldritchInvocationName.THIRSTING_BLADE,
-  prerequisities: { level: 5, pact: PactBoon.BLADE },
+  prerequisities: (character) =>
+    meetsLevelCondition(character, 5) &&
+    meetsPactCondition(character, PactBoon.BLADE),
   descriptionEn: {
     paragraphs: [
       {
@@ -657,7 +667,7 @@ export const THIRSTING_BLADE: EldritchInvocation = {
 
 export const VISIONS_OF_DISTANT_REALMS: EldritchInvocation = {
   name: EldritchInvocationName.VISIONS_OF_DISTANT_REALMS,
-  prerequisities: { level: 15 },
+  prerequisities: (character) => meetsLevelCondition(character, 15),
   descriptionEn: {
     paragraphs: [
       {
@@ -680,7 +690,7 @@ export const VISIONS_OF_DISTANT_REALMS: EldritchInvocation = {
 
 export const VOICE_OF_THE_CHAIN_MASTER: EldritchInvocation = {
   name: EldritchInvocationName.VOICE_OF_THE_CHAIN_MASTER,
-  prerequisities: { pact: PactBoon.CHAIN },
+  prerequisities: (character) => meetsPactCondition(character, PactBoon.CHAIN),
   descriptionEn: {
     paragraphs: [
       {
@@ -703,7 +713,7 @@ export const VOICE_OF_THE_CHAIN_MASTER: EldritchInvocation = {
 
 export const WHISPERS_OF_THE_GRAVE: EldritchInvocation = {
   name: EldritchInvocationName.WHISPERS_OF_THE_GRAVE,
-  prerequisities: { level: 9 },
+  prerequisities: (character) => meetsLevelCondition(character, 9),
   descriptionEn: {
     paragraphs: [
       {
@@ -726,7 +736,7 @@ export const WHISPERS_OF_THE_GRAVE: EldritchInvocation = {
 
 export const WITCH_SIGHT: EldritchInvocation = {
   name: EldritchInvocationName.WITCH_SIGHT,
-  prerequisities: { level: 15 },
+  prerequisities: (character) => meetsLevelCondition(character, 15),
   descriptionEn: {
     paragraphs: [
       {

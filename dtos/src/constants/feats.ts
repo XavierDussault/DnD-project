@@ -1389,15 +1389,20 @@ const MODERATELY_ARMORED: Feat = {
       character.proficiencies.armor.includes(ArmorType.LIGHT),
   },
   armor: [ArmorType.MEDIUM, ArmorType.SHIELDS],
-
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
-  abilityIncrease: [
+  options: [
     {
-      abilities: [Ability.STRENGTH],
-      score: 1,
+      isInfinite: true,
+      section: "species",
+      type: "abilityScores",
+      options: [Ability.STRENGTH, Ability.DEXTERITY].map((ability) => ({
+        text: ability,
+        value: ability,
+      })),
+      upgrades: { times: 1 },
     },
   ],
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
   descriptionEn: {
     paragraphs: [
       {

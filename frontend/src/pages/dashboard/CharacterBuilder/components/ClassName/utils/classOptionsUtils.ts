@@ -3,12 +3,8 @@ import { ALL_SPELLS } from "~dtos/constants/spells/spell";
 import { Character, ClassLevel } from "~dtos/dto/character-dto";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
-import {
-  EldritchInvocation,
-  ELDRITCH_INVOCATIONS,
-} from "~dtos/enums/eldritch-invocation/eldritch-invocation";
+import { ELDRITCH_INVOCATIONS } from "~dtos/enums/eldritch-invocation/eldritch-invocation";
 import { HumanoidRace } from "~dtos/enums/enemies/humanoid-race";
-import { PactBoon } from "~dtos/enums/pact-boon";
 import {
   findMaxSpellLevel,
   filterHigherLevels,
@@ -23,25 +19,6 @@ import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { ELEMENT_DISCIPLINES } from "~dtos/enums/four-elements-disciplines/four-elements-disciplines";
 import { FourElementsDisciplineName } from "~dtos/enums/four-elements-disciplines/four-elements-disciplines-name";
 
-function filterInvocations(
-  invocation: EldritchInvocation,
-  warlockLevel: number,
-  pactBoon?: PactBoon,
-) {
-  const prereqs = invocation.prerequisities;
-
-  if (!prereqs) {
-    return true;
-  }
-
-  const levelValid =
-    prereqs.level === undefined || prereqs.level <= warlockLevel;
-  const pactValid =
-    prereqs.pact === undefined || (pactBoon && prereqs.pact === pactBoon);
-
-  return levelValid && pactValid;
-}
-
 function recalculateFavoredEnemyOptions(
   character: Character,
   options?: OptionGroup[],
@@ -53,7 +30,7 @@ function recalculateFavoredEnemyOptions(
 
   if (
     options &&
-    allSelectedValues.has("Humanoid") &&
+    allSelectedValues.has("favoredEnemy:Humanoid") &&
     options[0]?.upgrades.level === humanoidChoice?.level
   ) {
     return [
@@ -80,18 +57,14 @@ function recalculateEldritchInvocationsOptions(character: Character) {
   const warlockClass = character.classes.find(
     (chosenClass) => chosenClass.name === ClassName.WARLOCK,
   );
-  const pactBoonChoice: PactBoon | undefined =
-    character.choices?.classSelection.find((choice) =>
-      choice.id.includes("pactBoon"),
-    )?.value as PactBoon;
-
   if (warlockClass) {
     const baseChoices = (level: number, times: number): OptionGroup => ({
       isInfinite: false,
       section: "classSelection",
       type: "eldritchInvocation",
-      options: ELDRITCH_INVOCATIONS.filter((invocation) =>
-        filterInvocations(invocation, warlockClass.level, pactBoonChoice),
+      options: ELDRITCH_INVOCATIONS.filter(
+        (invocation) =>
+          !invocation.prerequisities || invocation.prerequisities(character),
       ).map((invocation) => ({
         text: translateOptionText(
           "eldritchInvocation",

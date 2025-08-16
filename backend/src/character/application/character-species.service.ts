@@ -10,6 +10,7 @@ import {
 import { Specie, SpecieCore } from '~dtos/constants/species/species';
 import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
 import { FeatName } from '~dtos/enums/feat-name';
+import { ChoiceValidationService } from './choice-validation.service';
 @Injectable()
 export class CharacterSpeciesService {
   constructor(
@@ -40,6 +41,7 @@ export class CharacterSpeciesService {
     character.species = { name: speciesName, edition };
 
     this.choiceService.clearAllSectionChoices(character, 'species');
+    this.choiceService.removeInvalidChoices(character);
   }
 
   private updateSpeciesAttribute(

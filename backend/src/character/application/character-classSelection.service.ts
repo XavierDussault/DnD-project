@@ -1,15 +1,15 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { Character, ClassLevel } from '../domain/character';
+import { Character } from '../domain/character';
 import { ClassName } from '~dtos/enums/class-name';
 import { UpdateHpRequest } from '../api/requests/update-hp-request';
-import { findReferenceClass } from '~dtos/utils/classNameUtils';
 import { CharacterProficiencyService } from './character-proficiencies.service';
-import { CharacterClass } from '~dtos/constants/classes/character-class';
 import { SpellRequest } from '../api/requests/spell-request';
 import { findReferenceSpell } from '~dtos/utils/spellsUtils';
 import { CharacterSpellService } from './character-spells.service';
 import { CharacterChoiceService } from './character-choices.service';
 import { XP_TABLE } from '~dtos/constants/xp-table';
+import { getReferenceClass } from './character.utils';
+import { ChoiceValidationService } from './choice-validation.service';
 @Injectable()
 export class CharacterClassSelectionService {
   constructor(
@@ -26,11 +26,7 @@ export class CharacterClassSelectionService {
     className: ClassName,
     edition: number,
   ) {
-    const { referenceClass } = this.getReferenceClass(
-      character,
-      className,
-      edition,
-    );
+    const { referenceClass } = getReferenceClass(character, className, edition);
     character.classes = [
       ...character.classes,
       { name: className, level: 1, edition },
@@ -64,9 +60,15 @@ export class CharacterClassSelectionService {
     className: ClassName,
     newLevel: number,
   ) {
-    const { matchingClass, referenceClass } = this.getReferenceClass(
+    const { matchingClass, referenceClass } = getReferenceClass(
       character,
       className,
+    );
+
+    character.classes = character.classes.map((characterClass) =>
+      characterClass.name === className
+        ? { name: className, level: newLevel, edition: characterClass.edition }
+        : characterClass,
     );
 
     if (newLevel < matchingClass.level) {
@@ -88,12 +90,6 @@ export class CharacterClassSelectionService {
       );
     }
 
-    character.classes = character.classes.map((characterClass) =>
-      characterClass.name === className
-        ? { name: className, level: newLevel, edition: characterClass.edition }
-        : characterClass,
-    );
-
     const totalClassLevel = character.classes.reduce(
       (sum, classLevel) => sum + classLevel.level,
       0,
@@ -105,7 +101,7 @@ export class CharacterClassSelectionService {
   }
 
   async removeCharacterClass(character: Character, className: ClassName) {
-    const { referenceClass } = this.getReferenceClass(character, className);
+    const { referenceClass } = getReferenceClass(character, className);
 
     character.classes = character.classes.filter(
       (characterClass) => characterClass.name !== className,
@@ -128,6 +124,8 @@ export class CharacterClassSelectionService {
       0,
     );
     this.updateCharacterXp(character, XP_TABLE[totalClassLevel - 1] ?? 0);
+
+    this.choiceService.removeInvalidChoices(character);
   }
 
   async learnSpell(character: Character, request: SpellRequest) {
@@ -167,27 +165,8 @@ export class CharacterClassSelectionService {
     character.choices.classSelection = character.choices.classSelection.filter(
       (choice) => choice.value !== request.name,
     );
-  }
 
-  private getReferenceClass(
-    character: Character,
-    className: ClassName,
-    edition?: number,
-  ): { matchingClass: ClassLevel; referenceClass: CharacterClass } {
-    let referenceClass = findReferenceClass(className, edition);
-    if (!referenceClass) {
-      const matchingClass = character.classes.find(
-        (classLevel) => classLevel.name === className,
-      );
-
-      referenceClass = findReferenceClass(
-        matchingClass.name,
-        matchingClass.edition,
-      );
-      return { matchingClass, referenceClass };
-    }
-
-    return { matchingClass: null, referenceClass };
+    this.choiceService.removeInvalidChoices(character);
   }
 
   private getLevelInfo(xp: number) {

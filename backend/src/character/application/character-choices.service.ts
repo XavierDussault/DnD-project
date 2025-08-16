@@ -8,7 +8,7 @@ import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
 import { Choices } from '~dtos/dto/character-dto';
 import { ChoiceHandler } from './choice-handlers/choice.handler';
 import { CHOICE_HANDLERS } from '../choice-handler.token';
-
+import { ChoiceValidationService } from './choice-validation.service';
 @Injectable()
 export class CharacterChoiceService {
   constructor(
@@ -16,6 +16,8 @@ export class CharacterChoiceService {
     private readonly handlers: ChoiceHandler[],
     @Inject(CharacterProficiencyService)
     private readonly proficiencyService: CharacterProficiencyService,
+    @Inject(ChoiceValidationService)
+    private readonly validationService: ChoiceValidationService,
   ) {}
 
   updateCharacterChoice(character: Character, request: UpdateChoiceRequest) {
@@ -35,15 +37,16 @@ export class CharacterChoiceService {
       character.choices[request.section].push(newChoice);
     }
 
-    const handler = this.handlers.find((h) => h.supports(request));
-    if (handler) {
+    const handlers = this.handlers.filter((h) => h.supports(request));
+
+    handlers.forEach((handler) =>
       handler.handle(
         character,
         request.section as keyof Choices,
         newChoice,
         existingChoice,
-      );
-    }
+      ),
+    );
   }
 
   removeHigherLevelChoices(
@@ -70,6 +73,8 @@ export class CharacterChoiceService {
       (choice) => choice.level <= newLevel,
     );
 
+    this.removeInvalidChoices(character);
+
     character.spells = character.spells.filter((spell) =>
       this.findHigherLevelSpells(
         referenceClass,
@@ -78,6 +83,10 @@ export class CharacterChoiceService {
         spell.edition,
       ),
     );
+  }
+
+  removeInvalidChoices(character: Character) {
+    this.validationService.removeInvalidChoices(character);
   }
 
   clearAllSectionChoices(character: Character, section: keyof Choices) {
