@@ -23,6 +23,7 @@ import {
 } from "~dtos/enums/weapons/weapon-classification";
 import { equalsSpell } from "~dtos/utils/spellsUtils";
 import { mapSourceToSourceCategory } from "./components/Background/utils/backgroundUtils";
+import { getTotalAbilityScore } from "~dtos/constants/utils/classes-utils";
 
 export function getSelectedChoices(character: Character): Set<string> {
   const selectedOptions = character.choices;
@@ -96,7 +97,8 @@ function getAvailableAbilityScores(
   return optionGroup.options.filter(
     (option) =>
       keepCurrent(option, currentValue) ||
-      character?.abilityScores[option.value as Ability] < 20,
+      getTotalAbilityScore(option.value as Ability, character?.abilityScores) <
+        20,
   );
 }
 

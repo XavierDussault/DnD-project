@@ -450,7 +450,6 @@ const HUMAN_VARIANT: SpecieCore = {
     "https://www.dndbeyond.com/avatars/9/387/636327460929201730.jpeg?width=1000&height=1000&fit=bounds&quality=95&auto=webp",
   edition: 2014,
   source: Source.PLAYER_HANDBOOK,
-  // TODO replace ability increase from parent
   features: [
     createAbilityScoreIncreaseFeature([
       {

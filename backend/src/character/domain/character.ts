@@ -93,7 +93,14 @@ export interface Proficiencies {
 }
 
 export type AbilityScores = {
-  [key in Ability]: number;
+  [key in Ability]: AbilityScore;
+};
+
+export type AbilityScore = {
+  baseScore: number;
+  bonus: number;
+  scoreModifier?: number;
+  overrideScore?: number;
 };
 
 export interface CharacterBackground {

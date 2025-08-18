@@ -27,6 +27,8 @@ import { SubClassName } from '~dtos/enums/subclass-name';
 import { DamageType } from '~dtos/enums/damage-type';
 import { Condition } from '~dtos/enums/conditions';
 import { getClassesAndSubclasses } from './character.utils';
+import { getTotalAbilityScore } from '~dtos/constants/utils/classes-utils';
+import { AbilityScore } from '~dtos/dto/character-dto';
 
 @Injectable()
 export class CharacterStatsService {
@@ -50,12 +52,16 @@ export class CharacterStatsService {
 
     return Object.values(Ability).reduce(
       (acc, ability) => {
-        acc[ability] =
-          (abilityScores[ability as keyof AbilityScores] || 0) +
-          this.findAbilityImprovement(allChoices, ability);
+        acc[ability] = {
+          ...abilityScores[ability],
+          bonus:
+            abilityScores[ability].bonus +
+            this.findAbilityImprovement(allChoices, ability),
+        };
+
         return acc;
       },
-      {} as Record<Ability, number>,
+      {} as Record<Ability, AbilityScore>,
     );
   }
 

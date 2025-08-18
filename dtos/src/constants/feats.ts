@@ -18,6 +18,7 @@ import { mapManeuver } from "./subClasses/Fighter/fighterHelper";
 import { WEAPONS } from "~dtos/enums/weapons/weapon";
 import { ALL_TOOLS } from "~dtos/enums/tools/tool";
 import { SKILLS } from "./skills";
+import { getTotalAbilityScore } from "./utils/classes-utils";
 
 export interface Feat extends DescriptionText {
   name: FeatName;
@@ -35,7 +36,7 @@ export interface Feat extends DescriptionText {
 }
 
 const meetAbilityScoreMinimum = (character: Character, ability: Ability) =>
-  character.abilityScores[ability] >= 13;
+  getTotalAbilityScore(ability, character.abilityScores) >= 13;
 
 const meetRitualCasterMinimum = (character: Character) =>
   meetAbilityScoreMinimum(character, Ability.INTELLIGENCE) ||

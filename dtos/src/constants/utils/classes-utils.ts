@@ -141,11 +141,20 @@ export function mapMetamagic() {
   }));
 }
 
+export function getTotalAbilityScore(
+  ability: Ability,
+  abilityScores: AbilityScores,
+) {
+  const { baseScore, bonus } = abilityScores[ability];
+
+  return baseScore + bonus;
+}
+
 export function getAbilityScoreModifier(
   ability: Ability,
   abilityScores: AbilityScores,
 ) {
-  return Math.floor(
-    ((abilityScores as Record<Ability, number>)[ability] - 10) / 2,
-  );
+  const totalScore = getTotalAbilityScore(ability, abilityScores);
+
+  return Math.floor((totalScore - 10) / 2);
 }

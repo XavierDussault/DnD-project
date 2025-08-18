@@ -71,23 +71,30 @@ export class CharacterSpeciesService {
       (feat) => feat.damageResistance ?? [],
     );
 
-    const abilityScores: AbilityScores = {
-      Strength: 10,
-      Dexterity: 10,
-      Constitution: 10,
-      Intelligence: 10,
-      Wisdom: 10,
-      Charisma: 10,
-    };
+    const { parentSpecies: oldParent, referenceSpecies: oldReference } =
+      findGlobalSpecies(character.species);
+
+    const oldSpeciesFeatures = mergeSpeciesFeatures(
+      oldParent,
+      oldReference.name,
+    );
+
+    oldSpeciesFeatures
+      .flatMap((feat) => feat.abilityIncrease ?? [])
+      .forEach((inc) => {
+        inc.abilities.forEach((ability) => {
+          character.abilityScores[ability].bonus =
+            character.abilityScores[ability].bonus - inc.score;
+        });
+      });
 
     newSpeciesFeatures
       .flatMap((feat) => feat.abilityIncrease ?? [])
       .forEach((inc) => {
         inc.abilities.forEach((ability) => {
-          abilityScores[ability] = abilityScores[ability] + inc.score;
+          character.abilityScores[ability].bonus =
+            character.abilityScores[ability].bonus + inc.score;
         });
       });
-
-    character.abilityScores = abilityScores;
   }
 }

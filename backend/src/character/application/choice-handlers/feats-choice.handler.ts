@@ -66,8 +66,8 @@ export class FeatChoiceHandler implements ChoiceHandler {
       ),
         oldFeat?.abilityIncrease?.forEach((increase) => {
           increase.abilities.forEach((ability) => {
-            character.abilityScores[ability] =
-              character.abilityScores[ability] - increase.score;
+            character.abilityScores[ability].bonus =
+              character.abilityScores[ability].bonus - increase.score;
           });
         });
     }
@@ -79,8 +79,8 @@ export class FeatChoiceHandler implements ChoiceHandler {
       );
       feat?.abilityIncrease?.forEach((increase) => {
         increase.abilities.forEach((ability) => {
-          character.abilityScores[ability] =
-            character.abilityScores[ability] + increase.score;
+          character.abilityScores[ability].bonus =
+            character.abilityScores[ability].bonus + increase.score;
         });
       });
     }

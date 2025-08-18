@@ -26,7 +26,7 @@ import { CharacterNotFoundException } from '../domain/exceptions/character-not-f
 import { AccountNotFoundException } from 'src/account/domain/exceptions/account-not-found-exception';
 @Injectable()
 export class CharacterService {
-  private static readonly BASE_ABILITY_SCORE = 10;
+  private static readonly BASE_ABILITY_SCORE = { baseScore: 8, bonus: 0 };
 
   constructor(
     private readonly characterAssembler: CharacterAssembler,

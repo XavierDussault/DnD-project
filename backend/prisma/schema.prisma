@@ -50,7 +50,6 @@ model Character {
   conditionImmunity  String[]
   damageResistance   String[]
   damageImmunity     String[]
-
 }
 
 type CharacterSpecie {
@@ -104,12 +103,19 @@ type Spell {
 }
 
 type AbilityScores {
-  Strength     Int
-  Dexterity    Int
-  Constitution Int
-  Intelligence Int
-  Wisdom       Int
-  Charisma     Int
+  Strength     AbilityScore
+  Dexterity    AbilityScore
+  Constitution AbilityScore
+  Intelligence AbilityScore
+  Wisdom       AbilityScore
+  Charisma     AbilityScore
+}
+
+type AbilityScore {
+  baseScore     Int
+  bonus         Int
+  scoreModifier Int?
+  overrideScore Int?
 }
 
 type CharacterBackground {
