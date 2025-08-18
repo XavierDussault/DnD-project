@@ -9,6 +9,7 @@ import { Choices } from '~dtos/dto/character-dto';
 import { ChoiceHandler } from './choice-handlers/choice.handler';
 import { CHOICE_HANDLERS } from '../choice-handler.token';
 import { ChoiceValidationService } from './choice-validation.service';
+import { SubClassFeatureName } from '~dtos/enums/subclass-feature-name';
 @Injectable()
 export class CharacterChoiceService {
   constructor(
@@ -103,6 +104,27 @@ export class CharacterChoiceService {
         (choice) =>
           !choice.id.includes('humanoid') ||
           (choice.id.includes('humanoid') && choice.id === id),
+      );
+    } else if (
+      id.includes(SubClassFeatureName.ASPECT_OF_THE_BEAST) &&
+      oldValue === 'Tiger'
+    ) {
+      character.choices[section] = character.choices[section].filter(
+        (choice: Choice) => {
+          const shouldKeepChoice =
+            !choice.id.includes(SubClassFeatureName.ASPECT_OF_THE_BEAST) ||
+            (choice.id.includes(SubClassFeatureName.ASPECT_OF_THE_BEAST) &&
+              choice.id === id);
+
+          if (!shouldKeepChoice) {
+            this.proficiencyService.updateProficiencies(
+              character,
+              'skills',
+              choice.value,
+            );
+          }
+          return shouldKeepChoice;
+        },
       );
     }
     character.choices[section] = value

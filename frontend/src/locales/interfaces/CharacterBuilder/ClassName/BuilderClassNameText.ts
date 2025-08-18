@@ -24,6 +24,7 @@ import FourElementsDisciplineText from "../../Character/FourElementsDisciplineTe
 import HunterFeatsText from "../../Character/HunterFeatsText";
 import FeatText from "../../Character/FeatText";
 import DamageTypeText from "../../Character/DamageTypeText";
+import TotemAnimalText from "../../Character/TotemAnimalText";
 
 export default interface BuilderClassNameText {
   title: string;
@@ -66,6 +67,7 @@ export default interface BuilderClassNameText {
   eldritchInvocation: EldritchInvocationText;
   maneuver: ManeuverText;
   hunterFeats: HunterFeatsText;
+  totemAnimal: TotemAnimalText;
   spell: SpellText;
   spellManagement: SpellManagementText;
   elementDiscipline: FourElementsDisciplineText;

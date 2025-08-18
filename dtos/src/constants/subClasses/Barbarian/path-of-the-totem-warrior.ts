@@ -1,8 +1,24 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
+import { OptionGroup, SubClass } from "~dtos/constants/classes/character-class";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TotemAnimal } from "~dtos/enums/totem-animals";
+
+function getTotemAnimalOptions(): OptionGroup[] {
+  return [
+    {
+      isInfinite: true,
+      section: "classSelection",
+      type: "totemAnimal",
+      options: Object.values(TotemAnimal).map((animal) => ({
+        text: animal,
+        value: animal,
+      })),
+      upgrades: { level: 0, times: 1 },
+    },
+  ];
+}
 
 export const PATH_OF_THE_TOTEM_WARRIOR: SubClass = {
   name: SubClassName.PATH_OF_THE_TOTEM_WARRIOR,
@@ -46,6 +62,7 @@ export const PATH_OF_THE_TOTEM_WARRIOR: SubClass = {
     {
       name: SubClassFeatureName.TOTEM_SPIRIT,
       levels: [3],
+      options: getTotemAnimalOptions(),
       descriptionEn: {
         paragraphs: [
           {
@@ -80,6 +97,7 @@ export const PATH_OF_THE_TOTEM_WARRIOR: SubClass = {
     {
       name: SubClassFeatureName.ASPECT_OF_THE_BEAST,
       levels: [6],
+      options: getTotemAnimalOptions(),
       descriptionEn: {
         paragraphs: [
           {
@@ -134,6 +152,7 @@ export const PATH_OF_THE_TOTEM_WARRIOR: SubClass = {
     {
       name: SubClassFeatureName.TOTEMIC_ATTUNEMENT,
       levels: [14],
+      options: getTotemAnimalOptions(),
       descriptionEn: {
         paragraphs: [
           {

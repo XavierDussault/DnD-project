@@ -23,6 +23,7 @@ import { FourElementsDisciplineTextFr } from "../../Character/FourElementsDiscip
 import { HunterFeatsTextFr } from "../../Character/HunterFeatsTextFr";
 import { FeatTextFr } from "../../Character/FeatTextFr";
 import { DamageTypeTextFr } from "../../Character/DamageTypeTextFr";
+import { TotemAnimalTextFr } from "../../Character/TotemAnimalTextFr";
 
 export const BuilderClassNameTextFr: BuilderClassNameText = {
   title: "Choisir une classe",
@@ -74,6 +75,7 @@ export const BuilderClassNameTextFr: BuilderClassNameText = {
   elementDiscipline: FourElementsDisciplineTextFr,
   hunterFeats: HunterFeatsTextFr,
   maneuver: ManeuverTextFr,
+  totemAnimal: TotemAnimalTextFr,
   spell: SpellTextFr,
   spellManagement: SpellManagementTextFr,
   explanations: [

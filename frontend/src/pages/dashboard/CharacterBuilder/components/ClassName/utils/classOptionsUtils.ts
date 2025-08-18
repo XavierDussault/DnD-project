@@ -20,6 +20,12 @@ import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { ELEMENT_DISCIPLINES } from "~dtos/enums/four-elements-disciplines/four-elements-disciplines";
 import { FourElementsDisciplineName } from "~dtos/enums/four-elements-disciplines/four-elements-disciplines-name";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
+import {
+  ACROBATICS,
+  ATHLETICS,
+  STEALTH,
+  SURVIVAL,
+} from "~dtos/constants/skills";
 
 function recalculateFavoredEnemyOptions(
   character: Character,
@@ -187,10 +193,42 @@ function recalculateSubclassOptions(classLevel: ClassLevel): OptionGroup[] {
   ];
 }
 
+function recalculateAspectOfTheBeastOptions(
+  character: Character,
+  options?: OptionGroup[],
+): OptionGroup[] | undefined {
+  const totemAspectChoice = character.choices?.classSelection.find(
+    (choice) =>
+      choice.id.includes(SubClassFeatureName.ASPECT_OF_THE_BEAST) &&
+      choice.value === "Tiger",
+  );
+
+  if (options && totemAspectChoice) {
+    return [
+      ...options,
+      {
+        isInfinite: false,
+        section: "classSelection",
+        type: "skills",
+        options: [ATHLETICS, ACROBATICS, STEALTH, SURVIVAL].map((skill) => ({
+          text: translateOptionText("skills", skill.name, "className"),
+          value: skill.name,
+        })),
+        upgrades: {
+          level: totemAspectChoice?.level ?? 0,
+          times: 2,
+        },
+      },
+    ];
+  }
+
+  return options;
+}
+
 function recalculateImprovedMinorIllusionOptions(
   character: Character,
   options?: OptionGroup[],
-): OptionGroup[] {
+): OptionGroup[] | undefined {
   if (
     character.spellbook.some((spell) => spell.name === SpellName.MINOR_ILLUSION)
   ) {
@@ -214,7 +252,7 @@ function recalculateImprovedMinorIllusionOptions(
       },
     ];
   }
-  return options ?? [];
+  return options;
 }
 
 function recalculateElementDisciplineOptions(character: Character) {
@@ -274,6 +312,8 @@ export function recalculateClassOptions(
       return recalculateSignatureSpellsOptions(character, options);
     case ClassFeatureName.SUBCLASS:
       return recalculateSubclassOptions(classLevel);
+    case SubClassFeatureName.ASPECT_OF_THE_BEAST:
+      return recalculateAspectOfTheBeastOptions(character, options);
     case SubClassFeatureName.IMPROVED_MINOR_ILLUSION:
       return recalculateImprovedMinorIllusionOptions(character, options);
     case SubClassFeatureName.DISCIPLE_OF_THE_ELEMENTS:
