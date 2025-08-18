@@ -44,6 +44,7 @@ export interface Character extends CharacterUpdatable {
   speed?: number;
   size?: Size;
   conditionAdvantage: Condition[];
+  conditionImmunity: Condition[];
   damageResistance: DamageType[];
   damageImmunity: DamageType[];
 }

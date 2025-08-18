@@ -24,6 +24,9 @@ import {
   findReferenceSubClass,
 } from '~dtos/utils/classNameUtils';
 import { SubClassName } from '~dtos/enums/subclass-name';
+import { DamageType } from '~dtos/enums/damage-type';
+import { Condition } from '~dtos/enums/conditions';
+import { getClassesAndSubclasses } from './character.utils';
 
 @Injectable()
 export class CharacterStatsService {
@@ -84,52 +87,46 @@ export class CharacterStatsService {
     return baseSpeed;
   }
 
-  getClassDamageTypeModifiers(
-    character: Character,
-    attribute: 'damageResistance' | 'damageImmunity',
-  ) {
-    const characterClasses: {
-      characterClass: CharacterClass;
-      level: number;
-    }[] = character.classes.map((characterClass) => ({
-      characterClass: findReferenceClass(
-        characterClass.name,
-        characterClass.edition,
-      ),
-      level: characterClass.level,
-    }));
-
-    const subClasses: {
-      characterClass: Class;
-      level: number;
-    }[] = character.choices.classSelection
-      .filter((choice) => choice.id.includes('subclass.'))
-      .map((choice) => {
-        const parentCharacterClass = characterClasses.find((characterClass) =>
-          characterClass.characterClass.subclasses.some(
-            (subclass) => subclass.name === choice.value,
-          ),
-        );
-
-        return {
-          characterClass: findReferenceSubClass(
-            choice.value as SubClassName,
-            parentCharacterClass.characterClass.edition,
-          ),
-          level: parentCharacterClass.level,
-        };
-      });
+  getClassConditionModifiers(character: Character): Condition[] {
+    const { characterClasses, subClasses } = getClassesAndSubclasses(character);
 
     return Array.from(
       new Set(
         [
-          this.mapClassesToDamageTypeModifier(characterClasses, attribute),
-          this.mapClassesToDamageTypeModifier(subClasses, attribute),
+          this.mapClassesToResistancesAndImmunities(
+            characterClasses,
+            'conditionImmunity',
+          ),
+          this.mapClassesToResistancesAndImmunities(
+            subClasses,
+            'conditionImmunity',
+          ),
         ]
           .flat()
           .filter((type) => Boolean(type)),
       ),
-    );
+    ) as Condition[];
+  }
+
+  getClassDamageTypeModifiers(
+    character: Character,
+    attribute: 'damageResistance' | 'damageImmunity',
+  ): DamageType[] {
+    const { characterClasses, subClasses } = getClassesAndSubclasses(character);
+
+    return Array.from(
+      new Set(
+        [
+          this.mapClassesToResistancesAndImmunities(
+            characterClasses,
+            attribute,
+          ),
+          this.mapClassesToResistancesAndImmunities(subClasses, attribute),
+        ]
+          .flat()
+          .filter((type) => Boolean(type)),
+      ),
+    ) as DamageType[];
   }
 
   private findAbilityImprovement(choices: Choice[], ability: Ability) {
@@ -148,19 +145,17 @@ export class CharacterStatsService {
     );
   }
 
-  private mapClassesToDamageTypeModifier(
-    characterClasses: {
-      characterClass: Class;
-      level: number;
-    }[],
-    attribute: 'damageResistance' | 'damageImmunity',
-  ) {
+  private mapClassesToResistancesAndImmunities(
+    characterClasses: { characterClass: Class; level: number }[],
+    attribute: 'conditionImmunity' | 'damageResistance' | 'damageImmunity',
+  ): (DamageType | Condition)[] {
     return characterClasses
       .map(
         (characterClass) =>
           characterClass.characterClass[attribute]
             ?.filter((r) => r.level <= characterClass.level)
-            .flatMap((r) => r.types),
+            .map((r) => r.types)
+            .flat(),
       )
       .flat();
   }

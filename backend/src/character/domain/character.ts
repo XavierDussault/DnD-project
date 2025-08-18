@@ -42,6 +42,7 @@ export interface Character {
   speed?: number;
   size?: Size;
   conditionAdvantage: Condition[];
+  conditionImmunity: Condition[];
   damageResistance: DamageType[];
   damageImmunity: DamageType[];
 }

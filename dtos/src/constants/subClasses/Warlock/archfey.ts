@@ -1,5 +1,6 @@
 import { SubClass } from "~dtos/constants/classes/character-class";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
+import { Condition } from "~dtos/enums/conditions";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
@@ -9,6 +10,7 @@ export const THE_ARCHFEY: SubClass = {
   name: SubClassName.THE_ARCHFEY,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  conditionImmunity: [{ level: 10, types: [Condition.CHARMED] }],
   spellsUpgrades: [
     {
       action: "expend",

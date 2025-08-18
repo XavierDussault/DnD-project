@@ -36,6 +36,7 @@ export class CharacterAssembler {
       ),
       character.darkvision,
       character.conditionAdvantage,
+      this.characterStatsService.getClassConditionModifiers(character),
       Array.from(
         new Set(
           [

@@ -65,6 +65,7 @@ export class MongoCharacterRepository implements CharacterRepository {
           speed: character.speed,
           size: character.size,
           conditionAdvantage: character.conditionAdvantage,
+          conditionImmunity: character.conditionImmunity,
           damageResistance: character.damageResistance,
           damageImmunity: character.damageImmunity,
         },
@@ -103,6 +104,7 @@ export class MongoCharacterRepository implements CharacterRepository {
           speed: character.speed,
           size: character.size,
           conditionAdvantage: character.conditionAdvantage,
+          conditionImmunity: character.conditionImmunity,
           damageResistance: character.damageResistance,
           damageImmunity: character.damageImmunity,
         },
@@ -235,6 +237,9 @@ export class MongoCharacterRepository implements CharacterRepository {
       characteristics: character.characteristics,
       notes: character.notes,
       conditionAdvantage: character.conditionAdvantage.map((advantage) =>
+        Object.values(Condition).find((condition) => condition === advantage),
+      ),
+      conditionImmunity: character.conditionImmunity.map((advantage) =>
         Object.values(Condition).find((condition) => condition === advantage),
       ),
       damageResistance: character.damageResistance.map((resistance) =>

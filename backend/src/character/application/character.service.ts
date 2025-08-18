@@ -229,6 +229,7 @@ export class CharacterService {
       },
       darkvision: 0,
       conditionAdvantage: [],
+      conditionImmunity: [],
       damageResistance: [],
       damageImmunity: [],
     };

@@ -47,6 +47,7 @@ model Character {
   speed              Int?
   size               String?
   conditionAdvantage String[]
+  conditionImmunity  String[]
   damageResistance   String[]
   damageImmunity     String[]
 

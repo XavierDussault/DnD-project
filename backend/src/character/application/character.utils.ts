@@ -1,7 +1,11 @@
 import { ClassName } from '~dtos/enums/class-name';
 import { Character, ClassLevel } from '../domain/character';
-import { CharacterClass } from '~dtos/constants/classes/character-class';
-import { findReferenceClass } from '~dtos/utils/classNameUtils';
+import { CharacterClass, Class } from '~dtos/constants/classes/character-class';
+import {
+  findReferenceClass,
+  findReferenceSubClass,
+} from '~dtos/utils/classNameUtils';
+import { SubClassName } from '~dtos/enums/subclass-name';
 
 export function addOrUpdateItem<T>(
   array: T[],
@@ -43,4 +47,40 @@ export function getReferenceClass(
   }
 
   return { matchingClass: null, referenceClass };
+}
+
+export function getClassesAndSubclasses(character: Character) {
+  const characterClasses: {
+    characterClass: CharacterClass;
+    level: number;
+  }[] = character.classes.map((characterClass) => ({
+    characterClass: findReferenceClass(
+      characterClass.name,
+      characterClass.edition,
+    ),
+    level: characterClass.level,
+  }));
+
+  const subClasses: {
+    characterClass: Class;
+    level: number;
+  }[] = character.choices.classSelection
+    .filter((choice) => choice.id.includes('subclass.'))
+    .map((choice) => {
+      const parentCharacterClass = characterClasses.find((characterClass) =>
+        characterClass.characterClass.subclasses.some(
+          (subclass) => subclass.name === choice.value,
+        ),
+      );
+
+      return {
+        characterClass: findReferenceSubClass(
+          choice.value as SubClassName,
+          parentCharacterClass.characterClass.edition,
+        ),
+        level: parentCharacterClass.level,
+      };
+    });
+
+  return { characterClasses, subClasses };
 }
