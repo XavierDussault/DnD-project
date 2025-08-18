@@ -19,6 +19,17 @@ export function getAverageHitDieValue(hitDie: number) {
   return hitDie / 2 + 0.5;
 }
 
+export function getLevelSum(character?: Character) {
+  if (!character) {
+    return 0;
+  }
+
+  return character.classes.reduce(
+    (total, classLevel) => total + classLevel.level,
+    0,
+  );
+}
+
 function getCommonHpValues(character: Character) {
   const constitutionModifier = getAbilityScoreModifier(
     Ability.CONSTITUTION,
@@ -36,10 +47,7 @@ function getCommonHpValues(character: Character) {
     firstLevelHp = matchingBaseClass ? baseHitDie + constitutionModifier : 0;
   }
 
-  const levelSum = character.classes.reduce(
-    (total, classLevel) => total + classLevel.level,
-    0,
-  );
+  const levelSum = getLevelSum(character);
 
   const dwarvenToughnessHp =
     character?.species?.name === SpeciesName.HILL_DWARF ? levelSum : 0;

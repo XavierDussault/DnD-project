@@ -22,6 +22,8 @@ import { findReferenceClass } from "~dtos/utils/classNameUtils";
 import Loading from "@/components/Loading";
 import ClassFeatureSelectionTabGroup from "./ClassFeatureSelectionTabGroup";
 import { CharacterClassProvider } from "./partials/context/CharacterClassContext";
+import { getLevelSum } from "../../../Characters/utils/utils";
+import clsx from "clsx";
 
 interface Props {
   readonly characterId?: string;
@@ -72,6 +74,15 @@ function ClassFeatureSelection({ characterId = "" }: Props) {
     updateHp(healthPoints);
   }
 
+  const levelSum = getLevelSum(character);
+
+  const hasMoreLevels = character && levelSum > character?.maxLevel;
+
+  const hasLessLevels = character && levelSum < character?.maxLevel;
+
+  const levelDiff =
+    (character && Math.abs(levelSum - character?.maxLevel)) ?? 0;
+
   if (isPending) {
     return <Loading />;
   }
@@ -82,10 +93,28 @@ function ClassFeatureSelection({ characterId = "" }: Props) {
         <div className="mb-5 border-b border-b-black pb-5 md:flex md:items-center">
           <div className="md:flex-1 md:pr-[30px]">
             <div className="mb-5 flex  items-center border-b border-b-[#f1f1f1] pb-5 md:mb-0 md:flex-col md:items-start md:border-b-0 md:pb-0">
-              <div className="flex-1 text-[15px] leading-6">
-                <div className="font-roboto-condensed text-xl font-bold">
+              <div className="flex-1 text-[15px] leading-6 font-bold inline-flex">
+                <div className="font-roboto-condensed text-xl">
                   {t("characterLevel")}: {character.maxLevel}
                 </div>
+                {levelDiff !== 0 && (
+                  <span
+                    className={clsx([
+                      "inline-block text-sm ml-[3px] mt-[-5px] align-top [&.more]:text-[#40d250] [&.less]:text-[#d24040]",
+                      { more: hasMoreLevels },
+                      { less: hasLessLevels },
+                    ])}
+                  >
+                    <span
+                      className={clsx([
+                        "bg-transparent bg-no-repeat bg-cover inline-block size-[18px] align-middle mr-0.5 [&.more]:bg-upgrade-icon [&.less]:bg-downgrade-icon",
+                        { more: hasMoreLevels },
+                        { less: hasLessLevels },
+                      ])}
+                    ></span>
+                    <span>{levelDiff}</span>
+                  </span>
+                )}
               </div>
               {character.preferences.advancementType === AdvancementType.XP ? (
                 <div>
