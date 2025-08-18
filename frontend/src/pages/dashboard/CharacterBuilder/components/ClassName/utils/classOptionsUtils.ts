@@ -9,6 +9,7 @@ import {
   findMaxSpellLevel,
   filterHigherLevels,
   filterPreciseLevelsSpells,
+  filterSpellClass,
 } from "~dtos/utils/spellsUtils";
 import {
   getSelectedChoices,
@@ -18,6 +19,7 @@ import { findReferenceClass } from "~dtos/utils/classNameUtils";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { ELEMENT_DISCIPLINES } from "~dtos/enums/four-elements-disciplines/four-elements-disciplines";
 import { FourElementsDisciplineName } from "~dtos/enums/four-elements-disciplines/four-elements-disciplines-name";
+import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 
 function recalculateFavoredEnemyOptions(
   character: Character,
@@ -185,6 +187,36 @@ function recalculateSubclassOptions(classLevel: ClassLevel): OptionGroup[] {
   ];
 }
 
+function recalculateImprovedMinorIllusionOptions(
+  character: Character,
+  options?: OptionGroup[],
+): OptionGroup[] {
+  if (
+    character.spellbook.some((spell) => spell.name === SpellName.MINOR_ILLUSION)
+  ) {
+    return [
+      ...(options ?? []),
+      {
+        isInfinite: false,
+        section: "classSelection",
+        type: "spell",
+        options: ALL_SPELLS.filter(
+          (spell) =>
+            filterPreciseLevelsSpells(spell, [0]) &&
+            filterSpellClass(spell, ClassName.WIZARD),
+        ).map((spell) => ({
+          text: translateOptionText("spell", spell.name, "className"),
+          value: spell.name,
+          descriptionEn: spell.descriptionEn,
+          descriptionFr: spell.descriptionFr,
+        })),
+        upgrades: { level: 2, times: 1 },
+      },
+    ];
+  }
+  return options ?? [];
+}
+
 function recalculateElementDisciplineOptions(character: Character) {
   const monkClass = character.classes.find(
     (chosenClass) => chosenClass.name === ClassName.MONK,
@@ -242,6 +274,8 @@ export function recalculateClassOptions(
       return recalculateSignatureSpellsOptions(character, options);
     case ClassFeatureName.SUBCLASS:
       return recalculateSubclassOptions(classLevel);
+    case SubClassFeatureName.IMPROVED_MINOR_ILLUSION:
+      return recalculateImprovedMinorIllusionOptions(character, options);
     case SubClassFeatureName.DISCIPLE_OF_THE_ELEMENTS:
       return recalculateElementDisciplineOptions(character);
     default:

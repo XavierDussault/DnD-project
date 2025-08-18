@@ -150,14 +150,14 @@ export class CharacterClassSelectionService {
   }
 
   async removeSpell(character: Character, request: SpellRequest) {
-    if (!request.spellbook) {
-      character.spells = this.spellService.removeSpell(
-        character.spells,
+    if (request.spellbook) {
+      character.spellbook = this.spellService.removeSpell(
+        character.spellbook,
         request.name,
       );
     }
-    character.spellbook = this.spellService.removeSpell(
-      character.spellbook,
+    character.spells = this.spellService.removeSpell(
+      character.spells,
       request.name,
     );
 

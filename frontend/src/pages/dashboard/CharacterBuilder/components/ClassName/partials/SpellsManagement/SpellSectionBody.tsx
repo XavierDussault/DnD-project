@@ -125,8 +125,12 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
 
   const sortingReference =
     spellCastingMethod === "spellbook" && sectionId === SectionIds.ADD_SPELL
-      ? character?.spellbook
-      : character?.spells;
+      ? [
+          character?.spellbook ?? [],
+          additionalCantrips,
+          additionalSpells,
+        ].flat()
+      : character?.spells ?? [];
 
   return (
     <div>
@@ -148,7 +152,7 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
         spells={sortSpells(
           filteredSpells ?? [],
           TEXT.card.header.names,
-          sortingReference ?? [],
+          sortingReference,
         )}
         emptyDataText={getEmptyDataText()}
         cardText={TEXT.card}

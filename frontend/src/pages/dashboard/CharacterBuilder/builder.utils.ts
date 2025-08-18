@@ -161,11 +161,10 @@ function getAvailableSpells(
         option,
         optionGroup.type,
         currentValue,
-      ) ||
-      (keepCurrent(option, currentValue) &&
-        !spells.some((characterSpell) =>
-          equalsSpell(characterSpell, { name: option.value }),
-        )),
+      ) &&
+      !spells.some((characterSpell) =>
+        equalsSpell(characterSpell, { name: option.value }),
+      ),
   );
 }
 
