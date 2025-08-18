@@ -43,6 +43,7 @@ export interface Character {
   size?: Size;
   conditionAdvantage: Condition[];
   damageResistance: DamageType[];
+  damageImmunity: DamageType[];
 }
 
 export interface PreferencesOptions {

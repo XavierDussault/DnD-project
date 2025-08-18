@@ -26,6 +26,7 @@ import { SubClassName } from "~dtos/enums/subclass-name";
 import { SpellName } from "../spells/basic-rules-2014/spell-name";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { Language } from "~dtos/enums/languages/languages";
+import { DamageType } from "~dtos/enums/damage-type";
 
 export const MULTICLASS_ABILITY_MINIMUM = 13;
 
@@ -34,6 +35,8 @@ export interface Class {
   edition: 2014 | 2024;
   features: ClassFeature[];
   table?: ClassTable;
+  damageResistance?: { level: number; types: DamageType[] }[];
+  damageImmunity?: { level: number; types: DamageType[] }[];
 }
 
 export interface CharacterClass extends Class {

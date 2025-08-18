@@ -48,6 +48,8 @@ model Character {
   size               String?
   conditionAdvantage String[]
   damageResistance   String[]
+  damageImmunity     String[]
+
 }
 
 type CharacterSpecie {

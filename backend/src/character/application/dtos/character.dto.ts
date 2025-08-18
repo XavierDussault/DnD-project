@@ -38,6 +38,7 @@ export class CharacterDto implements Character {
     public darkvision: number,
     public conditionAdvantage: Condition[],
     public damageResistance: DamageType[],
+    public damageImmunity: DamageType[],
     public species?: CharacterSpecie,
     public speed?: number,
     public size?: Size,

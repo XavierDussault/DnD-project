@@ -45,6 +45,7 @@ export interface Character extends CharacterUpdatable {
   size?: Size;
   conditionAdvantage: Condition[];
   damageResistance: DamageType[];
+  damageImmunity: DamageType[];
 }
 
 export interface PreferenceOptions {

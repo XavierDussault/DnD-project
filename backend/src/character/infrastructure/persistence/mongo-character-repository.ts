@@ -66,6 +66,7 @@ export class MongoCharacterRepository implements CharacterRepository {
           size: character.size,
           conditionAdvantage: character.conditionAdvantage,
           damageResistance: character.damageResistance,
+          damageImmunity: character.damageImmunity,
         },
         create: {
           id: character.id,
@@ -103,6 +104,7 @@ export class MongoCharacterRepository implements CharacterRepository {
           size: character.size,
           conditionAdvantage: character.conditionAdvantage,
           damageResistance: character.damageResistance,
+          damageImmunity: character.damageImmunity,
         },
       });
       return this.mapToCharacter(savedValue);
@@ -236,6 +238,9 @@ export class MongoCharacterRepository implements CharacterRepository {
         Object.values(Condition).find((condition) => condition === advantage),
       ),
       damageResistance: character.damageResistance.map((resistance) =>
+        Object.values(DamageType).find((damage) => damage === resistance),
+      ),
+      damageImmunity: character.damageImmunity.map((resistance) =>
         Object.values(DamageType).find((damage) => damage === resistance),
       ),
     };

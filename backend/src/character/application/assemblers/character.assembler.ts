@@ -36,7 +36,21 @@ export class CharacterAssembler {
       ),
       character.darkvision,
       character.conditionAdvantage,
-      character.damageResistance,
+      Array.from(
+        new Set(
+          [
+            character.damageResistance,
+            this.characterStatsService.getClassDamageTypeModifiers(
+              character,
+              'damageResistance',
+            ),
+          ].flat(),
+        ),
+      ),
+      this.characterStatsService.getClassDamageTypeModifiers(
+        character,
+        'damageImmunity',
+      ),
       character.species,
       this.characterStatsService.calculateSpeed(character),
       character.size,

@@ -1,5 +1,4 @@
 import { Injectable } from '@nestjs/common';
-import { XP_TABLE } from '~dtos/constants/xp-table';
 import {
   AbilityScores,
   Character,
@@ -8,13 +7,23 @@ import {
   ClassLevel,
 } from '../domain/character';
 import { Ability } from '~dtos/enums/ability';
-import { CLASSES } from '~dtos/constants/classes/character-class';
+import {
+  CharacterClass,
+  Class,
+  CLASSES,
+  SubClass,
+} from '~dtos/constants/classes/character-class';
 import {
   findGlobalSpecies,
   mergeSpeciesFeatures,
 } from '~dtos/utils/speciesUtils';
 import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
 import { FeatName } from '~dtos/enums/feat-name';
+import {
+  findReferenceClass,
+  findReferenceSubClass,
+} from '~dtos/utils/classNameUtils';
+import { SubClassName } from '~dtos/enums/subclass-name';
 
 @Injectable()
 export class CharacterStatsService {
@@ -75,6 +84,54 @@ export class CharacterStatsService {
     return baseSpeed;
   }
 
+  getClassDamageTypeModifiers(
+    character: Character,
+    attribute: 'damageResistance' | 'damageImmunity',
+  ) {
+    const characterClasses: {
+      characterClass: CharacterClass;
+      level: number;
+    }[] = character.classes.map((characterClass) => ({
+      characterClass: findReferenceClass(
+        characterClass.name,
+        characterClass.edition,
+      ),
+      level: characterClass.level,
+    }));
+
+    const subClasses: {
+      characterClass: Class;
+      level: number;
+    }[] = character.choices.classSelection
+      .filter((choice) => choice.id.includes('subclass.'))
+      .map((choice) => {
+        const parentCharacterClass = characterClasses.find((characterClass) =>
+          characterClass.characterClass.subclasses.some(
+            (subclass) => subclass.name === choice.value,
+          ),
+        );
+
+        return {
+          characterClass: findReferenceSubClass(
+            choice.value as SubClassName,
+            parentCharacterClass.characterClass.edition,
+          ),
+          level: parentCharacterClass.level,
+        };
+      });
+
+    return Array.from(
+      new Set(
+        [
+          this.mapClassesToDamageTypeModifier(characterClasses, attribute),
+          this.mapClassesToDamageTypeModifier(subClasses, attribute),
+        ]
+          .flat()
+          .filter((type) => Boolean(type)),
+      ),
+    );
+  }
+
   private findAbilityImprovement(choices: Choice[], ability: Ability) {
     return choices.reduce(
       (counter, choice) =>
@@ -89,5 +146,22 @@ export class CharacterStatsService {
     return CLASSES.find(
       (characterClass) => characterClass.type === classLevel.name,
     );
+  }
+
+  private mapClassesToDamageTypeModifier(
+    characterClasses: {
+      characterClass: Class;
+      level: number;
+    }[],
+    attribute: 'damageResistance' | 'damageImmunity',
+  ) {
+    return characterClasses
+      .map(
+        (characterClass) =>
+          characterClass.characterClass[attribute]
+            ?.filter((r) => r.level <= characterClass.level)
+            .flatMap((r) => r.types),
+      )
+      .flat();
   }
 }

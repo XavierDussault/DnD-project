@@ -9,7 +9,6 @@ import { CharacterSpellService } from './character-spells.service';
 import { CharacterChoiceService } from './character-choices.service';
 import { XP_TABLE } from '~dtos/constants/xp-table';
 import { getReferenceClass } from './character.utils';
-import { ChoiceValidationService } from './choice-validation.service';
 @Injectable()
 export class CharacterClassSelectionService {
   constructor(

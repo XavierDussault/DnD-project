@@ -4,7 +4,10 @@ import { UpdateChoiceRequest } from 'src/character/api/requests/update-choice-re
 import { Character, Choice, Choices } from 'src/character/domain/character';
 import { CharacterProficiencyService } from '../character-proficiencies.service';
 import { SubClassName } from '~dtos/enums/subclass-name';
-import { findReferenceSubClass } from '~dtos/utils/classNameUtils';
+import {
+  findReferenceClass,
+  findReferenceSubClass,
+} from '~dtos/utils/classNameUtils';
 
 @Injectable()
 export class SubclassChoiceHandler implements ChoiceHandler {

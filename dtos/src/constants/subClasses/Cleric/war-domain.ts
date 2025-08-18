@@ -7,11 +7,18 @@ import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 import { getDivineStrikeFeature } from "./clericHelper";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { WeaponCategory } from "~dtos/enums/weapons/weapon-classification";
+import { DamageType } from "~dtos/enums/damage-type";
 
 export const WAR_DOMAIN: SubClass = {
   name: SubClassName.WAR_DOMAIN,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  damageResistance: [
+    {
+      level: 17,
+      types: [DamageType.PIERCING, DamageType.BLUDGEONING, DamageType.SLASHING],
+    },
+  ],
   spellsUpgrades: [
     {
       level: 1,
