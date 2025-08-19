@@ -33,6 +33,7 @@ export default function OptionSelect({
     getValues().choices.classSelection,
     getValues().choices.background,
     getValues().choices.species,
+    getValues().choices.abilityScores,
   ].flat();
 
   const currentValue = values.find((choice) => choice.id === id)?.value;
@@ -79,11 +80,15 @@ export default function OptionSelect({
         <CustomSelect
           label={label}
           control={control}
-          placeholder={text.placeholder(
-            text.placeholdersValues[
-              placeholdersValues as keyof FormsText["placeholdersValues"]
-            ],
-          )}
+          placeholder={
+            optionGroup.type === "baseScore"
+              ? "--"
+              : text.placeholder(
+                  text.placeholdersValues[
+                    placeholdersValues as keyof FormsText["placeholdersValues"]
+                  ],
+                )
+          }
           name={id}
           id={id}
           options={getAvailableOptions(optionGroup, character, currentValue)}
