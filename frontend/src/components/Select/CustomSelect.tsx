@@ -46,13 +46,16 @@ function CustomSelect({
 
   const { t } = useTranslation("forms");
 
+  const isNumberPlaceHolder = placeholder && placeholder === "--";
+
   const emptyOption = {
     value: "",
-    text:
-      placeholder ??
-      t("customSelectPlaceholder", {
-        name: label ? label.toLowerCase() : id.toLowerCase(),
-      }),
+    text: isNumberPlaceHolder
+      ? placeholder
+      : placeholder ??
+        t("customSelectPlaceholder", {
+          name: label ? label.toLowerCase() : id.toLowerCase(),
+        }),
   };
 
   const sectionsText: SectionText = t("sections", { returnObjects: true });
@@ -61,7 +64,10 @@ function CustomSelect({
     setIsOpen(!isOpen);
   };
 
-  const sortOptions = (a: Option, b: Option) => a.text.localeCompare(b.text);
+  const sortOptions = (a: Option, b: Option) =>
+    !isNaN(Number(a.text)) && !isNaN(Number(b.text))
+      ? Number(a.text) - Number(b.text)
+      : a.text.localeCompare(b.text);
 
   useEffect(() => {
     if (isOpen) {
