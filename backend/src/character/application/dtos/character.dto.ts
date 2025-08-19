@@ -15,6 +15,7 @@ import { AbilityScores } from '../../../../../dtos/src/dto/character-dto';
 import { Size } from '~dtos/enums/size';
 import { Condition } from '~dtos/enums/conditions';
 import { DamageType } from '~dtos/enums/damage-type';
+import { AbilityGenerationMethod } from '~dtos/enums/ability-generation-method';
 
 export class CharacterDto implements Character {
   constructor(
@@ -40,6 +41,7 @@ export class CharacterDto implements Character {
     public conditionImmunity: Condition[],
     public damageResistance: DamageType[],
     public damageImmunity: DamageType[],
+    public abilityGenerationMethod?: AbilityGenerationMethod,
     public species?: CharacterSpecie,
     public speed?: number,
     public size?: Size,

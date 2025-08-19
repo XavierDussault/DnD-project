@@ -24,6 +24,7 @@ import { CharacterSpeciesService } from './character-species.service';
 import { CharacterDto } from './dtos/character.dto';
 import { CharacterNotFoundException } from '../domain/exceptions/character-not-found-exception';
 import { AccountNotFoundException } from 'src/account/domain/exceptions/account-not-found-exception';
+import { AbilityGenerationMethod } from '~dtos/enums/ability-generation-method';
 @Injectable()
 export class CharacterService {
   private static readonly BASE_ABILITY_SCORE = { baseScore: 8, bonus: 0 };
@@ -208,6 +209,7 @@ export class CharacterService {
         classSelection: [],
         background: [],
         species: [],
+        abilityScores: [],
       },
       proficiencies: {
         armor: [],

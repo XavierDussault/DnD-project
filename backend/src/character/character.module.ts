@@ -24,6 +24,8 @@ import { CharacterStatsService } from './application/character-stats.service';
 import { FeatChoiceHandler } from './application/choice-handlers/feats-choice.handler';
 import { GeneralChoiceHandler } from './application/choice-handlers/general-choice.handler';
 import { ChoiceValidationService } from './application/choice-validation.service';
+import { AbilityGenerationChoiceHandler } from './application/choice-handlers/ability-generation-choice.handler';
+import { AbilityBaseScoreChoiceHandler } from './application/choice-handlers/ability-baseScore-choice.handler';
 
 @Module({
   controllers: [CharacterController],
@@ -47,6 +49,8 @@ import { ChoiceValidationService } from './application/choice-validation.service
     CharacteristicsChoiceHandler,
     FeatChoiceHandler,
     GeneralChoiceHandler,
+    AbilityGenerationChoiceHandler,
+    AbilityBaseScoreChoiceHandler,
     {
       provide: CHOICE_HANDLERS,
       useFactory: (
@@ -57,6 +61,8 @@ import { ChoiceValidationService } from './application/choice-validation.service
         charHandler: CharacteristicsChoiceHandler,
         featsHandler: FeatChoiceHandler,
         generalHandler: GeneralChoiceHandler,
+        abilityGenerationhandler: AbilityGenerationChoiceHandler,
+        baseScoreHandler: AbilityBaseScoreChoiceHandler,
       ) => [
         profHandler,
         bgHandler,
@@ -65,6 +71,8 @@ import { ChoiceValidationService } from './application/choice-validation.service
         charHandler,
         featsHandler,
         generalHandler,
+        abilityGenerationhandler,
+        baseScoreHandler,
       ],
       inject: [
         ProficiencyChoiceHandler,
@@ -74,6 +82,8 @@ import { ChoiceValidationService } from './application/choice-validation.service
         CharacteristicsChoiceHandler,
         FeatChoiceHandler,
         GeneralChoiceHandler,
+        AbilityGenerationChoiceHandler,
+        AbilityBaseScoreChoiceHandler,
       ],
     },
   ],

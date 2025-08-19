@@ -18,6 +18,7 @@ import {
   WeaponCategory,
   WeaponGroup,
 } from '~dtos/enums/weapons/weapon-classification';
+import { AbilityGenerationMethod } from '../../../../dtos/src/enums/ability-generation-method';
 
 export interface Character {
   id: string;
@@ -37,6 +38,7 @@ export interface Character {
   proficiencies: Proficiencies;
   spells: Spell[];
   spellbook: Spell[];
+  abilityGenerationMethod?: AbilityGenerationMethod;
   abilityScores: AbilityScores;
   darkvision: number;
   speed?: number;
@@ -75,6 +77,7 @@ export interface Choices {
   classSelection: Choice[];
   background: Choice[];
   species: Choice[];
+  abilityScores: Choice[];
 }
 
 export interface Choice {
@@ -97,7 +100,7 @@ export type AbilityScores = {
 };
 
 export type AbilityScore = {
-  baseScore: number;
+  baseScore?: number;
   bonus: number;
   scoreModifier?: number;
   overrideScore?: number;

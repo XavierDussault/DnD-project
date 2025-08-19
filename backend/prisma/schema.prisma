@@ -24,32 +24,33 @@ model Account {
 }
 
 model Character {
-  id                 String              @id @map("_id")
-  accountId          String
-  Account            Account             @relation(fields: [accountId], references: [id])
-  name               String
-  maxLevel           Int
-  proficiencyBonus   Int
-  xp                 Int
-  classes            ClassLevel[]
-  background         CharacterBackground
-  characteristics    Characteristics
-  notes              Notes
-  species            CharacterSpecie?
-  preferences        Preferences
-  healthPoints       HeathPoints
-  choices            Choices
-  proficiencies      Proficiencies
-  spells             Spell[]
-  spellbook          Spell[]
-  abilityScores      AbilityScores
-  darkvision         Int
-  speed              Int?
-  size               String?
-  conditionAdvantage String[]
-  conditionImmunity  String[]
-  damageResistance   String[]
-  damageImmunity     String[]
+  id                      String              @id @map("_id")
+  accountId               String
+  Account                 Account             @relation(fields: [accountId], references: [id])
+  name                    String
+  maxLevel                Int
+  proficiencyBonus        Int
+  xp                      Int
+  classes                 ClassLevel[]
+  background              CharacterBackground
+  characteristics         Characteristics
+  notes                   Notes
+  species                 CharacterSpecie?
+  preferences             Preferences
+  healthPoints            HeathPoints
+  choices                 Choices
+  proficiencies           Proficiencies
+  spells                  Spell[]
+  spellbook               Spell[]
+  abilityGenerationMethod String?
+  abilityScores           AbilityScores
+  darkvision              Int
+  speed                   Int?
+  size                    String?
+  conditionAdvantage      String[]
+  conditionImmunity       String[]
+  damageResistance        String[]
+  damageImmunity          String[]
 }
 
 type CharacterSpecie {
@@ -80,6 +81,7 @@ type Choices {
   classSelection Choice[]
   background     Choice[]
   species        Choice[]
+  abilityScores  Choice[]
 }
 
 type Choice {
@@ -112,7 +114,7 @@ type AbilityScores {
 }
 
 type AbilityScore {
-  baseScore     Int
+  baseScore     Int?
   bonus         Int
   scoreModifier Int?
   overrideScore Int?

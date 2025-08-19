@@ -23,90 +23,23 @@ import { SpeciesName } from '~dtos/enums/species/species-name';
 import { Size } from '~dtos/enums/size';
 import { Condition } from '~dtos/enums/conditions';
 import { DamageType } from '~dtos/enums/damage-type';
+import { AbilityGenerationMethod } from '~dtos/enums/ability-generation-method';
 
 @Injectable()
 export class MongoCharacterRepository implements CharacterRepository {
   constructor(private readonly prisma: PrismaService) {}
   async save(character: Character) {
     try {
+      const baseData = this.mapCharacterToDbData(character);
+
       const savedValue = await this.prisma.character.upsert({
         where: { id: character.id },
-        update: {
-          name: character.name,
-          preferences: character.preferences,
-          classes: character.classes,
-          background: character.background,
-          characteristics: character.characteristics,
-          notes: character.notes,
-          species: character.species,
-          maxLevel: character.maxLevel,
-          proficiencyBonus: character.proficiencyBonus,
-          xp: character.xp,
-          healthPoints: character.healthPoints,
-          choices: character.choices,
-          proficiencies: {
-            ...character.proficiencies,
-            tools: character.proficiencies.tools.map((tool) => tool.name),
-            skills: character.proficiencies.skills.map((skill) => skill.name),
-            languages: character.proficiencies.languages.map(
-              (language) => language.name,
-            ),
-          },
-          spells: character.spells.map((spell) => ({
-            name: spell.name,
-            edition: spell.edition,
-          })),
-          spellbook: character.spellbook.map((spell) => ({
-            name: spell.name,
-            edition: spell.edition,
-          })),
-          abilityScores: character.abilityScores,
-          darkvision: character.darkvision,
-          speed: character.speed,
-          size: character.size,
-          conditionAdvantage: character.conditionAdvantage,
-          conditionImmunity: character.conditionImmunity,
-          damageResistance: character.damageResistance,
-          damageImmunity: character.damageImmunity,
-        },
+        update: baseData,
         create: {
           id: character.id,
-          name: character.name,
-          maxLevel: character.maxLevel,
-          proficiencyBonus: character.proficiencyBonus,
-          xp: character.xp,
-          classes: character.classes,
-          background: character.background,
-          characteristics: character.characteristics,
-          notes: character.notes,
-          species: character.species,
           accountId: character.accountId,
-          preferences: character.preferences,
-          healthPoints: character.healthPoints,
-          choices: character.choices,
-          proficiencies: {
-            ...character.proficiencies,
-            tools: character.proficiencies.tools.map((tool) => tool.name),
-            skills: character.proficiencies.skills.map((skill) => skill.name),
-            languages: character.proficiencies.languages.map(
-              (language) => language.name,
-            ),
-          },
-          spells: character.spells.map((spell) => ({
-            name: spell.name,
-            edition: spell.edition,
-          })),
-          spellbook: character.spellbook.map((spell) =>
-            this.mapSpellModelToDatabaseObject(spell),
-          ),
-          abilityScores: character.abilityScores,
           darkvision: 0,
-          speed: character.speed,
-          size: character.size,
-          conditionAdvantage: character.conditionAdvantage,
-          conditionImmunity: character.conditionImmunity,
-          damageResistance: character.damageResistance,
-          damageImmunity: character.damageImmunity,
+          ...baseData,
         },
       });
       return this.mapToCharacter(savedValue);
@@ -139,6 +72,43 @@ export class MongoCharacterRepository implements CharacterRepository {
 
   async deleteById(characterId: string): Promise<void> {
     await this.prisma.character.delete({ where: { id: characterId } });
+  }
+
+  private mapCharacterToDbData(character: Character) {
+    return {
+      name: character.name,
+      preferences: character.preferences,
+      classes: character.classes,
+      background: character.background,
+      characteristics: character.characteristics,
+      notes: character.notes,
+      species: character.species,
+      maxLevel: character.maxLevel,
+      proficiencyBonus: character.proficiencyBonus,
+      xp: character.xp,
+      healthPoints: character.healthPoints,
+      choices: character.choices,
+      proficiencies: {
+        ...character.proficiencies,
+        tools: character.proficiencies.tools.map((tool) => tool.name),
+        skills: character.proficiencies.skills.map((skill) => skill.name),
+        languages: character.proficiencies.languages.map((l) => l.name),
+      },
+      spells: character.spells.map((spell) =>
+        this.mapSpellModelToDatabaseObject(spell),
+      ),
+      spellbook: character.spellbook.map((spell) =>
+        this.mapSpellModelToDatabaseObject(spell),
+      ),
+      abilityGenerationMethod: character.abilityGenerationMethod,
+      abilityScores: character.abilityScores,
+      speed: character.speed,
+      size: character.size,
+      conditionAdvantage: character.conditionAdvantage,
+      conditionImmunity: character.conditionImmunity,
+      damageResistance: character.damageResistance,
+      damageImmunity: character.damageImmunity,
+    };
   }
 
   private mapSpellToModel(spell: SpellDao) {
@@ -226,6 +196,9 @@ export class MongoCharacterRepository implements CharacterRepository {
         skills: this.mapSkills(character.proficiencies.skills),
         languages: this.mapLanguages(character.proficiencies.languages),
       },
+      abilityGenerationMethod: Object.values(AbilityGenerationMethod).find(
+        (method) => method === character.abilityGenerationMethod,
+      ),
       spells: character.spells.map((spell) => this.mapSpellToModel(spell)),
       spellbook: character.spellbook.map((spell) =>
         this.mapSpellToModel(spell),

@@ -7,27 +7,16 @@ import {
   ClassLevel,
 } from '../domain/character';
 import { Ability } from '~dtos/enums/ability';
-import {
-  CharacterClass,
-  Class,
-  CLASSES,
-  SubClass,
-} from '~dtos/constants/classes/character-class';
+import { Class, CLASSES } from '~dtos/constants/classes/character-class';
 import {
   findGlobalSpecies,
   mergeSpeciesFeatures,
 } from '~dtos/utils/speciesUtils';
 import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
 import { FeatName } from '~dtos/enums/feat-name';
-import {
-  findReferenceClass,
-  findReferenceSubClass,
-} from '~dtos/utils/classNameUtils';
-import { SubClassName } from '~dtos/enums/subclass-name';
 import { DamageType } from '~dtos/enums/damage-type';
 import { Condition } from '~dtos/enums/conditions';
 import { getClassesAndSubclasses } from './character.utils';
-import { getTotalAbilityScore } from '~dtos/constants/utils/classes-utils';
 import { AbilityScore } from '~dtos/dto/character-dto';
 
 @Injectable()
