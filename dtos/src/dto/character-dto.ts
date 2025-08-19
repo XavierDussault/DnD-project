@@ -17,6 +17,7 @@ import { SpeciesName } from "~dtos/enums/species/species-name";
 import { Size } from "~dtos/enums/size";
 import { Condition } from "~dtos/enums/conditions";
 import { DamageType } from "~dtos/enums/damage-type";
+import { AbilityGenerationMethod } from "~dtos/enums/ability-generation-method";
 
 export interface CharacterUpdatable {
   name: string;
@@ -24,6 +25,8 @@ export interface CharacterUpdatable {
   preferences: PreferenceOptions;
   healthPoints: HealthPoints;
   choices: Choices;
+  abilityGenerationMethod?: AbilityGenerationMethod;
+  abilityScores: AbilityScores;
   spells: Spell[];
   spellbook: Spell[];
   characteristics: Characteristics;
@@ -38,7 +41,6 @@ export interface Character extends CharacterUpdatable {
   classes: ClassLevel[];
   hitDice: string[];
   proficiencies: Proficiencies;
-  abilityScores: AbilityScores;
   background: CharacterBackground;
   darkvision: number;
   speed?: number;
@@ -77,6 +79,7 @@ export interface Choices {
   classSelection: Choice[];
   background: Choice[];
   species: Choice[];
+  abilityScores: Choice[];
 }
 
 export interface Choice {
@@ -99,7 +102,7 @@ export type AbilityScores = {
 };
 
 export type AbilityScore = {
-  baseScore: number;
+  baseScore?: number;
   bonus: number;
   scoreModifier?: number;
   overrideScore?: number;
