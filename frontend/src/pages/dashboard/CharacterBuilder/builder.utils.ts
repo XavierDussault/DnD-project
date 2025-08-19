@@ -33,6 +33,7 @@ export function getSelectedChoices(character: Character): Set<string> {
         selectedOptions.classSelection,
         selectedOptions.background,
         selectedOptions.species,
+        selectedOptions.abilityScores,
       ]
         .flat()
         .map((choice) => {
@@ -123,7 +124,7 @@ function getAvailableExpertise(
     )
     .map((option) => ({
       value: option.value,
-      text: translateOptionText("skills", option.value, "className"),
+      text: translateOptionText("skills", option.value as string, "className"),
     }));
 
   const thievesToolOption = optionGroup.options.find(
@@ -141,7 +142,7 @@ function getAvailableExpertise(
           ...thievesToolOption,
           text: translateOptionText(
             "tools",
-            thievesToolOption.value,
+            thievesToolOption.value as string,
             "className",
           ),
         },
@@ -165,7 +166,7 @@ function getAvailableSpells(
         currentValue,
       ) &&
       !spells.some((characterSpell) =>
-        equalsSpell(characterSpell, { name: option.value }),
+        equalsSpell(characterSpell, { name: option.value as string }),
       ),
   );
 }

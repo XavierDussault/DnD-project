@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
-import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/BuilderAbilityScoresText";
+import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/AbiltyScores/BuilderAbilityScoresText";
 import AbilityScoresTable from "./AbilityScores/AbilityScoresTable";
 import Paragraph from "./Paragraph";
 import useRouteData from "../../Characters/hooks/useRouteData";
@@ -36,7 +36,7 @@ function HelpPage() {
           ))}
         </div>
       ))}
-      {page?.includes("ability-scores") && (
+      {page?.includes("abilityScores") && (
         <AbilityScoresTable tableText={ABITILTY_TABLE_TEXT} />
       )}
     </>

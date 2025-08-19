@@ -7,7 +7,7 @@ export const BUILDER_ROUTES = [
   "className",
   "background",
   "species",
-  "ability-scores",
+  "abilityScores",
   "equipment",
   "next",
 ];
@@ -24,5 +24,5 @@ export const getBuilderMenuRoutes = (lng: string) =>
       form: `${route}-manage`,
       help: `${route}-help`,
       tabName: i18next.t(`${BUILDER_MENU_TRANSLATION_PATH}.${route}`, { lng }),
-    })
+    }),
   );

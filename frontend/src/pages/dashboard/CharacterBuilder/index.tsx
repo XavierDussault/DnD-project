@@ -45,11 +45,24 @@ function Main() {
             coinWeight: false,
           },
           healthPoints: { rolledHp: 1, hpModifier: 2, overrideHp: 0 },
-          choices: { classSelection: [], background: [], species: [] },
+          choices: {
+            classSelection: [],
+            background: [],
+            species: [],
+            abilityScores: [],
+          },
           spells: [],
           spellbook: [],
           characteristics: {},
           notes: {},
+          abilityScores: {
+            Charisma: { bonus: 0 },
+            Constitution: { bonus: 0 },
+            Dexterity: { bonus: 0 },
+            Intelligence: { bonus: 0 },
+            Strength: { bonus: 0 },
+            Wisdom: { bonus: 0 },
+          },
         },
   });
 
