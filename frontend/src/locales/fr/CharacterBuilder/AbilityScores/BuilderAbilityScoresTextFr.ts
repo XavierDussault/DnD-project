@@ -1,6 +1,14 @@
-import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/BuilderAbilityScoresText";
+import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/AbiltyScores/BuilderAbilityScoresText";
+import { FormsTextFr } from "../../FormsTextFr";
+import { AbilityGenersationMethodTextFr } from "./AbilityGenerationMethodTextFr";
 
 export const BuilderAbilityScoresTextFr: BuilderAbilityScoresText = {
+  title: "Scores d'abilité",
+  subtitle: "Calcul des scores",
+  form: FormsTextFr,
+  generationMethod: AbilityGenersationMethodTextFr,
+  calculationParagraph:
+    "Les calculs, y compris les scores de base définis ci-dessus et les modificateurs, se trouvent ci-dessous. Vous pouvez également ignorer les calculs automatiques ou les modifier dans le résumé de chaque compétence.",
   explanations: [
     {
       title: "Déterminer les scores d’abilités",
@@ -13,7 +21,7 @@ export const BuilderAbilityScoresTextFr: BuilderAbilityScoresText = {
       ],
     },
     {
-      title: "Méthode de géération",
+      title: "Méthode de génération",
       paragraphs: [
         {
           content: [

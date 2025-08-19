@@ -5,7 +5,7 @@ import { BuilderBackgroundTextFr } from "./Background/BuilderBackgroundTextFr";
 import { BuilderClassNameTextFr } from "./ClassName/BuilderClassNameTextFr";
 import { BuilderSpeciesTextFr } from "./Species/BuilderSpeciesTextFr";
 import { BuilderEquipmentTextFr } from "./BuilderEquipmentTextFr";
-import { BuilderAbilityScoresTextFr } from "./BuilderAbilityScoresTextFr";
+import { BuilderAbilityScoresTextFr } from "./AbilityScores/BuilderAbilityScoresTextFr";
 
 export const BuilderTextFr: BuilderText = {
   characterName: {
@@ -19,6 +19,6 @@ export const BuilderTextFr: BuilderText = {
   className: BuilderClassNameTextFr,
   background: BuilderBackgroundTextFr,
   species: BuilderSpeciesTextFr,
-  "ability-scores": BuilderAbilityScoresTextFr,
+  abilityScores: BuilderAbilityScoresTextFr,
   equipment: BuilderEquipmentTextFr,
 };

@@ -1,4 +1,4 @@
-import BuilderAbilityScoresText from "./BuilderAbilityScoresText";
+import BuilderAbilityScoresText from "./AbiltyScores/BuilderAbilityScoresText";
 import BuilderBackgroundText from "./Background/BuilderBackgroundText";
 import BuilderClassNameText from "./ClassName/BuilderClassNameText";
 import BuilderEquipmentText from "./BuilderEquipmentText";
@@ -15,6 +15,6 @@ export default interface BuilderText {
   className: BuilderClassNameText;
   background: BuilderBackgroundText;
   species: BuilderSpeciesText;
-  "ability-scores": BuilderAbilityScoresText;
+  abilityScores: BuilderAbilityScoresText;
   equipment: BuilderEquipmentText;
 }

@@ -1,6 +1,14 @@
-import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/BuilderAbilityScoresText";
+import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/AbiltyScores/BuilderAbilityScoresText";
+import { FormsTextEn } from "../../FormsTextEn";
+import { AbilityGenersationMethodTextEn } from "./AbilityGenerationMethodTextEn";
 
 export const BuilderAbilityScoresTextEn: BuilderAbilityScoresText = {
+  title: "Ability Scores",
+  subtitle: "Score Calculations",
+  calculationParagraph:
+    "Calculations, including the base scores you set above and any modifiers, are found below. You can also override any automatic calculations or modify them under each ability summary.",
+  form: FormsTextEn,
+  generationMethod: AbilityGenersationMethodTextEn,
   explanations: [
     {
       title: "Determine Ability Scores",
