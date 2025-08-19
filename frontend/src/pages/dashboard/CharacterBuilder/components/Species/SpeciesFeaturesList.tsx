@@ -4,23 +4,28 @@ import SpecieModalText from "@/locales/interfaces/CharacterBuilder/Species/Speci
 import { recalculateSpeciesOptions } from "./utils/speciesOptionsUtils";
 import { Character } from "~dtos/dto/character-dto";
 import { SpeciesName } from "~dtos/enums/species/species-name";
+import SpeciesNameText from "@/locales/interfaces/CharacterBuilder/Species/SpeciesNameText";
 
 interface Props {
   readonly character?: Character;
   readonly speciesFeatures?: Feature[];
   readonly lang: string;
-  readonly featuresText: SpecieModalText["features"];
+  readonly modalText: SpecieModalText;
+  readonly speciesText: SpeciesNameText;
   readonly canChoose?: boolean;
   readonly characterSpecies?: SpeciesName;
+  readonly displaySpeciesName?: boolean;
 }
 
 function SpeciesFeaturesList({
   character = undefined,
   speciesFeatures = [],
   lang,
-  featuresText,
+  modalText,
+  speciesText,
   canChoose = false,
   characterSpecies = undefined,
+  displaySpeciesName = false,
 }: Props) {
   return (
     character &&
@@ -36,9 +41,11 @@ function SpeciesFeaturesList({
           key={speciesFeatures.indexOf(feat)}
           feature={feat}
           lang={lang}
-          text={featuresText}
+          featuresText={modalText.features}
+          speciesText={speciesText}
           optionsGroup={canChoose ? recalculatedOptions : []}
           characterSpecies={characterSpecies}
+          displaySpeciesName={displaySpeciesName}
         />
       );
     })

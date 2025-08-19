@@ -70,7 +70,8 @@ function SpecieDetailModal({
           character={character}
           speciesFeatures={speciesFeature}
           lang={lang}
-          featuresText={text.features}
+          modalText={text}
+          speciesText={species}
           characterSpecies={referenceSpecies?.name}
         />
       </div>

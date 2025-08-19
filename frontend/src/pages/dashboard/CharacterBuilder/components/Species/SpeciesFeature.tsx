@@ -1,6 +1,5 @@
 import { useState } from "react";
 import Paragraph from "../Paragraph";
-import SpecieModalText from "@/locales/interfaces/CharacterBuilder/Species/SpecieModalText";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
 import { SpeciesFeature as Feature } from "~dtos/constants/species/species";
 import OptionSelect from "../OptionSelect";
@@ -10,21 +9,27 @@ import SpecieFeatureHeader from "./partials/SpecieFeature/SpecieFeatureHeader";
 import { useCharacterSpecieContext } from "./partials/hooks/useCharacterSpecieContext";
 import { SpeciesName } from "~dtos/enums/species/species-name";
 import { translateOptionText } from "../../builder.utils";
+import SpecieModalText from "@/locales/interfaces/CharacterBuilder/Species/SpecieModalText";
+import SpeciesNameText from "@/locales/interfaces/CharacterBuilder/Species/SpeciesNameText";
 
 interface Props {
   readonly feature: Feature;
   readonly characterSpecies?: SpeciesName;
   readonly lang: string;
-  readonly text: SpecieModalText["features"];
+  readonly featuresText: SpecieModalText["features"];
+  readonly speciesText: SpeciesNameText;
   readonly optionsGroup?: OptionGroup[];
+  readonly displaySpeciesName?: boolean;
 }
 
 function SpeciesFeature({
   feature,
   characterSpecies = undefined,
   lang,
-  text,
+  featuresText,
+  speciesText,
   optionsGroup = [],
+  displaySpeciesName = false,
 }: Props) {
   const { character } = useCharacterSpecieContext();
 
@@ -55,11 +60,14 @@ function SpeciesFeature({
     <div>
       <SpecieFeatureHeader
         feature={feature}
-        text={text}
+        featuresText={featuresText}
         optionsGroup={optionsGroup}
+        speciesName={characterSpecies}
+        speciesText={speciesText}
         onOpen={(value) => setIsOpen(value)}
         isOpen={isOpen}
         isMissingValue={isMissingValue}
+        displaySpeciesName={displaySpeciesName}
       />
       {isOpen && (
         <div className="relative top-[-10px] mx-0.5 block border-x-2 border-x-[#ece9e9] bg-white px-[15px] py-5 text-sm leading-[1.7] after:absolute after:inset-x-[-2px] after:bottom-[-8px] after:h-[28px] after:bg-paper-bottom after:bg-[length:100%_28px] after:bg-no-repeat after:content-[''] ">
@@ -101,7 +109,7 @@ function SpeciesFeature({
                             : undefined,
                       })),
                     }}
-                    text={text.select}
+                    text={featuresText.select}
                     character={character}
                     onSelectionChange={(value) => handleSelectChange(value)}
                   />

@@ -3,18 +3,20 @@ import { useCharacterSpecieContext } from "../hooks/useCharacterSpecieContext";
 import { mergeSpeciesFeatures } from "~dtos/utils/speciesUtils";
 import SpeciesFeaturesList from "../../SpeciesFeaturesList";
 import SpecieModalText from "@/locales/interfaces/CharacterBuilder/Species/SpecieModalText";
+import SpeciesNameText from "@/locales/interfaces/CharacterBuilder/Species/SpeciesNameText";
 
 function SpecieFeatureTabBody() {
   const { t, i18n } = useTranslation("characterBuilder", {
     keyPrefix: "species",
   });
 
-  const SPECIE_MODAL_FEATURES_TEXT: SpecieModalText["features"] = t(
-    "specieModal.features",
-    {
-      returnObjects: true,
-    },
-  );
+  const SPECIE_MODAL_TEXT: SpecieModalText = t("specieModal", {
+    returnObjects: true,
+  });
+
+  const SPECIE_NAME_TEXT: SpeciesNameText = t("species", {
+    returnObjects: true,
+  });
 
   const { character, referenceSpecies, parentSpecies } =
     useCharacterSpecieContext();
@@ -30,7 +32,8 @@ function SpecieFeatureTabBody() {
           character={character}
           speciesFeatures={speciesFeature}
           lang={i18n.language}
-          featuresText={SPECIE_MODAL_FEATURES_TEXT}
+          modalText={SPECIE_MODAL_TEXT}
+          speciesText={SPECIE_NAME_TEXT}
           canChoose
           characterSpecies={referenceSpecies?.name}
         />
