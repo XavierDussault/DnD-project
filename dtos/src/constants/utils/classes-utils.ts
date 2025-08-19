@@ -143,11 +143,20 @@ export function mapMetamagic() {
 
 export function getTotalAbilityScore(
   ability: Ability,
-  abilityScores: AbilityScores,
+  abilityScores?: AbilityScores,
 ) {
-  const { baseScore, bonus } = abilityScores[ability];
+  if (!abilityScores) {
+    return 0;
+  }
 
-  return baseScore + bonus;
+  const { baseScore, bonus, overrideScore, scoreModifier } =
+    abilityScores[ability];
+
+  if (overrideScore) {
+    return overrideScore;
+  }
+
+  return Math.min(baseScore ? baseScore + bonus + (scoreModifier ?? 0) : 0, 30);
 }
 
 export function getAbilityScoreModifier(

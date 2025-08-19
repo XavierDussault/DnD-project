@@ -70,7 +70,7 @@ export interface SubClass extends Class, DescriptionText {
 }
 
 export interface OptionGroup {
-  section: "classSelection" | "background" | "species";
+  section: "classSelection" | "background" | "species" | "abilityScores";
   type: string;
   isInfinite: boolean;
   options: (Option | DescribedOption)[];
