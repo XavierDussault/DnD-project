@@ -108,6 +108,7 @@ export class MongoCharacterRepository implements CharacterRepository {
       conditionImmunity: character.conditionImmunity,
       damageResistance: character.damageResistance,
       damageImmunity: character.damageImmunity,
+      diceGroups: character.diceGroups,
     };
   }
 

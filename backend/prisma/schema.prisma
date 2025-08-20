@@ -51,6 +51,7 @@ model Character {
   conditionImmunity       String[]
   damageResistance        String[]
   damageImmunity          String[]
+  diceGroups              DiceGroup[]
 }
 
 type CharacterSpecie {
@@ -148,4 +149,12 @@ type Notes {
   enemies       String?
   backstory     String?
   other         String?
+}
+
+type DiceGroup {
+  rolls Dice[]
+}
+
+type Dice {
+  dice Int[]
 }
