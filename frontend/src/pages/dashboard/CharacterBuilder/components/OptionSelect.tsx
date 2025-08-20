@@ -17,6 +17,7 @@ interface Props {
   readonly onSelectionChange?: (
     updateChoiceRequest: UpdateChoiceRequest,
   ) => void;
+  readonly compactDisplay?: boolean;
 }
 
 export default function OptionSelect({
@@ -27,6 +28,7 @@ export default function OptionSelect({
   optionGroup,
   character = undefined,
   onSelectionChange = undefined,
+  compactDisplay = false,
 }: Props) {
   const { getValues, control } = useFormContext<Character>();
   const values = [
@@ -81,7 +83,7 @@ export default function OptionSelect({
           label={label}
           control={control}
           placeholder={
-            optionGroup.type === "baseScore"
+            compactDisplay
               ? "--"
               : text.placeholder(
                   text.placeholdersValues[
