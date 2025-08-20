@@ -36,7 +36,11 @@ export function InputField({
 
   return (
     <div>
-      {label && <FormLabel htmlFor={name}> {label}</FormLabel>}
+      {label && (
+        <FormLabel htmlFor={name} className="text-sm">
+          {label}
+        </FormLabel>
+      )}
       <InputGroup>
         {startContent && <InputGroup.Text>{startContent}</InputGroup.Text>}
         <FormInput

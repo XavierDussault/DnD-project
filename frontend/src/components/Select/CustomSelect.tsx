@@ -65,8 +65,8 @@ function CustomSelect({
   };
 
   const sortOptions = (a: Option, b: Option) =>
-    !isNaN(Number(a.text)) && !isNaN(Number(b.text))
-      ? Number(a.text) - Number(b.text)
+    !isNaN(Number(a.value)) && !isNaN(Number(b.value))
+      ? Number(a.value) - Number(b.value)
       : a.text.localeCompare(b.text);
 
   useEffect(() => {
@@ -176,7 +176,7 @@ function CustomSelect({
 
           {description && <p className="mb-1 text-sm">{description}</p>}
           <div
-            className={`flex rounded-md ${
+            className={`flex rounded-md normal-case ${
               openDirection === "up" ? "flex-col-reverse" : "flex-col"
             } ${isOpen && "border-primary/40  ring-4 ring-primary/20 "}`}
           >
