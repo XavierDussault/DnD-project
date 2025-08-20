@@ -13,13 +13,13 @@ export default function DiceRoll({ dice = [], character, text, lang }: Props) {
   // TODO OptionSelect id
 
   return (
-    <div className="flex flex-col mt-2.5 w-1/3 px-[5px] py-0 h-[7.375rem] md:w-1/6">
+    <div className="flex flex-col mt-2.5 w-1/3 px-[5px] py-0 h-[7.375rem] justify-end text-center md:w-1/6">
       <div
         className={`items-center flex text-[25px] font-bold justify-between ${
           topSum !== 0 ? "text-black" : "text-[#75838b]"
         }`}
       >
-        <span className="flex-1 leading-normal m-y-2.5">
+        <span className="flex-1 leading-normal m-y-2.5 items-center ">
           {topSum !== 0 ? topSum : "--"}
         </span>
       </div>
