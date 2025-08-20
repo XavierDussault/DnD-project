@@ -31,6 +31,7 @@ export interface CharacterUpdatable {
   spellbook: Spell[];
   characteristics: Characteristics;
   notes: CharacterNotes;
+  diceGroups: DiceGroup[];
 }
 
 export interface Character extends CharacterUpdatable {
@@ -137,3 +138,7 @@ export interface CharacterNotes {
   backstory?: string;
   other?: string;
 }
+
+export type DiceGroup = {
+  roll: { dice: number[] };
+};
