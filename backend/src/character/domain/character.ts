@@ -47,6 +47,7 @@ export interface Character {
   conditionImmunity: Condition[];
   damageResistance: DamageType[];
   damageImmunity: DamageType[];
+  diceGroups: DiceGroup[];
 }
 
 export interface PreferencesOptions {
@@ -110,3 +111,7 @@ export interface CharacterBackground {
   feature: BackgroundName;
   characteristics: BackgroundName;
 }
+
+export type DiceGroup = {
+  rolls: { dice: number[] }[];
+};

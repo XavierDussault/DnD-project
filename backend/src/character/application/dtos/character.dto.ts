@@ -1,4 +1,4 @@
-import { Choices } from 'src/character/domain/character';
+import { Choices, DiceGroup } from 'src/character/domain/character';
 import Spell from '~dtos/constants/spells/spell';
 import {
   Character,
@@ -41,6 +41,7 @@ export class CharacterDto implements Character {
     public conditionImmunity: Condition[],
     public damageResistance: DamageType[],
     public damageImmunity: DamageType[],
+    public diceGroups: DiceGroup[],
     public abilityGenerationMethod?: AbilityGenerationMethod,
     public species?: CharacterSpecie,
     public speed?: number,

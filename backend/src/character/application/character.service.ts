@@ -234,6 +234,7 @@ export class CharacterService {
       conditionImmunity: [],
       damageResistance: [],
       damageImmunity: [],
+      diceGroups: [{ rolls: [{ dice: [] }] }],
     };
   }
 
