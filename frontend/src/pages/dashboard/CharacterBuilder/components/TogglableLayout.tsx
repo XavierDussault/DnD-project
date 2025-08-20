@@ -36,7 +36,7 @@ function TogglableLayout({
     >
       {children}
       <Lucide
-        icon="ChevronDown"
+        icon="ChevronUp"
         strokeWidth={2}
         size={28}
         className={`ml-[5px] cursor-pointer transition-all duration-200 ${
