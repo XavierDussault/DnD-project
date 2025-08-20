@@ -1,12 +1,27 @@
 import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/AbiltyScores/BuilderAbilityScoresText";
 import { FormsTextFr } from "../../FormsTextFr";
 import { AbilityGenersationMethodTextFr } from "./AbilityGenerationMethodTextFr";
+import { AbilityTextFr } from "../../Character/AbilityTextFr";
 
 export const BuilderAbilityScoresTextFr: BuilderAbilityScoresText = {
   title: "Scores d'abilité",
   subtitle: "Calcul des scores",
   form: FormsTextFr,
   generationMethod: AbilityGenersationMethodTextFr,
+  abilities: AbilityTextFr,
+  pointsRemaining: "Points restants",
+  rolledSection: {
+    header: "Groupes de dés lancés",
+    body: {
+      addGroup: "+Ajouter un groupe",
+      groupCount: (count: number) => `Groupes: ${count}`,
+      deleteGroup: "Supprimer le groupe",
+      resetGroup: "Réinitialiser le groupe",
+      applyAbilities: "Appliquer les scores",
+      roll: "Lancer",
+    },
+    form: FormsTextFr,
+  },
   calculationParagraph:
     "Les calculs, y compris les scores de base définis ci-dessus et les modificateurs, se trouvent ci-dessous. Vous pouvez également ignorer les calculs automatiques ou les modifier dans le résumé de chaque compétence.",
   explanations: [

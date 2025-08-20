@@ -1,6 +1,7 @@
 import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/AbiltyScores/BuilderAbilityScoresText";
 import { FormsTextEn } from "../../FormsTextEn";
 import { AbilityGenersationMethodTextEn } from "./AbilityGenerationMethodTextEn";
+import { AbilityTextEn } from "../../Character/AbilityTextEn";
 
 export const BuilderAbilityScoresTextEn: BuilderAbilityScoresText = {
   title: "Ability Scores",
@@ -9,6 +10,20 @@ export const BuilderAbilityScoresTextEn: BuilderAbilityScoresText = {
     "Calculations, including the base scores you set above and any modifiers, are found below. You can also override any automatic calculations or modify them under each ability summary.",
   form: FormsTextEn,
   generationMethod: AbilityGenersationMethodTextEn,
+  abilities: AbilityTextEn,
+  pointsRemaining: "Points Remaining",
+  rolledSection: {
+    header: "Dice Roll Groups",
+    body: {
+      addGroup: "+Add Group",
+      groupCount: (count: number) => `Groups: ${count}`,
+      deleteGroup: "Delete group",
+      resetGroup: "Reset group",
+      applyAbilities: "Apply Ability Scores",
+      roll: "Roll",
+    },
+    form: FormsTextEn,
+  },
   explanations: [
     {
       title: "Determine Ability Scores",
