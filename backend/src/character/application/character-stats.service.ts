@@ -61,13 +61,13 @@ export class CharacterStatsService {
     );
     const speciesFeatures = mergeSpeciesFeatures(
       parentSpecies,
-      referenceSpecies.name,
+      referenceSpecies?.name,
     );
 
     const fleetOfFootFeature = speciesFeatures.find(
       (feat) => feat.name === SpeciesFeatureName.FLEET_OF_FOOT,
     );
-    let baseSpeed = fleetOfFootFeature?.speed ?? parentSpecies.speed;
+    let baseSpeed = fleetOfFootFeature?.speed ?? parentSpecies?.speed;
 
     const hasMobileFeat = [
       character.choices.classSelection,

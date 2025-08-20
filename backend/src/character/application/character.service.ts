@@ -234,7 +234,13 @@ export class CharacterService {
       conditionImmunity: [],
       damageResistance: [],
       damageImmunity: [],
-      diceGroups: [{ rolls: [{ dice: [] }] }],
+      diceGroups: [
+        {
+          rolls: [...Array(6)].map(() => ({
+            dice: [],
+          })),
+        },
+      ],
     };
   }
 
