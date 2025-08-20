@@ -17,6 +17,7 @@ import { Character } from "~dtos/dto/character-dto";
 import RolledAbilitySelection from "./RolledAbilitySelection";
 import AbilityGenerationSelector from "./AbilityGenerationSelector";
 import ScoreCalculation from "./ScoreCalculation";
+import PointBuySelection from "./PointBuySelection";
 
 function Main() {
   const { characterId } = useRouteData();
@@ -92,7 +93,7 @@ function Main() {
         );
       case AbilityGenerationMethod.POINT_BUY:
         return (
-          <StandardArrayAbilitySelection
+          <PointBuySelection
             character={character}
             lang={lang}
             text={ABILITY_PAGE_TEXT}
