@@ -140,5 +140,5 @@ export interface CharacterNotes {
 }
 
 export type DiceGroup = {
-  rolls: { dice: number[] };
+  rolls: { dice: number[] }[];
 };
