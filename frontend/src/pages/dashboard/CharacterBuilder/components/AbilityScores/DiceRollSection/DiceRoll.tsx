@@ -37,9 +37,10 @@ export default function DiceRoll({
       </div>
 
       <div className="items-center flex justify-center flex-wrap text-xs font-medium mt-0 mx-auto mb-1.5 max-w-[100px]">
-        {dice.map((die, i) => (
-          <Die die={die} isLast={i === dice.length - 1} />
-        ))}
+        {dice.map((die, i) => {
+          const key = `die.${i}`;
+          return <Die die={die} isLast={i === dice.length - 1} key={key} />;
+        })}
       </div>
 
       {topSum === 0 ? (

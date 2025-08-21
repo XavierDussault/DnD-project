@@ -1,6 +1,9 @@
 import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
 import DiceGroup from "./DiceGroup";
 import { DiceRollSectionBodyProps } from "./DiceRollSection";
+import { UpdateDiceGroupRequest } from "~dtos/requests/character/update-dice-group-request";
+import { calculateTopThreeSum } from "~dtos/utils/abilityUtils";
+import { Ability } from "~dtos/enums/ability";
 
 export default function DiceRollSectionBody({
   character,
@@ -16,6 +19,30 @@ export default function DiceRollSectionBody({
     applyRolledAbilities,
     updateChoice,
   } = useCharacter(character.id);
+
+  const handleApplyRolls = (value: UpdateDiceGroupRequest) => {
+    const group = character.diceGroups.find((g) => g.id === value.diceGroupId);
+    if (!group) return;
+
+    const groupChoices = character.choices.abilityScores.filter((choice) =>
+      choice.id.endsWith(value.diceGroupId),
+    );
+    const needsUpdate = groupChoices.some((choice) => {
+      const [_, rollIndexStr] = choice.id.split(".");
+      const rollIndex = parseInt(rollIndexStr ?? "0", 10);
+      const ability = choice.value;
+
+      const roll = group.rolls[rollIndex];
+      const expected = roll ? calculateTopThreeSum(roll.dice) : undefined;
+      const current = character.abilityScores[ability as Ability].baseScore;
+
+      return expected !== undefined && current !== expected;
+    });
+
+    if (needsUpdate) {
+      applyRolledAbilities(value);
+    }
+  };
 
   return (
     <div className="relative">
@@ -44,7 +71,7 @@ export default function DiceRollSectionBody({
           lang={lang}
           text={text}
           onRemove={removeDiceGroup}
-          onApply={applyRolledAbilities}
+          onApply={handleApplyRolls}
           onReset={resetDiceGroup}
           onRoll={rollDiceGroup}
           onSelectChange={updateChoice}
