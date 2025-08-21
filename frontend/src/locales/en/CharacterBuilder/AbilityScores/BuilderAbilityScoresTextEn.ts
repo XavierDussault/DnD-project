@@ -24,6 +24,7 @@ export const BuilderAbilityScoresTextEn: BuilderAbilityScoresText = {
       roll: "Roll",
     },
     form: FormsTextEn,
+    abilities: AbilityTextEn,
   },
   explanations: [
     {

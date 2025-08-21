@@ -22,6 +22,7 @@ export const BuilderAbilityScoresTextFr: BuilderAbilityScoresText = {
       roll: "Lancer",
     },
     form: FormsTextFr,
+    abilities: AbilityTextFr,
   },
   calculationParagraph:
     "Les calculs, y compris les scores de base définis ci-dessus et les modificateurs, se trouvent ci-dessous. Vous pouvez également ignorer les calculs automatiques ou les modifier dans le résumé de chaque compétence.",

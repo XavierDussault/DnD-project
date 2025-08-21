@@ -23,6 +23,7 @@ export default interface BuilderAbilityScoresText {
       roll: string;
     };
     form: FormsText;
+    abilities: AbilityText;
   };
   explanations: ExplanationSectionText[];
   pointsTable: { title: string; scoreHeader: string; costHeader: string };
