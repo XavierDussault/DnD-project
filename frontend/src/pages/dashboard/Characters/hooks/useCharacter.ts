@@ -14,6 +14,7 @@ import {
   updateCharacterCharacteristics,
   updateCharacterNotes,
   updateCharacterSpecies,
+  updateDiceGroup,
 } from "../services/character-service";
 import { Character } from "~dtos/dto/character-dto";
 import useDisplayError from "@/hooks/useDisplayError";
@@ -93,6 +94,12 @@ function useCharacter(characterId = "") {
   const changeSpecies = useCharacterMutation((data) =>
     updateCharacterSpecies(characterId, data),
   );
+  const addDiceGroup = useCharacterMutation(() =>
+    updateDiceGroup(characterId, "add"),
+  );
+  const removeDiceGroup = useCharacterMutation((data) =>
+    updateDiceGroup(characterId, "remove", data),
+  );
 
   const isPending = [
     fetchCharacterPending,
@@ -109,6 +116,8 @@ function useCharacter(characterId = "") {
     updateCharacteristics.isPending,
     updateNotes.isPending,
     changeSpecies.isPending,
+    addDiceGroup.isPending,
+    removeDiceGroup.isPending,
   ].some(Boolean);
 
   const error = [
@@ -126,6 +135,8 @@ function useCharacter(characterId = "") {
     updateCharacteristics.error,
     updateNotes.error,
     changeSpecies.error,
+    addDiceGroup.error,
+    removeDiceGroup.error,
   ].find((err) => err !== null && err !== undefined);
 
   return {
@@ -142,6 +153,8 @@ function useCharacter(characterId = "") {
     updateCharacteristics: updateCharacteristics.mutate,
     updateNotes: updateNotes.mutate,
     changeSpecies: changeSpecies.mutate,
+    addDiceGroup: addDiceGroup.mutate,
+    removeDiceGroup: removeDiceGroup.mutate,
     character,
     isPending,
     error,

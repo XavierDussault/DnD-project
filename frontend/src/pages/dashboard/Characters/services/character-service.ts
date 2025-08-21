@@ -68,6 +68,13 @@ export const updateCharacterNotes = (id: string, data: any) =>
 export const updateCharacterSpecies = (id: string, data: any) =>
   apiPatch<Character, any>(`${API_ENDPOINT}/${id}/species`, data);
 
+export const updateDiceGroup = (
+  id: string,
+  action: "add" | "remove",
+  data?: any,
+) =>
+  apiPatch<Character, any>(`${API_ENDPOINT}/${id}/diceGroups/${action}`, data);
+
 export async function deleteCharacter(characterId: string) {
   await apiDelete(`${API_ENDPOINT}/${characterId}`);
   return characterId;
