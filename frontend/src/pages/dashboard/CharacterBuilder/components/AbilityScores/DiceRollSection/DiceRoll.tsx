@@ -3,6 +3,7 @@ import OptionSelect from "../../OptionSelect";
 import { DiceRollSectionBodyProps } from "./DiceRollSection";
 import Die from "./Die";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
+import { calculateTopThreeSum } from "~dtos/utils/abilityUtils";
 
 interface Props extends DiceRollSectionBodyProps {
   readonly id: string;
@@ -20,8 +21,7 @@ export default function DiceRoll({
   text,
   lang,
 }: Props) {
-  const sortedDesc = dice.sort((a, b) => b - a);
-  const topSum = sortedDesc.slice(0, 3).reduce((sum, n) => sum + n, 0);
+  const topSum = calculateTopThreeSum(dice);
   // TODO OptionSelect id
 
   return (

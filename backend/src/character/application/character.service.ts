@@ -213,6 +213,12 @@ export class CharacterService {
     );
   }
 
+  async applyRolledAbilities(characterId: string, diceGroupId: string) {
+    return await this.getAndUpdateCharacter(characterId, (character) =>
+      this.abilityService.applyRolledAbilities(character, diceGroupId),
+    );
+  }
+
   private static createNewCharacter(account: Account): Character {
     return {
       id: randomUUID(),

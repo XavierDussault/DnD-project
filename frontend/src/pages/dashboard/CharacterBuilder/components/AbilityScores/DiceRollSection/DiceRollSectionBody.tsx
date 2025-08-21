@@ -13,6 +13,7 @@ export default function DiceRollSectionBody({
     removeDiceGroup,
     resetDiceGroup,
     rollDiceGroup,
+    applyRolledAbilities,
     updateChoice,
   } = useCharacter(character.id);
 
@@ -43,7 +44,7 @@ export default function DiceRollSectionBody({
           lang={lang}
           text={text}
           onRemove={removeDiceGroup}
-          onApply={() => {}}
+          onApply={applyRolledAbilities}
           onReset={resetDiceGroup}
           onRoll={rollDiceGroup}
           onSelectChange={updateChoice}

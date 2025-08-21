@@ -218,4 +218,15 @@ export class CharacterController {
       rollIndex,
     );
   }
+
+  @Patch(':characterId/diceGroups/apply')
+  async applyRolledAbilities(
+    @Param('characterId') characterId: string,
+    @Body() { diceGroupId }: UpdateDiceGroupRequest,
+  ) {
+    return await this.characterService.applyRolledAbilities(
+      characterId,
+      diceGroupId,
+    );
+  }
 }

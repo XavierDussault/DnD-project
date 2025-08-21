@@ -106,6 +106,9 @@ function useCharacter(characterId = "") {
   const rollDiceGroup = useCharacterMutation((data) =>
     updateDiceGroup(characterId, "roll", data),
   );
+  const applyRolledAbilities = useCharacterMutation((data) =>
+    updateDiceGroup(characterId, "apply", data),
+  );
 
   const isPending = [
     fetchCharacterPending,
@@ -126,6 +129,7 @@ function useCharacter(characterId = "") {
     removeDiceGroup.isPending,
     resetDiceGroup.isPending,
     rollDiceGroup.isPending,
+    applyRolledAbilities.isPending,
   ].some(Boolean);
 
   const error = [
@@ -147,6 +151,7 @@ function useCharacter(characterId = "") {
     removeDiceGroup.error,
     resetDiceGroup.error,
     rollDiceGroup.error,
+    applyRolledAbilities.error,
   ].find((err) => err !== null && err !== undefined);
 
   return {
@@ -167,6 +172,7 @@ function useCharacter(characterId = "") {
     removeDiceGroup: removeDiceGroup.mutate,
     resetDiceGroup: resetDiceGroup.mutate,
     rollDiceGroup: rollDiceGroup.mutate,
+    applyRolledAbilities: applyRolledAbilities.mutate,
     character,
     isPending,
     error,

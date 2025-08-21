@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { Character } from '../domain/character';
 import { randomUUID } from 'crypto';
+import { calculateTopThreeSum } from '~dtos/utils/abilityUtils';
 
 @Injectable()
 export class CharacterAbilityService {
@@ -50,6 +51,27 @@ export class CharacterAbilityService {
           }
         : group,
     );
+  }
+
+  applyRolledAbilities(character: Character, diceGroupId: string) {
+    const groupChoices = (character.choices.abilityScores ?? []).filter(
+      (choice) => choice.id.endsWith(diceGroupId),
+    );
+
+    const group = character.diceGroups.find((g) => g.id === diceGroupId);
+    if (group) {
+      for (const choice of groupChoices) {
+        const [_, rollIndexStr] = choice.id.split('.');
+        const rollIndex = parseInt(rollIndexStr, 10);
+        const ability = choice.value;
+
+        const roll = group.rolls[rollIndex];
+
+        character.abilityScores[ability].baseScore = roll
+          ? calculateTopThreeSum(roll.dice)
+          : character.abilityScores[ability].baseScore;
+      }
+    }
   }
 
   private rollD6Die(): number {
