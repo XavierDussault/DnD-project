@@ -185,6 +185,27 @@ function getAvailableSavingThrows(
   );
 }
 
+function getAvailableRollAbilities(
+  character: Character,
+  optionGroup: OptionGroup,
+  currentValue: string,
+) {
+  const currentChoice = character.choices.abilityScores.find(
+    (choice) => choice.value === currentValue,
+  );
+
+  const diceGroupId = currentChoice?.id.split(".")[2] ?? "";
+
+  return optionGroup.options.filter(
+    (option) =>
+      keepCurrent(option, currentValue) ||
+      !character.choices.abilityScores.find(
+        (choice) =>
+          choice.id.includes(diceGroupId) && choice.value === option.value,
+      ),
+  );
+}
+
 function filterPossibleChoices(
   character: Character,
   optionGroup: OptionGroup,
@@ -202,6 +223,8 @@ const isNotSelectedOrIsCurrent = (
   currentValue: string,
 ) => {
   const allSelectedValues = getSelectedChoices(character);
+
+  console.log(groupType, currentValue, allSelectedValues);
 
   return (
     keepCurrent(option, currentValue) ||
@@ -265,6 +288,10 @@ export function getAvailableOptions(
 
   if (optionGroup.type === "savingThrows" || optionGroup.type === "Resilient") {
     return getAvailableSavingThrows(character, optionGroup, currentValue);
+  }
+
+  if (optionGroup.type === "abilities") {
+    return getAvailableRollAbilities(character, optionGroup, currentValue);
   }
 
   return mapToSectionedOptions(
