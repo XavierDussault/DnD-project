@@ -93,7 +93,12 @@ export default function OptionSelect({
           }
           name={id}
           id={id}
-          options={getAvailableOptions(optionGroup, character, currentValue)}
+          options={getAvailableOptions(
+            optionGroup,
+            character,
+            id,
+            currentValue,
+          )}
           className="mt-2.5"
           allowEmpty
           value={currentValue}
