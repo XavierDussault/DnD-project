@@ -25,6 +25,16 @@ export default interface BuilderAbilityScoresText {
     form: FormsText;
     abilities: AbilityText;
   };
+  summary: {
+    totalScore: string;
+    modifier: string;
+    baseScore: string;
+    bonus: string;
+    setScrore: string;
+    stackingBonus: string;
+    otherModifier: string;
+    overrideScore: string;
+  };
   explanations: ExplanationSectionText[];
   pointsTable: { title: string; scoreHeader: string; costHeader: string };
 }

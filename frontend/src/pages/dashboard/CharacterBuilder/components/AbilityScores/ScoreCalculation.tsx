@@ -37,6 +37,8 @@ export default function ScoreCalculation({ character, text }: Props) {
             ability={ability}
             character={character}
             icon={abilityIcons[ability]}
+            text={text.summary}
+            abilities={text.abilities}
           />
         ))}
       </div>

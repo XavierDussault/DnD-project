@@ -1,4 +1,6 @@
 import FormInput from "@/components/Base/Form/FormInput";
+import AbilityText from "@/locales/interfaces/Character/AbilityText";
+import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/AbiltyScores/BuilderAbilityScoresText";
 import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
 import {
   getAbilityScoreModifier,
@@ -11,12 +13,16 @@ interface Props {
   readonly ability: Ability;
   readonly character: Character;
   readonly icon: string;
+  readonly text: BuilderAbilityScoresText["summary"];
+  readonly abilities: AbilityText;
 }
 
 export default function AbilityScoreSummary({
   ability,
   character,
   icon,
+  text,
+  abilities,
 }: Props) {
   // TODO extract ± signs from modifier numbers
   // TODO set score and stacking bonus from magic items
@@ -35,13 +41,13 @@ export default function AbilityScoreSummary({
       <div className="flex items-center bg-[#242528] p-2.5">
         <img src={icon} alt="" className="mr-[5px] size-[18px]" />
         <div className="font-roboto-condensed font-bold uppercase leading-[1.1] text-white">
-          {ability}
+          {abilities[ability]}
         </div>
       </div>
       <div className="table w-full border-collapse border border-[#edeae8]">
         <div className="table-row bg-[#a1c3ec] font-medium">
           <div className="table-cell border border-[#edeae8] px-2.5 py-[5px] align-middle leading-none">
-            Total Score
+            {text.totalScore}
           </div>
           <div className="table-cell w-[4.375rem] border-b border-l-2 bg-[#fefefe] p-[5px] text-center">
             {totalScore > 0 ? totalScore : "--"}
@@ -49,7 +55,7 @@ export default function AbilityScoreSummary({
         </div>
         <div className="table-row bg-[#a1c3ec] font-medium">
           <div className="table-cell border border-[#edeae8] px-2.5 py-[5px] align-middle leading-none">
-            Modifier
+            {text.modifier}
           </div>
           <div className="table-cell w-[4.375rem] border-b border-l-2 bg-[#fefefe] p-[5px] text-center">
             {totalScore > 0 ? (
@@ -69,7 +75,7 @@ export default function AbilityScoreSummary({
         </div>
         <div className="table-row font-medium">
           <div className="table-cell border border-[#edeae8] px-2.5 py-[5px] align-middle leading-none">
-            Base Score
+            {text.baseScore}
           </div>
           <div className="table-cell w-[4.375rem] border-b border-l-2 bg-[#fefefe] p-[5px] text-center">
             {character.abilityScores[ability].baseScore ?? "--"}
@@ -77,7 +83,7 @@ export default function AbilityScoreSummary({
         </div>
         <div className="table-row font-medium">
           <div className="table-cell border border-[#edeae8] px-2.5 py-[5px] align-middle leading-none">
-            <div>Bonus</div>
+            <div>{text.bonus}</div>
           </div>
           <div className="table-cell w-[4.375rem] border-b border-l-2 bg-[#fefefe] p-[5px] text-center">
             <span className="inline-flex items-center align-top text-[#12181c]">
@@ -91,7 +97,7 @@ export default function AbilityScoreSummary({
         <div className="table-row-group border-b border-[#edeae8]" />
         <div className="table-row font-medium">
           <div className="table-cell border border-[#edeae8] px-2.5 py-[5px] align-middle leading-none">
-            <div>Set Score</div>
+            <div>{text.setScrore}</div>
           </div>
           <div className="table-cell w-[4.375rem] border-b border-l-2 bg-[#fefefe] p-[5px] text-center">
             0
@@ -100,7 +106,7 @@ export default function AbilityScoreSummary({
         <div className="table-row-group border-b border-[#edeae8]" />
         <div className="table-row font-medium">
           <div className="table-cell border border-[#edeae8] px-2.5 py-[5px] align-middle leading-none">
-            <div>Stacking Bonus</div>
+            <div>{text.stackingBonus}</div>
           </div>
           <div className="table-cell w-[4.375rem] border-b border-l-2 bg-[#fefefe] p-[5px] text-center">
             <span className="inline-flex items-center align-top text-[#12181c]">
@@ -116,7 +122,7 @@ export default function AbilityScoreSummary({
       <div className="my-[5px] table w-full">
         <div className="table-row">
           <div className="table-cell border border-[#edeae8] px-2.5 py-[5px] align-middle leading-none">
-            Other Modifier
+            {text.otherModifier}
           </div>
           <div className="table-cell w-[4.375rem] border bg-[#fefefe] p-[5px] text-center">
             <FormInput
@@ -138,7 +144,7 @@ export default function AbilityScoreSummary({
         </div>
         <div className="table-row">
           <div className="table-cell border border-[#edeae8] px-2.5 py-[5px] align-middle leading-none">
-            Override Score
+            {text.overrideScore}
           </div>
           <div className="table-cell w-[4.375rem] border bg-[#fefefe] p-[5px] text-center">
             <FormInput

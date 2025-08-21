@@ -26,6 +26,16 @@ export const BuilderAbilityScoresTextEn: BuilderAbilityScoresText = {
     form: FormsTextEn,
     abilities: AbilityTextEn,
   },
+  summary: {
+    totalScore: "Total Score",
+    modifier: "Modifier",
+    baseScore: "Base Score",
+    bonus: "Bonus",
+    setScrore: "Set Score",
+    stackingBonus: "Stacking Bonus",
+    otherModifier: "Other Modifier",
+    overrideScore: "Override Score",
+  },
   explanations: [
     {
       title: "Determine Ability Scores",

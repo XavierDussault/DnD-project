@@ -26,6 +26,16 @@ export const BuilderAbilityScoresTextFr: BuilderAbilityScoresText = {
   },
   calculationParagraph:
     "Les calculs, y compris les scores de base définis ci-dessus et les modificateurs, se trouvent ci-dessous. Vous pouvez également ignorer les calculs automatiques ou les modifier dans le résumé de chaque compétence.",
+  summary: {
+    totalScore: "Score total",
+    modifier: "Modificateur",
+    baseScore: "Score de base",
+    bonus: "Bonus",
+    setScrore: "Score défini",
+    stackingBonus: "Stacking Bonus",
+    otherModifier: "Autres modificateurs",
+    overrideScore: "Remplacer le score",
+  },
   explanations: [
     {
       title: "Déterminer les scores d’abilités",
