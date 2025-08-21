@@ -15,10 +15,14 @@ import {
   updateCharacterNotes,
   updateCharacterSpecies,
   updateDiceGroup,
+  updateCharacterAbilityScores,
 } from "../services/character-service";
 import { Character } from "~dtos/dto/character-dto";
 import useDisplayError from "@/hooks/useDisplayError";
 import { AxiosError } from "axios";
+import { UpdateDiceGroupRequest } from "~dtos/requests/character/update-dice-group-request";
+import { RollDiceRequest } from "~dtos/requests/character/roll-dice-request";
+import { UpdateAbilityScoresRequest } from "~dtos/requests/character/update-ability-scores-request";
 
 function useCharacter(characterId = "") {
   const QUERY_KEY = CHARACTER_KEY(characterId);
@@ -97,17 +101,22 @@ function useCharacter(characterId = "") {
   const addDiceGroup = useCharacterMutation(() =>
     updateDiceGroup(characterId, "add"),
   );
-  const removeDiceGroup = useCharacterMutation((data) =>
+  const removeDiceGroup = useCharacterMutation((data: UpdateDiceGroupRequest) =>
     updateDiceGroup(characterId, "remove", data),
   );
-  const resetDiceGroup = useCharacterMutation((data) =>
+  const resetDiceGroup = useCharacterMutation((data: UpdateDiceGroupRequest) =>
     updateDiceGroup(characterId, "reset", data),
   );
-  const rollDiceGroup = useCharacterMutation((data) =>
+  const rollDiceGroup = useCharacterMutation((data: RollDiceRequest) =>
     updateDiceGroup(characterId, "roll", data),
   );
-  const applyRolledAbilities = useCharacterMutation((data) =>
-    updateDiceGroup(characterId, "apply", data),
+  const applyRolledAbilities = useCharacterMutation(
+    (data: UpdateDiceGroupRequest) =>
+      updateDiceGroup(characterId, "apply", data),
+  );
+  const updateAbilityScores = useCharacterMutation(
+    (data: UpdateAbilityScoresRequest) =>
+      updateCharacterAbilityScores(characterId, data),
   );
 
   const isPending = [
@@ -130,6 +139,7 @@ function useCharacter(characterId = "") {
     resetDiceGroup.isPending,
     rollDiceGroup.isPending,
     applyRolledAbilities.isPending,
+    updateAbilityScores.isPending,
   ].some(Boolean);
 
   const error = [
@@ -152,6 +162,7 @@ function useCharacter(characterId = "") {
     resetDiceGroup.error,
     rollDiceGroup.error,
     applyRolledAbilities.error,
+    updateAbilityScores.error,
   ].find((err) => err !== null && err !== undefined);
 
   return {
@@ -173,6 +184,7 @@ function useCharacter(characterId = "") {
     resetDiceGroup: resetDiceGroup.mutate,
     rollDiceGroup: rollDiceGroup.mutate,
     applyRolledAbilities: applyRolledAbilities.mutate,
+    updateAbilityScore: updateAbilityScores.mutate,
     character,
     isPending,
     error,
