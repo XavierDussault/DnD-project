@@ -6,6 +6,7 @@ import { Option } from "~dtos/constants/classes/character-class";
 import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/AbiltyScores/BuilderAbilityScoresText";
 import { getTotalAbilityScore } from "~dtos/constants/utils/classes-utils";
 import { InputField } from "@/components/Base/Form/InputField";
+import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
 
 interface Props {
   readonly ability: Ability;
@@ -26,6 +27,8 @@ export default function AbilityScoreSelector({
   options = [],
   isInfinite = false,
 }: Props) {
+  const { updateAbilityScore } = useCharacter(character?.id);
+
   const totalScore = getTotalAbilityScore(ability, character?.abilityScores);
   return (
     <div className="mt-2.5 w-1/3 px-[5px] py-0 md:w-1/6">
@@ -33,7 +36,7 @@ export default function AbilityScoreSelector({
         <span className="text-center uppercase">
           {options.length ? (
             <OptionSelect
-              id={`baseScore.${ability}`}
+              id={`abilityScores.${ability}.baseScore`}
               lang={lang}
               text={text.form}
               label={text.abilities[ability]}
@@ -50,11 +53,20 @@ export default function AbilityScoreSelector({
             />
           ) : (
             <InputField
-              name={`baseScore.${ability}`}
+              name={`abilityScores.${ability}.baseScore`}
               label={text.abilities[ability]}
               type="number"
               min={3}
               max={18}
+              onBlur={(e) => {
+                const { value } = e.currentTarget;
+                const numericValue = value ? parseInt(value, 10) : undefined;
+                updateAbilityScore({
+                  ...character?.abilityScores[ability],
+                  ability,
+                  baseScore: numericValue,
+                });
+              }}
             />
           )}
         </span>

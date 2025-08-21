@@ -153,7 +153,7 @@ export function getTotalAbilityScore(
     abilityScores[ability];
 
   if (overrideScore) {
-    return overrideScore;
+    return Math.min(overrideScore + bonus, 30);
   }
 
   return Math.min(

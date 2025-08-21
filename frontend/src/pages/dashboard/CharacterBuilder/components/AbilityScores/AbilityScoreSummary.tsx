@@ -1,4 +1,5 @@
 import FormInput from "@/components/Base/Form/FormInput";
+import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
 import {
   getAbilityScoreModifier,
   getTotalAbilityScore,
@@ -20,6 +21,8 @@ export default function AbilityScoreSummary({
   // TODO extract ± signs from modifier numbers
   // TODO set score and stacking bonus from magic items
   // TODO translate
+
+  const { updateAbilityScore } = useCharacter(character?.id);
 
   const totalScore = getTotalAbilityScore(ability, character.abilityScores);
 
@@ -123,8 +126,12 @@ export default function AbilityScoreSummary({
               max={10}
               onBlur={(e) => {
                 const { value } = e.currentTarget;
-                const numericValue = parseInt(value, 10);
-                console.log(numericValue);
+                const numericValue = value ? parseInt(value, 10) : undefined;
+                updateAbilityScore({
+                  ...character?.abilityScores[ability],
+                  ability,
+                  scoreModifier: numericValue,
+                });
               }}
             />
           </div>
@@ -141,8 +148,12 @@ export default function AbilityScoreSummary({
               max={30}
               onBlur={(e) => {
                 const { value } = e.currentTarget;
-                const numericValue = parseInt(value, 10);
-                console.log(numericValue);
+                const numericValue = value ? parseInt(value, 10) : undefined;
+                updateAbilityScore({
+                  ...character?.abilityScores[ability],
+                  ability,
+                  overrideScore: numericValue,
+                });
               }}
             />
           </div>
