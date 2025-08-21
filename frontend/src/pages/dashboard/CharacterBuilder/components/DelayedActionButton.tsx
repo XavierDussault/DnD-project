@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { useEffect, useRef, useState } from "react";
 
 interface Props {
@@ -50,6 +51,7 @@ export default function DelayedActionButton({
         clearInterval(timerRef.current);
       }
       setPhase("done");
+      setTimeout(() => setPhase("idle"), 1500);
       onConfirm();
     }
   };
@@ -59,9 +61,16 @@ export default function DelayedActionButton({
       <button
         type="button"
         onClick={handleClick}
-        className={`${className} relative inline-block min-h-[22px] rounded-[3px] border border-[#c42e2d] p-[5px] text-[8px] leading-none hover:shadow-[inset_0_0_4px_2px_#e6e6e6] focus:shadow-[inset_0_0_4px_2px_#e6e6e6] active:shadow-[inset_0_0_4px_2px_#e6e6e6] ${
-          phase === "idle" ? "bg-white" : "bg-[#267000]"
-        } ${disabled ? "bg-[#eaeaea] text-[#777777]" : "text-[#c42e2d]"}`}
+        className={clsx(
+          className,
+          "relative inline-block min-h-[22px] rounded-[3px] border border-[#c42e2d] p-[5px] text-[8px] leading-none text-[#c42e2d] hover:shadow-[inset_0_0_4px_2px_#e6e6e6] focus:shadow-[inset_0_0_4px_2px_#e6e6e6] active:shadow-[inset_0_0_4px_2px_#e6e6e6]",
+          {
+            "bg-[#267000]": !disabled && phase !== "idle",
+            "bg-white": !disabled && phase === "idle",
+            "border-transparent bg-[#eaeaea] text-[#777777] shadow-none":
+              disabled,
+          },
+        )}
         disabled={disabled}
       >
         <span
