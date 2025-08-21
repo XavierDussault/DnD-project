@@ -159,7 +159,7 @@ export const PALADIN_2014: CharacterClass = {
             ],
           },
           {
-            title: "Aptitude de lancement de sorts",
+            title: "Attribut de lancement de sorts",
             content: [
               "Le Charisme est votre capacité de lancement de sorts pour vos sorts de paladin, puisque leur pouvoir dérive de la force de vos convictions. Vous utilisez votre Charisme chaque fois qu'un sort fait référence à votre capacité de lancement de sorts. De plus, vous utilisez votre modificateur de Charisme lors de la définition du DC du jet de sauvegarde pour un sort de paladin que vous lancez et lorsque vous effectuez un jet d'attaque avec un.",
               "<strong>DC sauvetage de sorts</strong> = 8 + bonus de maîtrise + modificateur de Charisme",

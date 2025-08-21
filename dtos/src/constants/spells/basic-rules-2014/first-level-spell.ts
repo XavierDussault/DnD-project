@@ -2353,7 +2353,7 @@ export const SHIELD: Spell = {
     paragraphs: [
       {
         content: [
-          "Une barrière invisible de force magique apparaît et vous protège. Jusqu'au début de votre prochain tour, vous avez un bonus de +5 à la AC, y compris contre l'attaque déclenchante, et vous ne subissez aucun dégât des projectiles magiques.",
+          "Une barrière invisible de force magique apparaît et vous protège. Jusqu'au début de votre prochain tour, vous avez un bonus de +5 à la CA, y compris contre l'attaque déclenchante, et vous ne subissez aucun dégât des projectiles magiques.",
         ],
       },
     ],
@@ -2396,7 +2396,7 @@ export const SHIELD_OF_FAITH: Spell = {
     paragraphs: [
       {
         content: [
-          "Un champ scintillant apparaît et entoure une créature de votre choix à portée, lui accordant un bonus de +2 à la AC pendant la durée.",
+          "Un champ scintillant apparaît et entoure une créature de votre choix à portée, lui accordant un bonus de +2 à la CA pendant la durée.",
         ],
       },
     ],

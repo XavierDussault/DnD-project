@@ -6,7 +6,7 @@ export const BuilderMenuTextFr: BuilderMenuText = {
   className: "Classe",
   background: "Historique",
   species: "Espèces",
-  abilityScores: "Abilités",
+  abilityScores: "Attributs",
   equipment: "Équipement",
   next: "Suite",
 };

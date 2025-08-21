@@ -8,7 +8,7 @@ export const SpeciesFeatureNameTextFr: SpeciesFeatureNameText = {
   [SpeciesFeatureName.TOOL_PROFICIENCY]: "Maîtrise des outils",
   [SpeciesFeatureName.STONECUNNING]: "Connaissance de la pierre",
   [SpeciesFeatureName.ABILITY_SCORE_INCREASE]:
-    "Augmentation des scores d'abilités",
+    "Augmentation des scores d'attributs",
   [SpeciesFeatureName.DWARVEN_TOUGHNESS]: "Ténacité naine",
   [SpeciesFeatureName.DWARVEN_ARMOR_TRAINING]:
     "Formation au port des armures naines",

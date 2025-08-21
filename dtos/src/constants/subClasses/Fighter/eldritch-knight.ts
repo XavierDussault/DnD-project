@@ -103,7 +103,7 @@ export const ELDRITCH_KNIGHT: SubClass = {
             ],
           },
           {
-            title: "Aptitude de lancement de sorts",
+            title: "Attribut de lancement de sorts",
             content: [
               "L'Intelligence est votre capacité d'incantation pour vos sorts de magicien, car vous les apprenez par l'étude et la mémorisation. Vous utilisez votre Intelligence chaque fois qu'un sort fait référence à votre capacité d'incantation. De plus, vous utilisez votre modificateur d'Intelligence pour définir le DC du jet de sauvegarde d'un sort de magicien que vous lancez et pour effectuer un jet d'attaque avec un sort.",
               "<strong>DC sauvetage de sorts</strong> = 8 + bonus de maîtrise + modificateur d'Intelligence",

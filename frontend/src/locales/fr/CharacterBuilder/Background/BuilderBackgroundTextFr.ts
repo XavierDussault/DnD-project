@@ -76,7 +76,7 @@ export const BuilderBackgroundTextFr: BuilderBackgroundText = {
         },
         {
           content: [
-            "Les passés provenant de la catégorie du Core D&D donnent à votre personnage des augmentations de score d’abilités, une caractéristiques selon l’origine et des compétences dans des habiletés et des outils spécifiques.",
+            "Les passés provenant de la catégorie du Core D&D donnent à votre personnage des augmentations de score d’attributs, une caractéristiques selon l’origine et des compétences dans des habiletés et des outils spécifiques.",
           ],
         },
         {

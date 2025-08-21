@@ -54,7 +54,7 @@ export const TRICKERY_DOMAIN: SubClass = {
         paragraphs: [
           {
             content: [
-              "Dès que vous choisissez ce domaine au niveau 1, vous pouvez utiliser votre action pour toucher une créature consentante autre que vous-même afin de lui conférer un avantage aux tests de Dextérité (Furtivité). Cette bénédiction dure 1 heure ou jusqu'à ce que vous utilisiez à nouveau cette capacité.",
+              "Dès que vous choisissez ce domaine au niveau 1, vous pouvez utiliser votre action pour toucher une créature consentante autre que vous-même afin de lui conférer un avantage aux tests de Dextérité (Discrétion). Cette bénédiction dure 1 heure ou jusqu'à ce que vous utilisiez à nouveau cette capacité.",
             ],
           },
         ],

@@ -793,7 +793,7 @@ export const KNIGHT_2014: Background = {
     paragraphs: [
       {
         content: [
-          "Dans la plupart des sociétés, chevalier est l'un des titres de noblesse les plus modestes mais il peut donner accès à un statut supérieur. Si vous désirez vous faire chevalier, choisissez l'aptitude domestiques (voir l'encadré) plutôt que privilégié. I:unde vos serviteurs de basse extraction est remplacé par un noble qui entre à votre service en tant qu'écuyer, en échange de quoi vous le formez à devenir chevalier à son tour. Parmi les deux domestiques qui vous reste, vous pouvez avoir un palefrenier pour prendre soin de votre cheval et un serviteur qui entretient votre armure (et vous aide à la passer).",
+          "Dans la plupart des sociétés, chevalier est l'un des titres de noblesse les plus modestes mais il peut donner accès à un statut supérieur. Si vous désirez vous faire chevalier, choisissez l'aptitude Domestiques (voir l'encadré) plutôt que privilégié. I:unde vos serviteurs de basse extraction est remplacé par un noble qui entre à votre service en tant qu'écuyer, en échange de quoi vous le formez à devenir chevalier à son tour. Parmi les deux domestiques qui vous reste, vous pouvez avoir un palefrenier pour prendre soin de votre cheval et un serviteur qui entretient votre armure (et vous aide à la passer).",
           "En tant qu'emblème de la chevalerie et de l'amour courtois, vous pouvez ajouter une bannière à votre équipement ou bien un gage de l'artistocrate à qui vous avez donné votre cceur, dans un élan de chaste dévotion (cette personne peut aussi être votre lien).",
         ],
       },
@@ -1003,7 +1003,7 @@ export const PIRATE_2014: Background = {
       {
         content: [
           "Vous avez passé votre jeunesse sous le pavillon d'un redoutable pirate, un impitoyable coupe-jarret qui vous a appris à survivre dans un monde peuplé de requins et de sauvages. Vous vous êtes adonné à une vie de larcins en haute mer et avez envoyé plus d'une âme méritante par le fond. La terreur et les effusions de sang ne vous sont pas étrangères et vous avez acquis une réputation peu recommandable dans de nombreuses villes portuaires.",
-          "Si vous avez opté pour une carrière de pirate, vous pouvez choisir l'aptitude mauvaise réputation (voir l'encadré) au lieu de place à bord.",
+          "Si vous avez opté pour une carrière de pirate, vous pouvez choisir l'aptitude Mauvaise réputation (voir l'encadré) au lieu de place à bord.",
         ],
       },
     ],

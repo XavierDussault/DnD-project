@@ -101,17 +101,17 @@ export function createAbilityScoreIncreaseFeature(
             if (inc.abilities.length) {
               const abilityList =
                 inc.abilities.length === 6
-                  ? "toutes les abilités"
+                  ? "toutes les attributs"
                   : inc.abilities
                       ?.map((ability) =>
                         `<strong>${ability
                           .substring(0, 3)
                           .toUpperCase()}</strong>`.replace("STR", "FOR"),
                       )
-                      .join(", ") ?? "chaque abilité";
+                      .join(", ") ?? "chaque attribut";
               return `Augmente le score de ${abilityList} de ${inc.score}.`;
             }
-            return `Le score de ${inc.options?.upgrades.times} abilités de votre choix augmente de ${inc.score}.`;
+            return `Le score de ${inc.options?.upgrades.times}  de votre choix augmente de ${inc.score}.`;
           }),
         },
       ],

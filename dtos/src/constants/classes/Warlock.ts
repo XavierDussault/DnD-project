@@ -188,7 +188,7 @@ export const WARLOCK_2014: CharacterClass = {
             ],
           },
           {
-            title: "Aptitude de lancement de sorts",
+            title: "Attribut de lancement de sorts",
             content: [
               "Le tableau des démonistes indique le nombre d'emplacements de sorts dont vous disposez pour lancer vos sorts de démoniste du niveau 1 au 5ème. Le tableau indique également le niveau de ces emplacements ; tous vos emplacements de sorts sont du même niveau. Pour lancer un de vos démonistes sorts de 1er niveau ou supérieur, vous devez dépenser un emplacement de sort. Vous récupérez tous les emplacements de sorts de Magie du Pacte dépensés lorsque vous terminez un court ou long repos.",
               "Par exemple, lorsque vous êtes de niveau 5, vous disposez de deux emplacements de sort de niveau 3. Pour lancer le sort éclair de sorcière de niveau 1, vous devez dépenser un de ces emplacements, et vous le lancez comme un sort de niveau 3.",
@@ -203,7 +203,7 @@ export const WARLOCK_2014: CharacterClass = {
             ],
           },
           {
-            title: "Aptitude de lancement de sorts",
+            title: "Attribut de lancement de sorts",
             content: [
               "Le Charisme est votre capacité de lancement de sorts pour vos sorts de démoniste, vous utilisez donc votre Charisme chaque fois qu'un sort fait référence à votre capacité de lancement de sorts. De plus, vous utilisez votre modificateur de Charisme lorsque vous définissez le DC du jet de sauvegarde pour un sort de démoniste que vous lancez et lorsque vous effectuez une attaque. roulez avec un.",
               "<strong>DC sauvetage de sorts</strong> = 8 + bonus de maîtrise + modificateur de Charisme",

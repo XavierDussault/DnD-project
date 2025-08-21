@@ -207,7 +207,7 @@ export const RANGER_2014: CharacterClass = {
             ],
           },
           {
-            title: "Aptitude de lancement de sorts",
+            title: "Attribut de lancement de sorts",
             content: [
               "Wisdom is your spellcasting ability for your ranger spells, since your magic draws on your attunement to nature. You use your Wisdom whenever a spell refers to your spellcasting ability. In addition, you use your Wisdom modifier when setting the saving throw DC for a ranger spell you cast and when making an attack roll with one.",
               "<strong>Spell save DC</strong> = 8 + your proficiency bonus + your Wisdom modifier",
@@ -224,7 +224,7 @@ export const RANGER_2014: CharacterClass = {
             ],
           },
           {
-            title: "Aptitude de lancement de sorts",
+            title: "Attribut de lancement de sorts",
             content: [
               "Le tableau des Rôdeurs indique le nombre d'emplacements de sorts dont vous disposez pour lancer vos sorts de Rôdeur de niveau 1 et supérieur. Pour lancer l'un de ces sorts, vous devez dépenser un emplacement du niveau du sort ou supérieur. Vous récupérez tous les emplacements de sorts dépensés lorsque vous avez terminé. un long repos.",
               "Par exemple, si vous connaissez le sort amitié animale de niveau 1 et que vous disposez d'un emplacement de sort de niveau 1 et d'un emplacement de niveau 2, vous pouvez lancer amitié animale en utilisant l'un ou l'autre emplacement.",

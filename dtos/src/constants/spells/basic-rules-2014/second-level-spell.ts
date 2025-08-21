@@ -1371,7 +1371,7 @@ export const HEAT_METAL: Spell = {
       {
         content: [
           "Choisissez un objet en métal manufacturé, comme une arme en métal ou une armure en métal lourd ou moyen, que vous pouvez voir à portée. Vous faites briller l'objet d'un rouge ardent. Toute créature en contact physique avec l'objet subit 2d8 dégâts de feu lorsque vous lancez le sort. Jusqu'à la fin du sort, vous pouvez utiliser une action bonus à chacun de vos tours suivants pour provoquer à nouveau ces dégâts.",
-          "Si une créature tient ou porte l'objet et subit des dégâts de celui-ci, elle doit réussir un jet de sauvegarde de Constitution ou laisser tomber l'objet si elle le peut. Si elle ne laisse pas tomber l'objet, elle a un désavantage aux jets d'attaque et aux tests d'abilité jusqu'au début de votre prochain tour.",
+          "Si une créature tient ou porte l'objet et subit des dégâts de celui-ci, elle doit réussir un jet de sauvegarde de Constitution ou laisser tomber l'objet si elle le peut. Si elle ne laisse pas tomber l'objet, elle a un désavantage aux jets d'attaque et aux tests d'attribut jusqu'au début de votre prochain tour.",
           "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 3 ou supérieur, les dégâts augmentent de 1d8 pour chaque niveau d'emplacement au-dessus du niveau 2.",
         ],
       },
@@ -2783,7 +2783,7 @@ export const WARDING_BOND: Spell = {
     paragraphs: [
       {
         content: [
-          "Ce sort protège une créature consentante que vous touchez et crée une connexion mystique entre vous et la cible jusqu'à la fin du sort. Tant que la cible est à 60 pieds ou moins de vous, elle gagne un bonus de +1 à la AC et aux jets de sauvegarde, et elle a une résistance à tous les dégâts. De plus, chaque fois qu'elle subit des dégâts, vous subissez la même quantité de dégâts.",
+          "Ce sort protège une créature consentante que vous touchez et crée une connexion mystique entre vous et la cible jusqu'à la fin du sort. Tant que la cible est à 60 pieds ou moins de vous, elle gagne un bonus de +1 à la CA et aux jets de sauvegarde, et elle a une résistance à tous les dégâts. De plus, chaque fois qu'elle subit des dégâts, vous subissez la même quantité de dégâts.",
           "Le sort se termine si vous tombez à 0 point de vie ou si vous et la cible êtes séparés de plus de 60 pieds. Il se termine également si le sort est lancé à nouveau sur l'une des créatures connectées. Vous pouvez également annuler le sort comme action.",
         ],
       },
@@ -2838,7 +2838,7 @@ export const WEB: Spell = {
     paragraphs: [
       {
         content: [
-          "Ce sort protège une créature consentante que vous touchez et crée une connexion mystique entre vous et la cible jusqu'à la fin du sort. Tant que la cible est à 60 pieds ou moins de vous, elle gagne un bonus de +1 à la AC et aux jets de sauvegarde, et elle a une résistance à tous les dégâts. De plus, chaque fois qu'elle subit des dégâts, vous subissez la même quantité de dégâts.",
+          "Ce sort protège une créature consentante que vous touchez et crée une connexion mystique entre vous et la cible jusqu'à la fin du sort. Tant que la cible est à 60 pieds ou moins de vous, elle gagne un bonus de +1 à la CA et aux jets de sauvegarde, et elle a une résistance à tous les dégâts. De plus, chaque fois qu'elle subit des dégâts, vous subissez la même quantité de dégâts.",
           "Si les toiles ne sont pas ancrées entre deux masses solides (comme des murs ou des arbres) ou superposées sur un sol, un mur ou un plafond, la toile invoquée s'effondre sur elle-même et le sort se termine au début de votre prochain tour. Les toiles superposées sur une surface plane ont une profondeur de 5 pieds.",
           "Chaque créature qui commence son tour dans les toiles ou qui y entre pendant son tour doit effectuer un jet de sauvegarde de Dextérité. En cas d'échec, la créature est entravée tant qu'elle reste dans les toiles ou jusqu'à ce qu'elle se libère.",
           "Une créature entravée par les toiles peut utiliser son action pour faire un jet de Force contre le DC de sauvegarde de votre sort. Si elle réussit, elle n'est  plus retenues.",

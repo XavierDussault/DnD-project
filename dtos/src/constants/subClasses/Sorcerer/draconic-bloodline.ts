@@ -96,7 +96,7 @@ export const DRACONIC_BLOODLINE: SubClass = {
           {
             content: [
               "La magie qui traverse votre corps fait émerger les traits physiques de vos ancêtres dragons. Au niveau 1, votre maximum de points de vie augmente de 1, puis de 1 à chaque fois que vous gagnez un niveau dans cette classe.",
-              "De plus, certaines parties de votre peau sont recouvertes d'une fine couche d'écailles semblables à celles d'un dragon. Lorsque vous ne portez pas d'armure, votre AC est égale à 13 + votre modificateur de Dextérité.",
+              "De plus, certaines parties de votre peau sont recouvertes d'une fine couche d'écailles semblables à celles d'un dragon. Lorsque vous ne portez pas d'armure, votre CA est égale à 13 + votre modificateur de Dextérité.",
             ],
           },
         ],

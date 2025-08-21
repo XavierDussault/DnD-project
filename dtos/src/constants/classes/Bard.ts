@@ -160,7 +160,7 @@ export const BARD_2014: CharacterClass = {
             ],
           },
           {
-            title: "Aptitude de lancement de sorts",
+            title: "Attribut de lancement de sorts",
             content: [
               "Le Charisme est votre capacité de lancement de sorts pour vos sorts de barde. Votre magie vient du cœur et de l’âme que vous consacrez à l’interprétation de votre musique ou de votre discours. Vous utilisez votre Charisme chaque fois qu'un sort fait référence à votre capacité de lancer des sorts. De plus, vous utilisez votre modificateur de Charisme lorsque vous définissez le DC du jet de sauvegarde d'un sort de barde que vous lancez et lorsque vous effectuez un jet d'attaque avec celui-ci.",
               "<strong>DC sauvetage de sorts</strong> = 8 + bonus de maîtrise + modificateur de Charisme",
@@ -202,7 +202,7 @@ export const BARD_2014: CharacterClass = {
           {
             content: [
               "Vous pouvez inspirer les autres par des paroles ou une musique envoûtante. Pour ce faire, vous utilisez une action bonus pendant votre tour pour choisir une créature autre que vous-même, située à moins de 60 pieds et pouvant vous entendre. Cette créature reçoit un dé d'Inspiration Bardique, un d6.",
-              "Pendant les 10 minutes qui suivent, la créature peut lancer ce dé et ajouter le résultat à un lancer d'abilité, un jet d'attaque ou un jet de sauvegarde qu'elle effectue. La créature peut attendre d'avoir lancé son d20 avant de décider d'utiliser le dé d'Inspiration Bardique, mais doit le faire avant que le DM ne dise si le jet est réussi ou échoué. Une fois le dé lancé, il est perdu. Une créature ne peut avoir qu'un seul dé d'Inspiration Bardique à la fois.",
+              "Pendant les 10 minutes qui suivent, la créature peut lancer ce dé et ajouter le résultat à un lancer d'attribut, un jet d'attaque ou un jet de sauvegarde qu'elle effectue. La créature peut attendre d'avoir lancé son d20 avant de décider d'utiliser le dé d'Inspiration Bardique, mais doit le faire avant que le DM ne dise si le jet est réussi ou échoué. Une fois le dé lancé, il est perdu. Une créature ne peut avoir qu'un seul dé d'Inspiration Bardique à la fois.",
               "Vous pouvez utiliser cette capacité un nombre de fois égal à votre modificateur de Charisme (au moins une fois). Vous regagnez toutes vos utilisations dépensées après un long repos.",
               "Votre dé d'Inspiration Bardique évolue avec certains niveaux de cette classe. Il devient un d8 au niveau 5, un d10 au niveau 10, et un d12 au niveau 15.",
             ],
@@ -226,7 +226,7 @@ export const BARD_2014: CharacterClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 2, vous pouvez ajouter la moitié de votre bonus de maîtrise, arrondi à la baisse, à tout lancer d'abilité que vous effectuez et qui n'inclut pas déjà votre bonus de maîtrise.",
+              "À partir du niveau 2, vous pouvez ajouter la moitié de votre bonus de maîtrise, arrondi à la baisse, à tout lancer d'attribut que vous effectuez et qui n'inclut pas déjà votre bonus de maîtrise.",
             ],
           },
         ],
@@ -298,7 +298,7 @@ export const BARD_2014: CharacterClass = {
         paragraphs: [
           {
             content: [
-              "Au niveau 3, choisissez deux de vos habiletés maîtrisées. Votre bonus de maîtrise est doublé pour tout test d'abilité utilisant l'une des habiletés choisies.",
+              "Au niveau 3, choisissez deux de vos habiletés maîtrisées. Votre bonus de maîtrise est doublé pour tout test d'attribut utilisant l'une des habiletés choisies.",
               "Au niveau 10, vous pouvez choisir deux autres habiletés pour bénéficier de cet avantage.",
             ],
           },

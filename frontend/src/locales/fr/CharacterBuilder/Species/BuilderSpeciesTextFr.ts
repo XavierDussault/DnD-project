@@ -52,7 +52,7 @@ export const BuilderSpeciesTextFr: BuilderSpeciesText = {
         },
         {
           content: [
-            "Votre espèce de personnage affecte non seulement vos scores d’abilités et les traits, mais fournit également les indices pour la construction de l’histoire de votre personnage. La description de chaque espèce comprend des informations pour vous aider à jouer un personnage de cette espèce, y compris la personnalité, l’apparence physique, les caractéristiques de la société et les tendances d’alignement.",
+            "Votre espèce de personnage affecte non seulement vos scores d’attributs et les traits, mais fournit également les indices pour la construction de l’histoire de votre personnage. La description de chaque espèce comprend des informations pour vous aider à jouer un personnage de cette espèce, y compris la personnalité, l’apparence physique, les caractéristiques de la société et les tendances d’alignement.",
           ],
         },
         {
@@ -73,7 +73,7 @@ export const BuilderSpeciesTextFr: BuilderSpeciesText = {
         {
           title: "Âge",
           content: [
-            "L’âge indiqué indique l’âge auquel un membre de l’espèce est considéré comme adulte, ainsi que la durée de vie prévue de l’espèce. Ces informations peuvent vous aider à décider de l’âge de votre personnage au début du jeu. Vous pouvez choisir n’importe quel âge pour votre personnage, ce qui pourrait fournir une explication pour certains de vos scores d’abilités.",
+            "L’âge indiqué indique l’âge auquel un membre de l’espèce est considéré comme adulte, ainsi que la durée de vie prévue de l’espèce. Ces informations peuvent vous aider à décider de l’âge de votre personnage au début du jeu. Vous pouvez choisir n’importe quel âge pour votre personnage, ce qui pourrait fournir une explication pour certains de vos scores d’attributs.",
             "Par exemple, si vous jouez un personnage jeune ou très âgé, votre âge pourrait expliquer un pointage de force ou de constitution particulièrement faible, tandis que l’âge avancé pourrait expliquer une intelligence ou une sagesse élevée.",
           ],
         },

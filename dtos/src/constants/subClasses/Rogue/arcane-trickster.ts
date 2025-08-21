@@ -108,7 +108,7 @@ export const ARCANE_TRICKSTER: SubClass = {
             ],
           },
           {
-            title: "Aptitude de lancement de sorts",
+            title: "Attribut de lancement de sorts",
             content: [
               "L'Intelligence est votre capacité d'incantation pour vos sorts de magicien, car vous les apprenez par l'étude et la mémorisation. Vous utilisez votre Intelligence chaque fois qu'un sort fait référence à votre capacité d'incantation. De plus, vous utilisez votre modificateur d'Intelligence pour définir le DC du jet de sauvegarde d'un sort de magicien que vous lancez et pour effectuer un jet d'attaque avec un sort.",
               "<strong>DC sauvetage de sorts</strong> = 8 + bonus de maîtrise + modificateur d'Intelligence",
@@ -147,7 +147,7 @@ export const ARCANE_TRICKSTER: SubClass = {
                 "Vous pouvez récupérer un objet dans un conteneur porté ou transporté par une autre créature.",
                 "Vous pouvez utiliser les outils des voleurs pour crocheter les serrures et désamorcer les pièges à distance",
               ]),
-              "Vous pouvez effectuer l'une de ces tâches sans être remarqué par une créature si vous réussissez un test de Dextérité (Tour de main) contesté par le test de Sagesse (Perception) de la créature.",
+              "Vous pouvez effectuer l'une de ces tâches sans être remarqué par une créature si vous réussissez un test de Dextérité (Escamotage) contesté par le test de Sagesse (Perception) de la créature.",
               "De plus, vous pouvez utiliser l'action bonus accordée par votre action de Ruse pour contrôler la main.",
             ],
           },

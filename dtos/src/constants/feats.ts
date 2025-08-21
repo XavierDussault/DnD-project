@@ -247,7 +247,7 @@ const DEFENSIVE_DUELIST: Feat = {
     paragraphs: [
       {
         content: [
-          "Lorsque vous maniez une arme de finesse avec laquelle vous êtes compétent et qu'une autre créature vous frappe avec une attaque de mêlée, vous pouvez utiliser votre réaction pour ajouter votre bonus de maîtrise à votre AC pour cette attaque, ce qui peut potentiellement faire en sorte que l'attaque vous rate.",
+          "Lorsque vous maniez une arme de finesse avec laquelle vous êtes compétent et qu'une autre créature vous frappe avec une attaque de mêlée, vous pouvez utiliser votre réaction pour ajouter votre bonus de maîtrise à votre CA pour cette attaque, ce qui peut potentiellement faire en sorte que l'attaque vous rate.",
         ],
       },
     ],
@@ -278,7 +278,7 @@ const DUAL_WIELDER: Feat = {
         content: [
           "Vous maîtrisez le combat avec deux armes et bénéficiez des avantages suivants :",
           createUnorderedListDescription([
-            "Vous obtenez un bonus de +1 à la AC lorsque vous utilisez une arme de mêlée distincte dans chaque main.",
+            "Vous obtenez un bonus de +1 à la CA lorsque vous utilisez une arme de mêlée distincte dans chaque main.",
             "Vous pouvez utiliser le combat à deux armes même lorsque les armes de mêlée à une main que vous utilisez ne sont pas légères.",
             "Vous pouvez dégainer ou ranger deux armes à une main alors que vous ne pourriez normalement en dégainer ou en ranger qu'une seule.",
           ]),
@@ -1338,7 +1338,7 @@ const MEDIUM_ARMOR_MASTER: Feat = {
         content: [
           "Vous avez pratiqué le déplacement en armure moyenne pour obtenir les avantages suivants :",
           createUnorderedListDescription([
-            "Porter une armure moyenne n'impose pas de désavantage à vos tests de Dextérité (Furtivité).",
+            "Porter une armure moyenne n'impose pas de désavantage à vos tests de Dextérité (Discrétion).",
             "Lorsque vous portez une armure moyenne, vous pouvez ajouter 3, au lieu de 2, à votre CA si vous avez une Dextérité de 16 ou plus.",
           ]),
         ],

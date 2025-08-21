@@ -1698,7 +1698,7 @@ export const STAGGERING_SMITE: Spell = {
     paragraphs: [
       {
         content: [
-          "La prochaine fois que vous frappez une créature avec une attaque d'arme de mêlée pendant la durée de ce sort, votre arme transperce à la fois le corps et l'esprit, et l'attaque inflige 4d6 dégâts psychiques supplémentaires à la cible. La cible doit faire un jet de sauvegarde de Sagesse. En cas d'échec, elle subit un désavantage aux jets d'attaque et d'abilité, et ne peut pas prendre de réactions, jusqu'à la fin de son prochain tour.",
+          "La prochaine fois que vous frappez une créature avec une attaque d'arme de mêlée pendant la durée de ce sort, votre arme transperce à la fois le corps et l'esprit, et l'attaque inflige 4d6 dégâts psychiques supplémentaires à la cible. La cible doit faire un jet de sauvegarde de Sagesse. En cas d'échec, elle subit un désavantage aux jets d'attaque et d'attribut, et ne peut pas prendre de réactions, jusqu'à la fin de son prochain tour.",
         ],
       },
     ],

@@ -40,7 +40,7 @@ export function getAbilityScoresImprovementInformations(): ClassFeature {
       paragraphs: [
         {
           content: [
-            "Augmente un score d'abilité de votre choix de 2 points, ou augmente deux scores d'abilité de 1 point chacun. Cette aptitude ne peux augmenter un abilité au-dessus de 20.",
+            "Augmente un score d'attribut de votre choix de 2 points, ou augmente deux scores d'attribut de 1 point chacun. Cette aptitude ne peux augmenter un attribut au-dessus de 20.",
           ],
         },
       ],

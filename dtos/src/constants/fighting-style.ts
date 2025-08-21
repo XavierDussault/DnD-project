@@ -75,7 +75,7 @@ export const DEFENSE: FightingStyle = {
   descriptionFr: {
     title: "Défense",
     content: [
-      "Tant que vous portez une armure, vous gagnez un bonus de +1 sur votre AC.",
+      "Tant que vous portez une armure, vous gagnez un bonus de +1 sur votre CA.",
     ],
   },
 };

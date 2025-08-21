@@ -148,7 +148,7 @@ export const SORCERER_2014: CharacterClass = {
             ],
           },
           {
-            title: "Aptitude de lancement de sorts",
+            title: "Attribut de lancement de sorts",
             content: [
               "Le tableau du Sorcier indique de combien d'emplacements de sorts vous disposez pour lancer vos sorts de sorcier de niveau 1 et supérieur. Pour lancer un de ces sorts de sorcier, vous devez dépenser un emplacement du niveau du sort ou supérieur. Vous récupérez tous les emplacements de sorts dépensés lorsque vous terminer un long repos.",
               "Par exemple, si vous connaissez le sort Mains brûlantes de niveau 1 et que vous disposez d'un emplacement de sort de niveau 1 et d'un niveau 2, vous pouvez lancer des mains brûlantes en utilisant l'un ou l'autre emplacement.",
@@ -163,7 +163,7 @@ export const SORCERER_2014: CharacterClass = {
             ],
           },
           {
-            title: "Aptitude de lancement de sorts",
+            title: "Attribut de lancement de sorts",
             content: [
               "Le Charisme est votre capacité de lancement de sorts pour vos sorts de sorcier, puisque la puissance de votre magie repose sur votre capacité à projeter votre volonté dans le monde. Vous utilisez votre Charisme chaque fois qu'un sort fait référence à votre capacité de lancement de sorts. De plus, vous utilisez votre modificateur de Charisme. lorsque vous définissez le DC du jet de sauvegarde d'un sort de sorcier que vous lancez et lorsque vous effectuez un jet d'attaque avec un sort.",
               "<strong>DC sauvetage de sorts</strong> = 8 + bonus de maîtrise + modificateur de Charisme",

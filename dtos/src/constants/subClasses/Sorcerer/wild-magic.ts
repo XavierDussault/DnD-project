@@ -308,7 +308,7 @@ export const WILD_MAGIC: SubClass = {
                 "01-02",
                 "Lancez le dé dans ce tableau au début de chacun de vos tours pendant la minute qui vient. Si vous obtenez de nouveau ce résultat pendant cette période, ignorez-le.",
                 "51-52",
-                "Un bouclier spectral flotte près de vous pendant la minute qui vient. Il vous accorde un bonus de +2 à la AC et l'immunité contre les Projectiles magiques.",
+                "Un bouclier spectral flotte près de vous pendant la minute qui vient. Il vous accorde un bonus de +2 à la CA et l'immunité contre les Projectiles magiques.",
               ],
               [
                 "03-04",

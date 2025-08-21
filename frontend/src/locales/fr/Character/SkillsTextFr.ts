@@ -2,7 +2,7 @@ import SkillsText from "@/locales/interfaces/Character/SkillsText";
 import { SkillName } from "~dtos/enums/skill-name";
 
 export const SkillsTextFr: SkillsText = {
-  [SkillName.ACROBATICS]: "Acrobatie",
+  [SkillName.ACROBATICS]: "Acrobaties",
   [SkillName.ANIMAL_HANDLING]: "Dressage",
   [SkillName.ARCANA]: "Arcanes",
   [SkillName.ATHLETICS]: "Athlétisme",
@@ -17,7 +17,7 @@ export const SkillsTextFr: SkillsText = {
   [SkillName.PERFORMANCE]: "Performance",
   [SkillName.PERSUASION]: "Persuasion",
   [SkillName.RELIGION]: "Religion",
-  [SkillName.SLEIGHT_OF_HAND]: "Tour de main",
-  [SkillName.STEALTH]: "Furtivité",
+  [SkillName.SLEIGHT_OF_HAND]: "Escamotage",
+  [SkillName.STEALTH]: "Discrétion",
   [SkillName.SURVIVAL]: "Survie",
 };

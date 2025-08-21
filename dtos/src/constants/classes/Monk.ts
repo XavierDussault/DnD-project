@@ -139,7 +139,7 @@ export const MONK_2014: CharacterClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 1, tant que vous ne portez aucune armure et ne brandissez pas de bouclier, votre AC est égale à 10 + votre modificateur de Dextérité + votre modificateur de Sagesse.",
+              "À partir du niveau 1, tant que vous ne portez aucune armure et ne brandissez pas de bouclier, votre CA est égale à 10 + votre modificateur de Dextérité + votre modificateur de Sagesse.",
             ],
           },
         ],

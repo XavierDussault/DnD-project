@@ -24,7 +24,7 @@ export const THIEF: SubClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 3, vous pouvez utiliser l'action bonus accordée par votre action de Ruse pour effectuer un test de Dextérité (Tour de main), utiliser vos outils de voleur pour désamorcer un piège ou ouvrir une serrure, ou effectuer l'action Utiliser un objet.",
+              "À partir du niveau 3, vous pouvez utiliser l'action bonus accordée par votre action de Ruse pour effectuer un test de Dextérité (Escamotage), utiliser vos outils de voleur pour désamorcer un piège ou ouvrir une serrure, ou effectuer l'action Utiliser un objet.",
             ],
           },
         ],
@@ -70,7 +70,7 @@ export const THIEF: SubClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 9, vous avez l'avantage sur un test de Dextérité (Furtivité) si vous ne vous déplacez pas de plus de la moitié de votre vitesse au cours du même tour.",
+              "À partir du niveau 9, vous avez l'avantage sur un test de Dextérité (Discrétion) si vous ne vous déplacez pas de plus de la moitié de votre vitesse au cours du même tour.",
             ],
           },
         ],

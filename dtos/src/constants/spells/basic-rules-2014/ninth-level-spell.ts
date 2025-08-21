@@ -113,7 +113,7 @@ export const FORESIGHT: Spell = {
     paragraphs: [
       {
         content: [
-          "Vous touchez une créature consentante et lui accordez une capacité limitée de voir dans le futur immédiat. Pendant la durée, la cible ne peut pas être surprise et a un avantage aux jets d'attaque, aux tests d'abilité et aux jets de sauvegarde. De plus, les autres créatures ont un désavantage aux jets d'attaque contre la cible pendant la durée.",
+          "Vous touchez une créature consentante et lui accordez une capacité limitée de voir dans le futur immédiat. Pendant la durée, la cible ne peut pas être surprise et a un avantage aux jets d'attaque, aux tests d'attribut et aux jets de sauvegarde. De plus, les autres créatures ont un désavantage aux jets d'attaque contre la cible pendant la durée.",
           "Ce sort se termine immédiatement si vous le lancez à nouveau avant la fin de sa durée.",
         ],
       },

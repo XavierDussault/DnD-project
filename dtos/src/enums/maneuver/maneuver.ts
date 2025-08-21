@@ -20,7 +20,7 @@ export const AMBUSH: Maneuver = {
     paragraphs: [
       {
         content: [
-          "Lorsque vous effectuez un test de Dextérité (Furtivité) ou un jet d'initiative, vous pouvez dépenser un dé de supériorité et ajouter le dé au jet, à condition que vous ne soyez pas neutralisé.",
+          "Lorsque vous effectuez un test de Dextérité (Discrétion) ou un jet d'initiative, vous pouvez dépenser un dé de supériorité et ajouter le dé au jet, à condition que vous ne soyez pas neutralisé.",
         ],
       },
     ],
@@ -44,7 +44,7 @@ export const BAIT_AND_SWITCH: Maneuver = {
       {
         content: [
           "Lorsque vous êtes à moins de 5 pieds d'une créature lors de votre tour, vous pouvez dépenser un dé de supériorité et échanger votre place avec elle, à condition de vous déplacer d'au moins 5 pieds et que la créature soit consentante et non neutralisée. Ce mouvement ne provoque pas d'attaques d'opportunité.",
-          "Lancez le dé de supériorité. Jusqu'au début de votre prochain tour, vous ou l'autre créature (à votre choix) bénéficiez d'un bonus à la AC égal au résultat obtenu.",
+          "Lancez le dé de supériorité. Jusqu'au début de votre prochain tour, vous ou l'autre créature (à votre choix) bénéficiez d'un bonus à la CA égal au résultat obtenu.",
         ],
       },
     ],
@@ -176,7 +176,7 @@ export const EVASIVE_FOOTWORK: Maneuver = {
     paragraphs: [
       {
         content: [
-          "Lorsque vous vous déplacez, vous pouvez dépenser un dé de supériorité, en lançant le dé et en ajoutant le nombre obtenu à votre AC jusqu'à ce que vous arrêtiez de bouger.",
+          "Lorsque vous vous déplacez, vous pouvez dépenser un dé de supériorité, en lançant le dé et en ajoutant le nombre obtenu à votre CA jusqu'à ce que vous arrêtiez de bouger.",
         ],
       },
     ],

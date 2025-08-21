@@ -47,7 +47,7 @@ export const DEFENSE_TACTICS: HuntersPrey[] = [
       paragraphs: [
         {
           content: [
-            "Lorsqu'une créature vous touche, vous gagnez un bonus de +4 à la AC contre toutes les attaques suivantes de cette créature jusqu'à la fin du tour.",
+            "Lorsqu'une créature vous touche, vous gagnez un bonus de +4 à la CA contre toutes les attaques suivantes de cette créature jusqu'à la fin du tour.",
           ],
         },
       ],

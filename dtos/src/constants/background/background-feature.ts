@@ -269,7 +269,7 @@ export const BAD_REPUTATION: BackgroundFeature = {
     paragraphs: [
       {
         content: [
-          "Si votre personnage a un historique de pirate, vous pouvez choisir cette aptitude plutôt que place à bord.",
+          "Si votre personnage a un historique de pirate, vous pouvez choisir cette aptitude plutôt que Place à bord.",
           "Où que vous alliez, les gens vous craignent à cause de votre réputation. Dans une communauté civilisée, vous pouvez vous permettre des délits mineurs, comme refuser de payer un repas dans une taverne ou enfoncer les portes d'un magasin, car la plupart des gens ne signaleront pas vos activités aux autorités.",
         ],
       },

@@ -13,7 +13,7 @@ export const ClassModalTextFr: ClassModalText = {
   title: "Confirmer la classe",
   description: {
     hitDie: "Dé de vie",
-    primaryAbility: "Aptitude principale",
+    primaryAbility: "Attribut principale",
     saves: "Sauvetages",
     abilities: AbilityTextFr,
   },
