@@ -67,10 +67,9 @@ export const updateCharacterNotes = (id: string, data: any) =>
   apiPatch<Character, any>(`${API_ENDPOINT}/${id}/notes`, data);
 export const updateCharacterSpecies = (id: string, data: any) =>
   apiPatch<Character, any>(`${API_ENDPOINT}/${id}/species`, data);
-
 export const updateDiceGroup = (
   id: string,
-  action: "add" | "remove",
+  action: "add" | "remove" | "reset" | "roll",
   data?: any,
 ) =>
   apiPatch<Character, any>(`${API_ENDPOINT}/${id}/diceGroups/${action}`, data);
