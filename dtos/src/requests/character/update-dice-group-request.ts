@@ -1,3 +1,3 @@
 export interface UpdateDiceGroupRequest {
-  index: number;
+  diceGroupId: string;
 }

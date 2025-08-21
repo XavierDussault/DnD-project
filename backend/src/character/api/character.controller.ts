@@ -24,6 +24,7 @@ import { UpdateCharacteristicsRequest } from './requests/update-characteristics-
 import { UpdateNotesRequest } from './requests/update-notes-request';
 import { ChangeSpeciesRequest } from './requests/change-species-request';
 import { UpdateDiceGroupRequest } from './requests/update-dice-group-request';
+import { RollDiceRequest } from './requests/roll-dice-request';
 
 @Controller('characters')
 export class CharacterController {
@@ -190,8 +191,31 @@ export class CharacterController {
   @Patch(':characterId/diceGroups/remove')
   async removeDiceGroup(
     @Param('characterId') characterId: string,
-    @Body() { index }: UpdateDiceGroupRequest,
+    @Body() { diceGroupId }: UpdateDiceGroupRequest,
   ) {
-    return await this.characterService.removeDiceGroup(characterId, index);
+    return await this.characterService.removeDiceGroup(
+      characterId,
+      diceGroupId,
+    );
+  }
+
+  @Patch(':characterId/diceGroups/reset')
+  async resetDiceGroup(
+    @Param('characterId') characterId: string,
+    @Body() { diceGroupId }: UpdateDiceGroupRequest,
+  ) {
+    return await this.characterService.resetDiceGroup(characterId, diceGroupId);
+  }
+
+  @Patch(':characterId/diceGroups/roll')
+  async rollDiceGroup(
+    @Param('characterId') characterId: string,
+    @Body() { diceGroupId, rollIndex }: RollDiceRequest,
+  ) {
+    return await this.characterService.rollDiceGroup(
+      characterId,
+      diceGroupId,
+      rollIndex,
+    );
   }
 }
