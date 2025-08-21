@@ -113,5 +113,6 @@ export interface CharacterBackground {
 }
 
 export type DiceGroup = {
+  id: string;
   rolls: { dice: number[] }[];
 };

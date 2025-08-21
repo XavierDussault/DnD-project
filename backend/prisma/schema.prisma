@@ -152,6 +152,7 @@ type Notes {
 }
 
 type DiceGroup {
+  id String
   rolls Dice[]
 }
 
