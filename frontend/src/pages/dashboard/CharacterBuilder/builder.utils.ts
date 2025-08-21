@@ -188,21 +188,17 @@ function getAvailableSavingThrows(
 function getAvailableRollAbilities(
   character: Character,
   optionGroup: OptionGroup,
+  fieldId: string,
   currentValue: string,
 ) {
-  const currentChoice = character.choices.abilityScores.find(
-    (choice) => choice.value === currentValue,
-  );
-
-  const diceGroupId = currentChoice?.id.split(".")[2] ?? "";
+  const diceGroupId = fieldId.split(".")[2] ?? "";
 
   return optionGroup.options.filter(
     (option) =>
       keepCurrent(option, currentValue) ||
-      !character.choices.abilityScores.find(
-        (choice) =>
-          choice.id.includes(diceGroupId) && choice.value === option.value,
-      ),
+      !character.choices.abilityScores
+        .filter((choice) => choice.id.includes(diceGroupId))
+        .find((choice) => choice.value === option.value),
   );
 }
 
@@ -223,8 +219,6 @@ const isNotSelectedOrIsCurrent = (
   currentValue: string,
 ) => {
   const allSelectedValues = getSelectedChoices(character);
-
-  console.log(groupType, currentValue, allSelectedValues);
 
   return (
     keepCurrent(option, currentValue) ||
@@ -268,6 +262,7 @@ function mapToSectionedOptions(
 export function getAvailableOptions(
   optionGroup: OptionGroup,
   character: Character,
+  fieldId: string,
   currentValue = "",
 ) {
   if (optionGroup.type === "abilityScores") {
@@ -291,7 +286,12 @@ export function getAvailableOptions(
   }
 
   if (optionGroup.type === "abilities") {
-    return getAvailableRollAbilities(character, optionGroup, currentValue);
+    return getAvailableRollAbilities(
+      character,
+      optionGroup,
+      fieldId,
+      currentValue,
+    );
   }
 
   return mapToSectionedOptions(
