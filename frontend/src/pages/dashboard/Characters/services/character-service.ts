@@ -2,6 +2,9 @@ import { getCookie } from "typescript-cookie";
 import axiosInstance from "@/utils/AxiosSetup";
 import { build } from "@/utils/url-builder";
 import { Character } from "~dtos/dto/character-dto";
+import { UpdateDiceGroupRequest } from "~dtos/requests/character/update-dice-group-request";
+import { RollDiceRequest } from "~dtos/requests/character/roll-dice-request";
+import { UpdateAbilityScoresRequest } from "~dtos/requests/character/update-ability-scores-request";
 
 const API_ENDPOINT = "/characters";
 
@@ -70,9 +73,20 @@ export const updateCharacterSpecies = (id: string, data: any) =>
 export const updateDiceGroup = (
   id: string,
   action: "add" | "remove" | "reset" | "roll" | "apply",
-  data?: any,
+  data?: UpdateDiceGroupRequest | RollDiceRequest,
 ) =>
-  apiPatch<Character, any>(`${API_ENDPOINT}/${id}/diceGroups/${action}`, data);
+  apiPatch<Character, UpdateDiceGroupRequest | RollDiceRequest | undefined>(
+    `${API_ENDPOINT}/${id}/diceGroups/${action}`,
+    data,
+  );
+export const updateCharacterAbilityScores = (
+  id: string,
+  data: UpdateAbilityScoresRequest,
+) =>
+  apiPatch<Character, UpdateAbilityScoresRequest>(
+    `${API_ENDPOINT}/${id}/abilityScores`,
+    data,
+  );
 
 export async function deleteCharacter(characterId: string) {
   await apiDelete(`${API_ENDPOINT}/${characterId}`);
