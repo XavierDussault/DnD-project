@@ -8,9 +8,13 @@ export default function DiceRollSectionBody({
   lang,
 }: DiceRollSectionBodyProps) {
   const { diceGroups } = character;
-  const { addDiceGroup, removeDiceGroup } = useCharacter(character.id);
-
-  // TODO implement countdown and confirmed action
+  const {
+    addDiceGroup,
+    removeDiceGroup,
+    resetDiceGroup,
+    rollDiceGroup,
+    updateChoice,
+  } = useCharacter(character.id);
 
   return (
     <div className="relative">
@@ -29,25 +33,22 @@ export default function DiceRollSectionBody({
           {text.body.groupCount(diceGroups.length)}
         </span>
       </div>
-      {diceGroups.map((diceGroup, i) => {
-        const diceGroupKey = `diceGroup.${i}`;
-        const isLast = i === diceGroups.length - 1;
-
-        return (
-          <DiceGroup
-            isLast={isLast}
-            canRemove={diceGroups.length > 1}
-            diceGroup={diceGroup}
-            key={diceGroupKey}
-            character={character}
-            lang={lang}
-            text={text}
-            onRemove={() => removeDiceGroup({ index: i })}
-            onApply={() => {}}
-            onReset={() => {}}
-          />
-        );
-      })}
+      {diceGroups.map((diceGroup, i) => (
+        <DiceGroup
+          isLast={i === diceGroups.length - 1}
+          canRemove={diceGroups.length > 1}
+          diceGroup={diceGroup}
+          key={diceGroup.id}
+          character={character}
+          lang={lang}
+          text={text}
+          onRemove={removeDiceGroup}
+          onApply={() => {}}
+          onReset={resetDiceGroup}
+          onRoll={rollDiceGroup}
+          onSelectChange={updateChoice}
+        />
+      ))}
     </div>
   );
 }
