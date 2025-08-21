@@ -20,6 +20,17 @@ import {
 import { Character } from "~dtos/dto/character-dto";
 import useDisplayError from "@/hooks/useDisplayError";
 import { AxiosError } from "axios";
+import { UpdateNameRequest } from "~dtos/requests/character/update-name-request";
+import { UpdatePreferencesRequest } from "~dtos/requests/character/update-preferences-request";
+import { UpdateXpRequest } from "~dtos/requests/character/update-xp-request";
+import { UpdateHpRequest } from "~dtos/requests/character/update-hp-request";
+import { UpdateClassLevelRequest } from "~dtos/requests/character/update-class-level-request";
+import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
+import { SpellRequest } from "~dtos/requests/character/spell-request";
+import { ChangeClassRequest } from "~dtos/requests/character/change-class-request";
+import { UpdateCharacteristicsRequest } from "~dtos/requests/character/update-characteristics-request";
+import { UpdateNotesRequest } from "~dtos/requests/character/update-notes-request";
+import { ChangeSpeciesRequest } from "~dtos/requests/character/change-species-request";
 import { UpdateDiceGroupRequest } from "~dtos/requests/character/update-dice-group-request";
 import { RollDiceRequest } from "~dtos/requests/character/roll-dice-request";
 import { UpdateAbilityScoresRequest } from "~dtos/requests/character/update-ability-scores-request";
@@ -59,43 +70,47 @@ function useCharacter(characterId = "") {
     });
   }
 
-  const updateName = useCharacterMutation((data) =>
+  const updateName = useCharacterMutation((data: UpdateNameRequest) =>
     updateCharacterName(characterId, data),
   );
-  const updatePreferences = useCharacterMutation((data) => {
-    return updateCharacterPreferences(characterId, data);
-  });
-  const updateXp = useCharacterMutation((data) =>
+  const updatePreferences = useCharacterMutation(
+    (data: UpdatePreferencesRequest) => {
+      return updateCharacterPreferences(characterId, data);
+    },
+  );
+  const updateXp = useCharacterMutation((data: UpdateXpRequest) =>
     updateCharacterXp(characterId, data),
   );
-  const updateHp = useCharacterMutation((data) =>
+  const updateHp = useCharacterMutation((data: UpdateHpRequest) =>
     updateCharacterHp(characterId, data),
   );
-  const updateClassLevel = useCharacterMutation((data) =>
-    updateCharacterClassLevel(characterId, data),
+  const updateClassLevel = useCharacterMutation(
+    (data: UpdateClassLevelRequest) =>
+      updateCharacterClassLevel(characterId, data),
   );
-  const updateChoice = useCharacterMutation((data) =>
+  const updateChoice = useCharacterMutation((data: UpdateChoiceRequest) =>
     updateCharacterChoice(characterId, data),
   );
-  const learnSpell = useCharacterMutation((data) =>
+  const learnSpell = useCharacterMutation((data: SpellRequest) =>
     updateSpell(characterId, data, "learn"),
   );
-  const removeSpell = useCharacterMutation((data) =>
+  const removeSpell = useCharacterMutation((data: SpellRequest) =>
     updateSpell(characterId, data, "remove"),
   );
-  const addClass = useCharacterMutation((data) =>
+  const addClass = useCharacterMutation((data: ChangeClassRequest) =>
     addClassToCharacter(characterId, data),
   );
-  const removeClass = useCharacterMutation((data) =>
+  const removeClass = useCharacterMutation((data: ChangeClassRequest) =>
     removeCharacterClass(characterId, data),
   );
-  const updateCharacteristics = useCharacterMutation((data) =>
-    updateCharacterCharacteristics(characterId, data),
+  const updateCharacteristics = useCharacterMutation(
+    (data: UpdateCharacteristicsRequest) =>
+      updateCharacterCharacteristics(characterId, data),
   );
-  const updateNotes = useCharacterMutation((data) =>
+  const updateNotes = useCharacterMutation((data: UpdateNotesRequest) =>
     updateCharacterNotes(characterId, data),
   );
-  const changeSpecies = useCharacterMutation((data) =>
+  const changeSpecies = useCharacterMutation((data: ChangeSpeciesRequest) =>
     updateCharacterSpecies(characterId, data),
   );
   const addDiceGroup = useCharacterMutation(() =>
