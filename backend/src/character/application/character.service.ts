@@ -191,9 +191,25 @@ export class CharacterService {
       this.abilityService.addDiceGroup(character),
     );
   }
-  async removeDiceGroup(characterId: string, diceGroupIndex: number) {
+  async removeDiceGroup(characterId: string, diceGroupId: string) {
     return await this.getAndUpdateCharacter(characterId, (character) =>
-      this.abilityService.removeDiceGroup(character, diceGroupIndex),
+      this.abilityService.removeDiceGroup(character, diceGroupId),
+    );
+  }
+
+  async resetDiceGroup(characterId: string, diceGroupId: string) {
+    return await this.getAndUpdateCharacter(characterId, (character) =>
+      this.abilityService.resetDiceGroup(character, diceGroupId),
+    );
+  }
+
+  async rollDiceGroup(
+    characterId: string,
+    diceGroupId: string,
+    rollIndex: number,
+  ) {
+    return await this.getAndUpdateCharacter(characterId, (character) =>
+      this.abilityService.rollDiceGroup(character, diceGroupId, rollIndex),
     );
   }
 
@@ -250,6 +266,7 @@ export class CharacterService {
       damageImmunity: [],
       diceGroups: [
         {
+          id: randomUUID(),
           rolls: [...Array(6)].map(() => ({
             dice: [],
           })),
