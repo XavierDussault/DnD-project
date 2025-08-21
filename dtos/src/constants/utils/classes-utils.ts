@@ -156,7 +156,10 @@ export function getTotalAbilityScore(
     return overrideScore;
   }
 
-  return Math.min(baseScore ? baseScore + bonus + (scoreModifier ?? 0) : 0, 30);
+  return Math.min(
+    baseScore ? Math.max(baseScore + bonus + (scoreModifier ?? 0), 1) : 0,
+    30,
+  );
 }
 
 export function getAbilityScoreModifier(
