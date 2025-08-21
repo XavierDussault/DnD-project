@@ -16,6 +16,7 @@ export const BuilderAbilityScoresTextFr: BuilderAbilityScoresText = {
       addGroup: "+Ajouter un groupe",
       groupCount: (count: number) => `Groupes: ${count}`,
       deleteGroup: "Supprimer le groupe",
+      confirm: "Confirmer",
       resetGroup: "Réinitialiser le groupe",
       applyAbilities: "Appliquer les scores",
       roll: "Lancer",

@@ -17,6 +17,7 @@ export default interface BuilderAbilityScoresText {
       addGroup: string;
       groupCount: (count: number) => string;
       deleteGroup: string;
+      confirm: string;
       resetGroup: string;
       applyAbilities: string;
       roll: string;
