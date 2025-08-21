@@ -25,6 +25,7 @@ import { CharacterDto } from './dtos/character.dto';
 import { CharacterNotFoundException } from '../domain/exceptions/character-not-found-exception';
 import { AccountNotFoundException } from 'src/account/domain/exceptions/account-not-found-exception';
 import { AbilityGenerationMethod } from '~dtos/enums/ability-generation-method';
+import { CharacterAbilityService } from './character-ability.service';
 @Injectable()
 export class CharacterService {
   private static readonly BASE_ABILITY_SCORE = { baseScore: 8, bonus: 0 };
@@ -43,6 +44,8 @@ export class CharacterService {
     private readonly backgroundService: CharacterBackgroundService,
     @Inject(CharacterSpeciesService)
     private readonly speciesService: CharacterSpeciesService,
+    @Inject(CharacterAbilityService)
+    private readonly abilityService: CharacterAbilityService,
   ) {}
 
   async createCharacter(userId: string) {
@@ -180,6 +183,17 @@ export class CharacterService {
   ) {
     return await this.getAndUpdateCharacter(characterId, (character) =>
       this.speciesService.changeSpecies(character, speciesName, edition),
+    );
+  }
+
+  async addDiceGroup(characterId: string) {
+    return await this.getAndUpdateCharacter(characterId, (character) =>
+      this.abilityService.addDiceGroup(character),
+    );
+  }
+  async removeDiceGroup(characterId: string, diceGroupIndex: number) {
+    return await this.getAndUpdateCharacter(characterId, (character) =>
+      this.abilityService.removeDiceGroup(character, diceGroupIndex),
     );
   }
 

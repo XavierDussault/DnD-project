@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { AbilityScores, Character } from '../domain/character';
+import { Character } from '../domain/character';
 import { CharacterChoiceService } from './character-choices.service';
 import { CharacterProficiencyService } from './character-proficiencies.service';
 import { SpeciesName } from '~dtos/enums/species/species-name';
@@ -8,9 +8,6 @@ import {
   mergeSpeciesFeatures,
 } from '~dtos/utils/speciesUtils';
 import { Specie, SpecieCore } from '~dtos/constants/species/species';
-import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
-import { FeatName } from '~dtos/enums/feat-name';
-import { ChoiceValidationService } from './choice-validation.service';
 @Injectable()
 export class CharacterSpeciesService {
   constructor(

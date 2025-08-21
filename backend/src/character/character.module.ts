@@ -26,6 +26,7 @@ import { GeneralChoiceHandler } from './application/choice-handlers/general-choi
 import { ChoiceValidationService } from './application/choice-validation.service';
 import { AbilityGenerationChoiceHandler } from './application/choice-handlers/ability-generation-choice.handler';
 import { AbilityBaseScoreChoiceHandler } from './application/choice-handlers/ability-baseScore-choice.handler';
+import { CharacterAbilityService } from './application/character-ability.service';
 
 @Module({
   controllers: [CharacterController],
@@ -42,6 +43,7 @@ import { AbilityBaseScoreChoiceHandler } from './application/choice-handlers/abi
     CharacterClassSelectionService,
     CharacterBackgroundService,
     CharacterSpeciesService,
+    CharacterAbilityService,
     ProficiencyChoiceHandler,
     BackgroundChoiceHandler,
     SpellChoiceHandler,

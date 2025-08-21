@@ -23,6 +23,7 @@ import { SpellRequest } from './requests/spell-request';
 import { UpdateCharacteristicsRequest } from './requests/update-characteristics-request';
 import { UpdateNotesRequest } from './requests/update-notes-request';
 import { ChangeSpeciesRequest } from './requests/change-species-request';
+import { UpdateDiceGroupRequest } from './requests/update-dice-group-request';
 
 @Controller('characters')
 export class CharacterController {
@@ -179,5 +180,18 @@ export class CharacterController {
       speciesName,
       edition,
     );
+  }
+
+  @Patch(':characterId/diceGroups/add')
+  async addDiceGroup(@Param('characterId') characterId: string) {
+    return await this.characterService.addDiceGroup(characterId);
+  }
+
+  @Patch(':characterId/diceGroups/remove')
+  async removeDiceGroup(
+    @Param('characterId') characterId: string,
+    @Body() { index }: UpdateDiceGroupRequest,
+  ) {
+    return await this.characterService.removeDiceGroup(characterId, index);
   }
 }

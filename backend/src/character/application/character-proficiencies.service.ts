@@ -15,12 +15,10 @@ import {
 } from '~dtos/enums/weapons/weapon-classification';
 import { Character, Choices, Proficiencies } from '../domain/character';
 import { Specie, SpecieCore } from '~dtos/constants/species/species';
-import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
 import {
   findGlobalSpecies,
   mergeSpeciesFeatures,
 } from '~dtos/utils/speciesUtils';
-import { AbilityScores } from '@prisma/client';
 import { findReferenceBackground } from '~dtos/utils/backgroundUtils';
 import {
   findReferenceClass,
@@ -28,7 +26,7 @@ import {
 } from '~dtos/utils/classNameUtils';
 import { Background } from '~dtos/constants/background/background';
 import { SubClassName } from '~dtos/enums/subclass-name';
-import { Feat, FEATS } from '~dtos/constants/feats';
+import { FEATS } from '~dtos/constants/feats';
 
 type ProficiencyKey = keyof Proficiencies;
 type ProficiencyTypes =
