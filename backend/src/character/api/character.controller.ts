@@ -25,6 +25,7 @@ import { UpdateNotesRequest } from './requests/update-notes-request';
 import { ChangeSpeciesRequest } from './requests/change-species-request';
 import { UpdateDiceGroupRequest } from './requests/update-dice-group-request';
 import { RollDiceRequest } from './requests/roll-dice-request';
+import { UpdateAbilityScoresRequest } from './requests/update-ability-scores-request';
 
 @Controller('characters')
 export class CharacterController {
@@ -228,5 +229,13 @@ export class CharacterController {
       characterId,
       diceGroupId,
     );
+  }
+
+  @Patch(':characterId/abilityScores')
+  async updateAbilityScores(
+    @Param('characterId') characterId: string,
+    @Body() request: UpdateAbilityScoresRequest,
+  ) {
+    return await this.characterService.applyAbilityScore(characterId, request);
   }
 }

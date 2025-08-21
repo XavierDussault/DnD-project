@@ -2,6 +2,8 @@ import { Injectable } from '@nestjs/common';
 import { Character } from '../domain/character';
 import { randomUUID } from 'crypto';
 import { calculateTopThreeSum } from '~dtos/utils/abilityUtils';
+import { Ability } from '~dtos/enums/ability';
+import { UpdateAbilityScoresRequest } from '~dtos/requests/character/update-ability-scores-request';
 
 @Injectable()
 export class CharacterAbilityService {
@@ -72,6 +74,19 @@ export class CharacterAbilityService {
           : character.abilityScores[ability].baseScore;
       }
     }
+  }
+
+  applyAbilityScore(
+    character: Character,
+    request: UpdateAbilityScoresRequest,
+  ): void | Promise<void> {
+    const ability = character.abilityScores[request.ability];
+    character.abilityScores[request.ability] = {
+      ...ability,
+      baseScore: request.baseScore ?? null,
+      overrideScore: request.overrideScore ?? null,
+      scoreModifier: request.scoreModifier ?? null,
+    };
   }
 
   private rollD6Die(): number {

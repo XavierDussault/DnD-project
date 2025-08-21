@@ -24,8 +24,8 @@ import { CharacterSpeciesService } from './character-species.service';
 import { CharacterDto } from './dtos/character.dto';
 import { CharacterNotFoundException } from '../domain/exceptions/character-not-found-exception';
 import { AccountNotFoundException } from 'src/account/domain/exceptions/account-not-found-exception';
-import { AbilityGenerationMethod } from '~dtos/enums/ability-generation-method';
 import { CharacterAbilityService } from './character-ability.service';
+import { UpdateAbilityScoresRequest } from '../api/requests/update-ability-scores-request';
 @Injectable()
 export class CharacterService {
   private static readonly BASE_ABILITY_SCORE = { baseScore: 8, bonus: 0 };
@@ -216,6 +216,14 @@ export class CharacterService {
   async applyRolledAbilities(characterId: string, diceGroupId: string) {
     return await this.getAndUpdateCharacter(characterId, (character) =>
       this.abilityService.applyRolledAbilities(character, diceGroupId),
+    );
+  }
+  async applyAbilityScore(
+    characterId: string,
+    request: UpdateAbilityScoresRequest,
+  ) {
+    return await this.getAndUpdateCharacter(characterId, (character) =>
+      this.abilityService.applyAbilityScore(character, request),
     );
   }
 
