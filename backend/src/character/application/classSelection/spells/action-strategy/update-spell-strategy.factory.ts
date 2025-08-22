@@ -10,7 +10,10 @@ import { SpellRequest } from 'src/character/api/requests/spell-request';
 export class UpdateSpellStrategyFactory {
   private readonly strategies: Map<string, UpdateSpellStrategy<SpellRequest>>;
 
-  constructor(learn: LearnSpellStrategy, remove: RemoveSpellStrategy) {
+  constructor(
+    learn: UpdateSpellStrategy<SpellRequest>,
+    remove: UpdateSpellStrategy<SpellRequest>,
+  ) {
     this.strategies = new Map([learn, remove].map((s) => [s.action, s]));
   }
 
