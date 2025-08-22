@@ -6,16 +6,13 @@ import { Character } from 'src/character/domain/character';
 
 @Injectable()
 export class CharacterAbilityService {
-  EMPTY_DICE_ROLLS = [...Array(6)].map(() => ({
-    dice: [],
-  }));
-
   addDiceGroup(character: Character): void {
     character.diceGroups.push({
-      rolls: this.EMPTY_DICE_ROLLS,
+      rolls: this.makeEmptyRolls(),
       id: randomUUID(),
     });
   }
+
   removeDiceGroup(character: Character, diceGroupId: string): void {
     character.diceGroups = character.diceGroups.filter(
       (group) => diceGroupId !== group.id,
@@ -26,10 +23,7 @@ export class CharacterAbilityService {
   resetDiceGroup(character: Character, diceGroupId: string): void {
     character.diceGroups = character.diceGroups.map((group) =>
       group.id === diceGroupId
-        ? {
-            id: diceGroupId,
-            rolls: this.EMPTY_DICE_ROLLS,
-          }
+        ? { id: diceGroupId, rolls: this.makeEmptyRolls() }
         : group,
     );
     this.clearDiceGroupChoices(character, diceGroupId);
@@ -86,6 +80,10 @@ export class CharacterAbilityService {
       overrideScore: request.overrideScore ?? null,
       scoreModifier: request.scoreModifier ?? null,
     };
+  }
+
+  private makeEmptyRolls() {
+    return Array.from({ length: 6 }, () => ({ dice: [] as number[] }));
   }
 
   private rollD6Die(): number {
