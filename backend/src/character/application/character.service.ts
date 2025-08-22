@@ -12,20 +12,26 @@ import { ClassName } from '~dtos/enums/class-name';
 import { UpdateHpRequest } from '../api/requests/update-hp-request';
 import { UpdateChoiceRequest } from '../api/requests/update-choice-request';
 import { Account } from 'src/account/domain/account';
-import { CharacterChoiceService } from './character-choices.service';
+import { CharacterChoiceService } from './choice/character-choices.service';
 import { SpellRequest } from '../api/requests/spell-request';
 import { Ability } from '~dtos/enums/ability';
 import { UpdateCharacteristicsRequest } from '../api/requests/update-characteristics-request';
 import { UpdateNotesRequest } from '../api/requests/update-notes-request';
 import { SpeciesName } from '~dtos/enums/species/species-name';
 import { CharacterBackgroundService } from './character-background.service';
-import { CharacterClassSelectionService } from './character-classSelection.service';
+import { CharacterClassSelectionService } from './classSelection/character-classSelection.service';
 import { CharacterSpeciesService } from './character-species.service';
 import { CharacterDto } from './dtos/character.dto';
 import { CharacterNotFoundException } from '../domain/exceptions/character-not-found-exception';
 import { AccountNotFoundException } from 'src/account/domain/exceptions/account-not-found-exception';
-import { CharacterAbilityService } from './character-ability.service';
+import { CharacterAbilityService } from './abilityScores/character-ability.service';
 import { UpdateAbilityScoresRequest } from '../api/requests/update-ability-scores-request';
+import { RollDiceRequest } from '../api/requests/roll-dice-request';
+import { UpdateDiceGroupRequest } from '../api/requests/update-dice-group-request';
+import { DiceGroupAction } from '~dtos/enums/requests/DiceGroupAction';
+import { UpdateDiceGroupStrategyFactory } from './abilityScores/action-strategy/update-dice-group-strategy.factory';
+import { SpellAction } from '~dtos/enums/requests/SpellAction';
+import { UpdateSpellStrategyFactory } from './classSelection/spells/action-strategy/update-spell-strategy.factory';
 @Injectable()
 export class CharacterService {
   private static readonly BASE_ABILITY_SCORE = { baseScore: 8, bonus: 0 };
@@ -46,6 +52,10 @@ export class CharacterService {
     private readonly speciesService: CharacterSpeciesService,
     @Inject(CharacterAbilityService)
     private readonly abilityService: CharacterAbilityService,
+    @Inject(UpdateSpellStrategyFactory)
+    private readonly updateSpellStrategyFactory: UpdateSpellStrategyFactory,
+    @Inject(UpdateDiceGroupStrategyFactory)
+    private readonly updateDiceGroupStrategyFactory: UpdateDiceGroupStrategyFactory,
   ) {}
 
   async createCharacter(userId: string) {
@@ -149,15 +159,14 @@ export class CharacterService {
     });
   }
 
-  async learnSpell(characterId: string, request: SpellRequest) {
-    return await this.getAndUpdateCharacter(characterId, (character) =>
-      this.classService.learnSpell(character, request),
-    );
-  }
-
-  async removeSpell(characterId: string, request: SpellRequest) {
-    return await this.getAndUpdateCharacter(characterId, (character) =>
-      this.classService.removeSpell(character, request),
+  async updateSpells(
+    characterId: string,
+    action: SpellAction,
+    body: SpellRequest,
+  ) {
+    const strategy = this.updateSpellStrategyFactory.getStrategy(action);
+    return this.getAndUpdateCharacter(characterId, (character) =>
+      strategy.execute(character, body),
     );
   }
 
@@ -186,38 +195,17 @@ export class CharacterService {
     );
   }
 
-  async addDiceGroup(characterId: string) {
-    return await this.getAndUpdateCharacter(characterId, (character) =>
-      this.abilityService.addDiceGroup(character),
-    );
-  }
-  async removeDiceGroup(characterId: string, diceGroupId: string) {
-    return await this.getAndUpdateCharacter(characterId, (character) =>
-      this.abilityService.removeDiceGroup(character, diceGroupId),
-    );
-  }
-
-  async resetDiceGroup(characterId: string, diceGroupId: string) {
-    return await this.getAndUpdateCharacter(characterId, (character) =>
-      this.abilityService.resetDiceGroup(character, diceGroupId),
-    );
-  }
-
-  async rollDiceGroup(
+  async updateDiceGroup(
     characterId: string,
-    diceGroupId: string,
-    rollIndex: number,
+    action: DiceGroupAction,
+    body?: UpdateDiceGroupRequest | RollDiceRequest | undefined,
   ) {
-    return await this.getAndUpdateCharacter(characterId, (character) =>
-      this.abilityService.rollDiceGroup(character, diceGroupId, rollIndex),
+    const strategy = this.updateDiceGroupStrategyFactory.getStrategy(action);
+    return this.getAndUpdateCharacter(characterId, (character) =>
+      strategy.execute(character, body),
     );
   }
 
-  async applyRolledAbilities(characterId: string, diceGroupId: string) {
-    return await this.getAndUpdateCharacter(characterId, (character) =>
-      this.abilityService.applyRolledAbilities(character, diceGroupId),
-    );
-  }
   async applyAbilityScore(
     characterId: string,
     request: UpdateAbilityScoresRequest,

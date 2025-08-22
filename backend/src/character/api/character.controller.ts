@@ -26,6 +26,8 @@ import { ChangeSpeciesRequest } from './requests/change-species-request';
 import { UpdateDiceGroupRequest } from './requests/update-dice-group-request';
 import { RollDiceRequest } from './requests/roll-dice-request';
 import { UpdateAbilityScoresRequest } from './requests/update-ability-scores-request';
+import { DiceGroupAction } from '~dtos/enums/requests/DiceGroupAction';
+import { SpellAction } from '~dtos/enums/requests/SpellAction';
 
 @Controller('characters')
 export class CharacterController {
@@ -138,20 +140,13 @@ export class CharacterController {
     );
   }
 
-  @Patch(':characterId/spells/learn')
-  async learnSpell(
+  @Patch(':characterId/spells/:action')
+  async updateSpells(
     @Param('characterId') characterId: string,
-    @Body() request: SpellRequest,
+    @Param('action') action: SpellAction,
+    @Body() body: SpellRequest,
   ) {
-    return await this.characterService.learnSpell(characterId, request);
-  }
-
-  @Patch(':characterId/spells/remove')
-  async removeSpell(
-    @Param('characterId') characterId: string,
-    @Body() request: SpellRequest,
-  ) {
-    return await this.characterService.removeSpell(characterId, request);
+    return this.characterService.updateSpells(characterId, action, body);
   }
 
   @Patch(':characterId/characteristics')
@@ -184,51 +179,13 @@ export class CharacterController {
     );
   }
 
-  @Patch(':characterId/diceGroups/add')
-  async addDiceGroup(@Param('characterId') characterId: string) {
-    return await this.characterService.addDiceGroup(characterId);
-  }
-
-  @Patch(':characterId/diceGroups/remove')
-  async removeDiceGroup(
+  @Patch(':characterId/diceGroups/:action')
+  async updateDiceGroup(
     @Param('characterId') characterId: string,
-    @Body() { diceGroupId }: UpdateDiceGroupRequest,
+    @Param('action') action: DiceGroupAction,
+    @Body() body: UpdateDiceGroupRequest | RollDiceRequest | undefined,
   ) {
-    return await this.characterService.removeDiceGroup(
-      characterId,
-      diceGroupId,
-    );
-  }
-
-  @Patch(':characterId/diceGroups/reset')
-  async resetDiceGroup(
-    @Param('characterId') characterId: string,
-    @Body() { diceGroupId }: UpdateDiceGroupRequest,
-  ) {
-    return await this.characterService.resetDiceGroup(characterId, diceGroupId);
-  }
-
-  @Patch(':characterId/diceGroups/roll')
-  async rollDiceGroup(
-    @Param('characterId') characterId: string,
-    @Body() { diceGroupId, rollIndex }: RollDiceRequest,
-  ) {
-    return await this.characterService.rollDiceGroup(
-      characterId,
-      diceGroupId,
-      rollIndex,
-    );
-  }
-
-  @Patch(':characterId/diceGroups/apply')
-  async applyRolledAbilities(
-    @Param('characterId') characterId: string,
-    @Body() { diceGroupId }: UpdateDiceGroupRequest,
-  ) {
-    return await this.characterService.applyRolledAbilities(
-      characterId,
-      diceGroupId,
-    );
+    return this.characterService.updateDiceGroup(characterId, action, body);
   }
 
   @Patch(':characterId/abilityScores')
