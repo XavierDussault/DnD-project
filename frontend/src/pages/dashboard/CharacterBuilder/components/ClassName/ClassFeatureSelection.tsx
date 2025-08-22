@@ -92,19 +92,19 @@ function ClassFeatureSelection({ characterId = "" }: Props) {
             <div className="mb-5 flex  items-center border-b border-b-[#f1f1f1] pb-5 md:mb-0 md:flex-col md:items-start md:border-b-0 md:pb-0">
               <div className="flex-1 text-[15px] leading-6 font-bold inline-flex">
                 <div className="font-roboto-condensed text-xl">
-                  {t("characterLevel")}: {character.maxLevel}
+                  {t("characterLevel")}: {levelSum}
                 </div>
                 {levelDiff !== 0 && (
                   <span
                     className={clsx([
-                      "inline-block text-sm ml-[3px] mt-[-5px] align-top [&.more]:text-[#40d250] [&.less]:text-[#d24040]",
+                      "inline-block text-sm ml-[3px] mt-[-5px] align-top [&.less]:text-[#40d250] [&.more]:text-[#d24040]",
                       { more: hasMoreLevels },
                       { less: hasLessLevels },
                     ])}
                   >
                     <span
                       className={clsx([
-                        "bg-transparent bg-no-repeat bg-cover inline-block size-[18px] align-middle mr-0.5 [&.more]:bg-upgrade-icon [&.less]:bg-downgrade-icon",
+                        "bg-transparent bg-no-repeat bg-cover inline-block size-[18px] align-middle mr-0.5 [&.less]:bg-upgrade-icon [&.more]:bg-downgrade-icon",
                         { more: hasMoreLevels },
                         { less: hasLessLevels },
                       ])}
