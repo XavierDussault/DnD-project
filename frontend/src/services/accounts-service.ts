@@ -4,7 +4,7 @@ import { apiGet, apiPut } from "./api-client";
 
 const API_ENDPOINT = "/accounts";
 
-export const getMyAccount = () => apiGet<Account>(API_ENDPOINT);
+export const getMyAccount = () => apiGet<Account>(`${API_ENDPOINT}/me`);
 
 export const updateMyAccount = (data: UpdateAccountRequest) =>
   apiPut<Account>(API_ENDPOINT, data);
