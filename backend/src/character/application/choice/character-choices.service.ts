@@ -1,15 +1,16 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { UpdateChoiceRequest } from '~dtos/requests/character/update-choice-request';
-import { CharacterProficiencyService } from './character-proficiencies.service';
-import { Character, Choice } from '../domain/character';
+import { CharacterProficiencyService } from '../character-proficiencies.service';
+import { Character, Choice } from '../../domain/character';
 import { findMaxSpellLevel, findReferenceSpell } from '~dtos/utils/spellsUtils';
 import { CharacterClass } from '~dtos/constants/classes/character-class';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
 import { Choices } from '~dtos/dto/character-dto';
 import { ChoiceHandler } from './choice-handlers/choice.handler';
-import { CHOICE_HANDLERS } from '../choice-handler.token';
-import { ChoiceValidationService } from './choice-validation.service';
+import { CHOICE_HANDLERS } from '../../choice-handler.token';
 import { SubClassFeatureName } from '~dtos/enums/subclass-feature-name';
+import { ChoiceValidationService } from './choice-validation.service';
+
 @Injectable()
 export class CharacterChoiceService {
   constructor(

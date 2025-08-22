@@ -3,7 +3,7 @@ import { ChoiceHandler } from './choice.handler';
 import { UpdateChoiceRequest } from 'src/character/api/requests/update-choice-request';
 import { Character, Choice, Choices } from 'src/character/domain/character';
 import { FeatName } from '~dtos/enums/feat-name';
-import { CharacterProficiencyService } from '../character-proficiencies.service';
+import { CharacterProficiencyService } from '../../character-proficiencies.service';
 import { SKILLS } from '~dtos/constants/skills';
 import { ALL_TOOLS } from '~dtos/enums/tools/tool';
 import { FEATS } from '~dtos/constants/feats';

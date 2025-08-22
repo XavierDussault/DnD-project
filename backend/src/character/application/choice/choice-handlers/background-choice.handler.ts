@@ -4,7 +4,7 @@ import { Character, Choice, Choices } from 'src/character/domain/character';
 import { Inject, Injectable } from '@nestjs/common';
 import { findReferenceBackground } from '~dtos/utils/backgroundUtils';
 import { BackgroundName } from '~dtos/enums/background/background-name';
-import { CharacterProficiencyService } from '../character-proficiencies.service';
+import { CharacterProficiencyService } from '../../character-proficiencies.service';
 
 @Injectable()
 export class BackgroundChoiceHandler implements ChoiceHandler {

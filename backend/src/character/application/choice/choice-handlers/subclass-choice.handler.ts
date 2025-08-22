@@ -2,7 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import { ChoiceHandler } from './choice.handler';
 import { UpdateChoiceRequest } from 'src/character/api/requests/update-choice-request';
 import { Character, Choice, Choices } from 'src/character/domain/character';
-import { CharacterProficiencyService } from '../character-proficiencies.service';
+import { CharacterProficiencyService } from '../../character-proficiencies.service';
 import { SubClassName } from '~dtos/enums/subclass-name';
 import {
   findReferenceClass,

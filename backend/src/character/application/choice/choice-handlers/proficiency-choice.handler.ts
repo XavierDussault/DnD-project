@@ -1,8 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { Character, Choice, Choices } from '../../domain/character';
-import { UpdateChoiceRequest } from '../../api/requests/update-choice-request';
+import { Character, Choice, Choices } from '../../../domain/character';
+import { UpdateChoiceRequest } from '../../../api/requests/update-choice-request';
 import { ChoiceHandler } from './choice.handler';
-import { CharacterProficiencyService } from '../character-proficiencies.service';
+import { CharacterProficiencyService } from '../../character-proficiencies.service';
 
 @Injectable()
 export class ProficiencyChoiceHandler implements ChoiceHandler {
