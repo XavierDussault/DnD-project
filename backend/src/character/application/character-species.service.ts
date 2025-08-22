@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { Character } from '../domain/character';
-import { CharacterChoiceService } from './character-choices.service';
+import { CharacterChoiceService } from './choice/character-choices.service';
 import { CharacterProficiencyService } from './character-proficiencies.service';
 import { SpeciesName } from '~dtos/enums/species/species-name';
 import {
