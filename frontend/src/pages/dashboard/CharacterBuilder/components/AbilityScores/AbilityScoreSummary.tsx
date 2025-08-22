@@ -133,11 +133,16 @@ export default function AbilityScoreSummary({
               onBlur={(e) => {
                 const { value } = e.currentTarget;
                 const numericValue = value ? parseInt(value, 10) : undefined;
-                updateAbilityScore({
-                  ...character?.abilityScores[ability],
-                  ability,
-                  scoreModifier: numericValue,
-                });
+                if (
+                  character.abilityScores[ability].scoreModifier !==
+                  (numericValue ?? null)
+                ) {
+                  updateAbilityScore({
+                    ...character.abilityScores[ability],
+                    ability,
+                    scoreModifier: numericValue,
+                  });
+                }
               }}
             />
           </div>
@@ -155,11 +160,16 @@ export default function AbilityScoreSummary({
               onBlur={(e) => {
                 const { value } = e.currentTarget;
                 const numericValue = value ? parseInt(value, 10) : undefined;
-                updateAbilityScore({
-                  ...character?.abilityScores[ability],
-                  ability,
-                  overrideScore: numericValue,
-                });
+                if (
+                  character.abilityScores[ability].overrideScore !==
+                  (numericValue ?? null)
+                ) {
+                  updateAbilityScore({
+                    ...character.abilityScores[ability],
+                    ability,
+                    overrideScore: numericValue,
+                  });
+                }
               }}
             />
           </div>

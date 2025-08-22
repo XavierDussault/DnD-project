@@ -22,7 +22,6 @@ export default function DiceRoll({
   lang,
 }: Props) {
   const topSum = calculateTopThreeSum(dice);
-  // TODO OptionSelect id
 
   return (
     <div className="flex flex-col mt-2.5 w-1/3 px-[5px] py-0 h-[7.375rem] justify-end text-center md:w-1/6">

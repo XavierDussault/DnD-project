@@ -4,17 +4,14 @@ import DiceRoll from "./DiceRoll";
 import { DiceRollSectionBodyProps } from "./DiceRollSection";
 import DelayedActionButton from "../../DelayedActionButton";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
-import { RollDiceRequest } from "~dtos/requests/character/roll-dice-request";
+import useCharacterAbility from "@/pages/dashboard/Characters/hooks/useCharacterAbility";
 import { UpdateDiceGroupRequest } from "~dtos/requests/character/update-dice-group-request";
+import { calculateTopThreeSum } from "~dtos/utils/abilityUtils";
 
 interface Props extends DiceRollSectionBodyProps {
   readonly isLast: boolean;
   readonly canRemove: boolean;
   readonly diceGroup: Group;
-  readonly onRemove: (value: UpdateDiceGroupRequest) => void;
-  readonly onReset: (value: UpdateDiceGroupRequest) => void;
-  readonly onApply: (value: UpdateDiceGroupRequest) => void;
-  readonly onRoll: (value: RollDiceRequest) => void;
   readonly onSelectChange: (value: UpdateChoiceRequest) => void;
 }
 
@@ -25,12 +22,39 @@ export default function DiceGroup({
   character,
   text,
   lang,
-  onRemove,
-  onReset,
-  onApply,
-  onRoll,
   onSelectChange,
 }: Props) {
+  const {
+    removeDiceGroup,
+    resetDiceGroup,
+    rollDiceGroup,
+    applyRolledAbilities,
+  } = useCharacterAbility(character?.id);
+
+  const handleApplyRolls = (value: UpdateDiceGroupRequest) => {
+    const group = character.diceGroups.find((g) => g.id === value.diceGroupId);
+    if (!group) return;
+
+    const groupChoices = character.choices.abilityScores.filter((choice) =>
+      choice.id.endsWith(value.diceGroupId),
+    );
+    const needsUpdate = groupChoices.some((choice) => {
+      const [_, rollIndexStr] = choice.id.split(".");
+      const rollIndex = parseInt(rollIndexStr ?? "0", 10);
+      const ability = choice.value;
+
+      const roll = group.rolls[rollIndex];
+      const expected = roll ? calculateTopThreeSum(roll.dice) : undefined;
+      const current = character.abilityScores[ability as Ability].baseScore;
+
+      return expected !== undefined && current !== expected;
+    });
+
+    if (needsUpdate) {
+      applyRolledAbilities(value);
+    }
+  };
+
   return (
     <div className={`mb-4 ${!isLast ? " border-b border-[#edeae8] pb-5" : ""}`}>
       <div>
@@ -40,7 +64,7 @@ export default function DiceGroup({
               baseText: text.body.deleteGroup,
               confirm: text.body.confirm,
             }}
-            onConfirm={() => onRemove({ diceGroupId: diceGroup.id })}
+            onConfirm={() => removeDiceGroup({ diceGroupId: diceGroup.id })}
           />
         )}
         <div className="flex flex-wrap justify-between">
@@ -55,7 +79,7 @@ export default function DiceGroup({
                 lang={lang}
                 text={text}
                 onRoll={() =>
-                  onRoll({ diceGroupId: diceGroup.id, rollIndex: i })
+                  rollDiceGroup({ diceGroupId: diceGroup.id, rollIndex: i })
                 }
                 onSelectChange={(value) => onSelectChange({ ...value, id })}
               />
@@ -68,7 +92,7 @@ export default function DiceGroup({
               baseText: text.body.resetGroup,
               confirm: text.body.confirm,
             }}
-            onConfirm={() => onReset({ diceGroupId: diceGroup.id })}
+            onConfirm={() => resetDiceGroup({ diceGroupId: diceGroup.id })}
             disabled={!diceGroup.rolls.some((roll) => roll.dice.length)}
             className="ml-2 mt-5"
           />
@@ -79,7 +103,7 @@ export default function DiceGroup({
             )}
             className="relative ml-2 mt-5 inline-block min-h-[22px] rounded-[3px] border-2 border-transparent bg-[#96bf6b] px-2.5 py-1.5 font-roboto-condensed text-[10px] uppercase leading-none text-white transition-all duration-[50ms] hover:bg-[#7dac4b] focus:bg-[#7dac4b] active:bg-[#7dac4b] active:shadow-[inset_0_0_10px_2px_#7dac4b] disabled:border-transparent disabled:bg-[#eaeaea] disabled:text-[#777777] disabled:shadow-none "
             type="button"
-            onClick={() => onApply({ diceGroupId: diceGroup.id })}
+            onClick={() => handleApplyRolls({ diceGroupId: diceGroup.id })}
           >
             <span>{text.body.applyAbilities}</span>
           </button>

@@ -27,18 +27,6 @@ function Main() {
 
   const { character, error, updateChoice } = useCharacter(characterId);
 
-  // SELECT
-  //    MANUAL/ROLLED
-  //        Dropdowns 6x
-  //        Rolled groups (max 3)
-  //    POINT_BUY
-  //        subtitle
-  //        Dropdowns 6x
-
-  // SCORE CALCULATION
-  // Paragraph
-  // Tables
-
   if (error) {
     throw error;
   }

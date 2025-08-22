@@ -6,12 +6,12 @@ import { Option } from "~dtos/constants/classes/character-class";
 import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/AbiltyScores/BuilderAbilityScoresText";
 import { getTotalAbilityScore } from "~dtos/constants/utils/classes-utils";
 import { InputField } from "@/components/Base/Form/InputField";
-import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
+import useCharacterAbility from "@/pages/dashboard/Characters/hooks/useCharacterAbility";
 
 interface Props {
   readonly ability: Ability;
   readonly lang: string;
-  readonly character?: Character;
+  readonly character: Character;
   readonly onChange: (value: UpdateChoiceRequest) => void;
   readonly text: BuilderAbilityScoresText;
   readonly options?: Option[];
@@ -21,13 +21,13 @@ interface Props {
 export default function AbilityScoreSelector({
   ability,
   lang,
-  character = undefined,
+  character,
   onChange,
   text,
   options = [],
   isInfinite = false,
 }: Props) {
-  const { updateAbilityScore } = useCharacter(character?.id);
+  const { updateAbilityScore } = useCharacterAbility(character?.id);
 
   const totalScore = getTotalAbilityScore(ability, character?.abilityScores);
   return (
@@ -61,11 +61,16 @@ export default function AbilityScoreSelector({
               onBlur={(e) => {
                 const { value } = e.currentTarget;
                 const numericValue = value ? parseInt(value, 10) : undefined;
-                updateAbilityScore({
-                  ...character?.abilityScores[ability],
-                  ability,
-                  baseScore: numericValue,
-                });
+                if (
+                  character.abilityScores[ability].baseScore !==
+                  (numericValue ?? null)
+                ) {
+                  updateAbilityScore({
+                    ...character?.abilityScores[ability],
+                    ability,
+                    baseScore: numericValue,
+                  });
+                }
               }}
             />
           )}
