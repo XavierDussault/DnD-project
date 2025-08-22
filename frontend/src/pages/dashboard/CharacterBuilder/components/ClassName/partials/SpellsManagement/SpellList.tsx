@@ -3,7 +3,7 @@ import Spell from "~dtos/constants/spells/spell";
 import SpellCard from "./SpellCard/SpellCard";
 import SpellCardText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellCardText";
 import { Character } from "~dtos/dto/character-dto";
-import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
+import useCharacterClass from "@/pages/dashboard/Characters/hooks/useCharacterClass";
 import { filterPreciseLevelsSpells } from "~dtos/utils/spellsUtils";
 import { SpellCastingMethod } from "~dtos/constants/classes/character-class";
 import { SectionIds } from "./SpellManagementTabBody";
@@ -35,7 +35,7 @@ export default function SpellList({
   spellcastingMethod,
   sectionId,
 }: Props) {
-  const { learnSpell, removeSpell } = useCharacter(character?.id);
+  const { learnSpell, removeSpell } = useCharacterClass(character?.id);
   const { classLevel, subClass } = useCharacterClassContext();
   const { learnedSpells, additionalCantrips, additionalSpells } =
     useSubClassSpells(classLevel, subClass, character);

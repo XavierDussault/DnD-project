@@ -2,7 +2,7 @@ import Table from "@/components/Base/Table";
 import { Trans } from "react-i18next";
 import { ShortDescription } from "~dtos/utils/DescriptionText";
 import parse from "html-react-parser";
-import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
+import useCharacterBackground from "@/pages/dashboard/Characters/hooks/useCharacterBackground";
 import { Character } from "~dtos/dto/character-dto";
 
 interface Props {
@@ -24,7 +24,7 @@ function CharacteristicTable({
   sectionKey,
   lang,
 }: Props) {
-  const { updateCharacteristics } = useCharacter(character.id);
+  const { updateCharacteristics } = useCharacterBackground(character.id);
 
   const handleUpdateCharacteristics = (value: string) => {
     updateCharacteristics({

@@ -63,6 +63,7 @@ function Main() {
             Strength: { bonus: 0 },
             Wisdom: { bonus: 0 },
           },
+          diceGroups: [],
         },
   });
 

@@ -1,7 +1,7 @@
 import { TextArea } from "@/components/Base/Form/TextArea";
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
 import { Character, CharacterUpdatable } from "~dtos/dto/character-dto";
-import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
+import useCharacterBackground from "@/pages/dashboard/Characters/hooks/useCharacterBackground";
 import { useFormContext } from "@/hooks/useFormContext";
 import Modal from "../../Modal";
 
@@ -27,7 +27,7 @@ function NotesModal({
   showNotesModal,
   setNotesModal,
 }: Props) {
-  const { updateNotes } = useCharacter(character.id);
+  const { updateNotes } = useCharacterBackground(character.id);
   const { getValues } = useFormContext<CharacterUpdatable>();
 
   const handleUpdateNotes = () => {

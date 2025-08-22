@@ -24,20 +24,17 @@ import ClassFeatureSelectionTabGroup from "./ClassFeatureSelectionTabGroup";
 import { CharacterClassProvider } from "./partials/context/CharacterClassContext";
 import { getLevelSum } from "../../../Characters/utils/utils";
 import clsx from "clsx";
+import useCharacterClass from "@/pages/dashboard/Characters/hooks/useCharacterClass";
 
 interface Props {
   readonly characterId?: string;
 }
 
 function ClassFeatureSelection({ characterId = "" }: Props) {
-  const {
-    character,
-    updateXp,
-    updateHp,
-    updateClassLevel,
-    removeClass,
-    isPending,
-  } = useCharacter(characterId);
+  const { character, updateXp, updateHp, isPending } =
+    useCharacter(characterId);
+
+  const { updateClassLevel, removeClass } = useCharacterClass(characterId);
   const { t, i18n } = useTranslation("characterBuilder", {
     keyPrefix: "className",
   });

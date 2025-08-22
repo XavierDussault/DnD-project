@@ -1,7 +1,7 @@
 import FormInput from "@/components/Base/Form/FormInput";
 import AbilityText from "@/locales/interfaces/Character/AbilityText";
 import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/AbiltyScores/BuilderAbilityScoresText";
-import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
+import useCharacterAbility from "@/pages/dashboard/Characters/hooks/useCharacterAbility";
 import {
   getAbilityScoreModifier,
   getTotalAbilityScore,
@@ -28,7 +28,7 @@ export default function AbilityScoreSummary({
   // TODO set score and stacking bonus from magic items
   // TODO translate
 
-  const { updateAbilityScore } = useCharacter(character?.id);
+  const { updateAbilityScore } = useCharacterAbility(character?.id);
 
   const totalScore = getTotalAbilityScore(ability, character.abilityScores);
 

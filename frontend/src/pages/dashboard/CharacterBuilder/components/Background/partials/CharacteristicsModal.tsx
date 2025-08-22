@@ -3,7 +3,7 @@ import Modal from "../../Modal";
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
 import { Character, CharacterUpdatable } from "~dtos/dto/character-dto";
 import { ShortDescription } from "~dtos/utils/DescriptionText";
-import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
+import useCharacterBackground from "@/pages/dashboard/Characters/hooks/useCharacterBackground";
 import { useFormContext } from "@/hooks/useFormContext";
 import CharacteristicTable from "./CharacteristicTable";
 
@@ -28,7 +28,7 @@ function CharacteristicsModal({
   showCharacteristicsModal,
   setShowCharacteristicsModal,
 }: Props) {
-  const { updateCharacteristics } = useCharacter(character.id);
+  const { updateCharacteristics } = useCharacterBackground(character.id);
   const { getValues } = useFormContext<CharacterUpdatable>();
 
   const handleUpdateCharacteristics = () => {

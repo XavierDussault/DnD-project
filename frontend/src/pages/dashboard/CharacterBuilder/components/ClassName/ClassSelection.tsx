@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
 import ClassDetailModal from "./partials/ClassModal/ClassDetailModal";
-import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
+import useCharacterClass from "@/pages/dashboard/Characters/hooks/useCharacterClass";
 import Loading from "@/components/Loading";
 import { CharacterClassProvider } from "./partials/context/CharacterClassContext";
 import { ClassName } from "~dtos/enums/class-name";
@@ -23,7 +23,7 @@ function ClassSelection({ characterId = "" }: Props) {
   });
   const MODAL_TEXT: ClassModalText = t("classModal", { returnObjects: true });
 
-  const { addClass, isPending } = useCharacter(characterId);
+  const { addClass, isPending } = useCharacterClass(characterId);
 
   const [selectedClass, setSelectedClass] = useState<CharacterClass>();
   const [showChooseClassModal, setShowChooseClassModal] = useState(false);
