@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { CHARACTER_KEY } from "@/utils/query-keys";
 import {
   getCharacter,
@@ -17,8 +17,6 @@ import {
   updateDiceGroup,
   updateCharacterAbilityScores,
 } from "../services/character-service";
-import { Character } from "~dtos/dto/character-dto";
-import useDisplayError from "@/hooks/useDisplayError";
 import { AxiosError } from "axios";
 import { UpdateNameRequest } from "~dtos/requests/character/update-name-request";
 import { UpdatePreferencesRequest } from "~dtos/requests/character/update-preferences-request";
@@ -34,10 +32,12 @@ import { ChangeSpeciesRequest } from "~dtos/requests/character/change-species-re
 import { UpdateDiceGroupRequest } from "~dtos/requests/character/update-dice-group-request";
 import { RollDiceRequest } from "~dtos/requests/character/roll-dice-request";
 import { UpdateAbilityScoresRequest } from "~dtos/requests/character/update-ability-scores-request";
+import { useCharacterMutationFactory } from "./useCharacterMutationFactory";
 
 function useCharacter(characterId = "") {
+  const { useGenericMutation } = useCharacterMutationFactory(characterId);
+
   const QUERY_KEY = CHARACTER_KEY(characterId);
-  const { displayError } = useDisplayError();
   const queryClient = useQueryClient();
 
   const {
@@ -54,82 +54,66 @@ function useCharacter(characterId = "") {
     placeholderData: () => queryClient.getQueryData(QUERY_KEY),
   });
 
-  const onHandleSuccess = (updatedCharacter: Character) =>
-    queryClient.setQueryData(QUERY_KEY, updatedCharacter);
-
-  const onHandleError = (apiError: AxiosError) => displayError(apiError);
-
-  function useCharacterMutation<T>(
-    mutationFn: (data: T) => Promise<Character>,
-  ) {
-    return useMutation({
-      mutationFn,
-      mutationKey: QUERY_KEY,
-      onSuccess: onHandleSuccess,
-      onError: onHandleError,
-    });
-  }
-
-  const updateName = useCharacterMutation((data: UpdateNameRequest) =>
+  const updateName = useGenericMutation((data: UpdateNameRequest) =>
     updateCharacterName(characterId, data),
   );
-  const updatePreferences = useCharacterMutation(
+
+  const updatePreferences = useGenericMutation(
     (data: UpdatePreferencesRequest) => {
       return updateCharacterPreferences(characterId, data);
     },
   );
-  const updateXp = useCharacterMutation((data: UpdateXpRequest) =>
+  const updateXp = useGenericMutation((data: UpdateXpRequest) =>
     updateCharacterXp(characterId, data),
   );
-  const updateHp = useCharacterMutation((data: UpdateHpRequest) =>
+  const updateHp = useGenericMutation((data: UpdateHpRequest) =>
     updateCharacterHp(characterId, data),
   );
-  const updateClassLevel = useCharacterMutation(
-    (data: UpdateClassLevelRequest) =>
-      updateCharacterClassLevel(characterId, data),
+  const updateClassLevel = useGenericMutation((data: UpdateClassLevelRequest) =>
+    updateCharacterClassLevel(characterId, data),
   );
-  const updateChoice = useCharacterMutation((data: UpdateChoiceRequest) =>
+  const updateChoice = useGenericMutation((data: UpdateChoiceRequest) =>
     updateCharacterChoice(characterId, data),
   );
-  const learnSpell = useCharacterMutation((data: SpellRequest) =>
+  const learnSpell = useGenericMutation((data: SpellRequest) =>
     updateSpell(characterId, data, "learn"),
   );
-  const removeSpell = useCharacterMutation((data: SpellRequest) =>
+  const removeSpell = useGenericMutation((data: SpellRequest) =>
     updateSpell(characterId, data, "remove"),
   );
-  const addClass = useCharacterMutation((data: ChangeClassRequest) =>
+  const addClass = useGenericMutation((data: ChangeClassRequest) =>
     addClassToCharacter(characterId, data),
   );
-  const removeClass = useCharacterMutation((data: ChangeClassRequest) =>
+  const removeClass = useGenericMutation((data: ChangeClassRequest) =>
     removeCharacterClass(characterId, data),
   );
-  const updateCharacteristics = useCharacterMutation(
+  const updateCharacteristics = useGenericMutation(
     (data: UpdateCharacteristicsRequest) =>
       updateCharacterCharacteristics(characterId, data),
   );
-  const updateNotes = useCharacterMutation((data: UpdateNotesRequest) =>
+  const updateNotes = useGenericMutation((data: UpdateNotesRequest) =>
     updateCharacterNotes(characterId, data),
   );
-  const changeSpecies = useCharacterMutation((data: ChangeSpeciesRequest) =>
+  const changeSpecies = useGenericMutation((data: ChangeSpeciesRequest) =>
     updateCharacterSpecies(characterId, data),
   );
-  const addDiceGroup = useCharacterMutation(() =>
+  const addDiceGroup = useGenericMutation(() =>
     updateDiceGroup(characterId, "add"),
   );
-  const removeDiceGroup = useCharacterMutation((data: UpdateDiceGroupRequest) =>
+  const removeDiceGroup = useGenericMutation((data: UpdateDiceGroupRequest) =>
     updateDiceGroup(characterId, "remove", data),
   );
-  const resetDiceGroup = useCharacterMutation((data: UpdateDiceGroupRequest) =>
+  const resetDiceGroup = useGenericMutation((data: UpdateDiceGroupRequest) =>
     updateDiceGroup(characterId, "reset", data),
   );
-  const rollDiceGroup = useCharacterMutation((data: RollDiceRequest) =>
+  const rollDiceGroup = useGenericMutation((data: RollDiceRequest) =>
     updateDiceGroup(characterId, "roll", data),
   );
-  const applyRolledAbilities = useCharacterMutation(
+  const applyRolledAbilities = useGenericMutation(
     (data: UpdateDiceGroupRequest) =>
       updateDiceGroup(characterId, "apply", data),
   );
-  const updateAbilityScores = useCharacterMutation(
+  const updateAbilityScores = useGenericMutation(
     (data: UpdateAbilityScoresRequest) =>
       updateCharacterAbilityScores(characterId, data),
   );
