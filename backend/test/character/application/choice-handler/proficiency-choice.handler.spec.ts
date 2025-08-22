@@ -1,7 +1,7 @@
 import { Test } from '@nestjs/testing';
 import { UpdateChoiceRequest } from 'src/character/api/requests/update-choice-request';
 import { CharacterProficiencyService } from 'src/character/application/character-proficiencies.service';
-import { ProficiencyChoiceHandler } from 'src/character/application/choice-handlers/proficiency-choice.handler';
+import { ProficiencyChoiceHandler } from 'src/character/application/choice/choice-handlers/proficiency-choice.handler';
 import { Character } from 'src/character/domain/character';
 import { createCharacterFixture } from 'test/character/domain/character-fixture';
 

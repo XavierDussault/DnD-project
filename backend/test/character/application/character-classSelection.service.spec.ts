@@ -1,8 +1,8 @@
 import { ClassName } from '~dtos/enums/class-name';
-import { CharacterClassSelectionService } from 'src/character/application/character-classSelection.service';
-import { CharacterChoiceService } from 'src/character/application/character-choices.service';
+import { CharacterClassSelectionService } from 'src/character/application/classSelection/character-classSelection.service';
+import { CharacterChoiceService } from 'src/character/application/choice/character-choices.service';
 import { CharacterProficiencyService } from 'src/character/application/character-proficiencies.service';
-import { CharacterSpellService } from 'src/character/application/character-spells.service';
+import { CharacterSpellService } from 'src/character/application/classSelection/spells/character-spells.service';
 import { createCharacterFixture } from '../domain/character-fixture';
 import { SpellRequest } from 'src/character/api/requests/spell-request';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';

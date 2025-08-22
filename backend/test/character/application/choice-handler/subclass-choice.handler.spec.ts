@@ -4,7 +4,7 @@ import { SubClassName } from '~dtos/enums/subclass-name';
 import { UpdateChoiceRequest } from 'src/character/api/requests/update-choice-request';
 import { Character } from 'src/character/domain/character';
 import { findReferenceSubClass } from '~dtos/utils/classNameUtils';
-import { SubclassChoiceHandler } from 'src/character/application/choice-handlers/subclass-choice.handler';
+import { SubclassChoiceHandler } from 'src/character/application/choice/choice-handlers/subclass-choice.handler';
 import { Test } from '@nestjs/testing';
 import { createSublassFixture } from 'test/character/domain/characterClass-fixture';
 import { ArmorType } from '~dtos/enums/armor-type';

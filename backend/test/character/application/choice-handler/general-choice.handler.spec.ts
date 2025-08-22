@@ -1,5 +1,5 @@
 import { Test } from '@nestjs/testing';
-import { GeneralChoiceHandler } from 'src/character/application/choice-handlers/general-choice.handler';
+import { GeneralChoiceHandler } from 'src/character/application/choice/choice-handlers/general-choice.handler';
 import { UpdateChoiceRequest } from 'src/character/api/requests/update-choice-request';
 import { createCharacterFixture } from 'test/character/domain/character-fixture';
 import { DamageType } from '~dtos/enums/damage-type';

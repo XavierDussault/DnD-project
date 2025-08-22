@@ -3,7 +3,7 @@ import { UpdateChoiceRequest } from 'src/character/api/requests/update-choice-re
 import * as BackgroundUtils from '~dtos/utils/backgroundUtils';
 import { BACKGROUNDS } from '~dtos/constants/background/background';
 import { Test } from '@nestjs/testing';
-import { BackgroundChoiceHandler } from 'src/character/application/choice-handlers/background-choice.handler';
+import { BackgroundChoiceHandler } from 'src/character/application/choice/choice-handlers/background-choice.handler';
 import { CharacterProficiencyService } from 'src/character/application/character-proficiencies.service';
 import { createCharacterFixture } from 'test/character/domain/character-fixture';
 

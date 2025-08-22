@@ -4,7 +4,7 @@ import { createCharacterFixture } from 'test/character/domain/character-fixture'
 import { UpdateChoiceRequest } from 'src/character/api/requests/update-choice-request';
 import { FeatName } from '~dtos/enums/feat-name';
 import { Ability } from '~dtos/enums/ability';
-import { FeatChoiceHandler } from 'src/character/application/choice-handlers/feats-choice.handler';
+import { FeatChoiceHandler } from 'src/character/application/choice/choice-handlers/feats-choice.handler';
 import { THIEVES_TOOLS } from '~dtos/enums/tools/tool';
 import { FEATS } from '~dtos/constants/feats';
 import { AbilityScores } from 'src/character/domain/character';

@@ -1,5 +1,5 @@
 import { UpdateChoiceRequest } from 'src/character/api/requests/update-choice-request';
-import { CharacterChoiceService } from 'src/character/application/character-choices.service';
+import { CharacterChoiceService } from 'src/character/application/choice/character-choices.service';
 import { CharacterProficiencyService } from 'src/character/application/character-proficiencies.service';
 import { Character } from 'src/character/domain/character';
 import { CharacterClass } from '~dtos/constants/classes/character-class';

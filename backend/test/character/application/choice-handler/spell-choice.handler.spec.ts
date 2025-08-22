@@ -1,6 +1,6 @@
 import { Test } from '@nestjs/testing';
-import { SpellChoiceHandler } from 'src/character/application/choice-handlers/spell-choice.handler';
-import { CharacterSpellService } from 'src/character/application/character-spells.service';
+import { SpellChoiceHandler } from 'src/character/application/choice/choice-handlers/spell-choice.handler';
+import { CharacterSpellService } from 'src/character/application/classSelection/spells/character-spells.service';
 import { Character } from 'src/character/domain/character';
 import { createCharacterFixture } from 'test/character/domain/character-fixture';
 import { UpdateChoiceRequest } from 'src/character/api/requests/update-choice-request';

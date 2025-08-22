@@ -1,5 +1,5 @@
 import { Test } from '@nestjs/testing';
-import { CharacteristicsChoiceHandler } from 'src/character/application/choice-handlers/characteristics-choice.handler';
+import { CharacteristicsChoiceHandler } from 'src/character/application/choice/choice-handlers/characteristics-choice.handler';
 import { UpdateChoiceRequest } from 'src/character/api/requests/update-choice-request';
 import { Character } from 'src/character/domain/character';
 import { createCharacterFixture } from 'test/character/domain/character-fixture';
