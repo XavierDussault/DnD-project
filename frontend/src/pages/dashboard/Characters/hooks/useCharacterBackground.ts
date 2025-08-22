@@ -1,10 +1,10 @@
-import {
-  updateCharacterCharacteristics,
-  updateCharacterNotes,
-} from "../services/character-service";
 import { UpdateCharacteristicsRequest } from "~dtos/requests/character/update-characteristics-request";
 import { UpdateNotesRequest } from "~dtos/requests/character/update-notes-request";
 import { useCharacterMutationFactory } from "./useCharacterMutationFactory";
+import {
+  updateCharacterCharacteristics,
+  updateCharacterNotes,
+} from "../services/character-background-service";
 
 function useCharacterBackground(characterId = "") {
   const { useGenericMutation } = useCharacterMutationFactory(characterId);

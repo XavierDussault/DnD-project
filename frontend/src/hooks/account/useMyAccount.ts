@@ -35,7 +35,7 @@ function useMyAccount() {
   } = useMutation({
     mutationKey: QUERY_KEY,
     mutationFn: (account: Account) =>
-      updateMyAccount(account.id, {
+      updateMyAccount({
         onboarded: account.onboarded,
         userName: account.userName,
       }),

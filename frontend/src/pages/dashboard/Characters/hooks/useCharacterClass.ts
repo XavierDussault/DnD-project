@@ -1,13 +1,14 @@
+import { UpdateClassLevelRequest } from "~dtos/requests/character/update-class-level-request";
+import { SpellRequest } from "~dtos/requests/character/spell-request";
+import { ChangeClassRequest } from "~dtos/requests/character/change-class-request";
+import { useCharacterMutationFactory } from "./useCharacterMutationFactory";
+import { SpellAction } from "~dtos/enums/requests/SpellAction";
 import {
   updateCharacterClassLevel,
   updateSpell,
   addClassToCharacter,
   removeCharacterClass,
-} from "../services/character-service";
-import { UpdateClassLevelRequest } from "~dtos/requests/character/update-class-level-request";
-import { SpellRequest } from "~dtos/requests/character/spell-request";
-import { ChangeClassRequest } from "~dtos/requests/character/change-class-request";
-import { useCharacterMutationFactory } from "./useCharacterMutationFactory";
+} from "../services/character-class-service";
 
 function useCharacterClass(characterId = "") {
   const { useGenericMutation } = useCharacterMutationFactory(characterId);
@@ -16,10 +17,10 @@ function useCharacterClass(characterId = "") {
     updateCharacterClassLevel(characterId, data),
   );
   const learnSpell = useGenericMutation((data: SpellRequest) =>
-    updateSpell(characterId, data, "learn"),
+    updateSpell(characterId, data, SpellAction.LEARN),
   );
   const removeSpell = useGenericMutation((data: SpellRequest) =>
-    updateSpell(characterId, data, "remove"),
+    updateSpell(characterId, data, SpellAction.REMOVE),
   );
   const addClass = useGenericMutation((data: ChangeClassRequest) =>
     addClassToCharacter(characterId, data),

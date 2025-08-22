@@ -3,6 +3,7 @@ import { Character } from "~dtos/dto/character-dto";
 import { ChangeClassRequest } from "~dtos/requests/character/change-class-request";
 import { SpellRequest } from "~dtos/requests/character/spell-request";
 import { UpdateClassLevelRequest } from "~dtos/requests/character/update-class-level-request";
+import { SpellAction } from "~dtos/enums/requests/SpellAction";
 
 const API_ENDPOINT = "/characters";
 
@@ -17,7 +18,7 @@ export const updateCharacterClassLevel = (
 export const updateSpell = (
   id: string,
   data: SpellRequest,
-  action: "learn" | "remove",
+  action: SpellAction,
 ) =>
   apiPatch<Character, SpellRequest>(
     `${API_ENDPOINT}/${id}/spells/${action}`,

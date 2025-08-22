@@ -6,25 +6,26 @@ import {
 import { useCharacterMutationFactory } from "./useCharacterMutationFactory";
 import { RollDiceRequest } from "~dtos/requests/character/roll-dice-request";
 import { UpdateAbilityScoresRequest } from "~dtos/requests/character/update-ability-scores-request";
+import { DiceGroupAction } from "~dtos/enums/requests/DiceGroupAction";
 
 function useCharacterAbility(characterId = "") {
   const { useGenericMutation } = useCharacterMutationFactory(characterId);
 
   const addDiceGroup = useGenericMutation(() =>
-    updateDiceGroup(characterId, "add"),
+    updateDiceGroup(characterId, DiceGroupAction.ADD),
   );
   const removeDiceGroup = useGenericMutation((data: UpdateDiceGroupRequest) =>
-    updateDiceGroup(characterId, "remove", data),
+    updateDiceGroup(characterId, DiceGroupAction.REMOVE, data),
   );
   const resetDiceGroup = useGenericMutation((data: UpdateDiceGroupRequest) =>
-    updateDiceGroup(characterId, "reset", data),
+    updateDiceGroup(characterId, DiceGroupAction.RESET, data),
   );
   const rollDiceGroup = useGenericMutation((data: RollDiceRequest) =>
-    updateDiceGroup(characterId, "roll", data),
+    updateDiceGroup(characterId, DiceGroupAction.ROLL, data),
   );
   const applyRolledAbilities = useGenericMutation(
     (data: UpdateDiceGroupRequest) =>
-      updateDiceGroup(characterId, "apply", data),
+      updateDiceGroup(characterId, DiceGroupAction.APPLY, data),
   );
   const updateAbilityScores = useGenericMutation(
     (data: UpdateAbilityScoresRequest) =>
