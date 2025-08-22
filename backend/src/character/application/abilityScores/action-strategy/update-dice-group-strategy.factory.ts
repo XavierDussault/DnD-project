@@ -1,11 +1,6 @@
-import { Inject, Injectable } from '@nestjs/common';
-import { UpdateDiceGroupStrategy } from './update-dice-group.strategy';
-import { RollDiceGroupStrategy } from './roll-dice-group.strategy';
-import { AddDiceGroupStrategy } from './add-dice-group.strategy';
-import { ResetDiceGroupStrategy } from './reset-dice-group.strategy';
 import { DiceGroupAction } from '~dtos/enums/requests/DiceGroupAction';
-import { ApplyDiceGroupStrategy } from './apply-dice-group.strategy';
-import { RemoveDiceGroupStrategy } from './remove-dice-group.strategy';
+import { UpdateDiceGroupStrategy } from './update-dice-group.strategy';
+import { Injectable } from '@nestjs/common';
 import { UnhandledActionException } from 'src/errors/domain/unhandled-action-exception';
 
 @Injectable()
@@ -16,16 +11,11 @@ export class UpdateDiceGroupStrategyFactory {
   >;
 
   constructor(
-    @Inject(AddDiceGroupStrategy)
-    add: AddDiceGroupStrategy,
-    @Inject(RemoveDiceGroupStrategy)
-    remove: RemoveDiceGroupStrategy,
-    @Inject(ResetDiceGroupStrategy)
-    reset: ResetDiceGroupStrategy,
-    @Inject(RollDiceGroupStrategy)
-    roll: RollDiceGroupStrategy,
-    @Inject(ApplyDiceGroupStrategy)
-    apply: ApplyDiceGroupStrategy,
+    add: UpdateDiceGroupStrategy<DiceGroupAction>,
+    remove: UpdateDiceGroupStrategy<DiceGroupAction>,
+    reset: UpdateDiceGroupStrategy<DiceGroupAction>,
+    roll: UpdateDiceGroupStrategy<DiceGroupAction>,
+    apply: UpdateDiceGroupStrategy<DiceGroupAction>,
   ) {
     this.strategies = new Map(
       [add, remove, reset, roll, apply].map((s) => [s.action, s]),
@@ -36,7 +26,6 @@ export class UpdateDiceGroupStrategyFactory {
     action: DiceGroupAction,
   ): UpdateDiceGroupStrategy<DiceGroupAction> {
     const strategy = this.strategies.get(action);
-
     if (!strategy) {
       throw new UnhandledActionException();
     }
