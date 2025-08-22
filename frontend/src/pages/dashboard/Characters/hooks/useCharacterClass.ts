@@ -1,0 +1,58 @@
+import {
+  updateCharacterClassLevel,
+  updateSpell,
+  addClassToCharacter,
+  removeCharacterClass,
+} from "../services/character-service";
+import { UpdateClassLevelRequest } from "~dtos/requests/character/update-class-level-request";
+import { SpellRequest } from "~dtos/requests/character/spell-request";
+import { ChangeClassRequest } from "~dtos/requests/character/change-class-request";
+import { useCharacterMutationFactory } from "./useCharacterMutationFactory";
+
+function useCharacterClass(characterId = "") {
+  const { useGenericMutation } = useCharacterMutationFactory(characterId);
+
+  const updateClassLevel = useGenericMutation((data: UpdateClassLevelRequest) =>
+    updateCharacterClassLevel(characterId, data),
+  );
+  const learnSpell = useGenericMutation((data: SpellRequest) =>
+    updateSpell(characterId, data, "learn"),
+  );
+  const removeSpell = useGenericMutation((data: SpellRequest) =>
+    updateSpell(characterId, data, "remove"),
+  );
+  const addClass = useGenericMutation((data: ChangeClassRequest) =>
+    addClassToCharacter(characterId, data),
+  );
+  const removeClass = useGenericMutation((data: ChangeClassRequest) =>
+    removeCharacterClass(characterId, data),
+  );
+
+  const isPending = [
+    updateClassLevel.isPending,
+    learnSpell.isPending,
+    removeSpell.isPending,
+    addClass.isPending,
+    removeClass.isPending,
+  ].some(Boolean);
+
+  const error = [
+    updateClassLevel.error,
+    learnSpell.error,
+    removeSpell.error,
+    addClass.error,
+    removeClass.error,
+  ].find((err) => err !== null && err !== undefined);
+
+  return {
+    updateClassLevel: updateClassLevel.mutate,
+    learnSpell: learnSpell.mutate,
+    removeSpell: removeSpell.mutate,
+    addClass: addClass.mutate,
+    removeClass: removeClass.mutate,
+    isPending,
+    error,
+  };
+}
+
+export default useCharacterClass;

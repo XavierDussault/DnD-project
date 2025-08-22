@@ -31,23 +31,6 @@ function useCharacterAbility(characterId = "") {
       updateCharacterAbilityScores(characterId, data),
   );
 
-  console.log(
-    addDiceGroup.isPending,
-    removeDiceGroup.isPending,
-    resetDiceGroup.isPending,
-    rollDiceGroup.isPending,
-    applyRolledAbilities.isPending,
-    updateAbilityScores.isPending,
-    [
-      addDiceGroup.isPending,
-      removeDiceGroup.isPending,
-      resetDiceGroup.isPending,
-      rollDiceGroup.isPending,
-      applyRolledAbilities.isPending,
-      updateAbilityScores.isPending,
-    ].some((pending) => pending),
-  );
-
   const isPending = [
     addDiceGroup.isPending,
     removeDiceGroup.isPending,
@@ -55,7 +38,7 @@ function useCharacterAbility(characterId = "") {
     rollDiceGroup.isPending,
     applyRolledAbilities.isPending,
     updateAbilityScores.isPending,
-  ].some((pending) => pending);
+  ].some(Boolean);
 
   const error = [
     addDiceGroup.error,
