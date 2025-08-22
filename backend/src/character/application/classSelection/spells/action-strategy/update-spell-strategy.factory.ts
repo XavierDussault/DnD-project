@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { UpdateSpellStrategy } from './update-spell.strategy';
 import { LearnSpellStrategy } from './learn-spell.strategy';
 import { RemoveSpellStrategy } from './remove-spell.strategy';
@@ -11,7 +11,9 @@ export class UpdateSpellStrategyFactory {
   private readonly strategies: Map<string, UpdateSpellStrategy<SpellRequest>>;
 
   constructor(
+    @Inject(LearnSpellStrategy)
     learn: UpdateSpellStrategy<SpellRequest>,
+    @Inject(RemoveSpellStrategy)
     remove: UpdateSpellStrategy<SpellRequest>,
   ) {
     this.strategies = new Map([learn, remove].map((s) => [s.action, s]));
