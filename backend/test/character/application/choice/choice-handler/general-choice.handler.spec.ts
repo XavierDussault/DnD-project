@@ -3,13 +3,19 @@ import { GeneralChoiceHandler } from 'src/character/application/choice/choice-ha
 import { UpdateChoiceRequest } from 'src/character/api/requests/update-choice-request';
 import { createCharacterFixture } from 'test/character/domain/character-fixture';
 import { DamageType } from '~dtos/enums/damage-type';
+import { ChoiceValidationService } from 'src/character/application/choice/choice-validation.service';
 
 describe('GeneralChoiceHandler', () => {
   let handler: GeneralChoiceHandler;
 
+  const validationService = { removeInvalidChoices: jest.fn() };
+
   beforeEach(async () => {
     const moduleRef = await Test.createTestingModule({
-      providers: [GeneralChoiceHandler],
+      providers: [
+        GeneralChoiceHandler,
+        { provide: ChoiceValidationService, useValue: validationService },
+      ],
     }).compile();
 
     handler = moduleRef.get(GeneralChoiceHandler);

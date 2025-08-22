@@ -1,8 +1,6 @@
 import { Test } from '@nestjs/testing';
 import { CharacterSpellService } from 'src/character/application/classSelection/spells/character-spells.service';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
-import { createCharacterFixture } from '../domain/character-fixture';
-import { Character } from 'src/character/domain/character';
 import { findReferenceSpell } from '~dtos/utils/spellsUtils';
 
 describe('CharacterSpellService', () => {

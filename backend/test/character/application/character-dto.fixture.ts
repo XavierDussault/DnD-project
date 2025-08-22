@@ -29,6 +29,9 @@ export function createCharacterDtoFixture(
     size: character.size,
     speed: character.speed,
     xp: character.xp,
+    conditionImmunity: [],
+    damageImmunity: [],
+    diceGroups: [],
     ...(override ?? {}),
   };
 }

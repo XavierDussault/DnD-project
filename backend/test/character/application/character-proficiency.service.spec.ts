@@ -431,6 +431,7 @@ describe('CharacterProficiencyService', () => {
             { id: 'bg.weapons', level: 0, value: WeaponCategory.MARTIAL },
           ],
           species: [{ id: 'sp.tools', level: 0, value: THIEVES_TOOLS.name }],
+          abilityScores: [],
         },
       });
 
@@ -453,6 +454,7 @@ describe('CharacterProficiencyService', () => {
           ],
           background: [],
           species: [],
+          abilityScores: [],
         },
       });
 
@@ -475,6 +477,7 @@ describe('CharacterProficiencyService', () => {
           ],
           background: [],
           species: [],
+          abilityScores: [],
         },
         background: {
           feature: BackgroundName.GUILD_ARTISAN,
@@ -501,6 +504,7 @@ describe('CharacterProficiencyService', () => {
           ],
           background: [],
           species: [],
+          abilityScores: [],
         },
         species: { name: SpeciesName.HIGH_ELF, edition: 2014 },
       });
@@ -646,6 +650,7 @@ describe('CharacterProficiencyService', () => {
             { id: 'bg.weapons', level: 0, value: WeaponGroup.SHORTBOW },
           ],
           species: [],
+          abilityScores: [],
         },
       });
 
@@ -692,6 +697,7 @@ describe('CharacterProficiencyService', () => {
             { id: 'sp.tools', level: 0, value: THIEVES_TOOLS.name },
             { id: 'sp.skills', level: 0, value: INSIGHT.name },
           ],
+          abilityScores: [],
         },
       });
 
@@ -732,6 +738,7 @@ describe('CharacterProficiencyService', () => {
             { id: 'sp.tools', level: 0, value: THIEVES_TOOLS.name },
             { id: 'sp.skills', level: 0, value: INSIGHT.name },
           ],
+          abilityScores: [],
         },
         classes: [{ name: ClassName.RANGER, level: 1, edition: 2014 }],
       });
@@ -773,6 +780,7 @@ describe('CharacterProficiencyService', () => {
             { id: 'sp.tools', level: 0, value: THIEVES_TOOLS.name },
             { id: 'sp.skills', level: 0, value: INSIGHT.name },
           ],
+          abilityScores: [],
         },
         background: {
           feature: BackgroundName.GUILD_ARTISAN,

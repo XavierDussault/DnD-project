@@ -5,6 +5,7 @@ import { CharacterStatsService } from 'src/character/application/character-stats
 import { createCharacterFixture } from '../domain/character-fixture';
 import { SpeciesName } from '~dtos/enums/species/species-name';
 import { FeatName } from '~dtos/enums/feat-name';
+import { AbilityScores } from 'src/character/domain/character';
 
 describe('CharacterStatsService', () => {
   let service: CharacterStatsService;
@@ -49,19 +50,20 @@ describe('CharacterStatsService', () => {
 
   describe('calculateAbilityScores', () => {
     it('should return base ability scores when no matching choices', () => {
-      const abilityScores = {
-        Strength: 10,
-        Dexterity: 10,
-        Constitution: 10,
-        Intelligence: 10,
-        Wisdom: 10,
-        Charisma: 10,
+      const abilityScores: AbilityScores = {
+        Strength: { baseScore: 10, bonus: 0 },
+        Dexterity: { baseScore: 10, bonus: 0 },
+        Constitution: { baseScore: 10, bonus: 0 },
+        Intelligence: { baseScore: 10, bonus: 0 },
+        Wisdom: { baseScore: 10, bonus: 0 },
+        Charisma: { baseScore: 10, bonus: 0 },
       };
 
       const choices = {
         background: [],
         classSelection: [],
         species: [],
+        abilityScores: [],
       };
 
       const result = service.calculateAbilityScores(choices, abilityScores);
@@ -69,14 +71,14 @@ describe('CharacterStatsService', () => {
       expect(result).toEqual(abilityScores);
     });
 
-    it('should add +1 for each matching abilityScore choice', () => {
-      const abilityScores = {
-        Strength: 10,
-        Dexterity: 10,
-        Constitution: 10,
-        Intelligence: 10,
-        Wisdom: 10,
-        Charisma: 10,
+    it('should add +1 to bonus for each matching abilityScore choice', () => {
+      const abilityScores: AbilityScores = {
+        Strength: { baseScore: 10, bonus: 0 },
+        Dexterity: { baseScore: 10, bonus: 0 },
+        Constitution: { baseScore: 10, bonus: 0 },
+        Intelligence: { baseScore: 10, bonus: 0 },
+        Wisdom: { baseScore: 10, bonus: 0 },
+        Charisma: { baseScore: 10, bonus: 0 },
       };
 
       const choices = {
@@ -88,28 +90,29 @@ describe('CharacterStatsService', () => {
         species: [
           { id: 'abilityScores.Wisdom', value: Ability.WISDOM, level: 1 },
         ],
+        abilityScores: [],
       };
 
       const result = service.calculateAbilityScores(choices, abilityScores);
 
       expect(result).toEqual({
-        Strength: 12,
-        Dexterity: 10,
-        Constitution: 10,
-        Intelligence: 10,
-        Wisdom: 11,
-        Charisma: 10,
+        Strength: { baseScore: 10, bonus: 2 },
+        Dexterity: { baseScore: 10, bonus: 0 },
+        Constitution: { baseScore: 10, bonus: 0 },
+        Intelligence: { baseScore: 10, bonus: 0 },
+        Wisdom: { baseScore: 10, bonus: 1 },
+        Charisma: { baseScore: 10, bonus: 0 },
       });
     });
 
     it('should ignore non-abilityScores choices', () => {
-      const abilityScores = {
-        Strength: 8,
-        Dexterity: 12,
-        Constitution: 10,
-        Intelligence: 14,
-        Wisdom: 10,
-        Charisma: 10,
+      const abilityScores: AbilityScores = {
+        Strength: { baseScore: 8, bonus: 0 },
+        Dexterity: { baseScore: 12, bonus: 0 },
+        Constitution: { baseScore: 10, bonus: 0 },
+        Intelligence: { baseScore: 14, bonus: 0 },
+        Wisdom: { baseScore: 10, bonus: 0 },
+        Charisma: { baseScore: 10, bonus: 0 },
       };
 
       const choices = {
@@ -119,6 +122,7 @@ describe('CharacterStatsService', () => {
         ],
         classSelection: [],
         species: [],
+        abilityScores: [],
       };
 
       const result = service.calculateAbilityScores(choices, abilityScores);
@@ -154,6 +158,7 @@ describe('CharacterStatsService', () => {
             { id: `feats.Human.Feat.0.0`, value: FeatName.MOBILE, level: 0 },
           ],
           background: [],
+          abilityScores: [],
         },
       });
 
@@ -170,6 +175,7 @@ describe('CharacterStatsService', () => {
           ],
           species: [],
           background: [],
+          abilityScores: [],
         },
       });
 

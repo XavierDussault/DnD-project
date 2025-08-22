@@ -1,5 +1,4 @@
 import { CharacterProficiencyService } from 'src/character/application/character-proficiencies.service';
-import { createCharacterFixture } from '../../domain/character-fixture';
 import { SubClassName } from '~dtos/enums/subclass-name';
 import { UpdateChoiceRequest } from 'src/character/api/requests/update-choice-request';
 import { Character } from 'src/character/domain/character';
@@ -10,6 +9,7 @@ import { createSublassFixture } from 'test/character/domain/characterClass-fixtu
 import { ArmorType } from '~dtos/enums/armor-type';
 import { CARPENTER_TOOLS } from '~dtos/enums/tools/tool';
 import { ClassFeatureName } from '~dtos/enums/class-feature-name';
+import { createCharacterFixture } from 'test/character/domain/character-fixture';
 
 jest.mock('~dtos/utils/classNameUtils', () => ({
   findReferenceSubClass: jest.fn(),
@@ -86,7 +86,12 @@ describe('SubclassChoiceHandler', () => {
 
     beforeEach(() => {
       character = createCharacterFixture({
-        choices: { classSelection: [], background: [], species: [] },
+        choices: {
+          classSelection: [],
+          background: [],
+          species: [],
+          abilityScores: [],
+        },
       });
 
       (findReferenceSubClass as jest.Mock).mockImplementation(

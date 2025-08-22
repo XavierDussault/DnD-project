@@ -73,7 +73,7 @@ export class CharacterSpeciesService {
 
     const oldSpeciesFeatures = mergeSpeciesFeatures(
       oldParent,
-      oldReference.name,
+      oldReference?.name,
     );
 
     oldSpeciesFeatures

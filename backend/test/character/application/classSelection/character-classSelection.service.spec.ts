@@ -3,7 +3,7 @@ import { CharacterClassSelectionService } from 'src/character/application/classS
 import { CharacterChoiceService } from 'src/character/application/choice/character-choices.service';
 import { CharacterProficiencyService } from 'src/character/application/character-proficiencies.service';
 import { CharacterSpellService } from 'src/character/application/classSelection/spells/character-spells.service';
-import { createCharacterFixture } from '../domain/character-fixture';
+import { createCharacterFixture } from 'test/character/domain/character-fixture';
 import { SpellRequest } from 'src/character/api/requests/spell-request';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
 import { findReferenceSpell } from '~dtos/utils/spellsUtils';
@@ -15,6 +15,7 @@ describe('CharacterClassSelectionService', () => {
   const choiceService = {
     removeHigherLevelChoices: jest.fn(),
     clearAllSectionChoices: jest.fn(),
+    removeInvalidChoices: jest.fn(),
   };
   const proficiencyService = {
     clearClassProficiencies: jest.fn(),
@@ -236,6 +237,7 @@ describe('CharacterClassSelectionService', () => {
           classSelection: [{ id: 'some', level: 0, value: 'Fireball' }],
           species: [],
           background: [],
+          abilityScores: [],
         },
         spells: [findReferenceSpell(SpellName.FIREBALL, 2014)],
         spellbook: [findReferenceSpell(SpellName.FIREBALL, 2014)],
@@ -250,7 +252,7 @@ describe('CharacterClassSelectionService', () => {
       await classService.removeSpell(character, request);
 
       expect(character.choices.classSelection).toHaveLength(0);
-      expect(spellService.removeSpell).toHaveBeenCalledTimes(2);
+      expect(spellService.removeSpell).toHaveBeenCalledTimes(1);
     });
 
     it('should remove a spell from spellbook and known spells if request is for SpellBook', async () => {
@@ -259,6 +261,7 @@ describe('CharacterClassSelectionService', () => {
           classSelection: [{ id: 'some', level: 0, value: 'Fireball' }],
           species: [],
           background: [],
+          abilityScores: [],
         },
         spells: [findReferenceSpell(SpellName.FIREBALL, 2014)],
         spellbook: [findReferenceSpell(SpellName.FIREBALL, 2014)],
@@ -273,7 +276,7 @@ describe('CharacterClassSelectionService', () => {
       await classService.removeSpell(character, request);
 
       expect(character.choices.classSelection).toHaveLength(0);
-      expect(spellService.removeSpell).toHaveBeenCalledTimes(1);
+      expect(spellService.removeSpell).toHaveBeenCalledTimes(2);
     });
   });
 });

@@ -7,6 +7,7 @@ import { CharacterProficiencyService } from '../../character-proficiencies.servi
 import { SKILLS } from '~dtos/constants/skills';
 import { ALL_TOOLS } from '~dtos/enums/tools/tool';
 import { FEATS } from '~dtos/constants/feats';
+import { Ability } from '~dtos/enums/ability';
 
 @Injectable()
 export class FeatChoiceHandler implements ChoiceHandler {
@@ -104,8 +105,8 @@ export class FeatChoiceHandler implements ChoiceHandler {
     const type = choice.id.split('.')[0];
 
     if (type === FeatName.RESILIENT) {
-      const oldAbility = choice.value;
-      character.abilityScores[oldAbility] -= 1;
+      const oldAbility = choice.value as Ability;
+      character.abilityScores[oldAbility].bonus -= 1;
       this.proficiencyService.updateProficiencies(
         character,
         'savingThrows',
@@ -126,15 +127,18 @@ export class FeatChoiceHandler implements ChoiceHandler {
 
   private applyFeatEffect(character: Character, choice: Choice) {
     const type = choice.id.split('.')[0];
-    const value = choice.value;
 
     if (type === FeatName.RESILIENT) {
-      character.abilityScores[value] =
-        (character.abilityScores[value] ?? 0) + 1;
+      const value = choice.value as Ability;
+
+      character.abilityScores[value].bonus =
+        character.abilityScores[value].bonus + 1;
       this.proficiencyService.addProficiency(character, 'savingThrows', value);
     }
 
     if (type === FeatName.SKILLED) {
+      const value = choice.value;
+
       const isSkill = SKILLS.some((skill) => skill.name === value);
       const isTool = ALL_TOOLS.some((tool) => tool.name === value);
 

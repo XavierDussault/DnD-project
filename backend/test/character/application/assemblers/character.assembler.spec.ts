@@ -1,6 +1,6 @@
 import { CharacterAssembler } from 'src/character/application/assemblers/character.assembler';
 import { CharacterStatsService } from 'src/character/application/character-stats.service';
-import { Character } from 'src/character/domain/character';
+import { AbilityScores, Character } from 'src/character/domain/character';
 import { Ability } from '~dtos/enums/ability';
 import { createCharacterFixture } from '../../domain/character-fixture';
 import { ClassName } from '~dtos/enums/class-name';
@@ -10,15 +10,25 @@ import { Size } from '~dtos/enums/size';
 describe('CharacterAssembler', () => {
   let assembler: CharacterAssembler;
   let characterStatsService: jest.Mocked<CharacterStatsService>;
-
+  let fakeAbilities: AbilityScores;
   beforeEach(() => {
     characterStatsService = {
       getHitDice: jest.fn(),
       calculateAbilityScores: jest.fn(),
       calculateSpeed: jest.fn(),
+      getClassConditionModifiers: jest.fn(),
+      getClassDamageTypeModifiers: jest.fn(),
     } as unknown as jest.Mocked<CharacterStatsService>;
 
     assembler = new CharacterAssembler(characterStatsService);
+    fakeAbilities = {
+      [Ability.STRENGTH]: { baseScore: 10, bonus: 0 },
+      [Ability.DEXTERITY]: { baseScore: 11, bonus: 0 },
+      [Ability.CONSTITUTION]: { baseScore: 12, bonus: 0 },
+      [Ability.INTELLIGENCE]: { baseScore: 13, bonus: 0 },
+      [Ability.WISDOM]: { baseScore: 14, bonus: 0 },
+      [Ability.CHARISMA]: { baseScore: 15, bonus: 0 },
+    };
   });
 
   describe('toDto', () => {
@@ -36,14 +46,6 @@ describe('CharacterAssembler', () => {
       });
 
       const fakeHitDice = ['2d6'];
-      const fakeAbilities = {
-        [Ability.STRENGTH]: 10,
-        [Ability.DEXTERITY]: 11,
-        [Ability.CONSTITUTION]: 12,
-        [Ability.INTELLIGENCE]: 13,
-        [Ability.WISDOM]: 14,
-        [Ability.CHARISMA]: 15,
-      };
 
       characterStatsService.getHitDice.mockReturnValue(fakeHitDice);
       characterStatsService.calculateAbilityScores.mockReturnValue(
@@ -82,14 +84,9 @@ describe('CharacterAssembler', () => {
       ];
 
       characterStatsService.getHitDice.mockReturnValue([]);
-      characterStatsService.calculateAbilityScores.mockReturnValue({
-        [Ability.STRENGTH]: 10,
-        [Ability.DEXTERITY]: 10,
-        [Ability.CONSTITUTION]: 10,
-        [Ability.INTELLIGENCE]: 10,
-        [Ability.WISDOM]: 10,
-        [Ability.CHARISMA]: 10,
-      });
+      characterStatsService.calculateAbilityScores.mockReturnValue(
+        fakeAbilities,
+      );
       characterStatsService.calculateSpeed.mockReturnValue(30);
 
       const result = assembler.toDtos(characters);

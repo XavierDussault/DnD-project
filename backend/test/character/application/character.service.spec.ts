@@ -15,6 +15,9 @@ import { UpdatePreferencesRequest } from 'src/character/api/requests/update-pref
 import { AdvancementType } from '~dtos/enums/advancement-type';
 import { HitPointsManagement } from '~dtos/enums/hit-points-management';
 import { EncumbraceType } from '~dtos/enums/encumbrance-type';
+import { CharacterAbilityService } from 'src/character/application/abilityScores/character-ability.service';
+import { UpdateDiceGroupStrategyFactory } from 'src/character/application/abilityScores/action-strategy/update-dice-group-strategy.factory';
+import { UpdateSpellStrategyFactory } from 'src/character/application/classSelection/spells/action-strategy/update-spell-strategy.factory';
 
 describe('CharacterService', () => {
   let service: CharacterService;
@@ -41,6 +44,9 @@ describe('CharacterService', () => {
         { provide: CharacterBackgroundService, useValue: {} },
         { provide: CharacterSpeciesService, useValue: {} },
         { provide: CharacterChoiceService, useValue: {} },
+        { provide: CharacterAbilityService, useValue: {} },
+        { provide: UpdateSpellStrategyFactory, useValue: {} },
+        { provide: UpdateDiceGroupStrategyFactory, useValue: {} },
         { provide: AccountRepository, useValue: accountRepository },
         { provide: CharacterRepository, useValue: characterRepository },
       ],

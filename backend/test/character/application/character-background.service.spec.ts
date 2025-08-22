@@ -1,7 +1,6 @@
 import { CharacterBackgroundService } from 'src/character/application/character-background.service';
 import { createCharacterFixture } from '../domain/character-fixture';
 import { UpdateCharacteristicsRequest } from 'src/character/api/requests/update-characteristics-request';
-import { Character } from 'src/character/domain/character';
 import { UpdateNotesRequest } from 'src/character/api/requests/update-notes-request';
 
 describe('CharacterBackgroundService', () => {

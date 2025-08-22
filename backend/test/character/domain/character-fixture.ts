@@ -23,7 +23,12 @@ export function createCharacterFixture(
       hitPointType: HitPointsManagement.FIXED,
     },
     healthPoints: { rolledHp: 0, hpModifier: 0, overrideHp: 0 },
-    choices: { background: [], classSelection: [], species: [] },
+    choices: {
+      background: [],
+      classSelection: [],
+      species: [],
+      abilityScores: [],
+    },
     proficiencies: {
       armor: [],
       languages: [],
@@ -35,16 +40,26 @@ export function createCharacterFixture(
     spells: [],
     spellbook: [],
     abilityScores: {
-      Charisma: 10,
-      Constitution: 10,
-      Dexterity: 10,
-      Intelligence: 10,
-      Strength: 10,
-      Wisdom: 10,
+      Charisma: { bonus: 0 },
+      Constitution: { bonus: 0 },
+      Dexterity: { bonus: 0 },
+      Intelligence: { bonus: 0 },
+      Strength: { bonus: 0 },
+      Wisdom: { bonus: 0 },
     },
     darkvision: 0,
     conditionAdvantage: [],
     damageResistance: [],
+    conditionImmunity: [],
+    damageImmunity: [],
+    diceGroups: [
+      {
+        id: 'diceGroup0',
+        rolls: [...Array(6)].map(() => ({
+          dice: [],
+        })),
+      },
+    ],
     ...character,
   };
 }

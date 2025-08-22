@@ -1,8 +1,4 @@
 import { SpeciesName } from '~dtos/enums/species/species-name';
-import {
-  findGlobalSpecies,
-  mergeSpeciesFeatures,
-} from '~dtos/utils/speciesUtils';
 import { createCharacterFixture } from '../domain/character-fixture';
 import { CharacterSpeciesService } from 'src/character/application/character-species.service';
 import { CharacterProficiencyService } from 'src/character/application/character-proficiencies.service';
@@ -13,17 +9,18 @@ import { DamageType } from '~dtos/enums/damage-type';
 import { Ability } from '~dtos/enums/ability';
 import {
   createSpeciesCoreFixture,
-  createSpeciesFeatureFixture,
   createSpeciesFixture,
 } from '../domain/species-fixture';
-import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
 import { Size } from '~dtos/enums/size';
 import { Specie, SpecieCore } from '~dtos/constants/species/species';
 
 describe('CharacterSpeciesService', () => {
   let speciesService: CharacterSpeciesService;
   const proficiencyService = { updateSpeciesProficiencies: jest.fn() };
-  const choiceService = { clearAllSectionChoices: jest.fn() };
+  const choiceService = {
+    clearAllSectionChoices: jest.fn(),
+    removeInvalidChoices: jest.fn(),
+  };
 
   let referenceSpecies: SpecieCore;
   let parentSpecies: Specie;
@@ -140,12 +137,12 @@ describe('CharacterSpeciesService', () => {
       );
 
       expect(character.abilityScores).toEqual({
-        [Ability.STRENGTH]: 10,
-        [Ability.DEXTERITY]: 12,
-        [Ability.CONSTITUTION]: 10,
-        [Ability.INTELLIGENCE]: 10,
-        [Ability.WISDOM]: 10,
-        [Ability.CHARISMA]: 11,
+        [Ability.STRENGTH]: { bonus: 0 },
+        [Ability.DEXTERITY]: { bonus: 2 },
+        [Ability.CONSTITUTION]: { bonus: 0 },
+        [Ability.INTELLIGENCE]: { bonus: 0 },
+        [Ability.WISDOM]: { bonus: 0 },
+        [Ability.CHARISMA]: { bonus: 1 },
       });
     });
   });

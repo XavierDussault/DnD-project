@@ -4,8 +4,9 @@ import { CharacterProficiencyService } from 'src/character/application/character
 import { Character } from 'src/character/domain/character';
 import { CharacterClass } from '~dtos/constants/classes/character-class';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
-import { createCharacterFixture } from '../domain/character-fixture';
 import { findReferenceSpell } from '~dtos/utils/spellsUtils';
+import { ChoiceValidationService } from 'src/character/application/choice/choice-validation.service';
+import { createCharacterFixture } from 'test/character/domain/character-fixture';
 
 describe('CharacterChoiceService', () => {
   const proficiencyService = {
@@ -18,9 +19,14 @@ describe('CharacterChoiceService', () => {
     handle: jest.fn(),
   };
 
+  const validationService = {
+    removeInvalidChoices: jest.fn(),
+  } as unknown as jest.Mocked<ChoiceValidationService>;
+
   const choiceService = new CharacterChoiceService(
     [mockHandler],
     proficiencyService,
+    validationService,
   );
 
   describe('updateCharacterChoice', () => {
@@ -53,6 +59,7 @@ describe('CharacterChoiceService', () => {
           ],
           background: [],
           species: [],
+          abilityScores: [],
         },
       });
 
@@ -81,6 +88,7 @@ describe('CharacterChoiceService', () => {
           classSelection: [{ id: 'choice-1', value: 'OldValue', level: 1 }],
           background: [],
           species: [],
+          abilityScores: [],
         },
       });
 
@@ -109,6 +117,7 @@ describe('CharacterChoiceService', () => {
           ],
           classSelection: [],
           background: [],
+          abilityScores: [],
         },
       });
 
@@ -138,6 +147,7 @@ describe('CharacterChoiceService', () => {
           ],
           classSelection: [],
           species: [],
+          abilityScores: [],
         },
       });
 
@@ -168,6 +178,7 @@ describe('CharacterChoiceService', () => {
           ],
           background: [],
           species: [],
+          abilityScores: [],
         },
         spells: [findReferenceSpell(SpellName.FIREBALL, 2014)],
       });
@@ -197,6 +208,7 @@ describe('CharacterChoiceService', () => {
           background: [{ id: 'bg1', level: 0, value: 'val' }],
           classSelection: [{ id: 'cls', level: 0, value: 'X' }],
           species: [],
+          abilityScores: [],
         },
         spells: [findReferenceSpell(SpellName.FIREBALL, 2014)],
       });

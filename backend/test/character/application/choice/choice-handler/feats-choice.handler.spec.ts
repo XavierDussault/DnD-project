@@ -22,12 +22,12 @@ describe('FeatChoiceHandler', () => {
   let defaultAbilityScores: AbilityScores;
   beforeEach(async () => {
     defaultAbilityScores = {
-      [Ability.CONSTITUTION]: 10,
-      [Ability.CHARISMA]: 10,
-      [Ability.DEXTERITY]: 10,
-      [Ability.INTELLIGENCE]: 10,
-      [Ability.STRENGTH]: 10,
-      [Ability.WISDOM]: 10,
+      [Ability.CONSTITUTION]: { baseScore: 10, bonus: 1 },
+      [Ability.CHARISMA]: { baseScore: 10, bonus: 1 },
+      [Ability.DEXTERITY]: { baseScore: 10, bonus: 1 },
+      [Ability.INTELLIGENCE]: { baseScore: 10, bonus: 1 },
+      [Ability.STRENGTH]: { baseScore: 10, bonus: 1 },
+      [Ability.WISDOM]: { baseScore: 10, bonus: 1 },
     };
     const moduleRef = await Test.createTestingModule({
       providers: [
@@ -110,8 +110,8 @@ describe('FeatChoiceHandler', () => {
         },
       );
 
-      expect(character.abilityScores[Ability.CONSTITUTION]).toBe(9);
-      expect(character.abilityScores[Ability.DEXTERITY]).toBe(11);
+      expect(character.abilityScores[Ability.CONSTITUTION].bonus).toBe(0);
+      expect(character.abilityScores[Ability.DEXTERITY].bonus).toBe(2);
       expect(proficiencyService.updateProficiencies).toHaveBeenCalledWith(
         character,
         'savingThrows',
@@ -198,6 +198,7 @@ describe('FeatChoiceHandler', () => {
           ],
           background: [],
           species: [],
+          abilityScores: [],
         },
       });
 
@@ -236,6 +237,7 @@ describe('FeatChoiceHandler', () => {
           ],
           background: [],
           species: [],
+          abilityScores: [],
         },
       });
 
@@ -264,9 +266,7 @@ describe('FeatChoiceHandler', () => {
       );
     });
     it('adds armor and ability score bonuses when adding a new main feat', () => {
-      const character = createCharacterFixture({
-        abilityScores: { ...defaultAbilityScores },
-      });
+      const character = createCharacterFixture({});
 
       handler.handle(character, 'classSelection', {
         id: 'feats.test.Feat.0.0',
@@ -280,9 +280,7 @@ describe('FeatChoiceHandler', () => {
         'armor',
         ArmorType.HEAVY,
       );
-      expect(character.abilityScores[Ability.STRENGTH]).toBe(
-        defaultAbilityScores[Ability.STRENGTH] + 1,
-      );
+      expect(character.abilityScores[Ability.STRENGTH].bonus).toBe(1);
     });
 
     it('removes old armor proficiencies and ability bonuses when changing main feat', () => {

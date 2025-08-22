@@ -84,6 +84,7 @@ describe('BackgroundChoiceHandler', () => {
             { id: 'characteristics.bond', level: 0, value: 'someBond' },
           ],
           species: [],
+          abilityScores: [],
         },
       });
 
