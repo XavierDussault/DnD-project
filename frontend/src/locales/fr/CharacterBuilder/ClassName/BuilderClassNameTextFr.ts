@@ -24,6 +24,8 @@ import { HunterFeatsTextFr } from "../../Character/HunterFeatsTextFr";
 import { FeatTextFr } from "../../Character/FeatTextFr";
 import { DamageTypeTextFr } from "../../Character/DamageTypeTextFr";
 import { TotemAnimalTextFr } from "../../Character/TotemAnimalTextFr";
+import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
 
 export const BuilderClassNameTextFr: BuilderClassNameText = {
   title: "Choisir une classe",
@@ -73,6 +75,10 @@ export const BuilderClassNameTextFr: BuilderClassNameText = {
   pactBoon: PactBoonTextFr,
   eldritchInvocation: EldritchInvocationFr,
   elementDiscipline: FourElementsDisciplineTextFr,
+  [ClassFeatureName.ABILITY_SCORE_IMPROVEMENT]: {
+    [ClassFeatureName.ABILITY_SCORE_IMPROVEMENT]: "Amélioration des attributs",
+    [SpeciesFeatureName.FEAT]: "Dons",
+  },
   hunterFeats: HunterFeatsTextFr,
   maneuver: ManeuverTextFr,
   totemAnimal: TotemAnimalTextFr,

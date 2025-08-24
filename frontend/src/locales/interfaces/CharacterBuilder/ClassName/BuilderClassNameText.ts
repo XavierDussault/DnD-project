@@ -25,6 +25,8 @@ import HunterFeatsText from "../../Character/HunterFeatsText";
 import FeatText from "../../Character/FeatText";
 import DamageTypeText from "../../Character/DamageTypeText";
 import TotemAnimalText from "../../Character/TotemAnimalText";
+import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
 
 export default interface BuilderClassNameText {
   title: string;
@@ -71,5 +73,9 @@ export default interface BuilderClassNameText {
   spell: SpellText;
   spellManagement: SpellManagementText;
   elementDiscipline: FourElementsDisciplineText;
+  [ClassFeatureName.ABILITY_SCORE_IMPROVEMENT]: {
+    [ClassFeatureName.ABILITY_SCORE_IMPROVEMENT]: string;
+    [SpeciesFeatureName.FEAT]: string;
+  };
   explanations: ExplanationSectionText[];
 }
