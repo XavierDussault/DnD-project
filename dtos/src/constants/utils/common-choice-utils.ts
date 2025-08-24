@@ -41,19 +41,18 @@ export function getToolsChoices(
 
 export function getFeatOptions(
   section: "classSelection" | "background" | "species",
-): OptionGroup[] {
-  return [
-    {
-      isInfinite: false,
-      section,
-      type: "feats",
-      options: FEATS.map((feat) => ({
-        text: feat.name,
-        value: feat.name,
-        descriptionEn: feat.descriptionEn,
-        descriptionFr: feat.descriptionFr,
-      })),
-      upgrades: { times: 1 },
-    },
-  ];
+  level?: number,
+): OptionGroup {
+  return {
+    isInfinite: false,
+    section,
+    type: "feats",
+    options: FEATS.map((feat) => ({
+      text: feat.name,
+      value: feat.name,
+      descriptionEn: feat.descriptionEn,
+      descriptionFr: feat.descriptionFr,
+    })),
+    upgrades: level !== undefined ? { times: 1, level } : { times: 1 },
+  };
 }
