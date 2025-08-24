@@ -13,6 +13,7 @@ import { AbilityBaseScoreChoiceHandler } from './application/choice/choice-handl
 import { ChoiceValidationService } from './application/choice/choice-validation.service';
 import { CharacterProficiencyModule } from './character-proficiency.module';
 import { CharacterSpellModule } from './character-spell.module';
+import { AbilityImprovementChoiceHandler } from './application/choice/choice-handlers/ability-improvement-handler';
 
 @Module({
   imports: [CharacterProficiencyModule, CharacterSpellModule],
@@ -28,6 +29,7 @@ import { CharacterSpellModule } from './character-spell.module';
     GeneralChoiceHandler,
     AbilityGenerationChoiceHandler,
     AbilityBaseScoreChoiceHandler,
+    AbilityImprovementChoiceHandler,
     {
       provide: CHOICE_HANDLERS,
       useFactory: (
@@ -40,6 +42,7 @@ import { CharacterSpellModule } from './character-spell.module';
         generalHandler: GeneralChoiceHandler,
         abilityGenerationHandler: AbilityGenerationChoiceHandler,
         baseScoreHandler: AbilityBaseScoreChoiceHandler,
+        abilityImprovement: AbilityImprovementChoiceHandler,
       ) => [
         profHandler,
         bgHandler,
@@ -50,6 +53,7 @@ import { CharacterSpellModule } from './character-spell.module';
         generalHandler,
         abilityGenerationHandler,
         baseScoreHandler,
+        abilityImprovement,
       ],
       inject: [
         ProficiencyChoiceHandler,
@@ -61,6 +65,7 @@ import { CharacterSpellModule } from './character-spell.module';
         GeneralChoiceHandler,
         AbilityGenerationChoiceHandler,
         AbilityBaseScoreChoiceHandler,
+        AbilityImprovementChoiceHandler,
       ],
     },
   ],

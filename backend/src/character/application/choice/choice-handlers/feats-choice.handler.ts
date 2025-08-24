@@ -8,6 +8,8 @@ import { SKILLS } from '~dtos/constants/skills';
 import { ALL_TOOLS } from '~dtos/enums/tools/tool';
 import { FEATS } from '~dtos/constants/feats';
 import { Ability } from '~dtos/enums/ability';
+import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
+import { ClassFeatureName } from '~dtos/enums/class-feature-name';
 
 @Injectable()
 export class FeatChoiceHandler implements ChoiceHandler {
@@ -17,14 +19,7 @@ export class FeatChoiceHandler implements ChoiceHandler {
   ) {}
 
   supports(request: UpdateChoiceRequest): boolean {
-    const parts = request.id.split('.');
-    const lastTwo = parts.slice(-2).map(Number);
-
-    return (
-      request.id.includes('feats.') ||
-      this.isFeatSubChoice(request.id) ||
-      lastTwo.some((n) => n > 0)
-    );
+    return this.isMainFeatChoice(request.id) || this.isSubChoice(request.id);
   }
 
   handle(
@@ -35,7 +30,7 @@ export class FeatChoiceHandler implements ChoiceHandler {
   ): void {
     if (this.isMainFeatChoice(newChoice.id)) {
       this.handleMainFeatChange(character, section, newChoice, existingChoice);
-    } else {
+    } else if (this.isSubChoice(newChoice.id)) {
       this.handleSubFeatChange(character, newChoice, existingChoice);
     }
   }
@@ -52,7 +47,9 @@ export class FeatChoiceHandler implements ChoiceHandler {
       if (!existingChoice) {
         return true;
       }
+
       return (
+        this.isAbilityScoreImprovementChoice(choice.value) ||
         !this.isSameFeatParent(choice.id, existingChoice.id) ||
         choice.id === newChoice.id
       );
@@ -162,5 +159,19 @@ export class FeatChoiceHandler implements ChoiceHandler {
 
   private isFeatSubChoice(choiceId: string): boolean {
     return FEATS.some((feat) => choiceId.includes(feat.name));
+  }
+
+  private isSubChoice(id: string) {
+    const parts = id.split('.');
+    const lastTwo = parts.slice(-2).map(Number);
+
+    return this.isFeatSubChoice(id) || lastTwo.some((n) => n > 0);
+  }
+
+  private isAbilityScoreImprovementChoice(value: string) {
+    return (
+      value === ClassFeatureName.ABILITY_SCORE_IMPROVEMENT ||
+      value === SpeciesFeatureName.FEAT
+    );
   }
 }
