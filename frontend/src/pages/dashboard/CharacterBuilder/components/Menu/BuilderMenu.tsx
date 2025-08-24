@@ -1,17 +1,21 @@
+import { Character } from "~dtos/dto/character-dto";
 import BuilderMenuHeader from "./BuilderMenuHeader";
 import BuilderMenuNav from "./BuilderMenuNav";
 
 interface Props {
   readonly page?: string;
-  readonly characterName?: string;
+  readonly character?: Character;
   readonly navTitle: string;
 }
 
-function BuilderMenu({ page = "", characterName = "", navTitle }: Props) {
+function BuilderMenu({ page = "", character = undefined, navTitle }: Props) {
   return (
     <div className="flex w-full items-center justify-between">
-      <BuilderMenuHeader characterName={characterName} title={navTitle} />
-      <BuilderMenuNav page={page} />
+      <BuilderMenuHeader
+        characterName={character?.name ?? ""}
+        title={navTitle}
+      />
+      <BuilderMenuNav page={page} character={character} />
     </div>
   );
 }

@@ -2,12 +2,15 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import clsx from "clsx";
 import { useTranslation } from "react-i18next";
 import { getBuilderMenuRoutes } from "./utils/builder-menu-routes";
+import { handleKeyboardEvent } from "@/utils/eventHelper";
+import { Character } from "~dtos/dto/character-dto";
 
 interface Props {
   readonly page: string | null;
+  readonly character?: Character;
 }
 
-function BuilderMenuNav({ page }: Props) {
+function BuilderMenuNav({ page, character = undefined }: Props) {
   const { i18n } = useTranslation("characterBuilder");
 
   const { pathname } = useLocation();
@@ -16,18 +19,31 @@ function BuilderMenuNav({ page }: Props) {
   const menuRoutes = getBuilderMenuRoutes(i18n.language);
   const navigate = useNavigate();
 
+  const handleNavigation = () => {
+    const location = isHelpActive
+      ? pathname.replace("help", "manage")
+      : pathname.replace("manage", "help");
+    navigate(location);
+  };
+
+  const canNavigateToSheet =
+    character?.classes.length &&
+    character?.species &&
+    Object.values(character?.abilityScores).every(
+      (abilityScore) => abilityScore.baseScore,
+    );
+
   return (
     <div className="fixed inset-x-0 top-[79px] z-[11] ml-auto flex w-full justify-center gap-x-1.5 bg-[#333333] md:relative md:top-0 md:z-[2] md:mb-5 md:bg-transparent md:px-2.5 md:py-0">
       <div
         className={clsx([
           "inset-y-0 left-0 flex cursor-pointer items-center md:left-auto md:right-full md:p-0",
         ])}
-        onClick={() => {
-          const location = isHelpActive
-            ? pathname.replace("help", "manage")
-            : pathname.replace("manage", "help");
-          navigate(location);
-        }}
+        onClick={handleNavigation}
+        role="link"
+        tabIndex={0}
+        aria-label={page ?? ""}
+        onKeyDown={(e) => handleKeyboardEvent(e, handleNavigation)}
       >
         <div
           className={clsx([
@@ -71,12 +87,19 @@ function BuilderMenuNav({ page }: Props) {
           );
         })}
       </div>
-      {/* TODO only if character Ready */}
-      <div className=" inset-y-0 right-0 z-10 flex cursor-pointer items-center bg-gradient-to-l from-[#222222] to-transparent px-2.5 md:left-full md:right-auto md:bg-none md:p-0">
-        <Link
-          className="size-[30px] bg-sheet bg-cover bg-no-repeat visited:text-white"
-          to="/characters/128763123"
-        />
+      <div className="inset-y-0 right-0 z-10 flex items-center bg-gradient-to-l from-[#222222] to-transparent px-2.5 md:left-full md:right-auto md:bg-none md:p-0">
+        {canNavigateToSheet ? (
+          <Link
+            className="size-[30px] bg-sheet bg-cover bg-no-repeat visited:text-white"
+            to={`/characters/${character?.id}`}
+          />
+        ) : (
+          <div
+            className="size-[30px] bg-sheet bg-cover bg-no-repeat opacity-40"
+            aria-disabled="true"
+            title="Complétez votre personnage avant d’accéder à la fiche"
+          />
+        )}
       </div>
     </div>
   );

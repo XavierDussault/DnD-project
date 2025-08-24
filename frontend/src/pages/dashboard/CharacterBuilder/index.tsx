@@ -99,7 +99,7 @@ function Main() {
         <div className="relative inset-x-auto inset-y-0 mx-auto my-0">
           <BuilderMenu
             page={page}
-            characterName={character?.name}
+            character={character}
             navTitle={t("menu.title")}
           />
           {/* TODO gestion des hover, mobile*/}
