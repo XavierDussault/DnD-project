@@ -26,6 +26,10 @@ import {
   STEALTH,
   SURVIVAL,
 } from "~dtos/constants/skills";
+import { Ability } from "~dtos/enums/ability";
+import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
+import { getFeatOptions } from "~dtos/constants/utils/common-choice-utils";
+import { recalculateFeatOptions } from "../../Species/utils/speciesOptionsUtils";
 
 function recalculateFavoredEnemyOptions(
   character: Character,
@@ -296,9 +300,16 @@ export function recalculateClassOptions(
   character: Character,
   classLevel: ClassLevel,
   featureName: ClassFeatureName | SubClassFeatureName,
-  options?: OptionGroup[],
+  options: OptionGroup[] = [],
 ): OptionGroup[] | undefined {
   switch (featureName) {
+    case ClassFeatureName.ABILITY_SCORE_IMPROVEMENT:
+      return recalculateAbilityScoreImprovementOptions(
+        character,
+        classLevel,
+        featureName,
+        options,
+      );
     case ClassFeatureName.FAVORED_ENEMY:
       return recalculateFavoredEnemyOptions(character, options);
     case ClassFeatureName.ELDRITCH_INVOCATIONS:
@@ -321,4 +332,53 @@ export function recalculateClassOptions(
     default:
       return options;
   }
+}
+function recalculateAbilityScoreImprovementOptions(
+  character: Character,
+  classLevel: ClassLevel,
+  featureName: ClassFeatureName | SubClassFeatureName,
+  options: OptionGroup[],
+): OptionGroup[] | undefined {
+  const currentlevel = options[0]?.upgrades?.level;
+
+  const currentLevelAbilityImprovementChoice =
+    character.choices.classSelection.find(
+      (choice) =>
+        choice.id.includes(`${featureName}.${classLevel.name}`) &&
+        choice.id.includes(currentlevel?.toString() ?? ""),
+    );
+
+  if (
+    currentLevelAbilityImprovementChoice?.value ===
+    ClassFeatureName.ABILITY_SCORE_IMPROVEMENT
+  ) {
+    return [
+      ...options,
+      {
+        section: "classSelection",
+        type: "abilityScores",
+        isInfinite: true,
+        upgrades: { level: currentlevel, times: 2 },
+        options: Object.values(Ability).map((ability) => ({
+          value: ability,
+          text: translateOptionText("abilityScores", ability, "className"),
+        })),
+      },
+    ];
+  }
+  if (currentLevelAbilityImprovementChoice?.value === SpeciesFeatureName.FEAT) {
+    const featOptions = getFeatOptions("classSelection", currentlevel);
+
+    return [
+      ...options,
+      ...recalculateFeatOptions(
+        character,
+        [featOptions],
+        "classSelection",
+        currentlevel,
+      ),
+    ];
+  }
+
+  return options;
 }
