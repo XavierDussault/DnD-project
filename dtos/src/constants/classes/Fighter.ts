@@ -15,7 +15,7 @@ import {
 } from "../skills";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import {
-  getAbilityScoresImprovementInformations,
+  getAbilityScoresImprovementBaseOptions,
   getFightingStyleInformations,
 } from "../utils/classes-utils";
 import { FIGHTER_SUBCLASSES } from "../subClasses/Fighter/fighter-subclasses";
@@ -133,7 +133,7 @@ export const FIGHTER_2014: CharacterClass = {
       },
     },
     {
-      ...getAbilityScoresImprovementInformations(),
+      ...getAbilityScoresImprovementBaseOptions(),
       levels: [4, 6, 8, 12, 14, 16, 19],
     },
     {

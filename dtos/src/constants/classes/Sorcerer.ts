@@ -13,7 +13,7 @@ import {
 import { Source } from "~dtos/enums/source";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import {
-  getAbilityScoresImprovementInformations,
+  getAbilityScoresImprovementBaseOptions,
   mapMetamagic,
 } from "../utils/classes-utils";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
@@ -438,7 +438,7 @@ export const SORCERER_2014: CharacterClass = {
       },
     },
     {
-      ...getAbilityScoresImprovementInformations(),
+      ...getAbilityScoresImprovementBaseOptions(),
       levels: [4, 8, 12, 16, 19],
     },
     {

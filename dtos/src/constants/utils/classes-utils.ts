@@ -10,20 +10,24 @@ import { SKILLS } from "~dtos/constants/skills";
 import { THIEVES_TOOLS } from "~dtos/enums/tools/tool";
 import { Metamagic } from "~dtos/enums/metamagic";
 import { AbilityScores } from "~dtos/dto/character-dto";
+import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
 
-export function getAbilityScoresImprovementInformations(): ClassFeature {
+export function getAbilityScoresImprovementBaseOptions(): ClassFeature {
   return {
     name: ClassFeatureName.ABILITY_SCORE_IMPROVEMENT,
     levels: [],
     options: [
       {
         section: "classSelection",
-        type: "abilityScores",
+        type: ClassFeatureName.ABILITY_SCORE_IMPROVEMENT,
         isInfinite: true,
-        upgrades: { level: 0, times: 2 },
-        options: Object.values(Ability).map((ability) => ({
-          value: ability,
-          text: ability,
+        upgrades: { level: 0, times: 1 },
+        options: [
+          ClassFeatureName.ABILITY_SCORE_IMPROVEMENT,
+          SpeciesFeatureName.FEAT,
+        ].map((option) => ({
+          value: option,
+          text: option,
         })),
       },
     ],
@@ -32,6 +36,7 @@ export function getAbilityScoresImprovementInformations(): ClassFeature {
         {
           content: [
             "Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can’t increase an ability score above 20.",
+            "You can forgo taking this feature to take a feat of your choice instead.",
           ],
         },
       ],
@@ -41,6 +46,7 @@ export function getAbilityScoresImprovementInformations(): ClassFeature {
         {
           content: [
             "Augmente un score d'attribut de votre choix de 2 points, ou augmente deux scores d'attribut de 1 point chacun. Cette aptitude ne peux augmenter un attribut au-dessus de 20.",
+            "Vous pouvez renoncer à cette aptitude pour choisir un don de votre choix à la place.",
           ],
         },
       ],

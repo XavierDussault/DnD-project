@@ -14,7 +14,7 @@ import {
 import { Source } from "~dtos/enums/source";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import {
-  getAbilityScoresImprovementInformations,
+  getAbilityScoresImprovementBaseOptions,
   getFightingStyleInformations,
 } from "../utils/classes-utils";
 import { HALFCASTER_SPELL_SLOTS } from "./spellSlots";
@@ -276,7 +276,7 @@ export const PALADIN_2014: CharacterClass = {
       },
     },
     {
-      ...getAbilityScoresImprovementInformations(),
+      ...getAbilityScoresImprovementBaseOptions(),
       levels: [4, 8, 12, 16, 19],
     },
     {

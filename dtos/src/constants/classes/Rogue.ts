@@ -23,7 +23,7 @@ import {
 } from "../skills";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import {
-  getAbilityScoresImprovementInformations,
+  getAbilityScoresImprovementBaseOptions,
   getExpertiseChoices,
 } from "../utils/classes-utils";
 import { ROGUE_SUBCLASSES } from "../subClasses/Rogue/rogue-subclasses";
@@ -229,7 +229,7 @@ export const ROGUE_2014: CharacterClass = {
       },
     },
     {
-      ...getAbilityScoresImprovementInformations(),
+      ...getAbilityScoresImprovementBaseOptions(),
       levels: [4, 8, 12, 16, 19],
     },
     {

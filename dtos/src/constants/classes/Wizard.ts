@@ -12,7 +12,7 @@ import {
   RELIGION,
 } from "../skills";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
-import { getAbilityScoresImprovementInformations } from "../utils/classes-utils";
+import { getAbilityScoresImprovementBaseOptions } from "../utils/classes-utils";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
 import { WIZARD_SUBCLASSES } from "../subClasses/Wizard/wizard-subclasses";
 
@@ -227,7 +227,7 @@ export const WIZARD_2014: CharacterClass = {
       },
     },
     {
-      ...getAbilityScoresImprovementInformations(),
+      ...getAbilityScoresImprovementBaseOptions(),
       levels: [4, 8, 12, 16, 19],
     },
     {

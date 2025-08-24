@@ -13,7 +13,7 @@ import {
   SURVIVAL,
 } from "../skills";
 import { CharacterClass } from "./character-class";
-import { getAbilityScoresImprovementInformations } from "../utils/classes-utils";
+import { getAbilityScoresImprovementBaseOptions } from "../utils/classes-utils";
 import { BARBARIAN_SUBCLASSES } from "../subClasses/Barbarian/barbarian-subclasses";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 
@@ -215,7 +215,7 @@ export const BARBARIAN_2014: CharacterClass = {
       },
     },
     {
-      ...getAbilityScoresImprovementInformations(),
+      ...getAbilityScoresImprovementBaseOptions(),
       levels: [4, 8, 12, 16, 19],
     },
     {

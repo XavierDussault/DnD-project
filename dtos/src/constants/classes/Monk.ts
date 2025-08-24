@@ -17,7 +17,7 @@ import {
   STEALTH,
 } from "../skills";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
-import { getAbilityScoresImprovementInformations } from "../utils/classes-utils";
+import { getAbilityScoresImprovementBaseOptions } from "../utils/classes-utils";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 import { MONK_SUBCLASSES } from "../subClasses/Monk/monk-subclasses";
 
@@ -316,7 +316,7 @@ export const MONK_2014: CharacterClass = {
       },
     },
     {
-      ...getAbilityScoresImprovementInformations(),
+      ...getAbilityScoresImprovementBaseOptions(),
       levels: [4, 8, 12, 16, 19],
     },
     {

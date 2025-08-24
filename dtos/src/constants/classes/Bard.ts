@@ -12,7 +12,7 @@ import { ALL_TOOLS } from "~dtos/enums/tools/tool";
 import { ToolCategory } from "~dtos/enums/tools/tool-category";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import {
-  getAbilityScoresImprovementInformations,
+  getAbilityScoresImprovementBaseOptions,
   getExpertiseChoices,
 } from "../utils/classes-utils";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
@@ -306,7 +306,7 @@ export const BARD_2014: CharacterClass = {
       },
     },
     {
-      ...getAbilityScoresImprovementInformations(),
+      ...getAbilityScoresImprovementBaseOptions(),
       levels: [4, 8, 12, 16, 19],
     },
     {
