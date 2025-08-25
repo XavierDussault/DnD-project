@@ -185,12 +185,32 @@ function getAvailableSavingThrows(
   );
 }
 
+function getAvailableStandardArrayAbilities(
+  character: Character,
+  optionGroup: OptionGroup,
+  currentValue: string,
+) {
+  const allSelectedValues = getSelectedChoices(character);
+
+  console.log(allSelectedValues);
+
+  return optionGroup.options.filter(
+    (option) =>
+      keepCurrent(option, currentValue) ||
+      !allSelectedValues.has(`abilityScores:${option.value}`),
+  );
+}
+
 function getAvailableRollAbilities(
   character: Character,
   optionGroup: OptionGroup,
   fieldId: string,
   currentValue: string,
 ) {
+  const allSelectedValues = getSelectedChoices(character);
+
+  console.log(allSelectedValues);
+
   const diceGroupId = fieldId.split(".")[2] ?? "";
 
   return optionGroup.options.filter(
@@ -198,7 +218,8 @@ function getAvailableRollAbilities(
       keepCurrent(option, currentValue) ||
       !character.choices.abilityScores
         .filter((choice) => choice.id.includes(diceGroupId))
-        .find((choice) => choice.value === option.value),
+        .find((choice) => choice.value === option.value) ||
+      allSelectedValues.has(`abilities:${currentValue}`),
   );
 }
 
@@ -265,6 +286,8 @@ export function getAvailableOptions(
   fieldId: string,
   currentValue = "",
 ) {
+  console.log(optionGroup);
+
   if (optionGroup.type === "abilityScores") {
     return getAvailableAbilityScores(character, optionGroup, currentValue);
   }
@@ -283,6 +306,14 @@ export function getAvailableOptions(
 
   if (optionGroup.type === "savingThrows" || optionGroup.type === "Resilient") {
     return getAvailableSavingThrows(character, optionGroup, currentValue);
+  }
+
+  if (optionGroup.type === "baseScore") {
+    return getAvailableStandardArrayAbilities(
+      character,
+      optionGroup,
+      currentValue,
+    );
   }
 
   if (optionGroup.type === "abilities") {
