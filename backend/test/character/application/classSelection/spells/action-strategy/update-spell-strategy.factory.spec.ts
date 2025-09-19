@@ -1,6 +1,4 @@
-import { DiceGroupAction } from '~dtos/enums/requests/DiceGroupAction';
 import { UnhandledActionException } from 'src/errors/domain/unhandled-action-exception';
-import { UpdateDiceGroupStrategyFactory } from 'src/character/application/abilityScores/action-strategy/update-dice-group-strategy.factory';
 import { UpdateSpellStrategy } from 'src/character/application/classSelection/spells/action-strategy/update-spell.strategy';
 import { SpellAction } from '~dtos/enums/requests/SpellAction';
 import { SpellRequest } from 'src/character/api/requests/spell-request';

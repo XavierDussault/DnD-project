@@ -31,7 +31,14 @@ export function createCharacterDtoFixture(
     xp: character.xp,
     conditionImmunity: [],
     damageImmunity: [],
-    diceGroups: [],
+    diceGroups: [
+      {
+        id: 'diceGroup0',
+        rolls: [...Array(6)].map(() => ({
+          dice: [],
+        })),
+      },
+    ],
     ...(override ?? {}),
   };
 }

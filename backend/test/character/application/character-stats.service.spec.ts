@@ -21,8 +21,8 @@ describe('CharacterStatsService', () => {
         { name: ClassName.WIZARD, level: 3, edition: 2014 },
       ];
 
-      const barbarian = CLASSES.find((c) => c.type === ClassName.BARBARIAN)!;
-      const wizard = CLASSES.find((c) => c.type === ClassName.WIZARD)!;
+      const barbarian = CLASSES.find((c) => c.type === ClassName.BARBARIAN);
+      const wizard = CLASSES.find((c) => c.type === ClassName.WIZARD);
 
       const result = service.getHitDice(classes);
 
@@ -35,7 +35,7 @@ describe('CharacterStatsService', () => {
         { name: ClassName.ROGUE, level: 1, edition: 2014 },
       ];
 
-      const rogue = CLASSES.find((c) => c.type === ClassName.ROGUE)!;
+      const rogue = CLASSES.find((c) => c.type === ClassName.ROGUE);
 
       const result = service.getHitDice(classes);
 

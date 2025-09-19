@@ -153,7 +153,7 @@ describe('CharacterChoiceService', () => {
 
       const request: UpdateChoiceRequest = {
         id: 'bg1',
-        value: undefined,
+        value: null,
         section: 'background',
         level: 0,
         type: 'test',

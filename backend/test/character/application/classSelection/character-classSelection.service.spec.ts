@@ -66,7 +66,7 @@ describe('CharacterClassSelectionService', () => {
     });
     it('should update maxLevel correctly for given XP', async () => {
       const character = createCharacterFixture();
-      await classService.updateCharacterXp(character, 300); // Level 2 selon xpTable standard
+      await classService.updateCharacterXp(character, 300);
       expect(character.maxLevel).toBe(2);
     });
 
@@ -168,7 +168,7 @@ describe('CharacterClassSelectionService', () => {
         character,
         ClassName.BARD,
         6,
-      ); // totalLevel = 11
+      );
 
       expect(updateXpSpy).toHaveBeenCalledWith(character, XP_TABLE[10]);
     });

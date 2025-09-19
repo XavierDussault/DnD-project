@@ -25,6 +25,19 @@ import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
 import { findReferenceSpell } from '~dtos/utils/spellsUtils';
 import { SpeciesName } from '~dtos/enums/species/species-name';
 import { CharacterStatsService } from 'src/character/application/character-stats.service';
+import { CharacterAbilityService } from 'src/character/application/abilityScores/character-ability.service';
+import { UpdateSpellStrategyFactory } from 'src/character/application/classSelection/spells/action-strategy/update-spell-strategy.factory';
+import { UpdateDiceGroupStrategyFactory } from 'src/character/application/abilityScores/action-strategy/update-dice-group-strategy.factory';
+import { ChoiceValidationService } from 'src/character/application/choice/choice-validation.service';
+import { LearnSpellStrategy } from 'src/character/application/classSelection/spells/action-strategy/learn-spell.strategy';
+import { RemoveSpellStrategy } from 'src/character/application/classSelection/spells/action-strategy/remove-spell.strategy';
+import { AddDiceGroupStrategy } from 'src/character/application/abilityScores/action-strategy/add-dice-group.strategy';
+import { RemoveDiceGroupStrategy } from 'src/character/application/abilityScores/action-strategy/remove-dice-group.strategy';
+import { ResetDiceGroupStrategy } from 'src/character/application/abilityScores/action-strategy/reset-dice-group.strategy';
+import { RollDiceGroupStrategy } from 'src/character/application/abilityScores/action-strategy/roll-dice-group.strategy';
+import { ApplyDiceGroupStrategy } from 'src/character/application/abilityScores/action-strategy/apply-dice-group.strategy';
+import { FeatChoiceHandler } from 'src/character/application/choice/choice-handlers/feats-choice.handler';
+import { SubClassName } from '~dtos/enums/subclass-name';
 
 describe('CharacterController (e2e)', () => {
   let app: INestApplication;
@@ -46,17 +59,39 @@ describe('CharacterController (e2e)', () => {
         CharacterProficiencyService,
         CharacterChoiceService,
         CharacterSpellService,
-        { provide: CHOICE_HANDLERS, useValue: [] },
+        CharacterAbilityService,
+        UpdateSpellStrategyFactory,
+        UpdateDiceGroupStrategyFactory,
+        ChoiceValidationService,
+        LearnSpellStrategy,
+        RemoveSpellStrategy,
+        AddDiceGroupStrategy,
+        RemoveDiceGroupStrategy,
+        ResetDiceGroupStrategy,
+        RollDiceGroupStrategy,
+        ApplyDiceGroupStrategy,
+        FeatChoiceHandler,
+        { provide: CHOICE_HANDLERS, useFactory: () => [] },
+        {
+          provide: AccountRepository,
+          useValue: {
+            findByUserId: jest.fn(),
+            save: jest.fn(),
+            findById: jest.fn(),
+            existsForUser: jest.fn(),
+          },
+        },
+        {
+          provide: CharacterRepository,
+          useValue: {
+            save: jest.fn(),
+            findByAccountId: jest.fn(),
+            findById: jest.fn(),
+            deleteById: jest.fn(),
+          },
+        },
       ],
       useMockers: true,
-      overrides: (builder) => {
-        builder.overrideProvider(CharacterRepository).useValue({
-          save: jest.fn(),
-          findByAccountId: jest.fn(),
-          findById: jest.fn(),
-          deleteById: jest.fn(),
-        });
-      },
     });
 
     app = application;
@@ -303,12 +338,14 @@ describe('CharacterController (e2e)', () => {
       section: 'background',
       type: 'background',
       value: '',
+      level: 0,
     };
     it('should handle background choice', async () => {
       character.choices = {
         background: [{ id: 'background', level: 0, value: 'Acolyte' }],
         classSelection: [],
         species: [],
+        abilityScores: [],
       };
 
       characterRepository.findById.mockResolvedValue(character);
@@ -328,6 +365,7 @@ describe('CharacterController (e2e)', () => {
         section: 'background',
         type: 'alignment',
         value: 'Neutral',
+        level: 0,
       };
       character.choices = {
         background: [
@@ -335,6 +373,7 @@ describe('CharacterController (e2e)', () => {
         ],
         classSelection: [],
         species: [],
+        abilityScores: [],
       };
 
       characterRepository.findById.mockResolvedValue(character);
@@ -356,6 +395,7 @@ describe('CharacterController (e2e)', () => {
         section: 'classSelection',
         type: 'skills',
         value: 'Stealth',
+        level: 0,
       };
       character.choices = {
         background: [],
@@ -363,6 +403,7 @@ describe('CharacterController (e2e)', () => {
           { id: 'skills.test', level: 0, value: 'Intimidation' },
         ],
         species: [],
+        abilityScores: [],
       };
 
       characterRepository.findById.mockResolvedValue(character);
@@ -382,12 +423,14 @@ describe('CharacterController (e2e)', () => {
         section: 'classSelection',
         type: 'spell',
         value: 'Fireball',
+        level: 0,
       };
 
       character.choices = {
         background: [],
         classSelection: [{ id: 'spell.test', level: 0, value: 'Wish' }],
         species: [],
+        abilityScores: [],
       };
 
       characterRepository.findById.mockResolvedValue(character);
@@ -406,15 +449,22 @@ describe('CharacterController (e2e)', () => {
         id: 'subclass.test',
         section: 'classSelection',
         type: 'subclass',
-        value: 'Assassin',
+        value: SubClassName.ASSASSIN,
+        level: 3,
       };
 
+      character.classes = [{ name: ClassName.ROGUE, level: 3, edition: 2014 }];
       character.choices = {
         background: [],
         classSelection: [
-          { id: 'subclass.test', level: 0, value: 'Path of the Berserker' },
+          {
+            id: 'subclass.test',
+            level: 3,
+            value: SubClassName.THIEF,
+          },
         ],
         species: [],
+        abilityScores: [],
       };
 
       characterRepository.findById.mockResolvedValue(character);
@@ -425,7 +475,9 @@ describe('CharacterController (e2e)', () => {
         .send(req)
         .expect(HttpStatus.OK);
 
-      expect(res.body).toEqual(createCharacterDtoFixture(character));
+      expect(res.body).toEqual(
+        createCharacterDtoFixture(character, { hitDice: ['3d8'] }),
+      );
     });
 
     it('should return 400 if request is invalid', async () => {
@@ -446,8 +498,6 @@ describe('CharacterController (e2e)', () => {
     };
 
     it('should add character spell', async () => {
-      const newSpell = findReferenceSpell(req.name, req.edition);
-
       characterRepository.findById.mockResolvedValue(character);
       characterRepository.save.mockResolvedValue(character);
 

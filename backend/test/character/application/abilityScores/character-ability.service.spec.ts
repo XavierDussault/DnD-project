@@ -203,7 +203,7 @@ describe('CharacterAbilityService', () => {
     });
 
     it('should skip missing rolls gracefully', () => {
-      character.diceGroups[0].rolls[0] = undefined;
+      character.diceGroups[0].rolls[0] = null;
 
       const groupId = character.diceGroups[0].id;
       service.applyRolledAbilities(character, groupId);

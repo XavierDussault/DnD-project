@@ -167,9 +167,9 @@ describe('CharacterService', () => {
     });
     describe('updateCharacterName', () => {
       it('should update character preferences', async () => {
-        const character = createCharacterFixture();
+        const newCharacter = createCharacterFixture();
         const savedCharacter: Character = {
-          ...character,
+          ...newCharacter,
           preferences: {
             advancementType: AdvancementType.MILESTONE,
             hitPointType: HitPointsManagement.MANUAL,
@@ -178,7 +178,7 @@ describe('CharacterService', () => {
           },
         };
 
-        characterRepository.findById.mockResolvedValue(character);
+        characterRepository.findById.mockResolvedValue(newCharacter);
         characterRepository.save.mockResolvedValue(savedCharacter);
 
         const request: UpdatePreferencesRequest = {
@@ -188,10 +188,10 @@ describe('CharacterService', () => {
           coinWeight: true,
         };
 
-        await service.updateCharacterPreferences(character.id, request);
+        await service.updateCharacterPreferences(newCharacter.id, request);
 
-        expect(character.preferences).toEqual(request);
-        expect(characterRepository.save).toHaveBeenCalledWith(character);
+        expect(newCharacter.preferences).toEqual(request);
+        expect(characterRepository.save).toHaveBeenCalledWith(newCharacter);
         expect(assembler.toDto).toHaveBeenCalledWith(savedCharacter);
       });
     });

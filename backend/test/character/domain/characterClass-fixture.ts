@@ -26,6 +26,7 @@ export function createCharacterClassFixture(
       savingThrows: [],
       tools: [],
       skills: { types: [], maxOptions: 0 },
+      languages: [],
     },
     features: [],
     subclasses: [],

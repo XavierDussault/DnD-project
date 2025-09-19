@@ -62,7 +62,7 @@ describe('FeatChoiceHandler', () => {
     });
     it('returns true when last two numbers in id have a value > 0', () => {
       const request: UpdateChoiceRequest = {
-        id: 'SomeChoice.1.2', // lastTwo = [1,2]
+        id: 'SomeChoice.1.2',
         value: 'Anything',
         type: 'other',
         section: 'classSelection',

@@ -32,10 +32,10 @@ describe('BackgroundChoiceHandler', () => {
       });
   });
 
-  const ACOLYTE = BACKGROUNDS.find((b) => b.name === BackgroundName.ACOLYTE)!;
+  const ACOLYTE = BACKGROUNDS.find((b) => b.name === BackgroundName.ACOLYTE);
   const CHARLATAN = BACKGROUNDS.find(
     (b) => b.name === BackgroundName.CHARLATAN,
-  )!;
+  );
 
   describe('supports', () => {
     it('should return true when type is background', () => {
