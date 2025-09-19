@@ -1,23 +1,14 @@
 import { INestApplication } from '@nestjs/common';
-import { Test } from '@nestjs/testing';
 import { AppModule } from 'src/app.module';
 import * as request from 'supertest';
-import { composeMockers, overrideDb } from './module-fixtures';
+import { setupE2ETest } from './setup-e2e';
 
 describe('AppController (e2e)', () => {
   let app: INestApplication;
 
   beforeEach(async () => {
-    const moduleSetup = Test.createTestingModule({
-      imports: [AppModule],
-    });
-
-    const dbMocker = overrideDb(moduleSetup);
-
-    moduleSetup.useMocker(composeMockers(dbMocker));
-
-    app = (await moduleSetup.compile()).createNestApplication();
-    await app.init();
+    const { app: application } = await setupE2ETest({ module: AppModule });
+    app = application;
   });
 
   it('/ (GET)', () => {
