@@ -61,17 +61,17 @@ export class FeatChoiceHandler implements ChoiceHandler {
         character,
         section,
         oldFeat?.armor ?? [],
-      ),
-        oldFeat?.abilityIncrease?.forEach((increase) => {
-          increase.abilities.forEach((ability) => {
-            character.abilityScores[ability].bonus =
-              character.abilityScores[ability].bonus - increase.score;
-          });
+      );
+      oldFeat?.abilityIncrease?.forEach((increase) => {
+        increase.abilities.forEach((ability) => {
+          character.abilityScores[ability].bonus =
+            character.abilityScores[ability].bonus - increase.score;
         });
+      });
     }
 
     if (newChoice.value) {
-      const feat = FEATS.find((feat) => feat.name === newChoice.value);
+      const feat = FEATS.find((f) => f.name === newChoice.value);
       feat?.armor?.forEach((armor) =>
         this.proficiencyService.addProficiency(character, 'armor', armor),
       );

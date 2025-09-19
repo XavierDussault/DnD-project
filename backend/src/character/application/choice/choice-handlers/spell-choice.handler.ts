@@ -6,7 +6,6 @@ import { Character, Choice, Choices } from 'src/character/domain/character';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
 import { CharacterSpellService } from '../../classSelection/spells/character-spells.service';
 import { equalsSpell, findReferenceSpell } from '~dtos/utils/spellsUtils';
-import { FEATS } from '~dtos/constants/feats';
 
 @Injectable()
 export class SpellChoiceHandler implements ChoiceHandler {

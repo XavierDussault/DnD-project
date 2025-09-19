@@ -2,9 +2,9 @@ import { Injectable } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 import { AuthUser } from 'src/auth/domain/auth-user';
-import * as jwksClient from 'jwks-rsa';
+import { JwksClient } from 'jwks-rsa';
 import { promisify } from 'util';
-import * as jwt from 'jsonwebtoken';
+import { decode } from 'jsonwebtoken';
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
@@ -14,11 +14,11 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       ignoreExpiration: true,
       algorithms: ['RS256'],
       secretOrKeyProvider: async (_request, rawJwtToken, done) => {
-        const client = jwksClient({
+        const client = new JwksClient({
           jwksUri: 'https://www.googleapis.com/oauth2/v3/certs',
         });
 
-        const decodedHeader = jwt.decode(rawJwtToken, { complete: true });
+        const decodedHeader = decode(rawJwtToken, { complete: true });
         const getSigningKey = promisify(client.getSigningKey.bind(client));
         const key = await getSigningKey(decodedHeader.header?.kid);
         const signingKey = key.getPublicKey();

@@ -7,7 +7,7 @@ import { CharacterStatsService } from '../character-stats.service';
 export class CharacterAssembler {
   constructor(
     @Inject(CharacterStatsService)
-    private characterStatsService: CharacterStatsService,
+    private readonly characterStatsService: CharacterStatsService,
   ) {}
 
   toDto(character: Character) {

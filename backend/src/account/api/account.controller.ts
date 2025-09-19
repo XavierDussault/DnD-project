@@ -8,7 +8,7 @@ export class AccountController {
 
   @Get('me')
   async me() {
-    return await this.accountService.getCurrentUserAccount();
+    return this.accountService.getCurrentUserAccount();
   }
 
   @Put(':id')

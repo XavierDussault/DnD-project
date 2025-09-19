@@ -39,7 +39,7 @@ type ProficiencyTypes =
   | Skill;
 @Injectable()
 export class CharacterProficiencyService {
-  private PROFICIENCY_KEYS: ProficiencyKey[] = [
+  private readonly PROFICIENCY_KEYS: ProficiencyKey[] = [
     'armor',
     'weapons',
     'tools',
@@ -48,7 +48,7 @@ export class CharacterProficiencyService {
     'skills',
   ];
 
-  private PROFICIENCY_SOURCES = {
+  private readonly PROFICIENCY_SOURCES = {
     armor: Object.values(ArmorType),
     weapons: [...Object.values(WeaponCategory), ...Object.values(WeaponGroup)],
     tools: ALL_TOOLS,
@@ -287,10 +287,8 @@ export class CharacterProficiencyService {
       section,
     );
 
-    armor.forEach((armor) => {
-      const value = this.getProficiencyValue(
-        this.getSourceProficiency(key, armor),
-      );
+    armor.forEach((a) => {
+      const value = this.getProficiencyValue(this.getSourceProficiency(key, a));
 
       if (value && !preserved.has(value)) {
         character.proficiencies[key] = this.getProficiencyMap(character)[
@@ -325,15 +323,12 @@ export class CharacterProficiencyService {
 
   private getProficiencyMap(character: Character) {
     return {
-      armor: character.proficiencies.armor as ArmorType[],
-      weapons: character.proficiencies.weapons as (
-        | WeaponCategory
-        | WeaponGroup
-      )[],
-      tools: character.proficiencies.tools as Tool[],
-      languages: character.proficiencies.languages as Language[],
-      savingThrows: character.proficiencies.savingThrows as Ability[],
-      skills: character.proficiencies.skills as Skill[],
+      armor: character.proficiencies.armor,
+      weapons: character.proficiencies.weapons,
+      tools: character.proficiencies.tools,
+      languages: character.proficiencies.languages,
+      savingThrows: character.proficiencies.savingThrows,
+      skills: character.proficiencies.skills,
     } satisfies Record<ProficiencyKey, unknown[]>;
   }
 
@@ -435,11 +430,12 @@ export class CharacterProficiencyService {
         preservedFrom,
       );
 
-      const sourceProficiencies: ProficiencyTypes[] = Array.isArray(source)
-        ? source
-        : Array.isArray(source[key])
-        ? source[key]
-        : [];
+      let sourceProficiencies: ProficiencyTypes[] = [];
+      if (Array.isArray(source)) {
+        sourceProficiencies = source;
+      } else if (Array.isArray(source[key])) {
+        sourceProficiencies = source[key];
+      }
 
       const filtered = current.filter(
         (item) =>

@@ -90,7 +90,7 @@ export class CharacterService {
   async updateCharacterName(userId: string, characterId: string, name: string) {
     const account = await this.getAccount(userId);
 
-    return await this.getAndUpdateCharacter(characterId, (character) => {
+    return this.getAndUpdateCharacter(characterId, (character) => {
       character.name =
         name.trim().length !== 0 ? name : `${account.userName}'s character`;
     });
@@ -100,7 +100,7 @@ export class CharacterService {
     characterId: string,
     request: UpdatePreferencesRequest,
   ) {
-    return await this.getAndUpdateCharacter(characterId, (character) => {
+    return this.getAndUpdateCharacter(characterId, (character) => {
       character.preferences.advancementType = request.advancementType;
       character.preferences.hitPointType = request.hitPointType;
       character.preferences.encumbranceType = request.encumbranceType;
@@ -113,19 +113,19 @@ export class CharacterService {
     className: ClassName,
     edition: number,
   ) {
-    return await this.getAndUpdateCharacter(characterId, (character) =>
+    return this.getAndUpdateCharacter(characterId, (character) =>
       this.classService.addCharacterClass(character, className, edition),
     );
   }
 
   async updateCharacterXp(characterId: string, xp: number) {
-    return await this.getAndUpdateCharacter(characterId, (character) =>
+    return this.getAndUpdateCharacter(characterId, (character) =>
       this.classService.updateCharacterXp(character, xp),
     );
   }
 
   async updateCharacterHp(characterId: string, request: UpdateHpRequest) {
-    return await this.getAndUpdateCharacter(characterId, (character) =>
+    return this.getAndUpdateCharacter(characterId, (character) =>
       this.classService.updateCharacterHp(character, request),
     );
   }
@@ -135,7 +135,7 @@ export class CharacterService {
     className: ClassName,
     newLevel: number,
   ) {
-    return await this.getAndUpdateCharacter(characterId, (character) =>
+    return this.getAndUpdateCharacter(characterId, (character) =>
       this.classService.updateCharacterClassLevel(
         character,
         className,
@@ -145,7 +145,7 @@ export class CharacterService {
   }
 
   async removeCharacterClass(characterId: string, className: ClassName) {
-    return await this.getAndUpdateCharacter(characterId, (character) =>
+    return this.getAndUpdateCharacter(characterId, (character) =>
       this.classService.removeCharacterClass(character, className),
     );
   }
@@ -154,7 +154,7 @@ export class CharacterService {
     characterId: string,
     request: UpdateChoiceRequest,
   ) {
-    return await this.getAndUpdateCharacter(characterId, (character) => {
+    return this.getAndUpdateCharacter(characterId, (character) => {
       this.choiceService.updateCharacterChoice(character, request);
     });
   }
@@ -174,13 +174,13 @@ export class CharacterService {
     characterId: string,
     request: UpdateCharacteristicsRequest,
   ) {
-    return await this.getAndUpdateCharacter(characterId, (character) =>
+    return this.getAndUpdateCharacter(characterId, (character) =>
       this.backgroundService.updateCharacteristics(character, request),
     );
   }
 
   async updateNotes(characterId: string, request: UpdateNotesRequest) {
-    return await this.getAndUpdateCharacter(characterId, (character) =>
+    return this.getAndUpdateCharacter(characterId, (character) =>
       this.backgroundService.updateNotes(character, request),
     );
   }
@@ -190,7 +190,7 @@ export class CharacterService {
     speciesName: SpeciesName,
     edition: number,
   ) {
-    return await this.getAndUpdateCharacter(characterId, (character) =>
+    return this.getAndUpdateCharacter(characterId, (character) =>
       this.speciesService.changeSpecies(character, speciesName, edition),
     );
   }
@@ -210,7 +210,7 @@ export class CharacterService {
     characterId: string,
     request: UpdateAbilityScoresRequest,
   ) {
-    return await this.getAndUpdateCharacter(characterId, (character) =>
+    return this.getAndUpdateCharacter(characterId, (character) =>
       this.abilityService.applyAbilityScore(character, request),
     );
   }
