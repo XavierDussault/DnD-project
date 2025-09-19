@@ -17,11 +17,7 @@ function Main() {
   const { isAuthStateLoading } = useRedirectLoggedInUser(isSigningUp);
   const [loginError, setloginError] = useState<boolean>(false);
 
-  if (isAuthStateLoading) {
-    return <Loading />;
-  }
-
-  if (isSigningUp) {
+  if (isAuthStateLoading || isSigningUp) {
     return <Loading />;
   }
 

@@ -44,7 +44,7 @@ if (process.env.FUNCTION_NAME) {
     await app.init();
   })();
 
-  exports.api = https.onRequest(server);
+  exports.api = https.onRequest({ region: 'northamerica-northeast1' }, server);
 } else {
   (async () => {
     const { app, port, logLevel } = await createNestApp();

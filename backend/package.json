@@ -5,6 +5,7 @@
   "author": "",
   "license": "UNLICENSED",
   "private": true,
+  "main": "dist/backend/src/main.js",
   "scripts": {
     "build": "nest build",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",

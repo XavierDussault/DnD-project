@@ -1,6 +1,6 @@
 import { Injectable, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
-import { apps, firestore, initializeApp } from 'firebase-admin';
-import { Firestore } from '@google-cloud/firestore';
+import { initializeApp, getApps, getApp } from 'firebase-admin/app';
+import { getFirestore, Firestore } from 'firebase-admin/firestore';
 import firebaseConfig from './firebase-config.json';
 
 @Injectable()
@@ -8,9 +8,9 @@ export class FirestoreService implements OnModuleInit, OnModuleDestroy {
   public db: Firestore;
 
   onModuleInit() {
-    const application = !apps.length ? initializeApp(firebaseConfig) : apps[0];
+    const app = getApps().length === 0 ? initializeApp() : getApp();
 
-    this.db = firestore(application);
+    this.db = getFirestore(app);
   }
 
   onModuleDestroy() {}
