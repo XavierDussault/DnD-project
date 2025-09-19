@@ -18,6 +18,7 @@
     "test:watch": "jest --watch",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
     "test:e2e": "cross-env NODE_ENV=development jest --coverage --config test/jest-e2e.config.ts",
+    "test:ci": "jest && cross-env NODE_ENV=development jest --config test/jest-e2e.config.ts",
     "prisma:generate": "prisma generate",
     "prisma:format": "prisma format"
   },
@@ -38,6 +39,7 @@
     "class-transformer": "^0.5.1",
     "class-validator": "^0.14.1",
     "firebase-admin": "^12.4.0",
+    "firebase-functions": "^6.4.0",
     "googleapis": "^144.0.0",
     "http-errors": "^2.0.0",
     "joi": "^17.9.2",
