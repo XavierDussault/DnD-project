@@ -3,7 +3,6 @@ import { Location, useLocation, useNavigate } from "react-router-dom";
 import { googleLogout } from "@react-oauth/google";
 import { signIn } from "../services/auth-service";
 
-// eslint-disable-next-line react-refresh/only-export-components
 const HOMEPAGE = "/";
 
 export interface AuthResult {

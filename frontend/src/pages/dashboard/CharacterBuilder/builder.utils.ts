@@ -192,8 +192,6 @@ function getAvailableStandardArrayAbilities(
 ) {
   const allSelectedValues = getSelectedChoices(character);
 
-  console.log(allSelectedValues);
-
   return optionGroup.options.filter(
     (option) =>
       keepCurrent(option, currentValue) ||
@@ -208,8 +206,6 @@ function getAvailableRollAbilities(
   currentValue: string,
 ) {
   const allSelectedValues = getSelectedChoices(character);
-
-  console.log(allSelectedValues);
 
   const diceGroupId = fieldId.split(".")[2] ?? "";
 
@@ -286,8 +282,6 @@ export function getAvailableOptions(
   fieldId: string,
   currentValue = "",
 ) {
-  console.log(optionGroup);
-
   if (optionGroup.type === "abilityScores") {
     return getAvailableAbilityScores(character, optionGroup, currentValue);
   }

@@ -6,5 +6,7 @@ const API_ENDPOINT = "/accounts";
 
 export const getMyAccount = () => apiGet<Account>(`${API_ENDPOINT}/me`);
 
-export const updateMyAccount = (data: UpdateAccountRequest) =>
-  apiPut<Account>(API_ENDPOINT, data);
+export const updateMyAccount = (
+  accountId: string,
+  data: UpdateAccountRequest,
+) => apiPut<Account>(`${API_ENDPOINT}/${accountId}`, data);

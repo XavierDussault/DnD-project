@@ -4,7 +4,7 @@ import { build } from "@/utils/url-builder";
 
 function getAuthHeaders() {
   const jwt = getCookie("jwt");
-  return { Authorization: `Bearer ${jwt}` };
+  return jwt ? { Authorization: `Bearer ${jwt}` } : {};
 }
 
 export async function apiGet<T>(url: string): Promise<T> {
