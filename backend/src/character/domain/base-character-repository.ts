@@ -49,7 +49,7 @@ export abstract class BaseCharacterRepository<TDbModel>
   }
 
   async deleteById(id: string): Promise<void> {
-    return this.deleteFromDbById(id);
+    await this.deleteFromDbById(id);
   }
 
   protected mapToCharacter(character): Character {

@@ -32,8 +32,10 @@ export class MongoCharacterRepository extends BaseCharacterRepository<CharacterM
     return this.prisma.character.findUnique({ where: { id } });
   }
 
-  async deleteFromDbById(id: string) {
-    this.prisma.character.delete({ where: { id } });
+  async deleteFromDbById(characterId: string) {
+    await this.prisma.character.delete({
+      where: { id: characterId },
+    });
   }
 
   private mapCharacterToDbData(character: Character) {
