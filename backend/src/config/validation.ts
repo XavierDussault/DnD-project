@@ -18,4 +18,6 @@ export const configurationValidationSchema = Joi.object({
 
   GOOGLE_OAUTH_CLIENT_ID: Joi.string().required(),
   GOOGLE_OAUTH_CLIENT_SECRET: Joi.string().required(),
+
+  USE_FIRESTORE: Joi.string().default('false'),
 });
