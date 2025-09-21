@@ -11,7 +11,7 @@ import { FirestoreCharacterRepository } from './character/infrastructure/persist
 @Module({})
 export class DatabaseModule {
   static forRoot(): DynamicModule {
-    const useFirestore = !!process.env.FUNCTION_NAME;
+    const useFirestore = process.env.USE_FIRESTORE === 'true';
 
     const accountProvider = {
       provide: AccountRepository,
@@ -29,7 +29,7 @@ export class DatabaseModule {
 
     return {
       module: DatabaseModule,
-      imports: [PrismaModule, FirestoreModule],
+      imports: useFirestore ? [FirestoreModule] : [PrismaModule],
       providers: [accountProvider, characterProvider],
       exports: [accountProvider, characterProvider],
     };
