@@ -6,7 +6,7 @@ import {
   Inject,
 } from '@nestjs/common';
 import { BaseExceptionFilter } from '@nestjs/core';
-import createServerError from 'http-errors';
+import * as createServerError from 'http-errors';
 import { RequestLogger } from 'src/logging';
 import { DomainError, Status } from '../domain/domain-error';
 import { isExpectable } from '../domain/expectable-error';
