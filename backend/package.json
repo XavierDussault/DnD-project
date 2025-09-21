@@ -21,7 +21,8 @@
     "test:e2e": "cross-env NODE_ENV=development jest --coverage --config test/jest-e2e.config.ts",
     "test:ci": "jest && cross-env NODE_ENV=development jest --config test/jest-e2e.config.ts",
     "prisma:generate": "prisma generate",
-    "prisma:format": "prisma format"
+    "prisma:format": "prisma format",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
     "@nestjs/axios": "^3.0.2",
