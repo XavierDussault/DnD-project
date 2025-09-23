@@ -8,28 +8,26 @@ import { FirestoreModule } from './firebase/firestore.module';
 import { FirestoreAccountRepository } from './account/infrastructure/persistence/firestore-account-repository';
 import { FirestoreCharacterRepository } from './character/infrastructure/persistence/firestore-character-repository';
 
+const isProd = !!process.env.FUNCTION_NAME || !!process.env.FIREBASE_CONFIG;
+
 @Module({})
 export class DatabaseModule {
   static forRoot(): DynamicModule {
-    const useFirestore = process.env.USE_FIRESTORE === 'true';
-
     const accountProvider = {
       provide: AccountRepository,
-      useClass: useFirestore
-        ? FirestoreAccountRepository
-        : MongoAccountRepository,
+      useClass: isProd ? FirestoreAccountRepository : MongoAccountRepository,
     };
 
     const characterProvider = {
       provide: CharacterRepository,
-      useClass: useFirestore
+      useClass: isProd
         ? FirestoreCharacterRepository
         : MongoCharacterRepository,
     };
 
     return {
       module: DatabaseModule,
-      imports: useFirestore ? [FirestoreModule] : [PrismaModule],
+      imports: isProd ? [FirestoreModule] : [PrismaModule],
       providers: [accountProvider, characterProvider],
       exports: [accountProvider, characterProvider],
     };
