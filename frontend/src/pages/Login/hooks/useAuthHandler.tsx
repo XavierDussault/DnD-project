@@ -2,6 +2,7 @@ import { useMutation } from "@tanstack/react-query";
 import { Location, useLocation, useNavigate } from "react-router-dom";
 import { googleLogout } from "@react-oauth/google";
 import { signIn } from "../services/auth-service";
+import { removeCookie } from "typescript-cookie";
 
 const HOMEPAGE = "/";
 
@@ -27,7 +28,10 @@ function useAuthHandler() {
     onSuccess: () => {
       navigate(from);
     },
-    onError: googleLogout,
+    onError: () => {
+      removeCookie("jwt");
+      googleLogout();
+    },
   });
 
   const handleAuthSuccess = (accessToken: string) => {
