@@ -1,7 +1,7 @@
 import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
 import { useTranslation } from "react-i18next";
 import Loading from "@/components/Loading";
-import { CharacterSpecieProvider } from "./partials/context/CharacterSpecieContext";
+import { CharacterSpeciesProvider } from "./partials/context/CharacterSpeciesContext";
 import SpeciesFeatureSelectionTabGroup from "./SpeciesFeatureSelectionTabGroup";
 import BuilderSpeciesText from "@/locales/interfaces/CharacterBuilder/Species/BuilderSpeciesText";
 import { mergeSpeciesDescriptions } from "./utils/speciesUtils";
@@ -13,7 +13,7 @@ import Paragraph from "../Paragraph";
 import { SpeciesName } from "~dtos/enums/species/species-name";
 import { useNavigate } from "react-router-dom";
 import useRouteData from "@/pages/dashboard/Characters/hooks/useRouteData";
-import { useRequireSpecies } from "./partials/hooks/useRequireSpecie";
+import { useRequireSpecies } from "./partials/hooks/useRequireSpecies";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
 
 function SpeciesFeatureSelection() {
@@ -33,7 +33,7 @@ function SpeciesFeatureSelection() {
 
   const { referenceSpecies, parentSpecies } = characterSpecie
     ? findGlobalSpecies(characterSpecie)
-    : { referenceSpecies: undefined, parentSpecies: undefined };
+    : { referenceSpecies: null, parentSpecies: null };
 
   const speciesFeatures = mergeSpeciesFeatures(
     parentSpecies,
@@ -71,6 +71,8 @@ function SpeciesFeatureSelection() {
                   className="text-[#1c9aef] cursor-pointer mt-2.5 text-center"
                   onClick={handleNavigate}
                   onKeyDown={(e) => handleKeyboardEvent(e, handleNavigate)}
+                  tabIndex={0}
+                  role="button"
                 >
                   {TEXT.changeSpecies}
                 </div>
@@ -109,9 +111,9 @@ function SpeciesFeatureSelection() {
       </div>
 
       <div className="border-b border-b-[#f1f1f1] my-5 pb-1 relative">
-        <CharacterSpecieProvider character={character}>
+        <CharacterSpeciesProvider character={character}>
           <SpeciesFeatureSelectionTabGroup tabsText={TEXT.tabs} />
-        </CharacterSpecieProvider>
+        </CharacterSpeciesProvider>
       </div>
     </>
   );

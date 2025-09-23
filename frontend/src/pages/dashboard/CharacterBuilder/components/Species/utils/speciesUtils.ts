@@ -4,7 +4,7 @@ import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
 
 export function mergeSpeciesDescriptions(
   lang: string,
-  specie?: Specie,
+  specie?: Specie | null,
   subSpecieName?: SpeciesName,
 ): ExplanationSectionText[] {
   const parentDescription =

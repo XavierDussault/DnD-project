@@ -37,7 +37,7 @@ function ConfirmDeleteModal({
       initialFocus={deleteButtonRef}
     >
       <Dialog.Panel>
-        <div className="mt-60 p-5 text-center">
+        <div className="sm:mt-28 p-5 text-center">
           <Lucide
             icon="XCircle"
             className="mx-auto mt-3 h-16 w-16 text-danger"

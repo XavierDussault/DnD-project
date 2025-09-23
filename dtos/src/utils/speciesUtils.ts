@@ -54,7 +54,7 @@ export function findGlobalSpecies(species?: CharacterSpecie) {
 }
 
 export function mergeSpeciesFeatures(
-  specie?: Specie,
+  specie?: Specie | null,
   subSpecieName?: SpeciesName,
 ): SpeciesFeature[] {
   const subSpecie = specie?.subSpecies.find((ss) => ss.name === subSpecieName);

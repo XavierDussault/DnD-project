@@ -54,7 +54,7 @@ function Modal({
           <div className="fixed inset-0 bg-gradient-to-b from-theme-1/50 to-black/50 backdrop-blur-sm" />
         </Transition.Child>
         <div className="fixed inset-0 overflow-y-auto">
-          <div className="my-2 flex justify-center sm:mt-40">
+          <div className="my-2 flex justify-center sm:mt-28">
             <Transition.Child
               as={Fragment}
               enter="ease-out duration-50"
@@ -64,7 +64,7 @@ function Modal({
               leaveFrom="opacity-100 scale-100"
               leaveTo="opacity-0 scale-95"
             >
-              <HeadlessDialog.Panel className="relative mx-auto w-[95%] transition-transform sm:w-[500px] lg:w-[500px]">
+              <HeadlessDialog.Panel className="relative mx-auto w-[95%] transition-transform overflow-hidden rounded-md sm:w-[500px] lg:w-[500px]">
                 <ModalHeader title={title} onClose={onModalClose} />
                 <div className=" max-h-[550px] overflow-y-auto left-0 bg-white p-5">
                   {children}

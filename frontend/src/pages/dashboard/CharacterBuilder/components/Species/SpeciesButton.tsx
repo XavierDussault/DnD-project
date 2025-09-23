@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import Lucide from "@/components/Base/Lucide";
 import { SpecieCore } from "~dtos/constants/species/species";
 import { SpeciesName } from "~dtos/enums/species/species-name";
-import { useCharacterSpecieContext } from "./partials/hooks/useCharacterSpecieContext";
+import { useCharacterSpeciesContext } from "./partials/hooks/useCharacterSpeciesContext";
 
 interface Props {
   readonly specie: SpecieCore;
@@ -23,7 +23,7 @@ function SpeciesButton({
     keyPrefix: "species.species",
   });
 
-  const { referenceSpecies } = useCharacterSpecieContext();
+  const { referenceSpecies } = useCharacterSpeciesContext();
 
   const isChosen = referenceSpecies === specie;
 

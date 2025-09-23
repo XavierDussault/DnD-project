@@ -1,4 +1,5 @@
 import Lucide from "@/components/Base/Lucide";
+import { handleKeyboardEvent } from "@/utils/eventHelper";
 
 interface Props {
   readonly title: string;
@@ -11,7 +12,13 @@ function ModalHeader({ title, onClose }: Props) {
       <h3 className="grow overflow-hidden whitespace-nowrap font-roboto-condensed text-2xl font-bold uppercase">
         {title}
       </h3>
-      <span className="cursor-pointer" onClick={() => onClose()}>
+      <span
+        className="cursor-pointer"
+        onClick={onClose}
+        tabIndex={0}
+        onKeyDown={(e) => handleKeyboardEvent(e, onClose)}
+        role="button"
+      >
         <Lucide icon="X" />
       </span>
     </div>

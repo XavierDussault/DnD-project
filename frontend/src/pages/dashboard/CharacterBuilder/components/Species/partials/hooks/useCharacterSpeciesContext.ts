@@ -2,16 +2,16 @@ import { createContext, useContext } from "react";
 import { Specie, SpecieCore } from "~dtos/constants/species/species";
 import { Character } from "~dtos/dto/character-dto";
 
-export interface CharacterSpecieContextProps {
+export interface CharacterSpeciesContextProps {
   readonly character?: Character;
-  readonly referenceSpecies?: SpecieCore;
-  readonly parentSpecies?: Specie;
+  readonly referenceSpecies?: SpecieCore | null;
+  readonly parentSpecies?: Specie | null;
 }
 
 export const CharacterSpecieContext =
-  createContext<CharacterSpecieContextProps | null>(null);
+  createContext<CharacterSpeciesContextProps | null>(null);
 
-export function useCharacterSpecieContext() {
+export function useCharacterSpeciesContext() {
   const context = useContext(CharacterSpecieContext);
 
   if (!context) {
