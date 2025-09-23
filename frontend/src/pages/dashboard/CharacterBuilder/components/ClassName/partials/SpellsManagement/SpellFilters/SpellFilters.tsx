@@ -52,10 +52,7 @@ export default function SpellFilters({
 
   const toggleLevelFilter = (level: number) => {
     setSelectedLevels((prev) =>
-      (prev.includes(level)
-        ? prev.filter((l) => l !== level)
-        : [...prev, level]
-      ).sort((a, b) => a - b),
+      prev.filter((l) => l !== level).sort((a, b) => a - b),
     );
   };
 
@@ -71,16 +68,8 @@ export default function SpellFilters({
   ).length;
 
   const spellLevels = Array.from(
-    new Set(
-      spells
-        .filter((spell) =>
-          filterPreciseLevelsSpells(
-            spell,
-            Array.from({ length: maxSpellLevel + 1 }, (_, i) => i),
-          ),
-        )
-        .map((spell) => spell.level),
-    ),
+    { length: maxSpellLevel + 1 },
+    (_, i) => i,
   ).map((level) => `- ${level} -`);
 
   return (
