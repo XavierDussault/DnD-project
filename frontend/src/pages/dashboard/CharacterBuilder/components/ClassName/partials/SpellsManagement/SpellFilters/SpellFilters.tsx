@@ -55,7 +55,7 @@ export default function SpellFilters({
       (prev.includes(level)
         ? prev.filter((l) => l !== level)
         : [...prev, level]
-      ).sort(),
+      ).sort((a, b) => a - b),
     );
   };
 

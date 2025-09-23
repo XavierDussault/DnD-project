@@ -24,9 +24,7 @@ export default function AbilityScoreSummary({
   text,
   abilities,
 }: Props) {
-  // TODO extract ± signs from modifier numbers
   // TODO set score and stacking bonus from magic items
-  // TODO translate
 
   const { updateAbilityScore } = useCharacterAbility(character?.id);
 
