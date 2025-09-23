@@ -19,7 +19,7 @@ import { CharacterModule } from './character/character.module';
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
-      envFilePath: ['.env', `.env.${process.env.node_env}`],
+      envFilePath: ['.env'],
       load: [baseConfig, cloudConfig],
       validationSchema: configurationValidationSchema,
       validationOptions: {
