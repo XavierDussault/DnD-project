@@ -3,6 +3,7 @@ import { Character, Choices } from "~dtos/dto/character-dto";
 import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
 import { FEATS } from "~dtos/constants/feats";
 import { translateOptionText } from "../../../builder.utils";
+import { getReferenceFeat } from "~dtos/utils/speciesUtils";
 
 export function recalculateFeatOptions(
   character: Character,
@@ -24,10 +25,10 @@ export function recalculateFeatOptions(
   const featChoice = character.choices[section].find(
     (choice) =>
       choice.id.includes(SpeciesFeatureName.FEAT) ||
-      FEATS.find((feat) => feat.name === choice?.value),
+      getReferenceFeat(choice?.value),
   );
 
-  const referenceFeat = FEATS.find((feat) => feat.name === featChoice?.value);
+  const referenceFeat = getReferenceFeat(featChoice?.value);
 
   const updatedOptions: OptionGroup[] = options.map((group) => {
     if (group.type === "feats") {
@@ -41,17 +42,16 @@ export function recalculateFeatOptions(
 
   const extraFeatOptions: OptionGroup[] = [];
 
-  if (referenceFeat) {
-    if (referenceFeat.options) {
-      extraFeatOptions.push(
-        ...referenceFeat.options.map((option) => ({
-          ...option,
-          section,
-          upgrades: { ...option.upgrades, level },
-        })),
-      );
-    }
+  if (referenceFeat?.options) {
+    extraFeatOptions.push(
+      ...referenceFeat.options.map((option) => ({
+        ...option,
+        section,
+        upgrades: { ...option.upgrades, level },
+      })),
+    );
   }
+
   return [...updatedOptions, ...extraFeatOptions];
 }
 
