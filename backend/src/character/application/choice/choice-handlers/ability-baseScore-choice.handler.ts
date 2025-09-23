@@ -4,7 +4,7 @@ import { ChoiceHandler } from './choice.handler';
 import { Injectable } from '@nestjs/common';
 
 @Injectable()
-export class AbilityBaseScoreChoiceHandler implements ChoiceHandler {
+export class AbilityBaseScoreChoiceHandler extends ChoiceHandler {
   supports(request: UpdateChoiceRequest): boolean {
     return request.type === 'baseScore';
   }

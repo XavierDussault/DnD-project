@@ -4,7 +4,7 @@ import { UpdateChoiceRequest } from 'src/character/api/requests/update-choice-re
 import { Character, Choice, Choices } from 'src/character/domain/character';
 
 @Injectable()
-export class CharacteristicsChoiceHandler implements ChoiceHandler {
+export class CharacteristicsChoiceHandler extends ChoiceHandler {
   supports(request: UpdateChoiceRequest): boolean {
     return request.id.includes('characteristics.');
   }

@@ -7,11 +7,13 @@ import { SubClassName } from '~dtos/enums/subclass-name';
 import { findReferenceSubClass } from '~dtos/utils/classNameUtils';
 
 @Injectable()
-export class SubclassChoiceHandler implements ChoiceHandler {
+export class SubclassChoiceHandler extends ChoiceHandler {
   constructor(
     @Inject(CharacterProficiencyService)
     private readonly proficiencyService: CharacterProficiencyService,
-  ) {}
+  ) {
+    super();
+  }
 
   supports(request: UpdateChoiceRequest): boolean {
     return request.id.includes('subclass.');
