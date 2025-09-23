@@ -14,6 +14,7 @@ import { ChoiceValidationService } from './application/choice/choice-validation.
 import { CharacterProficiencyModule } from './character-proficiency.module';
 import { CharacterSpellModule } from './character-spell.module';
 import { AbilityImprovementChoiceHandler } from './application/choice/choice-handlers/ability-improvement-handler';
+import { CharacterStatsService } from './application/character-stats.service';
 
 @Module({
   imports: [CharacterProficiencyModule, CharacterSpellModule],
@@ -30,6 +31,7 @@ import { AbilityImprovementChoiceHandler } from './application/choice/choice-han
     AbilityGenerationChoiceHandler,
     AbilityBaseScoreChoiceHandler,
     AbilityImprovementChoiceHandler,
+    CharacterStatsService,
     {
       provide: CHOICE_HANDLERS,
       useFactory: (
