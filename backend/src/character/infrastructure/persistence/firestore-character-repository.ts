@@ -1,6 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { DocumentData } from 'firebase-admin/firestore';
-import { BaseCharacterRepository } from 'src/character/domain/base-character-repository';
+import {
+  BaseCharacterRepository,
+  CharacterBaseData,
+} from 'src/character/domain/base-character-repository';
 import { Character } from 'src/character/domain/character';
 import { FirestoreService } from 'src/firebase/firestore.service';
 
@@ -14,13 +17,17 @@ export class FirestoreCharacterRepository extends BaseCharacterRepository<Docume
     return this.firestoreService.db.collection('characters');
   }
 
-  async saveToDb(character: Character) {
-    await this.collection.doc(character.id).set({
+  async saveToDb(character: Character, baseData: CharacterBaseData) {
+    const setValue = {
+      ...character,
+      ...baseData,
       id: character.id,
       accountId: character.accountId,
-      ...character,
-    });
-    return character;
+    };
+
+    this.collection.doc(character.id).set(setValue);
+
+    return setValue;
   }
 
   async findManyFromDbByAccountId(accountId: string) {

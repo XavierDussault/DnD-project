@@ -274,6 +274,10 @@ export class CharacterService {
           })),
         },
       ],
+      species: null,
+      abilityGenerationMethod: null,
+      size: null,
+      speed: null,
     };
   }
 

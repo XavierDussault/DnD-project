@@ -1,7 +1,17 @@
-import { Character } from 'src/character/domain/character';
+import {
+  AbilityScores,
+  Character,
+  CharacterBackground,
+  CharacterSpecie,
+  Choices,
+  ClassLevel,
+  DiceGroup,
+  HeathPoints,
+  PreferencesOptions,
+} from 'src/character/domain/character';
 import { CharacterRepository } from 'src/character/domain/character-repository';
 import { CharacterNotFoundException } from 'src/character/domain/exceptions/character-not-found-exception';
-import { ALL_SPELLS } from '~dtos/constants/spells/spell';
+import Spell, { ALL_SPELLS } from '~dtos/constants/spells/spell';
 import { SKILLS } from '~dtos/constants/skills';
 import { ALL_TOOLS } from '~dtos/enums/tools/tool';
 import { ALL_LANGUAGES } from '~dtos/enums/languages/languages';
@@ -21,17 +31,65 @@ import { BackgroundName } from '~dtos/enums/background/background-name';
 import { DamageType } from '~dtos/enums/damage-type';
 import { Ability } from '~dtos/enums/ability';
 import { AbilityGenerationMethod } from '~dtos/enums/ability-generation-method';
+import { Characteristics, CharacterNotes } from '~dtos/dto/character-dto';
+import { ToolName } from '~dtos/enums/tools/tool-name';
+import { SkillName } from '~dtos/enums/skill-name';
+import { LanguageName } from '~dtos/enums/languages/language-name';
+import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
+
+type DBSpell = {
+  name: SpellName;
+  edition: 2014 | 2024;
+};
+export type CharacterBaseData = {
+  name: string;
+  preferences: PreferencesOptions;
+  classes: ClassLevel[];
+  background: CharacterBackground;
+  characteristics: Characteristics;
+  notes: CharacterNotes;
+  species: CharacterSpecie;
+  maxLevel: number;
+  proficiencyBonus: number;
+  xp: number;
+  healthPoints: HeathPoints;
+  choices: Choices;
+  proficiencies: {
+    tools: ToolName[];
+    skills: SkillName[];
+    languages: LanguageName[];
+    armor: ArmorType[];
+    weapons: (WeaponCategory | WeaponGroup)[];
+    savingThrows: Ability[];
+  };
+  spells: DBSpell[];
+  spellbook: DBSpell[];
+  abilityGenerationMethod: AbilityGenerationMethod;
+  abilityScores: AbilityScores;
+  speed: number;
+  size: Size;
+  conditionAdvantage: Condition[];
+  conditionImmunity: Condition[];
+  damageResistance: DamageType[];
+  damageImmunity: DamageType[];
+  diceGroups: DiceGroup[];
+  darkvision: number;
+};
 
 export abstract class BaseCharacterRepository<TDbModel>
   implements CharacterRepository
 {
-  abstract saveToDb(character: Character): Promise<TDbModel>;
+  abstract saveToDb(
+    character: Character,
+    baseData: CharacterBaseData,
+  ): Promise<TDbModel>;
   abstract findManyFromDbByAccountId(accountId: string): Promise<TDbModel[]>;
   abstract findOneFromDbById(id: string): Promise<TDbModel>;
   abstract deleteFromDbById(id: string): Promise<void>;
 
   async save(character: Character): Promise<Character> {
-    const saved = await this.saveToDb(character);
+    const baseData: CharacterBaseData = this.mapCharacterToDbData(character);
+    const saved = await this.saveToDb(character, baseData);
     return this.mapToCharacter(saved);
   }
 
@@ -52,7 +110,7 @@ export abstract class BaseCharacterRepository<TDbModel>
     await this.deleteFromDbById(id);
   }
 
-  protected mapToCharacter(character): Character {
+  private mapToCharacter(character): Character {
     return {
       ...character,
       classes: character.classes.map((classLevel) => ({
@@ -60,9 +118,7 @@ export abstract class BaseCharacterRepository<TDbModel>
         level: classLevel.level,
         edition: classLevel.edition,
       })),
-      size: Object.values(Size).find(
-        (name) => name === character.species?.name,
-      ),
+      size: Object.values(Size).find((name) => name === character.size) ?? null,
       species: character.species
         ? {
             name: Object.values(SpeciesName).find(
@@ -70,7 +126,7 @@ export abstract class BaseCharacterRepository<TDbModel>
             ),
             edition: character.species.edition,
           }
-        : undefined,
+        : null,
       preferences: {
         advancementType: Object.values(AdvancementType).find(
           (type) => type === character.preferences.advancementType,
@@ -104,9 +160,10 @@ export abstract class BaseCharacterRepository<TDbModel>
         skills: this.mapSkills(character.proficiencies.skills),
         languages: this.mapLanguages(character.proficiencies.languages),
       },
-      abilityGenerationMethod: Object.values(AbilityGenerationMethod).find(
-        (method) => method === character.abilityGenerationMethod,
-      ),
+      abilityGenerationMethod:
+        Object.values(AbilityGenerationMethod).find(
+          (method) => method === character.abilityGenerationMethod,
+        ) ?? null,
       spells: character.spells.map((spell) => this.mapSpellToModel(spell)),
       spellbook: character.spellbook.map((spell) =>
         this.mapSpellToModel(spell),
@@ -132,23 +189,75 @@ export abstract class BaseCharacterRepository<TDbModel>
     };
   }
 
-  protected mapSpellToModel(spell) {
+  private mapSpellToModel(spell) {
     return ALL_SPELLS.find(
       (referenceSpell) =>
-        referenceSpell.name === spell.name &&
-        referenceSpell.edition === spell.edition,
+        referenceSpell.name === spell?.name &&
+        referenceSpell.edition === spell?.edition,
     );
   }
 
-  protected mapTools(tools: string[]) {
-    return tools.map((tool) => ALL_TOOLS.find((t) => t.name === tool));
+  private mapTools(tools: string[]) {
+    return tools.map((tool) => ALL_TOOLS.find((t) => t?.name === tool));
   }
 
-  protected mapSkills(skills: string[]) {
-    return skills.map((s) => SKILLS.find((skill) => skill.name === s));
+  private mapSkills(skills: string[]) {
+    return skills.map((s) => SKILLS.find((skill) => skill?.name === s));
   }
 
-  protected mapLanguages(languages: string[]) {
-    return languages.map((l) => ALL_LANGUAGES.find((lang) => lang.name === l));
+  private mapLanguages(languages: string[]) {
+    return languages.map((language) =>
+      ALL_LANGUAGES.find((lang) => lang?.name === language),
+    );
+  }
+
+  private mapProficienciesToDB(character: Character) {
+    return {
+      ...character.proficiencies,
+      tools: character.proficiencies.tools.map((tool) => tool?.name),
+      skills: character.proficiencies.skills.map((skill) => skill?.name),
+      languages: character.proficiencies.languages.map((l) => l?.name),
+    };
+  }
+
+  private mapSpellModelToDatabaseObject(spell: Spell): DBSpell {
+    return {
+      name: spell?.name,
+      edition: spell?.edition,
+    };
+  }
+
+  private mapCharacterToDbData(character: Character): CharacterBaseData {
+    return {
+      name: character.name,
+      preferences: character.preferences,
+      classes: character.classes,
+      background: character.background,
+      characteristics: character.characteristics,
+      notes: character.notes,
+      species: character.species,
+      maxLevel: character.maxLevel,
+      proficiencyBonus: character.proficiencyBonus,
+      xp: character.xp,
+      healthPoints: character.healthPoints,
+      choices: character.choices,
+      proficiencies: this.mapProficienciesToDB(character),
+      spells: character.spells.map((spell) =>
+        this.mapSpellModelToDatabaseObject(spell),
+      ),
+      spellbook: character.spellbook.map((spell) =>
+        this.mapSpellModelToDatabaseObject(spell),
+      ),
+      abilityGenerationMethod: character.abilityGenerationMethod,
+      abilityScores: character.abilityScores,
+      speed: character.speed,
+      size: character.size,
+      conditionAdvantage: character.conditionAdvantage,
+      conditionImmunity: character.conditionImmunity,
+      damageResistance: character.damageResistance,
+      damageImmunity: character.damageImmunity,
+      diceGroups: character.diceGroups,
+      darkvision: character.darkvision,
+    };
   }
 }
