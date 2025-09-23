@@ -10,6 +10,8 @@ import { ExpressAdapter } from '@nestjs/platform-express';
 
 let cachedNestApp: INestApplication;
 
+const isDev = !process.env.FUNCTION_NAME && !process.env.FIREBASE_CONFIG;
+
 async function createNestAppInstance(
   expressInstance?: express.Express,
 ): Promise<INestApplication> {
@@ -22,47 +24,24 @@ async function createNestAppInstance(
     },
   );
 
-  const { env, logLevel } = app.get<BaseConfig>(BaseConfig);
-
   app.use(
     new ClsMiddleware({ saveRes: false, resolveProxyProviders: false }).use,
   );
 
-  app.use((req, res, next) => {
-    if (req.method === 'OPTIONS') {
-      res.header('Access-Control-Allow-Origin', req.headers.origin);
-      res.header(
-        'Access-Control-Allow-Methods',
-        'GET,POST,PUT,DELETE,PATCH,OPTIONS',
-      );
-      res.header('Access-Control-Allow-Headers', 'Content-Type, Authorization');
-      res.sendStatus(204);
-    } else {
-      next();
-    }
-  });
-
-  if (env === 'production') {
+  if (!isDev) {
     app.useLogger(app.get(GCPLogger));
     app.useLogger(minLevel('warn'));
   } else {
-    app.useLogger(minLevel(logLevel));
+    app.useLogger(minLevel('verbose'));
   }
-
+  app.setGlobalPrefix('api');
   app.useGlobalPipes(new ValidationPipe({ whitelist: true }));
   app.enableCors({
-    origin: (origin, callback) => {
-      const allowed = [
-        'http://localhost:5173',
-        'https://dnd-project-web.web.app',
-        'https://dnd-project-web.firebaseapp.com',
-      ];
-      if (!origin || allowed.includes(origin)) {
-        callback(null, true);
-      } else {
-        callback(new Error('Not allowed by CORS'));
-      }
-    },
+    origin: [
+      'http://localhost:5173',
+      'https://dnd-project-web.web.app',
+      'https://dnd-project-web.firebaseapp.com',
+    ],
     credentials: true,
   });
   await app.init();
@@ -82,7 +61,7 @@ exports.api = https.onRequest(
   },
 );
 
-if (!process.env.FUNCTION_NAME && !process.env.FIREBASE_CONFIG) {
+if (isDev) {
   (async () => {
     const localApp = await createNestAppInstance();
     const { port } = localApp.get<BaseConfig>(BaseConfig);
