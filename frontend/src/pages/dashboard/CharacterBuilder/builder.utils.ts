@@ -124,7 +124,7 @@ function getAvailableExpertise(
     )
     .map((option) => ({
       value: option.value,
-      text: translateOptionText("skills", option.value as string, "className"),
+      text: translateOptionText("skills", option.value, "className"),
     }));
 
   const thievesToolOption = optionGroup.options.find(
@@ -142,7 +142,7 @@ function getAvailableExpertise(
           ...thievesToolOption,
           text: translateOptionText(
             "tools",
-            thievesToolOption.value as string,
+            thievesToolOption.value,
             "className",
           ),
         },
@@ -157,17 +157,21 @@ function getAvailableSpells(
 ) {
   const spells = character?.spells ?? [];
 
+  const isCharacterSpell = (option: Option) =>
+    spells.some((characterSpell) =>
+      equalsSpell(characterSpell, { name: option.value }),
+    );
+
   return optionGroup.options.filter(
     (option) =>
-      isNotSelectedOrIsCurrent(
+      (isNotSelectedOrIsCurrent(
         character,
         option,
         optionGroup.type,
         currentValue,
       ) &&
-      !spells.some((characterSpell) =>
-        equalsSpell(characterSpell, { name: option.value as string }),
-      ),
+        !isCharacterSpell(option)) ||
+      (keepCurrent(option, currentValue) && isCharacterSpell(option)),
   );
 }
 
