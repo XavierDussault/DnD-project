@@ -20,9 +20,9 @@ function CharacterPreferenceForm() {
   const { updatePreferences, isPending } = useCharacter(characterId);
 
   const { t, i18n } = useTranslation("characterBuilder");
-  const PAGE_TEXT: BuilderSettingsText = t("settings", {
+  const PAGE_TEXT = t("settings", {
     returnObjects: true,
-  });
+  }) as BuilderSettingsText;
   const { getValues, control } = useFormContext<CharacterUpdatable>();
 
   const characterPreferences = getValues().preferences;

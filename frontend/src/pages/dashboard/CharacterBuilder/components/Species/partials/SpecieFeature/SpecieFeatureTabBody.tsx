@@ -10,13 +10,13 @@ function SpecieFeatureTabBody() {
     keyPrefix: "species",
   });
 
-  const SPECIE_MODAL_TEXT: SpecieModalText = t("specieModal", {
+  const SPECIE_MODAL_TEXT = t("specieModal", {
     returnObjects: true,
-  });
+  }) as SpecieModalText;
 
-  const SPECIE_NAME_TEXT: SpeciesNameText = t("species", {
+  const SPECIE_NAME_TEXT = t("species", {
     returnObjects: true,
-  });
+  }) as SpeciesNameText;
 
   const { character, referenceSpecies, parentSpecies } =
     useCharacterSpeciesContext();

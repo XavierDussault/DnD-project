@@ -1,10 +1,10 @@
 import "@/assets/css/themes/echo.css";
 import "@/assets/css/vendors/simplebar.css";
 import clsx from "clsx";
-import { createRef, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Transition } from "react-transition-group";
-import SimpleBar from "simplebar";
+import SimpleBar from "simplebar-react";
 import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
 import Lucide, { icons } from "@/components/Base/Lucide";
@@ -85,8 +85,6 @@ function SideBar({
     });
   };
 
-  const scrollableRef = createRef<HTMLDivElement>();
-
   const toggleCompactMenu = (event: React.MouseEvent) => {
     event.preventDefault();
     localStorage.setItem("compactMenu", (!compactMenuState).toString());
@@ -106,9 +104,6 @@ function SideBar({
   };
 
   useEffect(() => {
-    if (scrollableRef.current) {
-      new SimpleBar(scrollableRef.current);
-    }
     compactLayout();
     setFormattedMenuGroups(sideMenu());
     window.onresize = () => {
@@ -154,8 +149,7 @@ function SideBar({
           <Lucide icon="ArrowLeft" className="size-3.5 stroke-[1.3]" />
         </a>
       </div>
-      <div
-        ref={scrollableRef}
+      <SimpleBar
         className={clsx([
           " z-20 flex size-full flex-col overflow-y-auto overflow-x-hidden px-5 pb-3 [-webkit-mask-image:-webkit-linear-gradient(top,rgba(0,0,0,0),black_30px)] [&:-webkit-scrollbar]:w-0 [&:-webkit-scrollbar]:bg-transparent",
           " [&_.simplebar-content]:flex  [&_.simplebar-content]:h-full [&_.simplebar-content]:flex-col [&_.simplebar-content]:p-0 [&_.simplebar-track.simplebar-vertical]:mr-0.5 [&_.simplebar-track.simplebar-vertical]:w-[10px] [&_.simplebar-track.simplebar-vertical_.simplebar-scrollbar]:before:bg-slate-400/30",
@@ -391,7 +385,7 @@ function SideBar({
             </span>
           </div>
         </div>
-      </div>
+      </SimpleBar>
     </div>
   );
 }

@@ -39,24 +39,25 @@ function ClassFeatureSelection({ characterId = "" }: Props) {
     keyPrefix: "className",
   });
 
-  const XP_MODAL_TEXT: ManageXpModalText = t("xpModal", {
+  const XP_MODAL_TEXT = t("xpModal", {
     returnObjects: true,
-  });
-  const HP_MODAL_TEXT: ManageHpModalText = t("hpModal", {
-    returnObjects: true,
-  });
+  }) as ManageXpModalText;
 
-  const DELETE_MODAL_TEXT: ConfirmDeleteModalText = t("removeClassModal", {
+  const HP_MODAL_TEXT = t("hpModal", {
     returnObjects: true,
-  });
+  }) as ManageHpModalText;
 
-  const CLASSNAMES: CharacterClassText = t("classNames", {
+  const DELETE_MODAL_TEXT = t("removeClassModal", {
     returnObjects: true,
-  });
+  }) as ConfirmDeleteModalText;
 
-  const tabsText: BuilderClassNameText["tabs"] = t("tabs", {
+  const CLASSNAMES = t("classNames", {
     returnObjects: true,
-  });
+  }) as CharacterClassText;
+
+  const tabsText = t("tabs", {
+    returnObjects: true,
+  }) as BuilderClassNameText["tabs"];
 
   const [showManageXpModal, setShowManageXpModal] = useState(false);
   const [showManageHpModal, setShowManageHpModal] = useState(false);

@@ -23,12 +23,13 @@ export function CharacterTableRow({
   handleEditCharacterClick,
 }: Props) {
   const { t } = useTranslation(["characters"]);
-  const classNames: CharacterClassText = t(`classNames`, {
+  const classNames = t(`classNames`, {
     returnObjects: true,
-  });
-  const species: SpeciesNameText = t(`species`, {
+  }) as CharacterClassText;
+
+  const species = t(`species`, {
     returnObjects: true,
-  });
+  }) as SpeciesNameText;
 
   const menuButtonRef = createRef<HTMLDivElement>();
   const [menuPlacement, setMenuPlacement] = useState<"top-end" | "bottom-end">(

@@ -25,9 +25,9 @@ function SpeciesFeatureSelection() {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation("characterBuilder");
 
-  const TEXT: BuilderSpeciesText = t("species", {
+  const TEXT = t("species", {
     returnObjects: true,
-  });
+  }) as BuilderSpeciesText;
 
   const characterSpecie = character?.species;
 

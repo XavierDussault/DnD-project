@@ -13,9 +13,9 @@ function Main() {
     return <Loading />;
   }
 
-  const ATTRIBUTE_TEXT: CharacterAttributesText = t("attributes", {
+  const ATTRIBUTE_TEXT = t("attributes", {
     returnObjects: true,
-  });
+  }) as CharacterAttributesText;
 
   return (
     <div className="grid grid-cols-12 gap-x-6 gap-y-10">

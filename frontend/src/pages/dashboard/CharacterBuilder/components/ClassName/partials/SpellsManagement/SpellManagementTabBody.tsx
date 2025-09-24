@@ -16,9 +16,9 @@ export default function SpellManagementTabBody() {
     keyPrefix: "className",
   });
 
-  const TEXT: SpellManagementText = t("spellManagement", {
+  const TEXT = t("spellManagement", {
     returnObjects: true,
-  });
+  }) as SpellManagementText;
 
   const { character, classLevel, subClass, isPreparedCaster, isSpellbookUser } =
     useCharacterSpellContext();

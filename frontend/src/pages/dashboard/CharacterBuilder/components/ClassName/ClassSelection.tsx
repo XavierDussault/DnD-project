@@ -21,7 +21,7 @@ function ClassSelection({ characterId = "" }: Props) {
   const { t, i18n } = useTranslation("characterBuilder", {
     keyPrefix: "className",
   });
-  const MODAL_TEXT: ClassModalText = t("classModal", { returnObjects: true });
+  const MODAL_TEXT = t("classModal", { returnObjects: true }) as ClassModalText;
 
   const { addClass, isPending } = useCharacterClass(characterId);
 

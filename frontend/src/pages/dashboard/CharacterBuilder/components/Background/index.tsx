@@ -58,9 +58,9 @@ function Main() {
     throw error;
   }
 
-  const BACKGROUND_TEXT: BuilderBackgroundText = t("background", {
+  const BACKGROUND_TEXT = t("background", {
     returnObjects: true,
-  });
+  }) as BuilderBackgroundText;
 
   const referenceFeatureBackground =
     character && findReferenceBackground(character.background.feature);

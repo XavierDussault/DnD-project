@@ -57,7 +57,7 @@ function CustomSelect({
         }),
   };
 
-  const sectionsText: SectionText = t("sections", { returnObjects: true });
+  const sectionsText = t("sections", { returnObjects: true }) as SectionText;
 
   const toggleDropdown = () => {
     setIsOpen(!isOpen);

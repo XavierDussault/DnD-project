@@ -31,13 +31,13 @@ function Main() {
     throw error;
   }
 
-  const ABILITY_PAGE_TEXT: BuilderAbilityScoresText = t("abilityScores", {
+  const ABILITY_PAGE_TEXT = t("abilityScores", {
     returnObjects: true,
-  });
+  }) as BuilderAbilityScoresText;
 
-  const SPECIES_TEXT: BuilderSpeciesText = t("species", {
+  const SPECIES_TEXT = t("species", {
     returnObjects: true,
-  });
+  }) as BuilderSpeciesText;
 
   const { parentSpecies, referenceSpecies } = findGlobalSpecies(
     character?.species,

@@ -19,12 +19,13 @@ function SpeciesSelection() {
   const { t, i18n } = useTranslation("characterBuilder", {
     keyPrefix: "species",
   });
-  const MODAL_TEXT: SpecieModalText = t("specieModal", {
+  const MODAL_TEXT = t("specieModal", {
     returnObjects: true,
-  });
-  const SPECIES_NAMES: SpeciesNameText = t("species", {
+  }) as SpecieModalText;
+
+  const SPECIES_NAMES = t("species", {
     returnObjects: true,
-  });
+  }) as SpeciesNameText;
 
   const { character, changeSpecies, isPending } = useCharacter(characterId);
   const navigate = useNavigate();

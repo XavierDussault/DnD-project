@@ -77,12 +77,9 @@ export function translateOptionText(
     }
   }
 
-  const text: Record<string, string> = i18next.t(
-    `characterBuilder:${section}.${type}`,
-    {
-      returnObjects: true,
-    },
-  );
+  const text = i18next.t(`characterBuilder:${section}.${type}`, {
+    returnObjects: true,
+  }) as Record<string, string>;
 
   return text[option] ?? option;
 }
