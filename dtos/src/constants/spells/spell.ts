@@ -5,7 +5,6 @@ import { TimeUnit } from "~dtos/enums/time-unit";
 import { AreaShape } from "./area-shape";
 import { Source } from "~dtos/enums/source";
 import { SchoolOfMagic } from "./school-of-magic";
-import { SubClassName } from "~dtos/enums/subclass-name";
 import DescriptionText, { ShortDescription } from "~dtos/utils/DescriptionText";
 import { CANTRIPS_2014 } from "./basic-rules-2014/cantrip";
 import { FIRST_LEVEL_SPELLS_2014 } from "./basic-rules-2014/first-level-spell";
@@ -41,7 +40,7 @@ export default interface Spell extends DescriptionText {
   save?: Ability;
   source: Source;
   edition?: 2014 | 2024;
-  available: (ClassName | SubClassName)[];
+  available: ClassName[];
   attackRoll?: boolean;
 }
 

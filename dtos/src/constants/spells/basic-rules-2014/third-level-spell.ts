@@ -1,7 +1,6 @@
 import { ClassName } from "~dtos/enums/class-name";
 import { Source } from "~dtos/enums/source";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
-import { SubClassName } from "~dtos/enums/subclass-name";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import {
   ABJURATION,
@@ -43,13 +42,7 @@ export const ANIMATE_DEAD: Spell = {
   school: NECROMANCY,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [
-    ClassName.CLERIC,
-    ClassName.WIZARD,
-    SubClassName.DEATH_DOMAIN,
-    SubClassName.OATHBREAKER,
-    SubClassName.CIRCLE_OF_SPORES,
-  ],
+  available: [ClassName.CLERIC, ClassName.WIZARD],
   descriptionEn: {
     paragraphs: [
       {
@@ -126,14 +119,7 @@ export const BEACON_OF_HOPE: Spell = {
   school: ABJURATION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [
-    ClassName.CLERIC,
-    SubClassName.LIFE_DOMAIN,
-    SubClassName.OATH_OF_DEVOTION,
-    SubClassName.PEACE_DOMAIN,
-    SubClassName.COMMUNITY_DOMAIN,
-    SubClassName.KEEPER_DOMAIN,
-  ],
+  available: [ClassName.CLERIC],
   descriptionEn: {
     paragraphs: [
       {
@@ -169,13 +155,7 @@ export const BESTOW_CURSE: Spell = {
   save: Ability.WISDOM,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [
-    ClassName.BARD,
-    ClassName.CLERIC,
-    ClassName.WIZARD,
-    SubClassName.OATHBREAKER,
-    SubClassName.OATH_OF_CONQUEST,
-  ],
+  available: [ClassName.BARD, ClassName.CLERIC, ClassName.WIZARD],
   descriptionEn: {
     paragraphs: [
       {
@@ -264,16 +244,7 @@ export const BLINK: Spell = {
   school: TRANSMUTATION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [
-    ClassName.SORCERER,
-    ClassName.WIZARD,
-    ClassName.ARTIFICER,
-    SubClassName.TRICKERY_DOMAIN,
-    SubClassName.THE_ARCHFEY,
-    SubClassName.THE_HEXBLADE,
-    SubClassName.CIRCLE_OF_SHADOWS,
-    SubClassName.SHADOW_DOMAIN,
-  ],
+  available: [ClassName.SORCERER, ClassName.WIZARD, ClassName.ARTIFICER],
   descriptionEn: {
     paragraphs: [
       {
@@ -312,12 +283,7 @@ export const CALL_LIGHTNING: Spell = {
   save: Ability.DEXTERITY,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [
-    ClassName.DRUID,
-    SubClassName.TEMPEST_DOMAIN,
-    SubClassName.CIRCLE_OF_THE_LAND_FOREST,
-    SubClassName.OATH_OF_THE_OPEN_SEA,
-  ],
+  available: [ClassName.DRUID],
   descriptionEn: {
     paragraphs: [
       {
@@ -371,7 +337,6 @@ export const CLAIRVOYANCE: Spell = {
     ClassName.CLERIC,
     ClassName.SORCERER,
     ClassName.WIZARD,
-    SubClassName.THE_GREAT_OLD_ONE,
   ],
   descriptionEn: {
     paragraphs: [
@@ -570,13 +535,7 @@ export const COUNTERSPELL: Spell = {
   school: ABJURATION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [
-    ClassName.SORCERER,
-    ClassName.WARLOCK,
-    ClassName.WIZARD,
-    SubClassName.OATH_OF_REDEMPTION,
-    SubClassName.OATH_OF_THE_WATCHERS,
-  ],
+  available: [ClassName.SORCERER, ClassName.WARLOCK, ClassName.WIZARD],
   descriptionEn: {
     paragraphs: [
       {
@@ -613,13 +572,7 @@ export const CREATE_FOOD_AND_WATER: Spell = {
   school: CONJURATION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [
-    ClassName.CLERIC,
-    ClassName.PALADIN,
-    ClassName.ARTIFICER,
-    SubClassName.CIRCLE_OF_THE_LAND_DESERT,
-    SubClassName.THE_GENIE,
-  ],
+  available: [ClassName.CLERIC, ClassName.PALADIN, ClassName.ARTIFICER],
   descriptionEn: {
     paragraphs: [
       {
@@ -696,9 +649,6 @@ export const DAYLIGHT: Spell = {
     ClassName.PALADIN,
     ClassName.RANGER,
     ClassName.SORCERER,
-    SubClassName.LIGHT_DOMAIN,
-    SubClassName.CIRCLE_OF_THE_LAND_GRASSLAND,
-    SubClassName.THE_CELESTIAL,
   ],
   descriptionEn: {
     paragraphs: [
@@ -743,10 +693,6 @@ export const DISPEL_MAGIC: Spell = {
     ClassName.PALADIN,
     ClassName.RANGER,
     ClassName.ARTIFICER,
-    SubClassName.OATH_OF_DEVOTION,
-    SubClassName.TRICKERY_DOMAIN,
-    SubClassName.ARCANA_DOMAIN,
-    SubClassName.INQUISITION_DOMAIN,
   ],
   descriptionEn: {
     paragraphs: [
@@ -844,10 +790,6 @@ export const FEAR: Spell = {
     ClassName.SORCERER,
     ClassName.WARLOCK,
     ClassName.WIZARD,
-    SubClassName.OATH_OF_CONQUEST,
-    SubClassName.OATH_OF_ZEAL,
-    SubClassName.CIRCLE_OF_SHADOWS,
-    SubClassName.SHADOW_DOMAIN,
   ],
   descriptionEn: {
     paragraphs: [
@@ -948,14 +890,7 @@ export const FIREBALL: Spell = {
   save: Ability.DEXTERITY,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [
-    ClassName.SORCERER,
-    ClassName.WIZARD,
-    SubClassName.THE_FIEND,
-    SubClassName.LIGHT_DOMAIN,
-    SubClassName.ARTILLERIST,
-    SubClassName.THE_GENIE,
-  ],
+  available: [ClassName.SORCERER, ClassName.WIZARD],
   descriptionEn: {
     paragraphs: [
       {
@@ -1052,14 +987,7 @@ export const GASEOUS_FORM: Spell = {
   school: TRANSMUTATION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [
-    ClassName.SORCERER,
-    ClassName.WARLOCK,
-    ClassName.WIZARD,
-    SubClassName.CIRCLE_OF_THE_LAND_UNDERDARK,
-    SubClassName.CIRCLE_OF_SPORES,
-    SubClassName.ALCHEMIST,
-  ],
+  available: [ClassName.SORCERER, ClassName.WARLOCK, ClassName.WIZARD],
   descriptionEn: {
     paragraphs: [
       {
@@ -1169,15 +1097,7 @@ export const HASTE: Spell = {
   school: TRANSMUTATION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [
-    ClassName.SORCERER,
-    ClassName.WIZARD,
-    ClassName.ARTIFICER,
-    SubClassName.OATH_OF_VENGEANCE,
-    SubClassName.CIRCLE_OF_THE_LAND_GRASSLAND,
-    SubClassName.OATH_OF_GLORY,
-    SubClassName.BLOOD_DOMAIN,
-  ],
+  available: [ClassName.SORCERER, ClassName.WIZARD, ClassName.ARTIFICER],
   descriptionEn: {
     paragraphs: [
       {
@@ -1271,9 +1191,6 @@ export const HYPNOTIC_PATTERN: Spell = {
     ClassName.SORCERER,
     ClassName.WARLOCK,
     ClassName.WIZARD,
-    SubClassName.OATH_OF_REDEMPTION,
-    SubClassName.ARMORER,
-    SubClassName.MOON_DOMAIN,
   ],
   descriptionEn: {
     paragraphs: [
@@ -1320,7 +1237,7 @@ export const LEOMUNDS_TINY_HUT: Spell = {
   school: EVOCATION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [ClassName.BARD, ClassName.WIZARD, SubClassName.TWILIGHT_DOMAIN],
+  available: [ClassName.BARD, ClassName.WIZARD],
   descriptionEn: {
     paragraphs: [
       {
@@ -1413,13 +1330,7 @@ export const LIGHTNING_BOLT: Spell = {
   save: Ability.DEXTERITY,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [
-    ClassName.SORCERER,
-    ClassName.WIZARD,
-    SubClassName.CIRCLE_OF_THE_LAND_MOUNTAIN,
-    SubClassName.ARMORER,
-    SubClassName.THE_FATHOMLESS,
-  ],
+  available: [ClassName.SORCERER, ClassName.WIZARD],
   descriptionEn: {
     paragraphs: [
       {
@@ -1473,7 +1384,6 @@ export const MAGIC_CIRCLE: Spell = {
     ClassName.PALADIN,
     ClassName.WARLOCK,
     ClassName.WIZARD,
-    SubClassName.ARCANA_DOMAIN,
   ],
   descriptionEn: {
     paragraphs: [
@@ -1539,7 +1449,6 @@ export const MAJOR_IMAGE: Spell = {
     ClassName.SORCERER,
     ClassName.WARLOCK,
     ClassName.WIZARD,
-    SubClassName.MOON_DOMAIN,
   ],
   descriptionEn: {
     paragraphs: [
@@ -1581,11 +1490,7 @@ export const MASS_HEALING_WORD: Spell = {
   school: EVOCATION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [
-    ClassName.CLERIC,
-    SubClassName.ORDER_DOMAIN,
-    SubClassName.ALCHEMIST,
-  ],
+  available: [ClassName.CLERIC],
   descriptionEn: {
     paragraphs: [
       {
@@ -1622,12 +1527,7 @@ export const MELD_INTO_STONE: Spell = {
   school: TRANSMUTATION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [
-    ClassName.CLERIC,
-    ClassName.DRUID,
-    SubClassName.CIRCLE_OF_THE_LAND_MOUNTAIN,
-    SubClassName.THE_GENIE,
-  ],
+  available: [ClassName.CLERIC, ClassName.DRUID],
   descriptionEn: {
     paragraphs: [
       {
@@ -1674,14 +1574,7 @@ export const NONDETECTION: Spell = {
   school: ABJURATION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [
-    ClassName.BARD,
-    ClassName.RANGER,
-    ClassName.WIZARD,
-    SubClassName.KNOWLEDGE_DOMAIN,
-    SubClassName.NIGHT_DOMAIN,
-    SubClassName.OATH_OF_DEVOTION,
-  ],
+  available: [ClassName.BARD, ClassName.RANGER, ClassName.WIZARD],
   descriptionEn: {
     paragraphs: [
       {
@@ -1716,7 +1609,7 @@ export const PHANTOM_STEED: Spell = {
   school: ILLUSION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [ClassName.WIZARD, SubClassName.THE_UNDEAD],
+  available: [ClassName.WIZARD],
   descriptionEn: {
     paragraphs: [
       {
@@ -1753,15 +1646,7 @@ export const PLANT_GROWTH: Spell = {
   school: TRANSMUTATION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [
-    ClassName.BARD,
-    ClassName.DRUID,
-    ClassName.RANGER,
-    SubClassName.OATH_OF_THE_ANCIENTS,
-    SubClassName.THE_ARCHFEY,
-    SubClassName.CIRCLE_OF_THE_LAND_FOREST,
-    SubClassName.CIRCLE_OF_WILDFIRE,
-  ],
+  available: [ClassName.BARD, ClassName.DRUID, ClassName.RANGER],
   descriptionEn: {
     paragraphs: [
       {
@@ -1809,11 +1694,6 @@ export const PROTECTION_FROM_ENERGY: Spell = {
     ClassName.SORCERER,
     ClassName.WIZARD,
     ClassName.ARTIFICER,
-    SubClassName.OATH_OF_THE_ANCIENTS,
-    SubClassName.OATH_OF_VENGEANCE,
-    SubClassName.CIRCLE_OF_THE_LAND_DESERT,
-    SubClassName.FORGE_DOMAIN,
-    SubClassName.OATH_OF_GLORY,
   ],
   descriptionEn: {
     paragraphs: [
@@ -1855,7 +1735,6 @@ export const REMOVE_CURSE: Spell = {
     ClassName.WARLOCK,
     ClassName.WIZARD,
     ClassName.ARTIFICER,
-    SubClassName.INQUISITION_DOMAIN,
   ],
   descriptionEn: {
     paragraphs: [
@@ -1899,15 +1778,7 @@ export const REVIVIFY: Spell = {
   school: NECROMANCY,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [
-    ClassName.CLERIC,
-    ClassName.PALADIN,
-    ClassName.ARTIFICER,
-    SubClassName.LIFE_DOMAIN,
-    SubClassName.THE_CELESTIAL,
-    SubClassName.GRAVE_DOMAIN,
-    SubClassName.CIRCLE_OF_WILDFIRE,
-  ],
+  available: [ClassName.CLERIC, ClassName.PALADIN, ClassName.ARTIFICER],
   descriptionEn: {
     paragraphs: [
       {
@@ -1950,13 +1821,7 @@ export const SENDING: Spell = {
   school: EVOCATION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [
-    ClassName.BARD,
-    ClassName.CLERIC,
-    ClassName.WIZARD,
-    SubClassName.THE_GREAT_OLD_ONE,
-    SubClassName.PEACE_DOMAIN,
-  ],
+  available: [ClassName.BARD, ClassName.CLERIC, ClassName.WIZARD],
   descriptionEn: {
     paragraphs: [
       {
@@ -2003,15 +1868,7 @@ export const SLEET_STORM: Spell = {
   save: Ability.DEXTERITY,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [
-    ClassName.DRUID,
-    ClassName.SORCERER,
-    ClassName.WIZARD,
-    SubClassName.TEMPEST_DOMAIN,
-    SubClassName.CIRCLE_OF_THE_LAND_ARTIC,
-    SubClassName.THE_GENIE,
-    SubClassName.THE_FATHOMLESS,
-  ],
+  available: [ClassName.DRUID, ClassName.SORCERER, ClassName.WIZARD],
   descriptionEn: {
     paragraphs: [
       {
@@ -2060,13 +1917,7 @@ export const SLOW: Spell = {
   save: Ability.WISDOM,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [
-    ClassName.SORCERER,
-    ClassName.WIZARD,
-    SubClassName.CIRCLE_OF_THE_LAND_ARTIC,
-    SubClassName.ORDER_DOMAIN,
-    SubClassName.BLOOD_DOMAIN,
-  ],
+  available: [ClassName.SORCERER, ClassName.WIZARD],
   descriptionEn: {
     paragraphs: [
       {
@@ -2115,13 +1966,7 @@ export const SPEAK_WITH_DEAD: Spell = {
   school: NECROMANCY,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [
-    ClassName.BARD,
-    ClassName.CLERIC,
-    SubClassName.KNOWLEDGE_DOMAIN,
-    SubClassName.THE_UNDYING,
-    SubClassName.THE_UNDEAD,
-  ],
+  available: [ClassName.BARD, ClassName.CLERIC],
   descriptionEn: {
     paragraphs: [
       {
@@ -2214,13 +2059,7 @@ export const SPIRIT_GUARDIANS: Spell = {
   save: Ability.WISDOM,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [
-    ClassName.CLERIC,
-    SubClassName.WAR_DOMAIN,
-    SubClassName.OATH_OF_THE_CROWN,
-    SubClassName.COMMUNITY_DOMAIN,
-    SubClassName.KEEPER_DOMAIN,
-  ],
+  available: [ClassName.CLERIC],
   descriptionEn: {
     paragraphs: [
       {
@@ -2272,15 +2111,7 @@ export const STINKING_CLOUD: Spell = {
   save: Ability.CONSTITUTION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [
-    ClassName.BARD,
-    ClassName.SORCERER,
-    ClassName.WIZARD,
-    SubClassName.THE_FIEND,
-    SubClassName.CIRCLE_OF_THE_LAND_SWAMP,
-    SubClassName.CIRCLE_OF_THE_LAND_UNDERDARK,
-    SubClassName.MOTHER_OF_SORROWS,
-  ],
+  available: [ClassName.BARD, ClassName.SORCERER, ClassName.WIZARD],
   descriptionEn: {
     paragraphs: [
       {
@@ -2329,7 +2160,6 @@ export const TONGUES: Spell = {
     ClassName.SORCERER,
     ClassName.WARLOCK,
     ClassName.WIZARD,
-    SubClassName.OATH_OF_ZEAL,
   ],
   descriptionEn: {
     paragraphs: [
@@ -2366,12 +2196,7 @@ export const VAMPIRIC_TOUCH: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   attackRoll: true,
-  available: [
-    ClassName.WARLOCK,
-    ClassName.WIZARD,
-    SubClassName.DEATH_DOMAIN,
-    SubClassName.GRAVE_DOMAIN,
-  ],
+  available: [ClassName.WARLOCK, ClassName.WIZARD],
   descriptionEn: {
     paragraphs: [
       {
@@ -2422,7 +2247,6 @@ export const WATER_BREATING: Spell = {
     ClassName.SORCERER,
     ClassName.WIZARD,
     ClassName.ARTIFICER,
-    SubClassName.CIRCLE_OF_THE_LAND_COAST,
   ],
   descriptionEn: {
     paragraphs: [
@@ -2472,8 +2296,6 @@ export const WATER_WALK: Spell = {
     ClassName.RANGER,
     ClassName.SORCERER,
     ClassName.ARTIFICER,
-    SubClassName.CIRCLE_OF_THE_LAND_COAST,
-    SubClassName.CIRCLE_OF_THE_LAND_SWAMP,
   ],
   descriptionEn: {
     paragraphs: [
@@ -2520,13 +2342,7 @@ export const WIND_WALL: Spell = {
   save: Ability.STRENGTH,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [
-    ClassName.DRUID,
-    ClassName.RANGER,
-    SubClassName.NATURE_DOMAIN,
-    SubClassName.ARTILLERIST,
-    SubClassName.THE_GENIE,
-  ],
+  available: [ClassName.DRUID, ClassName.RANGER],
   descriptionEn: {
     paragraphs: [
       {
