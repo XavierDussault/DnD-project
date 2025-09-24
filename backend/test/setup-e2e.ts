@@ -7,7 +7,6 @@ import {
   overrideAuth,
   overrideDb,
   overrideConfigs,
-  overrideRepoModules,
 } from './module-fixtures';
 import { AuthUser } from 'src/auth/domain/auth-user';
 import { MockUserMiddleware } from './mock-user-middleware';
@@ -53,7 +52,6 @@ export async function setupE2ETest({
     const dbMocker = overrideDb(builder);
     const authMocker = overrideAuth(builder);
     const configMocker = overrideConfigs(builder);
-    overrideRepoModules(builder);
 
     builder.useMocker(composeMockers(dbMocker, authMocker, configMocker));
   }
@@ -77,5 +75,8 @@ export async function setupE2ETest({
 
   await app.init();
 
-  return { app, get: moduleRef.get.bind(moduleRef) };
+  return {
+    app,
+    get: (token) => moduleRef.get(token, { strict: false }),
+  };
 }

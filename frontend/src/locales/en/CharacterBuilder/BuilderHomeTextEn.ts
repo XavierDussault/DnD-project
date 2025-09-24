@@ -1,8 +1,8 @@
-import BuilderHomeText from "@/locales/interfaces/CharacterBuilder/BuilderHomeText";
+import BuilderSettingsText from "@/locales/interfaces/CharacterBuilder/BuilderHomeText";
 import { AdvancementType } from "~dtos/enums/advancement-type";
 import { HitPointsManagement } from "~dtos/enums/hit-points-management";
 
-export const BuilderHomeTextEn: BuilderHomeText = {
+export const BuilderSettingsTextEn: BuilderSettingsText = {
   title: "Character Preferences",
   advancement: {
     label: "Advancement Type",

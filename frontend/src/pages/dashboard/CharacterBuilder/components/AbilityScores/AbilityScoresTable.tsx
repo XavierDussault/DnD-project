@@ -1,4 +1,4 @@
-import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/BuilderAbilityScoresText";
+import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/AbiltyScores/BuilderAbilityScoresText";
 import Table from "@/components/Base/Table";
 
 interface Props {

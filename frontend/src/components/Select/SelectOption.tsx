@@ -8,7 +8,7 @@ interface Props {
 
 function SelectOption({ isSelected, handleClick, text }: Props) {
   return (
-    <option
+    <div
       aria-selected={isSelected}
       tabIndex={0}
       className={`cursor-pointer px-3 py-1 hover:bg-[#f1f5f9] ${
@@ -16,9 +16,10 @@ function SelectOption({ isSelected, handleClick, text }: Props) {
       }`}
       onClick={handleClick}
       onKeyDown={(e) => handleKeyboardEvent(e, () => handleClick)}
+      role="option"
     >
       {text}
-    </option>
+    </div>
   );
 }
 

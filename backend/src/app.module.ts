@@ -6,7 +6,7 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { HealthModule } from './health/health.module';
 import { LoggingModule } from './logging.module';
-import { PrismaModule } from './prisma/prisma.module';
+import { DatabaseModule } from './database.module';
 import { baseConfig } from './config/base.config';
 import { configurationValidationSchema } from './config/validation';
 import { AppExceptionFilter } from './errors/api/app.exception-filter';
@@ -19,6 +19,7 @@ import { CharacterModule } from './character/character.module';
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
+      envFilePath: ['.env'],
       load: [baseConfig, cloudConfig],
       validationSchema: configurationValidationSchema,
       validationOptions: {
@@ -28,7 +29,7 @@ import { CharacterModule } from './character/character.module';
     ClsModule.forRoot({ global: true }),
     AuthModule,
     LoggingModule,
-    PrismaModule,
+    DatabaseModule.forRoot(),
     HealthModule,
     AccountModule,
     CharacterModule,

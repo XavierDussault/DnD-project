@@ -42,8 +42,8 @@ describe('CharacterSpellService', () => {
   describe('removeSpell', () => {
     it('should remove spell from spellList', () => {
       const spellName = SpellName.ACID_SPLASH;
-      const originalSpells = [spellName, SpellName.AID].map((spellName) =>
-        findReferenceSpell(spellName),
+      const originalSpells = [spellName, SpellName.AID].map((name) =>
+        findReferenceSpell(name),
       );
       const filteredSpells = [originalSpells[1]];
 

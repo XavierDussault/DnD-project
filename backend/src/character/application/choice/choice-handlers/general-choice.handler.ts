@@ -8,11 +8,13 @@ import { FEATS } from '~dtos/constants/feats';
 import { ChoiceValidationService } from '../choice-validation.service';
 
 @Injectable()
-export class GeneralChoiceHandler implements ChoiceHandler {
+export class GeneralChoiceHandler extends ChoiceHandler {
   constructor(
     @Inject(ChoiceValidationService)
     private readonly choiceValidationService: ChoiceValidationService,
-  ) {}
+  ) {
+    super();
+  }
 
   supports(request: UpdateChoiceRequest): boolean {
     return (
@@ -73,8 +75,7 @@ export class GeneralChoiceHandler implements ChoiceHandler {
   }
 
   private isFeatChoice(choiceId: string) {
-    const parts = choiceId.split('.');
-    const lastTwo = parts.slice(-2).map(Number);
+    const lastTwo = this.extractChoiceIndex(choiceId);
 
     return (
       choiceId.includes('feats.') ||

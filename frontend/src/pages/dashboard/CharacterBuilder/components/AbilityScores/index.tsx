@@ -9,7 +9,7 @@ import {
 } from "~dtos/utils/speciesUtils";
 import SpeciesFeaturesList from "../Species/SpeciesFeaturesList";
 import BuilderSpeciesText from "@/locales/interfaces/CharacterBuilder/Species/BuilderSpeciesText";
-import { CharacterSpecieProvider } from "../Species/partials/context/CharacterSpecieContext";
+import { CharacterSpeciesProvider } from "../Species/partials/context/CharacterSpeciesContext";
 import { AbilityGenerationMethod } from "~dtos/enums/ability-generation-method";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
 import StandardArrayAbilitySelection from "./StandardArrayAbilitySelection";
@@ -31,13 +31,13 @@ function Main() {
     throw error;
   }
 
-  const ABILITY_PAGE_TEXT: BuilderAbilityScoresText = t("abilityScores", {
+  const ABILITY_PAGE_TEXT = t("abilityScores", {
     returnObjects: true,
-  });
+  }) as BuilderAbilityScoresText;
 
-  const SPECIES_TEXT: BuilderSpeciesText = t("species", {
+  const SPECIES_TEXT = t("species", {
     returnObjects: true,
-  });
+  }) as BuilderSpeciesText;
 
   const { parentSpecies, referenceSpecies } = findGlobalSpecies(
     character?.species,
@@ -110,7 +110,7 @@ function Main() {
             {displayAbilityScoreSelection(character)}
           </div>
 
-          <CharacterSpecieProvider character={character}>
+          <CharacterSpeciesProvider character={character}>
             <SpeciesFeaturesList
               characterSpecies={character.species?.name}
               lang={lang}
@@ -121,7 +121,7 @@ function Main() {
               speciesFeatures={abilityFeatures}
               displaySpeciesName
             />
-          </CharacterSpecieProvider>
+          </CharacterSpeciesProvider>
 
           <ScoreCalculation character={character} text={ABILITY_PAGE_TEXT} />
         </div>

@@ -58,7 +58,7 @@ describe('SpellChoiceHandler', () => {
 
     it('should return false for BONUS_CANTRIP', () => {
       const request: UpdateChoiceRequest = {
-        id: `spell.${SubClassFeatureName.BONUS_CANTRIP}`,
+        id: `spell.${SubClassFeatureName.BONUS_CANTRIP}.0.0`,
         value: 'Light',
         section: 'classSelection',
         type: 'spell',
@@ -69,19 +69,8 @@ describe('SpellChoiceHandler', () => {
 
     it('should return false for ADDITIONAL_MAGICAL_SECRETS', () => {
       const request: UpdateChoiceRequest = {
-        id: `spell.${SubClassFeatureName.ADDITIONAL_MAGICAL_SECRETS}`,
+        id: `spell.${SubClassFeatureName.ADDITIONAL_MAGICAL_SECRETS}.0.0`,
         value: 'Silence',
-        section: 'classSelection',
-        type: 'spell',
-      };
-
-      expect(handler.supports(request)).toBe(false);
-    });
-
-    it('should return false for sub-choice with non-zero indices', () => {
-      const request: UpdateChoiceRequest = {
-        id: 'spell.some-source.1.0',
-        value: 'Shield',
         section: 'classSelection',
         type: 'spell',
       };

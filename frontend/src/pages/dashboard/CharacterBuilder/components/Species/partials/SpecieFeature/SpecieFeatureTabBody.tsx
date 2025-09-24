@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { useCharacterSpecieContext } from "../hooks/useCharacterSpecieContext";
+import { useCharacterSpeciesContext } from "../hooks/useCharacterSpeciesContext";
 import { mergeSpeciesFeatures } from "~dtos/utils/speciesUtils";
 import SpeciesFeaturesList from "../../SpeciesFeaturesList";
 import SpecieModalText from "@/locales/interfaces/CharacterBuilder/Species/SpecieModalText";
@@ -10,16 +10,16 @@ function SpecieFeatureTabBody() {
     keyPrefix: "species",
   });
 
-  const SPECIE_MODAL_TEXT: SpecieModalText = t("specieModal", {
+  const SPECIE_MODAL_TEXT = t("specieModal", {
     returnObjects: true,
-  });
+  }) as SpecieModalText;
 
-  const SPECIE_NAME_TEXT: SpeciesNameText = t("species", {
+  const SPECIE_NAME_TEXT = t("species", {
     returnObjects: true,
-  });
+  }) as SpeciesNameText;
 
   const { character, referenceSpecies, parentSpecies } =
-    useCharacterSpecieContext();
+    useCharacterSpeciesContext();
 
   const speciesFeature = referenceSpecies
     ? mergeSpeciesFeatures(parentSpecies, referenceSpecies?.name)

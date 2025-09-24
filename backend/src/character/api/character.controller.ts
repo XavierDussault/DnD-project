@@ -35,23 +35,23 @@ export class CharacterController {
 
   @Post()
   async createCharacter(@User() user: AuthUser) {
-    return await this.characterService.createCharacter(user.uid);
+    return this.characterService.createCharacter(user.uid);
   }
 
   @Delete(':characterId')
   @HttpCode(HttpStatus.NO_CONTENT)
   async deleteCharacter(@Param('characterId') characterId: string) {
-    return await this.characterService.deleteCharacter(characterId);
+    return this.characterService.deleteCharacter(characterId);
   }
 
   @Get()
   async findMyCharacters(@User() user: AuthUser) {
-    return await this.characterService.findMyCharacters(user.uid);
+    return this.characterService.findMyCharacters(user.uid);
   }
 
   @Get(':characterId')
   async findCharacterById(@Param('characterId') characterId: string) {
-    return await this.characterService.findCharacterById(characterId);
+    return this.characterService.findCharacterById(characterId);
   }
 
   @Patch(':characterId/name')
@@ -60,7 +60,7 @@ export class CharacterController {
     @Param('characterId') characterId: string,
     @Body() { name }: UpdateNameRequest,
   ) {
-    return await this.characterService.updateCharacterName(
+    return this.characterService.updateCharacterName(
       user.uid,
       characterId,
       name,
@@ -72,7 +72,7 @@ export class CharacterController {
     @Param('characterId') characterId: string,
     @Body() request: UpdatePreferencesRequest,
   ) {
-    return await this.characterService.updateCharacterPreferences(
+    return this.characterService.updateCharacterPreferences(
       characterId,
       request,
     );
@@ -83,7 +83,7 @@ export class CharacterController {
     @Param('characterId') characterId: string,
     @Body() { className, edition }: ChangeClassRequest,
   ) {
-    return await this.characterService.addCharacterClass(
+    return this.characterService.addCharacterClass(
       characterId,
       className,
       edition,
@@ -95,7 +95,7 @@ export class CharacterController {
     @Param('characterId') characterId: string,
     @Body() { xp }: UpdateXpRequest,
   ) {
-    return await this.characterService.updateCharacterXp(characterId, xp);
+    return this.characterService.updateCharacterXp(characterId, xp);
   }
 
   @Patch(':characterId/hp')
@@ -103,7 +103,7 @@ export class CharacterController {
     @Param('characterId') characterId: string,
     @Body() request: UpdateHpRequest,
   ) {
-    return await this.characterService.updateCharacterHp(characterId, request);
+    return this.characterService.updateCharacterHp(characterId, request);
   }
 
   @Patch(':characterId/class-level')
@@ -111,7 +111,7 @@ export class CharacterController {
     @Param('characterId') characterId: string,
     @Body() { className, level }: UpdateClassLevelRequest,
   ) {
-    return await this.characterService.updateCharacterClassLevel(
+    return this.characterService.updateCharacterClassLevel(
       characterId,
       className,
       level,
@@ -123,10 +123,7 @@ export class CharacterController {
     @Param('characterId') characterId: string,
     @Body() { className }: ChangeClassRequest,
   ) {
-    return await this.characterService.removeCharacterClass(
-      characterId,
-      className,
-    );
+    return this.characterService.removeCharacterClass(characterId, className);
   }
 
   @Patch(':characterId/choice')
@@ -134,10 +131,7 @@ export class CharacterController {
     @Param('characterId') characterId: string,
     @Body() request: UpdateChoiceRequest,
   ) {
-    return await this.characterService.updateCharacterChoice(
-      characterId,
-      request,
-    );
+    return this.characterService.updateCharacterChoice(characterId, request);
   }
 
   @Patch(':characterId/spells/:action')
@@ -154,17 +148,14 @@ export class CharacterController {
     @Param('characterId') characterId: string,
     @Body() request: UpdateCharacteristicsRequest,
   ) {
-    return await this.characterService.updateCharacteristics(
-      characterId,
-      request,
-    );
+    return this.characterService.updateCharacteristics(characterId, request);
   }
   @Patch(':characterId/notes')
   async updateNotes(
     @Param('characterId') characterId: string,
     @Body() request: UpdateNotesRequest,
   ) {
-    return await this.characterService.updateNotes(characterId, request);
+    return this.characterService.updateNotes(characterId, request);
   }
 
   @Patch(':characterId/species')
@@ -172,7 +163,7 @@ export class CharacterController {
     @Param('characterId') characterId: string,
     @Body() { speciesName, edition }: ChangeSpeciesRequest,
   ) {
-    return await this.characterService.changeSpecies(
+    return this.characterService.changeSpecies(
       characterId,
       speciesName,
       edition,
@@ -193,6 +184,6 @@ export class CharacterController {
     @Param('characterId') characterId: string,
     @Body() request: UpdateAbilityScoresRequest,
   ) {
-    return await this.characterService.applyAbilityScore(characterId, request);
+    return this.characterService.applyAbilityScore(characterId, request);
   }
 }

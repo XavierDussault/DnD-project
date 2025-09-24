@@ -43,10 +43,10 @@ export default function AbilityScoreSelector({
               character={character}
               onSelectionChange={onChange}
               optionGroup={{
-                isInfinite: isInfinite,
+                isInfinite,
+                options,
                 section: "abilityScores",
                 type: "baseScore",
-                options: options,
                 upgrades: { times: 1 },
               }}
               compactDisplay

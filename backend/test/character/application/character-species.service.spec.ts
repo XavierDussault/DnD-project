@@ -7,12 +7,9 @@ import { Test } from '@nestjs/testing';
 import { Condition } from '~dtos/enums/conditions';
 import { DamageType } from '~dtos/enums/damage-type';
 import { Ability } from '~dtos/enums/ability';
-import {
-  createSpeciesCoreFixture,
-  createSpeciesFixture,
-} from '../domain/species-fixture';
+import { createSpeciesCoreFixture } from '../domain/species-fixture';
 import { Size } from '~dtos/enums/size';
-import { Specie, SpecieCore } from '~dtos/constants/species/species';
+import { SpecieCore } from '~dtos/constants/species/species';
 
 describe('CharacterSpeciesService', () => {
   let speciesService: CharacterSpeciesService;
@@ -23,7 +20,6 @@ describe('CharacterSpeciesService', () => {
   };
 
   let referenceSpecies: SpecieCore;
-  let parentSpecies: Specie;
 
   beforeEach(async () => {
     const moduleSetup = Test.createTestingModule({
@@ -45,7 +41,6 @@ describe('CharacterSpeciesService', () => {
     );
 
     referenceSpecies = createSpeciesCoreFixture();
-    parentSpecies = createSpeciesFixture();
   });
 
   describe('changeSpecies', () => {

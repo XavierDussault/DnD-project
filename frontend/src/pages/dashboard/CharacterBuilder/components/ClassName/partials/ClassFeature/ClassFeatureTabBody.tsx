@@ -18,23 +18,17 @@ function ClassFeatureTabBody() {
     keyPrefix: "className",
   });
 
-  const CLASSNAMES: CharacterClassText = t("classNames", {
+  const CLASSNAMES = t("classNames", {
     returnObjects: true,
-  });
+  }) as CharacterClassText;
 
-  const CLASS_MODAL_FEATURES_TEXT: ClassModalText["features"] = t(
-    "classModal.features",
-    {
-      returnObjects: true,
-    },
-  );
+  const CLASS_MODAL_FEATURES_TEXT = t("classModal.features", {
+    returnObjects: true,
+  }) as ClassModalText["features"];
 
-  const PROFICIENCY_TEXT: BuilderClassNameText["proficiencies"] = t(
-    "proficiencies",
-    {
-      returnObjects: true,
-    },
-  );
+  const PROFICIENCY_TEXT = t("proficiencies", {
+    returnObjects: true,
+  }) as BuilderClassNameText["proficiencies"];
 
   const [lockedFeaturesOpen, setLockedFeaturesOpen] = useState(false);
 

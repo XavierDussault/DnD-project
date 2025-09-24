@@ -11,16 +11,14 @@ function HelpPage() {
   const { t } = useTranslation("characterBuilder", {
     keyPrefix: page?.replace("-help", ""),
   });
-  const HELP_TEXT: ExplanationSectionText[] = t("explanations", {
+  const HELP_TEXT = t("explanations", {
     returnObjects: true,
-  });
+  }) as ExplanationSectionText[];
 
-  const ABITILTY_TABLE_TEXT: BuilderAbilityScoresText["pointsTable"] = t(
-    "pointsTable",
-    {
-      returnObjects: true,
-    },
-  );
+  const ABITILTY_TABLE_TEXT = t("pointsTable", {
+    returnObjects: true,
+  }) as BuilderAbilityScoresText["pointsTable"];
+
   return (
     <>
       {HELP_TEXT.map((section) => (

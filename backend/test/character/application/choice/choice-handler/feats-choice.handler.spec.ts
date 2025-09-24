@@ -6,9 +6,11 @@ import { FeatName } from '~dtos/enums/feat-name';
 import { Ability } from '~dtos/enums/ability';
 import { FeatChoiceHandler } from 'src/character/application/choice/choice-handlers/feats-choice.handler';
 import { THIEVES_TOOLS } from '~dtos/enums/tools/tool';
-import { FEATS } from '~dtos/constants/feats';
 import { AbilityScores } from 'src/character/domain/character';
 import { ArmorType } from '~dtos/enums/armor-type';
+import { getReferenceFeat } from '~dtos/utils/speciesUtils';
+import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
+import { ClassFeatureName } from '~dtos/enums/class-feature-name';
 
 describe('FeatChoiceHandler', () => {
   let handler: FeatChoiceHandler;
@@ -41,43 +43,70 @@ describe('FeatChoiceHandler', () => {
   });
 
   describe('supports', () => {
-    it('returns true for feat choices', () => {
+    it('returns true for main feat choices (id contains "feats.")', () => {
       const request: UpdateChoiceRequest = {
-        id: 'Spell Sniper (Bard).0.0',
-        value: FeatName.SPELL_SNIPER_BARD,
-        type: FeatName.SPELL_SNIPER_BARD,
+        id: 'character.feats.0',
+        value: 'SomeFeat',
+        type: 'feat',
         section: 'classSelection',
       };
+
       expect(handler.supports(request)).toBe(true);
     });
 
-    it('returns false for non-feat choices', () => {
+    it('returns false for non-feat and non-subchoice ids', () => {
       const request: UpdateChoiceRequest = {
         id: 'class.0',
         value: 'Wizard',
         type: 'class',
         section: 'classSelection',
       };
+
       expect(handler.supports(request)).toBe(false);
     });
-    it('returns true when last two numbers in id have a value > 0', () => {
+
+    it('returns true for ASI subchoices when last two numbers have one > 1', () => {
       const request: UpdateChoiceRequest = {
-        id: 'SomeChoice.1.2', // lastTwo = [1,2]
+        id: `${ClassFeatureName.ABILITY_SCORE_IMPROVEMENT}.0.2`,
         value: 'Anything',
         type: 'other',
         section: 'classSelection',
       };
+
       expect(handler.supports(request)).toBe(true);
     });
 
-    it('returns true for feat subchoice type even without feats. in id', () => {
+    it('returns false for ASI subchoices when last two numbers are <= 1', () => {
       const request: UpdateChoiceRequest = {
-        id: 'Resilient.test.0.0',
-        value: Ability.CONSTITUTION,
-        type: FeatName.RESILIENT,
+        id: `${ClassFeatureName.ABILITY_SCORE_IMPROVEMENT}.0.1`,
+        value: 'Anything',
+        type: 'other',
         section: 'classSelection',
       };
+
+      expect(handler.supports(request)).toBe(false);
+    });
+
+    it('returns true for Species feat subchoices when last two numbers have one > 0', () => {
+      const request: UpdateChoiceRequest = {
+        id: `${SpeciesFeatureName.FEAT}.0.1`,
+        value: 'Anything',
+        type: 'other',
+        section: 'speciesSelection',
+      };
+
       expect(handler.supports(request)).toBe(true);
+    });
+
+    it('returns false for Species feat subchoices when last two numbers are 0', () => {
+      const request: UpdateChoiceRequest = {
+        id: `${SpeciesFeatureName.FEAT}.0.0`,
+        value: 'Anything',
+        type: 'other',
+        section: 'speciesSelection',
+      };
+
+      expect(handler.supports(request)).toBe(false);
     });
   });
 
@@ -180,6 +209,7 @@ describe('FeatChoiceHandler', () => {
         'Stealth',
       );
     });
+
     it('removes subchoices matching the previous feat value', () => {
       const character = createCharacterFixture({
         choices: {
@@ -228,11 +258,16 @@ describe('FeatChoiceHandler', () => {
         'Resilient.test.Feat.abilityScores.0',
       );
     });
+
     it('removes subchoices for old RESILIENT when new choice is not feats', () => {
       const character = createCharacterFixture({
         choices: {
           classSelection: [
-            { id: 'Resilient.test.0.0', value: Ability.CONSTITUTION, level: 0 },
+            {
+              id: `Resilient.${ClassFeatureName.ABILITY_SCORE_IMPROVEMENT}.2.0`,
+              value: Ability.CONSTITUTION,
+              level: 0,
+            },
             { id: 'SomeOtherChoice.1.0', value: 'foo', level: 0 },
           ],
           background: [],
@@ -242,12 +277,12 @@ describe('FeatChoiceHandler', () => {
       });
 
       const existingChoice = {
-        id: 'Resilient.test.0.0',
+        id: `Resilient.${ClassFeatureName.ABILITY_SCORE_IMPROVEMENT}.2.0`,
         value: Ability.CONSTITUTION,
         level: 0,
       };
       const newChoice = {
-        id: 'Resilient.test.0.0',
+        id: `Resilient.${ClassFeatureName.ABILITY_SCORE_IMPROVEMENT}.2.0`,
         value: Ability.DEXTERITY,
         level: 0,
       };
@@ -288,9 +323,7 @@ describe('FeatChoiceHandler', () => {
         abilityScores: { ...defaultAbilityScores },
       });
 
-      const oldFeat = FEATS.find(
-        (feat) => feat.name === FeatName.LIGHTLY_ARMORED,
-      );
+      const oldFeat = getReferenceFeat(FeatName.LIGHTLY_ARMORED);
 
       handler.handle(
         character,

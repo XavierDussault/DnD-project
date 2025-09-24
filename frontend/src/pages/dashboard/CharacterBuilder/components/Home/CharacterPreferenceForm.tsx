@@ -1,5 +1,5 @@
 import CustomSelect from "@/components/Select/CustomSelect";
-import BuilderHomeText from "@/locales/interfaces/CharacterBuilder/BuilderHomeText";
+import BuilderSettingsText from "@/locales/interfaces/CharacterBuilder/BuilderHomeText";
 import { useTranslation } from "react-i18next";
 import {
   getAdvancementTypes,
@@ -20,7 +20,9 @@ function CharacterPreferenceForm() {
   const { updatePreferences, isPending } = useCharacter(characterId);
 
   const { t, i18n } = useTranslation("characterBuilder");
-  const PAGE_TEXT: BuilderHomeText = t("home", { returnObjects: true });
+  const PAGE_TEXT = t("settings", {
+    returnObjects: true,
+  }) as BuilderSettingsText;
   const { getValues, control } = useFormContext<CharacterUpdatable>();
 
   const characterPreferences = getValues().preferences;

@@ -9,7 +9,7 @@ export class GooglePeopleAssembler {
   toPerson(person: people_v1.Schema$Person) {
     const { displayName } = person.names.find((name) => name.metadata.primary);
 
-    const email = person.emailAddresses.find((email) => email.metadata.primary)
+    const email = person.emailAddresses.find((mail) => mail.metadata.primary)
       ?.value;
 
     return new Person(email, displayName);

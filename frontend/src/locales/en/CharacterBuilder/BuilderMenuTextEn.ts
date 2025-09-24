@@ -2,7 +2,7 @@ import BuilderMenuText from "@/locales/interfaces/CharacterBuilder/BuilderMenuTe
 
 export const BuilderMenuTextEn: BuilderMenuText = {
   title: "Character Builder",
-  home: "Home",
+  settings: "Settings",
   className: "Class",
   background: "Background",
   species: "Species",

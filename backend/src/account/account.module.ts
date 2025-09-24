@@ -1,15 +1,14 @@
 import { Module } from '@nestjs/common';
 import { ClsModule } from 'nestjs-cls';
 import { AuthUser } from 'src/auth/domain/auth-user';
-import { PrismaModule } from 'src/prisma/prisma.module';
+import { DatabaseModule } from 'src/database.module';
 import { AccountController } from './api/account.controller';
 import { AccountService } from './application/account.service';
 import { AccountAssembler } from './application/assemblers/account.assembler';
-import { FindAccountModule } from './find-account.module';
 
 @Module({
   controllers: [AccountController],
-  imports: [PrismaModule, ClsModule.forFeature(AuthUser), FindAccountModule],
+  imports: [DatabaseModule.forRoot(), ClsModule.forFeature(AuthUser)],
   providers: [AccountAssembler, AccountService],
   exports: [AccountService],
 })

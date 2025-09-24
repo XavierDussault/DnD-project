@@ -1,14 +1,14 @@
 import { MockFactory, TestingModuleBuilder } from '@nestjs/testing';
 import { AccountRepository } from 'src/account/domain/account-repository';
-import { FindAccountModule } from 'src/account/find-account.module';
 import { ExternalAuthModule } from 'src/auth/external-auth.module';
 import { GoogleOAuth2 } from 'src/auth/infrastructure/google-oauth2';
 import { CharacterRepository } from 'src/character/domain/character-repository';
 import { BaseConfig } from 'src/config/base.config';
 import { RequestLogger } from 'src/logging';
 import { PeopleRepository } from 'src/organization/domain/people-repository';
-import { PrismaModule } from 'src/prisma/prisma.module';
+import { DatabaseModule } from 'src/database.module';
 import { PrismaService } from 'src/prisma/prisma.service';
+import { FirestoreService } from 'src/firebase/firestore.service';
 
 export function composeMockers(...mfs: MockFactory[]): MockFactory {
   return (token) => {
@@ -47,37 +47,22 @@ export const overrideLogger = () => {
   };
 };
 
-export const overrideRepoModules = (builder) => {
-  builder.overrideModule(FindAccountModule).useModule(
-    class M {
-      static register() {
-        return {
-          module: M,
-          providers: [
-            {
-              provide: AccountRepository,
-              useValue: {
-                findByUserId: jest.fn(),
-                save: jest.fn(),
-                findById: jest.fn(),
-                existsForUser: jest.fn(),
-              },
-            },
-          ],
-          exports: [AccountRepository],
-        };
-      }
-    }.register(),
-  );
-};
-
 export const overrideDb: ModuleFixture = (builder) => {
-  builder.overrideModule(PrismaModule).useModule(class M {});
+  builder.overrideProvider(FirestoreService).useValue({});
+  builder.overrideProvider(PrismaService).useValue({});
+  builder.overrideProvider(AccountRepository).useValue({
+    findByUserId: jest.fn(),
+    save: jest.fn(),
+    findById: jest.fn(),
+    existsForUser: jest.fn(),
+  } as jest.Mocked<AccountRepository>);
+  builder.overrideProvider(CharacterRepository).useValue({
+    save: jest.fn(),
+    findByAccountId: jest.fn(),
+    findById: jest.fn(),
+    deleteById: jest.fn(),
+  } as jest.Mocked<CharacterRepository>);
   return (token) => {
-    if (token === PrismaService) {
-      return {};
-    }
-
     if (token === AccountRepository) {
       return {
         findByUserId: jest.fn(),

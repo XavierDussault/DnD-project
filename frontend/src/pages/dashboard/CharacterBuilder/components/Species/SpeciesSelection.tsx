@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
 import Loading from "@/components/Loading";
 import { Specie, SpecieCore, SPECIES } from "~dtos/constants/species/species";
-import { CharacterSpecieProvider } from "./partials/context/CharacterSpecieContext";
+import { CharacterSpeciesProvider } from "./partials/context/CharacterSpeciesContext";
 import SpecieDetailModal from "./partials/SpecieModal/SpecieDetailModal";
 import SpeciesNameText from "@/locales/interfaces/CharacterBuilder/Species/SpeciesNameText";
 import SpecieModalText from "@/locales/interfaces/CharacterBuilder/Species/SpecieModalText";
@@ -19,12 +19,13 @@ function SpeciesSelection() {
   const { t, i18n } = useTranslation("characterBuilder", {
     keyPrefix: "species",
   });
-  const MODAL_TEXT: SpecieModalText = t("specieModal", {
+  const MODAL_TEXT = t("specieModal", {
     returnObjects: true,
-  });
-  const SPECIES_NAMES: SpeciesNameText = t("species", {
+  }) as SpecieModalText;
+
+  const SPECIES_NAMES = t("species", {
     returnObjects: true,
-  });
+  }) as SpeciesNameText;
 
   const { character, changeSpecies, isPending } = useCharacter(characterId);
   const navigate = useNavigate();
@@ -73,7 +74,7 @@ function SpeciesSelection() {
   }
 
   return (
-    <CharacterSpecieProvider character={character}>
+    <CharacterSpeciesProvider character={character}>
       <h2 className="text-2xl font-normal m-0">
         {t(character?.species ? "changeTitle" : "chooseTitle")}
       </h2>
@@ -139,7 +140,7 @@ function SpeciesSelection() {
         onChooseSpecie={() => onChooseSpecie()}
         lang={i18n.language}
       ></SpecieDetailModal>
-    </CharacterSpecieProvider>
+    </CharacterSpeciesProvider>
   );
 }
 export default SpeciesSelection;

@@ -3,7 +3,7 @@ import i18next from "i18next";
 const BUILDER_MENU_TRANSLATION_PATH = "characterBuilder:menu";
 
 export const BUILDER_ROUTES = [
-  "home",
+  "settings",
   "className",
   "background",
   "species",
@@ -12,7 +12,7 @@ export const BUILDER_ROUTES = [
   "next",
 ];
 
-interface BuilderPageRoutes {
+export interface BuilderPageRoutes {
   form: string;
   help: string;
   tabName: string;

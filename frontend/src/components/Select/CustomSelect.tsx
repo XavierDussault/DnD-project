@@ -1,16 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { twMerge } from "tailwind-merge";
-import { Control, Controller, ControllerRenderProps } from "react-hook-form";
+import { Control, Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import SimpleBar from "simplebar";
 import {
   Option,
   SectionedOptions,
 } from "~dtos/constants/classes/character-class";
 import SectionText from "@/locales/interfaces/SourceCategoryText";
-import SelectOption from "./SelectOption";
 import FormLabel from "../Base/Form/FormLabel";
 import Lucide from "../Base/Lucide";
+import Dropdown from "./Dropdown";
 
 interface Props {
   readonly name: string;
@@ -58,16 +57,11 @@ function CustomSelect({
         }),
   };
 
-  const sectionsText: SectionText = t("sections", { returnObjects: true });
+  const sectionsText = t("sections", { returnObjects: true }) as SectionText;
 
   const toggleDropdown = () => {
     setIsOpen(!isOpen);
   };
-
-  const sortOptions = (a: Option, b: Option) =>
-    !isNaN(Number(a.value)) && !isNaN(Number(b.value))
-      ? Number(a.value) - Number(b.value)
-      : a.text.localeCompare(b.text);
 
   useEffect(() => {
     if (isOpen) {
@@ -87,13 +81,12 @@ function CustomSelect({
         } else {
           setOpenDirection("down");
         }
-        new SimpleBar(dropdownRef.current, { autoHide: false });
       }
     }
   }, [isOpen]);
 
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
+    const handleClickOutside = (event: MouseEvent | TouchEvent) => {
       if (
         selectRef.current &&
         !selectRef.current.contains(event.target as Node)
@@ -101,61 +94,14 @@ function CustomSelect({
         setIsOpen(false);
       }
     };
+
     document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("touchstart", handleClickOutside);
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("touchstart", handleClickOutside);
     };
   }, []);
-
-  function handleOptionChange(
-    field: ControllerRenderProps<any, string>,
-    option: Option,
-  ) {
-    if (onChange) {
-      onChange(option.value);
-    }
-    field?.onChange(option.value);
-    setIsOpen(false);
-  }
-
-  const renderOptions = (field: ControllerRenderProps<any, string>) => {
-    if (options[0] && "section" in options[0]) {
-      return (options as SectionedOptions[]).map((section, sectionIndex) => {
-        const sectionKey = sectionIndex;
-        return (
-          section.options.length > 0 && (
-            <div key={sectionKey}>
-              <option className="px-3 py-1 font-bold">
-                {sectionsText[section.section as keyof SectionText]}
-              </option>
-              {section.options.sort(sortOptions).map((option, index) => {
-                const optionKey = `${sectionKey}_${index}_${option.value}`;
-                return (
-                  <SelectOption
-                    key={optionKey}
-                    text={option.text}
-                    isSelected={option.value === value}
-                    handleClick={() => handleOptionChange(field, option)}
-                  />
-                );
-              })}
-            </div>
-          )
-        );
-      });
-    }
-    return (options as Option[]).sort(sortOptions).map((option, index) => {
-      const key = `${index}_${option.value}`;
-      return (
-        <SelectOption
-          key={key}
-          text={option.text}
-          isSelected={option.value === value}
-          handleClick={() => handleOptionChange(field, option)}
-        />
-      );
-    });
-  };
 
   return (
     <Controller
@@ -202,29 +148,19 @@ function CustomSelect({
                 <Lucide icon="ChevronDown" />
               </span>
             </button>
-            {isOpen && (
-              <div
-                className={`absolute z-20 max-h-[200px] w-full overflow-hidden rounded-md border bg-white shadow-lg ${
-                  openDirection === "up" ? "bottom-full" : "top-full"
-                }`}
-              >
-                <div ref={dropdownRef} className="overflow-hidden">
-                  <div className="max-h-[200px] overflow-auto">
-                    {allowEmpty && (
-                      <SelectOption
-                        key="emptyOption"
-                        text={emptyOption.text}
-                        isSelected={emptyOption.value === value}
-                        handleClick={() =>
-                          handleOptionChange(field, emptyOption)
-                        }
-                      />
-                    )}
-                    {renderOptions(field)}
-                  </div>
-                </div>
-              </div>
-            )}
+            <Dropdown
+              dropdownRef={dropdownRef}
+              emptyOption={emptyOption}
+              field={field}
+              options={options}
+              sectionsText={sectionsText}
+              allowEmpty={allowEmpty}
+              isOpen={isOpen}
+              openDirection={openDirection}
+              value={value}
+              setIsOpen={setIsOpen}
+              onChange={onChange}
+            />
           </div>
         </div>
       )}

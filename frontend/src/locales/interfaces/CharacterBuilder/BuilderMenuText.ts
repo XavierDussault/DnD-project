@@ -1,6 +1,6 @@
 export default interface BuilderMenuText {
   title: string;
-  home: string;
+  settings: string;
   className: string;
   background: string;
   species: string;

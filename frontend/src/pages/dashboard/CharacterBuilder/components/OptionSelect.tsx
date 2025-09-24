@@ -55,7 +55,7 @@ export default function OptionSelect({
         section,
         type,
         value: newValue,
-        level: optionGroup.upgrades.level,
+        level: optionGroup.upgrades.level ?? null,
       });
     }
   };

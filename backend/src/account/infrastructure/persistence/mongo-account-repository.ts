@@ -29,13 +29,13 @@ export class MongoAccountRepository implements AccountRepository {
   }
 
   async findByUserId(userId: string) {
-    return await this.prisma.account.findUnique({
+    return this.prisma.account.findUnique({
       where: { userId },
     });
   }
 
   async findById(id: string): Promise<Account> {
-    return await this.prisma.account.findUnique({
+    return this.prisma.account.findUnique({
       where: { id },
     });
   }

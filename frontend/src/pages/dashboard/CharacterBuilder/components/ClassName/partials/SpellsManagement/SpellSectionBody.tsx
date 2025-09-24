@@ -36,9 +36,9 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
     keyPrefix: "className",
   });
 
-  const TEXT: SpellManagementText = t("spellManagement", {
+  const TEXT = t("spellManagement", {
     returnObjects: true,
-  });
+  }) as SpellManagementText;
   const {
     learnedSpells,
     expendableSpells,

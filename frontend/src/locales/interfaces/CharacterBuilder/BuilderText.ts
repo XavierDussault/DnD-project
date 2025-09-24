@@ -2,7 +2,7 @@ import BuilderAbilityScoresText from "./AbiltyScores/BuilderAbilityScoresText";
 import BuilderBackgroundText from "./Background/BuilderBackgroundText";
 import BuilderClassNameText from "./ClassName/BuilderClassNameText";
 import BuilderEquipmentText from "./BuilderEquipmentText";
-import BuilderHomeText from "./BuilderHomeText";
+import BuilderSettingsText from "./BuilderHomeText";
 import BuilderMenuText from "./BuilderMenuText";
 import BuilderSpeciesText from "./Species/BuilderSpeciesText";
 
@@ -11,7 +11,7 @@ export default interface BuilderText {
   previous: string;
   next: string;
   menu: BuilderMenuText;
-  home: BuilderHomeText;
+  settings: BuilderSettingsText;
   className: BuilderClassNameText;
   background: BuilderBackgroundText;
   species: BuilderSpeciesText;

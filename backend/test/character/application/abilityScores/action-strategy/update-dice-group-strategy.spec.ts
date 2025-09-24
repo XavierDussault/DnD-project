@@ -6,8 +6,6 @@ import { RollDiceGroupStrategy } from 'src/character/application/abilityScores/a
 import { CharacterAbilityService } from 'src/character/application/abilityScores/character-ability.service';
 import { DiceGroupAction } from '~dtos/enums/requests/DiceGroupAction';
 import { Character } from 'src/character/domain/character';
-import { UpdateDiceGroupRequest } from 'src/character/api/requests/update-dice-group-request';
-import { RollDiceRequest } from 'src/character/api/requests/roll-dice-request';
 
 describe('DiceGroup Strategies', () => {
   let abilityService: jest.Mocked<CharacterAbilityService>;

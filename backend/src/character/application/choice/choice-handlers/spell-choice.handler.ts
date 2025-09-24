@@ -6,25 +6,26 @@ import { Character, Choice, Choices } from 'src/character/domain/character';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
 import { CharacterSpellService } from '../../classSelection/spells/character-spells.service';
 import { equalsSpell, findReferenceSpell } from '~dtos/utils/spellsUtils';
-import { FEATS } from '~dtos/constants/feats';
+import { ClassFeatureName } from '~dtos/enums/class-feature-name';
 
 @Injectable()
-export class SpellChoiceHandler implements ChoiceHandler {
+export class SpellChoiceHandler extends ChoiceHandler {
   constructor(
     @Inject(CharacterSpellService)
     private readonly spellService: CharacterSpellService,
-  ) {}
+  ) {
+    super();
+  }
 
   supports(request: UpdateChoiceRequest): boolean {
-    const parts = request.id.split('.');
-    const lastTwo = parts.slice(-2).map(Number);
-
     return (
       request.id.includes('spell.') &&
-      !Object.values(SubClassFeatureName).some((featureName) =>
-        request.id.includes(featureName),
-      ) &&
-      !lastTwo.some((n) => n > 0)
+      (Object.values(ClassFeatureName).some((featureName) =>
+        request.id.includes(`.${featureName}.`),
+      ) ||
+        !Object.values(SubClassFeatureName).some((featureName) =>
+          request.id.includes(`.${featureName}.`),
+        ))
     );
   }
 

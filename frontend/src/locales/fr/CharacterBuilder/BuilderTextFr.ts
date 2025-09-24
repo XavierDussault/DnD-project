@@ -1,5 +1,5 @@
 import BuilderText from "@/locales/interfaces/CharacterBuilder/BuilderText";
-import { BuilderHomeTextFr } from "./BuilderHomeTextFr";
+import { BuilderSettingsTextFr } from "./BuilderHomeTextFr";
 import { BuilderMenuTextFr } from "./BuilderMenuTextFr";
 import { BuilderBackgroundTextFr } from "./Background/BuilderBackgroundTextFr";
 import { BuilderClassNameTextFr } from "./ClassName/BuilderClassNameTextFr";
@@ -15,7 +15,7 @@ export const BuilderTextFr: BuilderText = {
   previous: "Prec.",
   next: "Suiv.",
   menu: BuilderMenuTextFr,
-  home: BuilderHomeTextFr,
+  settings: BuilderSettingsTextFr,
   className: BuilderClassNameTextFr,
   background: BuilderBackgroundTextFr,
   species: BuilderSpeciesTextFr,

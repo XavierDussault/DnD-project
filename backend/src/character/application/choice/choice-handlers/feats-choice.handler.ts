@@ -6,20 +6,24 @@ import { FeatName } from '~dtos/enums/feat-name';
 import { CharacterProficiencyService } from '../../character-proficiencies.service';
 import { SKILLS } from '~dtos/constants/skills';
 import { ALL_TOOLS } from '~dtos/enums/tools/tool';
-import { FEATS } from '~dtos/constants/feats';
 import { Ability } from '~dtos/enums/ability';
 import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
 import { ClassFeatureName } from '~dtos/enums/class-feature-name';
+import { getReferenceFeat } from '~dtos/utils/speciesUtils';
 
 @Injectable()
-export class FeatChoiceHandler implements ChoiceHandler {
+export class FeatChoiceHandler extends ChoiceHandler {
   constructor(
     @Inject(CharacterProficiencyService)
     private readonly proficiencyService: CharacterProficiencyService,
-  ) {}
+  ) {
+    super();
+  }
 
   supports(request: UpdateChoiceRequest): boolean {
-    return this.isMainFeatChoice(request.id) || this.isSubChoice(request.id);
+    return (
+      this.isMainFeatChoice(request.id) || this.isFeatSubChoice(request.id)
+    );
   }
 
   handle(
@@ -30,7 +34,7 @@ export class FeatChoiceHandler implements ChoiceHandler {
   ): void {
     if (this.isMainFeatChoice(newChoice.id)) {
       this.handleMainFeatChange(character, section, newChoice, existingChoice);
-    } else if (this.isSubChoice(newChoice.id)) {
+    } else if (this.isFeatSubChoice(newChoice.id)) {
       this.handleSubFeatChange(character, newChoice, existingChoice);
     }
   }
@@ -56,22 +60,22 @@ export class FeatChoiceHandler implements ChoiceHandler {
     });
 
     if (existingChoice) {
-      const oldFeat = FEATS.find((feat) => feat.name === existingChoice.value);
+      const oldFeat = getReferenceFeat(existingChoice.value);
       this.proficiencyService.clearFeatArmorProficiencies(
         character,
         section,
         oldFeat?.armor ?? [],
-      ),
-        oldFeat?.abilityIncrease?.forEach((increase) => {
-          increase.abilities.forEach((ability) => {
-            character.abilityScores[ability].bonus =
-              character.abilityScores[ability].bonus - increase.score;
-          });
+      );
+      oldFeat?.abilityIncrease?.forEach((increase) => {
+        increase.abilities.forEach((ability) => {
+          character.abilityScores[ability].bonus =
+            character.abilityScores[ability].bonus - increase.score;
         });
+      });
     }
 
     if (newChoice.value) {
-      const feat = FEATS.find((feat) => feat.name === newChoice.value);
+      const feat = getReferenceFeat(newChoice.value);
       feat?.armor?.forEach((armor) =>
         this.proficiencyService.addProficiency(character, 'armor', armor),
       );
@@ -157,15 +161,14 @@ export class FeatChoiceHandler implements ChoiceHandler {
     return section1 === section2 && choice1 === choice2;
   }
 
-  private isFeatSubChoice(choiceId: string): boolean {
-    return FEATS.some((feat) => choiceId.includes(feat.name));
-  }
+  private isFeatSubChoice(id: string) {
+    const lastTwo = this.extractChoiceIndex(id);
 
-  private isSubChoice(id: string) {
-    const parts = id.split('.');
-    const lastTwo = parts.slice(-2).map(Number);
-
-    return this.isFeatSubChoice(id) || lastTwo.some((n) => n > 0);
+    return (
+      (id.includes(ClassFeatureName.ABILITY_SCORE_IMPROVEMENT) &&
+        lastTwo.some((n) => n > 1)) ||
+      (id.includes(SpeciesFeatureName.FEAT) && lastTwo.some((n) => n > 0))
+    );
   }
 
   private isAbilityScoreImprovementChoice(value: string) {

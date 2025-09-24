@@ -6,7 +6,7 @@ import { AbilityGenerationMethod } from '~dtos/enums/ability-generation-method';
 import { Ability } from '~dtos/enums/ability';
 
 @Injectable()
-export class AbilityGenerationChoiceHandler implements ChoiceHandler {
+export class AbilityGenerationChoiceHandler extends ChoiceHandler {
   supports(request: UpdateChoiceRequest): boolean {
     return request.type === 'generationMethod';
   }

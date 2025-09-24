@@ -28,7 +28,7 @@ export function createSpeciesFixture(species: Partial<Specie> = {}): Specie {
     subSpecies: [],
     size: Size.TINY,
     speed: 0,
-    languages: undefined,
+    languages: null,
     name: SpeciesName.ELF,
     features: [],
     source: Source.PLAYER_HANDBOOK,

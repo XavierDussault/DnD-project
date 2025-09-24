@@ -17,6 +17,7 @@ import BackgroundProficiencies from "./partials/BackgroundProficiencies";
 import { useFormContext } from "@/hooks/useFormContext";
 import { Character } from "~dtos/dto/character-dto";
 import PersonalCharacteristics from "./partials/PersonalCharacteristics";
+import useCharacterBackground from "@/pages/dashboard/Characters/hooks/useCharacterBackground";
 
 function Main() {
   const { characterId } = useRouteData();
@@ -24,8 +25,8 @@ function Main() {
 
   const lang = i18n.language;
 
-  const { character, error, updateChoice, updateCharacteristics } =
-    useCharacter(characterId);
+  const { character, error, updateChoice } = useCharacter(characterId);
+  const { updateCharacteristics } = useCharacterBackground(characterId);
 
   const { getValues, formState } = useFormContext<Character>();
 
@@ -57,9 +58,9 @@ function Main() {
     throw error;
   }
 
-  const BACKGROUND_TEXT: BuilderBackgroundText = t("background", {
+  const BACKGROUND_TEXT = t("background", {
     returnObjects: true,
-  });
+  }) as BuilderBackgroundText;
 
   const referenceFeatureBackground =
     character && findReferenceBackground(character.background.feature);

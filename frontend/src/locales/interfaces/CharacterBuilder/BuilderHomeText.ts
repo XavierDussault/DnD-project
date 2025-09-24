@@ -20,7 +20,7 @@ interface EncumbranceText extends FiledDescriptionText {
   [EncumbraceType.VARIANT]: string;
 }
 
-export default interface BuilderHomeText {
+export default interface BuilderSettingsText {
   title: string;
   advancement: AdvancementText;
   hitPoints: HitPointsText;

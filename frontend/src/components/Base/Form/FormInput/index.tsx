@@ -20,11 +20,17 @@ const FormInput = forwardRef((props: FormInputProps) => {
     register,
     formState: { errors },
   } = useFormContext();
-  const { formInputSize, rounded, ...computedProps } = props;
+  const { formInputSize, rounded, type, ...computedProps } = props;
 
   return (
     <input
-      {...register(props.name, props.rules)}
+      {...register(props.name, {
+        ...props.rules,
+        setValueAs:
+          type === "number"
+            ? (v) => (v === "" ? undefined : parseInt(v, 10))
+            : undefined,
+      })}
       id={props.name}
       aria-invalid={errors[props.name] ? "true" : "false"}
       className={twMerge([

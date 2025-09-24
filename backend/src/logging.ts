@@ -48,7 +48,7 @@ export class GCPLogger extends ConsoleLogger {
 
   constructor(
     @Inject(CloudConfig) { gcpProject }: CloudConfig,
-    @Inject(CLS_REQ) private request: Request,
+    @Inject(CLS_REQ) private readonly request: Request,
     @Optional() logLevel: LogLevel = 'log',
     @Optional() context?: string,
   ) {

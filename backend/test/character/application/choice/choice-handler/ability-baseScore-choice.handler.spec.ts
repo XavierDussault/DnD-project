@@ -67,7 +67,7 @@ describe('AbilityBaseScoreChoiceHandler', () => {
     it('should set baseScore to null if value is undefined', () => {
       const choice: Choice = {
         id: `abilityScores.${Ability.DEXTERITY}.baseScore`,
-        value: undefined,
+        value: null,
         level: 0,
       };
 

@@ -5,37 +5,50 @@ import { ClassFeatureName } from '~dtos/enums/class-feature-name';
 import { ELDRITCH_INVOCATIONS } from '~dtos/enums/eldritch-invocation/eldritch-invocation';
 import { SubClassFeatureName } from '~dtos/enums/subclass-feature-name';
 import { ELEMENT_DISCIPLINES } from '~dtos/enums/four-elements-disciplines/four-elements-disciplines';
-import { FEATS } from '~dtos/constants/feats';
 import { FeatChoiceHandler } from './choice-handlers/feats-choice.handler';
 import { getReferenceClass } from '../character.utils';
+import { CharacterStatsService } from '../character-stats.service';
+import { getReferenceFeat } from '~dtos/utils/speciesUtils';
 
 @Injectable()
 export class ChoiceValidationService {
   constructor(
     @Inject(FeatChoiceHandler)
     private readonly featChoiceHandler: FeatChoiceHandler,
+    @Inject(CharacterStatsService)
+    private readonly statsService: CharacterStatsService,
   ) {}
 
   removeInvalidChoices(character: Character) {
+    const validationCharacter: Character = {
+      ...character,
+      abilityScores: this.statsService.calculateAbilityScores(
+        character.choices,
+        character.abilityScores,
+      ),
+    };
+
     const { matchingClass } = getReferenceClass(character, ClassName.MONK);
 
-    this.clearFeatChoices(character, 'classSelection');
-    this.clearFeatChoices(character, 'species');
+    this.clearFeatChoices(validationCharacter, 'classSelection');
+    this.clearFeatChoices(validationCharacter, 'species');
+
+    character.choices = validationCharacter.choices;
 
     character.choices.classSelection = character.choices.classSelection.filter(
       (choice) => {
         return (
-          this.meetsEldritchInvocationConditions(character, choice) &&
+          this.meetsEldritchInvocationConditions(validationCharacter, choice) &&
           this.meetsElementalDisciplineConditions(
             choice,
             matchingClass?.level,
           ) &&
-          this.meetsFeatConditions(character, choice)
+          this.meetsFeatConditions(validationCharacter, choice)
         );
       },
     );
     character.choices.species = character.choices.species.filter((choice) => {
-      return this.meetsFeatConditions(character, choice);
+      return this.meetsFeatConditions(validationCharacter, choice);
     });
   }
 
@@ -83,7 +96,7 @@ export class ChoiceValidationService {
       return true;
     }
 
-    const referenceFeat = FEATS.find((feat) => feat.name === choice.value);
+    const referenceFeat = getReferenceFeat(choice.value);
 
     return (
       !referenceFeat.prerequesite ||

@@ -4,17 +4,16 @@ import { UpdateChoiceRequest } from 'src/character/api/requests/update-choice-re
 import { Character, Choice, Choices } from 'src/character/domain/character';
 import { CharacterProficiencyService } from '../../character-proficiencies.service';
 import { SubClassName } from '~dtos/enums/subclass-name';
-import {
-  findReferenceClass,
-  findReferenceSubClass,
-} from '~dtos/utils/classNameUtils';
+import { findReferenceSubClass } from '~dtos/utils/classNameUtils';
 
 @Injectable()
-export class SubclassChoiceHandler implements ChoiceHandler {
+export class SubclassChoiceHandler extends ChoiceHandler {
   constructor(
     @Inject(CharacterProficiencyService)
     private readonly proficiencyService: CharacterProficiencyService,
-  ) {}
+  ) {
+    super();
+  }
 
   supports(request: UpdateChoiceRequest): boolean {
     return request.id.includes('subclass.');

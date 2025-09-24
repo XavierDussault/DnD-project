@@ -1,3 +1,4 @@
+import { FEATS } from "~dtos/constants/feats";
 import {
   Specie,
   SPECIES,
@@ -11,7 +12,7 @@ export function findReferenceSpecie(species?: CharacterSpecie) {
   const parent = findParentSpecie(species);
 
   if (!parent || !species) {
-    return;
+    return undefined;
   }
 
   return (
@@ -25,7 +26,7 @@ export function findReferenceSpecie(species?: CharacterSpecie) {
 
 export function findParentSpecie(species?: CharacterSpecie) {
   if (!species) {
-    return;
+    return undefined;
   }
   return SPECIES.find((specie) =>
     specie.subSpecies.length > 0
@@ -41,8 +42,8 @@ export function findParentSpecie(species?: CharacterSpecie) {
 export function findGlobalSpecies(species?: CharacterSpecie) {
   if (!species) {
     return {
-      referenceSpecies: undefined,
-      parentSpecies: undefined,
+      referenceSpecies: null,
+      parentSpecies: null,
     };
   }
 
@@ -53,7 +54,7 @@ export function findGlobalSpecies(species?: CharacterSpecie) {
 }
 
 export function mergeSpeciesFeatures(
-  specie?: Specie,
+  specie?: Specie | null,
   subSpecieName?: SpeciesName,
 ): SpeciesFeature[] {
   const subSpecie = specie?.subSpecies.find((ss) => ss.name === subSpecieName);
@@ -89,4 +90,8 @@ function mergeFeaturesOptions(features: SpeciesFeature[]): SpeciesFeature[] {
       feat.weapons?.options ?? [],
     ].flat(),
   }));
+}
+
+export function getReferenceFeat(featName?: string) {
+  return FEATS.find((feat) => feat.name === featName);
 }

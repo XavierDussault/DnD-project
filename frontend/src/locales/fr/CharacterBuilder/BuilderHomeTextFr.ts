@@ -1,6 +1,6 @@
-import BuilderHomeText from "@/locales/interfaces/CharacterBuilder/BuilderHomeText";
+import BuilderSettingsText from "@/locales/interfaces/CharacterBuilder/BuilderHomeText";
 
-export const BuilderHomeTextFr: BuilderHomeText = {
+export const BuilderSettingsTextFr: BuilderSettingsText = {
   title: "Préférences de personnage",
   advancement: {
     label: "Type d’avancement",

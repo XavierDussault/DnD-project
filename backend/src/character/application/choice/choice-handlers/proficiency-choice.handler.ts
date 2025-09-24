@@ -5,11 +5,13 @@ import { ChoiceHandler } from './choice.handler';
 import { CharacterProficiencyService } from '../../character-proficiencies.service';
 
 @Injectable()
-export class ProficiencyChoiceHandler implements ChoiceHandler {
+export class ProficiencyChoiceHandler extends ChoiceHandler {
   constructor(
     @Inject(CharacterProficiencyService)
     private readonly proficiencyService: CharacterProficiencyService,
-  ) {}
+  ) {
+    super();
+  }
 
   supports(request: UpdateChoiceRequest): boolean {
     return this.proficiencyService.findProficiencyKey(request.id) !== undefined;

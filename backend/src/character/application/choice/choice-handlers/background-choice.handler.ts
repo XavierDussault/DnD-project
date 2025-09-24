@@ -7,11 +7,13 @@ import { BackgroundName } from '~dtos/enums/background/background-name';
 import { CharacterProficiencyService } from '../../character-proficiencies.service';
 
 @Injectable()
-export class BackgroundChoiceHandler implements ChoiceHandler {
+export class BackgroundChoiceHandler extends ChoiceHandler {
   constructor(
     @Inject(CharacterProficiencyService)
     private readonly proficiencyService: CharacterProficiencyService,
-  ) {}
+  ) {
+    super();
+  }
 
   supports(request: UpdateChoiceRequest): boolean {
     return request.type === 'background';

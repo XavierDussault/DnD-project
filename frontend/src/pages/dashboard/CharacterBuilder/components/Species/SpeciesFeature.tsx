@@ -6,7 +6,7 @@ import OptionSelect from "../OptionSelect";
 import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
 import { OptionGroup } from "~dtos/constants/classes/character-class";
 import SpecieFeatureHeader from "./partials/SpecieFeature/SpecieFeatureHeader";
-import { useCharacterSpecieContext } from "./partials/hooks/useCharacterSpecieContext";
+import { useCharacterSpeciesContext } from "./partials/hooks/useCharacterSpeciesContext";
 import { SpeciesName } from "~dtos/enums/species/species-name";
 import { translateOptionText } from "../../builder.utils";
 import SpecieModalText from "@/locales/interfaces/CharacterBuilder/Species/SpecieModalText";
@@ -31,7 +31,7 @@ function SpeciesFeature({
   optionsGroup = [],
   displaySpeciesName = false,
 }: Props) {
-  const { character } = useCharacterSpecieContext();
+  const { character } = useCharacterSpeciesContext();
 
   const { updateChoice } = useCharacter(character?.id);
 

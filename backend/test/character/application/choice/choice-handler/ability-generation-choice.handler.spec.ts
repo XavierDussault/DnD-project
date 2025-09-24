@@ -12,7 +12,7 @@ describe('AbilityGenerationChoiceHandler', () => {
     handler = new AbilityGenerationChoiceHandler();
 
     character = {
-      abilityGenerationMethod: undefined,
+      abilityGenerationMethod: null,
       abilityScores: Object.values(Ability).reduce(
         (acc, ability) => ({
           ...acc,

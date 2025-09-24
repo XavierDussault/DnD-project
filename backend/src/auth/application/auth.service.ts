@@ -3,9 +3,9 @@ import { randomUUID } from 'crypto';
 import { Account } from 'src/account/domain/account';
 import { AccountRepository } from 'src/account/domain/account-repository';
 import { RequestLogger } from 'src/logging';
-import * as jwksClient from 'jwks-rsa';
+import { JwksClient } from 'jwks-rsa';
 import { promisify } from 'util';
-import * as jwt from 'jsonwebtoken';
+import { JwtPayload, verify, decode } from 'jsonwebtoken';
 import { AuthUser } from '../domain/auth-user';
 
 @Injectable()
@@ -18,8 +18,8 @@ export class AuthService {
     private readonly accountRepository: AccountRepository,
   ) {}
 
-  async signIn(jwt_token: string) {
-    const user = await this.parseToken(jwt_token);
+  async signIn(jwtToken: string) {
+    const user = await this.parseToken(jwtToken);
     const isSignedUp = await this.accountRepository.existsForUser(user.email);
 
     if (!isSignedUp) {
@@ -46,24 +46,24 @@ export class AuthService {
     });
   }
 
-  private async parseToken(jwt_token: string): Promise<AuthUser> {
+  private async parseToken(jwtToken: string): Promise<AuthUser> {
     try {
-      const client = jwksClient({
+      const client = new JwksClient({
         jwksUri: 'https://www.googleapis.com/oauth2/v3/certs',
       });
 
       const getSigningKey = promisify(client.getSigningKey.bind(client));
-      const decodedHeader = jwt.decode(jwt_token, { complete: true });
+      const decodedHeader = decode(jwtToken, { complete: true });
 
       const key = await getSigningKey(decodedHeader.header.kid);
       const signingKey = key.getPublicKey();
 
-      const decoded = jwt.verify(jwt_token, signingKey, {
+      const decoded = verify(jwtToken, signingKey, {
         algorithms: ['RS256'],
-      }) as jwt.JwtPayload;
+      }) as JwtPayload;
 
       return {
-        idToken: jwt_token,
+        idToken: jwtToken,
         name: decoded.name,
         providerId: 'google.com',
         email: decoded.email,

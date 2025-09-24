@@ -77,12 +77,9 @@ export function translateOptionText(
     }
   }
 
-  const text: Record<string, string> = i18next.t(
-    `characterBuilder:${section}.${type}`,
-    {
-      returnObjects: true,
-    },
-  );
+  const text = i18next.t(`characterBuilder:${section}.${type}`, {
+    returnObjects: true,
+  }) as Record<string, string>;
 
   return text[option] ?? option;
 }
@@ -124,7 +121,7 @@ function getAvailableExpertise(
     )
     .map((option) => ({
       value: option.value,
-      text: translateOptionText("skills", option.value as string, "className"),
+      text: translateOptionText("skills", option.value, "className"),
     }));
 
   const thievesToolOption = optionGroup.options.find(
@@ -142,7 +139,7 @@ function getAvailableExpertise(
           ...thievesToolOption,
           text: translateOptionText(
             "tools",
-            thievesToolOption.value as string,
+            thievesToolOption.value,
             "className",
           ),
         },
@@ -157,17 +154,21 @@ function getAvailableSpells(
 ) {
   const spells = character?.spells ?? [];
 
+  const isCharacterSpell = (option: Option) =>
+    spells.some((characterSpell) =>
+      equalsSpell(characterSpell, { name: option.value }),
+    );
+
   return optionGroup.options.filter(
     (option) =>
-      isNotSelectedOrIsCurrent(
+      (isNotSelectedOrIsCurrent(
         character,
         option,
         optionGroup.type,
         currentValue,
       ) &&
-      !spells.some((characterSpell) =>
-        equalsSpell(characterSpell, { name: option.value as string }),
-      ),
+        !isCharacterSpell(option)) ||
+      (keepCurrent(option, currentValue) && isCharacterSpell(option)),
   );
 }
 
@@ -192,8 +193,6 @@ function getAvailableStandardArrayAbilities(
 ) {
   const allSelectedValues = getSelectedChoices(character);
 
-  console.log(allSelectedValues);
-
   return optionGroup.options.filter(
     (option) =>
       keepCurrent(option, currentValue) ||
@@ -208,8 +207,6 @@ function getAvailableRollAbilities(
   currentValue: string,
 ) {
   const allSelectedValues = getSelectedChoices(character);
-
-  console.log(allSelectedValues);
 
   const diceGroupId = fieldId.split(".")[2] ?? "";
 
@@ -286,8 +283,6 @@ export function getAvailableOptions(
   fieldId: string,
   currentValue = "",
 ) {
-  console.log(optionGroup);
-
   if (optionGroup.type === "abilityScores") {
     return getAvailableAbilityScores(character, optionGroup, currentValue);
   }

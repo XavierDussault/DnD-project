@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 import BuilderMenu from "./components/Menu/BuilderMenu";
 import { InputField } from "@/components/Base/Form/InputField";
 import { FormProvider } from "@/components/Base/Form";
-import { BUILDER_ROUTES } from "./components/Menu/utils/builder-menu-routes";
 import { CharacterUpdatable } from "~dtos/dto/character-dto";
 import useCharacter from "../Characters/hooks/useCharacter";
 import Loading from "@/components/Loading";
@@ -13,20 +12,12 @@ import { AdvancementType } from "~dtos/enums/advancement-type";
 import { HitPointsManagement } from "~dtos/enums/hit-points-management";
 import { EncumbraceType } from "~dtos/enums/encumbrance-type";
 import Lucide from "@/components/Base/Lucide";
-import useRouteData from "../Characters/hooks/useRouteData";
 import { useEffect } from "react";
+import useNavigationData from "../Characters/hooks/useNavigationData";
 
 function Main() {
-  const { characterId, page } = useRouteData();
-
-  const pageIndex = BUILDER_ROUTES.indexOf(
-    page?.replace("-manage", "").replace("-help", "") ?? "home",
-  );
-  const previousPage = BUILDER_ROUTES[pageIndex - 1];
-  const nextPage = BUILDER_ROUTES[pageIndex + 1];
-
-  const canNavigate = pageIndex !== -1;
-
+  const { characterId, page, previousPage, nextPage, canNavigate } =
+    useNavigationData();
   const { showBoundary } = useErrorBoundary();
   const { character, updateName, isPending, error } = useCharacter(characterId);
 
@@ -93,6 +84,8 @@ function Main() {
     showBoundary(error);
   }
 
+  const navText = { previous: t("previous"), next: t("next") };
+
   return (
     <div className="relative z-0">
       <div className="character-builder--dice-enabled pb-[53px] pt-[40px] text-base md:py-0 before:md:absolute before:md:inset-x-0 before:md:top-0 before:md:block before:md:h-[75px] before:md:bg-black/85 before:md:content-['']">
@@ -101,12 +94,12 @@ function Main() {
             page={page}
             character={character}
             navTitle={t("menu.title")}
+            navButtonText={navText}
           />
           {/* TODO gestion des hover, mobile*/}
           <div className="mx-auto md:max-w-[685px]">
-            <div className="builder-navigation-large-link">
+            <div>
               <a
-                className="builder-navigation-large-link"
                 href={
                   previousPage &&
                   `/characters/builder/${characterId}/${previousPage}-${
@@ -120,23 +113,22 @@ function Main() {
                 }}
               >
                 <div
-                  className={`fixed right-1/2  top-[245px] mr-[340px] flex cursor-pointer items-center rounded-[3px] bg-[#1c9aef] text-white opacity-40 transition-all duration-200 hover:opacity-100 ${
+                  className={`right-1/2  top-[245px] mr-[340px] hidden cursor-pointer items-center rounded-[3px] bg-[#1c9aef] text-white opacity-40 transition-all duration-200 hover:opacity-100 ${
                     previousPage && canNavigate
                       ? ""
                       : "bg-[#eaeaea] text-[#777777]"
-                  }`}
+                  } md:flex`}
                 >
                   <div className="flex items-center justify-center size-[35px]">
                     <Lucide icon="ChevronLeft" strokeWidth={4} size={30} />
                   </div>
                   <div className="box-content max-w-0 overflow-hidden text-center text-xs uppercase  transition-all duration-200 hover:mr-2.5 hover:max-w-[200px]">
-                    {t("previous")}
+                    {navText.previous}
                   </div>
                 </div>
               </a>
             </div>
             <a
-              className="builder-navigation-large-link"
               href={
                 nextPage &&
                 `/characters/builder/${characterId}/${nextPage}-${
@@ -150,12 +142,12 @@ function Main() {
               }}
             >
               <div
-                className={`fixed left-1/2  top-[245px] ml-[340px]  xl:ml-[420px] flex cursor-pointer items-center rounded-[3px] bg-[#1c9aef] text-white opacity-40 transition-all duration-200 hover:opacity-100 ${
+                className={`fixed left-1/2  top-[245px] ml-[340px]  xl:ml-[420px] hidden cursor-pointer items-center rounded-[3px] bg-[#1c9aef] text-white opacity-40 transition-all duration-200 hover:opacity-100 ${
                   nextPage && canNavigate ? "" : "bg-[#eaeaea] text-[#777777]"
-                }`}
+                } md:flex`}
               >
                 <div className="box-content max-w-0 overflow-hidden text-center text-xs uppercase  transition-all duration-200 hover:ml-2.5 hover:max-w-[200px]">
-                  {t("next")}
+                  {navText.next}
                 </div>
                 <div className="flex size-[35px] items-center justify-center ">
                   <Lucide icon="ChevronRight" strokeWidth={4} size={30} />

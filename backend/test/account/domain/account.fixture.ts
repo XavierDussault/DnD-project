@@ -8,9 +8,9 @@ export function createAccountFixture(
   return {
     email,
     userName,
+    onboarded,
     id: 'account-id',
     userId: 'user-id',
-    onboarded,
     createdAt: new Date(),
   };
 }
