@@ -47,7 +47,7 @@ function Router() {
               element: <CharacterBuilder />,
               children: [
                 {
-                  path: "home-manage",
+                  path: "settings-manage",
                   element: <CharacterPreferenceForm />,
                 },
                 {

@@ -18,7 +18,7 @@ function CharacterTableList({ characters = [], text }: Readonly<Props>) {
   const navigate = useNavigate();
 
   function handleEditCharacterClick(characterId: string) {
-    navigate(`builder/${characterId}/home-manage`, {
+    navigate(`builder/${characterId}/settings-manage`, {
       relative: "route",
     });
   }

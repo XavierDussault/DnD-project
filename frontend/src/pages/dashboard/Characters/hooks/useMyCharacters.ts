@@ -45,7 +45,7 @@ function useMyCharacters() {
         ...(characterList ?? []),
         createdCharacter,
       ]);
-      navigate(`builder/${createdCharacter.id}/home-manage`, {
+      navigate(`builder/${createdCharacter.id}/settings-manage`, {
         relative: "route",
       });
     },
