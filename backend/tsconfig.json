@@ -21,7 +21,8 @@
     "noFallthroughCasesInSwitch": false,
     "resolveJsonModule": true,
     "noUnusedParameters": true,
-    "paths": { "~dtos/*": ["../dtos/src/*"] }
+    "paths": { "~dtos/*": ["../dtos/src/*"] },
+    "typeRoots": ["./src/types", "./node_modules/@types"]
   },
   "references": [{ "path": "../dtos" }]
 }

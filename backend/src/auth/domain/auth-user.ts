@@ -12,6 +12,6 @@ export class AuthUser {
   readonly providerId: ProviderId;
 
   constructor(@Inject(CLS_REQ) request: Request) {
-    Object.assign(this, (request as unknown as Request).user);
+    Object.assign(this, request.user);
   }
 }
