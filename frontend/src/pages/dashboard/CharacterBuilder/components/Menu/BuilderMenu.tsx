@@ -6,16 +6,26 @@ interface Props {
   readonly page?: string;
   readonly character?: Character;
   readonly navTitle: string;
+  readonly navButtonText: { previous: string; next: string };
 }
 
-function BuilderMenu({ page = "", character = undefined, navTitle }: Props) {
+function BuilderMenu({
+  page = undefined,
+  character = undefined,
+  navTitle,
+  navButtonText,
+}: Props) {
   return (
     <div className="flex w-full items-center justify-between">
       <BuilderMenuHeader
         characterName={character?.name ?? ""}
         title={navTitle}
       />
-      <BuilderMenuNav page={page} character={character} />
+      <BuilderMenuNav
+        page={page}
+        character={character}
+        navButtonText={navButtonText}
+      />
     </div>
   );
 }
