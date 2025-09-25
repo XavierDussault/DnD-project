@@ -24,6 +24,7 @@ import {
 } from "~dtos/utils/descriptionsUtils";
 import { DRUID_SUBCLASSES } from "../subClasses/Druid/druid-subclasses";
 import { DRUIDIC } from "~dtos/enums/languages/languages";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export const DRUID_2014: CharacterClass = {
   type: ClassName.DRUID,
@@ -112,6 +113,11 @@ export const DRUID_2014: CharacterClass = {
     {
       name: ClassFeatureName.SPELLCASTING,
       levels: [1],
+      uses: {
+        amount: 0,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {
@@ -201,6 +207,11 @@ export const DRUID_2014: CharacterClass = {
     {
       name: ClassFeatureName.WILD_SHAPE,
       levels: [2],
+      uses: {
+        amount: 2,
+        recharge: SlotRecharge.SHORT_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {

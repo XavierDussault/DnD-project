@@ -6,10 +6,14 @@ import { WeaponCategory } from "~dtos/enums/weapons/weapon-classification";
 import { HISTORY, INSIGHT, MEDICINE, PERSUASION, RELIGION } from "../skills";
 import { Source } from "~dtos/enums/source";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
-import { getAbilityScoresImprovementBaseOptions } from "../utils/classes-utils";
+import {
+  getAbilityScoresImprovementBaseOptions,
+  getChannelDivinityCharges,
+} from "../utils/classes-utils";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
 import { CLERIC_SUBLASSES } from "../subClasses/Cleric/cleric-subclasses";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export const CLERIC_2014: CharacterClass = {
   type: ClassName.CLERIC,
@@ -53,6 +57,11 @@ export const CLERIC_2014: CharacterClass = {
   features: [
     {
       name: ClassFeatureName.SPELLCASTING,
+      uses: {
+        amount: 0,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       descriptionFr: {
         paragraphs: [
           {
@@ -179,6 +188,11 @@ export const CLERIC_2014: CharacterClass = {
     {
       name: ClassFeatureName.CHANNEL_DIVINITY,
       levels: [2, 6, 18],
+      uses: {
+        amount: getChannelDivinityCharges,
+        recharge: SlotRecharge.SHORT_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {
@@ -267,6 +281,11 @@ export const CLERIC_2014: CharacterClass = {
     {
       name: ClassFeatureName.DIVINE_INTERVENTION,
       levels: [10, 20],
+      uses: {
+        amount: 1,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {

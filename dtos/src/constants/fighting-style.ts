@@ -1,6 +1,8 @@
 import { ClassName } from "~dtos/enums/class-name";
 import { FightingStyleName } from "~dtos/enums/fighting-style-name";
 import { Source } from "~dtos/enums/source";
+import { LimitedUse } from "~dtos/types/limited-use";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export interface FightingStyle {
   name: FightingStyleName;
@@ -8,6 +10,7 @@ export interface FightingStyle {
   source: Source;
   descriptionEn: { title: string; content: string[] };
   descriptionFr: { title: string; content: string[] };
+  uses?: LimitedUse;
 }
 
 export const ARCHERY: FightingStyle = {
@@ -179,6 +182,11 @@ export const SUPERIOR_TECHNIQUE: FightingStyle = {
   name: FightingStyleName.SUPERIOR_TECHNIQUE,
   classes: [ClassName.FIGHTER],
   source: Source.TASHAS_CAULDRON_OF_EVERYTHING,
+  uses: {
+    amount: 1,
+    recharge: SlotRecharge.SHORT_REST,
+    rechargeAmount: "all",
+  },
   descriptionEn: {
     title: "Superior Technique",
     content: [
@@ -188,7 +196,7 @@ export const SUPERIOR_TECHNIQUE: FightingStyle = {
   descriptionFr: {
     title: "Technique supérieure",
     content: [
-      "Vous apprenez une manœuvre de votre choix parmi celles disponibles pour l'archétype Maître de comat. Si une manœuvre que vous utilisez nécessite que votre cible effectue un jet de sauvegarde pour résister aux effets de la manœuvre, le DC du jet de sauvegarde est égal à 8 + votre bonus de maîtrise + votre modificateur de Force ou de Dextérité (au choix). Vous gagnez un dé de supériorité, qui est un d6 (ce dé s'ajoute à tous les dés de supériorité que vous possédez d'une autre source). Ce dé est utilisé pour alimenter vos manœuvres. Vous récupérez vos dés de supériorité dépensés lorsque vous terminez un court ou long repos.",
+      "Vous apprenez une manœuvre de votre choix parmi celles disponibles pour l'archétype Maître de combat. Si une manœuvre que vous utilisez nécessite que votre cible effectue un jet de sauvegarde pour résister aux effets de la manœuvre, le DC du jet de sauvegarde est égal à 8 + votre bonus de maîtrise + votre modificateur de Force ou de Dextérité (au choix). Vous gagnez un dé de supériorité, qui est un d6 (ce dé s'ajoute à tous les dés de supériorité que vous possédez d'une autre source). Ce dé est utilisé pour alimenter vos manœuvres. Vous récupérez vos dés de supériorité dépensés lorsque vous terminez un court ou long repos.",
     ],
   },
 };

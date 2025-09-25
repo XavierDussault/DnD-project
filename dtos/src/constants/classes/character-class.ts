@@ -28,6 +28,7 @@ import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { Language } from "~dtos/enums/languages/languages";
 import { DamageType } from "~dtos/enums/damage-type";
 import { Condition } from "~dtos/enums/conditions";
+import { LimitedUse } from "~dtos/types/limited-use";
 
 export const MULTICLASS_ABILITY_MINIMUM = 13;
 
@@ -75,6 +76,7 @@ export interface OptionGroup {
   isInfinite: boolean;
   options: (Option | DescribedOption)[];
   upgrades: { level?: number; times: number };
+  uses?: LimitedUse;
 }
 
 export interface Option {
@@ -94,6 +96,7 @@ export interface ClassFeature extends DescriptionText {
   levels: number[];
   darkvision?: number;
   options?: OptionGroup[];
+  uses?: LimitedUse;
 }
 
 export interface Feature extends DescriptionText {
