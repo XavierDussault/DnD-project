@@ -19,6 +19,7 @@ jobs:
       GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
       GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
       JWT_SECRET: ${{secrets.JWT_SECRET}}
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -38,4 +39,8 @@ jobs:
         with:
           args: deploy --only functions
         env:
+          ORIGIN: "https://dnd-project-web.web.app"
+          GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+          GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+          JWT_SECRET: ${{secrets.JWT_SECRET}}
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
