@@ -1,4 +1,5 @@
 import { SubClass } from "~dtos/constants/classes/character-class";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
@@ -33,6 +34,11 @@ export const SCHOOL_OF_DIVINATION: SubClass = {
     {
       name: SubClassFeatureName.PORTENT,
       levels: [2],
+      uses: {
+        amount: 2,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {
@@ -79,6 +85,11 @@ export const SCHOOL_OF_DIVINATION: SubClass = {
     {
       name: SubClassFeatureName.THE_THIRD_EYE,
       levels: [10],
+      uses: {
+        amount: 1,
+        recharge: SlotRecharge.SHORT_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {
@@ -109,6 +120,11 @@ export const SCHOOL_OF_DIVINATION: SubClass = {
     {
       name: SubClassFeatureName.GREATER_PORTENT,
       levels: [14],
+      uses: {
+        amount: 1,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {

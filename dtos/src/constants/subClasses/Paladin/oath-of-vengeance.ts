@@ -8,6 +8,7 @@ import {
   createUnorderedListDescription,
 } from "~dtos/utils/descriptionsUtils";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export const OATH_OF_VENGEANCE: SubClass = {
   name: SubClassName.OATH_OF_VENGEANCE,
@@ -44,6 +45,11 @@ export const OATH_OF_VENGEANCE: SubClass = {
     {
       name: ClassFeatureName.CHANNEL_DIVINITY,
       levels: [3],
+      uses: {
+        amount: 1,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {
@@ -118,6 +124,11 @@ export const OATH_OF_VENGEANCE: SubClass = {
     {
       name: SubClassFeatureName.AVENGING_ANGEL,
       levels: [20],
+      uses: {
+        amount: 1,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {

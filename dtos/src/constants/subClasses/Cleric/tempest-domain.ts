@@ -7,6 +7,9 @@ import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 import { getDivineStrikeFeature } from "./clericHelper";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { WeaponCategory } from "~dtos/enums/weapons/weapon-classification";
+import { getChargesFromModifier } from "~dtos/constants/utils/classes-utils";
+import { Ability } from "~dtos/enums/ability";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export const TEMPEST_DOMAIN: SubClass = {
   name: SubClassName.TEMPEST_DOMAIN,
@@ -69,6 +72,12 @@ export const TEMPEST_DOMAIN: SubClass = {
     {
       name: SubClassFeatureName.WRATH_OF_THE_STORM,
       levels: [1],
+      uses: {
+        amount: (character) =>
+          getChargesFromModifier(character, Ability.WISDOM),
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {
