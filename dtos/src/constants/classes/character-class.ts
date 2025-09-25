@@ -29,6 +29,7 @@ import { Language } from "~dtos/enums/languages/languages";
 import { DamageType } from "~dtos/enums/damage-type";
 import { Condition } from "~dtos/enums/conditions";
 import { LimitedUse } from "~dtos/types/limited-use";
+import { Choices } from "~dtos/dto/character-dto";
 
 export const MULTICLASS_ABILITY_MINIMUM = 13;
 
@@ -71,7 +72,7 @@ export interface SubClass extends Class, DescriptionText {
 }
 
 export interface OptionGroup {
-  section: "classSelection" | "background" | "species" | "abilityScores";
+  section: keyof Choices;
   type: string;
   isInfinite: boolean;
   options: (Option | DescribedOption)[];

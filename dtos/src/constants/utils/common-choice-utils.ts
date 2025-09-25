@@ -3,9 +3,10 @@ import { OptionGroup } from "../classes/character-class";
 import { ALL_TOOLS } from "~dtos/enums/tools/tool";
 import { ToolCategory } from "~dtos/enums/tools/tool-category";
 import { FEATS } from "../feats";
+import { Choices } from "~dtos/dto/character-dto";
 
 export function getLanguagesChoices(
-  section: "classSelection" | "background" | "species",
+  section: keyof Choices,
   times: number,
 ): OptionGroup {
   return {
@@ -21,7 +22,7 @@ export function getLanguagesChoices(
 }
 
 export function getToolsChoices(
-  section: "classSelection" | "background" | "species",
+  section: keyof Choices,
   times: number,
   categories?: ToolCategory[],
 ): OptionGroup {
@@ -40,7 +41,7 @@ export function getToolsChoices(
 }
 
 export function getFeatOptions(
-  section: "classSelection" | "background" | "species",
+  section: keyof Choices,
   level?: number,
 ): OptionGroup {
   return {
