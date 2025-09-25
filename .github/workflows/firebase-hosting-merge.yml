@@ -20,6 +20,8 @@ jobs:
     env:
       VITE_GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
       VITE_GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+      VITE_API_ORIGIN: https://dnd-project-web.web.app/api
+      VITE_CLIENT_URL: https://dnd-project-web.web.app/
 
     steps:
       - name: Checkout code
