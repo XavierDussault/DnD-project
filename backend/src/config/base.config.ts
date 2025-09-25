@@ -5,7 +5,6 @@ export const baseConfig = registerAs('base', () => ({
   logLevel: process.env.LOG_LEVEL,
   origin: process.env.ORIGIN,
   port: parseInt(process.env.PORT, 10) || 80,
-  clientOrigin: process.env.CLIENT_ORIGIN,
 }));
 
 export const BaseConfig = baseConfig.KEY;

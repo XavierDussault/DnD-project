@@ -4,10 +4,6 @@ export const configurationValidationSchema = Joi.object({
   ORIGIN: Joi.string().required(),
   PORT: Joi.number().optional(),
 
-  CLIENT_ORIGIN: Joi.string().required(),
-
-  ALLOWED_ORIGINS: Joi.string().required(),
-
   DATABASE_URL: Joi.string().optional(),
 
   GCP_PROJECT: Joi.string().optional(),
