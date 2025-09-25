@@ -19,6 +19,8 @@ import { WEAPONS } from "~dtos/enums/weapons/weapon";
 import { ALL_TOOLS } from "~dtos/enums/tools/tool";
 import { SKILLS } from "./skills";
 import { getTotalAbilityScore } from "./utils/classes-utils";
+import { LimitedUse } from "~dtos/types/limited-use";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export interface Feat extends DescriptionText {
   name: FeatName;
@@ -33,6 +35,7 @@ export interface Feat extends DescriptionText {
     abilities: Ability[];
     score: number;
   }[];
+  uses?: LimitedUse;
 }
 
 const meetAbilityScoreMinimum = (character: Character, ability: Ability) =>
@@ -504,7 +507,7 @@ const HEALER: Feat = {
           "Vous êtes un médecin compétent, ce qui vous permet de soigner rapidement les blessures et de remettre vos alliés au combat. Vous bénéficiez des avantages suivants :",
           createUnorderedListDescription([
             "Lorsque vous utilisez un kit de guérisseur pour stabiliser une créature mourante, cette créature récupère également 1 point de vie.",
-            "Par une action, vous pouvez dépenser une utilisation de votre trousse de soin pour soigner une créature et lui rendre 1d6 + 4 points de vie, plus un nombre de points de vie supplémentaire égal à son nombre maximal de dés de vie. La créature ne peut pas récupérer de points de vie grâce à ce don avant d'avoir terminé un repos court ou long.",
+            "Par une action, vous pouvez dépenser une utilisation de votre trousse de soin pour soigner une créature et lui rendre 1d6 + 4 points de vie, plus un nombre de points de vie supplémentaire égal à son nombre maximal de dés de vie. La créature ne peut pas récupérer de points de vie grâce à ce don avant d'avoir terminé un repos court  ou long.",
           ]),
         ],
       },
@@ -624,7 +627,7 @@ const INSPIRING_LEADER: Feat = {
     paragraphs: [
       {
         content: [
-          "Vous pouvez consacrer 10 minutes à inspirer vos compagnons et à renforcer leur détermination au combat. Ce faisant, choisissez jusqu'à six créatures alliées (vous y compris) dans un rayon de 9 mètres autour de vous, qui peuvent vous voir, vous entendre et vous comprendre. Chaque créature peut gagner un nombre de points de vie temporaires égal à votre niveau + votre modificateur de Charisme. Une créature ne peut pas gagner de points de vie temporaires grâce à ce don avant d'avoir terminé un repos court ou long.",
+          "Vous pouvez consacrer 10 minutes à inspirer vos compagnons et à renforcer leur détermination au combat. Ce faisant, choisissez jusqu'à six créatures alliées (vous y compris) dans un rayon de 9 mètres autour de vous, qui peuvent vous voir, vous entendre et vous comprendre. Chaque créature peut gagner un nombre de points de vie temporaires égal à votre niveau + votre modificateur de Charisme. Une créature ne peut pas gagner de points de vie temporaires grâce à ce don avant d'avoir terminé un repos court  ou long.",
         ],
       },
     ],
@@ -774,6 +777,7 @@ const LUCKY: Feat = {
   name: FeatName.LUCKY,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  uses: { amount: 3, recharge: SlotRecharge.LONG_REST, rechargeAmount: "all" },
   descriptionEn: {
     paragraphs: [
       {
@@ -876,6 +880,11 @@ const MAGIC_INITIATE_BARD: Feat = {
       upgrades: {
         times: 1,
       },
+      uses: {
+        amount: 1,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
     },
   ],
   descriptionEn: {
@@ -899,7 +908,7 @@ const MAGIC_INITIATE_BARD: Feat = {
           "Vous obtenez les avantages suivants:",
           createUnorderedListDescription([
             "Vous apprendrez deux tours de magie de votre choix parmi la liste de sorts de cette classe.",
-            "De plus, choisissez un sort de niveau 1 à apprendre dans cette même liste. Grâce à ce don, vous pouvez lancer le sort une fois à son niveau le plus bas, et vous devez terminer un repos long avant de pouvoir le lancer à nouveau de cette manière.",
+            "De plus, choisissez un sort de niveau 1 à apprendre dans cette même liste. Grâce à ce don, vous pouvez lancer le sort une fois à son niveau le plus bas, et vous devez terminer un long repos avant de pouvoir le lancer à nouveau de cette manière.",
             "Le Charisme est votre capacité à lancer ces sorts.",
           ]),
         ],
@@ -948,6 +957,11 @@ const MAGIC_INITIATE_CLERIC: Feat = {
       upgrades: {
         times: 1,
       },
+      uses: {
+        amount: 1,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
     },
   ],
   descriptionEn: {
@@ -971,7 +985,7 @@ const MAGIC_INITIATE_CLERIC: Feat = {
           "Vous obtenez les avantages suivants:",
           createUnorderedListDescription([
             "Vous apprendrez deux tours de magie de votre choix parmi la liste de sorts de cette classe.",
-            "De plus, choisissez un sort de niveau 1 à apprendre dans cette même liste. Grâce à ce don, vous pouvez lancer le sort une fois à son niveau le plus bas, et vous devez terminer un repos long avant de pouvoir le lancer à nouveau de cette manière.",
+            "De plus, choisissez un sort de niveau 1 à apprendre dans cette même liste. Grâce à ce don, vous pouvez lancer le sort une fois à son niveau le plus bas, et vous devez terminer un long repos avant de pouvoir le lancer à nouveau de cette manière.",
             "La Sagesse est votre capacité à lancer ces sorts.",
           ]),
         ],
@@ -1020,6 +1034,11 @@ const MAGIC_INITIATE_DRUID: Feat = {
       upgrades: {
         times: 1,
       },
+      uses: {
+        amount: 1,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
     },
   ],
   descriptionEn: {
@@ -1043,7 +1062,7 @@ const MAGIC_INITIATE_DRUID: Feat = {
           "Vous obtenez les avantages suivants:",
           createUnorderedListDescription([
             "Vous apprendrez deux tours de magie de votre choix parmi la liste de sorts de cette classe.",
-            "De plus, choisissez un sort de niveau 1 à apprendre dans cette même liste. Grâce à ce don, vous pouvez lancer le sort une fois à son niveau le plus bas, et vous devez terminer un repos long avant de pouvoir le lancer à nouveau de cette manière.",
+            "De plus, choisissez un sort de niveau 1 à apprendre dans cette même liste. Grâce à ce don, vous pouvez lancer le sort une fois à son niveau le plus bas, et vous devez terminer un long repos avant de pouvoir le lancer à nouveau de cette manière.",
             "La Sagesse est votre capacité à lancer ces sorts.",
           ]),
         ],
@@ -1092,6 +1111,11 @@ const MAGIC_INITIATE_SORCERER: Feat = {
       upgrades: {
         times: 1,
       },
+      uses: {
+        amount: 1,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
     },
   ],
   descriptionEn: {
@@ -1115,7 +1139,7 @@ const MAGIC_INITIATE_SORCERER: Feat = {
           "Vous obtenez les avantages suivants:",
           createUnorderedListDescription([
             "Vous apprendrez deux tours de magie de votre choix parmi la liste de sorts de cette classe.",
-            "De plus, choisissez un sort de niveau 1 à apprendre dans cette même liste. Grâce à ce don, vous pouvez lancer le sort une fois à son niveau le plus bas, et vous devez terminer un repos long avant de pouvoir le lancer à nouveau de cette manière.",
+            "De plus, choisissez un sort de niveau 1 à apprendre dans cette même liste. Grâce à ce don, vous pouvez lancer le sort une fois à son niveau le plus bas, et vous devez terminer un long repos avant de pouvoir le lancer à nouveau de cette manière.",
             "Le Charisme est votre capacité à lancer ces sorts.",
           ]),
         ],
@@ -1164,6 +1188,11 @@ const MAGIC_INITIATE_WARLOCK: Feat = {
       upgrades: {
         times: 1,
       },
+      uses: {
+        amount: 1,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
     },
   ],
   descriptionEn: {
@@ -1187,7 +1216,7 @@ const MAGIC_INITIATE_WARLOCK: Feat = {
           "Vous obtenez les avantages suivants:",
           createUnorderedListDescription([
             "Vous apprendrez deux tours de magie de votre choix parmi la liste de sorts de cette classe.",
-            "De plus, choisissez un sort de niveau 1 à apprendre dans cette même liste. Grâce à ce don, vous pouvez lancer le sort une fois à son niveau le plus bas, et vous devez terminer un repos long avant de pouvoir le lancer à nouveau de cette manière.",
+            "De plus, choisissez un sort de niveau 1 à apprendre dans cette même liste. Grâce à ce don, vous pouvez lancer le sort une fois à son niveau le plus bas, et vous devez terminer un long repos avant de pouvoir le lancer à nouveau de cette manière.",
             "Le Charisme est votre capacité à lancer ces sorts.",
           ]),
         ],
@@ -1236,6 +1265,11 @@ const MAGIC_INITIATE_WIZARD: Feat = {
       upgrades: {
         times: 1,
       },
+      uses: {
+        amount: 1,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
     },
   ],
   descriptionEn: {
@@ -1259,7 +1293,7 @@ const MAGIC_INITIATE_WIZARD: Feat = {
           "Vous obtenez les avantages suivants:",
           createUnorderedListDescription([
             "Vous apprendrez deux tours de magie de votre choix parmi la liste de sorts de cette classe.",
-            "De plus, choisissez un sort de niveau 1 à apprendre dans cette même liste. Grâce à ce don, vous pouvez lancer le sort une fois à son niveau le plus bas, et vous devez terminer un repos long avant de pouvoir le lancer à nouveau de cette manière.",
+            "De plus, choisissez un sort de niveau 1 à apprendre dans cette même liste. Grâce à ce don, vous pouvez lancer le sort une fois à son niveau le plus bas, et vous devez terminer un long repos avant de pouvoir le lancer à nouveau de cette manière.",
             "L'Intelligence est votre capacité à lancer ces sorts.",
           ]),
         ],
@@ -1281,6 +1315,11 @@ const MARTIAL_ADEPT: Feat = {
       options: mapManeuver(),
     },
   ],
+  uses: {
+    amount: 1,
+    recharge: SlotRecharge.SHORT_REST,
+    rechargeAmount: "all",
+  },
   descriptionEn: {
     paragraphs: [
       {
@@ -1301,7 +1340,7 @@ const MARTIAL_ADEPT: Feat = {
           "Votre entraînement martial vous permet d'effectuer des manœuvres de combat spéciales. Vous bénéficiez des avantages suivants :",
           createUnorderedListDescription([
             "Vous apprenez deux manœuvres de votre choix parmi celles disponibles pour l'archétype Maître de guerre dans la classe du guerrier. Si une manœuvre que vous utilisez nécessite un jet de sauvegarde de votre cible pour résister à ses effets, le DC du jet de sauvegarde est égal à 8 + votre bonus de maîtrise + votre modificateur de Force ou de Dextérité (au choix).",
-            "Vous gagnez un dé de supériorité, soit un d6 (ce dé s'ajoute à tous vos dés de supériorité provenant d'une autre source). Ce dé sert à alimenter vos manœuvres. Un dé de supériorité est dépensé lorsque vous l'utilisez. Vous récupérez vos dés de supériorité dépensés à la fin d'un repos court ou long.",
+            "Vous gagnez un dé de supériorité, soit un d6 (ce dé s'ajoute à tous vos dés de supériorité provenant d'une autre source). Ce dé sert à alimenter vos manœuvres. Un dé de supériorité est dépensé lorsque vous l'utilisez. Vous récupérez vos dés de supériorité dépensés à la fin d'un repos court  ou long.",
           ]),
         ],
       },
