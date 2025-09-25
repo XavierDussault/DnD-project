@@ -19,15 +19,18 @@ function BuilderMenuItem({
   page = undefined,
 }: MenuItemProps) {
   const menuRoutes = getBuilderMenuRoutes("en");
+  const routeIndex =
+    menuRoutes.findIndex((menuRoute) => menuRoute.tabName === route.tabName) +
+    1;
 
-  const stepNumber = `${index - 1}. `;
-  const isFirst = index === 1;
-  const isLast = index === menuRoutes.length;
+  const stepNumber = `${index}. `;
+  const isFirst = routeIndex === 1;
+  const isLast = routeIndex === menuRoutes.length;
   const isFirstOrLast = isFirst || isLast;
-  const isInRange = index > 0 && index <= menuRoutes.length;
+  const isRoute = !!route.tabName;
 
   return (
-    isInRange && (
+    isRoute && (
       <div
         className="flex justify-center text-center md:px-[5px] md:py-0"
         key={isHelpActive ? route.help : route.form}

@@ -8,7 +8,7 @@ export default function BottomNav({ navButtonText }: Props) {
   const { page, characterId, previousPage, nextPage, canNavigate } =
     useNavigationData();
   return (
-    <div className="fixed inset-x-0 bottom-0 z-10 flex justify-end bg-[#333333]">
+    <div className="fixed inset-x-0 bottom-0 z-10 flex justify-end bg-[#333333] md:hidden">
       <a
         className={`border-l-2 border-[#585858] px-5 py-2.5 font-roboto-condensed text-sm font-bold uppercase visited:text-white ${
           previousPage && canNavigate

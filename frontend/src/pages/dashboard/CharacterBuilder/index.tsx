@@ -97,64 +97,58 @@ function Main() {
             navButtonText={navText}
           />
           {/* TODO gestion des hover, mobile*/}
-          <div className="mx-auto md:max-w-[685px]">
-            <div>
-              <a
-                href={
-                  previousPage &&
-                  `/characters/builder/${characterId}/${previousPage}-${
-                    page?.includes("manage") ? "manage" : "help"
-                  }`
-                }
-                onClick={(e) => {
-                  if (!canNavigate) {
-                    e.preventDefault();
-                  }
-                }}
-              >
-                <div
-                  className={`right-1/2  top-[245px] mr-[340px] hidden cursor-pointer items-center rounded-[3px] bg-[#1c9aef] text-white opacity-40 transition-all duration-200 hover:opacity-100 ${
-                    previousPage && canNavigate
-                      ? ""
-                      : "bg-[#eaeaea] text-[#777777]"
-                  } md:flex`}
-                >
-                  <div className="flex items-center justify-center size-[35px]">
-                    <Lucide icon="ChevronLeft" strokeWidth={4} size={30} />
-                  </div>
-                  <div className="box-content max-w-0 overflow-hidden text-center text-xs uppercase  transition-all duration-200 hover:mr-2.5 hover:max-w-[200px]">
-                    {navText.previous}
-                  </div>
-                </div>
-              </a>
-            </div>
-            <a
-              href={
-                nextPage &&
-                `/characters/builder/${characterId}/${nextPage}-${
-                  page?.includes("manage") ? "manage" : "help"
-                }`
+          <a
+            href={
+              previousPage &&
+              `/characters/builder/${characterId}/${previousPage}-${
+                page?.includes("manage") ? "manage" : "help"
+              }`
+            }
+            onClick={(e) => {
+              if (!canNavigate) {
+                e.preventDefault();
               }
-              onClick={(e) => {
-                if (!canNavigate) {
-                  e.preventDefault();
-                }
-              }}
+            }}
+          >
+            <div
+              className={`fixed right-1/2 top-[245px] mr-[340px] hidden cursor-pointer items-center rounded-[3px] bg-[#1c9aef] text-white opacity-40 transition-all duration-200 hover:opacity-100 ${
+                previousPage && canNavigate ? "" : "bg-[#eaeaea] text-[#777777]"
+              } md:inline-flex`}
             >
-              <div
-                className={`fixed left-1/2  top-[245px] ml-[340px]  xl:ml-[420px] hidden cursor-pointer items-center rounded-[3px] bg-[#1c9aef] text-white opacity-40 transition-all duration-200 hover:opacity-100 ${
-                  nextPage && canNavigate ? "" : "bg-[#eaeaea] text-[#777777]"
-                } md:flex`}
-              >
-                <div className="box-content max-w-0 overflow-hidden text-center text-xs uppercase  transition-all duration-200 hover:ml-2.5 hover:max-w-[200px]">
-                  {navText.next}
-                </div>
-                <div className="flex size-[35px] items-center justify-center ">
-                  <Lucide icon="ChevronRight" strokeWidth={4} size={30} />
-                </div>
+              <div className="flex items-center justify-center size-[35px]">
+                <Lucide icon="ChevronLeft" strokeWidth={4} size={30} />
               </div>
-            </a>
-          </div>
+              <div className="box-content max-w-0 overflow-hidden text-center text-xs uppercase  transition-all duration-200 hover:mr-2.5 hover:max-w-[200px]">
+                {navText.previous}
+              </div>
+            </div>
+          </a>
+          <a
+            href={
+              nextPage &&
+              `/characters/builder/${characterId}/${nextPage}-${
+                page?.includes("manage") ? "manage" : "help"
+              }`
+            }
+            onClick={(e) => {
+              if (!canNavigate) {
+                e.preventDefault();
+              }
+            }}
+          >
+            <div
+              className={`fixed left-1/2  top-[245px] ml-[340px]  xl:ml-[420px] hidden cursor-pointer items-center rounded-[3px] bg-[#1c9aef] text-white opacity-40 transition-all duration-200 hover:opacity-100 ${
+                nextPage && canNavigate ? "" : "bg-[#eaeaea] text-[#777777]"
+              } md:inline-flex`}
+            >
+              <div className="box-content max-w-0 overflow-hidden text-center text-xs uppercase  transition-all duration-200 hover:ml-2.5 hover:max-w-[200px]">
+                {navText.next}
+              </div>
+              <div className="flex size-[35px] items-center justify-center ">
+                <Lucide icon="ChevronRight" strokeWidth={4} size={30} />
+              </div>
+            </div>
+          </a>
           <div className="mx-auto md:max-w-[685px]">
             <div className="p-[15px]">
               <div className="">

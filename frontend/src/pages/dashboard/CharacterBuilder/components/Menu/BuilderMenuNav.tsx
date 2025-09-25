@@ -1,7 +1,7 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import clsx from "clsx";
 import { useTranslation } from "react-i18next";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import {
   BuilderPageRoutes,
@@ -31,6 +31,8 @@ function BuilderMenuNav({
     slidesToScroll: 1,
     containScroll: "trimSnaps",
   });
+  const [menuItems, setMenuItems] = useState<BuilderPageRoutes[]>([]);
+
   const isHelpActive = pathname.includes("-help");
   const menuRoutes = getBuilderMenuRoutes(i18n.language);
   const navigate = useNavigate();
@@ -58,6 +60,15 @@ function BuilderMenuNav({
       emblaApi.scrollTo(currentIndex);
     }
   }, [emblaApi, menuRoutes, page]);
+
+  useEffect(() => {
+    const screenWidth = window.screen.width;
+    if (screenWidth < 748) {
+      setMenuItems([{}, ...menuRoutes, {}] as BuilderPageRoutes[]);
+    } else {
+      setMenuItems(menuRoutes);
+    }
+  }, [window.screen.width]);
 
   return (
     <div className="fixed inset-x-0 top-[79px] z-[11] ml-auto flex w-full justify-center gap-x-1.5 bg-[#333333] md:relative md:top-0 md:z-[2] md:mb-5 md:bg-transparent md:px-2.5 md:py-0">
@@ -93,18 +104,16 @@ function BuilderMenuNav({
 
       <div className="relative overflow-hidden mx-12 md:hidden" ref={emblaRef}>
         <div className="flex w-full">
-          {([{}, ...menuRoutes, {}] as BuilderPageRoutes[]).map(
-            (route, index) => (
-              <div key={route.form} className="min-w-0 flex-[0_0_33%]">
-                <BuilderMenuItem
-                  route={route}
-                  index={index}
-                  isHelpActive={false}
-                  page={page}
-                />
-              </div>
-            ),
-          )}
+          {menuItems.map((route, index) => (
+            <div key={route.form} className="min-w-0 flex-[0_0_33%]">
+              <BuilderMenuItem
+                route={route}
+                index={index}
+                isHelpActive={false}
+                page={page}
+              />
+            </div>
+          ))}
         </div>
       </div>
 

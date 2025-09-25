@@ -15,11 +15,13 @@ import { AuthModule } from './auth/auth.module';
 import { AccountModule } from './account/account.module';
 import { CharacterModule } from './character/character.module';
 
+const isProd = !!process.env.FUNCTION_NAME || !!process.env.FIREBASE_CONFIG;
+
 @Module({
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
-      envFilePath: ['.env'],
+      envFilePath: isProd ? undefined : ['.env'],
       load: [baseConfig, cloudConfig],
       validationSchema: configurationValidationSchema,
       validationOptions: {
