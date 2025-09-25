@@ -15,10 +15,13 @@ import { Source } from "~dtos/enums/source";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import {
   getAbilityScoresImprovementBaseOptions,
+  getChargesFromModifier,
   getFightingStyleInformations,
+  getLayOnHandPool,
 } from "../utils/classes-utils";
 import { HALFCASTER_SPELL_SLOTS } from "./spellSlots";
 import { PALADIN_SUBLASSES } from "../subClasses/Paladin/paladin-subclasses";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export const PALADIN_2014: CharacterClass = {
   type: ClassName.PALADIN,
@@ -54,6 +57,12 @@ export const PALADIN_2014: CharacterClass = {
     {
       name: ClassFeatureName.DIVINE_SENSE,
       levels: [1],
+      uses: {
+        amount: (character) =>
+          getChargesFromModifier(character, Ability.CHARISMA, 1),
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {
@@ -78,6 +87,11 @@ export const PALADIN_2014: CharacterClass = {
     {
       name: ClassFeatureName.LAY_ON_HANDS,
       levels: [2],
+      uses: {
+        amount: getLayOnHandPool,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {
@@ -110,6 +124,11 @@ export const PALADIN_2014: CharacterClass = {
     {
       name: ClassFeatureName.SPELLCASTING,
       levels: [2],
+      uses: {
+        amount: 0,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {
@@ -352,6 +371,12 @@ export const PALADIN_2014: CharacterClass = {
     {
       name: ClassFeatureName.CLEANSING_TOUCH,
       levels: [14],
+      uses: {
+        amount: (character) =>
+          getChargesFromModifier(character, Ability.CHARISMA),
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {

@@ -6,6 +6,7 @@ import { mapManeuver } from "./fighterHelper";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 import { getToolsChoices } from "~dtos/constants/utils/common-choice-utils";
 import { ToolCategory } from "~dtos/enums/tools/tool-category";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export const BATTLE_MASTER: SubClass = {
   name: SubClassName.BATTLE_MASTER,
@@ -45,6 +46,11 @@ export const BATTLE_MASTER: SubClass = {
           options: mapManeuver(),
         },
       ],
+      uses: {
+        amount: 4,
+        recharge: SlotRecharge.SHORT_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {

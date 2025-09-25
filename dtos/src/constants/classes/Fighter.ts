@@ -16,9 +16,12 @@ import {
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import {
   getAbilityScoresImprovementBaseOptions,
+  getActionSurgeCharges,
   getFightingStyleInformations,
+  getIndomitaleCharges,
 } from "../utils/classes-utils";
 import { FIGHTER_SUBCLASSES } from "../subClasses/Fighter/fighter-subclasses";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export const FIGHTER_2014: CharacterClass = {
   type: ClassName.FIGHTER,
@@ -67,6 +70,11 @@ export const FIGHTER_2014: CharacterClass = {
     {
       name: ClassFeatureName.SECOND_WIND,
       levels: [1],
+      uses: {
+        amount: 1,
+        recharge: SlotRecharge.SHORT_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {
@@ -80,7 +88,7 @@ export const FIGHTER_2014: CharacterClass = {
         paragraphs: [
           {
             content: [
-              "Vous disposez d’une réserve d’endurance limitée sur laquelle vous pouvez puiser pour vous protéger du danger. A votre tour, vous pouvez utiliser une action bonus pour récupérer des points de vie égaux à 1d10 + votre niveau de combattant. Une fois que vous utilisez cette fonctionnalité, vous devez terminer un court ou long repos avant de pouvoir l'utiliser à nouveau.",
+              "Vous disposez d’une réserve d’endurance limitée sur laquelle vous pouvez puiser pour vous protéger du danger. À votre tour, vous pouvez utiliser une action bonus pour récupérer des points de vie égaux à 1d10 + votre niveau de guerrier. Une fois que vous utilisez cette fonctionnalité, vous devez terminer un court ou long repos avant de pouvoir l'utiliser à nouveau.",
             ],
           },
         ],
@@ -89,6 +97,11 @@ export const FIGHTER_2014: CharacterClass = {
     {
       name: ClassFeatureName.ACTION_SURGE,
       levels: [2, 17],
+      uses: {
+        amount: getActionSurgeCharges,
+        recharge: SlotRecharge.SHORT_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {
@@ -163,6 +176,11 @@ export const FIGHTER_2014: CharacterClass = {
     {
       name: ClassFeatureName.INDOMITABLE,
       levels: [9, 13, 17],
+      uses: {
+        amount: getIndomitaleCharges,
+        recharge: SlotRecharge.SHORT_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {

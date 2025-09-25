@@ -6,6 +6,7 @@ import { SUBCLASSCASTER_SPELL_SLOTS } from "~dtos/constants/classes/spellSlots";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export const ARCANE_TRICKSTER: SubClass = {
   name: SubClassName.ARCANE_TRICKSTER,
@@ -39,6 +40,11 @@ export const ARCANE_TRICKSTER: SubClass = {
     {
       name: ClassFeatureName.SPELLCASTING,
       levels: [3],
+      uses: {
+        amount: 0,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {
@@ -201,6 +207,11 @@ export const ARCANE_TRICKSTER: SubClass = {
     {
       name: SubClassFeatureName.SPELL_THIEF,
       levels: [17],
+      uses: {
+        amount: 1,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {

@@ -25,6 +25,7 @@ import { HALFCASTER_SPELL_SLOTS } from "./spellSlots";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 import { RANGER_SUBCLASSES } from "../subClasses/Ranger/ranger-subclasses";
 import { getLanguagesChoices } from "../utils/common-choice-utils";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export const RANGER_2014: CharacterClass = {
   type: ClassName.RANGER,
@@ -184,6 +185,11 @@ export const RANGER_2014: CharacterClass = {
     {
       name: ClassFeatureName.SPELLCASTING,
       levels: [2],
+      uses: {
+        amount: 0,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {

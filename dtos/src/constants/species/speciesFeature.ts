@@ -24,6 +24,7 @@ import {
 } from "~dtos/utils/descriptionsUtils";
 import { DRACONIC_ANCESTRIES } from "~dtos/enums/draconic-ancestry/draconicAncestry";
 import { getFeatOptions } from "../utils/common-choice-utils";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export const DWARVEN_RESILIENCE: SpeciesFeature = {
   name: SpeciesFeatureName.DWARVEN_RESILIENCE,
@@ -267,8 +268,24 @@ export const DROW_MAGIC: SpeciesFeature = {
   name: SpeciesFeatureName.DROW_MAGIC,
   spells: [
     { spellName: SpellName.DANCING_LIGHTS, level: 1 },
-    { spellName: SpellName.FAERIE_FIRE, level: 3 },
-    { spellName: SpellName.DARKNESS, level: 5 },
+    {
+      spellName: SpellName.FAERIE_FIRE,
+      level: 3,
+      uses: {
+        amount: 1,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
+    },
+    {
+      spellName: SpellName.DARKNESS,
+      level: 5,
+      uses: {
+        amount: 1,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
+    },
   ],
   descriptionEn: {
     paragraphs: [
@@ -283,7 +300,7 @@ export const DROW_MAGIC: SpeciesFeature = {
     paragraphs: [
       {
         content: [
-          "Vous connaissez le tour de magie Lumières dansantes . Au niveau 3, vous pouvez lancer le sort Lueur féerique une fois avec cette aptitude et retrouver cette capacité à la fin d'un long repos. Au niveau 5, vous pouvez lancer le sort Ténèbres une fois et retrouver cette capacité à la fin d'un repos long. Le Charisme est votre capacité d'incantation pour ces sorts.",
+          "Vous connaissez le tour de magie Lumières dansantes. Au niveau 3, vous pouvez lancer le sort Lueur féerique une fois avec cette aptitude et retrouver cette capacité à la fin d'un long repos. Au niveau 5, vous pouvez lancer le sort Ténèbres une fois et retrouver cette capacité à la fin d'un long repos. Le Charisme est votre capacité d'incantation pour ces sorts.",
         ],
       },
     ],
@@ -692,6 +709,7 @@ export const DRACONIC_ANCESTRY: SpeciesFeature = {
 
 export const BREATH_WEAPON: SpeciesFeature = {
   name: SpeciesFeatureName.BREATH_WEAPON,
+  uses: { amount: 1, recharge: SlotRecharge.SHORT_REST, rechargeAmount: "all" },
   descriptionEn: {
     paragraphs: [
       {
@@ -705,7 +723,7 @@ export const BREATH_WEAPON: SpeciesFeature = {
     paragraphs: [
       {
         content: [
-          "Vous pouvez utiliser votre action pour exhaler une énergie destructrice. Elle inflige des dégâts dans une zone déterminée par votre ascendance. Lorsque vous utilisez votre souffle, toutes les créatures présentes doivent effectuer un jet de sauvegarde, dont le type est déterminé par votre ascendance. Le DD de ce jet est de 8 + votre modificateur de Constitution + votre bonus de maîtrise. Une créature subit 2d6 dégâts en cas d'échec, et la moitié en cas de réussite. Les dégâts augmentent à 3d6 au niveau 6, 4d6 au niveau 11 et 5d6 au niveau 16. Après avoir utilisé votre souffle, vous ne pouvez plus l'utiliser avant d'avoir effectué un repos court ou long.",
+          "Vous pouvez utiliser votre action pour exhaler une énergie destructrice. Elle inflige des dégâts dans une zone déterminée par votre ascendance. Lorsque vous utilisez votre souffle, toutes les créatures présentes doivent effectuer un jet de sauvegarde, dont le type est déterminé par votre ascendance. Le DD de ce jet est de 8 + votre modificateur de Constitution + votre bonus de maîtrise. Une créature subit 2d6 dégâts en cas d'échec, et la moitié en cas de réussite. Les dégâts augmentent à 3d6 au niveau 6, 4d6 au niveau 11 et 5d6 au niveau 16. Après avoir utilisé votre souffle, vous ne pouvez plus l'utiliser avant d'avoir effectué un repos court  ou long.",
         ],
       },
     ],
@@ -922,7 +940,7 @@ export const RELENTLESS_ENDURANCE: SpeciesFeature = {
     paragraphs: [
       {
         content: [
-          "Lorsque vous êtes réduit à 0 point de vie sans être tué, vous pouvez le réduire à 1 point de vie. Vous ne pouvez pas réutiliser cette capacité avant d'avoir terminé un repos long.",
+          "Lorsque vous êtes réduit à 0 point de vie sans être tué, vous pouvez le réduire à 1 point de vie. Vous ne pouvez pas réutiliser cette capacité avant d'avoir terminé un long repos.",
         ],
       },
     ],
@@ -990,7 +1008,7 @@ export const INFERNAL_LEGACY: SpeciesFeature = {
     paragraphs: [
       {
         content: [
-          "Vous connaissez le tour de magie Thaumaturgie . Au niveau 3, vous pouvez lancer le sort Représailles infernales une fois comme sort de niveau 2. Au niveau 5, vous pouvez également lancer le sort Ténèbres une fois. Vous devez terminer un repos long pour lancer à nouveau ces sorts avec ce trait. Le Charisme est votre capacité de lancer ces sorts.",
+          "Vous connaissez le tour de magie Thaumaturgie . Au niveau 3, vous pouvez lancer le sort Représailles infernales une fois comme sort de niveau 2. Au niveau 5, vous pouvez également lancer le sort Ténèbres une fois. Vous devez terminer un long repos pour lancer à nouveau ces sorts avec ce trait. Le Charisme est votre capacité de lancer ces sorts.",
         ],
       },
     ],

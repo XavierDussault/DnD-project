@@ -14,7 +14,7 @@ import { LanguageTextFr } from "../../Character/LanguageTextFr";
 import { HumanoidRaceTextFr } from "../../Enemy/HumanoidRaceTextFr";
 import { MetamagicTextFr } from "../../Character/MetamagicTextFr";
 import { PactBoonTextFr } from "../../Character/PactBoonTextFr";
-import { EldritchInvocationFr as EldritchInvocationFr } from "../../Character/EldritchInvocationTextFr";
+import { EldritchInvocationFr } from "../../Character/EldritchInvocationTextFr";
 import { SpellTextFr } from "../../Character/SpellTextFr";
 import { SpellManagementTextFr } from "./SpellManagement/SpellManagementTextFr";
 import { CharacterSubClassTextFr } from "../../Character/CharacterSubClassTextFr";

@@ -1,4 +1,5 @@
 import { SubClass } from "~dtos/constants/classes/character-class";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
@@ -94,6 +95,11 @@ export const SCHOOL_OF_TRANSMUTATION: SubClass = {
     {
       name: SubClassFeatureName.SHAPECHANGER,
       levels: [10],
+      uses: {
+        amount: 1,
+        recharge: SlotRecharge.SHORT_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {
@@ -118,6 +124,11 @@ export const SCHOOL_OF_TRANSMUTATION: SubClass = {
     {
       name: SubClassFeatureName.MASTER_TRANSMUTER,
       levels: [14],
+      uses: {
+        amount: 1,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {
@@ -135,7 +146,7 @@ export const SCHOOL_OF_TRANSMUTATION: SubClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 14, vous pouvez utiliser votre action pour consommer d'un seul coup la réserve de magie de transmutation contenue dans votre pierre de transmutation. Ce faisant, choisissez l'un des effets suivants : votre pierre de transmutation est détruite et ne peut être reconstituée qu'après un repos long.",
+              "À partir du niveau 14, vous pouvez utiliser votre action pour consommer d'un seul coup la réserve de magie de transmutation contenue dans votre pierre de transmutation. Ce faisant, choisissez l'un des effets suivants : votre pierre de transmutation est détruite et ne peut être reconstituée qu'après un long repos.",
               "<strong>Transformation majeure.</strong> Vous pouvez transmuter un objet non magique – pas plus grand qu'un cube de 1,50 m – en un autre objet non magique de taille et de masse similaires, et de valeur égale ou inférieure. Vous devez passer 10 minutes à manipuler l'objet pour le transformer.",
               "<strong>Panacée.</strong> Vous supprimez toutes les malédictions, maladies et poisons affectant une créature que vous touchez avec la pierre du transmutateur. La créature récupère également tous ses points de vie.",
               "<strong>Restaurer la vie.</strong> Vous lancez le sort Relever les morts sur une créature que vous touchez avec la pierre du transmutateur, sans dépenser d'emplacement de sort ni avoir besoin d'avoir le sort dans votre grimoire.",

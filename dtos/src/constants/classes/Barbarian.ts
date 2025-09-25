@@ -13,9 +13,13 @@ import {
   SURVIVAL,
 } from "../skills";
 import { CharacterClass } from "./character-class";
-import { getAbilityScoresImprovementBaseOptions } from "../utils/classes-utils";
+import {
+  getAbilityScoresImprovementBaseOptions,
+  getRageCharges,
+} from "../utils/classes-utils";
 import { BARBARIAN_SUBCLASSES } from "../subClasses/Barbarian/barbarian-subclasses";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export const BARBARIAN_2014: CharacterClass = {
   type: ClassName.BARBARIAN,
@@ -86,6 +90,11 @@ export const BARBARIAN_2014: CharacterClass = {
     {
       name: ClassFeatureName.RAGE,
       levels: [1],
+      uses: {
+        amount: getRageCharges,
+        recharge: SlotRecharge.SHORT_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {

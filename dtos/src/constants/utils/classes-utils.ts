@@ -9,8 +9,9 @@ import { OptionGroup, Option, ClassFeature } from "../classes/character-class";
 import { SKILLS } from "~dtos/constants/skills";
 import { THIEVES_TOOLS } from "~dtos/enums/tools/tool";
 import { Metamagic } from "~dtos/enums/metamagic";
-import { AbilityScores } from "~dtos/dto/character-dto";
+import { AbilityScores, Character } from "~dtos/dto/character-dto";
 import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
+import { findReferenceClass } from "~dtos/utils/classNameUtils";
 
 export function getAbilityScoresImprovementBaseOptions(): ClassFeature {
   return {
@@ -176,3 +177,80 @@ export function getAbilityScoreModifier(
 
   return Math.floor((totalScore - 10) / 2);
 }
+
+const getClassLevel = (character: Character, className: ClassName): number =>
+  character.classes.find((c) => c.name === className)?.level ?? 0;
+
+const getChargesByLevel = (
+  level: number,
+  thresholds: { minLevel: number; charges: number }[],
+): number => {
+  for (const { minLevel, charges } of thresholds) {
+    if (level >= minLevel) {
+      return charges;
+    }
+  }
+  return 0;
+};
+
+export const getChargesFromModifier = (
+  character: Character,
+  ability: Ability,
+  base = 0,
+): number => {
+  const modifier = getAbilityScoreModifier(ability, character.abilityScores);
+  return Math.max(1, modifier + base);
+};
+
+export const getRageCharges = (character: Character) => {
+  const level = getClassLevel(character, ClassName.BARBARIAN);
+  if (level === 0) {
+    return 0;
+  }
+
+  const barbarian = findReferenceClass(ClassName.BARBARIAN, level);
+  const rageCharges = barbarian?.table?.columns?.find(
+    (col) => col.key === "rages",
+  )?.values;
+
+  return (rageCharges?.at(level - 1) as number) ?? 0;
+};
+
+export const getChannelDivinityCharges = (character: Character) =>
+  getChargesByLevel(getClassLevel(character, ClassName.CLERIC), [
+    { minLevel: 19, charges: 3 },
+    { minLevel: 7, charges: 2 },
+    { minLevel: 1, charges: 1 },
+  ]);
+
+export const getActionSurgeCharges = (character: Character) =>
+  getChargesByLevel(getClassLevel(character, ClassName.FIGHTER), [
+    { minLevel: 18, charges: 2 },
+    { minLevel: 1, charges: 1 },
+  ]);
+
+export const getIndomitaleCharges = (character: Character) =>
+  getChargesByLevel(getClassLevel(character, ClassName.FIGHTER), [
+    { minLevel: 18, charges: 3 },
+    { minLevel: 14, charges: 2 },
+    { minLevel: 1, charges: 1 },
+  ]);
+
+export const getKiPointsCharges = (character: Character) => {
+  const level = getClassLevel(character, ClassName.MONK);
+  if (level === 0) {
+    return 0;
+  }
+
+  const monk = findReferenceClass(ClassName.MONK, level);
+  const kiPoints = monk?.table?.columns?.find((col) => col.key === "kiPoints")
+    ?.values;
+
+  return (kiPoints?.at(level - 1) as number) ?? 0;
+};
+
+export const getLayOnHandPool = (character: Character) => {
+  const level = getClassLevel(character, ClassName.PALADIN);
+
+  return level * 5;
+};

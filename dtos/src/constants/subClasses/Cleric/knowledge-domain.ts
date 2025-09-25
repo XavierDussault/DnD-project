@@ -6,6 +6,7 @@ import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 import { getPotentSpellCastingFeature } from "./clericHelper";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export const KNOWLEDGE_DOMAIN: SubClass = {
   name: SubClassName.KNOWLEDGE_DOMAIN,
@@ -100,6 +101,11 @@ export const KNOWLEDGE_DOMAIN: SubClass = {
     {
       name: SubClassFeatureName.READ_THOUGHTS,
       levels: [6],
+      uses: {
+        amount: 1,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {
@@ -129,6 +135,11 @@ export const KNOWLEDGE_DOMAIN: SubClass = {
     {
       name: SubClassFeatureName.VISIONS_OF_THE_PAST,
       levels: [17],
+      uses: {
+        amount: 1,
+        recharge: SlotRecharge.SHORT_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {

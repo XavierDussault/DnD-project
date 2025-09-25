@@ -4,6 +4,7 @@ import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
 import { SUBCLASSCASTER_SPELL_SLOTS } from "~dtos/constants/classes/spellSlots";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export const ELDRITCH_KNIGHT: SubClass = {
   name: SubClassName.ELDRITCH_KNIGHT,
@@ -34,6 +35,11 @@ export const ELDRITCH_KNIGHT: SubClass = {
     {
       name: ClassFeatureName.SPELLCASTING,
       levels: [3],
+      uses: {
+        amount: 0,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {

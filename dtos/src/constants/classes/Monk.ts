@@ -17,9 +17,13 @@ import {
   STEALTH,
 } from "../skills";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
-import { getAbilityScoresImprovementBaseOptions } from "../utils/classes-utils";
+import {
+  getAbilityScoresImprovementBaseOptions,
+  getKiPointsCharges,
+} from "../utils/classes-utils";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 import { MONK_SUBCLASSES } from "../subClasses/Monk/monk-subclasses";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export const MONK_2014: CharacterClass = {
   type: ClassName.MONK,
@@ -184,6 +188,11 @@ export const MONK_2014: CharacterClass = {
     {
       name: ClassFeatureName.KI,
       levels: [2],
+      uses: {
+        amount: getKiPointsCharges,
+        recharge: SlotRecharge.SHORT_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {

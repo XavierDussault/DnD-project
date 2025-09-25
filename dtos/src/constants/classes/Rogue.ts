@@ -28,6 +28,7 @@ import {
 } from "../utils/classes-utils";
 import { ROGUE_SUBCLASSES } from "../subClasses/Rogue/rogue-subclasses";
 import { THIEVES_CANT } from "~dtos/enums/languages/languages";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export const ROGUE_2014: CharacterClass = {
   type: ClassName.ROGUE,
@@ -367,6 +368,11 @@ export const ROGUE_2014: CharacterClass = {
     {
       name: ClassFeatureName.STROKE_OF_LUCK,
       levels: [20],
+      uses: {
+        amount: 1,
+        recharge: SlotRecharge.SHORT_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {

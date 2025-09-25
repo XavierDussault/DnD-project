@@ -19,6 +19,7 @@ import {
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 import { SORCERER_SUBCLASSES } from "../subClasses/Sorcerer/sorcerer-subclasses";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export const SORCERER_2014: CharacterClass = {
   type: ClassName.SORCERER,
@@ -90,6 +91,11 @@ export const SORCERER_2014: CharacterClass = {
     {
       name: ClassFeatureName.SPELLCASTING,
       levels: [1],
+      uses: {
+        amount: 0,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {
@@ -206,6 +212,11 @@ export const SORCERER_2014: CharacterClass = {
     {
       name: ClassFeatureName.FONT_OF_MAGIC,
       levels: [2],
+      uses: {
+        amount: 0,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {
@@ -441,6 +452,7 @@ export const SORCERER_2014: CharacterClass = {
       ...getAbilityScoresImprovementBaseOptions(),
       levels: [4, 8, 12, 16, 19],
     },
+    // TODO implement on short rest
     {
       name: ClassFeatureName.SORCEROUS_RESTORATION,
       levels: [20],

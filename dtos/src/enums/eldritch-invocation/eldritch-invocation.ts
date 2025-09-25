@@ -4,10 +4,13 @@ import { PactBoon } from "../pact-boon";
 import { Character } from "~dtos/dto/character-dto";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import { ClassName } from "../class-name";
+import { LimitedUse } from "~dtos/types/limited-use";
+import { SlotRecharge } from "../slot-recharge";
 
 export interface EldritchInvocation extends DescriptionText {
   name: EldritchInvocationName;
   prerequisities?: (character: Character) => boolean;
+  uses?: LimitedUse;
 }
 
 const meetsEldritchBlastCondition = (character: Character) =>
@@ -145,6 +148,7 @@ export const BEGUILING_INFLUENCE: EldritchInvocation = {
 export const BEWITCHING_WHISPERS: EldritchInvocation = {
   name: EldritchInvocationName.BEWITCHING_WHISPERS,
   prerequisities: (character) => meetsLevelCondition(character, 7),
+  uses: { amount: 1, recharge: SlotRecharge.LONG_REST, rechargeAmount: "all" },
   descriptionEn: {
     paragraphs: [
       {
@@ -195,6 +199,7 @@ export const CHAINS_OF_CARCERI: EldritchInvocation = {
   prerequisities: (character) =>
     meetsLevelCondition(character, 15) &&
     meetsPactCondition(character, PactBoon.CHAIN),
+  uses: { amount: 1, recharge: SlotRecharge.LONG_REST, rechargeAmount: "all" },
   descriptionEn: {
     paragraphs: [
       {
@@ -240,6 +245,7 @@ export const DEVILS_SIGHT: EldritchInvocation = {
 export const DREADFUL_WORD: EldritchInvocation = {
   name: EldritchInvocationName.DREADFUL_WORD,
   prerequisities: (character) => meetsLevelCondition(character, 7),
+  uses: { amount: 1, recharge: SlotRecharge.LONG_REST, rechargeAmount: "all" },
   descriptionEn: {
     paragraphs: [
       {
@@ -438,6 +444,7 @@ export const MASTER_OF_MYRIAD_FORMS: EldritchInvocation = {
 export const MINIONS_OF_CHAOS: EldritchInvocation = {
   name: EldritchInvocationName.MINIONS_OF_CHAOS,
   prerequisities: (character) => meetsLevelCondition(character, 9),
+  uses: { amount: 1, recharge: SlotRecharge.LONG_REST, rechargeAmount: "all" },
   descriptionEn: {
     paragraphs: [
       {
@@ -461,6 +468,7 @@ export const MINIONS_OF_CHAOS: EldritchInvocation = {
 export const MIRE_THE_MIND: EldritchInvocation = {
   name: EldritchInvocationName.MIRE_THE_MIND,
   prerequisities: (character) => meetsLevelCondition(character, 5),
+  uses: { amount: 1, recharge: SlotRecharge.LONG_REST, rechargeAmount: "all" },
   descriptionEn: {
     paragraphs: [
       {
@@ -575,6 +583,7 @@ export const REPELLING_BLAST: EldritchInvocation = {
 export const SCULPTOR_OF_FLESH: EldritchInvocation = {
   name: EldritchInvocationName.SCULPTOR_OF_FLESH,
   prerequisities: (character) => meetsLevelCondition(character, 7),
+  uses: { amount: 1, recharge: SlotRecharge.LONG_REST, rechargeAmount: "all" },
   descriptionEn: {
     paragraphs: [
       {
@@ -598,6 +607,7 @@ export const SCULPTOR_OF_FLESH: EldritchInvocation = {
 export const SIGN_OF_ILL_OMEN: EldritchInvocation = {
   name: EldritchInvocationName.SIGN_OF_ILL_OMEN,
   prerequisities: (character) => meetsLevelCondition(character, 5),
+  uses: { amount: 1, recharge: SlotRecharge.LONG_REST, rechargeAmount: "all" },
   descriptionEn: {
     paragraphs: [
       {
@@ -620,11 +630,12 @@ export const SIGN_OF_ILL_OMEN: EldritchInvocation = {
 
 export const THIEF_OF_FIVE_FATES: EldritchInvocation = {
   name: EldritchInvocationName.THIEF_OF_FIVE_FATES,
+  uses: { amount: 1, recharge: SlotRecharge.LONG_REST, rechargeAmount: "all" },
   descriptionEn: {
     paragraphs: [
       {
         content: [
-          "You can cast bane once using a warlock spell slot. You can’t do so again until you finish a long rest.",
+          "You can cast Bane once using a warlock spell slot. You can’t do so again until you finish a long rest.",
         ],
       },
     ],

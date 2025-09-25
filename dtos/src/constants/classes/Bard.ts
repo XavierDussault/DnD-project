@@ -13,10 +13,12 @@ import { ToolCategory } from "~dtos/enums/tools/tool-category";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import {
   getAbilityScoresImprovementBaseOptions,
+  getChargesFromModifier,
   getExpertiseChoices,
 } from "../utils/classes-utils";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
 import { BARD_SUBCLASSES } from "../subClasses/Bard/bard-subclasses";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export const BARD_2014: CharacterClass = {
   type: ClassName.BARD,
@@ -83,6 +85,11 @@ export const BARD_2014: CharacterClass = {
     {
       name: ClassFeatureName.SPELLCASTING,
       levels: [1],
+      uses: {
+        amount: 0,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {
@@ -185,6 +192,13 @@ export const BARD_2014: CharacterClass = {
     {
       name: ClassFeatureName.BARDIC_INSPIRATION,
       levels: [1, 5, 10, 12, 15],
+      uses: {
+        amount: (character) =>
+          getChargesFromModifier(character, Ability.CHARISMA),
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
+
       descriptionEn: {
         paragraphs: [
           {
@@ -309,6 +323,7 @@ export const BARD_2014: CharacterClass = {
       ...getAbilityScoresImprovementBaseOptions(),
       levels: [4, 8, 12, 16, 19],
     },
+    // TODO implement this during short rest
     {
       name: ClassFeatureName.FONT_OF_INSPIRATION,
       levels: [6],

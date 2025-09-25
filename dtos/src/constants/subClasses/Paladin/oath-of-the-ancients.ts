@@ -8,6 +8,7 @@ import {
   createUnorderedListDescription,
 } from "~dtos/utils/descriptionsUtils";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export const OATH_OF_THE_ANCIENTS: SubClass = {
   name: SubClassName.OATH_OF_THE_ANCIENTS,
@@ -44,6 +45,11 @@ export const OATH_OF_THE_ANCIENTS: SubClass = {
     {
       name: ClassFeatureName.CHANNEL_DIVINITY,
       levels: [3],
+      uses: {
+        amount: 1,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {
@@ -102,6 +108,11 @@ export const OATH_OF_THE_ANCIENTS: SubClass = {
     {
       name: SubClassFeatureName.UNDYING_SENTINEL,
       levels: [15],
+      uses: {
+        amount: 1,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {
@@ -126,6 +137,11 @@ export const OATH_OF_THE_ANCIENTS: SubClass = {
     {
       name: SubClassFeatureName.ELDER_CHAMPION,
       levels: [20],
+      uses: {
+        amount: 1,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {

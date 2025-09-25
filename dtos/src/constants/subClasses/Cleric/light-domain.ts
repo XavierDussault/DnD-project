@@ -5,6 +5,9 @@ import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 import { getPotentSpellCastingFeature } from "./clericHelper";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
+import { getChargesFromModifier } from "~dtos/constants/utils/classes-utils";
+import { Ability } from "~dtos/enums/ability";
 
 export const LIGHT_DOMAIN: SubClass = {
   name: SubClassName.LIGHT_DOMAIN,
@@ -63,6 +66,12 @@ export const LIGHT_DOMAIN: SubClass = {
     {
       name: SubClassFeatureName.WARDING_FLARE,
       levels: [1],
+      uses: {
+        amount: (character) =>
+          getChargesFromModifier(character, Ability.WISDOM),
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {

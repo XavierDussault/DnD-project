@@ -15,6 +15,7 @@ import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { getAbilityScoresImprovementBaseOptions } from "../utils/classes-utils";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
 import { WIZARD_SUBCLASSES } from "../subClasses/Wizard/wizard-subclasses";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export const WIZARD_2014: CharacterClass = {
   type: ClassName.WIZARD,
@@ -65,6 +66,11 @@ export const WIZARD_2014: CharacterClass = {
     {
       name: ClassFeatureName.SPELLCASTING,
       levels: [1],
+      uses: {
+        amount: 0,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {
@@ -181,6 +187,11 @@ export const WIZARD_2014: CharacterClass = {
     {
       name: ClassFeatureName.ARCANE_RECOVERY,
       levels: [2],
+      uses: {
+        amount: 1,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {
@@ -280,6 +291,11 @@ export const WIZARD_2014: CharacterClass = {
           type: "signatureSpell",
           options: [],
           upgrades: { level: 0, times: 2 },
+          uses: {
+            amount: 1,
+            recharge: SlotRecharge.LONG_REST,
+            rechargeAmount: "all",
+          },
         },
       ],
       descriptionEn: {

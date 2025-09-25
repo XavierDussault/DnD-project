@@ -3,6 +3,7 @@ import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import { ALL_SPELLS } from "~dtos/constants/spells/spell";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
@@ -317,6 +318,11 @@ export function createCircleOfTheLandSubclass(
       {
         name: SubClassFeatureName.NATURAL_RECOVERY,
         levels: [2],
+        uses: {
+          amount: 1,
+          recharge: SlotRecharge.LONG_REST,
+          rechargeAmount: "all",
+        },
         descriptionEn: {
           paragraphs: [
             {

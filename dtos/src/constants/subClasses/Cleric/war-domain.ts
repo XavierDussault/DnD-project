@@ -8,6 +8,9 @@ import { getDivineStrikeFeature } from "./clericHelper";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { WeaponCategory } from "~dtos/enums/weapons/weapon-classification";
 import { DamageType } from "~dtos/enums/damage-type";
+import { getChargesFromModifier } from "~dtos/constants/utils/classes-utils";
+import { Ability } from "~dtos/enums/ability";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export const WAR_DOMAIN: SubClass = {
   name: SubClassName.WAR_DOMAIN,
@@ -76,6 +79,12 @@ export const WAR_DOMAIN: SubClass = {
     {
       name: SubClassFeatureName.WAR_PRIEST,
       levels: [1],
+      uses: {
+        amount: (character) =>
+          getChargesFromModifier(character, Ability.WISDOM),
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {

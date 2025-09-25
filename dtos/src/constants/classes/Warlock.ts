@@ -22,6 +22,7 @@ import {
   filterSpellClass,
 } from "~dtos/utils/spellsUtils";
 import { WARLOCK_SUBCLASSES } from "../subClasses/Warlock/warlock-subclasses";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export const WARLOCK_2014: CharacterClass = {
   type: ClassName.WARLOCK,
@@ -130,6 +131,11 @@ export const WARLOCK_2014: CharacterClass = {
     {
       name: ClassFeatureName.PACT_MAGIC,
       levels: [1],
+      uses: {
+        amount: 0,
+        recharge: SlotRecharge.SHORT_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {
@@ -332,6 +338,11 @@ export const WARLOCK_2014: CharacterClass = {
     {
       name: ClassFeatureName.MYSTIC_ARCANUM,
       levels: [11],
+      uses: {
+        amount: 1,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       options: [
         {
           isInfinite: false,
@@ -376,6 +387,11 @@ export const WARLOCK_2014: CharacterClass = {
     {
       name: ClassFeatureName.MYSTIC_ARCANUM,
       levels: [13],
+      uses: {
+        amount: 1,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       options: [
         {
           isInfinite: false,
@@ -420,6 +436,11 @@ export const WARLOCK_2014: CharacterClass = {
     {
       name: ClassFeatureName.MYSTIC_ARCANUM,
       levels: [15],
+      uses: {
+        amount: 1,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       options: [
         {
           isInfinite: false,
@@ -464,6 +485,11 @@ export const WARLOCK_2014: CharacterClass = {
     {
       name: ClassFeatureName.MYSTIC_ARCANUM,
       levels: [17],
+      uses: {
+        amount: 1,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       options: [
         {
           isInfinite: false,
@@ -508,6 +534,11 @@ export const WARLOCK_2014: CharacterClass = {
     {
       name: ClassFeatureName.ELDRITCH_MASTER,
       levels: [20],
+      uses: {
+        amount: 1,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
       descriptionEn: {
         paragraphs: [
           {
