@@ -11,6 +11,7 @@ import { SpeciesName } from "~dtos/enums/species/species-name";
 import { translateOptionText } from "../../builder.utils";
 import SpecieModalText from "@/locales/interfaces/CharacterBuilder/Species/SpecieModalText";
 import SpeciesNameText from "@/locales/interfaces/CharacterBuilder/Species/SpeciesNameText";
+import ToggableBody from "../ToggableBody";
 
 interface Props {
   readonly feature: Feature;
@@ -69,8 +70,8 @@ function SpeciesFeature({
         isMissingValue={isMissingValue}
         displaySpeciesName={displaySpeciesName}
       />
-      {isOpen && (
-        <div className="relative top-[-10px] mx-0.5 block border-x-2 border-x-[#ece9e9] bg-white px-[15px] py-5 text-sm leading-[1.7] after:absolute after:inset-x-[-2px] after:bottom-[-8px] after:h-[28px] after:bg-paper-bottom after:bg-[length:100%_28px] after:bg-no-repeat after:content-[''] ">
+      <ToggableBody isOpen={isOpen}>
+        <>
           <div>
             <div>
               {descriptions.paragraphs.map((paragraph, index) => (
@@ -116,8 +117,8 @@ function SpeciesFeature({
                 ))}
             </div>
           ))}
-        </div>
-      )}
+        </>
+      </ToggableBody>
     </div>
   );
 }

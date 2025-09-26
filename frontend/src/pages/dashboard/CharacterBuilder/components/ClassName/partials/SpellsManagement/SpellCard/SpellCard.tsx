@@ -5,6 +5,7 @@ import SpellCardText from "@/locales/interfaces/CharacterBuilder/ClassName/Spell
 import SpellDescription from "./SpellDescription";
 import { SpellCastingMethod } from "~dtos/constants/classes/character-class";
 import { SectionIds } from "../SpellManagementTabBody";
+import ToggableBody from "../../../../ToggableBody";
 
 export interface SpellCardProps {
   readonly spell: Spell;
@@ -48,9 +49,9 @@ export default function SpellCard({
         sectionId={sectionId}
         alwaysReady={alwaysReady}
       />
-      {isOpen && (
+      <ToggableBody isOpen={isOpen}>
         <SpellDescription spell={spell} lang={lang} text={text.description} />
-      )}
+      </ToggableBody>
     </div>
   );
 }

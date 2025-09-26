@@ -43,19 +43,21 @@ export default function FilterButtonLine({
             />
           </div>
         </summary>
-        {isOpen && (
-          <div className="p-0 relative transition-[height] duration-[0.3s]">
-            <div className="flex flex-wrap mt-1">
-              {buttonTexts.map((text) => (
-                <SpellFilterButton
-                  key={text}
-                  text={text}
-                  onClick={() => onClick(text)}
-                />
-              ))}
-            </div>
+        <div
+          className={`p-0 relative transition-all duration-500 ${
+            isOpen ? "max-h-[300px]" : "max-h-0"
+          }`}
+        >
+          <div className="flex flex-wrap mt-1">
+            {buttonTexts.map((text) => (
+              <SpellFilterButton
+                key={text}
+                text={text}
+                onClick={() => onClick(text)}
+              />
+            ))}
           </div>
-        )}
+        </div>
       </div>
     </div>
   );
