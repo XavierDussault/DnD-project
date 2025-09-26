@@ -17,12 +17,14 @@ import { UpdateHpRequest } from "~dtos/requests/character/update-hp-request";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
 import { ChangeSpeciesRequest } from "~dtos/requests/character/change-species-request";
 import { useCharacterMutationFactory } from "./useCharacterMutationFactory";
+import { useErrorBoundary } from "@/hooks/useErrorBoundary";
 
 function useCharacter(characterId = "") {
   const { useGenericMutation } = useCharacterMutationFactory(characterId);
 
   const QUERY_KEY = CHARACTER_KEY(characterId);
   const queryClient = useQueryClient();
+  const { showBoundary } = useErrorBoundary();
 
   const {
     data: character,
@@ -37,6 +39,10 @@ function useCharacter(characterId = "") {
     },
     placeholderData: () => queryClient.getQueryData(QUERY_KEY),
   });
+
+  if (fetchCharacterError && fetchCharacterError.response?.status !== 403) {
+    showBoundary(fetchCharacterError);
+  }
 
   const updateName = useGenericMutation((data: UpdateNameRequest) =>
     updateCharacterName(characterId, data),
