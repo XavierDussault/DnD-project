@@ -1,12 +1,12 @@
 import clsx from "clsx";
 import Lucide from "@/components/Base/Lucide";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
-
+import useScreenSize from "@/hooks/useScreenSize";
 export interface TogglableLayoutProps {
   readonly onOpen: (value: boolean) => void;
   readonly isOpen: boolean;
   readonly isMissingValue?: boolean;
-  readonly children?: JSX.Element | JSX.Element[] | null;
+  readonly children?: JSX.Element | (JSX.Element | null)[] | null;
 }
 
 function TogglableLayout({
@@ -15,6 +15,8 @@ function TogglableLayout({
   isMissingValue = false,
   children = null,
 }: TogglableLayoutProps) {
+  const { isXSmallSize } = useScreenSize();
+
   const handleEvents = () => onOpen(!isOpen);
 
   return (
@@ -38,7 +40,7 @@ function TogglableLayout({
       <Lucide
         icon="ChevronUp"
         strokeWidth={2}
-        size={28}
+        size={isXSmallSize ? 16 : 28}
         className={`ml-[5px] cursor-pointer transition-all duration-200 ${
           !isOpen ? "rotate-180" : ""
         }`}

@@ -12,7 +12,7 @@ export default function ToggableBody({ isOpen, children = null }: Props) {
               after:bg-paper-bottom after:bg-[length:100%_28px]
               after:bg-no-repeat after:content-[''] ${
                 isOpen
-                  ? "max-h-[1000px] overflow-auto py-5"
+                  ? "max-h-[2000px] overflow-auto py-5"
                   : "max-h-0 overflow-hidden border-none py-0 after:hidden"
               }`}
     >
