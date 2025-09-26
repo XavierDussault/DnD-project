@@ -14,6 +14,7 @@ import { useAppSelector } from "@/stores/hooks";
 import icon from "@/assets/images/favicon.svg";
 import SideBar from "@/themes/Layout/side-bar";
 import { Account } from "~dtos/dto/account-dto";
+import { handleKeyboardEvent } from "@/utils/eventHelper";
 
 interface LayoutProps {
   readonly myAccount?: Account;
@@ -62,16 +63,22 @@ function Main({ myAccount = undefined }: LayoutProps) {
             { hidden: !activeMobileMenu },
           ])}
         >
-          <a
-            href=""
+          <button
             onClick={(event) => {
               event.preventDefault();
               setActiveMobileMenu(false);
             }}
             className="ml-5 mt-5"
+            onKeyDown={(e) =>
+              handleKeyboardEvent(e, () => {
+                e.preventDefault();
+                setActiveMobileMenu(false);
+              })
+            }
+            tabIndex={0}
           >
             <Lucide icon="X" className="size-8 text-white" />
-          </a>
+          </button>
         </div>
         {myAccount?.onboarded && (
           <SideBar
@@ -96,16 +103,22 @@ function Main({ myAccount = undefined }: LayoutProps) {
             >
               {myAccount && (
                 <div className="flex items-center gap-1 xl:hidden">
-                  <a
-                    href=""
+                  <button
                     onClick={(event) => {
                       event.preventDefault();
                       setActiveMobileMenu(true);
                     }}
                     className="rounded-full p-2 text-white hover:bg-white/5"
+                    onKeyDown={(e) =>
+                      handleKeyboardEvent(e, () => {
+                        e.preventDefault();
+                        setActiveMobileMenu(true);
+                      })
+                    }
+                    tabIndex={0}
                   >
                     <Lucide icon="AlignJustify" className="size-[18px]" />
-                  </a>
+                  </button>
                 </div>
               )}
 
