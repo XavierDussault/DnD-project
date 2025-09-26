@@ -8,8 +8,10 @@ import { FirestoreModule } from './firebase/firestore.module';
 import { FirestoreAccountRepository } from './account/infrastructure/persistence/firestore-account-repository';
 import { FirestoreCharacterRepository } from './character/infrastructure/persistence/firestore-character-repository';
 
-const isProd = !!process.env.FUNCTION_NAME || !!process.env.FIREBASE_CONFIG;
-
+const isProd =
+  process.env.NODE_ENV === 'production' ||
+  !!process.env.FUNCTION_NAME ||
+  !!process.env.FIREBASE_CONFIG;
 @Module({})
 export class DatabaseModule {
   static forRoot(): DynamicModule {

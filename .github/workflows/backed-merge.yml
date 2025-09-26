@@ -15,6 +15,7 @@ jobs:
       run:
         working-directory: backend
     env:
+      NODE_ENV: production
       GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
       GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
       JWT_SECRET: ${{secrets.JWT_SECRET}}
@@ -37,6 +38,7 @@ jobs:
         with:
           args: deploy --only functions
         env:
+          NODE_ENV: production
           GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
           GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
           JWT_SECRET: ${{secrets.JWT_SECRET}}
