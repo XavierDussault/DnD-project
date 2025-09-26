@@ -111,7 +111,7 @@ function Main() {
             }}
           >
             <div
-              className={`fixed right-1/2 top-[245px] mr-[340px] hidden cursor-pointer items-center rounded-[3px] bg-[#1c9aef] text-white opacity-40 transition-all duration-200 hover:opacity-100 ${
+              className={`absolute md:left-[calc(5%-2.5rem)] lg:left-[calc(12.5%-5rem)] top-[245px] hidden cursor-pointer items-center rounded-[3px] bg-[#1c9aef] text-white opacity-40 transition-all duration-200 hover:opacity-100 ${
                 previousPage && canNavigate ? "" : "bg-[#eaeaea] text-[#777777]"
               } md:inline-flex`}
             >
@@ -137,7 +137,7 @@ function Main() {
             }}
           >
             <div
-              className={`fixed left-1/2  top-[245px] ml-[340px]  xl:ml-[420px] hidden cursor-pointer items-center rounded-[3px] bg-[#1c9aef] text-white opacity-40 transition-all duration-200 hover:opacity-100 ${
+              className={`absolute md:right-[calc(5%-2.5rem)] lg:right-[calc(12.5%-5rem)]  top-[245px] hidden cursor-pointer items-center rounded-[3px] bg-[#1c9aef] text-white opacity-40 transition-all duration-200 hover:opacity-100 ${
                 nextPage && canNavigate ? "" : "bg-[#eaeaea] text-[#777777]"
               } md:inline-flex`}
             >
