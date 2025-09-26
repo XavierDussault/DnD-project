@@ -35,22 +35,20 @@ export class AppExceptionFilter extends BaseExceptionFilter<object> {
     },
   });
 
-  override catch(exception: object, host: ArgumentsHost): void {
+  override catch(exception: Error, host: ArgumentsHost): void {
     const status = codeByStatus[(exception as DomainError).status];
     if (status) {
-      Reflect.deleteProperty(exception, 'status');
-      Reflect.setPrototypeOf(
-        exception,
-        isExpectable(exception) && status < 500
-          ? new HttpException(
-              {
-                message: exception.message,
-                error: exception.constructor.name,
-              } satisfies ExpectedException,
-              status,
-            )
-          : createServerError(status),
-      );
+      const httpException = isExpectable(exception)
+        ? new HttpException(
+            {
+              message: exception.message,
+              error: exception.constructor.name,
+            } satisfies ExpectedException,
+            status,
+          )
+        : createServerError(status);
+
+      super.catch(httpException, host);
     }
 
     super.catch(exception, host);

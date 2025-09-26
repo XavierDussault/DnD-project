@@ -46,7 +46,7 @@ function ClassManageHeader({
         />
       </div>
       <div className="flex flex-1 flex-col ">
-        <div className="flex items-center font-roboto-condensed text-2xl font-bold leading-[1.1]">
+        <div className="flex items-center font-roboto-condensed text-lg font-bold leading-[1.1] sm:text-2xl">
           {characterClass && classNames[characterClass?.type]}
         </div>
       </div>

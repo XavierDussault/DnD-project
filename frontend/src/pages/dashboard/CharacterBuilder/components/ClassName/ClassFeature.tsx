@@ -8,6 +8,7 @@ import ClassFeatureHeader from "./partials/ClassFeature/ClassFeatureHeader";
 import OptionSelect from "../OptionSelect";
 import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
 import { useCharacterClassContext } from "./partials/hooks/useCharacterClassContext";
+import ToggableBody from "../ToggableBody";
 
 interface Props {
   readonly feature: Feature;
@@ -63,8 +64,8 @@ function ClassFeature({
         isOpen={isOpen}
         isMissingValue={isMissingValue}
       />
-      {isOpen && (
-        <div className="relative top-[-10px] mx-0.5 block border-x-2 border-x-[#ece9e9] bg-white px-[15px] py-5 text-sm leading-[1.7] after:absolute after:inset-x-[-2px] after:bottom-[-8px] after:h-[28px] after:bg-paper-bottom after:bg-[length:100%_28px] after:bg-no-repeat after:content-[''] ">
+      <ToggableBody isOpen={isOpen}>
+        <>
           <div>
             <div>
               {descriptions.paragraphs.map((paragraph, index) => (
@@ -99,8 +100,8 @@ function ClassFeature({
               )
             );
           })}
-        </div>
-      )}
+        </>
+      </ToggableBody>
     </div>
   );
 }

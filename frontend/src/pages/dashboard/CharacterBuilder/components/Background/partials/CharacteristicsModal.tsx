@@ -60,20 +60,19 @@ function CharacteristicsModal({
               <div className="mt-5">
                 {text.characteristicDescriptions[sectionKey]}
               </div>
-              <>
-                <div className="mb-2.5 mt-5 font-roboto-condensed text-sm font-bold uppercase">
-                  {text.suggestions}
-                </div>
-                <CharacteristicTable
-                  characteristics={characteristics}
-                  title={text.characteristics.personality}
-                  addText={text.add}
-                  randomText={text.random}
-                  lang={lang}
-                  character={character}
-                  sectionKey={sectionKey}
-                />
-              </>
+
+              <div className="mb-2.5 mt-5 font-roboto-condensed text-sm font-bold uppercase">
+                {text.suggestions}
+              </div>
+              <CharacteristicTable
+                characteristics={characteristics}
+                title={text.characteristics.personality}
+                addText={text.add}
+                randomText={text.random}
+                lang={lang}
+                character={character}
+                sectionKey={sectionKey}
+              />
             </div>
           </div>
         )}

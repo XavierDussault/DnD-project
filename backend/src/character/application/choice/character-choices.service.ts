@@ -10,6 +10,8 @@ import { ChoiceHandler } from './choice-handlers/choice.handler';
 import { CHOICE_HANDLERS } from '../../choice-handler.token';
 import { SubClassFeatureName } from '~dtos/enums/subclass-feature-name';
 import { ChoiceValidationService } from './choice-validation.service';
+import { UnhandledActionException } from 'src/errors/domain/unhandled-action-exception';
+import { DomainError } from 'src/errors/domain/domain-error';
 
 @Injectable()
 export class CharacterChoiceService {
@@ -33,22 +35,33 @@ export class CharacterChoiceService {
       request.section
     ].find((choice: Choice) => choice.id === newChoice.id);
 
-    if (existingChoice) {
-      this.updateChoices(character, request, existingChoice.value);
-    } else {
-      character.choices[request.section].push(newChoice);
+    try {
+      if (existingChoice) {
+        this.updateChoices(character, request, existingChoice.value);
+      } else {
+        character.choices[request.section].push(newChoice);
+      }
+
+      const handlers = this.handlers.filter((h) => h.supports(request));
+
+      handlers.forEach((handler) =>
+        handler.handle(
+          character,
+          request.section as keyof Choices,
+          newChoice,
+          existingChoice,
+        ),
+      );
+    } catch (e: unknown) {
+      if (e instanceof Error && 'status' in e) {
+        throw e;
+      }
+
+      throw new UnhandledActionException(
+        'Unexpected error in choice handling',
+        { cause: e instanceof Error ? e : undefined },
+      );
     }
-
-    const handlers = this.handlers.filter((h) => h.supports(request));
-
-    handlers.forEach((handler) =>
-      handler.handle(
-        character,
-        request.section as keyof Choices,
-        newChoice,
-        existingChoice,
-      ),
-    );
   }
 
   removeHigherLevelChoices(

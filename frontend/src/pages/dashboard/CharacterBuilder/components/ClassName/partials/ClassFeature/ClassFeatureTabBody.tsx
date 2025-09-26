@@ -61,7 +61,7 @@ function ClassFeatureTabBody() {
 
   return (
     character && (
-      <div>
+      <div className="flex flex-col gap-2">
         {hpfeature && (
           <ClassFeature
             lang={i18n.language}

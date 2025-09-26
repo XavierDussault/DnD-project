@@ -1,4 +1,4 @@
-import TogglableLayout from "../../TogglableLayout";
+import TogglableLayout from "./TogglableLayout";
 
 interface Props {
   readonly title: string;

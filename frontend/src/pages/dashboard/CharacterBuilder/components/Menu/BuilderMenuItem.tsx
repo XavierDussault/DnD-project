@@ -7,32 +7,30 @@ import {
 
 interface MenuItemProps {
   readonly route: BuilderPageRoutes;
-  readonly index: number;
   readonly isHelpActive: boolean;
   readonly page?: string;
 }
 
 function BuilderMenuItem({
   route,
-  index,
   isHelpActive,
   page = undefined,
 }: MenuItemProps) {
   const menuRoutes = getBuilderMenuRoutes("en");
-  const routeIndex =
-    menuRoutes.findIndex((menuRoute) => menuRoute.tabName === route.tabName) +
-    1;
+  const routeIndex = menuRoutes.findIndex(
+    (menuRoute) => menuRoute.tabName === route.tabName,
+  );
 
-  const stepNumber = `${index}. `;
-  const isFirst = routeIndex === 1;
-  const isLast = routeIndex === menuRoutes.length;
+  const stepNumber = `${routeIndex}. `;
+  const isFirst = routeIndex === 0;
+  const isLast = routeIndex === menuRoutes.length - 1;
   const isFirstOrLast = isFirst || isLast;
   const isRoute = !!route.tabName;
 
   return (
     isRoute && (
       <div
-        className="flex justify-center text-center md:px-[5px] md:py-0"
+        className="flex justify-center text-center align-middle md:px-[5px] md:py-0"
         key={isHelpActive ? route.help : route.form}
       >
         <Link

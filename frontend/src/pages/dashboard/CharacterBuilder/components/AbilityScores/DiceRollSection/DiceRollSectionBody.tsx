@@ -7,7 +7,7 @@ export default function DiceRollSectionBody({
   character,
   text,
   lang,
-}: DiceRollSectionBodyProps) {
+}: Readonly<DiceRollSectionBodyProps>) {
   const { diceGroups } = character;
   const { addDiceGroup } = useCharacterAbility(character?.id);
 

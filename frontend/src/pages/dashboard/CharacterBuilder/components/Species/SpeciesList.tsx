@@ -38,18 +38,23 @@ function SpeciesList({ speciesList, title, setSelectedSpecie }: Props) {
         />
       </div>
 
-      {isOpen && (
-        <div className="relative px-4 pb-4 transition-[height] duration-300">
-          <div className="flex flex-col gap-2">
-            {speciesList.map((specie) => (
-              <SpeciesOptions
-                specie={specie}
-                setSelectedSpecie={setSelectedSpecie}
-              />
-            ))}
-          </div>
+      <div
+        className={`relative px-4 transition-all duration-500 ${
+          isOpen
+            ? "max-h-[2000px] pb-4 overflow-auto"
+            : "max-h-0 overflow-hidden pb-0"
+        }`}
+      >
+        <div className="flex flex-col gap-2">
+          {speciesList.map((specie) => (
+            <SpeciesOptions
+              key={`${specie.name}.${specie.edition}`}
+              specie={specie}
+              setSelectedSpecie={setSelectedSpecie}
+            />
+          ))}
         </div>
-      )}
+      </div>
     </div>
   );
 }

@@ -24,14 +24,12 @@ function Fallback({ error: context }: Props) {
     }
   }, [location.pathname]);
   const errorKey = context.error ?? "unexpected";
-  const defaultHandler = context.error
-    ? () => {}
-    : () => {
-        navigate("/", {
-          state: { from: location },
-          replace: true,
-        });
-      };
+  const defaultHandler = () => {
+    navigate("/", {
+      state: { from: location },
+      replace: true,
+    });
+  };
 
   return (
     <div className="container mx-auto flex h-screen flex-col items-center justify-center space-y-4">
@@ -43,7 +41,10 @@ function Fallback({ error: context }: Props) {
       </h3>
       <Button
         onClick={() => {
-          context.actionHandler ? context.actionHandler() : defaultHandler();
+          context.actionHandler !== undefined
+            ? context.actionHandler()
+            : defaultHandler();
+          resetBoundary();
         }}
         variant="primary"
         size="lg"

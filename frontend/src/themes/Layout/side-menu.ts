@@ -9,7 +9,7 @@ interface Location {
 }
 
 export interface FormattedMenu extends Menu {
-  active?: boolean | undefined;
+  active?: boolean;
   activeDropdown?: boolean;
   subMenu?: FormattedMenu[];
 }
@@ -59,9 +59,8 @@ const nestedMenuItems = (menu: Menu[], location: Location) => {
     if (menuItem.subMenu) {
       menuItem.activeDropdown = findActiveMenu(menuItem.subMenu, location);
 
-      // Nested menu
       const subMenu: FormattedMenu[] = [];
-      nestedMenuItems(menuItem.subMenu, location).map((subMenuItem) =>
+      nestedMenuItems(menuItem.subMenu, location).forEach((subMenuItem) =>
         subMenu.push(subMenuItem),
       );
       menuItem.subMenu = subMenu;
