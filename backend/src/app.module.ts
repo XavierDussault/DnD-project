@@ -8,7 +8,6 @@ import { HealthModule } from './health/health.module';
 import { LoggingModule } from './logging.module';
 import { DatabaseModule } from './database.module';
 import { baseConfig } from './config/base.config';
-import { configurationValidationSchema } from './config/validation';
 import { AppExceptionFilter } from './errors/api/app.exception-filter';
 import { cloudConfig } from './config/cloud.config';
 import { AuthModule } from './auth/auth.module';
@@ -17,18 +16,12 @@ import { CharacterModule } from './character/character.module';
 
 const isProd = !!process.env.FUNCTION_NAME || !!process.env.FIREBASE_CONFIG;
 
-console.log(process.env, isProd);
-
 @Module({
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: isProd ? undefined : ['.env'],
       load: [baseConfig, cloudConfig],
-      validationSchema: configurationValidationSchema,
-      validationOptions: {
-        abortEarly: true,
-      },
     }),
     ClsModule.forRoot({ global: true }),
     AuthModule,
