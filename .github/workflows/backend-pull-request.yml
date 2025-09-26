@@ -5,6 +5,8 @@ on:
     paths:
       - "backend/**"
       - "dtos/**"
+      - "firebase.json"
+      - ".firebaserc"
 
 jobs:
   build-test-lint:
