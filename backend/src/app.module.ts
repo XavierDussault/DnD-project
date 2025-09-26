@@ -16,6 +16,8 @@ import { AccountModule } from './account/account.module';
 import { CharacterModule } from './character/character.module';
 
 const isProd = !!process.env.FUNCTION_NAME || !!process.env.FIREBASE_CONFIG;
+console.log(process.env, isProd);
+
 @Module({
   imports: [
     ConfigModule.forRoot({
