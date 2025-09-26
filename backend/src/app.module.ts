@@ -15,10 +15,7 @@ import { AuthModule } from './auth/auth.module';
 import { AccountModule } from './account/account.module';
 import { CharacterModule } from './character/character.module';
 
-const isProd =
-  process.env.NODE_ENV === 'production' ||
-  !!process.env.FUNCTION_NAME ||
-  !!process.env.FIREBASE_CONFIG;
+const isProd = !!process.env.FUNCTION_NAME || !!process.env.FIREBASE_CONFIG;
 @Module({
   imports: [
     ConfigModule.forRoot({
