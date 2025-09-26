@@ -41,7 +41,7 @@ function SpeciesList({ speciesList, title, setSelectedSpecie }: Props) {
       <div
         className={`relative px-4 transition-all duration-500 ${
           isOpen
-            ? "max-h-[1000px] pb-4 overflow-auto"
+            ? "max-h-[2000px] pb-4 overflow-auto"
             : "max-h-0 overflow-hidden pb-0"
         }`}
       >
