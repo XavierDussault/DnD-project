@@ -21,4 +21,5 @@ export const BackendErrorsEn: BackendErrorsText = {
   CharacterNotFoundException: {
     title: "Character not found",
   },
+  UnhandledActionException: { title: "Choice not handled" },
 };

@@ -24,4 +24,5 @@ export const BackendErrorsFr: BackendErrorsText = {
   CharacterNotFoundException: {
     title: "Personnage introuvable",
   },
+  UnhandledActionException: { title: "Choix intraitable" },
 };
