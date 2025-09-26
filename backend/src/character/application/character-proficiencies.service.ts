@@ -207,7 +207,11 @@ export class CharacterProficiencyService {
 
       allProficiencies.forEach((prof) => {
         const profValue = this.getProficiencyValue(prof);
-        if (!current.some((p) => this.getProficiencyValue(p) === profValue)) {
+        if (
+          !current.some(
+            (p: ProficiencyTypes) => this.getProficiencyValue(p) === profValue,
+          )
+        ) {
           current.push(prof as never);
         }
       });
