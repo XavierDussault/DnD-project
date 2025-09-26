@@ -13,7 +13,6 @@ jobs:
       run:
         working-directory: backend
     env:
-      ORIGIN: http://localhost:3000
       GOOGLE_OAUTH_CLIENT_ID: fake-client-id
       GOOGLE_OAUTH_CLIENT_SECRET: fake-client-secret
 

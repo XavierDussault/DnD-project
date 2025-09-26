@@ -3,7 +3,6 @@ import { registerAs, type ConfigType } from '@nestjs/config';
 export const baseConfig = registerAs('base', () => ({
   env: process.env.NODE_ENV,
   logLevel: process.env.LOG_LEVEL,
-  origin: process.env.ORIGIN,
   port: parseInt(process.env.PORT, 10) || 80,
 }));
 

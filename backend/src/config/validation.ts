@@ -1,7 +1,6 @@
 import * as Joi from 'joi';
 
 export const configurationValidationSchema = Joi.object({
-  ORIGIN: Joi.string().required(),
   PORT: Joi.number().optional(),
 
   DATABASE_URL: Joi.string().optional(),
