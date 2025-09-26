@@ -16,7 +16,11 @@ jobs:
     defaults:
       run:
         working-directory: backend
-
+    env:
+      GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+      GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+      JWT_SECRET: ${{secrets.JWT_SECRET}}
+      FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -38,8 +42,3 @@ jobs:
         uses: w9jds/firebase-action@v14.17.0
         with:
           args: deploy --only functions
-        env:
-          GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
-          GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
-          JWT_SECRET: ${{secrets.JWT_SECRET}}
-          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
