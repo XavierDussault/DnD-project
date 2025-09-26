@@ -11,6 +11,7 @@ import { handleKeyboardEvent } from "@/utils/eventHelper";
 import { Character } from "~dtos/dto/character-dto";
 import BuilderMenuItem from "./BuilderMenuItem";
 import BottomNav from "./BottomNav";
+import useScreenSize from "@/hooks/useScreenSize";
 
 interface Props {
   readonly page?: string;
@@ -26,6 +27,8 @@ function BuilderMenuNav({
   const { i18n } = useTranslation("characterBuilder");
 
   const { pathname } = useLocation();
+  const { isSmallSize } = useScreenSize();
+
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "center",
     slidesToScroll: 1,
@@ -62,13 +65,12 @@ function BuilderMenuNav({
   }, [emblaApi, menuRoutes, page]);
 
   useEffect(() => {
-    const screenWidth = window.screen.width;
-    if (screenWidth < 748) {
+    if (isSmallSize) {
       setMenuItems([{}, ...menuRoutes, {}] as BuilderPageRoutes[]);
     } else {
       setMenuItems(menuRoutes);
     }
-  }, [window.screen.width]);
+  }, [isSmallSize]);
 
   return (
     <div className="fixed inset-x-0 top-[79px] z-[11] ml-auto flex w-full justify-center gap-x-1.5 bg-[#333333] md:relative md:top-0 md:z-[2] md:mb-5 md:bg-transparent md:px-2.5 md:py-0">
@@ -90,12 +92,11 @@ function BuilderMenuNav({
           ])}
         />
       </div>
-      <div className="relative mx-2.5 my-0 hidden justify-center md:flex">
-        {menuRoutes.map((route, index) => (
+      <div className="relative mx-2.5 my-0 hidden justify-center align-middle md:flex">
+        {menuItems.map((route) => (
           <BuilderMenuItem
             key={route.form}
             route={route}
-            index={index}
             isHelpActive={isHelpActive}
             page={page}
           />
@@ -104,14 +105,9 @@ function BuilderMenuNav({
 
       <div className="relative overflow-hidden mx-12 md:hidden" ref={emblaRef}>
         <div className="flex w-full">
-          {menuItems.map((route, index) => (
+          {menuItems.map((route) => (
             <div key={route.form} className="min-w-0 flex-[0_0_33%]">
-              <BuilderMenuItem
-                route={route}
-                index={index}
-                isHelpActive={false}
-                page={page}
-              />
+              <BuilderMenuItem route={route} isHelpActive={false} page={page} />
             </div>
           ))}
         </div>
