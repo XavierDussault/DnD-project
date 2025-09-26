@@ -7,6 +7,6 @@ export const configurationValidationSchema = Joi.object({
 
   GCP_PROJECT: Joi.string().optional(),
 
-  GOOGLE_OAUTH_CLIENT_ID: Joi.string().required(),
-  GOOGLE_OAUTH_CLIENT_SECRET: Joi.string().required(),
+  GOOGLE_OAUTH_CLIENT_ID: Joi.string().optional(),
+  GOOGLE_OAUTH_CLIENT_SECRET: Joi.string().optional(),
 });
