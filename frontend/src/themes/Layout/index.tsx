@@ -83,6 +83,7 @@ function Main({ myAccount = undefined }: LayoutProps) {
         {myAccount?.onboarded && (
           <SideBar
             activeMobileMenu={activeMobileMenu}
+            setActiveMobileMenu={setActiveMobileMenu}
             setCompactMenuOnHover={setCompactMenuOnHover}
             onboarded={myAccount?.onboarded}
           />

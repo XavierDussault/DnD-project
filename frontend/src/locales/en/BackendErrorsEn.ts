@@ -3,16 +3,17 @@ import BackendErrorsText from "../interfaces/BackendErrorsText";
 export const BackendErrorsEn: BackendErrorsText = {
   unexpected: {
     title: "Unexpected Error",
-    message: "Contact support",
-    actionLabel: "Contact",
+    message: "Oops, someone rolled a Nat 1 during the app development!",
+    actionLabel: "Return To Home",
   },
   expected: {
     title: "Error",
-    message: "Contact your administrator if necessary",
+    message: "Sorry, you failed your perception check on this resource.",
     actionLabel: "Return To Home",
   },
   Forbidden: {
     title: "Access Restricted",
+    message: "Sorry, you failed your persuasion check on this resource.",
   },
   AccountNotFoundException: {
     title: "Account not found",
