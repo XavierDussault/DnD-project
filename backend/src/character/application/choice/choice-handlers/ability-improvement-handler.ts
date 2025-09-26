@@ -31,7 +31,7 @@ export class AbilityImprovementChoiceHandler extends ChoiceHandler {
     character.choices[section].forEach((choice) => {
       if (
         this.isCurrentAbilityImprovementSubChoice(newChoice, choice) &&
-        existingChoice.value === SpeciesFeatureName.FEAT
+        existingChoice?.value === SpeciesFeatureName.FEAT
       ) {
         this.featChoiceHandler.handle(
           character,

@@ -236,7 +236,13 @@ export class CharacterService {
         characteristics: null,
       },
       characteristics: {},
-      notes: {},
+      notes: {
+        allies: null,
+        backstory: null,
+        enemies: null,
+        organizations: null,
+        other: null,
+      },
       choices: {
         classSelection: [],
         background: [],
