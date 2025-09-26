@@ -52,7 +52,14 @@ async function createNestAppInstance(
 const firebaseExpressServer = express();
 
 exports.api = https.onRequest(
-  { region: 'northamerica-northeast1' },
+  {
+    region: 'northamerica-northeast1',
+    secrets: [
+      'GOOGLE_OAUTH_CLIENT_ID',
+      'GOOGLE_OAUTH_CLIENT_SECRET',
+      'JWT_SECRET',
+    ],
+  },
   async (req, res) => {
     if (!cachedNestApp) {
       cachedNestApp = await createNestAppInstance(firebaseExpressServer);
