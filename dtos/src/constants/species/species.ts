@@ -11,12 +11,11 @@ import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
 import { Size } from "~dtos/enums/size";
 import { PLAYER_HANDBOOK_2014_SPECIES } from "./species-handbook-2014";
 import { LimitedUse } from "~dtos/types/limited-use";
+import RuleReference from "~dtos/types/rule-reference";
 
-export interface SpecieCore extends DescriptionText {
+export interface SpecieCore extends DescriptionText, RuleReference {
   name: SpeciesName;
   features: SpeciesFeature[];
-  source: Source;
-  edition: 2014 | 2024;
   image: string;
 }
 

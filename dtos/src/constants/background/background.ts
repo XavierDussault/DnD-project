@@ -5,13 +5,14 @@ import { Source } from "~dtos/enums/source";
 import { OptionGroup } from "../classes/character-class";
 import { PLAYER_HANDBOOK__2014_BACKGROUNDS } from "./player-handbook-2014-background";
 import { ProficienciesSelection } from "../proficienciesSelection";
+import RuleReference from "~dtos/types/rule-reference";
 
 type ProficiencyAlternative = {
   tools?: ProficienciesSelection;
   languages?: ProficienciesSelection;
 };
 
-export interface Background extends DescriptionText {
+export interface Background extends DescriptionText, RuleReference {
   name: BackgroundName;
   skills: ProficienciesSelection;
   tools?: ProficienciesSelection & {
@@ -24,8 +25,6 @@ export interface Background extends DescriptionText {
   characteristics: BackgroundCharacteristics;
   featureVariant: BackgroundFeature[];
   // TODO startingEquipment: [];
-  source: Source;
-  edition: 2014 | 2024;
 }
 
 export interface BackgroundVariants {

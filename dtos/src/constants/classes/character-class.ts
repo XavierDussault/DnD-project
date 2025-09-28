@@ -5,7 +5,6 @@ import { Tool } from "~dtos/constants/equipment/tool";
 import { WeaponCategory, WeaponGroup } from "~dtos/enums/weapon-classification";
 import { Skill } from "../skills";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
-import { Source } from "~dtos/enums/source";
 import { BARBARIAN_2014 } from "./Barbarian";
 import { BARD_2014 } from "./Bard";
 import { CLERIC_2014 } from "./Cleric";
@@ -27,12 +26,11 @@ import { DamageType } from "~dtos/enums/damage-type";
 import { Condition } from "~dtos/enums/conditions";
 import { LimitedUse } from "~dtos/types/limited-use";
 import { Choices } from "~dtos/dto/character-dto";
+import RuleReference from "~dtos/types/rule-reference";
 
 export const MULTICLASS_ABILITY_MINIMUM = 13;
 
-export interface Class {
-  source: Source;
-  edition: 2014 | 2024;
+export interface Class extends RuleReference {
   features: ClassFeature[];
   table?: ClassTable;
   conditionImmunity?: { level: number; types: Condition[] }[];

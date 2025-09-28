@@ -21,16 +21,15 @@ import { SKILLS } from "./skills";
 import { getTotalAbilityScore } from "./utils/classes-utils";
 import { LimitedUse } from "~dtos/types/limited-use";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
+import RuleReference from "~dtos/types/rule-reference";
 
-export interface Feat extends DescriptionText {
+export interface Feat extends DescriptionText, RuleReference {
   name: FeatName;
   options?: OptionGroup[];
   prerequesite?: {
     condition: (character: Character) => boolean;
   } & ShortDescription;
   armor?: ArmorType[];
-  source: Source;
-  edition: 2014 | 2024;
   abilityIncrease?: {
     abilities: Ability[];
     score: number;

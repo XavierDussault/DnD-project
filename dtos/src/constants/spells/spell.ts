@@ -17,13 +17,14 @@ import { SEVENTH_LEVEL_SPELLS_2014 } from "./basic-rules-2014/seventh-level-spel
 import { EIGTH_LEVEL_SPELLS_2014 } from "./basic-rules-2014/eight-level-spell";
 import { NINTH_LEVEL_SPELLS_2014 } from "./basic-rules-2014/ninth-level-spell";
 import { SpellComponent } from "~dtos/enums/spells/spellComponents";
+import RuleReference from "~dtos/types/rule-reference";
 
 export interface SpellDuration {
   value: number;
   unit?: TimeUnit;
 }
 
-export default interface Spell extends DescriptionText {
+export default interface Spell extends DescriptionText, RuleReference {
   name: SpellName;
   level: number;
   castingTime: SpellDuration;
@@ -38,8 +39,6 @@ export default interface Spell extends DescriptionText {
   concentration: boolean;
   school: SchoolOfMagic;
   save?: Ability;
-  source: Source;
-  edition?: 2014 | 2024;
   available: ClassName[];
   attackRoll?: boolean;
 }
