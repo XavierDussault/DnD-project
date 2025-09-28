@@ -5,6 +5,7 @@ import CharacterClassText from "./CharacterClassText";
 
 export default interface CharacterText {
   pageTitle: string;
+  slots: string;
   attributes: CharacterAttributesText;
   classNames: CharacterClassText;
   species: SpeciesNameText;

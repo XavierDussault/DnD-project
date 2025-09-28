@@ -25,4 +25,5 @@ export const BackendErrorsFr: BackendErrorsText = {
     title: "Personnage introuvable",
   },
   UnhandledActionException: { title: "Choix intraitable" },
+  TooMuchCharacterException: { title: "Trop de personnages" },
 };

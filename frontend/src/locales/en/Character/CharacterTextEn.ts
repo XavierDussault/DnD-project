@@ -6,6 +6,7 @@ import { SpeciesNameTextEn } from "../CharacterBuilder/Species/SpeciesNameTextEn
 
 export const CharacterTextEn: CharacterText = {
   pageTitle: "Characters",
+  slots: "Used Slots",
   attributes: CharacterAttributesTextEn,
   classNames: CharacterClassTextEn,
   species: SpeciesNameTextEn,

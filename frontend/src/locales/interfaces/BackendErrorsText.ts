@@ -7,4 +7,5 @@ export default interface BackendErrorsText {
   AccountNotFoundException: ErrorContent;
   CharacterNotFoundException: ErrorContent;
   UnhandledActionException: ErrorContent;
+  TooMuchCharacterException: ErrorContent;
 }
