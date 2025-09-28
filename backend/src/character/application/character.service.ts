@@ -24,6 +24,7 @@ import { CharacterSpeciesService } from './character-species.service';
 import { CharacterDto } from './dtos/character.dto';
 import { CharacterNotFoundException } from '../domain/exceptions/character-not-found-exception';
 import { AccountNotFoundException } from 'src/account/domain/exceptions/account-not-found-exception';
+import { TooMuchCharacterException } from '../domain/exceptions/too-much-character-exception';
 import { CharacterAbilityService } from './abilityScores/character-ability.service';
 import { UpdateAbilityScoresRequest } from '../api/requests/update-ability-scores-request';
 import { RollDiceRequest } from '../api/requests/roll-dice-request';
@@ -32,6 +33,7 @@ import { DiceGroupAction } from '~dtos/enums/requests/DiceGroupAction';
 import { UpdateDiceGroupStrategyFactory } from './abilityScores/action-strategy/update-dice-group-strategy.factory';
 import { SpellAction } from '~dtos/enums/requests/SpellAction';
 import { UpdateSpellStrategyFactory } from './classSelection/spells/action-strategy/update-spell-strategy.factory';
+import { MAX_CHARACTERS } from '~dtos/constants/common-constants';
 @Injectable()
 export class CharacterService {
   private static readonly BASE_ABILITY_SCORE = { baseScore: 8, bonus: 0 };
@@ -60,6 +62,14 @@ export class CharacterService {
 
   async createCharacter(userId: string) {
     const account = await this.getAccount(userId);
+
+    const accountCharacters = await this.characterRepository.findByAccountId(
+      account.id,
+    );
+
+    if (accountCharacters.length === MAX_CHARACTERS) {
+      throw new TooMuchCharacterException();
+    }
 
     const createdCharacter = await this.characterRepository.save(
       CharacterService.createNewCharacter(account),

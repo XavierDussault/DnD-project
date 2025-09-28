@@ -106,6 +106,7 @@ describe('CharacterController (e2e)', () => {
   describe('POST /characters', () => {
     it('should create a new character', async () => {
       accountRepository.findByUserId.mockResolvedValue(account);
+      characterRepository.findByAccountId.mockResolvedValue([character]);
       characterRepository.save.mockResolvedValue(character);
 
       const res = await request(app.getHttpServer())

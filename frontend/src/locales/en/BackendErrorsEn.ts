@@ -22,4 +22,5 @@ export const BackendErrorsEn: BackendErrorsText = {
     title: "Character not found",
   },
   UnhandledActionException: { title: "Choice not handled" },
+  TooMuchCharacterException: { title: "Too much characters" },
 };

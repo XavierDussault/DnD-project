@@ -10,6 +10,7 @@ import { CharacterSpeciesService } from 'src/character/application/character-spe
 import { CharacterChoiceService } from 'src/character/application/choice/character-choices.service';
 import { AccountNotFoundException } from 'src/account/domain/exceptions/account-not-found-exception';
 import { CharacterNotFoundException } from 'src/character/domain/exceptions/character-not-found-exception';
+import { TooMuchCharacterException } from 'src/character/domain/exceptions/too-much-character-exception';
 import { Character } from 'src/character/domain/character';
 import { UpdatePreferencesRequest } from 'src/character/api/requests/update-preferences-request';
 import { AdvancementType } from '~dtos/enums/advancement-type';
@@ -18,6 +19,7 @@ import { EncumbraceType } from '~dtos/enums/encumbrance-type';
 import { CharacterAbilityService } from 'src/character/application/abilityScores/character-ability.service';
 import { UpdateDiceGroupStrategyFactory } from 'src/character/application/abilityScores/action-strategy/update-dice-group-strategy.factory';
 import { UpdateSpellStrategyFactory } from 'src/character/application/classSelection/spells/action-strategy/update-spell-strategy.factory';
+import { MAX_CHARACTERS } from '~dtos/constants/common-constants';
 
 describe('CharacterService', () => {
   let service: CharacterService;
@@ -27,7 +29,9 @@ describe('CharacterService', () => {
     findByAccountId: jest.fn(),
     findById: jest.fn(),
   };
-  const accountRepository = { findByUserId: jest.fn() };
+  const accountRepository = {
+    findByUserId: jest.fn(),
+  };
   const assembler = { toDto: jest.fn(), toDtos: jest.fn() };
   let character: Character;
   beforeEach(async () => {
@@ -60,10 +64,11 @@ describe('CharacterService', () => {
   describe('createCharacter', () => {
     it('should create and return a new character', async () => {
       const userId = 'user-id';
-      const account = { id: 'account-id', userName: 'John' };
+      const account = { id: userId, userName: 'John' };
       const savedCharacter = { ...character };
 
       accountRepository.findByUserId.mockResolvedValue(account);
+      characterRepository.findByAccountId.mockResolvedValue([character]);
       characterRepository.save.mockResolvedValue(savedCharacter);
 
       await service.createCharacter(userId);
@@ -71,6 +76,22 @@ describe('CharacterService', () => {
       expect(accountRepository.findByUserId).toHaveBeenCalledWith(userId);
       expect(characterRepository.save).toHaveBeenCalled();
       expect(assembler.toDto).toHaveBeenCalledWith(savedCharacter);
+    });
+
+    it('should throw TooMuchCharacterException if account reached character limit', async () => {
+      const userId = 'user-id';
+      const account = { id: userId, userName: 'John' };
+      const accountCharacters = Array.from(
+        { length: MAX_CHARACTERS },
+        () => character,
+      );
+
+      accountRepository.findByUserId.mockResolvedValue(account);
+      characterRepository.findByAccountId.mockResolvedValue(accountCharacters);
+
+      await expect(service.createCharacter(userId)).rejects.toThrow(
+        TooMuchCharacterException,
+      );
     });
   });
 
