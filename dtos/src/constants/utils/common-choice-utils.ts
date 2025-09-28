@@ -1,7 +1,7 @@
 import { CHOOSABLE_LANGUAGES } from "~dtos/enums/languages/languages";
 import { OptionGroup } from "../classes/character-class";
 import { ALL_TOOLS } from "~dtos/constants/equipment/tool";
-import { ToolCategory } from "~dtos/enums/tools/tool-category";
+import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
 import { FEATS } from "../feats";
 import { Choices } from "~dtos/dto/character-dto";
 

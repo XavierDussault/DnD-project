@@ -3,7 +3,7 @@ import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
 import { Source } from "~dtos/enums/source";
-import { WeaponCategory } from "~dtos/enums/weapon-classification";
+import { WeaponCategory } from "~dtos/enums/equipment/weapon-classification";
 import {
   ANIMAL_HANDLING,
   ATHLETICS,

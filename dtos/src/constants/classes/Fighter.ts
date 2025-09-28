@@ -3,7 +3,7 @@ import { CharacterClass } from "./character-class";
 import { Ability } from "~dtos/enums/ability";
 import { Source } from "~dtos/enums/source";
 import { ArmorType } from "~dtos/enums/armor-type";
-import { WeaponCategory } from "~dtos/enums/weapon-classification";
+import { WeaponCategory } from "~dtos/enums/equipment/weapon-classification";
 import {
   ACROBATICS,
   ANIMAL_HANDLING,

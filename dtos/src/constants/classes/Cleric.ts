@@ -2,7 +2,7 @@ import { ClassName } from "~dtos/enums/class-name";
 import { CharacterClass } from "./character-class";
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
-import { WeaponCategory } from "~dtos/enums/weapon-classification";
+import { WeaponCategory } from "~dtos/enums/equipment/weapon-classification";
 import { HISTORY, INSIGHT, MEDICINE, PERSUASION, RELIGION } from "../skills";
 import { Source } from "~dtos/enums/source";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";

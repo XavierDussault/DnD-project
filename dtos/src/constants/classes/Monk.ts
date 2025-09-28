@@ -2,9 +2,12 @@ import { ClassName } from "~dtos/enums/class-name";
 import { CharacterClass } from "./character-class";
 import { Ability } from "~dtos/enums/ability";
 import { Source } from "~dtos/enums/source";
-import { WeaponCategory, WeaponGroup } from "~dtos/enums/weapon-classification";
+import {
+  WeaponCategory,
+  WeaponGroup,
+} from "~dtos/enums/equipment/weapon-classification";
 import { ALL_TOOLS } from "~dtos/constants/equipment/tool";
-import { ToolCategory } from "~dtos/enums/tools/tool-category";
+import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
 import {
   ACROBATICS,
   ATHLETICS,

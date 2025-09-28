@@ -65,7 +65,7 @@ import {
   SOLDIER_CHARACTERISTICS,
   URCHIN_CHARACTERISTICS,
 } from "./backgroud-characteristics";
-import { ToolCategory } from "~dtos/enums/tools/tool-category";
+import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
 
 export const ACOLYTE_2014: Background = {
   name: BackgroundName.ACOLYTE,

@@ -5,7 +5,7 @@ import { SubClassName } from "~dtos/enums/subclass-name";
 import { mapManeuver } from "./fighterHelper";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 import { getToolsChoices } from "~dtos/constants/utils/common-choice-utils";
-import { ToolCategory } from "~dtos/enums/tools/tool-category";
+import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export const BATTLE_MASTER: SubClass = {

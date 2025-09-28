@@ -18,9 +18,12 @@ import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ALL_TOOLS, Tool } from "~dtos/constants/equipment/tool";
-import { WeaponCategory, WeaponGroup } from "~dtos/enums/weapon-classification";
+import {
+  WeaponCategory,
+  WeaponGroup,
+} from "~dtos/enums/equipment/weapon-classification";
 import { translateOptionText } from "../../../builder.utils";
-import { ToolCategory } from "~dtos/enums/tools/tool-category";
+import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
 
 export function getCurrentLevel(currentXp: number) {
   return XP_TABLE.reduce(

@@ -1,4 +1,7 @@
-import { WeaponCategory, WeaponGroup } from "~dtos/enums/weapon-classification";
+import {
+  WeaponCategory,
+  WeaponGroup,
+} from "~dtos/enums/equipment/weapon-classification";
 
 type WeaponsText = {
   [key in WeaponCategory | WeaponGroup]: string;

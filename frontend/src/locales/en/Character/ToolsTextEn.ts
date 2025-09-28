@@ -1,6 +1,6 @@
 import ToolsText from "@/locales/interfaces/Character/ToolsText";
-import { ToolCategory } from "~dtos/enums/tools/tool-category";
-import { ToolName } from "~dtos/enums/tools/tool-name";
+import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
+import { ToolName } from "~dtos/enums/equipment/tools/tool-name";
 
 export const ToolsTextEn: ToolsText = {
   [ToolCategory.ARTISAN]: "Artisan tools",

@@ -4,7 +4,7 @@ import {
   WeaponGroup,
   WeaponProperty,
   WeaponType,
-} from "../../enums/weapon-classification";
+} from "../../enums/equipment/weapon-classification";
 import { Damage } from "~dtos/dto/damage";
 import { MoneyType } from "../../enums/money-type";
 import { DamageType } from "../../enums/damage-type";

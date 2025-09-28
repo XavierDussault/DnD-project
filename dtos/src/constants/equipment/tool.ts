@@ -1,7 +1,7 @@
 import { Money } from "~dtos/dto/money";
-import { ToolCategory } from "../../enums/tools/tool-category";
+import { ToolCategory } from "../../enums/equipment/tools/tool-category";
 import { MoneyType } from "../../enums/money-type";
-import { ToolName } from "../../enums/tools/tool-name";
+import { ToolName } from "../../enums/equipment/tools/tool-name";
 
 export interface Tool {
   name: ToolName;

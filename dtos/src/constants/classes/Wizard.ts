@@ -2,7 +2,7 @@ import { ClassName } from "~dtos/enums/class-name";
 import { CharacterClass } from "./character-class";
 import { Ability } from "~dtos/enums/ability";
 import { Source } from "~dtos/enums/source";
-import { WeaponGroup } from "~dtos/enums/weapon-classification";
+import { WeaponGroup } from "~dtos/enums/equipment/weapon-classification";
 import {
   ARCANA,
   HISTORY,

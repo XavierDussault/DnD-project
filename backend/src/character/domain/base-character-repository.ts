@@ -22,14 +22,17 @@ import { AdvancementType } from '~dtos/enums/advancement-type';
 import { HitPointsManagement } from '~dtos/enums/hit-points-management';
 import { EncumbraceType } from '~dtos/enums/encumbrance-type';
 import { ArmorType } from '~dtos/enums/armor-type';
-import { WeaponCategory, WeaponGroup } from '~dtos/enums/weapon-classification';
+import {
+  WeaponCategory,
+  WeaponGroup,
+} from '~dtos/enums/equipment/weapon-classification';
 import { Condition } from '~dtos/enums/conditions';
 import { BackgroundName } from '~dtos/enums/background/background-name';
 import { DamageType } from '~dtos/enums/damage-type';
 import { Ability } from '~dtos/enums/ability';
 import { AbilityGenerationMethod } from '~dtos/enums/ability-generation-method';
 import { Characteristics, CharacterNotes } from '~dtos/dto/character-dto';
-import { ToolName } from '~dtos/enums/tools/tool-name';
+import { ToolName } from '~dtos/enums/equipment/tools/tool-name';
 import { SkillName } from '~dtos/enums/skill-name';
 import { LanguageName } from '~dtos/enums/languages/language-name';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';

@@ -2,7 +2,10 @@ import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassName } from "~dtos/enums/class-name";
 import { Tool } from "~dtos/constants/equipment/tool";
-import { WeaponCategory, WeaponGroup } from "~dtos/enums/weapon-classification";
+import {
+  WeaponCategory,
+  WeaponGroup,
+} from "~dtos/enums/equipment/weapon-classification";
 import { Skill } from "../skills";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { BARBARIAN_2014 } from "./Barbarian";
