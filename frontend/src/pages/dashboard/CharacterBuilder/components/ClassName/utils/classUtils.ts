@@ -17,11 +17,8 @@ import { XP_TABLE } from "~dtos/constants/xp-table";
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
-import { ALL_TOOLS, Tool } from "~dtos/enums/tools/tool";
-import {
-  WeaponCategory,
-  WeaponGroup,
-} from "~dtos/enums/weapons/weapon-classification";
+import { ALL_TOOLS, Tool } from "~dtos/constants/equipment/tool";
+import { WeaponCategory, WeaponGroup } from "~dtos/enums/weapon-classification";
 import { translateOptionText } from "../../../builder.utils";
 import { ToolCategory } from "~dtos/enums/tools/tool-category";
 

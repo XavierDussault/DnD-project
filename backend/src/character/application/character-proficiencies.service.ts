@@ -8,11 +8,8 @@ import { Skill, SKILLS } from '~dtos/constants/skills';
 import { Ability } from '~dtos/enums/ability';
 import { ArmorType } from '~dtos/enums/armor-type';
 import { ALL_LANGUAGES, Language } from '~dtos/enums/languages/languages';
-import { ALL_TOOLS, Tool } from '~dtos/enums/tools/tool';
-import {
-  WeaponCategory,
-  WeaponGroup,
-} from '~dtos/enums/weapons/weapon-classification';
+import { ALL_TOOLS, Tool } from '~dtos/constants/equipment/tool';
+import { WeaponCategory, WeaponGroup } from '~dtos/enums/weapon-classification';
 import { Character, Choices, Proficiencies } from '../domain/character';
 import { Specie, SpecieCore } from '~dtos/constants/species/species';
 import {

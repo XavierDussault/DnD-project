@@ -1,8 +1,5 @@
 import WeaponsText from "@/locales/interfaces/Character/WeaponsText";
-import {
-  WeaponCategory,
-  WeaponGroup,
-} from "~dtos/enums/weapons/weapon-classification";
+import { WeaponCategory, WeaponGroup } from "~dtos/enums/weapon-classification";
 
 export const WeaponsTextFr: WeaponsText = {
   [WeaponCategory.SIMPLE]: "simples",

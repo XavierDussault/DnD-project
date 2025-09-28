@@ -16,11 +16,8 @@ import { FightingStyleName } from "~dtos/enums/fighting-style-name";
 import { LanguageName } from "~dtos/enums/languages/language-name";
 import { CHOOSABLE_LANGUAGES, Language } from "~dtos/enums/languages/languages";
 import { SourceCategory } from "~dtos/enums/source-category";
-import { THIEVES_TOOLS, Tool } from "~dtos/enums/tools/tool";
-import {
-  WeaponCategory,
-  WeaponGroup,
-} from "~dtos/enums/weapons/weapon-classification";
+import { THIEVES_TOOLS, Tool } from "~dtos/constants/equipment/tool";
+import { WeaponCategory, WeaponGroup } from "~dtos/enums/weapon-classification";
 import { equalsSpell } from "~dtos/utils/spellsUtils";
 import { mapSourceToSourceCategory } from "./components/Background/utils/backgroundUtils";
 import { getTotalAbilityScore } from "~dtos/constants/utils/classes-utils";

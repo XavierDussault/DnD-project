@@ -13,7 +13,7 @@ import { CharacterRepository } from 'src/character/domain/character-repository';
 import { CharacterNotFoundException } from 'src/character/domain/exceptions/character-not-found-exception';
 import Spell, { ALL_SPELLS } from '~dtos/constants/spells/spell';
 import { SKILLS } from '~dtos/constants/skills';
-import { ALL_TOOLS } from '~dtos/enums/tools/tool';
+import { ALL_TOOLS } from '~dtos/constants/equipment/tool';
 import { ALL_LANGUAGES } from '~dtos/enums/languages/languages';
 import { ClassName } from '~dtos/enums/class-name';
 import { Size } from '~dtos/enums/size';
@@ -22,10 +22,7 @@ import { AdvancementType } from '~dtos/enums/advancement-type';
 import { HitPointsManagement } from '~dtos/enums/hit-points-management';
 import { EncumbraceType } from '~dtos/enums/encumbrance-type';
 import { ArmorType } from '~dtos/enums/armor-type';
-import {
-  WeaponCategory,
-  WeaponGroup,
-} from '~dtos/enums/weapons/weapon-classification';
+import { WeaponCategory, WeaponGroup } from '~dtos/enums/weapon-classification';
 import { Condition } from '~dtos/enums/conditions';
 import { BackgroundName } from '~dtos/enums/background/background-name';
 import { DamageType } from '~dtos/enums/damage-type';
