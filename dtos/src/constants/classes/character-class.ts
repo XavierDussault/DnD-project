@@ -1,11 +1,8 @@
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassName } from "~dtos/enums/class-name";
-import { Tool } from "~dtos/enums/tools/tool";
-import {
-  WeaponCategory,
-  WeaponGroup,
-} from "~dtos/enums/weapons/weapon-classification";
+import { Tool } from "~dtos/constants/equipment/tool";
+import { WeaponCategory, WeaponGroup } from "~dtos/enums/weapon-classification";
 import { Skill } from "../skills";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { Source } from "~dtos/enums/source";

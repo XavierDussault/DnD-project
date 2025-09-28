@@ -2,12 +2,12 @@ import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
 import { SpeciesFeature } from "./species";
 import { Condition } from "~dtos/enums/conditions";
 import { DamageType } from "~dtos/enums/damage-type";
-import { WeaponGroup } from "~dtos/enums/weapons/weapon-classification";
+import { WeaponGroup } from "~dtos/enums/weapon-classification";
 import {
   BREWER_SUPPLIES,
   MASON_TOOLS,
   SMITH_TOOLS,
-} from "~dtos/enums/tools/tool";
+} from "~dtos/constants/equipment/tool";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { PERCEPTION, SKILLS as ALL_SKILLS, INTIMIDATION } from "../skills";
 import { SpellName } from "../spells/basic-rules-2014/spell-name";

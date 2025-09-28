@@ -4,10 +4,10 @@ import {
   WeaponGroup,
   WeaponProperty,
   WeaponType,
-} from "./weapon-classification";
+} from "../../enums/weapon-classification";
 import { Damage } from "~dtos/dto/damage";
-import { MoneyType } from "../money-type";
-import { DamageType } from "../damage-type";
+import { MoneyType } from "../../enums/money-type";
+import { DamageType } from "../../enums/damage-type";
 
 interface Weapon {
   group: WeaponGroup;

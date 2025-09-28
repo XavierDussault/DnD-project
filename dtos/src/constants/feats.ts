@@ -15,8 +15,8 @@ import {
 } from "~dtos/utils/spellsUtils";
 import { ClassName } from "~dtos/enums/class-name";
 import { mapManeuver } from "./subClasses/Fighter/fighterHelper";
-import { WEAPONS } from "~dtos/enums/weapons/weapon";
-import { ALL_TOOLS } from "~dtos/enums/tools/tool";
+import { WEAPONS } from "~dtos/constants/equipment/weapon";
+import { ALL_TOOLS } from "~dtos/constants/equipment/tool";
 import { SKILLS } from "./skills";
 import { getTotalAbilityScore } from "./utils/classes-utils";
 import { LimitedUse } from "~dtos/types/limited-use";

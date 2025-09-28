@@ -6,7 +6,7 @@ import { SubClassName } from "~dtos/enums/subclass-name";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 import { getDivineStrikeFeature } from "./clericHelper";
 import { ArmorType } from "~dtos/enums/armor-type";
-import { WeaponCategory } from "~dtos/enums/weapons/weapon-classification";
+import { WeaponCategory } from "~dtos/enums/weapon-classification";
 import { getChargesFromModifier } from "~dtos/constants/utils/classes-utils";
 import { Ability } from "~dtos/enums/ability";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";

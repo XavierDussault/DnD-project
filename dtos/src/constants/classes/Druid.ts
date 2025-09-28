@@ -2,8 +2,8 @@ import { ClassName } from "~dtos/enums/class-name";
 import { CharacterClass } from "./character-class";
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
-import { WeaponGroup } from "~dtos/enums/weapons/weapon-classification";
-import { HERBALISM_KIT } from "~dtos/enums/tools/tool";
+import { WeaponGroup } from "~dtos/enums/weapon-classification";
+import { HERBALISM_KIT } from "~dtos/constants/equipment/tool";
 import {
   ANIMAL_HANDLING,
   ARCANA,

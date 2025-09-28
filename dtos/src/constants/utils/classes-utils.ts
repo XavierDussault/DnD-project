@@ -7,7 +7,7 @@ import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
 import { OptionGroup, Option, ClassFeature } from "../classes/character-class";
 import { SKILLS } from "~dtos/constants/skills";
-import { THIEVES_TOOLS } from "~dtos/enums/tools/tool";
+import { THIEVES_TOOLS } from "~dtos/constants/equipment/tool";
 import { Metamagic } from "~dtos/enums/metamagic";
 import { AbilityScores, Character } from "~dtos/dto/character-dto";
 import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";

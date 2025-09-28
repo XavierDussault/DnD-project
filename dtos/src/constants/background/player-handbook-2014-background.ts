@@ -48,7 +48,7 @@ import {
   THIEVES_TOOLS,
   VEHICULES_LAND,
   VEHICULES_WATER,
-} from "~dtos/enums/tools/tool";
+} from "~dtos/constants/equipment/tool";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 import {
   ACOLYTE_CHARACTERISTICS,
