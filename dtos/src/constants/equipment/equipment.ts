@@ -1,0 +1,61 @@
+import DescriptionText from "~dtos/utils/DescriptionText";
+import RuleReference from "~dtos/types/rule-reference";
+import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
+import Money from "~dtos/dto/money";
+import { Rarity } from "~dtos/enums/equipment/rarity";
+import { LimitedUse } from "~dtos/types/limited-use";
+import { Ability } from "~dtos/enums/ability";
+import { Skill } from "../skills";
+import { DamageType } from "~dtos/enums/damage-type";
+import ArmorCategory from "~dtos/types/armor-category";
+import {
+  WeaponCategory,
+  WeaponGroup,
+  WeaponProperty,
+  WeaponType,
+} from "~dtos/enums/equipment/weapon-classification";
+import { Damage } from "~dtos/dto/damage";
+
+export interface Equipment extends DescriptionText, RuleReference {
+  name: string;
+  equipmentType: EquipmentType;
+  weight?: number;
+  cost?: Money;
+  rarity?: Rarity; // default common
+  isContainer?: boolean; // default false
+  isMagical?: boolean; // default false
+  uses?: LimitedUse;
+  stackingBonus?: { ability: Ability; score: number };
+  setScore?: { ability: Ability; score: number };
+  requireAttunement?: boolean; // default false
+}
+
+export interface Armor extends Equipment {
+  image: string;
+  armorCategory: ArmorCategory;
+  skillDisadvantage: Skill[];
+  damageResistance: DamageType[];
+  damageVulnerability: DamageType[];
+  armorClassBonus?: number;
+  alwaysProficient: boolean;
+  // TODO check for spells, languages
+}
+
+export interface Ring extends Equipment {
+  damageResistance: DamageType[];
+  // TODO check for more properties
+}
+
+export interface Scroll extends Equipment {
+  level: number;
+}
+
+export interface Weapon extends Equipment {
+  group: WeaponGroup;
+  weaponType: WeaponType;
+  category: WeaponCategory;
+  damage: Damage;
+  properties: WeaponProperty[];
+  reach?: number;
+  range?: { min: number; max: number };
+}
