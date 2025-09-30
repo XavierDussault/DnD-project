@@ -7,6 +7,7 @@ import {
 export const WeaponsTextEn: WeaponsText = {
   [WeaponCategory.SIMPLE]: WeaponCategory.SIMPLE,
   [WeaponCategory.MARTIAL]: WeaponCategory.MARTIAL,
+  [WeaponCategory.FIREARMS]: WeaponCategory.FIREARMS,
   [WeaponGroup.BATTLEAXE]: WeaponGroup.BATTLEAXE,
   [WeaponGroup.BLOWGUN]: WeaponGroup.BLOWGUN,
   [WeaponGroup.CLUB]: WeaponGroup.CLUB,

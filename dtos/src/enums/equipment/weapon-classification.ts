@@ -1,6 +1,7 @@
 export enum WeaponCategory {
   SIMPLE = "Simple",
   MARTIAL = "Martial",
+  FIREARMS = "Firearms",
 }
 
 export enum WeaponType {
