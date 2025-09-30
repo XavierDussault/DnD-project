@@ -1,4 +1,4 @@
-import { Money } from "~dtos/dto/money";
+import Money from "~dtos/dto/money";
 import {
   WeaponCategory,
   WeaponGroup,
