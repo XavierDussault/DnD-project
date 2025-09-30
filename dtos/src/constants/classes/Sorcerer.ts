@@ -179,7 +179,7 @@ export const SORCERER_2014: CharacterClass = {
           {
             title: "Concentration pour lancer des sorts",
             content: [
-              "Vous pouvez utiliser un focus arcanique comme focus de lancement de sorts pour vos sorts de sorcier.",
+              "Vous pouvez utiliser un Focus arcanique comme focus de lancement de sorts pour vos sorts de sorcier.",
             ],
           },
         ],
