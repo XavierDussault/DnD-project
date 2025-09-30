@@ -1,0 +1,16 @@
+export enum ArmorCategoryName {
+  BREASTPLATE = "Breastplate",
+  CHAIN_MAIL = "Chain Mail",
+  CHAIN_SHIRT = "Chain Shirt",
+  HALF_PLATE = "Half Plate",
+  HIDE = "Hide",
+  LEATHER = "Leather",
+  PADDED = "Padded",
+  PLATE = "Plate",
+  RING_MAIL = "Ring Mail",
+  SCALE_MAIL = "Scale Mail",
+  SPIKED_ARMOR = "Spiked Armor",
+  SPLINT = "Splint",
+  STUDDED_LEATHER = "Studded Leather",
+  SHIELD = "Shield",
+}
