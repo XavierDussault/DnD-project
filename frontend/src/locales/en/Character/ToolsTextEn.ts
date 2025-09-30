@@ -44,6 +44,6 @@ export const ToolsTextEn: ToolsText = {
   [ToolName.FORGERY_KIT]: ToolName.FORGERY_KIT,
   [ToolName.HERBALISM_KIT]: ToolName.HERBALISM_KIT,
   [ToolName.POISONER_KIT]: ToolName.POISONER_KIT,
-  [ToolName.VEHICULES_LAND]: ToolName.VEHICULES_LAND,
-  [ToolName.VEHICULES_WATER]: ToolName.VEHICULES_WATER,
+  [ToolName.VEHICLES_LAND]: ToolName.VEHICLES_LAND,
+  [ToolName.VEHICLES_WATER]: ToolName.VEHICLES_WATER,
 };

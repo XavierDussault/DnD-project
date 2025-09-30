@@ -36,6 +36,6 @@ export enum ToolName {
   HERBALISM_KIT = "Herbalism kit",
   NAVIGATOR_TOOLS = "Navigator's tools",
   POISONER_KIT = "Poisoner's kit",
-  VEHICULES_LAND = "Vehicles (Land)",
-  VEHICULES_WATER = "Vehicles (Water)",
+  VEHICLES_LAND = "Vehicles (Land)",
+  VEHICLES_WATER = "Vehicles (Water)",
 }
