@@ -15,6 +15,8 @@ import {
   WeaponType,
 } from "~dtos/enums/equipment/weapon-classification";
 import { Damage } from "~dtos/dto/damage";
+import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
+import { ToolName } from "~dtos/enums/equipment/tools/tool-name";
 
 export interface Equipment extends DescriptionText, RuleReference {
   name: string;
@@ -58,4 +60,27 @@ export interface Weapon extends Equipment {
   properties: WeaponProperty[];
   reach?: number;
   range?: { min: number; max: number };
+}
+
+export interface Vehicle extends Equipment {
+  cost: Money;
+  speed?: number;
+}
+
+export interface WaterVehicle extends Vehicle {
+  speed: number;
+}
+
+export interface Mount extends Equipment {
+  speed: number;
+  carryingCapacity: number;
+}
+
+export interface EquipmentPack extends Equipment {
+  items: EquipmentPackItem[];
+}
+
+export interface EquipmentPackItem {
+  equipmentName: EquipmentName | ToolName | WeaponGroup;
+  quantity: number;
 }
