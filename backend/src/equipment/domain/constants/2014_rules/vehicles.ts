@@ -25,7 +25,7 @@ const base = (
     paragraphs: [
       {
         content: [
-          'If you have proficiency with a certain kind of vehicle (land or water), you can add your proficiency bonus to any check you make to control that kind of vehicle in difficult circumstances.',
+          'If you have proficiency with a certain kind of vehicle (land, water or air), you can add your proficiency bonus to any check you make to control that kind of vehicle in difficult circumstances.',
         ],
       },
     ],
@@ -34,7 +34,7 @@ const base = (
     paragraphs: [
       {
         content: [
-          'Si vous maîtrisez un certain type de véhicule (terrestre ou aquatique), vous pouvez ajouter votre bonus de maîtrise à tout test que vous effectuez pour contrôler ce type de véhicule dans des circonstances difficiles.',
+          'Si vous maîtrisez un certain type de véhicule (terrestre, aquatique ou aérien), vous pouvez ajouter votre bonus de maîtrise à tout test que vous effectuez pour contrôler ce type de véhicule dans des circonstances difficiles.',
         ],
       },
     ],
@@ -85,5 +85,10 @@ export const VEHICLES: Vehicle[] = [
   {
     name: EquipmentName.WARSHIP,
     ...base(EquipmentType.VEHICLE_WATER, 25000, 0, 2.5),
+  },
+  {
+    name: EquipmentName.AIRSHIP,
+    ...base(EquipmentType.VEHICLE_AIR, 20000, 0, 8),
+    source: Source.DUNGEON_MASTER_GUIDE,
   },
 ];

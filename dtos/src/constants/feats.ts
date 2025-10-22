@@ -764,7 +764,7 @@ const LINGUIST: Feat = {
           createUnorderedListDescription([
             "Augmente votre score d'intelligence de 1, jusqu'à un maximum de 20.",
             "Vous apprenez trois langues de votre choix.",
-            "Vous pouvez créer des codes écrits avec brio. Les autres ne peuvent déchiffrer un code que vous créez que si vous le leur apprenez, s'ils réussissent un test d'Intelligence (DD égal à votre score d'Intelligence + votre bonus de maîtrise) ou s'ils utilisent la magie pour le déchiffrer.",
+            "Vous pouvez créer des codes écrits avec brio. Les autres ne peuvent déchiffrer un code que vous créez que si vous le leur apprenez, s'ils réussissent un test d'Intelligence (DC égal à votre score d'Intelligence + votre bonus de maîtrise) ou s'ils utilisent la magie pour le déchiffrer.",
           ]),
         ],
       },

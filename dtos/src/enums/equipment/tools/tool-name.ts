@@ -38,4 +38,5 @@ export enum ToolName {
   POISONER_KIT = "Poisoner's kit",
   VEHICLES_LAND = "Vehicles (Land)",
   VEHICLES_WATER = "Vehicles (Water)",
+  VEHICLES_AIR = "Vehicles (Air)",
 }

@@ -46,4 +46,5 @@ export const ToolsTextFr: ToolsText = {
   [ToolName.POISONER_KIT]: "Kit d'empoisonneur",
   [ToolName.VEHICLES_LAND]: "Véhicules (Terrestres)",
   [ToolName.VEHICLES_WATER]: "Véhicules (Aquatiques)",
+  [ToolName.VEHICLES_AIR]: "Véhicules (Aériens)",
 };

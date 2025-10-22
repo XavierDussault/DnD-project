@@ -80,7 +80,7 @@ export const SCHOOL_OF_ENCHANTMENT: SubClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 6, lorsqu'une créature visible à moins de 30 pieds de vous effectue un jet d'attaque contre vous, vous pouvez utiliser votre réaction pour dévier l'attaque, à condition qu'une autre créature se trouve à portée. L'attaquant doit effectuer un jet de sauvegarde de Sagesse contre le DD de sauvegarde de votre sort de magicien. En cas d'échec, l'attaquant doit cibler la créature la plus proche, à l'exclusion de vous et de lui-même. Si plusieurs créatures sont les plus proches, l'attaquant choisit celle qu'il cible.",
+              "À partir du niveau 6, lorsqu'une créature visible à moins de 30 pieds de vous effectue un jet d'attaque contre vous, vous pouvez utiliser votre réaction pour dévier l'attaque, à condition qu'une autre créature se trouve à portée. L'attaquant doit effectuer un jet de sauvegarde de Sagesse contre le DC de sauvegarde de votre sort de magicien. En cas d'échec, l'attaquant doit cibler la créature la plus proche, à l'exclusion de vous et de lui-même. Si plusieurs créatures sont les plus proches, l'attaquant choisit celle qu'il cible.",
               "En cas de sauvegarde réussie, vous ne pouvez plus utiliser cette fonctionnalité sur l'attaquant jusqu'à ce que vous ayez terminé un long repos.",
               "Vous devez choisir d'utiliser cette capacité avant de savoir si l'attaque touche ou rate. Les créatures qui ne peuvent pas être charmées sont immunisées contre cet effet.",
             ],

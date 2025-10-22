@@ -356,6 +356,13 @@ export const VEHICLES_WATER: Tool = {
   weight: 0,
 };
 
+export const VEHICLES_AIR: Tool = {
+  ...base(ToolCategory.OTHER),
+  name: ToolName.VEHICLES_AIR,
+  cost: { value: 0, currency: MoneyType.GOLD },
+  weight: 0,
+};
+
 export const ALL_TOOLS: Tool[] = [
   ALCHEMIST_SUPPLIES,
   BREWER_SUPPLIES,

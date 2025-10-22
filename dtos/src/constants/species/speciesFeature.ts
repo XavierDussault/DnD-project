@@ -723,7 +723,7 @@ export const BREATH_WEAPON: SpeciesFeature = {
     paragraphs: [
       {
         content: [
-          "Vous pouvez utiliser votre action pour exhaler une énergie destructrice. Elle inflige des dégâts dans une zone déterminée par votre ascendance. Lorsque vous utilisez votre souffle, toutes les créatures présentes doivent effectuer un jet de sauvegarde, dont le type est déterminé par votre ascendance. Le DD de ce jet est de 8 + votre modificateur de Constitution + votre bonus de maîtrise. Une créature subit 2d6 dégâts en cas d'échec, et la moitié en cas de réussite. Les dégâts augmentent à 3d6 au niveau 6, 4d6 au niveau 11 et 5d6 au niveau 16. Après avoir utilisé votre souffle, vous ne pouvez plus l'utiliser avant d'avoir effectué un repos court  ou long.",
+          "Vous pouvez utiliser votre action pour exhaler une énergie destructrice. Elle inflige des dégâts dans une zone déterminée par votre ascendance. Lorsque vous utilisez votre souffle, toutes les créatures présentes doivent effectuer un jet de sauvegarde, dont le type est déterminé par votre ascendance. Le DC de ce jet est de 8 + votre modificateur de Constitution + votre bonus de maîtrise. Une créature subit 2d6 dégâts en cas d'échec, et la moitié en cas de réussite. Les dégâts augmentent à 3d6 au niveau 6, 4d6 au niveau 11 et 5d6 au niveau 16. Après avoir utilisé votre souffle, vous ne pouvez plus l'utiliser avant d'avoir effectué un repos court  ou long.",
         ],
       },
     ],

@@ -44,7 +44,7 @@ const base = (
   descriptionFr: descriptionFr(equipmentNameFr, isFireArm),
 });
 
-export const DRUIDIC_FOCUS: Equipment[] = [
+export const AMMUNITIONS: Equipment[] = [
   {
     ...base('Arrows', 'flèches'),
     name: EquipmentName.ARROWS,

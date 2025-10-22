@@ -46,4 +46,5 @@ export const ToolsTextEn: ToolsText = {
   [ToolName.POISONER_KIT]: ToolName.POISONER_KIT,
   [ToolName.VEHICLES_LAND]: ToolName.VEHICLES_LAND,
   [ToolName.VEHICLES_WATER]: ToolName.VEHICLES_WATER,
+  [ToolName.VEHICLES_AIR]: ToolName.VEHICLES_AIR,
 };
