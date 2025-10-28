@@ -403,4 +403,5 @@ export const ALL_TOOLS: Tool[] = [
   POISONER_KIT,
   VEHICLES_LAND,
   VEHICLES_WATER,
+  VEHICLES_AIR,
 ];

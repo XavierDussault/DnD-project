@@ -1,10 +1,13 @@
+import { Character } from 'src/character/domain/character';
+import { Skill } from '~dtos/constants/skills';
+import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
 import Money from '~dtos/dto/money';
 import { Ability } from '~dtos/enums/ability';
 import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
 import { Rarity } from '~dtos/enums/equipment/rarity';
 import { LimitedUse } from '~dtos/types/limited-use';
 import RuleReference from '~dtos/types/rule-reference';
-import DescriptionText from '~dtos/utils/DescriptionText';
+import DescriptionText, { ShortDescription } from '~dtos/utils/DescriptionText';
 
 export default interface Equipment extends DescriptionText, RuleReference {
   name: string;
@@ -17,5 +20,15 @@ export default interface Equipment extends DescriptionText, RuleReference {
   uses?: LimitedUse;
   stackingBonus?: { ability: Ability; score: number };
   setScore?: { ability: Ability; score: number };
-  requireAttunement: boolean;
+  initiativeAdvantage?: boolean;
+  spells?: SpellName[];
+  skillAdvantage?: Skill[];
+  attackBonus?: number;
+  damageBonus?: number;
+  requireAttunement: {
+    needsAtunement: boolean;
+    condition?: (character: Character) => boolean;
+    en?: string;
+    fr?: string;
+  };
 }

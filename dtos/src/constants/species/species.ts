@@ -47,6 +47,7 @@ export interface SpeciesFeature extends DescriptionText {
     | { level: number; spellName: SpellName; uses?: LimitedUse }[]
     | OptionGroup;
   uses?: LimitedUse;
+  initiativeAdvantage?: boolean;
 }
 
 export const SPECIES = [PLAYER_HANDBOOK_2014_SPECIES].flat();

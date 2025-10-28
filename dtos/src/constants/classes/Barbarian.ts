@@ -275,6 +275,7 @@ export const BARBARIAN_2014: CharacterClass = {
     {
       name: ClassFeatureName.FERAL_INSTINCT,
       levels: [7],
+      initiativeAdvantage: true,
       descriptionEn: {
         paragraphs: [
           {

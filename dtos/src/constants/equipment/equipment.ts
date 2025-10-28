@@ -49,7 +49,7 @@ export interface Ring extends Equipment {
 }
 
 export interface Scroll extends Equipment {
-  level: number;
+  level?: number;
 }
 
 export interface Weapon extends Equipment {

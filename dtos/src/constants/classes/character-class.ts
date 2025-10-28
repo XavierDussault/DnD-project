@@ -96,6 +96,7 @@ export interface ClassFeature extends DescriptionText {
   darkvision?: number;
   options?: OptionGroup[];
   uses?: LimitedUse;
+  initiativeAdvantage?: boolean;
 }
 
 export interface Feature extends DescriptionText {

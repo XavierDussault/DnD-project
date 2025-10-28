@@ -308,10 +308,11 @@ export enum EquipmentName {
   IMMOVABLE_ROD = "Immovable Rod",
   ROD_OF_ABSOPTION = "Rod of Absoption",
   ROD_OF_ALERTNESS = "Rod of Alertness",
-  ROD_OF_LORDLY_MIGHT_ROD_OF_RESURRECTION = "Rod of Lordly Might",
+  ROD_OF_LORDLY_MIGHT = "Rod of Lordly Might",
+  ROD_OF_RESURRECTION = "Rod of Resurrection",
   ROD_OF_RULERSHIP = "Rod of Rulership",
   ROD_OF_SECURITY = "Rod of Security",
-  ROD_OF_PACT_KEEPER = "Rod of the Pact Keeper",
+  ROD_OF_THE_PACT_KEEPER = "Rod of the Pact Keeper",
   TENTACLE_ROD = "Tentacle Rod",
 
   //Scroll

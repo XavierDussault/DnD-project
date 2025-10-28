@@ -506,7 +506,7 @@ const HEALER: Feat = {
           "Vous êtes un médecin compétent, ce qui vous permet de soigner rapidement les blessures et de remettre vos alliés au combat. Vous bénéficiez des avantages suivants :",
           createUnorderedListDescription([
             "Lorsque vous utilisez un kit de guérisseur pour stabiliser une créature mourante, cette créature récupère également 1 point de vie.",
-            "Par une action, vous pouvez dépenser une utilisation de votre trousse de soin pour soigner une créature et lui rendre 1d6 + 4 points de vie, plus un nombre de points de vie supplémentaire égal à son nombre maximal de dés de vie. La créature ne peut pas récupérer de points de vie grâce à ce don avant d'avoir terminé un repos court  ou long.",
+            "Par une action, vous pouvez dépenser une utilisation de votre trousse de soin pour soigner une créature et lui rendre 1d6 + 4 points de vie, plus un nombre de points de vie supplémentaire égal à son nombre maximal de dés de vie. La créature ne peut pas récupérer de points de vie grâce à ce don avant d'avoir terminé un court repos  ou long.",
           ]),
         ],
       },
@@ -626,7 +626,7 @@ const INSPIRING_LEADER: Feat = {
     paragraphs: [
       {
         content: [
-          "Vous pouvez consacrer 10 minutes à inspirer vos compagnons et à renforcer leur détermination au combat. Ce faisant, choisissez jusqu'à six créatures alliées (vous y compris) dans un rayon de 9 mètres autour de vous, qui peuvent vous voir, vous entendre et vous comprendre. Chaque créature peut gagner un nombre de points de vie temporaires égal à votre niveau + votre modificateur de Charisme. Une créature ne peut pas gagner de points de vie temporaires grâce à ce don avant d'avoir terminé un repos court  ou long.",
+          "Vous pouvez consacrer 10 minutes à inspirer vos compagnons et à renforcer leur détermination au combat. Ce faisant, choisissez jusqu'à six créatures alliées (vous y compris) dans un rayon de 9 mètres autour de vous, qui peuvent vous voir, vous entendre et vous comprendre. Chaque créature peut gagner un nombre de points de vie temporaires égal à votre niveau + votre modificateur de Charisme. Une créature ne peut pas gagner de points de vie temporaires grâce à ce don avant d'avoir terminé un court repos  ou long.",
         ],
       },
     ],
