@@ -4,6 +4,7 @@ import { EquipmentName } from '~dtos/enums/equipment/equipment-name';
 import { Source } from '~dtos/enums/source';
 import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
 import { createDescriptionTable } from '~dtos/utils/descriptionsUtils';
+import { SlotRecharge } from '~dtos/enums/slot-recharge';
 
 const spellScrollDescriptionEn = (spellScroll: SpellScrollInfos) => [
   'A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class’s spell list, you can read the scroll and cast its spell without providing any material components. Otherwise, the scroll is unintelligible. Casting the spell by reading the scroll requires the spell’s normal casting time. Once the spell is cast, the words on the scroll fade, and it crumbles to dust. If the casting is interrupted, the scroll is not lost.',
@@ -53,6 +54,7 @@ function base(
     isMagical: true,
     weight: 0,
     rarity: spellScroll ? spellScroll.rarity : rarity,
+    uses: { amount: 1, recharge: SlotRecharge.NONE, rechargeAmount: 0 },
     source: Source.DUNGEON_MASTER_GUIDE,
     edition: 2014 as const,
     descriptionEn: {

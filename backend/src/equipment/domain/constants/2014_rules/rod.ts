@@ -7,6 +7,7 @@ import { SlotRecharge } from '~dtos/enums/slot-recharge';
 import { PERCEPTION } from '~dtos/constants/skills';
 import { ClassName } from '~dtos/enums/class-name';
 import { meetsClassAtunementCondition } from '../../equipment-utils';
+import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
 
 const base = (
   rarity: Rarity,
@@ -83,12 +84,18 @@ export const RODS: Equipment[] = [
         'Ce sceptre a une tête à bride et les propriétés suivantes.',
         "<strong>Vigilance.</strong> Lorsque vous tenez le sceptre, vous avez l'avantage aux tests de Sagesse (Perception) et aux jets d'initiative.",
         "<strong>Sorts.</strong> Pendant que vous tenez le sceptre, vous pouvez utiliser une action pour lancer l'un des sorts suivants : Détection du mal et du bien, Détection de la magie, Détection du poison et des maladies ou Voir l'invisible.",
-        "<strong>Aura protectrice.</strong> Comme action, vous pouvez planter l'extrémité du sceptre dans le sol. La tête du sceptre projette alors une lumière vive dans un rayon de 18 mètres et une lumière tamisée sur un rayon supplémentaire de 18 mètres. Sous cette lumière vive, vous et toute créature amie bénéficiez d'un bonus de +1 à la CA et aux jets de sauvegarde, et pouvez détecter la position de toute créature hostile invisible se trouvant également dans cette lumière vive.",
+        "<strong>Aura protectrice.</strong> Comme action, vous pouvez planter l'extrémité du sceptre dans le sol. La tête du sceptre projette alors une lumière vive dans un rayon de 60 pieds et une lumière tamisée sur un rayon supplémentaire de 18 mètres. Sous cette lumière vive, vous et toute créature amie bénéficiez d'un bonus de +1 à la CA et aux jets de sauvegarde, et pouvez détecter la position de toute créature hostile invisible se trouvant également dans cette lumière vive.",
         "La tête du sceptre cesse de briller et l'effet prend fin après 10 minutes, ou lorsqu'une créature utilise une action pour retirer le sceptre du sol. Cette propriété ne peut plus être utilisée avant l'aube suivante.",
       ],
     ),
     name: EquipmentName.ROD_OF_ALERTNESS,
     uses: { amount: 1, recharge: SlotRecharge.DAY, rechargeAmount: 'all' },
+    spells: [
+      { name: SpellName.DETECT_EVIL_AND_GOOD, cost: 0 },
+      { name: SpellName.DETECT_MAGIC, cost: 0 },
+      { name: SpellName.DETECT_POISON_AND_DISEASE, cost: 0 },
+      { name: SpellName.SEE_INVISIBILITY, cost: 0 },
+    ],
     initiativeAdvantage: true,
     skillAdvantage: [PERCEPTION],
     requireAttunement: { needsAtunement: true },
@@ -143,6 +150,10 @@ export const RODS: Equipment[] = [
     ),
     name: EquipmentName.ROD_OF_RESURRECTION,
     uses: { amount: 5, recharge: SlotRecharge.DAY, rechargeAmount: 1 },
+    spells: [
+      { name: SpellName.HEAL, cost: 1 },
+      { name: SpellName.RESURRECTION, cost: 5 },
+    ],
     requireAttunement: {
       needsAtunement: true,
       condition: (character) =>

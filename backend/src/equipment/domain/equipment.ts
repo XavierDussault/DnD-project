@@ -7,7 +7,7 @@ import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
 import { Rarity } from '~dtos/enums/equipment/rarity';
 import { LimitedUse } from '~dtos/types/limited-use';
 import RuleReference from '~dtos/types/rule-reference';
-import DescriptionText, { ShortDescription } from '~dtos/utils/DescriptionText';
+import DescriptionText from '~dtos/utils/DescriptionText';
 
 export default interface Equipment extends DescriptionText, RuleReference {
   name: string;
@@ -21,7 +21,7 @@ export default interface Equipment extends DescriptionText, RuleReference {
   stackingBonus?: { ability: Ability; score: number };
   setScore?: { ability: Ability; score: number };
   initiativeAdvantage?: boolean;
-  spells?: SpellName[];
+  spells?: { name: SpellName; cost: number }[];
   skillAdvantage?: Skill[];
   attackBonus?: number;
   damageBonus?: number;
