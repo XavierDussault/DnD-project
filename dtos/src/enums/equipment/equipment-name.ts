@@ -340,11 +340,12 @@ export enum EquipmentName {
   WAND_OF_FEAR = "Wand of Fear",
   WAND_OF_FIREBALLS = "Wand of Fireballs",
   WAND_OF_LIGHTNING_BOLTS = "Wand of Lightning Bolts",
+  WAND_OF_MAGIC_DETECTION = "Wand of Magic Detection",
   WAND_OF_MAGIC_MISSILES = "Wand of Magic Missiles",
   WAND_OF_PARALYSIS = "Wand of Paralysis",
   WAND_OF_POLYMORPH = "Wand of Polymorph",
   WAND_OF_SECRETS = "Wand of Secrets",
-  WAND_OF_WAR_MAGE = "Wand of War Mage",
+  WAND_OF_THE_WAR_MAGE = "Wand of the War Mage",
   WAND_OF_WEB = "Wand of Web",
   WAND_OF_WONDER = "Wand of Wonder",
 
