@@ -1,10 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { randomUUID } from 'crypto';
+import { randomUUID } from 'node:crypto';
 import { Account } from 'src/account/domain/account';
 import { AccountRepository } from 'src/account/domain/account-repository';
 import { RequestLogger } from 'src/logging';
 import { JwksClient } from 'jwks-rsa';
-import { promisify } from 'util';
+import { promisify } from 'node:util';
 import { JwtPayload, verify, decode } from 'jsonwebtoken';
 import { AuthUser } from '../domain/auth-user';
 

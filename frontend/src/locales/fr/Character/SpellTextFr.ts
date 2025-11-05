@@ -118,7 +118,7 @@ export const SpellTextFr: SpellText = {
   [SpellName.ELDRITCH_BLAST]: "Explosion occulte",
   [SpellName.ELEMENTAL_WEAPON]: "Arme élémentaire",
   [SpellName.ENHANCE_ABILITY]: "Amélioration d'attribut",
-  [SpellName.ENLARGE_REDUCE]: "Agrandir/Rétrécir ",
+  [SpellName.ENLARGE_REDUCE]: "Agrandir/Rétrécir",
   [SpellName.ENSNARING_STRIKE]: "Frappe piégeuse",
   [SpellName.ENTANGLE]: "Enchevêtrement",
   [SpellName.ENTHRALL]: "Envoûtement",
