@@ -15,7 +15,8 @@ const base = (
   equipmentType: EquipmentType.ADVENTURING_GEAR,
   rarity: Rarity.COMMON,
   isMagical: false,
-  requireAttunement: false,
+  requireAttunement: { needsAttunement: false },
+  damageResistance: [],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014 as const,
   descriptionEn: {

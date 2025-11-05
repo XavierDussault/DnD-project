@@ -7,9 +7,7 @@ export default interface Armor extends Equipment {
   image: string;
   armorCategory: ArmorCategory;
   skillDisadvantage: Skill[];
-  damageResistance: DamageType[];
   damageVulnerability: DamageType[];
-  armorClassBonus?: number;
   alwaysProficient: boolean;
   // TODO check for spells, languages
 }

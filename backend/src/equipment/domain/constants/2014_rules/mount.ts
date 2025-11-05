@@ -14,7 +14,8 @@ const base = (value: number, speed: number, carryingCapacity: number) => ({
   rarity: Rarity.COMMON,
   isContainer: true,
   isMagical: false,
-  requireAttunement: false,
+  requireAttunement: { needsAttunement: false },
+  damageResistance: [],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014 as const,
   descriptionEn: {

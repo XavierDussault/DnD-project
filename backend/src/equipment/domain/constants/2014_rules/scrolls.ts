@@ -48,13 +48,14 @@ function base(
 ) {
   return {
     level: spellScroll.level,
-    requireAttunement: { needsAtunement: false },
+    requireAttunement: { needsAttunement: false },
     equipmentType: EquipmentType.SCROLL,
     isContainer: false,
     isMagical: true,
     weight: 0,
     rarity: spellScroll ? spellScroll.rarity : rarity,
     uses: { amount: 1, recharge: SlotRecharge.NONE, rechargeAmount: 0 },
+    damageResistance: [],
     source: Source.DUNGEON_MASTER_GUIDE,
     edition: 2014 as const,
     descriptionEn: {

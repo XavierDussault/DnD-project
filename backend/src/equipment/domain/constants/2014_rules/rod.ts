@@ -19,6 +19,7 @@ const base = (
   equipmentType: EquipmentType.ROD,
   isContainer: false,
   isMagical: true,
+  damageResistance: [],
   source: Source.DUNGEON_MASTER_GUIDE,
   edition: 2014 as const,
   descriptionEn: {
@@ -49,7 +50,7 @@ export const RODS: Equipment[] = [
       ],
     ),
     name: EquipmentName.IMMOVABLE_ROD,
-    requireAttunement: { needsAtunement: false },
+    requireAttunement: { needsAttunement: false },
   },
   {
     ...base(
@@ -68,7 +69,7 @@ export const RODS: Equipment[] = [
       ],
     ),
     name: EquipmentName.ROD_OF_ABSOPTION,
-    requireAttunement: { needsAtunement: true },
+    requireAttunement: { needsAttunement: true },
   },
   {
     ...base(
@@ -98,7 +99,7 @@ export const RODS: Equipment[] = [
     ],
     initiativeAdvantage: true,
     skillAdvantage: [PERCEPTION],
-    requireAttunement: { needsAtunement: true },
+    requireAttunement: { needsAttunement: true },
   },
   {
     ...base(
@@ -134,7 +135,7 @@ export const RODS: Equipment[] = [
     name: EquipmentName.ROD_OF_LORDLY_MIGHT,
     attackBonus: 3,
     damageBonus: 3,
-    requireAttunement: { needsAtunement: true },
+    requireAttunement: { needsAttunement: true },
   },
   {
     ...base(
@@ -155,7 +156,7 @@ export const RODS: Equipment[] = [
       { name: SpellName.RESURRECTION, cost: 5 },
     ],
     requireAttunement: {
-      needsAtunement: true,
+      needsAttunement: true,
       condition: (character) =>
         meetsClassAtunementCondition(character, [
           ClassName.CLERIC,
@@ -178,7 +179,7 @@ export const RODS: Equipment[] = [
     ),
     name: EquipmentName.ROD_OF_RULERSHIP,
     requireAttunement: {
-      needsAtunement: true,
+      needsAttunement: true,
     },
   },
   {
@@ -197,7 +198,7 @@ export const RODS: Equipment[] = [
     ),
     name: EquipmentName.ROD_OF_SECURITY,
     requireAttunement: {
-      needsAtunement: false,
+      needsAttunement: false,
     },
   },
   ...[
@@ -220,7 +221,7 @@ export const RODS: Equipment[] = [
     attackBonus: buff.attackBonus,
     damageBonus: buff.damageBonus,
     requireAttunement: {
-      needsAtunement: true,
+      needsAttunement: true,
       condition: (character) =>
         meetsClassAtunementCondition(character, [ClassName.WARLOCK]),
       en: '(requires attunement by a warlock)',
@@ -239,7 +240,7 @@ export const RODS: Equipment[] = [
     ),
     name: EquipmentName.TENTACLE_ROD,
     requireAttunement: {
-      needsAtunement: true,
+      needsAttunement: true,
     },
     attackBonus: 9,
   },

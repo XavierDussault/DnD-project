@@ -21,6 +21,7 @@ const base = (
   equipmentType: EquipmentType.WAND,
   isContainer: false,
   isMagical: true,
+  damageResistance: [],
   source: Source.DUNGEON_MASTER_GUIDE,
   edition: 2014 as const,
   descriptionEn: {
@@ -56,7 +57,7 @@ export const WANDS: Equipment[] = [
     ),
     name: EquipmentName.WAND_OF_BINDING,
     requireAttunement: {
-      needsAtunement: true,
+      needsAttunement: true,
       ...meetsSpellCastingAtunementCondition,
     },
     uses: {
@@ -83,7 +84,7 @@ export const WANDS: Equipment[] = [
     ),
     name: EquipmentName.WAND_OF_ENEMY_DETECTION,
     requireAttunement: {
-      needsAtunement: true,
+      needsAttunement: true,
     },
     uses: {
       amount: 7,
@@ -107,7 +108,7 @@ export const WANDS: Equipment[] = [
     ),
     name: EquipmentName.WAND_OF_FEAR,
     requireAttunement: {
-      needsAtunement: true,
+      needsAttunement: true,
     },
     uses: {
       amount: 7,
@@ -129,7 +130,7 @@ export const WANDS: Equipment[] = [
     ),
     name: EquipmentName.WAND_OF_FIREBALLS,
     requireAttunement: {
-      needsAtunement: true,
+      needsAttunement: true,
       ...meetsSpellCastingAtunementCondition,
     },
     uses: {
@@ -153,7 +154,7 @@ export const WANDS: Equipment[] = [
     ),
     name: EquipmentName.WAND_OF_LIGHTNING_BOLTS,
     requireAttunement: {
-      needsAtunement: true,
+      needsAttunement: true,
       ...meetsSpellCastingAtunementCondition,
     },
     uses: {
@@ -175,12 +176,12 @@ export const WANDS: Equipment[] = [
     ),
     name: EquipmentName.WAND_OF_MAGIC_DETECTION,
     requireAttunement: {
-      needsAtunement: false,
+      needsAttunement: false,
     },
     uses: {
       amount: 3,
       recharge: SlotRecharge.DAY,
-      rechargeAmount: rechargeChargesBasedOnDiceRoll(3, 0),
+      rechargeAmount: rechargeChargesBasedOnDiceRoll(3),
     },
     spells: [{ name: SpellName.DETECT_MAGIC, cost: 1 }],
   },
@@ -198,7 +199,7 @@ export const WANDS: Equipment[] = [
     ),
     name: EquipmentName.WAND_OF_MAGIC_MISSILES,
     requireAttunement: {
-      needsAtunement: false,
+      needsAttunement: false,
     },
     uses: {
       amount: 7,
@@ -221,7 +222,7 @@ export const WANDS: Equipment[] = [
     ),
     name: EquipmentName.WAND_OF_PARALYSIS,
     requireAttunement: {
-      needsAtunement: true,
+      needsAttunement: true,
       ...meetsSpellCastingAtunementCondition,
     },
     uses: {
@@ -244,7 +245,7 @@ export const WANDS: Equipment[] = [
     ),
     name: EquipmentName.WAND_OF_POLYMORPH,
     requireAttunement: {
-      needsAtunement: true,
+      needsAttunement: true,
       ...meetsSpellCastingAtunementCondition,
     },
     uses: {
@@ -266,12 +267,12 @@ export const WANDS: Equipment[] = [
     ),
     name: EquipmentName.WAND_OF_SECRETS,
     requireAttunement: {
-      needsAtunement: false,
+      needsAttunement: false,
     },
     uses: {
       amount: 3,
       recharge: SlotRecharge.DAY,
-      rechargeAmount: rechargeChargesBasedOnDiceRoll(3, 0),
+      rechargeAmount: rechargeChargesBasedOnDiceRoll(3),
     },
   },
   ...[
@@ -292,7 +293,7 @@ export const WANDS: Equipment[] = [
         ),
         name: EquipmentName.WAND_OF_THE_WAR_MAGE,
         requireAttunement: {
-          needsAtunement: true,
+          needsAttunement: true,
           ...meetsSpellCastingAtunementCondition,
         },
         attackBonus: buff.attackBonus,
@@ -312,7 +313,7 @@ export const WANDS: Equipment[] = [
     ),
     name: EquipmentName.WAND_OF_WEB,
     requireAttunement: {
-      needsAtunement: true,
+      needsAttunement: true,
       ...meetsSpellCastingAtunementCondition,
     },
     uses: {
@@ -476,7 +477,7 @@ export const WANDS: Equipment[] = [
     ),
     name: EquipmentName.WAND_OF_WONDER,
     requireAttunement: {
-      needsAtunement: true,
+      needsAttunement: true,
       ...meetsSpellCastingAtunementCondition,
     },
     uses: {
