@@ -123,7 +123,7 @@ export const SCHOOL_OF_ILLUSION: SubClass = {
         paragraphs: [
           {
             content: [
-              "Au niveau 14, vous maîtrisez le secret de l'intégration de la magie des ombres dans vos illusions pour leur donner une semi-réalité. Lorsque vous lancez un sort d'illusion de niveau 1 ou supérieur, vous pouvez choisir un objet inanimé et non magique faisant partie de l'illusion et le rendre réel. Vous pouvez le faire à votre tour, par une action bonus, tant que le sort est en cours. L'objet reste réel pendant 1 minute. Par exemple, vous pouvez créer l'illusion d'un pont au-dessus d'un gouffre, puis le rendre réel suffisamment longtemps pour que vos alliés puissent le traverser.",
+              "Au niveau 14, vous maîtrisez le secret de l'intégration de la magie des ombres dans vos illusions pour leur donner une semi-réalité. Lorsque vous lancez un sort d'illusion de niveau 1 ou supérieur, vous pouvez choisir un objet inanimé et non magique faisant partie de l'illusion et le rendre réel. Vous pouvez le faire à votre tour, comme action bonus, tant que le sort est en cours. L'objet reste réel pendant 1 minute. Par exemple, vous pouvez créer l'illusion d'un pont au-dessus d'un gouffre, puis le rendre réel suffisamment longtemps pour que vos alliés puissent le traverser.",
               "L'objet ne peut pas infliger de dégâts ni blesser directement qui que ce soit.",
             ],
           },

@@ -54,7 +54,7 @@ export const WAY_OF_SHADOW: SubClass = {
         paragraphs: [
           {
             content: [
-              "Au niveau 6, vous obtenez la capacité de passer d'une ombre à une autre. Dans la pénombre ou l'obscurité, par une action bonus, vous pouvez vous téléporter jusqu'à 60 pieds vers un espace libre visible, également dans la pénombre ou l'obscurité. Vous bénéficiez alors d'un avantage lors de votre première attaque au corps à corps avant la fin du tour.",
+              "Au niveau 6, vous obtenez la capacité de passer d'une ombre à une autre. Dans la pénombre ou l'obscurité, comme action bonus, vous pouvez vous téléporter jusqu'à 60 pieds vers un espace libre visible, également dans la pénombre ou l'obscurité. Vous bénéficiez alors d'un avantage lors de votre première attaque au corps à corps avant la fin du tour.",
             ],
           },
         ],

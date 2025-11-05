@@ -506,7 +506,7 @@ const HEALER: Feat = {
           "Vous êtes un médecin compétent, ce qui vous permet de soigner rapidement les blessures et de remettre vos alliés au combat. Vous bénéficiez des avantages suivants :",
           createUnorderedListDescription([
             "Lorsque vous utilisez un kit de guérisseur pour stabiliser une créature mourante, cette créature récupère également 1 point de vie.",
-            "Par une action, vous pouvez dépenser une utilisation de votre trousse de soin pour soigner une créature et lui rendre 1d6 + 4 points de vie, plus un nombre de points de vie supplémentaire égal à son nombre maximal de dés de vie. La créature ne peut pas récupérer de points de vie grâce à ce don avant d'avoir terminé un court repos  ou long.",
+            "Comme action, vous pouvez dépenser une utilisation de votre trousse de soin pour soigner une créature et lui rendre 1d6 + 4 points de vie, plus un nombre de points de vie supplémentaire égal à son nombre maximal de dés de vie. La créature ne peut pas récupérer de points de vie grâce à ce don avant d'avoir terminé un court repos  ou long.",
           ]),
         ],
       },

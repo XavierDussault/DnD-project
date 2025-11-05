@@ -242,7 +242,7 @@ export const GRAPPLING_STRIKE: Maneuver = {
     paragraphs: [
       {
         content: [
-          "Juste après avoir touché une créature avec une attaque de corps à corps à votre tour, vous pouvez dépenser un dé de supériorité pour tenter d'agripper la cible par une action bonus (consultez le Player's Handbook pour les règles de la lutte). Ajoutez le dé de supériorité à votre test de Force (Athlétisme).",
+          "Juste après avoir touché une créature avec une attaque de corps à corps à votre tour, vous pouvez dépenser un dé de supériorité pour tenter d'agripper la cible comme action bonus (consultez le Player's Handbook pour les règles de la lutte). Ajoutez le dé de supériorité à votre test de Force (Athlétisme).",
         ],
       },
     ],

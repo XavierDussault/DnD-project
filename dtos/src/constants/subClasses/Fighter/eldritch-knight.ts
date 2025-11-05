@@ -138,7 +138,7 @@ export const ELDRITCH_KNIGHT: SubClass = {
           {
             content: [
               "Au niveau 3, vous apprenez un rituel qui crée un lien magique entre vous et une arme. Ce rituel dure une heure, que vous pouvez effectuer pendant un court repos. L'arme doit être à votre portée pendant toute la durée du rituel. À la fin du rituel, vous la touchez et forgez le lien.",
-              "Une fois que vous avez lié une arme à vous-même, vous ne pouvez plus vous en séparer, sauf si vous êtes neutralisé. Si elle se trouve sur le même plan d'existence, vous pouvez l'invoquer par une action bonus à votre tour, la téléportant instantanément dans votre main.",
+              "Une fois que vous avez lié une arme à vous-même, vous ne pouvez plus vous en séparer, sauf si vous êtes neutralisé. Si elle se trouve sur le même plan d'existence, vous pouvez l'invoquer comme action bonus à votre tour, la téléportant instantanément dans votre main.",
               "Vous pouvez avoir jusqu'à deux armes liées, mais vous ne pouvez en invoquer qu'une seule à la fois avec votre action bonus. Si vous tentez de vous lier à une troisième arme, vous devez rompre le lien avec l'une des deux autres.",
             ],
           },

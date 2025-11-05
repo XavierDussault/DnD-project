@@ -79,7 +79,7 @@ export const TRICKERY_DOMAIN: SubClass = {
           {
             content: [
               "À partir du niveau 2, vous pouvez utiliser votre Canalisation d'énergie divine pour créer un duplicata illusoire de vous-même.",
-              "Comme action, vous créez une illusion parfaite de vous-même qui dure 1 minute, ou jusqu'à ce que vous perdiez votre concentration (comme si vous vous concentriez sur un sort). L'illusion apparaît dans un espace libre que vous pouvez voir à moins de 30 pieds de vous. Par une action bonus à votre tour, vous pouvez déplacer l'illusion jusqu'à 30 pieds vers un espace que vous pouvez voir, mais elle doit rester à moins de 120 pieds de vous.",
+              "Comme action, vous créez une illusion parfaite de vous-même qui dure 1 minute, ou jusqu'à ce que vous perdiez votre concentration (comme si vous vous concentriez sur un sort). L'illusion apparaît dans un espace libre que vous pouvez voir à moins de 30 pieds de vous. Comme action bonus à votre tour, vous pouvez déplacer l'illusion jusqu'à 30 pieds vers un espace que vous pouvez voir, mais elle doit rester à moins de 120 pieds de vous.",
               "Pendant toute la durée du sort, vous pouvez lancer des sorts comme si vous étiez dans l'espace de l'illusion, mais vous devez utiliser vos sens. De plus, lorsque vous et votre illusion êtes à moins de 5 pieds d'une créature qui peut la voir, vous bénéficiez d'un avantage aux jets d'attaque contre cette créature, compte tenu de la distraction que l'illusion exerce sur la cible.",
             ],
           },
@@ -127,7 +127,7 @@ export const TRICKERY_DOMAIN: SubClass = {
         paragraphs: [
           {
             content: [
-              "Au niveau 17, vous pouvez créer jusqu'à quatre copies de vous-même, au lieu d'une, en utilisant Invocation de Duplicité. Par une action bonus à votre tour, vous pouvez déplacer autant de copies que vous le souhaitez jusqu'à 30 pieds, avec une portée maximale de 120 pieds.",
+              "Au niveau 17, vous pouvez créer jusqu'à quatre copies de vous-même, au lieu d'une, en utilisant Invocation de Duplicité. Comme action bonus à votre tour, vous pouvez déplacer autant de copies que vous le souhaitez jusqu'à 30 pieds, avec une portée maximale de 120 pieds.",
             ],
           },
         ],

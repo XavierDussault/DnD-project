@@ -63,7 +63,7 @@ export const WAY_OF_THE_OPEN_HAND: SubClass = {
         paragraphs: [
           {
             content: [
-              "Au niveau 6, vous obtenez la capacité de vous soigner. Par une action, vous pouvez récupérer un nombre de points de vie égal à trois fois votre niveau de moine. Vous devez terminer un long repos avant de pouvoir réutiliser cette capacité.",
+              "Au niveau 6, vous obtenez la capacité de vous soigner. Comme action, vous pouvez récupérer un nombre de points de vie égal à trois fois votre niveau de moine. Vous devez terminer un long repos avant de pouvoir réutiliser cette capacité.",
             ],
           },
         ],

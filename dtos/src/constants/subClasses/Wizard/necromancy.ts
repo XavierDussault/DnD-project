@@ -131,7 +131,7 @@ export const SCHOOL_OF_NECROMANCY: SubClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 14, vous pouvez utiliser la magie pour contrôler les morts-vivants, même ceux créés par d'autres magiciens. Par une action, vous pouvez choisir un mort-vivant visible à 60 pieds ou moins de vous. Cette créature doit effectuer un jet de sauvegarde de Charisme contre le DC de sauvegarde de vos sorts de magicien. En cas de réussite, vous ne pouvez plus utiliser cette capacité sur elle. En cas d'échec, elle devient amicale et obéit à vos ordres jusqu'à ce que vous utilisiez à nouveau cette capacité.",
+              "À partir du niveau 14, vous pouvez utiliser la magie pour contrôler les morts-vivants, même ceux créés par d'autres magiciens. Comme action, vous pouvez choisir un mort-vivant visible à 60 pieds ou moins de vous. Cette créature doit effectuer un jet de sauvegarde de Charisme contre le DC de sauvegarde de vos sorts de magicien. En cas de réussite, vous ne pouvez plus utiliser cette capacité sur elle. En cas d'échec, elle devient amicale et obéit à vos ordres jusqu'à ce que vous utilisiez à nouveau cette capacité.",
               "Les morts-vivants intelligents sont plus difficiles à contrôler de cette manière. Si la cible possède une Intelligence de 8 ou plus, elle bénéficie d'un avantage au jet de sauvegarde. Si elle rate son jet de sauvegarde et possède une Intelligence de 12 ou plus, elle peut refaire le jet de sauvegarde à la fin de chaque heure jusqu'à ce qu'elle réussisse et se libère.",
             ],
           },

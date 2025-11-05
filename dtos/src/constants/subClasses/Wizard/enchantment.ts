@@ -49,7 +49,7 @@ export const SCHOOL_OF_ENCHANTMENT: SubClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 2, lorsque vous choisissez cette école, vos paroles douces et votre regard enchanteur peuvent envoûter une autre créature par magie. Par une action, choisissez une créature visible à 5 pieds ou moins de vous. Si la cible vous voit ou vous entend, elle doit réussir un jet de sauvegarde de Sagesse contre le DC de sauvegarde de votre sort de magicien, sous peine d'être charmée par vous jusqu'à la fin de votre prochain tour. La vitesse de la créature charmée tombe à 0, et elle est neutralisée et visiblement hébétée.",
+              "À partir du niveau 2, lorsque vous choisissez cette école, vos paroles douces et votre regard enchanteur peuvent envoûter une autre créature par magie. Comme action, choisissez une créature visible à 5 pieds ou moins de vous. Si la cible vous voit ou vous entend, elle doit réussir un jet de sauvegarde de Sagesse contre le DC de sauvegarde de votre sort de magicien, sous peine d'être charmée par vous jusqu'à la fin de votre prochain tour. La vitesse de la créature charmée tombe à 0, et elle est neutralisée et visiblement hébétée.",
               "Lors des tours suivants, vous pouvez utiliser votre action pour maintenir cet effet et prolonger sa durée jusqu'à la fin de votre prochain tour. Cependant, l'effet prend fin si vous vous éloignez de plus de 5 pieds de la créature, si elle ne vous voit ni ne vous entend, ou si elle subit des dégâts.",
               "Une fois l'effet terminé, ou si la créature réussit son jet de sauvegarde initial contre cet effet, vous ne pouvez plus utiliser cette capacité sur cette créature jusqu'à ce que vous ayez terminé un long repos.",
             ],

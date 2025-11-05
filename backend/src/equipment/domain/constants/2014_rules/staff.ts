@@ -52,7 +52,7 @@ const base = (
   },
 });
 
-export const WANDS: Equipment[] = [
+export const STAFFS: Equipment[] = [
   {
     ...base(
       Rarity.RARE,

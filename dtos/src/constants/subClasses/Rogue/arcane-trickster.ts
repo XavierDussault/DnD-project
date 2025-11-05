@@ -198,7 +198,7 @@ export const ARCANE_TRICKSTER: SubClass = {
         paragraphs: [
           {
             content: [
-              "Au niveau 13, vous obtenez la capacité de distraire vos cibles avec votre Main de Mage . Par une action bonus à votre tour, vous pouvez désigner une créature à 5 pieds ou moins de la main spectrale créée par le sort. Cela vous confère un avantage sur vos jets d'attaque contre cette créature jusqu'à la fin du tour.",
+              "Au niveau 13, vous obtenez la capacité de distraire vos cibles avec votre Main de Mage . Comme action bonus à votre tour, vous pouvez désigner une créature à 5 pieds ou moins de la main spectrale créée par le sort. Cela vous confère un avantage sur vos jets d'attaque contre cette créature jusqu'à la fin du tour.",
             ],
           },
         ],
