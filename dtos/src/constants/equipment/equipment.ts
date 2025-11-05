@@ -17,30 +17,41 @@ import {
 import { Damage } from "~dtos/dto/damage";
 import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
 import { ToolName } from "~dtos/enums/equipment/tools/tool-name";
+import { SpellName } from "../spells/basic-rules-2014/spell-name";
+import { Character } from "~dtos/dto/character-dto";
 
-export interface Equipment extends DescriptionText, RuleReference {
+export default interface Equipment extends DescriptionText, RuleReference {
   name: string;
   equipmentType: EquipmentType;
-  weight?: number;
+  weight: number;
   cost?: Money;
-  rarity?: Rarity; // default common
-  isContainer?: boolean; // default false
-  isMagical?: boolean; // default false
+  rarity: Rarity;
+  isContainer: boolean;
+  isMagical: boolean;
   uses?: LimitedUse;
   stackingBonus?: { ability: Ability; score: number };
   setScore?: { ability: Ability; score: number };
-  requireAttunement?: boolean; // default false
+  initiativeAdvantage?: boolean;
+  spells?: { name: SpellName; cost: number }[];
+  skillAdvantage?: Skill[];
+  damageResistance: DamageType[];
+  attackBonus?: number;
+  damageBonus?: number;
+  requireAttunement: {
+    needsAttunement: boolean;
+    condition?: (character: Character) => boolean;
+    en?: string;
+    fr?: string;
+  };
 }
-
 export interface Armor extends Equipment {
   image: string;
   armorCategory: ArmorCategory;
   skillDisadvantage: Skill[];
-  damageResistance: DamageType[];
   damageVulnerability: DamageType[];
   armorClassBonus?: number;
   alwaysProficient: boolean;
-  // TODO check for spells, languages
+  // TODO check for  languages
 }
 
 export interface Ring extends Equipment {
