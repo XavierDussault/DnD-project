@@ -127,7 +127,7 @@ export const SpellTextFr: SpellText = {
   [SpellName.EXPEDITIOUS_RETREAT]: "Repli expéditif",
   [SpellName.EYEBITE]: "Mauvais œil",
   [SpellName.FABRICATE]: "Fabrication",
-  [SpellName.FAERIE_FIRE]: "Lueur féerique",
+  [SpellName.FAERIE_FIRE]: "Lueurs féeriques",
   [SpellName.FALSE_LIFE]: "Simulacre de vie",
   [SpellName.FEAR]: "Peur",
   [SpellName.FEATHER_FALL]: "Chute de plumes",

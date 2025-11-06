@@ -108,7 +108,7 @@ export const ADVENTURING_GEARS: Equipment[] = [
         "As an action, you can spill these tiny metal balls from their pouch to cover a level, square area that is 10 feet on a side. A creature moving across the covered area must succeed on a DC 10 Dexterity saving throw or fall prone. A creature moving through the area at half speed doesn't need to make the save.",
       ],
       [
-        "Comme action, vous pouvez répandre ces minuscules boules de métal hors de leur poche pour couvrir une zone carrée et plane de 3 mètres de côté. Une créature traversant la zone doit réussir un jet de sauvegarde de Dextérité DC 10 pour ne pas tomber à terre. Une créature traversant la zone à vitesse réduite n'a pas besoin de ce jet.",
+        "Comme action, vous pouvez répandre ces minuscules boules de métal hors de leur poche pour couvrir une zone carrée et plane de 10 pieds de côté. Une créature traversant la zone doit réussir un jet de sauvegarde de Dextérité DC 10 pour ne pas tomber à terre. Une créature traversant la zone à vitesse réduite n'a pas besoin de ce jet.",
       ],
     ),
     name: EquipmentName.BALL_BEARINGS,
@@ -318,7 +318,7 @@ export const ADVENTURING_GEARS: Equipment[] = [
         'As an action, a character can light this bomb and throw it at a point up to 60 feet away. Each creature within 5 feet of that point must succeed on a DC 12 Dexterity saving throw or take 3d6 fire damage.',
       ],
       [
-        "Comme action, un personnage peut allumer cette bombe et la lancer jusqu'à 18 mètres de distance. Chaque créature à moins de 1,5 mètre de ce point doit réussir un jet de sauvegarde de Dextérité DC 12 sous peine de subir 3d6 dégâts de feu.",
+        "Comme action, un personnage peut allumer cette bombe et la lancer jusqu'à 60 pieds de distance. Chaque créature à moins de 5 pieds de ce point doit réussir un jet de sauvegarde de Dextérité DC 12 sous peine de subir 3d6 dégâts de feu.",
       ],
     ),
     name: EquipmentName.BOMB,
@@ -377,7 +377,7 @@ export const ADVENTURING_GEARS: Equipment[] = [
         "As an action, you can spread a bag of caltrops to cover a square area that is 5 feet on a side. Any creature that enters the area must succeed on a DC 15 Dexterity saving throw or stop moving this turn and take 1 piercing damage. Taking this damage reduces the creature's walking speed by 10 feet until the creature regains at least 1 hit point. A creature moving through the area at half speed doesn't need to make the save.",
       ],
       [
-        "Comme action, vous pouvez déployer un sac de chausse-trappes pour couvrir une zone carrée de 1,50 mètre de côté. Toute créature qui pénètre dans la zone doit réussir un jet de sauvegarde de Dextérité DC 15, sous peine de s'immobiliser ce tour-ci et de subir 1 dégât perforant. Subir ces dégâts réduit sa vitesse de marche de 10 pieds jusqu'à ce qu'elle récupère au moins 1 point de vie. Une créature se déplaçant à la moitié de sa vitesse n'a pas besoin de faire ce jet de sauvegarde.",
+        "Comme action, vous pouvez déployer un sac de chausse-trappes pour couvrir une zone carrée de 5 pieds de côté. Toute créature qui pénètre dans la zone doit réussir un jet de sauvegarde de Dextérité DC 15, sous peine de s'immobiliser ce tour-ci et de subir 1 dégât perforant. Subir ces dégâts réduit sa vitesse de marche de 10 pieds jusqu'à ce qu'elle récupère au moins 1 point de vie. Une créature se déplaçant à la moitié de sa vitesse n'a pas besoin de faire ce jet de sauvegarde.",
       ],
     ),
     name: EquipmentName.CALTROPS,
@@ -562,7 +562,7 @@ export const ADVENTURING_GEARS: Equipment[] = [
         'Dynamite can be rigged with a longer fuse to explode after a set amount of time, usually 1 to 6 rounds. Roll initiative for the dynamite. After the set number of rounds goes by, the dynamite explodes on that initiative.',
       ],
       [
-        "Comme action, une créature peut allumer un bâton de dynamite et le lancer vers un point situé à 18 mètres maximum. Chaque créature à 5 pieds ou moins de ce point doit effectuer un jet de sauvegarde de Dextérité DC 12, subissant 3d6 dégâts contondants en cas d'échec, ou la moitié de ces dégâts en cas de réussite.",
+        "Comme action, une créature peut allumer un bâton de dynamite et le lancer vers un point situé à 60 pieds maximum. Chaque créature à 5 pieds ou moins de ce point doit effectuer un jet de sauvegarde de Dextérité DC 12, subissant 3d6 dégâts contondants en cas d'échec, ou la moitié de ces dégâts en cas de réussite.",
         "Un personnage peut lier des bâtons de dynamite pour qu'ils explosent simultanément. Chaque bâton supplémentaire augmente les dégâts de 1d6 (jusqu'à un maximum de 10d6) et le rayon d'explosion de 5 pieds (jusqu'à un maximum de 20 pieds).",
         "La dynamite peut être équipée d'une mèche plus longue pour exploser après un temps déterminé, généralement de 1 à 6 rounds. Lancez l'initiative pour la dynamite. Une fois le nombre de rounds écoulé, la dynamite explose à cette initiative.",
       ],
@@ -648,7 +648,7 @@ export const ADVENTURING_GEARS: Equipment[] = [
       ],
       [
         "Comme action, un personnage peut lancer une grenade jusqu'à 60 pieds de distance. Avec un lance-grenades, il peut propulser la grenade jusqu'à 60 pieds de distance.",
-        "Un coup après l'impact d'une grenade fumigène, celle-ci émet un nuage de fumée qui crée une zone fortement obscurcie dans un rayon de 6 mètres. Un vent modéré (au moins 10 miles par heure) disperse la fumée en 4 tours ; un vent fort (20 miles ou plus par heure) le disperse en 1 round.",
+        "Un coup après l'impact d'une grenade fumigène, celle-ci émet un nuage de fumée qui crée une zone fortement obscurcie dans un rayon de 20pieds. Un vent modéré (au moins 10 miles par heure) disperse la fumée en 4 tours ; un vent fort (20 miles ou plus par heure) le disperse en 1 round.",
       ],
     ),
     name: EquipmentName.GRENADE_SMOKE,

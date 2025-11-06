@@ -78,7 +78,7 @@ export const WANDS: Equipment[] = [
         "The wand regains 1d6 + 1 expended charges daily at dawn. If you expend the wand's last charge, roll a d20. On a 1, the wand crumbles into ashes and is destroyed.",
       ],
       [
-        "Cette baguette possède 7 charges. En la tenant, vous pouvez utiliser une action et dépenser 1 charge pour prononcer son mot de commande. Pendant la minute qui suit, vous connaissez la direction de la créature hostile la plus proche dans un rayon de 18 mètres, mais pas sa distance. La baguette peut détecter la présence de créatures hostiles éthérées, invisibles, déguisées ou cachées, ainsi que celles visibles. L'effet prend fin si vous cessez de tenir la baguette.",
+        "Cette baguette possède 7 charges. En la tenant, vous pouvez utiliser une action et dépenser 1 charge pour prononcer son mot de commande. Pendant la minute qui suit, vous connaissez la direction de la créature hostile la plus proche dans un rayon de 60 pieds, mais pas sa distance. La baguette peut détecter la présence de créatures hostiles éthérées, invisibles, déguisées ou cachées, ainsi que celles visibles. L'effet prend fin si vous cessez de tenir la baguette.",
         "La baguette récupère 1d6 + 1 charge dépensée chaque jour à l'aube. Si vous dépensez la dernière charge de la baguette, lancez un d20. Sur un 1, la baguette se réduit en cendres et est détruite.",
       ],
     ),

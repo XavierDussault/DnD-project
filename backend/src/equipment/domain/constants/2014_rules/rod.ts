@@ -85,7 +85,7 @@ export const RODS: Equipment[] = [
         'Ce sceptre a une tête à bride et les propriétés suivantes.',
         "<strong>Vigilance.</strong> Lorsque vous tenez le sceptre, vous avez l'avantage aux tests de Sagesse (Perception) et aux jets d'initiative.",
         "<strong>Sorts.</strong> Pendant que vous tenez le sceptre, vous pouvez utiliser une action pour lancer l'un des sorts suivants : Détection du mal et du bien, Détection de la magie, Détection du poison et des maladies ou Voir l'invisible.",
-        "<strong>Aura protectrice.</strong> Comme action, vous pouvez planter l'extrémité du sceptre dans le sol. La tête du sceptre projette alors une lumière vive dans un rayon de 60 pieds et une lumière tamisée sur un rayon supplémentaire de 18 mètres. Sous cette lumière vive, vous et toute créature amie bénéficiez d'un bonus de +1 à la CA et aux jets de sauvegarde, et pouvez détecter la position de toute créature hostile invisible se trouvant également dans cette lumière vive.",
+        "<strong>Aura protectrice.</strong> Comme action, vous pouvez planter l'extrémité du sceptre dans le sol. La tête du sceptre projette alors une lumière vive dans un rayon de 60 pieds et une lumière tamisée sur un rayon supplémentaire de 60 pieds. Sous cette lumière vive, vous et toute créature amie bénéficiez d'un bonus de +1 à la CA et aux jets de sauvegarde, et pouvez détecter la position de toute créature hostile invisible se trouvant également dans cette lumière vive.",
         "La tête du sceptre cesse de briller et l'effet prend fin après 10 minutes, ou lorsqu'une créature utilise une action pour retirer le sceptre du sol. Cette propriété ne peut plus être utilisée avant l'aube suivante.",
       ],
     ),

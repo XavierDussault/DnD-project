@@ -626,7 +626,7 @@ const INSPIRING_LEADER: Feat = {
     paragraphs: [
       {
         content: [
-          "Vous pouvez consacrer 10 minutes à inspirer vos compagnons et à renforcer leur détermination au combat. Ce faisant, choisissez jusqu'à six créatures alliées (vous y compris) dans un rayon de 9 mètres autour de vous, qui peuvent vous voir, vous entendre et vous comprendre. Chaque créature peut gagner un nombre de points de vie temporaires égal à votre niveau + votre modificateur de Charisme. Une créature ne peut pas gagner de points de vie temporaires grâce à ce don avant d'avoir terminé un court repos  ou long.",
+          "Vous pouvez consacrer 10 minutes à inspirer vos compagnons et à renforcer leur détermination au combat. Ce faisant, choisissez jusqu'à six créatures alliées (vous y compris) dans un rayon de 30pieds autour de vous, qui peuvent vous voir, vous entendre et vous comprendre. Chaque créature peut gagner un nombre de points de vie temporaires égal à votre niveau + votre modificateur de Charisme. Une créature ne peut pas gagner de points de vie temporaires grâce à ce don avant d'avoir terminé un court repos  ou long.",
         ],
       },
     ],

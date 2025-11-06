@@ -863,7 +863,7 @@ export const TINKER: SpeciesFeature = {
         content: [
           "Vous maîtrisez les outils d'artisan (outils de bricoleur). Grâce à ces outils, vous pouvez dépenser 1 heure et 10 po de matériaux pour construire un mécanisme d'horlogerie miniature (CA 5, 1 pv). L'appareil cesse de fonctionner après 24 heures (sauf si vous consacrez 1 heure à le réparer pour le maintenir en état de marche), ou lorsque vous utilisez votre action pour le démonter ; vous pouvez alors récupérer les matériaux utilisés pour le créer. Vous pouvez avoir jusqu'à trois appareils de ce type actifs simultanément. Pour créer un appareil, choisissez l'une des options suivantes :",
           createUnorderedListDescription([
-            "<strong>Jouet mécanique.</strong> Ce jouet représente un animal, un monstre ou un personnage mécanique, comme une grenouille, une souris, un oiseau, un dragon ou un soldat. Posé au sol, il se déplace de 1,50 mètre à chaque tour, dans une direction aléatoire. Il émet des sons adaptés à la créature qu'il représente.",
+            "<strong>Jouet mécanique.</strong> Ce jouet représente un animal, un monstre ou un personnage mécanique, comme une grenouille, une souris, un oiseau, un dragon ou un soldat. Posé au sol, il se déplace de 5 pieds à chaque tour, dans une direction aléatoire. Il émet des sons adaptés à la créature qu'il représente.",
             "<strong>Briquet.</strong> Cet appareil produit une flamme miniature permettant d'allumer une bougie, une torche ou un feu de camp. Son utilisation requiert votre intervention.",
             "<strong>Boîte à musique.</strong> Ouverte, cette boîte à musique diffuse une chanson à volume modéré. La lecture s'arrête à la fin de la chanson ou lorsqu'elle est refermée.",
           ]),

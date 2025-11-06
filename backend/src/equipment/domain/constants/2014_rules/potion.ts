@@ -169,7 +169,7 @@ export const POTIONS: Equipment[] = [
         "This potion's orange liquid flickers, and smoke fills the top of the container and wafts out whenever it is opened.",
       ],
       [
-        "Après avoir bu cette potion, vous pouvez utiliser une action bonus pour cracher du feu sur une cible située à moins de 9 mètres. La cible doit réussir un jet de sauvegarde de Dextérité DD 13, subissant 4d6 dégâts de feu en cas d'échec, ou la moitié en cas de réussite. L'effet prend fin après trois expirations de feu ou au bout d'une heure.",
+        "Après avoir bu cette potion, vous pouvez utiliser une action bonus pour cracher du feu sur une cible située à moins de 30pieds. La cible doit réussir un jet de sauvegarde de Dextérité DD 13, subissant 4d6 dégâts de feu en cas d'échec, ou la moitié en cas de réussite. L'effet prend fin après trois expirations de feu ou au bout d'une heure.",
         "Le liquide orange de cette potion scintille et de la fumée s'échappe du récipient dès qu'on l'ouvre.",
       ],
     ),
