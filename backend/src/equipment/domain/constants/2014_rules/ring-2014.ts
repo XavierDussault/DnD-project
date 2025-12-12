@@ -12,6 +12,7 @@ import {
   createDescriptionTable,
   createUnorderedListDescription,
 } from '~dtos/utils/descriptionsUtils';
+import { AQUAN, AURAN, IGNAN, TERRAN } from '~dtos/enums/languages/languages';
 
 const base = (
   rarity: Rarity,
@@ -88,6 +89,7 @@ export const RINGS: Equipment[] = [
       { name: SpellName.WIND_WALL, cost: 1 },
     ],
     damageResistance: [DamageType.LIGHTNING],
+    languages: [AURAN],
   },
   {
     ...base(
@@ -130,6 +132,7 @@ export const RINGS: Equipment[] = [
       { name: SpellName.WALL_OF_STONE, cost: 3 },
     ],
     damageResistance: [DamageType.ACID],
+    languages: [TERRAN],
   },
   {
     ...base(
@@ -170,6 +173,7 @@ export const RINGS: Equipment[] = [
       { name: SpellName.WALL_OF_FIRE, cost: 1 },
     ],
     damageResistance: [DamageType.FIRE],
+    languages: [IGNAN],
   },
   {
     ...base(
@@ -210,6 +214,7 @@ export const RINGS: Equipment[] = [
       { name: SpellName.ICE_STORM, cost: 2 },
       { name: SpellName.WALL_OF_ICE, cost: 3 },
     ],
+    languages: [AQUAN],
   },
   {
     ...base(
@@ -604,7 +609,6 @@ export const RINGS: Equipment[] = [
         "Lorsque vous portez cet anneau, vous pouvez utiliser une action pour prononcer son mot de commande. Vous pourrez alors voir à travers la matière solide pendant une minute. Cette vision a un rayon de 30 pieds. Les objets solides situés dans ce rayon vous apparaissent transparents et la lumière peut les traverser. La vision peut pénétrer 1 pied de pierre, 1 pouce de métal courant, ou jusqu'à 3 pieds de bois ou de terre. Les substances plus épaisses bloquent la vision, de même qu'une fine feuille de plomb.",
         "Chaque fois que vous utilisez à nouveau l'anneau avant de prendre un repos long, vous devez réussir un jet de sauvegarde de Constitution DC 15 ou gagner un niveau d'épuisement.",
       ],
-      false,
     ),
     name: EquipmentName.RING_OF_XRAY_VISION,
   },

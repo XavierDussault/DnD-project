@@ -6,7 +6,7 @@ import {
 
 export const WeaponsTextFr: WeaponsText = {
   [WeaponCategory.SIMPLE]: "simples",
-  [WeaponCategory.MARTIAL]: "martiales",
+  [WeaponCategory.MARTIAL]: "de guerre",
   [WeaponCategory.FIREARMS]: "à feu",
   [WeaponGroup.BATTLEAXE]: "Hache d'armes",
   [WeaponGroup.BLOWGUN]: "Sarbacane",

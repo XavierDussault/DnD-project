@@ -3,9 +3,11 @@ import { Skill } from '~dtos/constants/skills';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
 import Money from '~dtos/dto/money';
 import { Ability } from '~dtos/enums/ability';
+import { Condition } from '~dtos/enums/conditions';
 import { DamageType } from '~dtos/enums/damage-type';
 import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
 import { Rarity } from '~dtos/enums/equipment/rarity';
+import { Language } from '~dtos/enums/languages/languages';
 import { LimitedUse } from '~dtos/types/limited-use';
 import RuleReference from '~dtos/types/rule-reference';
 import DescriptionText from '~dtos/utils/DescriptionText';
@@ -19,6 +21,7 @@ export default interface Equipment extends DescriptionText, RuleReference {
   isContainer: boolean;
   isMagical: boolean;
   uses?: LimitedUse;
+  abilityBonus?: { ability: Ability; score: number };
   stackingBonus?: { ability: Ability; score: number };
   setScore?: { ability: Ability; score: number };
   initiativeAdvantage?: boolean;
@@ -30,15 +33,19 @@ export default interface Equipment extends DescriptionText, RuleReference {
   }[];
   skillAdvantage?: Skill[];
   damageResistance: DamageType[];
+  conditionAdvantage?: Condition[];
   attackBonus?: number;
   damageBonus?: number;
   spellAttackBonus?: number;
   savingThrowBonus?: number;
+  abilitiesBonus?: { ability: Ability; bonus: number }[];
   armorClassBonus?: number;
+  languages?: Language[];
   requireAttunement: {
     needsAttunement: boolean;
     condition?: (character: Character) => boolean;
     en?: string;
     fr?: string;
   };
+  darkvision?: number;
 }

@@ -4,7 +4,7 @@ import { TotemAnimal } from "~dtos/enums/totem-animals";
 export const TotemAnimalTextFr: TotemAnimalText = {
   [TotemAnimal.BEAR]: "Ours",
   [TotemAnimal.EAGLE]: "Aigle",
-  [TotemAnimal.ELK]: "Wapiti",
+  [TotemAnimal.ELK]: "Élan",
   [TotemAnimal.TIGER]: "Tigre",
   [TotemAnimal.WOLF]: "Loup",
 };
