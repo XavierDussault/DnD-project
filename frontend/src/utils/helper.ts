@@ -1,7 +1,6 @@
 import dayjs from "dayjs";
 import i18next from "i18next";
 import duration from "dayjs/plugin/duration";
-import { parseColor } from "tailwindcss/lib/util/color";
 
 dayjs.extend(duration);
 
@@ -148,8 +147,6 @@ const randomNumbers = (from: number, to: number, length: number) => {
   return numbers;
 };
 
-const toRGB = (value: string) => parseColor(value).color.join(" ");
-
 const stringToHTML = (arg: string) => {
   const parser = new DOMParser();
   const DOM = parser.parseFromString(arg, "text/html");
@@ -242,7 +239,6 @@ export {
   isset,
   toRaw,
   randomNumbers,
-  toRGB,
   stringToHTML,
   slideUp,
   slideDown,

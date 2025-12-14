@@ -4,7 +4,7 @@
   background: none;
   box-shadow: none;
   padding: 0;
-  color: theme("colors.slate.700");
+  color: rgb(var(--tw-color-slate-700));
   max-width: calc(100% - 30px);
   @media screen(md) {
     max-width: none;
@@ -22,7 +22,7 @@
     &:before {
       content: "×";
       display: block;
-      color: theme("colors.slate.500");
+      color: rgb(var(--tw-color-slate-500));
       font-size: theme("fontSize.3xl");
       margin-top: calc(theme("spacing.[1.5]") * -1);
       font-weight: theme("fontWeight.light");

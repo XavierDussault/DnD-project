@@ -67,7 +67,7 @@ export const RINGS: Equipment[] = [
         "Cet anneau est liée au plan élémentaire de l'air.",
         "Lorsque vous portez cet anneau, vous bénéficiez d'un avantage aux jets d'attaque contre les élémentaires d'air, et ils subissent un désavantage aux leurs. De plus, vous avez accès aux propriétés liées au plan élémentaire de l'air.",
         "L'anneau possède 5 charges. Il récupère 1d4 + 1 charges dépensées chaque jour à l'aube. Les sorts lancés depuis l'anneau ont un DC de sauvegarde de 17.",
-        "Vous pouvez dépenser 2 charges de l'anneau pour lancer le sort Domination de monstre sur un élémentaire d'air. De plus, lors d'une chute, vous descendez de 60 pieds par round et ne subissez aucun dégât de chute. Vous pouvez également parler et comprendre l'Auran.",
+        "Vous pouvez dépenser 2 charges de l'anneau pour lancer le sort Domination de monstre sur un élémentaire d'air. De plus, lors d'une chute, vous descendez de 60 pieds par round et ne subissez aucun dégât de chute. Vous pouvez également parler et comprendre l'aérien.",
         "Si vous aidez à vaincre un élémentaire d'air tout en étant en harmonie avec l'anneau, vous obtenez l'accès aux propriétés supplémentaires suivantes:",
         createUnorderedListDescription([
           'Vous êtes résistant aux dégâts de foudre.',

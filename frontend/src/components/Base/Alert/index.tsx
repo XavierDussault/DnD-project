@@ -1,6 +1,13 @@
-import { forwardRef, Fragment, useState } from "react";
+import { forwardRef, Fragment, useState, ReactNode, ElementType } from "react";
 import { twMerge } from "tailwind-merge";
 import { Transition } from "@headlessui/react";
+
+type PolymorphicRef<C extends ElementType> =
+  React.ComponentPropsWithRef<C>["ref"];
+
+type PolymorphicProps<C extends ElementType, Props = {}> = Props & {
+  as?: C;
+} & Omit<React.ComponentPropsWithoutRef<C>, keyof Props | "as">;
 
 type Variant =
   | "primary"
@@ -25,36 +32,30 @@ type Variant =
   | "soft-danger"
   | "soft-dark";
 
-type AlertProps<C extends React.ElementType> = PolymorphicComponentPropWithRef<
+interface AlertOwnProps {
+  children?: ReactNode | ((props: { dismiss: () => void }) => ReactNode);
+  dismissible?: boolean;
+  variant?: Variant;
+  onShow?: () => void;
+  onShown?: () => void;
+  onHide?: () => void;
+  onHidden?: () => void;
+  className?: string;
+}
+
+export type AlertProps<C extends ElementType = "div"> = PolymorphicProps<
   C,
-  {
-    children:
-      | React.ReactNode
-      | ((props: { dismiss: () => void }) => JSX.Element);
-    dismissible?: boolean;
-    variant?: Variant;
-    onShow?: () => void;
-    onShown?: () => void;
-    onHide?: () => void;
-    onHidden?: () => void;
-    className?: string;
-  }
+  AlertOwnProps
 >;
 
-type PolymorphicComponentPropWithRef<
-  C extends React.ElementType,
-  Props,
-> = Props & {
-  as?: C;
-  ref?: React.Ref<React.ElementRef<C>>;
-};
-const Alert = forwardRef(
-  <C extends React.ElementType = "div">(
-    { as, dismissible, variant, className, ...props }: AlertProps<C>,
-    ref?: PolymorphicRef<C>
-  ) => {
-    const [show, setShow] = useState<boolean>(true);
-    const Component = as ?? "div";
+type AlertComponent = <C extends ElementType = "div">(
+  props: AlertProps<C> & { ref?: PolymorphicRef<C> }
+) => ReactNode;
+
+function AlertImpl<C extends ElementType = "div">({ as, dismissible, variant, className, children, ...rest }: AlertProps<C>,
+  ref: PolymorphicRef<C>) {
+  const [show, setShow] = useState(true);
+  const Component = as ?? "div";
 
     // Main Colors
     const primary = [
@@ -158,7 +159,7 @@ const Alert = forwardRef(
         leaveTo="invisible opacity-0 translate-y-1"
       >
         <Component
-          {...props}
+          {...rest}
           ref={ref}
           role="alert"
           className={twMerge([
@@ -188,18 +189,20 @@ const Alert = forwardRef(
             className,
           ])}
         >
-          {typeof props.children === "function"
-            ? props.children({
-                dismiss: () => {
-                  setShow(false);
-                },
-              })
-            : props.children}
+          {typeof children === "function"
+            ? children({ dismiss: () => setShow(false) })
+            : children}
         </Component>
       </Transition>
     );
   }
-);
+
+const Alert = forwardRef(
+  AlertImpl as unknown as (
+    props: AlertProps<ElementType>,
+    ref: React.ForwardedRef<any>
+  ) => ReactNode
+) as AlertComponent;
 
 type DismissButtonProps<C extends React.ElementType> = PolymorphicComponentProp<
   C,
@@ -230,6 +233,6 @@ function DismissButton<C extends React.ElementType = "button">({
   );
 }
 
-const AlertComponent = Object.assign(Alert, { DismissButton });
+const AlertComponentObject = Object.assign(Alert, { DismissButton });
 
-export default AlertComponent;
+export default AlertComponentObject;

@@ -4,7 +4,7 @@ import { RefObject, useEffect } from "react";
 import { auth } from "@/hooks/auth/firebase";
 
 function useAuthUI(
-  ref: RefObject<HTMLDivElement>,
+  ref: RefObject<HTMLDivElement| null> ,
   config: firebaseui.auth.Config
 ) {
   useEffect(() => {
@@ -22,8 +22,8 @@ function useAuthUI(
       }
     });
 
-    if (ref.current) {
-      ui.start(ref.current, config);
+    if (ref?.current) {
+      ui.start(ref?.current, config);
     }
 
     return () => {

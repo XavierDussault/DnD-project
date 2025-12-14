@@ -5,7 +5,7 @@
   .tns-controls button {
     width: theme("spacing.5");
     height: theme("spacing.5");
-    background-color: theme("colors.slate.200");
+    background-color: rgb(var(--tw-color-slate-200));
     color: transparent;
     border-radius: theme("borderRadius.full");
     position: absolute;
@@ -16,7 +16,7 @@
     z-index: theme("zIndex.10");
     outline: none;
     &:hover {
-      background-color: theme("colors.slate.300");
+      background-color: rgb(var(--tw-color-slate-300));
     }
     &[data-controls="prev"] {
       left: 0;
@@ -68,13 +68,13 @@
     button {
       width: theme("spacing.3");
       height: theme("spacing.3");
-      background-color: theme("colors.slate.300");
+      background-color: rgb(var(--tw-color-slate-300));
       border-radius: theme("borderRadius.full");
       margin-left: theme("spacing.1");
       margin-right: theme("spacing.1");
       outline: none;
       &.tns-nav-active {
-        background-color: theme("colors.slate.500");
+        background-color: rgb(var(--tw-color-slate-500));
       }
     }
   }
@@ -89,16 +89,16 @@
 .dark {
   .tns-outer {
     .tns-controls button {
-      background-color: theme("colors.darkmode.300");
+      background-color: rgb(var(--tw-color-darkmode-300));
       &:hover {
-        background-color: theme("colors.darkmode.200");
+        background-color: rgb(var(--tw-color-darkmode-200));
       }
     }
     .tns-nav {
       button {
-        background-color: theme("colors.darkmode.300");
+        background-color: rgb(var(--tw-color-darkmode-300));
         &.tns-nav-active {
-          background-color: theme("colors.darkmode.200");
+          background-color: rgb(var(--tw-color-darkmode-200));
         }
       }
     }

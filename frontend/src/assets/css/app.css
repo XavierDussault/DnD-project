@@ -1,59 +1,91 @@
-/*
-   |--------------------------------------------------------------------------
-   | Fonts
-   |--------------------------------------------------------------------------
-   |
-   | Import all fonts used in the template, the font configuration can be
-   | seen in "tailwind.config.js".
-   |
-   | Please check this link for more details:
-   | https://tailwindcss.com/docs/theme
-   |
-   */
-@import "./fonts/_public-sans.css";
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
-/*
-   |--------------------------------------------------------------------------
-   | Components
-   |--------------------------------------------------------------------------
-   |
-   | Import CSS components.
-   |
-   */
-@import "./components/_box.css";
-@import "./components/_global.css";
-@import "./components/_image-fit.css";
-@import "./components/_scrollbar-hidden.css";
-@import "./components/_typing-dots.css";
-@import "./components/_zoom-in.css";
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap");
 
-/*
- |--------------------------------------------------------------------------
- | TailwindCSS Directives
- |--------------------------------------------------------------------------
- |
- | Import TailwindCSS directives and swipe out at build-time with all of
- | the styles it generates based on your configured design system.
- |
- | Please check this link for more details:
- | https://tailwindcss.com/docs/installation#include-tailwind-in-your-css
- |
- */
-@tailwind base;
-@tailwind components;
+@import "tailwindcss/preflight";
+@import "tailwindcss/utilities";
+
 @tailwind utilities;
 
-#root {
-  @apply h-screen;
+@reference "tailwindcss/utilities";
+
+/*
+|--------------------------------------------------------------------------
+| Fonts
+|--------------------------------------------------------------------------
+*/
+@layer base {
+  @import "./fonts/_public-sans.css";
+
+  #root {
+    @apply h-screen;
+  }
 }
 
+/*
+|--------------------------------------------------------------------------
+| Components
+|--------------------------------------------------------------------------
+*/
 @layer components {
+  @import "./components/_box.css";
+  @import "./components/_global.css";
+  @import "./components/_image-fit.css";
+  @import "./components/_zoom-in.css";
+
+
   .avatar-icon {
-    @apply relative flex items-center justify-center h-10 w-10 mt-2 mb-2 mx-auto bg-gray-500 text-white hover:rounded-2xl hover:bg-gray-700 hover:z-10 rounded-3xl transition-all duration-100 ease-linear cursor-pointer shadow-lg;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: var(--tw-spacing-10);
+    height: var(--tw-spacing-10);
+
+    margin: var(--tw-spacing-2) auto;
+
+    background-color: var(--tw-color-gray-500);
+    color: var(--tw-color-white);
+
+    border-radius: var(--tw-radius-3xl);
+    box-shadow: var(--tw-shadow-lg);
+
+    cursor: pointer;
+    transition-property: all;
+    transition-duration: var(--tw-duration-100);
+    transition-timing-function: linear;
+  }
+
+  .avatar-icon:hover {
+    background-color: var(--tw-color-gray-700);
+    border-radius: var(--tw-radius-2xl);
+    z-index: 10;
   }
 
   .avatar-tooltip {
-    @apply absolute w-auto p-2 m-2 min-w-max -top-10 rounded-md shadow-md text-white bg-dark text-xs font-bold transition-all duration-100 scale-0 origin-top-left;
+    position: absolute;
+    top: calc(var(--tw-spacing-10) * -1);
+
+    width: auto;
+    min-width: max-content;
+
+    padding: var(--tw-spacing-2);
+    margin: var(--tw-spacing-2);
+
+    background-color: var(--tw-color-dark);
+    color: var(--tw-color-white);
+
+    font-size: var(--tw-text-xs);
+    font-weight: 700;
+
+    border-radius: var(--tw-radius-md);
+    box-shadow: var(--tw-shadow-md);
+
+    transform: scale(0);
+    transform-origin: top left;
+
+    transition-property: all;
+    transition-duration: var(--tw-duration-100);
   }
+
 }

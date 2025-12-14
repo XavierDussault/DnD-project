@@ -1,4 +1,5 @@
 import clsx from "clsx";
+import type { ReactNode } from "react";
 import Lucide from "@/components/Base/Lucide";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
 import useScreenSize from "@/hooks/useScreenSize";
@@ -6,7 +7,7 @@ export interface TogglableLayoutProps {
   readonly onOpen: (value: boolean) => void;
   readonly isOpen: boolean;
   readonly isMissingValue?: boolean;
-  readonly children?: JSX.Element | (JSX.Element | null)[] | null;
+  readonly children?: ReactNode | null;
 }
 
 function TogglableLayout({
@@ -25,9 +26,9 @@ function TogglableLayout({
       role="switch"
       tabIndex={0}
       className={clsx([
-        "relative z-[2] flex h-[65px] cursor-pointer items-center bg-paper-white bg-[length:100%_65px] bg-clip-border px-4 transition-[background-image] duration-200 hover:bg-old-paper",
+        "relative z-2 flex h-[65px] cursor-pointer items-center bg-paper-white bg-size-[100%_65px] bg-clip-border px-4 transition-[background-image] duration-200 hover:bg-old-paper",
         "[&.open]:bg-old-paper [&.open]:duration-100",
-        "[&.missing]:bg-paper-white-highlight [&.missing]:before:absolute [&.missing]:before:-left-1 [&.missing]:before:top-0 [&.missing]:before:z-[3] [&.missing]:before:flex [&.missing]:before:size-5 [&.missing]:before:items-center [&.missing]:before:justify-center [&.missing]:before:rounded-[50%] [&.missing]:before:bg-[#1c9aef] [&.missing]:before:font-bold [&.missing]:before:text-white [&.missing]:before:content-['!'] [&.missing]:hover:bg-old-paper-highlight [&.missing]:[&.open]:bg-old-paper-highlight",
+        "[&.missing]:bg-paper-white-highlight [&.missing]:before:absolute [&.missing]:before:-left-1 [&.missing]:before:top-0 [&.missing]:before:z-3 [&.missing]:before:flex [&.missing]:before:size-5 [&.missing]:before:items-center [&.missing]:before:justify-center [&.missing]:before:rounded-[50%] [&.missing]:before:bg-[#1c9aef] [&.missing]:before:font-bold [&.missing]:before:text-white [&.missing]:before:content-['!'] [&.missing]:hover:bg-old-paper-highlight [&.missing]:[&.open]:bg-old-paper-highlight",
         { open: isOpen },
         { missing: isMissingValue },
       ])}

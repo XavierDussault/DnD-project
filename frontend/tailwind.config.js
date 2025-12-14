@@ -1,10 +1,16 @@
 const plugin = require("tailwindcss/plugin");
 const colors = require("tailwindcss/colors");
-const { parseColor } = require("tailwindcss/lib/util/color");
 
-/** Converts HEX color to RGB */
-const toRGB = (value) => parseColor(value).color.join(" ");
+const toRGB = (hex) => {
+  const normalized = hex.replace("#", "");
 
+  const bigint = parseInt(normalized, 16);
+  const r = (bigint >> 16) & 255;
+  const g = (bigint >> 8) & 255;
+  const b = bigint & 255;
+
+  return `${r} ${g} ${b}`;
+};
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: ["./src/**/*.{js,jsx,ts,tsx}"],

@@ -22,24 +22,24 @@ function Tab({
   const list = useContext(listContext);
   return (
     <HeadlessTab as={Fragment}>
-      {({ selected, disabled }) => (
-        <li
-          className={twMerge([
-            "focus-visible:outline-none",
-            fullWidth && "flex-1",
-            list.variant == "tabs" && "-mb-px",
-            className,
-          ])}
-          {...props}
-        >
-          <tabContext.Provider value={{ selected }}>
-            {typeof children === "function"
-              ? children({ selected, disabled })
-              : children}
-          </tabContext.Provider>
-        </li>
-      )}
-    </HeadlessTab>
+  {(slot) => (
+    <li
+      className={twMerge([
+        "focus-visible:outline-none",
+        fullWidth && "flex-1",
+        list.variant === "tabs" && "-mb-px",
+        className,
+      ])}
+      {...props}
+    >
+      <tabContext.Provider value={{ selected: slot.selected }}>
+        {typeof children === "function"
+          ? children(slot)
+          : children}
+      </tabContext.Provider>
+    </li>
+  )}
+</HeadlessTab>
   );
 }
 
@@ -163,11 +163,11 @@ Tab.Panel = function ({
 }: ExtractProps<typeof HeadlessTab.Panel>) {
   return (
     <HeadlessTab.Panel as={Fragment}>
-      {({ selected }) => (
-        <Transition
+  {(slot) => (
+    <Transition
           appear
           as="div"
-          show={selected}
+          show={slot.selected}
           enter="transition-opacity duration-300"
           enterFrom="opacity-0"
           enterTo="opacity-100"
@@ -177,16 +177,12 @@ Tab.Panel = function ({
           className={className}
           {...props}
         >
-          <>
-            {typeof children === "function"
-              ? children({
-                  selected,
-                })
-              : children}
-          </>
-        </Transition>
-      )}
-    </HeadlessTab.Panel>
+           {typeof children === "function"
+        ? children(slot)
+        : children}
+    </Transition>
+  )}
+</HeadlessTab.Panel>
   );
 };
 

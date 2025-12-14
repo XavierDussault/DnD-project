@@ -1,13 +1,14 @@
 import { Trans } from "react-i18next";
 import parse from "html-react-parser";
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
+import type { ReactNode } from "react";
 
 interface Props {
   readonly text: BuilderBackgroundText;
   readonly section: string;
   readonly contentPreview?: string;
   readonly setShowCharacteristicModal: (value: boolean) => void;
-  readonly children: JSX.Element | JSX.Element[];
+  readonly children: ReactNode;
 }
 
 function BackgroundModalSectionPreview({

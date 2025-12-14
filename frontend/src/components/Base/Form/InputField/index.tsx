@@ -1,4 +1,5 @@
 import { RegisterOptions } from "react-hook-form";
+import type { ReactNode } from "react";
 import FormLabel from "../FormLabel";
 import { useFormContext } from "@/hooks/useFormContext";
 import FormInput from "../FormInput";
@@ -14,8 +15,8 @@ interface Props {
   readonly step?: number;
   readonly min?: number;
   readonly max?: number;
-  readonly startContent?: string | JSX.Element;
-  readonly endContent?: string | JSX.Element;
+  readonly startContent?: string | ReactNode;
+  readonly endContent?: string | ReactNode;
   readonly onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   readonly onBlur?: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }

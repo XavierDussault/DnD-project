@@ -15,9 +15,9 @@
   background-color: transparent;
   .tabulator-header {
     font-weight: theme("fontWeight.medium");
-    color: theme("colors.slate.500");
-    border-top: 1px solid theme("colors.slate.200" / 60%);
-    border-bottom: 1px solid theme("colors.slate.200" / 60%);
+    color: rgb(var(--tw-color-slate-500));
+    border-top: 1px solid rgb(var(--tw-color-slate-200) / 0.6);
+    border-bottom: 1px solid rgb(var(--tw-color-slate-200) / 0.6);
     background-color: theme("colors.slate.50");
     .tabulator-headers {
       .tabulator-col {
@@ -49,7 +49,7 @@
     }
   }
   .tabulator-row {
-    border-bottom: 1px dashed theme("colors.slate.200");
+    border-bottom: 1px dashed rgb(var(--tw-color-slate-200));
     &:hover,
     &.tabulator-row-even:hover {
       background-color: theme("colors.slate.100" / 80%);
@@ -68,13 +68,13 @@
         width: theme("spacing.4");
         height: theme("spacing.4");
         margin-right: calc(theme("spacing.5") * -1);
-        background-color: theme("colors.slate.400");
+        background-color: rgb(var(--tw-color-slate-400));
         border-radius: theme("borderRadius.full");
       }
     }
     .tabulator-responsive-collapse {
       padding: theme("spacing.3");
-      border-color: theme("colors.slate.200");
+      border-color: rgb(var(--tw-color-slate-200));
       border-bottom: 0;
       td {
         padding: theme("spacing.2");
@@ -125,7 +125,7 @@
           font-size: theme("fontSize.sm");
           font-weight: theme("fontWeight.normal");
           background-color: white;
-          border-color: theme("colors.slate.200");
+          border-color: rgb(var(--tw-color-slate-200));
           background-repeat: no-repeat;
           @media (max-width: calc(theme("screens.md") - 1px)) {
             width: 100%;
@@ -142,7 +142,7 @@
           align-items: center;
           justify-content: center;
           border-color: transparent;
-          color: theme("colors.slate.700");
+          color: rgb(var(--tw-color-slate-700));
           transition-property: color, background-color, border-color,
             text-decoration-color, fill, stroke, opacity, box-shadow, transform,
             filter, backdrop-filter;
@@ -158,7 +158,7 @@
           cursor: pointer;
           &:focus {
             box-shadow: theme("ringWidth.4");
-            --tw-ring-color: theme("colors.primary");
+            --tw-ring-color: rgb(var(--tw-color-primary));
             --tw-text-opacity: 0.2;
           }
           &:hover:not(:disabled) {
@@ -178,16 +178,16 @@
             padding-right: theme("spacing.1");
           }
           &:hover {
-            border-color: theme("colors.slate.200");
+            border-color: rgb(var(--tw-color-slate-200));
             background-color: theme("colors.slate.50");
-            color: theme("colors.slate.700");
+            color: rgb(var(--tw-color-slate-700));
           }
           &.active {
-            border-color: theme("colors.slate.200");
+            border-color: rgb(var(--tw-color-slate-200));
             font-weight: theme("fontWeight.medium");
             box-shadow: theme("boxShadow.sm");
             &:hover {
-              background-color: theme("colors.slate.100");
+              background-color: rgb(var(--tw-color-slate-100));
             }
           }
           &[data-page="first"],
@@ -231,7 +231,7 @@
     .tabulator-placeholder {
       margin-top: theme("spacing.2");
       .tabulator-placeholder-contents {
-        color: theme("colors.slate.500");
+        color: rgb(var(--tw-color-slate-500));
         font-weight: theme("fontWeight.normal");
         font-size: theme("fontSize.sm");
       }
@@ -245,7 +245,7 @@
       background-color: transparent;
       &.tabulator-alert-state-msg {
         border-width: 0;
-        color: theme("colors.slate.700");
+        color: rgb(var(--tw-color-slate-700));
       }
       &.tabulator-alert-state-error {
         border-width: 0;
@@ -258,52 +258,52 @@
 .dark {
   .tabulator {
     .tabulator-header {
-      color: theme("colors.slate.300");
-      border-color: theme("colors.darkmode.400");
+      color: rgb(var(--tw-color-slate-300));
+      border-color: rgb(var(--tw-color-darkmode-400));
       .tabulator-headers .tabulator-col:hover {
-        background-color: theme("colors.darkmode.300");
+        background-color: rgb(var(--tw-color-darkmode-300));
       }
     }
     .tabulator-table {
       background-color: transparent;
-      color: theme("colors.slate.200");
+      color: rgb(var(--tw-color-slate-200));
       .tabulator-row {
         background-color: transparent;
         border-color: transparent;
         &:hover,
         &.tabulator-row-even:hover {
-          background-color: theme("colors.darkmode.700");
+          background-color: rgb(var(--tw-color-darkmode-700));
         }
         &.tabulator-row-even {
-          background-color: theme("colors.darkmode.400");
+          background-color: rgb(var(--tw-color-darkmode-400));
         }
       }
     }
     .tabulator-footer {
       .tabulator-paginator {
         > label {
-          color: theme("colors.slate.200");
+          color: rgb(var(--tw-color-slate-200));
         }
         .tabulator-page-size {
-          background-color: theme("colors.darkmode.300");
-          border-color: theme("colors.darkmode.600");
-          color: theme("colors.slate.200");
+          background-color: rgb(var(--tw-color-darkmode-300));
+          border-color: rgb(var(--tw-color-darkmode-600));
+          color: rgb(var(--tw-color-slate-200));
         }
         .tabulator-page {
           background: transparent;
-          color: theme("colors.slate.200");
+          color: rgb(var(--tw-color-slate-200));
           &:focus {
-            --tw-ring-color: theme("colors.slate.700");
+            --tw-ring-color: rgb(var(--tw-color-slate-700));
             --tw-ring-opacity: 0.5;
             transition: none;
           }
           &:hover {
-            background-color: theme("colors.darkmode.700");
-            color: theme("colors.slate.300");
+            background-color: rgb(var(--tw-color-darkmode-700));
+            color: rgb(var(--tw-color-slate-300));
           }
           &.active,
           &.active:hover {
-            background-color: theme("colors.darkmode.300");
+            background-color: rgb(var(--tw-color-darkmode-300));
           }
         }
       }
@@ -311,7 +311,7 @@
     .tabulator-alert {
       background-color: theme("colors.black"/ 30%);
       .tabulator-alert-msg.tabulator-alert-state-msg {
-        color: theme("colors.slate.200");
+        color: rgb(var(--tw-color-slate-200));
       }
     }
   }

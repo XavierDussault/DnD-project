@@ -7,7 +7,7 @@ import SectionText from "@/locales/interfaces/SourceCategoryText";
 import SelectOption from "./SelectOption";
 
 interface DropdownProps {
-  readonly dropdownRef?: React.RefObject<HTMLDivElement>;
+  readonly dropdownRef?: React.RefObject<HTMLDivElement | null>;
   readonly field: ControllerRenderProps<any, string>;
   readonly emptyOption: Option;
   readonly options: Option[] | SectionedOptions[];

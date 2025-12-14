@@ -5,7 +5,7 @@ import { InputField } from "@/components/Base/Form/InputField";
 import { Alignment } from "~dtos/enums/alignment";
 import { translateOptionText } from "@/pages/dashboard/CharacterBuilder/builder.utils";
 import { LIFESTYLES } from "~dtos/constants/lifestyle";
-import { Money } from "~dtos/dto/money";
+import Money from "~dtos/dto/money";
 import OptionSelect from "../../OptionSelect";
 import { Character } from "~dtos/dto/character-dto";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";

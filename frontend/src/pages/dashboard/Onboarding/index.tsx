@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { animated, useSpring } from "@react-spring/web";
+import {animated , useSpring } from "@react-spring/web";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import ChooseUsername from "@/pages/dashboard/Onboarding/components/ChooseUsername";
@@ -18,6 +18,9 @@ function Main() {
   const location = useLocation();
 
   const SLIDER_LENGTH = 2;
+
+const AnimatedDiv = animated('div');
+
 
   const nextSlide = () => {
     setIndex((prev) => prev + 1);
@@ -85,7 +88,7 @@ function Main() {
   return (
     <div className="box col-span-4 mx-auto h-full max-h-[658px] max-w-screen-md rounded-[0.6rem] p-1 shadow-sm md:col-span-2 xl:col-span-1">
       <div className="relative mx-auto w-full overflow-hidden">
-        <animated.div className="flex" style={slideProps}>
+        <AnimatedDiv className="flex" style={slideProps}>
           <div className="min-w-full ">
             <Welcome />
           </div>
@@ -93,7 +96,7 @@ function Main() {
           <div className="min-w-full ">
             <ChooseUsername setUserName={setUserName} userName={userName} />
           </div>
-        </animated.div>
+        </AnimatedDiv>
 
         <div className="absolute bottom-0 right-0 z-50 flex w-full justify-between bg-blue-50/[.4] py-2 pe-2 ps-2">
           <div>

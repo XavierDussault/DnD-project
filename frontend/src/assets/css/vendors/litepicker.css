@@ -5,7 +5,7 @@
   z-index: 999999 !important;
   margin-top: 7px;
   box-shadow: 0px 3px 20px #00000014;
-  border: 1px solid theme("colors.slate.200");
+  border: 1px solid rgb(var(--tw-color-slate-200));
   @media (max-width: calc(theme("screens.lg") - 1px)) {
     width: 310px;
   }
@@ -22,7 +22,7 @@
     padding-top: 0;
   }
   .container__footer {
-    border-top: 1px solid theme("colors.slate.200" / 60%);
+    border-top: 1px solid rgb(var(--tw-color-slate-200) / 0.6);
     margin: 0;
     padding: theme("spacing.3");
     @media (max-width: calc(theme("screens.lg") - 1px)) {
@@ -65,19 +65,19 @@
       margin-right: 0;
     }
     .button-apply {
-      background-color: theme("colors.slate.700");
+      background-color: rgb(var(--tw-color-slate-700));
       color: white;
     }
     .button-cancel {
-      background-color: theme("colors.slate.200" / 70%);
-      color: theme("colors.slate.500");
+      background-color: rgb(var(--tw-color-slate-200) / 0.7);
+      color: rgb(var(--tw-color-slate-500));
     }
   }
   .container__months {
     padding-left: theme("spacing.1");
     padding-right: theme("spacing.1");
     .month-item-weekdays-row {
-      color: theme("colors.slate.400");
+      color: rgb(var(--tw-color-slate-400));
       margin-top: theme("spacing.3");
     }
     .month-item-header {
@@ -92,7 +92,7 @@
         width: theme("spacing.8");
         height: theme("spacing.8");
         &:hover {
-          background-color: theme("colors.slate.100");
+          background-color: rgb(var(--tw-color-slate-100));
         }
         svg {
           transform: rotate(135deg);
@@ -106,7 +106,7 @@
         width: theme("spacing.8");
         height: theme("spacing.8");
         &:hover {
-          background-color: theme("colors.slate.100");
+          background-color: rgb(var(--tw-color-slate-100));
         }
         svg {
           transform: rotate(-45deg);
@@ -142,11 +142,11 @@
         padding-left: theme("spacing.2");
         padding-right: theme("spacing.8");
         border-radius: theme("borderRadius.md");
-        border-color: theme("colors.slate.200");
+        border-color: rgb(var(--tw-color-slate-200));
         font-weight: theme("fontWeight.normal");
         &:focus {
           outline: none;
-          border-color: theme("colors.slate.200");
+          border-color: rgb(var(--tw-color-slate-200));
           --tw-ring-color: transparent;
         }
       }
@@ -154,31 +154,31 @@
   }
   .container__days {
     .day-item {
-      color: theme("colors.slate.800");
+      color: rgb(var(--tw-color-slate-800));
       &:hover {
         box-shadow: none;
-        background-color: theme("colors.slate.100");
-        color: theme("colors.slate.800");
+        background-color: rgb(var(--tw-color-slate-100));
+        color: rgb(var(--tw-color-slate-800));
       }
       &.is-today,
       &.is-today:hover {
         font-weight: theme("fontWeight.medium");
-        color: theme("colors.slate.700");
+        color: rgb(var(--tw-color-slate-700));
       }
       &.is-start-date,
       &.is-start-date:hover,
       &.is-end-date,
       &.is-end-date:hover {
-        background-color: theme("colors.slate.700");
+        background-color: rgb(var(--tw-color-slate-700));
         color: white;
       }
       &.is-in-range,
       &.is-in-range:hover {
-        background-color: theme("colors.slate.100");
+        background-color: rgb(var(--tw-color-slate-100));
       }
     }
     .week-number {
-      color: theme("colors.slate.400");
+      color: rgb(var(--tw-color-slate-400));
     }
   }
 }
@@ -190,72 +190,72 @@
 
 .dark {
   .litepicker {
-    background-color: theme("colors.darkmode.600");
+    background-color: rgb(var(--tw-color-darkmode-600));
     &:before,
     &:after {
       border-right-color: transparent;
       border-left-color: transparent;
-      border-bottom-color: theme("colors.darkmode.600");
+      border-bottom-color: rgb(var(--tw-color-darkmode-600));
     }
     .container__months {
       .button-previous-month:hover {
-        background-color: theme("colors.darkmode.400");
+        background-color: rgb(var(--tw-color-darkmode-400));
       }
       .button-next-month:hover {
-        background-color: theme("colors.darkmode.400");
+        background-color: rgb(var(--tw-color-darkmode-400));
       }
       .month-item-header {
         .button-previous-month:hover svg,
         .button-previous-month svg,
         .button-next-month:hover svg,
         .button-next-month svg {
-          border-color: theme("colors.slate.200");
+          border-color: rgb(var(--tw-color-slate-200));
         }
         div > .month-item-name,
         div > .month-item-year {
-          color: theme("colors.slate.200");
+          color: rgb(var(--tw-color-slate-200));
         }
         div > .month-item-name,
         div > .month-item-year {
-          border-color: theme("colors.darkmode.400");
+          border-color: rgb(var(--tw-color-darkmode-400));
         }
       }
     }
     .container__days {
       .day-item {
-        color: theme("colors.slate.200");
+        color: rgb(var(--tw-color-slate-200));
         &:hover {
-          background-color: theme("colors.darkmode.400");
+          background-color: rgb(var(--tw-color-darkmode-400));
         }
         &.is-start-date,
         &.is-start-date:hover,
         &.is-end-date,
         &.is-end-date:hover {
-          background-color: theme("colors.slate.700");
-          color: theme("colors.slate.200");
+          background-color: rgb(var(--tw-color-slate-700));
+          color: rgb(var(--tw-color-slate-200));
         }
         &.is-in-range,
         &.is-in-range:hover {
-          background-color: theme("colors.darkmode.400");
+          background-color: rgb(var(--tw-color-darkmode-400));
         }
         &.is-today,
         &.is-today:hover {
-          color: theme("colors.slate.200");
+          color: rgb(var(--tw-color-slate-200));
         }
       }
     }
     .container__footer {
-      border-color: theme("colors.darkmode.400");
+      border-color: rgb(var(--tw-color-darkmode-400));
       .button-cancel {
-        background-color: theme("colors.darkmode.400");
-        color: theme("colors.slate.300");
+        background-color: rgb(var(--tw-color-darkmode-400));
+        color: rgb(var(--tw-color-slate-300));
       }
     }
     .container__tooltip {
-      background-color: theme("colors.darkmode.400");
+      background-color: rgb(var(--tw-color-darkmode-400));
       &:before,
       &:after {
-        border-top-color: theme("colors.darkmode.600");
+        border-top-color: rgb(var(--tw-color-darkmode-600));
       }
     }
   }

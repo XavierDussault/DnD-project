@@ -2,7 +2,7 @@ import Money from "~dtos/dto/money";
 import { ToolCategory } from "../../enums/equipment/tools/tool-category";
 import { MoneyType } from "../../enums/money-type";
 import { ToolName } from "../../enums/equipment/tools/tool-name";
-import { Equipment } from "./equipment";
+import Equipment from "./equipment";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { Source } from "~dtos/enums/source";
 import { Rarity } from "~dtos/enums/equipment/rarity";
@@ -39,9 +39,10 @@ const base = (category: ToolCategory, textEn?: string, textFr?: string) => ({
   rarity: Rarity.COMMON,
   isContainer: false,
   isMagical: false,
-  requireAttunement: false,
+  requireAttunement: { needsAttunement: false },
   source: Source.PLAYER_HANDBOOK,
   edition: 2014 as const,
+  damageResistance: [],
   descriptionEn: {
     paragraphs: [{ content: [descriptionEn(category, textEn)] }],
   },

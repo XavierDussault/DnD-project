@@ -1,4 +1,4 @@
-import { Fragment } from "react/jsx-runtime";
+import { Fragment, ReactNode } from "react";
 import { Dialog as HeadlessDialog, Transition } from "@headlessui/react";
 import ModalButtons from "@/components/Modal/ModalButtons";
 import ModalHeader from "@/components/Modal/ModalHeader";
@@ -11,7 +11,7 @@ interface Props {
   readonly setShowModal: (val: boolean) => void;
   readonly onApplyChange: () => void;
   readonly onCloseAction?: () => void;
-  readonly children?: JSX.Element | JSX.Element[];
+  readonly children?: ReactNode;
 }
 
 function Modal({
@@ -39,7 +39,7 @@ function Modal({
     <Transition appear show={showModal} as={Fragment}>
       <HeadlessDialog
         as="div"
-        className="relative z-[60]"
+        className="z-60 relative"
         onClose={onModalClose}
       >
         <Transition.Child
@@ -51,7 +51,7 @@ function Modal({
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >
-          <div className="fixed inset-0 bg-gradient-to-b from-theme-1/50 to-black/50 backdrop-blur-sm" />
+          <div className="fixed inset-0 bg-linear-to-b from-theme-1/50 to-black/50 backdrop-blur-sm" />
         </Transition.Child>
         <div className="fixed inset-0 overflow-y-auto">
           <div className="my-2 flex justify-center sm:mt-28">
