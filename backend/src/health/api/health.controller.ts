@@ -20,10 +20,10 @@ export class HealthController {
   @HealthCheck()
   async check() {
     return this.health.check([
-      async () =>
-        this.prismaHealth.pingCheck('database', this.prisma, {
-          timeout: 30000,
-        }),
+      async () => {
+        await this.prisma.$runCommandRaw({ ping: 1 });
+        return { database: { status: 'up' } };
+      },
     ]);
   }
 }
