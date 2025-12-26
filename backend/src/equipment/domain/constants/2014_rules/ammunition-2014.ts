@@ -1,9 +1,9 @@
-import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
-import Equipment from '../../equipment';
-import { Rarity } from '~dtos/enums/equipment/rarity';
-import { Source } from '~dtos/enums/source';
 import { EquipmentName } from '~dtos/enums/equipment/equipment-name';
+import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
+import { Rarity } from '~dtos/enums/equipment/rarity';
 import { MoneyType } from '~dtos/enums/money-type';
+import { Source } from '~dtos/enums/source';
+import Equipment from '../../equipment';
 
 const descriptionEn = (itemName: string, isFireArm: boolean) => ({
   paragraphs: [
@@ -39,6 +39,7 @@ const base = (
   isMagical: false,
   requireAttunement: { needsAttunement: false },
   damageResistance: [],
+  damageImmunity: [],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014 as const,
   descriptionEn: descriptionEn(equipmentNameEn, isFireArm),

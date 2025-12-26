@@ -22,6 +22,7 @@ const base = (
   isContainer: false,
   isMagical: true,
   damageResistance: [],
+  damageImmunity: [],
   source: Source.DUNGEON_MASTER_GUIDE,
   edition: 2014 as const,
   descriptionEn: {
@@ -51,7 +52,7 @@ export const WANDS: Equipment[] = [
       ],
       [
         "Cette baguette possède 7 charges pour les propriétés suivantes. Elle récupère 1d6 + 1 charge dépensée chaque jour à l'aube. Si vous dépensez la dernière charge de la baguette, lancez un d20. Sur un 1, la baguette se réduit en cendres et est détruite.",
-        "<strong>Sorts.</strong> Lorsque vous tenez la baguette, vous pouvez utiliser une action pour dépenser certaines de ses charges afin de lancer l'un des sorts suivants (sauvegarde DD 17) : immobiliser un monstre (5 charges) ou immobiliser une personne (2 charges).",
+        "<strong>Sorts.</strong> Lorsque vous tenez la baguette, vous pouvez utiliser une action pour dépenser certaines de ses charges afin de lancer l'un des sorts suivants (sauvegarde DC 17) : immobiliser un monstre (5 charges) ou immobiliser une personne (2 charges).",
         "<strong>Évasion assistée.</strong> En tenant la baguette, vous pouvez utiliser votre réaction pour dépenser 1 charge et obtenir un avantage sur un jet de sauvegarde que vous effectuez pour éviter d'être paralysé ou retenu, ou vous pouvez dépenser 1 charge et obtenir un avantage sur tout jet que vous effectuez pour échapper à une lutte. »",
       ],
     ),

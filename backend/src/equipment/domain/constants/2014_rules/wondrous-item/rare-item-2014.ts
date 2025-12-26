@@ -1,18 +1,25 @@
+import { Character } from 'src/character/domain/character';
+import { STEALTH } from '~dtos/constants/skills';
+import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
+import { Ability } from '~dtos/enums/ability';
+import { ClassName } from '~dtos/enums/class-name';
+import { Condition } from '~dtos/enums/conditions';
+import { DamageType } from '~dtos/enums/damage-type';
+import { EquipmentName } from '~dtos/enums/equipment/equipment-name';
 import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
 import { Rarity } from '~dtos/enums/equipment/rarity';
-import { Source } from '~dtos/enums/source';
-import Equipment from '../../../equipment';
-import { EquipmentName } from '~dtos/enums/equipment/equipment-name';
-import { rechargeChargesBasedOnDiceRoll } from '../../../equipment-utils';
-import { SlotRecharge } from '~dtos/enums/slot-recharge';
-import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
-import { Character } from 'src/character/domain/character';
-import { DamageType } from '~dtos/enums/damage-type';
-import { createDescriptionTable } from '~dtos/utils/descriptionsUtils';
-import { Ability } from '~dtos/enums/ability';
 import { DWARVISH } from '~dtos/enums/languages/languages';
-import { Condition } from '~dtos/enums/conditions';
-import { STEALTH } from '~dtos/constants/skills';
+import { SlotRecharge } from '~dtos/enums/slot-recharge';
+import { Source } from '~dtos/enums/source';
+import {
+  createDescriptionTable,
+  createUnorderedListDescription,
+} from '~dtos/utils/descriptionsUtils';
+import Equipment from '../../../equipment';
+import {
+  meetsClassAtunementCondition,
+  rechargeChargesBasedOnDiceRoll,
+} from '../../../equipment-utils';
 
 const base = (
   descriptionEn: string[],
@@ -34,6 +41,7 @@ const base = (
     ...attunement,
   },
   damageResistance: [],
+  damageImmunity: [],
   source: Source.DUNGEON_MASTER_GUIDE,
   edition: 2014 as const,
   descriptionEn: {
@@ -129,7 +137,7 @@ export const RARE_ITEMS: Equipment[] = [
           [
             [
               '01',
-              '5d4 champignons poussent. Si une créature mange un champignon, lancez un dé. Sur un résultat impair, elle doit réussir un jet de sauvegarde de Constitution DD 15 ou subir 5d6 dégâts de poison et être empoisonnée pendant 1 heure. Sur un résultat pair, elle gagne 5d6 points de vie temporaires pendant 1 heure.',
+              '5d4 champignons poussent. Si une créature mange un champignon, lancez un dé. Sur un résultat impair, elle doit réussir un jet de sauvegarde de Constitution DC 15 ou subir 5d6 dégâts de poison et être empoisonnée pendant 1 heure. Sur un résultat pair, elle gagne 5d6 points de vie temporaires pendant 1 heure.',
             ],
             [
               '02-10',
@@ -159,7 +167,7 @@ export const RARE_ITEMS: Equipment[] = [
             ],
             [
               '81-90',
-              "Un nid contenant 1d4 + 3 œufs apparaît. Toute créature qui mange un œuf doit réussir un jet de sauvegarde de Constitution DD 20. En cas de réussite, la créature augmente définitivement sa caractéristique la plus faible de 1, choisie aléatoirement parmi les valeurs égales et égales. En cas d'échec, la créature subit 10d6 dégâts de force suite à une explosion magique interne.",
+              "Un nid contenant 1d4 + 3 œufs apparaît. Toute créature qui mange un œuf doit réussir un jet de sauvegarde de Constitution DC 20. En cas de réussite, la créature augmente définitivement sa caractéristique la plus faible de 1, choisie aléatoirement parmi les valeurs égales et égales. En cas d'échec, la créature subit 10d6 dégâts de force suite à une explosion magique interne.",
             ],
             [
               '91-99',
@@ -220,6 +228,7 @@ export const RARE_ITEMS: Equipment[] = [
     conditionAdvantage: [Condition.POISONED],
     darkvision: 60,
     abilityBonus: { ability: Ability.CONSTITUTION, score: 2 },
+    spellSavingThrowAdvantage: true,
   },
   ...[
     {
@@ -305,6 +314,7 @@ export const RARE_ITEMS: Equipment[] = [
     name: EquipmentName.BOWL_OF_CAMMANDING_WATER_ELEMENTALS,
     weight: 3,
     uses: { amount: 1, recharge: SlotRecharge.DAY, rechargeAmount: 'all' },
+    spells: [{ name: SpellName.CONJURE_ELEMENTAL, cost: 1 }],
   },
   {
     ...base(
@@ -332,6 +342,7 @@ export const RARE_ITEMS: Equipment[] = [
     name: EquipmentName.BRAZIER_OF_COMMANDING_FIRE_ELEMENTAL,
     weight: 5,
     uses: { amount: 1, recharge: SlotRecharge.DAY, rechargeAmount: 'all' },
+    spells: [{ name: SpellName.CONJURE_ELEMENTAL, cost: 1 }],
   },
   {
     ...base(
@@ -355,13 +366,14 @@ export const RARE_ITEMS: Equipment[] = [
         'This 6-inch-wide, 1-foot-high vessel resembles a chalice with a decorated lid. It weighs 1 pound.',
       ],
       [
-        "Tant que l'encens brûle dans cet encensoir, vous pouvez utiliser une action pour prononcer le mot de commande de l'encensoir et invoquer un élémentaire d'air, comme si vous aviez lancé le sort Invoquerun élémentaire. L'encensoir ne peut être utilisé de cette manière qu'à l'aube suivante.",
+        "Tant que l'encens brûle dans cet encensoir, vous pouvez utiliser une action pour prononcer le mot de commande de l'encensoir et invoquer un élémentaire d'air, comme si vous aviez lancé le sort Invoquer un élémentaire. L'encensoir ne peut être utilisé de cette manière qu'à l'aube suivante.",
         'Ce récipient de 6 pouces de diamètre et 1 pied de hauteur ressemble à un calice avec un couvercle décoré. Il pèse 1 livre.',
       ],
     ),
     name: EquipmentName.CENSER_OF_CONTROLLING_AIR_ELEMENTALS,
     weight: 1,
     uses: { amount: 1, recharge: SlotRecharge.DAY, rechargeAmount: 'all' },
+    spells: [{ name: SpellName.CONJURE_ELEMENTAL, cost: 1 }],
   },
   {
     ...base(
@@ -496,7 +508,7 @@ export const RARE_ITEMS: Equipment[] = [
       ],
       [
         "Vous pouvez utiliser une action pour placer ces chaînes sur une créature immobilisée. Les chaînes s'adaptent aux créatures de taille Petite à Grande. En plus de servir de menottes ordinaires, elles empêchent la créature qui les enchaîne d'utiliser toute méthode de déplacement extradimensionnel, y compris la téléportation ou le voyage vers un autre plan d'existence. Elles n'empêchent cependant pas la créature de traverser un portail interdimensionnel.",
-        "Vous et toute créature désignée lors de l'utilisation des chaînes pouvez utiliser une action pour les retirer. Une fois tous les 30 jours, la créature enchaînée peut effectuer un jet de Force (Athlétisme) DD 30. En cas de réussite, elle se libère et détruit les chaînes.",
+        "Vous et toute créature désignée lors de l'utilisation des chaînes pouvez utiliser une action pour les retirer. Une fois tous les 30 jours, la créature enchaînée peut effectuer un jet de Force (Athlétisme) DC 30. En cas de réussite, elle se libère et détruit les chaînes.",
       ],
     ),
     name: EquipmentName.DIMENSIONAL_SHACKLES,
@@ -583,7 +595,7 @@ export const RARE_ITEMS: Equipment[] = [
         "Each use of the horn's magic has a 20 percent chance of causing the horn to explode. The explosion deals 10d6 fire damage to the blower and destroys the horn.",
       ],
       [
-        "Vous pouvez utiliser une action pour prononcer le mot de commande du cor, puis souffler dedans. Un coup de tonnerre retentit alors dans un cône de 9 mètres de diamètre, audible à 180 mètres. Chaque créature dans le cône doit réussir un jet de sauvegarde de Constitution DD 15. En cas d'échec, elle subit 5d6 dégâts de tonnerre et est assourdie pendant 1 minute. En cas de réussite, elle subit la moitié des dégâts et n'est pas assourdie. Les créatures et objets en verre ou en cristal ont un désavantage à ce jet de sauvegarde et subissent 10d6 dégâts de tonnerre au lieu de 5d6.",
+        "Vous pouvez utiliser une action pour prononcer le mot de commande du cor, puis souffler dedans. Un coup de tonnerre retentit alors dans un cône de 9 mètres de diamètre, audible à 180 mètres. Chaque créature dans le cône doit réussir un jet de sauvegarde de Constitution DC 15. En cas d'échec, elle subit 5d6 dégâts de tonnerre et est assourdie pendant 1 minute. En cas de réussite, elle subit la moitié des dégâts et n'est pas assourdie. Les créatures et objets en verre ou en cristal ont un désavantage à ce jet de sauvegarde et subissent 10d6 dégâts de tonnerre au lieu de 5d6.",
         "Chaque utilisation du pouvoir magique du cor a 20 % de chances de provoquer son explosion. L'explosion inflige 10d6 dégâts de feu au sonneur et détruit le cor.",
       ],
     ),
@@ -642,5 +654,476 @@ export const RARE_ITEMS: Equipment[] = [
       ],
     ),
     name: EquipmentName.HORSESHOE_OF_SPEED,
+  },
+  ...[
+    {
+      name: EquipmentName.IOUN_STONE_OF_ABSORPTION,
+      rarity: Rarity.VERY_RARE,
+      descriptionEn: [
+        'While this pale lavender ellipsoid orbits your head, you can use your reaction to cancel a spell of 4th level or lower cast by a creature you can see and targeting only you.',
+        "Once the stone has canceled 20 levels of spells, it burns out and turns dull gray, losing its magic. If you are targeted by a spell whose level is higher than the number of spell levels the stone has left, the stone can't cancel it.",
+      ],
+      descriptionFr: [
+        'Tant que cet ellipsoïde lavande pâle orbite autour de votre tête, vous pouvez utiliser votre réaction pour annuler un sort de niveau 4 ou inférieur lancé par une créature que vous pouvez voir et qui vous cible uniquement.',
+        "Once the stone has canceled 20 levels of spells, it burns out and turns dull gray, losing its magic. If you are targeted by a spell whose level is higher than the number of spell levels the stone has left, the stone can't cancel it.",
+      ],
+      uses: { amount: 20, recharge: SlotRecharge.NONE, rechargeAmount: 0 },
+    },
+    {
+      name: EquipmentName.IOUN_STONE_OF_AGILITY,
+      rarity: Rarity.VERY_RARE,
+      descriptionEn: [
+        'Your Dexterity score increases by 2, to a maximum of 20, while this deep red sphere orbits your head.',
+      ],
+      descriptionFr: [
+        "Votre score de Dextérité augmente de 2, jusqu'à un maximum de 20, tandis que cette sphère rouge foncé orbite autour de votre tête.",
+      ],
+      abilitiesBonus: [{ ability: Ability.DEXTERITY, bonus: 2 }],
+    },
+    {
+      name: EquipmentName.IOUN_STONE_OF_AWARENESS,
+      rarity: Rarity.RARE,
+      descriptionEn: [
+        "You can't be surprised while this dark blue rhomboid orbits your head.",
+      ],
+      descriptionFr: [
+        "Impossible d'être surpris pendant que ce losange bleu foncé orbite autour de votre tête.",
+      ],
+    },
+    {
+      name: EquipmentName.IOUN_STONE_OF_FORTITUDE,
+      rarity: Rarity.VERY_RARE,
+      descriptionEn: [
+        'Your Constitution score increases by 2, to a maximum of 20, while this pink rhomboid orbits your head.',
+      ],
+      descriptionFr: [
+        "Votre score de Constitution augmente de 2, jusqu'à un maximum de 20, tandis que ce losange rose orbite autour de votre tête.",
+      ],
+      abilitiesBonus: [{ ability: Ability.CONSTITUTION, bonus: 2 }],
+    },
+    {
+      name: EquipmentName.IOUN_STONE_OF_GREATER_ABSORPTION,
+      rarity: Rarity.LEGENDARY,
+      descriptionEn: [
+        'While this marbled lavender and green ellipsoid orbits your head, you can use your reaction to cancel a spell of 8th level or lower cast by a creature you can see and targeting only you.',
+        "Once the stone has canceled 50 levels of spells, it burns out and turns dull gray, losing its magic. If you are targeted by a spell whose level is higher than the number of spell levels the stone has left, the stone can't cancel it.",
+      ],
+      descriptionFr: [
+        'Tant que cet ellipsoïde marbré lavande et vert orbite autour de votre tête, vous pouvez utiliser votre réaction pour annuler un sort de niveau 8 ou inférieur lancé par une créature que vous pouvez voir et qui vous cible uniquement.',
+        "Une fois que la pierre a annulé des sorts de 50 niveaux, elle s'éteint et devient grisâtre, perdant ainsi sa magie. Si vous êtes la cible d'un sort dont le niveau est supérieur au nombre de niveaux de sorts restants à la pierre, celle-ci ne pourra pas l'annuler.",
+      ],
+      uses: { amount: 50, recharge: SlotRecharge.NONE, rechargeAmount: 0 },
+    },
+    {
+      name: EquipmentName.IOUN_STONE_OF_INSIGHT,
+      rarity: Rarity.VERY_RARE,
+      descriptionEn: [
+        'Your Wisdom score increases by 2, to a maximum of 20, while this incandescent blue sphere orbits your head.',
+      ],
+      descriptionFr: [
+        "Votre score de Sagesse augmente de 2, jusqu'à un maximum de 20, tandis que cette sphère bleue incandescente orbite autour de votre tête.",
+      ],
+      abilitiesBonus: [{ ability: Ability.WISDOM, bonus: 2 }],
+    },
+    {
+      name: EquipmentName.IOUN_STONE_OF_INTELLECT,
+      rarity: Rarity.VERY_RARE,
+      descriptionEn: [
+        'Your Intelligence score increases by 2, to a maximum of 20, while this marbled scarlet and blue sphere orbits your head.',
+      ],
+      descriptionFr: [
+        "Votre score d'Intelligence augmente de 2, jusqu'à un maximum de 20, tandis que cette sphère marbrée écarlate et bleue orbite autour de votre tête.",
+      ],
+      abilitiesBonus: [{ ability: Ability.INTELLIGENCE, bonus: 2 }],
+    },
+    {
+      name: EquipmentName.IOUN_STONE_OF_LEADERSHIP,
+      rarity: Rarity.VERY_RARE,
+      descriptionEn: [
+        'Your Charisma score increases by 2, to a maximum of 20, while this marbled pink and green sphere orbits your head.',
+      ],
+      descriptionFr: [
+        "Votre score de Charisme augmente de 2, jusqu'à un maximum de 20, tandis que cette sphère marbrée rose et verte orbite autour de votre tête.",
+      ],
+      abilitiesBonus: [{ ability: Ability.CHARISMA, bonus: 2 }],
+    },
+    {
+      name: EquipmentName.IOUN_STONE_OF_MASTERY,
+      rarity: Rarity.LEGENDARY,
+      descriptionEn: [
+        'Your proficiency bonus increases by 1 while this pale green prism orbits your head.',
+      ],
+      descriptionFr: [
+        'Votre bonus de maîtrise augmente de 1 tant que ce prisme vert pâle orbite autour de votre tête.',
+      ],
+      proficiencyBonus: 1,
+    },
+    {
+      name: EquipmentName.IOUN_STONE_OF_PROTECTION,
+      rarity: Rarity.RARE,
+      descriptionEn: [
+        'You gain a +1 bonus to AC while this dusty rose prism orbits your head.',
+      ],
+      descriptionFr: [
+        "Vous bénéficiez d'un bonus de +1 à votre CA tant que ce prisme rose poussiéreux orbite autour de votre tête.",
+      ],
+      armorClassBonus: 1,
+    },
+    {
+      name: EquipmentName.IOUN_STONE_OF_REGENERATION,
+      rarity: Rarity.LEGENDARY,
+      descriptionEn: [
+        'You regain 15 hit points at the end of each hour this pearly white spindle orbits your head, provided that you have at least 1 hit point.',
+      ],
+      descriptionFr: [
+        "Vous récupérez 15 points de vie à la fin de chaque heure où cette sphère blanche nacrée orbite autour de votre tête, à condition d'avoir au moins 1 point de vie.",
+      ],
+    },
+    {
+      name: EquipmentName.IOUN_STONE_OF_RESERVE,
+      rarity: Rarity.RARE,
+      descriptionEn: [
+        'This vibrant purple prism stores spells cast into it, holding them until you use them. The stone can store up to 3 levels worth of spells at a time. When found, it contains 1d4−1 levels of stored spells chosen by the GM.',
+        "Any creature can cast a spell of 1st through 3rd level into the stone by touching it as the spell is cast. The spell has no effect, other than to be stored in the stone. If the stone can't hold the spell, the spell is expended without effect. The level of the slot used to cast the spell determines how much space it uses.",
+        'While this stone orbits your head, you can cast any spell stored in it. The spell uses the slot level, spell save DC, spell attack bonus, and spellcasting ability of the original caster, but is otherwise treated as if you cast the spell. The spell cast from the stone is no longer stored in it, freeing up space.',
+      ],
+      descriptionFr: [
+        "Ce prisme d'un violet éclatant emmagasine les sorts qui y sont lancés, les conservant jusqu'à leur utilisation. La pierre peut contenir jusqu'à 3 niveaux de sorts à la fois. Lorsqu'elle est découverte, elle renferme 1d4−1 niveaux de sorts choisis par le MJ.",
+        "Toute créature peut lancer un sort de niveau 1 à 3 dans la pierre en la touchant au moment de l'incantation. Le sort n'a aucun effet, si ce n'est d'être stocké dans la pierre. Si la pierre ne peut pas contenir le sort, celui-ci est consommé sans effet. Le niveau de l'emplacement de sort utilisé détermine l'espace qu'il occupe.",
+        "Tant que cette pierre orbite autour de votre tête, vous pouvez lancer n'importe quel sort qui y est stocké. Le sort utilise le niveau d'emplacement, le DC du jet de sauvegarde, le bonus d'attaque et la caractéristique d'incantation du lanceur d'origine, mais est par ailleurs traité comme si vous le lanciez vous-même. Le sort lancé depuis la pierre n'y est plus stocké, libérant ainsi de l'espace.",
+      ],
+    },
+    {
+      name: EquipmentName.IOUN_STONE_OF_STRENGTH,
+      rarity: Rarity.VERY_RARE,
+      descriptionEn: [
+        'Your Strength score increases by 2, to a maximum of 20, while this pale blue rhomboid orbits your head.',
+      ],
+      descriptionFr: [
+        "Votre score de Force augmente de 2, jusqu'à un maximum de 20, tandis que ce losange bleu pâle orbite autour de votre tête.",
+      ],
+      abilitiesBonus: [{ ability: Ability.STRENGTH, bonus: 2 }],
+    },
+    {
+      name: EquipmentName.IOUN_STONE_OF_SUSTENANCE,
+      rarity: Rarity.RARE,
+      descriptionEn: [
+        "You don't need to eat or drink while this clear spindle orbits your head.",
+      ],
+      descriptionFr: [
+        "Vous n'avez pas besoin de manger ni de boire pendant que cette aiguille transparente orbite autour de votre tête.",
+      ],
+    },
+  ].map((iounStone) => ({
+    ...base(
+      [
+        'An <strong>Ioun stone</strong> is named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of <strong>Ioun stone</strong> exist, each type a distinct combination of shape and color.',
+        'When you use an action to toss one of these stones into the air, the stone orbits your head at a distance of 1d3 feet and confers a benefit to you. Thereafter, another creature must use an action to grasp or net the stone to separate it from you, either by making a successful attack roll against AC 24 or a successful DC 24 Dexterity (Acrobatics) check. You can use an action to seize and stow the stone, ending its effect.',
+        'A stone has AC 24, 10 hit points, and resistance to all damage. It is considered to be an object that is being worn while it orbits your head.',
+        ...iounStone.descriptionEn,
+      ],
+      [
+        'Une <strong>pierre de Ioun</strong> doit son nom à Ioun, un dieu du savoir et des prophéties, vénéré sur certains mondes. Il existe de nombreux types de <strong>pierres de Ioun</strong> avec une forme et des couleurs spécifiques à chacune.',
+        'Quand vous utilisez une action pour lancer une de ces pierres en l’air, elle se met en orbite autour de votre tête à une distance de ld3 pieds et vous confère un avantage. Par la suite, une autre créature doit utiliser une action pour attraper la pierre et la détacher de vous, soit en réussissant un jet d’attaque contre une CA de 24, soit en réussissant un test de Dextérité (Acrobaties) DC 24. Vous pouvez utiliser une action pour vous emparer de la pierre et la mettre à l’abri, ce qui met fin à son effet.',
+        'Une pierre possède une CA de 24,10 points de vie et une résistance contre tous les types de dégâts. On considère que l’objet est porté quand il tourne autour de votre tête.',
+        ...iounStone.descriptionFr,
+      ],
+      true,
+    ),
+    name: iounStone.name,
+    rarity: iounStone.rarity,
+    uses: iounStone.uses,
+    abilitiesBonus: iounStone.abilitiesBonus,
+    armorClassBonus: iounStone.armorClassBonus,
+    proficiencyBonus: iounStone.proficiencyBonus,
+  })),
+  {
+    ...base(
+      [
+        'This rusty iron sphere measures 3 inches in diameter and weighs 1 pound. You can use an action to speak the command word and throw the sphere at a Huge or smaller creature you can see within 60 feet of you. As the sphere moves through the air, it opens into a tangle of metal bands.',
+        'Make a ranged attack roll with an attack bonus equal to your Dexterity modifier plus your proficiency bonus. On a hit, the target is restrained until you take a bonus action to speak the command word again to release it. Doing so, or missing with the attack, causes the bands to contract and become a sphere once more.',
+        'A creature, including the one restrained, can use an action to make a DC 20 Strength check to break the iron bands. On a success, the item is destroyed, and the restrained creature is freed. If the check fails, any further attempts made by that creature automatically fail until 24 hours have elapsed.',
+        "Once the bands are used, they can't be used again until the next dawn.",
+      ],
+      [
+        'Cette sphère en fer rouillé mesure 3 pouces de diamètre et pèse 1 livre. Vous pouvez utiliser une action pour prononcer le mot de commande et lancer la sphère sur une créature de Très Grande taille ou plus petite que vous pouvez voir à moins de 60 pieds. En vol, la sphère se désagrège en un enchevêtrement de bandes métalliques.',
+        "Effectuez un jet d'attaque à distance avec un bonus d'attaque égal à votre modificateur de Dextérité plus votre bonus de maîtrise. En cas de succès, la cible est entravée jusqu'à ce que vous utilisiez une action bonus pour prononcer à nouveau le mot de commande afin de la libérer. Si vous y parvenez, ou si votre attaque rate, les liens se contractent et forment à nouveau une sphère.",
+        "Une créature, y compris celle qui est entravée, peut utiliser une action pour effectuer un test de Force (DC 20) afin de briser les liens de fer. En cas de réussite, l'objet est détruit et la créature entravée est libérée. En cas d'échec, toute tentative ultérieure de cette créature échouera automatiquement pendant 24 heures.",
+        "Une fois utilisées, les liens ne peuvent plus être utilisées avant l'aube suivante.",
+      ],
+      false,
+    ),
+    name: EquipmentName.IRON_BANDS_OF_BILARRO,
+    weight: 1,
+    uses: { amount: 1, recharge: SlotRecharge.DAY, rechargeAmount: 1 },
+  },
+  {
+    ...base(
+      [
+        'You have Advantage on saving throws against spells while you wear this cloak.',
+      ],
+      [
+        "Vous bénéficiez d'un avantage aux jets de sauvegarde contre les sorts lorsque vous portez cette cape.",
+      ],
+      true,
+    ),
+    name: EquipmentName.MANTLE_OF_SPELL_RESISTANCE,
+    spellSavingThrowAdvantage: true,
+  },
+  {
+    ...base(
+      [
+        'Every shield guardian has an amulet magically linked to it. A shield guardian can have only one corresponding amulet, and if that amulet is destroyed, the shield guardian is incapacitated until a replacement amulet is created.',
+        'A shield guardian’s amulet is subject to direct attack if it isn’t being worn or carried. It has AC 10, 10 hit points, and immunity to poison and psychic damage. Crafting an amulet requires 1 week and costs 1,000 gp in components.',
+        'A shield guardian’s solitary focus is to protect the amulet’s wearer. The amulet’s wearer can command the guardian to attack its enemies or to guard the wielder against attack. If an attack threatens to injure the wearer, the construct can magically absorb the blow into its own body, even at a distance.',
+      ],
+      [
+        "Chaque Gardien animé est associé à une amulette magique. Un Gardien animé ne peut posséder qu'une seule amulette, et si celle-ci est détruite, le gardien est mis hors d'état de nuire jusqu'à ce qu'une amulette de remplacement soit créée.",
+        "L'amulette d'un Gardien animé est vulnérable aux attaques directes si elle n'est pas portée. Elle possède une CA de 10, 10 points de vie et est immunisée contre le poison et les dégâts psychiques. Sa fabrication prend une semaine et coûte 1000PO en composants.",
+        "Le seul but d'un Gardien animé est de protéger le porteur de l'amulette. Ce dernier peut ordonner au gardien d'attaquer ses ennemis ou de le protéger contre toute attaque. Si une attaque menace de blesser le porteur, le gardien peut absorber magiquement le coup, même à distance.",
+      ],
+      false,
+    ),
+    name: EquipmentName.MASTERS_AMULET,
+  },
+  {
+    ...base(
+      [
+        'This necklace has 1d6 + 3 beads hanging from it. You can use an action to detach a bead and throw it up to 60 feet away. When it reaches the end of its trajectory, the bead detonates as a 3rd-level fireball spell (save DC 15).',
+        'You can hurl multiple beads, or even the whole necklace, as one action. When you do so, increase the level of the fireball by 1 for each bead beyond the first.',
+      ],
+      [
+        "Ce collier comporte 1d6 + 3 perles. Vous pouvez utiliser une action pour détacher une perle et la lancer jusqu'à 18 mètres (60 pieds). Lorsqu'elle atteint le bout de sa trajectoire, la perle explose comme un sort de boule de feu de niveau 3 (jet de sauvegarde DC 15).",
+        'Vous pouvez lancer plusieurs perles, voire le collier entier, en une seule action. Dans ce cas, augmentez le niveau de la boule de feu de 1 pour chaque perle supplémentaire.',
+      ],
+      false,
+    ),
+    name: EquipmentName.NECKLACE_OF_FIREBALLS,
+  },
+  {
+    ...base(
+      [
+        'This necklace has 1d4 + 2 magic beads made from aquamarine, black pearl, or topaz. It also has many nonmagical beads made from stones such as amber, bloodstone, citrine, coral, jade, pearl, or quartz. If a magic bead is removed from the necklace, that bead loses its magic.',
+        "Six types of magic beads exist. The GM decides the type of each bead on the necklace or determines it randomly. A necklace can have more than one bead of the same type. To use one, you must be wearing the necklace. Each bead contains a spell that you can cast from it as a bonus action (using your spell save DC if a save is necessary). Once a magic bead's spell is cast, that bead can't be used again until the next dawn.",
+        createDescriptionTable(
+          ['d20', 'Bead of...', 'Spell'],
+          [
+            ['1-6', 'Blessing', 'Bless'],
+            ['7-12', 'Curing', 'Cure Wounds (2nd level) or Lesser Restoration'],
+            ['13-16', 'Favor', 'Greater Restoration'],
+            ['17-18', 'Smiting', 'Branding Smite'],
+            ['19', 'Summons', 'Planar Ally'],
+            ['20', 'Wind walking', 'Wind Walk'],
+          ],
+        ),
+      ],
+      [
+        "Ce collier comporte 1d4 + 2 perles magiques en aigue-marine, perle noire ou topaze. Il est également orné de nombreuses perles non magiques en pierres telles que l'ambre, l'héliotrope, la citrine, le corail, le jade, la perle ou le quartz. Toute perle magique retirée du collier perd ses pouvoirs.",
+        "Il existe six types de perles magiques. Le MJ choisit le type de chaque perle du collier ou le détermine aléatoirement. Un collier peut comporter plusieurs perles du même type. Pour utiliser une perle, il faut porter le collier. Chaque perle renferme un sort que vous pouvez lancer par une action bonus (en utilisant votre DC de sauvegarde si nécessaire). Une fois le sort d'une perle magique lancé, celle-ci ne peut être réutilisée qu'à l'aube suivante.",
+        createDescriptionTable(
+          ['d20', 'Perle de...', 'Sort'],
+          [
+            ['1-6', 'Bénédiction', 'Bénédiction'],
+            [
+              '7-12',
+              'Soins',
+              'Soin des blessures (niveau 2) ou Restauration inférieure',
+            ],
+            ['13-16', 'Faveur', 'Restauration supérieure'],
+            ['17-18', 'Châtiment', 'Frappe lumineuse'],
+            ['19', 'Invocation', 'Allié planaire'],
+            ['20', 'Vent', 'Marche sur le vent'],
+          ],
+        ),
+      ],
+      true,
+      {
+        condition: (character) =>
+          meetsClassAtunementCondition(character, [
+            ClassName.CLERIC,
+            ClassName.DRUID,
+            ClassName.PALADIN,
+          ]),
+        en: 'requires attunement by a Cleric, Druid, or Paladin',
+        fr: 'harmonisation requise avec un Clerc, Druide ou Paladin',
+      },
+    ),
+    name: EquipmentName.NECKLACE_OF_PRAYER_BEADS,
+  },
+  {
+    ...base(
+      [
+        'This delicate silver chain has a brilliant-cut black gem pendant. While you wear it, poisons have no effect on you. You are immune to the poisoned condition and have immunity to poison damage.',
+      ],
+      [
+        "Cette délicate chaîne en argent est ornée d'un pendentif en pierre noire taille brillant. Tant que vous la portez, les poisons n'ont aucun effet sur vous. Vous êtes immunisé(e) contre l'empoisonnement et ses effets néfastes.",
+      ],
+      false,
+    ),
+    name: EquipmentName.PERIAPT_OF_PROOF_AGAINST_POISON,
+    conditionImmunity: [Condition.POISONED],
+    damageImmunity: [DamageType.POISON],
+  },
+  {
+    ...base(
+      [
+        'This fine black cloth, soft as silk, is folded up to the dimensions of a handkerchief. It unfolds into a circular sheet 6 feet in diameter.',
+        'You can use an action to unfold a portable hole and place it on or against a solid surface, whereupon the portable hole creates an extradimensional hole 10 feet deep. The cylindrical space within the hole exists on a different plane, so it can’t be used to create open passages. Any creature inside an open portable hole can exit the hole by climbing out of it.',
+        'You can use an action to close a portable hole by taking hold of the edges of the cloth and folding it up. Folding the cloth closes the hole, and any creatures or objects within remain in the extradimensional space. No matter what’s in it, the hole weighs next to nothing.',
+        'If the hole is folded up, a creature within the hole’s extradimensional space can use an action to make a DC 10 Strength check. On a successful check, the creature forces its way out and appears within 5 feet of the portable hole or the creature carrying it. A breathing creature within a closed portable hole can survive for up to 10 minutes, after which time it begins to suffocate.',
+        'Placing a portable hole inside an extradimensional space created by a bag of holding, handy haversack, or similar item instantly destroys both items and opens a gate to the Astral Plane. The gate originates where the one item was placed inside the other. Any creature within 10 feet of the gate is sucked through it and deposited in a random location on the Astral Plane. The gate then closes. The gate is one-way only and can’t be reopened.',
+      ],
+      [
+        "Ce fin tissu noir, doux comme de la soie, se plie aux dimensions d'un mouchoir. Elle se déplie en une feuille circulaire de 6 pieds de diamètre.",
+        "Vous pouvez utiliser une action pour déplier un trou portable et le placer sur ou contre une surface solide. Le trou portable crée alors un espace extradimensionnel de 10 pieds de profondeur. L'espace cylindrique à l'intérieur du trou se situe sur un plan différent et ne peut donc pas servir à créer des passages ouverts. Toute créature se trouvant à l'intérieur d'un trou portable ouvert peut en sortir en grimpant.",
+        "Vous pouvez utiliser une action pour fermer un trou portable en saisissant les bords du tissu et en le repliant. Le tissu se ferme alors, et les créatures ou objets qui s'y trouvent restent dans l'espace extradimensionnel. Quel que soit son contenu, le trou est quasiment immatériel.",
+        "Si le trou est replié, une créature se trouvant dans l'espace extradimensionnel qu'il contient peut utiliser une action pour effectuer un test de Force (DC 10). En cas de réussite, la créature parvient à s'échapper et réapparaît à moins de 5 pieds du trou portable ou de la créature qui le porte. Une créature qui respire à l'intérieur d'un trou portable fermé peut survivre jusqu'à 10 minutes, après quoi elle commence à suffoquer.",
+        "Placer un puits portable dans un autre espace extradimensionnel comme un sac sans fond, un havresac magique d'Hévard ou tout autre objet similaire détruit instantanément les deux objets et ouvre un portail sur le plan Astral. Le portail ouvre vers l'endroit où était placé l'objet à l'intérieur de l'autre. Toute créature située à 3 mètres ou moins de la porte y est aspirée et laissée à une position aléatoire du plan Astral. Le portail se referme alors immédiatement. C'est un portail à sens unique qui ne peut être ré-ouvert.",
+      ],
+      false,
+    ),
+    name: EquipmentName.PORTABLE_HOLE,
+  },
+  ...[
+    {
+      name: EquipmentName.QUAALS_FEATHER_TOKEN_ANCHOR,
+      descriptionEn: [
+        "You can use an action to touch the token to a boat or ship. For the next 24 hours, the vessel can't be moved by any means. Touching the token to the vessel again ends the effect. When the effect ends, the token disappears.",
+      ],
+      descriptionFr: [
+        "Vous pouvez utiliser une action pour toucher un bateau ou un navire avec la plume. Pendant les 24 heures suivantes, le navire sera immobilisé. Toucher à nouveau le navire avec la plume met fin à l'effet. Une fois l'effet terminé, la plume disparaît.",
+      ],
+    },
+    {
+      name: EquipmentName.QUAALS_FEATHER_TOKEN_BIRD,
+      descriptionEn: [
+        "You can use an action to toss the token 5 feet into the air. The token disappears and an enormous, multicolored bird takes its place. The bird has the statistics of a roc, but it obeys your simple commands and can't attack. It can carry up to 500 pounds while flying at its maximum speed (16 miles an hour for a maximum of 144 miles per day, with a one-hour rest for every 3 hours of flying), or 1,000 pounds at half that speed. The bird disappears after flying its maximum distance for a day or if it drops to 0 hit points. You can dismiss the bird as an action.",
+      ],
+      descriptionFr: [
+        "Vous pouvez utiliser une action pour lancer la plume à 5 pieds de hauteur. la plume disparaît et un oiseau multicolore gigantesque prend sa place. Cet oiseau possède les caractéristiques d'un roc, mais il obéit à vos ordres simples et ne peut pas attaquer. Il peut transporter jusqu'à 500 livres en volant à sa vitesse maximale (16 miles par heure pour un maximum de 144 miles par jour, avec une heure de repos toutes les 3 heures de vol), ou 1 000 livres à la moitié de cette vitesse. L'oiseau disparaît après avoir parcouru la distance maximale qu'il a atteinte en une journée ou si ses points de vie tombent à 0. Vous pouvez le renvoyer par une action.",
+      ],
+    },
+    {
+      name: EquipmentName.QUAALS_FEATHER_TOKEN_FAN,
+      descriptionEn: [
+        'If you are on a boat or ship, you can use an action to toss the token up to 10 feet in the air. The token disappears, and a giant flapping fan takes its place. The fan floats and creates a wind strong enough to fill the sails of one ship, increasing its speed by 5 miles per hour for 8 hours. You can dismiss the fan as an action.',
+      ],
+      descriptionFr: [
+        "Si vous êtes sur un bateau, vous pouvez utiliser une action pour lancer la plume jusqu'à 5 pieds de hauteur. la plume disparaît et un immense éventail flotte à sa place. Cet éventail crée un vent suffisamment puissant pour gonfler les voiles d'un navire, augmentant sa vitesse de 5 miles par heures pendant 8 heures. Vous pouvez ensuite faire disparaître le ventilateur.",
+      ],
+    },
+    {
+      name: EquipmentName.QUAALS_FEATHER_TOKEN_SWAN_BOAT,
+      descriptionEn: [
+        'You can use an action to touch the token to a body of water at least 60 feet in diameter. The token disappears, and a 50-foot-long, 20-foot- wide boat shaped like a swan takes its place. The boat is self-propelled and moves across water at a speed of 6 miles per hour. You can use an action while on the boat to command it to move or to turn up to 90 degrees. The boat can carry up to thirty-two Medium or smaller creatures. A Large creature counts as four Medium creatures, while a Huge creature counts as nine. The boat remains for 24 hours and then disappears. You can dismiss the boat as an action.',
+      ],
+      descriptionFr: [
+        "Vous pouvez utiliser une action pour toucher la plume avec une étendue d'eau d'au moins 60 pieds de diamètre. la plume disparaît et est remplacé par un bateau de 15 mètres de long sur 6 mètres de large, en forme de cygne. Le bateau est autopropulsé et se déplace sur l'eau à une vitesse de 6 miles par heure. Vous pouvez utiliser une action à bord pour lui ordonner de se déplacer ou de tourner jusqu'à 90 degrés. Le bateau peut transporter jusqu'à trente-deux créatures de taille Moyenne ou inférieure. Une créature de grande taille compte pour quatre créatures de taille Moyenne, tandis qu'une créature de Très Grande taille compte pour neuf. Le bateau reste en place pendant 24 heures, puis disparaît. Vous pouvez le faire disparaître par une action.",
+      ],
+    },
+    {
+      name: EquipmentName.QUAALS_FEATHER_TOKEN_TREE,
+      descriptionEn: [
+        'You must be outdoors to use this token. You can use an action to touch it to an unoccupied space on the ground. The token disappears, and in its place a nonmagical oak tree springs into existence. The tree is 60 feet tall and has a 5-foot-diameter trunk, and its branches at the top spread out in a 20-foot radius.',
+      ],
+      descriptionFr: [
+        "Vous devez être à l'extérieur pour utiliser ce jeton. Vous pouvez utiliser une action pour le poser sur un espace libre au sol. la plume disparaît et, à sa place, un chêne non magique apparaît. L'arbre mesure 60 pieds de haut, son tronc a un diamètre de 5 pieds et ses branches s'étendent sur un rayon de 20 pieds.",
+      ],
+    },
+    {
+      name: EquipmentName.QUAALS_FEATHER_TOKEN_WHIP,
+      descriptionEn: [
+        'You can use an action to throw the token to a point within 10 feet of you. The token disappears, and a floating whip takes its place. You can then use a bonus action to make a melee spell attack against a creature within 10 feet of the whip, with an attack bonus of +9. On a hit, the target takes 1d6 + 5 force damage.',
+        'As a bonus action on your turn, you can direct the whip to fly up to 20 feet and repeat the attack against a creature within 10 feet of it. The whip disappears after 1 hour, when you use an action to dismiss it, or when you are incapacitated or die.',
+      ],
+      descriptionFr: [
+        "Vous pouvez utiliser une action pour lancer la plume à un point situé à moins de 10 pieds de vous. la plume disparaît et un fouet flottant apparaît à sa place. Vous pouvez ensuite utiliser une action bonus pour effectuer une attaque de sort au corps à corps contre une créature située à moins de 10 pieds du fouet, avec un bonus d'attaque de +9. En cas de succès, la cible subit 1d6 + 5 dégâts de force.",
+        "Lors de votre tour, vous pouvez, par une action bonus, diriger le fouet vers une distance maximale de 20 pieds et répéter l'attaque contre une créature située à moins de 10 pieds. Le fouet disparaît au bout d'une heure, lorsque vous utilisez une action pour le faire disparaître, ou lorsque vous êtes mis hors de combat ou mourez.",
+      ],
+    },
+  ].map((featherToken) => ({
+    ...base(
+      [
+        'This tiny object looks like a feather. Different types of feather tokens exist, each with a different single-use effect. The DM chooses the kind of token or determines it randomly.',
+        ...featherToken.descriptionEn,
+      ],
+      [
+        'Ce petit objet ressemble à une plume. Il existe différents types de jetons de plume, chacun ayant un effet unique. Le MJ choisit le type de jeton ou le détermine aléatoirement.',
+        ...featherToken.descriptionFr,
+      ],
+      false,
+    ),
+    name: featherToken.name,
+  })),
+  {
+    ...base(
+      [
+        'This robe is adorned with eyelike patterns. While you wear the robe, you gain the following benefits:',
+        createUnorderedListDescription([
+          'The robe lets you see in all directions, and you have advantage on Wisdom (Perception) checks that rely on sight.',
+          'You have darkvision out to a range of 120 feet.',
+          'You can see invisible creatures and objects, as well as see into the Ethereal Plane, out to a range of 120 feet.',
+        ]),
+        "The eyes on the robe can't be closed or averted. Although you can close or avert your own eyes, you are never considered to be doing so while wearing this robe.",
+        'A light spell cast on the robe or a daylight spell cast within 5 feet of the robe causes you to be blinded for 1 minute. At the end of each of your turns, you can make a Constitution saving throw (DC 11 for light or DC 15 for daylight), ending the blindness on a success.',
+      ],
+      [
+        "Cette robe est ornée de motifs en forme d'œil. En la portant, vous bénéficiez des avantages suivants:",
+        createUnorderedListDescription([
+          'La robe vous permet de voir dans toutes les directions, et vous avez un avantage aux jets de Sagesse (Perception) qui reposent sur la vue.',
+          'You have darkvision out to a range of 120 feet.',
+          'You can see invisible creatures and objects, as well as see into the Ethereal Plane, out to a range of 120 feet.',
+        ]),
+        "Les yeux dessinés sur la robe ne peuvent être ni fermés ni détournés. Bien que vous puissiez fermer ou détourner les yeux, cela n'est jamais considéré comme une action commise lorsque vous portez cette robe.",
+        'Un sort de Lumière lancé sur la robe ou un sort de Lumière du jour lancé à moins de 5 pieds de la robe vous rend aveugle pendant 1 minute. À la fin de chacun de vos tours, vous pouvez effectuer un jet de sauvegarde de Constitution (DC 11 pour Lumière ou DC 15 pour la Lumière du jour); en cas de réussite, la cécité prend fin.',
+      ],
+      true,
+    ),
+    name: EquipmentName.ROBE_OF_EYES,
+    darkvision: 120,
+  },
+  {
+    ...base(
+      [
+        'This rope is 30 feet long and weighs 3 pounds. If you hold one end of the rope and use an action to speak its command word, the other end darts forward to entangle a creature you can see within 20 feet of you. The target must succeed on a DC 15 Dexterity saving throw or become restrained.',
+        'You can release the creature by using a bonus action to speak a second command word. A target restrained by the rope can use an action to make a DC 15 Strength or Dexterity check (target’s choice). On a success, the creature is no longer restrained by the rope.',
+        'The rope has AC 20 and 20 hit points. It regains 1 hit point every 5 minutes as long as it has at least 1 hit point. If the rope drops to 0 hit points, it is destroyed.',
+      ],
+      [
+        "Cette corde mesure 30 pieds de long et pèse 3 livres. Si vous tenez une extrémité de la corde et utilisez une action pour prononcer son mot de commande, l'autre extrémité se projette vers l'avant et enchevêtre une créature visible à moins de 20 pieds. La cible doit réussir un jet de sauvegarde de Dextérité DD 15 pour éviter d'être immobilisée.",
+        "Vous pouvez libérer la créature en utilisant une action bonus pour prononcer un second mot de commande. Une cible retenue par la corde peut utiliser une action pour effectuer un jet de Force ou de Dextérité (au choix de la cible) DD 15. En cas de réussite, la créature n'est plus retenue par la corde.",
+        "La corde possède une CA de 20 et 20 points de vie. Elle récupère 1 point de vie toutes les 5 minutes tant qu'il lui en reste au moins 1. Si ses points de vie tombent à 0, elle est détruite.",
+      ],
+      false,
+    ),
+    name: EquipmentName.ROPE_OF_ENTANGLEMENT,
+    weight: 3,
+  },
+  {
+    ...base(
+      [
+        "If the stone is touching the ground, you can use an action to speak its command word and summon an earth elemental, as if you had cast the Conjure Elemental spell. The stone can't be used this way again until the next dawn. The stone weighs 5 pounds.",
+      ],
+      [
+        "Si la pierre touche le sol, vous pouvez utiliser une action pour prononcer son mot de commande et invoquer un élémentaire de terre, comme si vous aviez lancé le sort Invoquer un élémentaire. La pierre ne peut être utilisée de cette manière qu'à l'aube suivante. La pierre pèse 5 livres.",
+      ],
+      false,
+    ),
+    name: EquipmentName.STONE_OF_CONTROLLING_EARTH_ELEMENTALS,
+    weight: 5,
+    uses: { amount: 1, recharge: SlotRecharge.DAY, rechargeAmount: 'all' },
+    spells: [{ name: SpellName.CONJURE_ELEMENTAL, cost: 1 }],
+  },
+  {
+    ...base(
+      [
+        "While wearing this cloak, you can use an action to speak its command word. This turns the cloak into a pair of bat wings or bird wings on your back for 1 hour or until you repeat the command word as an action. The wings give you a flying speed of 60 feet. When they disappear, you can't use them again for 1d12 hours.",
+      ],
+      [
+        "Lorsque vous portez cette cape, vous pouvez utiliser une action pour prononcer son mot de commande. La cape se transforme alors en une paire d'ailes de chauve-souris ou d'oiseau dans votre dos pendant 1 heure ou jusqu'à ce que vous répétiez le mot de commande par une action. Les ailes vous permettent d'atteindre une vitesse de vol de 60 pieds. Une fois disparues, vous ne pouvez plus les utiliser pendant 1d12 heures.",
+      ],
+      true,
+    ),
+    name: EquipmentName.WINGS_OF_FLYING,
   },
 ];

@@ -24,6 +24,7 @@ const base = (
     needsAttunement: false,
   },
   damageResistance: [],
+  damageImmunity: [],
   source: Source.DUNGEON_MASTER_GUIDE,
   edition: 2014 as const,
   descriptionEn: {
@@ -169,7 +170,7 @@ export const POTIONS: Equipment[] = [
         "This potion's orange liquid flickers, and smoke fills the top of the container and wafts out whenever it is opened.",
       ],
       [
-        "Après avoir bu cette potion, vous pouvez utiliser une action bonus pour cracher du feu sur une cible située à moins de 30pieds. La cible doit réussir un jet de sauvegarde de Dextérité DD 13, subissant 4d6 dégâts de feu en cas d'échec, ou la moitié en cas de réussite. L'effet prend fin après trois expirations de feu ou au bout d'une heure.",
+        "Après avoir bu cette potion, vous pouvez utiliser une action bonus pour cracher du feu sur une cible située à moins de 30pieds. La cible doit réussir un jet de sauvegarde de Dextérité DC 13, subissant 4d6 dégâts de feu en cas d'échec, ou la moitié en cas de réussite. L'effet prend fin après trois expirations de feu ou au bout d'une heure.",
         "Le liquide orange de cette potion scintille et de la fumée s'échappe du récipient dès qu'on l'ouvre.",
       ],
     ),
@@ -347,7 +348,7 @@ export const POTIONS: Equipment[] = [
       ],
       [
         "Cette mixture ressemble à une potion de guérison ou à une autre potion bienfaisante, tant par son apparence que par son odeur et son goût. Pourtant, il s'agit en réalité d'un poison dissimulé par un sortilège d'illusion. Un sort d'identification révélera sa véritable nature.",
-        "Si vous buvez cette potion, vous subissez 3d6 dégâts de poison et devez réussir un jet de sauvegarde de Constitution DD 13 pour éviter d'être empoisonné. Au début de chacun de vos tours tant que vous êtes empoisonné de cette manière, vous subissez 3d6 dégâts de poison. À la fin de chacun de vos tours, vous pouvez retenter le jet de sauvegarde. En cas de réussite, les dégâts de poison subis lors de vos tours suivants diminuent de 1d6. L'effet du poison cesse lorsque les dégâts atteignent 0.",
+        "Si vous buvez cette potion, vous subissez 3d6 dégâts de poison et devez réussir un jet de sauvegarde de Constitution DC 13 pour éviter d'être empoisonné. Au début de chacun de vos tours tant que vous êtes empoisonné de cette manière, vous subissez 3d6 dégâts de poison. À la fin de chacun de vos tours, vous pouvez retenter le jet de sauvegarde. En cas de réussite, les dégâts de poison subis lors de vos tours suivants diminuent de 1d6. L'effet du poison cesse lorsque les dégâts atteignent 0.",
       ],
     ),
     name: EquipmentName.POTION_OF_POISON,

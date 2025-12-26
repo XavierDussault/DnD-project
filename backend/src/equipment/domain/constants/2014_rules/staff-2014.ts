@@ -34,6 +34,7 @@ const base = (
     ...attunement,
   },
   damageResistance: [],
+  damageImmunity: [],
   source: Source.DUNGEON_MASTER_GUIDE,
   edition: 2014 as const,
   descriptionEn: {
@@ -62,7 +63,7 @@ export const STAFFS: Equipment[] = [
         'The staff regains 1d8 + 2 expended charges daily at dawn. If you expend the last charge, roll a d20. On a 1, the staff becomes a nonmagical quarterstaff.',
       ],
       [
-        'En tenant ce bâton, vous pouvez utiliser une action pour dépenser 1 de ses 10 charges afin de lancer les sorts Charme-personne, Ordre ou Compréhension des langues en utilisant votre DD de sauvegarde de sort. Le bâton peut également être utilisé comme un bâton magique.',
+        'En tenant ce bâton, vous pouvez utiliser une action pour dépenser 1 de ses 10 charges afin de lancer les sorts Charme-personne, Ordre ou Compréhension des langues en utilisant votre DC de sauvegarde de sort. Le bâton peut également être utilisé comme un bâton magique.',
         "Si vous tenez le bâton et ratez un jet de sauvegarde contre un sort d'enchantement qui vous cible uniquement, vous pouvez transformer votre échec en réussite. Vous ne pouvez plus utiliser cette propriété du bâton jusqu'à l'aube suivante. Si vous réussissez un jet de sauvegarde contre un sort d'enchantement qui vous cible uniquement, avec ou sans l'intervention du bâton, vous pouvez utiliser votre réaction pour dépenser 1 charge du bâton et retourner le sort contre son lanceur comme si vous l'aviez lancé vous-même.",
         "Le bâton récupère 1d8 + 2 charges dépensées chaque jour à l'aube. Si vous dépensez la dernière charge, lancez un d20. Sur un 1, le bâton devient un bâton non magique.",
       ],

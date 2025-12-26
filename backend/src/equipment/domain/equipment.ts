@@ -32,14 +32,18 @@ export default interface Equipment extends DescriptionText, RuleReference {
     targetLevel?: number;
   }[];
   skillAdvantage?: Skill[];
+  spellSavingThrowAdvantage?: boolean;
   damageResistance: DamageType[];
+  damageImmunity: DamageType[];
   conditionAdvantage?: Condition[];
+  conditionImmunity?: Condition[];
   attackBonus?: number;
   damageBonus?: number;
   spellAttackBonus?: number;
   savingThrowBonus?: number;
   abilitiesBonus?: { ability: Ability; bonus: number }[];
   armorClassBonus?: number;
+  proficiencyBonus?: number;
   languages?: Language[];
   requireAttunement: {
     needsAttunement: boolean;

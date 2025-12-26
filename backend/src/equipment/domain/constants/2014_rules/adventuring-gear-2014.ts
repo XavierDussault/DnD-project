@@ -1,10 +1,10 @@
+import { EquipmentName } from '~dtos/enums/equipment/equipment-name';
 import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
 import { Rarity } from '~dtos/enums/equipment/rarity';
-import { Source } from '~dtos/enums/source';
-import Equipment from '../../equipment';
-import { EquipmentName } from '~dtos/enums/equipment/equipment-name';
 import { MoneyType } from '~dtos/enums/money-type';
+import { Source } from '~dtos/enums/source';
 import { createDescriptionTable } from '~dtos/utils/descriptionsUtils';
+import Equipment from '../../equipment';
 
 const base = (
   descriptionEn: string[],
@@ -17,6 +17,7 @@ const base = (
   isMagical: false,
   requireAttunement: { needsAttunement: false },
   damageResistance: [],
+  damageImmunity: [],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014 as const,
   descriptionEn: {

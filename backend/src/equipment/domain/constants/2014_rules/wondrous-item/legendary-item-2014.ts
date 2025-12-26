@@ -29,6 +29,7 @@ const base = (
     ...attunement,
   },
   damageResistance: [],
+  damageImmunity: [],
   source: Source.DUNGEON_MASTER_GUIDE,
   edition: 2014 as const,
   descriptionEn: {
@@ -218,7 +219,7 @@ export const LEGENDARY_ITEMS: Equipment[] = [
         'While touching this crystal orb, you can cast Scrying (save DC 17) with it. In addition, you can cast Detect Thoughts (save DC 17) targeting creatures you can see within 30 feet of the spell’s sensor. You don’t need to concentrate on this Detect Thoughts spell to maintain it during its duration, but it ends if the Scrying spell ends.',
       ],
       [
-        "En touchant cet orbe de cristal, vous pouvez lancer le sort Scrutation (jet de sauvegarde DD 17). De plus, vous pouvez lancer le sort Détection de la pensée (jet de sauvegarde DD 17) en ciblant les créatures visibles à moins de 30 pieds du capteur du sort. Vous n'avez pas besoin de vous concentrer sur ce sort Détection de la pensée pour le maintenir actif, mais il prend fin si le sort Scrutation prend fin.",
+        "En touchant cet orbe de cristal, vous pouvez lancer le sort Scrutation (jet de sauvegarde DC 17). De plus, vous pouvez lancer le sort Détection de la pensée (jet de sauvegarde DC 17) en ciblant les créatures visibles à moins de 30 pieds du capteur du sort. Vous n'avez pas besoin de vous concentrer sur ce sort Détection de la pensée pour le maintenir actif, mais il prend fin si le sort Scrutation prend fin.",
       ],
     ),
     name: EquipmentName.CRYSTAL_BALL_OF_MIND_READING,

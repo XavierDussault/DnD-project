@@ -1,25 +1,25 @@
-import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
-import { Rarity } from '~dtos/enums/equipment/rarity';
-import { Source } from '~dtos/enums/source';
-import Equipment from '../../../equipment';
-import { EquipmentName } from '~dtos/enums/equipment/equipment-name';
-import { SlotRecharge } from '~dtos/enums/slot-recharge';
-import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
 import { Character } from 'src/character/domain/character';
-import { DamageType } from '~dtos/enums/damage-type';
-import {
-  createDescriptionTable,
-  createUnorderedListDescription,
-} from '~dtos/utils/descriptionsUtils';
-import { STEALTH } from '~dtos/constants/skills';
-import { Ability } from '~dtos/enums/ability';
 import {
   meetsClassAtunementCondition,
   meetsSpellCastingAtunementCondition,
   rechargeChargesBasedOnDiceRoll,
 } from 'src/equipment/domain/equipment-utils';
-import { Condition } from '~dtos/enums/conditions';
+import { STEALTH } from '~dtos/constants/skills';
+import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
+import { Ability } from '~dtos/enums/ability';
 import { ClassName } from '~dtos/enums/class-name';
+import { Condition } from '~dtos/enums/conditions';
+import { DamageType } from '~dtos/enums/damage-type';
+import { EquipmentName } from '~dtos/enums/equipment/equipment-name';
+import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
+import { Rarity } from '~dtos/enums/equipment/rarity';
+import { SlotRecharge } from '~dtos/enums/slot-recharge';
+import { Source } from '~dtos/enums/source';
+import {
+  createDescriptionTable,
+  createUnorderedListDescription,
+} from '~dtos/utils/descriptionsUtils';
+import Equipment from '../../../equipment';
 
 const base = (
   descriptionEn: string[],
@@ -41,6 +41,7 @@ const base = (
     ...attunement,
   },
   damageResistance: [],
+  damageImmunity: [],
   source: Source.DUNGEON_MASTER_GUIDE,
   edition: 2014 as const,
   descriptionEn: {
@@ -408,7 +409,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
         createUnorderedListDescription([
           "« Courant » produit 1 gallon d'eau.",
           "« Fontaine » produit 5 gallons d'eau.",
-          "« Geyser » produit 30 gallons d'eau jaillissant en un geyser de 30 pieds de long et 1 pied de large. Comme action bonus, en tenant la carafe, vous pouvez diriger le geyser vers une créature visible à 9 mètres ou moins. La cible doit réussir un jet de sauvegarde de Force DD 13 ou subir 1d4 dégâts contondants et tomber à terre. Vous pouvez également cibler un objet non porté et ne pesant pas plus de 90 kg. L'objet est alors renversé ou repoussé jusqu'à 4,5 mètres de vous.",
+          "« Geyser » produit 30 gallons d'eau jaillissant en un geyser de 30 pieds de long et 1 pied de large. Comme action bonus, en tenant la carafe, vous pouvez diriger le geyser vers une créature visible à 9 mètres ou moins. La cible doit réussir un jet de sauvegarde de Force DC 13 ou subir 1d4 dégâts contondants et tomber à terre. Vous pouvez également cibler un objet non porté et ne pesant pas plus de 90 kg. L'objet est alors renversé ou repoussé jusqu'à 4,5 mètres de vous.",
         ]),
       ],
     ),
@@ -614,7 +615,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
         'These crystal lenses fit over the eyes. They have 3 charges. While wearing them, you can expend 1 charge as an action to cast the Charm Person spell (save DC 13) on a humanoid within 30 feet of you, provided that you and the target can see each other. The lenses regain all expended charges daily at dawn.',
       ],
       [
-        "Ces lentilles de cristal se placent sur les yeux. Elles possèdent 3 charges. Lorsque vous les portez, vous pouvez dépenser 1 charge comme action pour lancer le sort Charme-personne (jet de sauvegarde DD 13) sur un humanoïde situé à moins de 9 mètres, à condition que vous et la cible puissiez vous voir. Les lentilles récupèrent toutes leurs charges dépensées chaque jour à l'aube.",
+        "Ces lentilles de cristal se placent sur les yeux. Elles possèdent 3 charges. Lorsque vous les portez, vous pouvez dépenser 1 charge comme action pour lancer le sort Charme-personne (jet de sauvegarde DC 13) sur un humanoïde situé à moins de 9 mètres, à condition que vous et la cible puissiez vous voir. Les lentilles récupèrent toutes leurs charges dépensées chaque jour à l'aube.",
       ],
       true,
     ),
@@ -881,7 +882,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
         "While focusing on a creature with Detect Thoughts, you can use an action to cast the Suggestion spell (save DC 13) from the helm on that creature. Once used, the Suggestion property can't be used again until the next dawn.",
       ],
       [
-        'Lorsque vous portez ce heaume, vous pouvez utiliser une action pour lancer le sort Détection de la pensée (jet de sauvegarde DD 13). Tant que vous maintenez votre concentration sur le sort, vous pouvez utiliser une action bonus pour envoyer un message télépathique à une créature sur laquelle vous vous concentrez. Celle-ci peut répondre (en utilisant une action bonus pour ce faire) tant que votre concentration sur elle se poursuit.',
+        'Lorsque vous portez ce heaume, vous pouvez utiliser une action pour lancer le sort Détection de la pensée (jet de sauvegarde DC 13). Tant que vous maintenez votre concentration sur le sort, vous pouvez utiliser une action bonus pour envoyer un message télépathique à une créature sur laquelle vous vous concentrez. Celle-ci peut répondre (en utilisant une action bonus pour ce faire) tant que votre concentration sur elle se poursuit.',
         "En vous concentrant sur une créature dotée du don Détection de la pensée, vous pouvez utiliser une action pour lancer le sort Suggestion (jet de sauvegarde DC 13) depuis le heaume de cette créature. Une fois utilisé, le sort Suggestion ne peut être réutilisé qu'à l'aube suivante.",
       ],
       true,
@@ -1355,7 +1356,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
         'While holding this fan, you can cast Gust of Wind (save DC 13) from it. Each subsequent time the fan is used before the next dawn, it has a cumulative 20 percent chance of not working; if the fan fails to work, it tears into useless, nonmagical tatters.',
       ],
       [
-        "En tenant cet éventail, vous pouvez lancer le sort Bourrasque (jet de sauvegarde DD 13). Chaque fois que l'éventail est utilisé avant l'aube suivante, il y a 20 % de chances supplémentaires qu'il ne fonctionne pas; s'il ne fonctionne pas, il se déchire en lambeaux inutilisables et non magiques.",
+        "En tenant cet éventail, vous pouvez lancer le sort Bourrasque (jet de sauvegarde DC 13). Chaque fois que l'éventail est utilisé avant l'aube suivante, il y a 20 % de chances supplémentaires qu'il ne fonctionne pas; s'il ne fonctionne pas, il se déchire en lambeaux inutilisables et non magiques.",
       ],
     ),
     name: EquipmentName.WIND_FAN,

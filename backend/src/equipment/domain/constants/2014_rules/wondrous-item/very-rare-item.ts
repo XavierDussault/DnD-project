@@ -1,13 +1,13 @@
+import { Character } from 'src/character/domain/character';
+import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
+import { DamageType } from '~dtos/enums/damage-type';
+import { EquipmentName } from '~dtos/enums/equipment/equipment-name';
 import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
 import { Rarity } from '~dtos/enums/equipment/rarity';
-import { Source } from '~dtos/enums/source';
-import Equipment from '../../../equipment';
-import { EquipmentName } from '~dtos/enums/equipment/equipment-name';
 import { SlotRecharge } from '~dtos/enums/slot-recharge';
-import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
-import { Character } from 'src/character/domain/character';
-import { DamageType } from '~dtos/enums/damage-type';
+import { Source } from '~dtos/enums/source';
 import { createDescriptionTable } from '~dtos/utils/descriptionsUtils';
+import Equipment from '../../../equipment';
 const base = (
   descriptionEn: string[],
   descriptionFr: string[],
@@ -28,6 +28,7 @@ const base = (
     ...attunement,
   },
   damageResistance: [],
+  damageImmunity: [],
   source: Source.DUNGEON_MASTER_GUIDE,
   edition: 2014 as const,
   descriptionEn: {
@@ -197,7 +198,7 @@ export const VERY_RARE_ITEMS: Equipment[] = [
         '<strong>Résistance au poison.</strong> Vous êtes résistant aux dégâts de poison.',
         "<strong>Escalade d'araignée.</strong> Votre vitesse d'escalade est égale à votre vitesse et vous pouvez vous déplacer vers le haut, vers le bas et sur les surfaces verticales ainsi que le long des plafonds, tout en gardant les mains libres.",
         "<strong>Marche de l'araignée.</strong> Vous ne pouvez pas vous faire prendre dans les toiles d'araignée et vous pouvez vous déplacer à travers elles comme s'il s'agissait d'un terrain difficile.",
-        "<strong>Toile d'araignée.</strong> Vous pouvez lancer le sort Toile (jet de sauvegarde DD 13). La toile créée par le sort occupe une zone deux fois plus grande que la normale. Une fois utilisée, cette propriété ne peut être réutilisée qu'à l'aube suivante.",
+        "<strong>Toile d'araignée.</strong> Vous pouvez lancer le sort Toile (jet de sauvegarde DC 13). La toile créée par le sort occupe une zone deux fois plus grande que la normale. Une fois utilisée, cette propriété ne peut être réutilisée qu'à l'aube suivante.",
       ],
       true,
     ),

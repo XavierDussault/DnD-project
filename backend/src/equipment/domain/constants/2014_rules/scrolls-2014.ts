@@ -15,9 +15,9 @@ const spellScrollDescriptionEn = (spellScroll: SpellScrollInfos) => [
 
 const spellScrollDescriptionFr = (spellScroll: SpellScrollInfos) => [
   "Un parchemin de sort contient les mots d'un sort unique, écrits en un code mystique. Si le sort figure sur la liste de sorts de votre classe, vous pouvez le lire et le lancer sans fournir de composants matériels. Sinon, le parchemin est inintelligible. Lancer le sort en le lisant nécessite son temps d'incantation normal. Une fois le sort lancé, les mots du parchemin s'effacent et il tombe en poussière. Si l'incantation est interrompue, le parchemin n'est pas perdu.",
-  "Si le sort figure dans la liste de sorts de votre classe, mais qu'il est d'un niveau supérieur à celui que vous pouvez lancer normalement, vous devez effectuer un test de caractéristique avec votre capacité d'incantation pour déterminer si vous l'avez lancé avec succès. Le DD est de 11. En cas d'échec, le sort disparaît du parchemin sans aucun autre effet.",
+  "Si le sort figure dans la liste de sorts de votre classe, mais qu'il est d'un niveau supérieur à celui que vous pouvez lancer normalement, vous devez effectuer un test de caractéristique avec votre capacité d'incantation pour déterminer si vous l'avez lancé avec succès. Le DC est de 11. En cas d'échec, le sort disparaît du parchemin sans aucun autre effet.",
   `Ce parchemin contient un sort de niveau 1. Son DC de sauvegarde est de ${spellScroll.saveDc} et son bonus d'attaque est de +${spellScroll.attackBonus}.`,
-  "Un sort de magicien sur un parchemin peut être copié de la même manière que les sorts des grimoires. Lorsqu'un sort est copié depuis un parchemin, le copieur doit réussir un test d'Intelligence (Arcanes) avec un DD égal à 11. En cas de réussite, le sort est copié. Que le test soit réussi ou non, le parchemin est détruit.",
+  "Un sort de magicien sur un parchemin peut être copié de la même manière que les sorts des grimoires. Lorsqu'un sort est copié depuis un parchemin, le copieur doit réussir un test d'Intelligence (Arcanes) avec un DC égal à 11. En cas de réussite, le sort est copié. Que le test soit réussi ou non, le parchemin est détruit.",
 ];
 
 type SpellScrollInfos = {
@@ -56,6 +56,7 @@ function base(
     rarity: spellScroll ? spellScroll.rarity : rarity,
     uses: { amount: 1, recharge: SlotRecharge.NONE, rechargeAmount: 0 },
     damageResistance: [],
+    damageImmunity: [],
     source: Source.DUNGEON_MASTER_GUIDE,
     edition: 2014 as const,
     descriptionEn: {
