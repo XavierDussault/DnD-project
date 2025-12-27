@@ -188,7 +188,7 @@ export const LEGENDARY_ITEMS: Equipment[] = [
                 ],
                 [
                   8,
-                  "Des appareils en forme d'yeux diffusent de la lumière vive sur un rayon de 30 pieds et faible sur un rayon de 9 mètres au-delà.",
+                  "Des appareils en forme d'yeux diffusent de la lumière vive sur un rayon de 30 pieds et faible sur un rayon de 30 pieds au-delà.",
                   'La lumière s’éteint.',
                 ],
                 [
@@ -432,7 +432,7 @@ export const LEGENDARY_ITEMS: Equipment[] = [
         ),
       ],
       [
-        "Cette fiole en fer est munie d'un bouchon en laiton. Vous pouvez utiliser une action pour prononcer le mot de commande de la fiole, ciblant une créature visible à 18 mètres ou moins. Si la cible provient d'un plan d'existence autre que le vôtre, elle doit réussir un jet de sauvegarde de Sagesse DD 17 sous peine d'être emprisonnée dans la fiole. Si la cible a déjà été emprisonnée par la fiole, elle bénéficie d'un avantage à ce jet de sauvegarde. Une fois emprisonnée, la créature reste dans la fiole jusqu'à ce qu'elle soit libérée. La fiole ne peut contenir qu'une seule créature à la fois. Une créature emprisonnée dans la fiole n'a pas besoin de respirer, de manger ni de boire et ne vieillit pas.",
+        "Cette fiole en fer est munie d'un bouchon en laiton. Vous pouvez utiliser une action pour prononcer le mot de commande de la fiole, ciblant une créature visible à 60 pieds ou moins. Si la cible provient d'un plan d'existence autre que le vôtre, elle doit réussir un jet de sauvegarde de Sagesse DC 17 sous peine d'être emprisonnée dans la fiole. Si la cible a déjà été emprisonnée par la fiole, elle bénéficie d'un avantage à ce jet de sauvegarde. Une fois emprisonnée, la créature reste dans la fiole jusqu'à ce qu'elle soit libérée. La fiole ne peut contenir qu'une seule créature à la fois. Une créature emprisonnée dans la fiole n'a pas besoin de respirer, de manger ni de boire et ne vieillit pas.",
         "Vous pouvez utiliser une action pour retirer le bouchon de la fiole et libérer la créature qu'elle renferme. La créature est amicale envers vous et vos compagnons pendant une heure et obéit à vos ordres durant cette durée. Si vous ne lui donnez aucun ordre ou si vous lui en donnez un susceptible de lui être fatal, elle se défend mais n'entreprend aucune autre action. À la fin de cette période, la créature agit conformément à sa nature et à son alignement habituels.",
         "Un sort d'Identification révèle la présence d'une créature dans la fiole, mais seul l'ouverture de celle-ci permet de déterminer son type. Une fiole nouvellement découverte peut déjà contenir une créature choisie par le MJ ou déterminée aléatoirement.",
         createDescriptionTable(
@@ -473,7 +473,7 @@ export const LEGENDARY_ITEMS: Equipment[] = [
         'Vous bénéficiez de ces avantages en portant la robe.',
         '<strong>Armure.</strong> Si vous ne portez pas d’armure, votre classe d’armure de base est de 15 plus votre modificateur de Dextérité.',
         '<strong>Résistance à la magie.</strong> Vous avez un avantage aux jets de sauvegarde contre les sorts et autres effets magiques.',
-        "<strong>Mage de guerre.</strong> Votre DD de sauvegarde contre les sorts et votre bonus d'attaque magique augmentent chacun de 2.",
+        "<strong>Mage de guerre.</strong> Votre DC de sauvegarde contre les sorts et votre bonus d'attaque magique augmentent chacun de 2.",
       ],
       true,
       {
@@ -555,7 +555,7 @@ export const LEGENDARY_ITEMS: Equipment[] = [
       [
         "Cette sphère noire de 2 pieds de diamètre est un trou dans le multivers, flottant dans l'espace et stabilisée par un champ magique qui l'entoure.",
         "La sphère anéantit toute matière qu'elle traverse et toute matière qui la traverse. Les artefacts font exception. À moins d'être vulnérable aux dégâts d'une sphère d'annihilation, un artefact la traverse indemne. Tout ce qui entre en contact avec la sphère sans être totalement englouti et anéanti subit 4d10 dégâts de force.",
-        "La sphère reste immobile tant qu'elle n'est pas contrôlée. Si vous vous trouvez à moins de 18 mètres d'une sphère non contrôlée, vous pouvez utiliser une action pour effectuer un test d'Intelligence (Arcanes) DD 25. En cas de réussite, la sphère lévite dans la direction de votre choix, sur une distance égale à 5 pieds multiplié par votre modificateur d'Intelligence (minimum 5 pieds). En cas d'échec, la sphère se déplace de 10 pieds vers vous. Toute créature dont l'espace est envahi par la sphère doit réussir un jet de sauvegarde de Dextérité DD 13 sous peine d'être touchée et de subir 4d10 dégâts de force.",
+        "La sphère reste immobile tant qu'elle n'est pas contrôlée. Si vous vous trouvez à moins de 60 pieds d'une sphère non contrôlée, vous pouvez utiliser une action pour effectuer un test d'Intelligence (Arcanes) DC 25. En cas de réussite, la sphère lévite dans la direction de votre choix, sur une distance égale à 5 pieds multiplié par votre modificateur d'Intelligence (minimum 5 pieds). En cas d'échec, la sphère se déplace de 10 pieds vers vous. Toute créature dont l'espace est envahi par la sphère doit réussir un jet de sauvegarde de Dextérité DC 13 sous peine d'être touchée et de subir 4d10 dégâts de force.",
         "Si vous tentez de contrôler une sphère déjà sous le contrôle d'une autre créature, vous effectuez un test d'Intelligence (Arcanes) opposé à celui de l'autre créature. Le vainqueur du test prend le contrôle de la sphère et peut la faire léviter normalement.",
         "Si la sphère entre en contact avec un portail planaire, tel que celui créé par le sort Portail, ou un espace extradimensionnel, tel que celui à l'intérieur d'un trou portable, le MJ détermine au hasard ce qui se passe, en utilisant le tableau suivant.",
         createDescriptionTable(
@@ -587,7 +587,7 @@ export const LEGENDARY_ITEMS: Equipment[] = [
       [
         "Ce talisman est un puissant symbole de bonté. Une créature d'alignement neutre subit 6d6 dégâts radiants au contact du talisman. Une créature maléfique subit 8d6 dégâts radiants au contact du talisman. Les deux types de créatures subissent à nouveau ces dégâts à chaque fois qu'elles terminent leur tour en tenant ou en portant le talisman.",
         "Si vous êtes un bon clerc ou paladin, vous pouvez utiliser le talisman comme symbole sacré et vous obtenez un bonus de +2 aux jets d'attaque de sorts tant que vous le portez ou le tenez.",
-        "Le talisman possède 7 charges. Si vous le portez ou le tenez, vous pouvez utiliser une action pour dépenser 1 charge et choisir une créature que vous pouvez voir au sol à moins de 120 pieds de vous. Si la cible est d'alignement mauvais, une fissure enflammée s'ouvre sous elle. La cible doit réussir un jet de sauvegarde de Dextérité DD 20 pour éviter de tomber dans la fissure et d'être détruite sans laisser de traces. La fissure se referme ensuite, effaçant toute trace de son existence. Lorsque vous dépensez la dernière charge, le talisman se disperse en particules de lumière dorée et disparaît.",
+        "Le talisman possède 7 charges. Si vous le portez ou le tenez, vous pouvez utiliser une action pour dépenser 1 charge et choisir une créature que vous pouvez voir au sol à moins de 120 pieds de vous. Si la cible est d'alignement mauvais, une fissure enflammée s'ouvre sous elle. La cible doit réussir un jet de sauvegarde de Dextérité DC 20 pour éviter de tomber dans la fissure et d'être détruite sans laisser de traces. La fissure se referme ensuite, effaçant toute trace de son existence. Lorsque vous dépensez la dernière charge, le talisman se disperse en particules de lumière dorée et disparaît.",
       ],
       true,
       {
@@ -622,7 +622,7 @@ export const LEGENDARY_ITEMS: Equipment[] = [
       [
         "Cet objet symbolise le mal impénitent. Une créature d'alignement neutre subit 6d6 dégâts nécrotique au contact du talisman. Une créature maléfique subit 8d6 dégâts nécrotique au contact du talisman. Les deux types de créatures subissent à nouveau ces dégâts à chaque fois qu'elles terminent leur tour en tenant ou en portant le talisman.",
         "Si vous êtes un mauvais clerc ou paladin, vous pouvez utiliser le talisman comme symbole sacré et vous obtenez un bonus de +2 aux jets d'attaque de sorts tant que vous le portez ou le tenez.",
-        "Le talisman possède 6 charges. Si vous le portez ou le tenez, vous pouvez utiliser une action pour dépenser 1 charge du talisman et choisir une créature que vous pouvez voir au sol à moins de 120 pieds de vous. Si la cible est d'alignement bon, une fissure enflammée s'ouvre sous elle. La cible doit réussir un jet de sauvegarde de Dextérité DD 20 pour éviter de tomber dans la fissure et d'être détruite sans laisser de traces. La fissure se referme ensuite, sans laisser de trace. Lorsque vous dépensez la dernière charge, le talisman se dissout en une boue nauséabonde et disparaît.",
+        "Le talisman possède 6 charges. Si vous le portez ou le tenez, vous pouvez utiliser une action pour dépenser 1 charge du talisman et choisir une créature que vous pouvez voir au sol à moins de 120 pieds de vous. Si la cible est d'alignement bon, une fissure enflammée s'ouvre sous elle. La cible doit réussir un jet de sauvegarde de Dextérité DC 20 pour éviter de tomber dans la fissure et d'être détruite sans laisser de traces. La fissure se referme ensuite, sans laisser de trace. Lorsque vous dépensez la dernière charge, le talisman se dissout en une boue nauséabonde et disparaît.",
       ],
       true,
       {

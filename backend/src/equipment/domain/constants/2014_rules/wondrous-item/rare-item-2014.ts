@@ -582,7 +582,7 @@ export const RARE_ITEMS: Equipment[] = [
         "Ce sac à dos possède une poche centrale et deux poches latérales, chacune étant un espace extradimensionnel. Chaque poche latérale peut contenir jusqu'à 20 livres de matériau, sans dépasser un volume de 2 pieds cubes. La grande poche centrale peut contenir jusqu'à 8 pieds cubes ou 80 livres de matériau. Le sac à dos pèse toujours 5 livres, quel que soit son contenu.",
         "Placer un objet dans le sac à dos suit les règles habituelles d'interaction avec les objets. Récupérer un objet du sac à dos nécessite une action. Lorsque vous cherchez un objet spécifique dans le sac à dos, celui-ci apparaît toujours comme par magie au-dessus.",
         "Le sac à dos présente quelques limitations. S'il est surchargé, ou si un objet pointu le perce ou le déchire, il se rompt et est détruit. Si le sac à dos est détruit, son contenu est perdu à jamais, bien qu'un artefact réapparaisse toujours quelque part. Si le sac à dos est retourné, son contenu se répand intact, et il faut le remettre à l'endroit avant de pouvoir l'utiliser à nouveau. Si une créature respirante est placée dans le sac à dos, elle peut survivre jusqu'à 10 minutes, après quoi elle commence à suffoquer.",
-        "Placer le sac à dos dans un espace extradimensionnel créé par un sac sans fond, un trou portable ou un objet similaire détruit instantanément les deux objets et ouvre un portail vers le plan astral. Ce portail prend naissance à l'endroit où un objet a été placé dans l'autre. Toute créature se trouvant à moins de 3 mètres du portail est aspirée à travers celui-ci et déposée à un endroit aléatoire du plan astral. Le portail se referme ensuite. Il est à sens unique et ne peut être rouvert.",
+        "Placer le sac à dos dans un espace extradimensionnel créé par un sac sans fond, un trou portable ou un objet similaire détruit instantanément les deux objets et ouvre un portail vers le plan astral. Ce portail prend naissance à l'endroit où un objet a été placé dans l'autre. Toute créature se trouvant à moins de 10 pieds du portail est aspirée à travers celui-ci et déposée à un endroit aléatoire du plan astral. Le portail se referme ensuite. Il est à sens unique et ne peut être rouvert.",
       ],
     ),
     name: EquipmentName.HELM_OF_TELEPORTATION,
@@ -595,7 +595,7 @@ export const RARE_ITEMS: Equipment[] = [
         "Each use of the horn's magic has a 20 percent chance of causing the horn to explode. The explosion deals 10d6 fire damage to the blower and destroys the horn.",
       ],
       [
-        "Vous pouvez utiliser une action pour prononcer le mot de commande du cor, puis souffler dedans. Un coup de tonnerre retentit alors dans un cône de 9 mètres de diamètre, audible à 180 mètres. Chaque créature dans le cône doit réussir un jet de sauvegarde de Constitution DC 15. En cas d'échec, elle subit 5d6 dégâts de tonnerre et est assourdie pendant 1 minute. En cas de réussite, elle subit la moitié des dégâts et n'est pas assourdie. Les créatures et objets en verre ou en cristal ont un désavantage à ce jet de sauvegarde et subissent 10d6 dégâts de tonnerre au lieu de 5d6.",
+        "Vous pouvez utiliser une action pour prononcer le mot de commande du cor, puis souffler dedans. Un coup de tonnerre retentit alors dans un cône de 30 pieds de diamètre, audible à 600 pieds. Chaque créature dans le cône doit réussir un jet de sauvegarde de Constitution DC 15. En cas d'échec, elle subit 5d6 dégâts de tonnerre et est assourdie pendant 1 minute. En cas de réussite, elle subit la moitié des dégâts et n'est pas assourdie. Les créatures et objets en verre ou en cristal ont un désavantage à ce jet de sauvegarde et subissent 10d6 dégâts de tonnerre au lieu de 5d6.",
         "Chaque utilisation du pouvoir magique du cor a 20 % de chances de provoquer son explosion. L'explosion inflige 10d6 dégâts de feu au sonneur et détruit le cor.",
       ],
     ),
@@ -635,7 +635,7 @@ export const RARE_ITEMS: Equipment[] = [
           : '',
       ],
       [
-        `Vous pouvez utiliser une action pour sonner de cette corne. En réponse, ${horn.summoned} esprits guerriers du Valhalla apparaissent à moins de 18 mètres de vous. Leurs statistiques sont celles d'un berserker. Ils retournent au Valhalla après 1 heure ou lorsqu'ils tombent à 0 point de vie. Une fois utilisée, la corne ne peut être réutilisée qu'après 7 jours.`,
+        `Vous pouvez utiliser une action pour sonner de cette corne. En réponse, ${horn.summoned} esprits guerriers du Valhalla apparaissent à moins de 60 pieds de vous. Leurs statistiques sont celles d'un berserker. Ils retournent au Valhalla après 1 heure ou lorsqu'ils tombent à 0 point de vie. Une fois utilisée, la corne ne peut être réutilisée qu'après 7 jours.`,
         horn.requirement
           ? `Si vous sonnez du cor sans maîtriser toutes les ${horn.requirement.fr}, les berserkers invoqués vous attaqueront. Si vous remplissez les conditions requises, ils seront amicaux envers vous et vos compagnons et obéiront à vos ordres.`
           : '',
@@ -893,7 +893,7 @@ export const RARE_ITEMS: Equipment[] = [
         'You can hurl multiple beads, or even the whole necklace, as one action. When you do so, increase the level of the fireball by 1 for each bead beyond the first.',
       ],
       [
-        "Ce collier comporte 1d6 + 3 perles. Vous pouvez utiliser une action pour détacher une perle et la lancer jusqu'à 18 mètres (60 pieds). Lorsqu'elle atteint le bout de sa trajectoire, la perle explose comme un sort de boule de feu de niveau 3 (jet de sauvegarde DC 15).",
+        "Ce collier comporte 1d6 + 3 perles. Vous pouvez utiliser une action pour détacher une perle et la lancer jusqu'à 60 pieds. Lorsqu'elle atteint le bout de sa trajectoire, la perle explose comme un sort de boule de feu de niveau 3 (jet de sauvegarde DC 15).",
         'Vous pouvez lancer plusieurs perles, voire le collier entier, en une seule action. Dans ce cas, augmentez le niveau de la boule de feu de 1 pour chaque perle supplémentaire.',
       ],
       false,
@@ -978,7 +978,7 @@ export const RARE_ITEMS: Equipment[] = [
         "Vous pouvez utiliser une action pour déplier un trou portable et le placer sur ou contre une surface solide. Le trou portable crée alors un espace extradimensionnel de 10 pieds de profondeur. L'espace cylindrique à l'intérieur du trou se situe sur un plan différent et ne peut donc pas servir à créer des passages ouverts. Toute créature se trouvant à l'intérieur d'un trou portable ouvert peut en sortir en grimpant.",
         "Vous pouvez utiliser une action pour fermer un trou portable en saisissant les bords du tissu et en le repliant. Le tissu se ferme alors, et les créatures ou objets qui s'y trouvent restent dans l'espace extradimensionnel. Quel que soit son contenu, le trou est quasiment immatériel.",
         "Si le trou est replié, une créature se trouvant dans l'espace extradimensionnel qu'il contient peut utiliser une action pour effectuer un test de Force (DC 10). En cas de réussite, la créature parvient à s'échapper et réapparaît à moins de 5 pieds du trou portable ou de la créature qui le porte. Une créature qui respire à l'intérieur d'un trou portable fermé peut survivre jusqu'à 10 minutes, après quoi elle commence à suffoquer.",
-        "Placer un puits portable dans un autre espace extradimensionnel comme un sac sans fond, un havresac magique d'Hévard ou tout autre objet similaire détruit instantanément les deux objets et ouvre un portail sur le plan Astral. Le portail ouvre vers l'endroit où était placé l'objet à l'intérieur de l'autre. Toute créature située à 3 mètres ou moins de la porte y est aspirée et laissée à une position aléatoire du plan Astral. Le portail se referme alors immédiatement. C'est un portail à sens unique qui ne peut être ré-ouvert.",
+        "Placer un puits portable dans un autre espace extradimensionnel comme un sac sans fond, un havresac magique d'Hévard ou tout autre objet similaire détruit instantanément les deux objets et ouvre un portail sur le plan Astral. Le portail ouvre vers l'endroit où était placé l'objet à l'intérieur de l'autre. Toute créature située à 10 pieds ou moins de la porte y est aspirée et laissée à une position aléatoire du plan Astral. Le portail se referme alors immédiatement. C'est un portail à sens unique qui ne peut être ré-ouvert.",
       ],
       false,
     ),
@@ -1018,7 +1018,7 @@ export const RARE_ITEMS: Equipment[] = [
         'You can use an action to touch the token to a body of water at least 60 feet in diameter. The token disappears, and a 50-foot-long, 20-foot- wide boat shaped like a swan takes its place. The boat is self-propelled and moves across water at a speed of 6 miles per hour. You can use an action while on the boat to command it to move or to turn up to 90 degrees. The boat can carry up to thirty-two Medium or smaller creatures. A Large creature counts as four Medium creatures, while a Huge creature counts as nine. The boat remains for 24 hours and then disappears. You can dismiss the boat as an action.',
       ],
       descriptionFr: [
-        "Vous pouvez utiliser une action pour toucher la plume avec une étendue d'eau d'au moins 60 pieds de diamètre. la plume disparaît et est remplacé par un bateau de 15 mètres de long sur 6 mètres de large, en forme de cygne. Le bateau est autopropulsé et se déplace sur l'eau à une vitesse de 6 miles par heure. Vous pouvez utiliser une action à bord pour lui ordonner de se déplacer ou de tourner jusqu'à 90 degrés. Le bateau peut transporter jusqu'à trente-deux créatures de taille Moyenne ou inférieure. Une créature de grande taille compte pour quatre créatures de taille Moyenne, tandis qu'une créature de Très Grande taille compte pour neuf. Le bateau reste en place pendant 24 heures, puis disparaît. Vous pouvez le faire disparaître par une action.",
+        "Vous pouvez utiliser une action pour toucher la plume avec une étendue d'eau d'au moins 60 pieds de diamètre. la plume disparaît et est remplacé par un bateau de 50 pieds de long sur 20 pieds de large, en forme de cygne. Le bateau est autopropulsé et se déplace sur l'eau à une vitesse de 6 miles par heure. Vous pouvez utiliser une action à bord pour lui ordonner de se déplacer ou de tourner jusqu'à 90 degrés. Le bateau peut transporter jusqu'à trente-deux créatures de taille Moyenne ou inférieure. Une créature de grande taille compte pour quatre créatures de taille Moyenne, tandis qu'une créature de Très Grande taille compte pour neuf. Le bateau reste en place pendant 24 heures, puis disparaît. Vous pouvez le faire disparaître par une action.",
       ],
     },
     {
@@ -1090,8 +1090,8 @@ export const RARE_ITEMS: Equipment[] = [
         'The rope has AC 20 and 20 hit points. It regains 1 hit point every 5 minutes as long as it has at least 1 hit point. If the rope drops to 0 hit points, it is destroyed.',
       ],
       [
-        "Cette corde mesure 30 pieds de long et pèse 3 livres. Si vous tenez une extrémité de la corde et utilisez une action pour prononcer son mot de commande, l'autre extrémité se projette vers l'avant et enchevêtre une créature visible à moins de 20 pieds. La cible doit réussir un jet de sauvegarde de Dextérité DD 15 pour éviter d'être immobilisée.",
-        "Vous pouvez libérer la créature en utilisant une action bonus pour prononcer un second mot de commande. Une cible retenue par la corde peut utiliser une action pour effectuer un jet de Force ou de Dextérité (au choix de la cible) DD 15. En cas de réussite, la créature n'est plus retenue par la corde.",
+        "Cette corde mesure 30 pieds de long et pèse 3 livres. Si vous tenez une extrémité de la corde et utilisez une action pour prononcer son mot de commande, l'autre extrémité se projette vers l'avant et enchevêtre une créature visible à moins de 20 pieds. La cible doit réussir un jet de sauvegarde de Dextérité DC 15 pour éviter d'être immobilisée.",
+        "Vous pouvez libérer la créature en utilisant une action bonus pour prononcer un second mot de commande. Une cible retenue par la corde peut utiliser une action pour effectuer un jet de Force ou de Dextérité (au choix de la cible) DC 15. En cas de réussite, la créature n'est plus retenue par la corde.",
         "La corde possède une CA de 20 et 20 points de vie. Elle récupère 1 point de vie toutes les 5 minutes tant qu'il lui en reste au moins 1. Si ses points de vie tombent à 0, elle est détruite.",
       ],
       false,

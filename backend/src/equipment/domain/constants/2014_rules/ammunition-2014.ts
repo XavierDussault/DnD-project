@@ -120,7 +120,7 @@ const MAGIC_AMMUNITIONS: Equipment[] = [
       paragraphs: [
         {
           content: [
-            "Une flèche mortelle est une arme magique conçue pour tuer un type de créature particulier. Certaines sont plus spécialisées que d'autres ; par exemple, il existe des flèches tueuses de dragons et des flèches tueuses de dragons bleus. Si une créature appartenant au type, à la race ou au groupe associé à une flèche mortelle subit des dégâts de cette flèche, elle doit réussir un jet de sauvegarde de Constitution DD 17. En cas d'échec, elle subit 6d10 dégâts perforants supplémentaires, et la moitié en cas de réussite.",
+            "Une flèche mortelle est une arme magique conçue pour tuer un type de créature particulier. Certaines sont plus spécialisées que d'autres ; par exemple, il existe des flèches tueuses de dragons et des flèches tueuses de dragons bleus. Si une créature appartenant au type, à la race ou au groupe associé à une flèche mortelle subit des dégâts de cette flèche, elle doit réussir un jet de sauvegarde de Constitution DC 17. En cas d'échec, elle subit 6d10 dégâts perforants supplémentaires, et la moitié en cas de réussite.",
             "Une fois qu'une flèche mortelle a infligé ses dégâts supplémentaires à une créature, elle devient une flèche non magique.",
             "Il existe d'autres types de munitions magiques de ce genre, comme les carreaux mortels destinés à une arbalète, bien que les flèches soient les plus courantes.",
           ],

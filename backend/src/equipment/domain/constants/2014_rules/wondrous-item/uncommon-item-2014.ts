@@ -118,7 +118,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       [
         "Ce sac possède un volume intérieur nettement supérieur à ses dimensions extérieures: environ 2 pieds de diamètre à l'ouverture et 4 pieds de profondeur. Le sac peut contenir jusqu'à 500 livres, sans dépasser un volume de 64 pieds cubes. Le sac pèse 15 livres, quel que soit son contenu. Récupérer un objet à l’intérieur du sac nécessite une action.",
         "Si le sac est surchargé, percé ou déchiré, il se rompt et est détruit, et son contenu se disperse dans le plan astral. Si le sac est retourné, son contenu se répand intact, mais il faut le remettre à l'endroit avant de pouvoir l'utiliser à nouveau. Les créatures qui respirent à l'intérieur du sac peuvent survivre pendant un nombre de minutes égal à 10 divisé par leur nombre (minimum 1 minute), après quoi elles commencent à suffoquer.",
-        "Placer un sac sans fond dans un espace extradimensionnel créé par un havresac pratique, un trou portable ou un objet similaire détruit instantanément les deux objets et ouvre un portail vers le plan astral. Le portail prend naissance à l'endroit où un objet a été placé dans l'autre. Toute créature se trouvant à moins de 3 mètres du portail est aspirée à travers celui-ci vers un lieu aléatoire du plan astral. Le portail se referme ensuite. Il est à sens unique et ne peut être rouvert.",
+        "Placer un sac sans fond dans un espace extradimensionnel créé par un havresac pratique, un trou portable ou un objet similaire détruit instantanément les deux objets et ouvre un portail vers le plan astral. Le portail prend naissance à l'endroit où un objet a été placé dans l'autre. Toute créature se trouvant à moins de 10 pieds du portail est aspirée à travers celui-ci vers un lieu aléatoire du plan astral. Le portail se referme ensuite. Il est à sens unique et ne peut être rouvert.",
       ],
     ),
     name: EquipmentName.BAG_OF_HOLDING,
@@ -224,7 +224,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       ],
       [
         'Ce sac ordinaire, en tissu gris, rouille ou beige, paraît vide. Pourtant, en y plongeant la main, on découvre un petit objet duveteux. Le sac pèse 1/2 livre.',
-        "Vous pouvez utiliser une action pour sortir l'objet duveteux du sac et le lancer jusqu'à 6 mètres. À l'atterrissage, l'objet se transforme en une créature que vous déterminez en lançant un d8 et en consultant la table correspondant à la couleur du sac. Consultez la liste des monstres pour connaître les caractéristiques de la créature. La créature disparaît à l'aube suivante ou lorsqu'il ne lui reste plus aucun point de vie.",
+        "Vous pouvez utiliser une action pour sortir l'objet duveteux du sac et le lancer jusqu'à 20 pieds. À l'atterrissage, l'objet se transforme en une créature que vous déterminez en lançant un d8 et en consultant la table correspondant à la couleur du sac. Consultez la liste des monstres pour connaître les caractéristiques de la créature. La créature disparaît à l'aube suivante ou lorsqu'il ne lui reste plus aucun point de vie.",
         "La créature est amicale envers vous et vos compagnons, et elle agit pendant votre tour. Vous pouvez utiliser une action bonus pour lui commander ses déplacements et l'action qu'elle effectuera à son prochain tour, ou pour lui donner des ordres généraux, comme attaquer vos ennemis. En l'absence de tels ordres, la créature agit conformément à sa nature.",
         "Une fois que trois objets duveteux ont été retirés du sac, celui-ci ne peut plus être utilisé avant l'aube suivante.",
         bag.tableFr,
@@ -409,7 +409,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
         createUnorderedListDescription([
           "« Courant » produit 1 gallon d'eau.",
           "« Fontaine » produit 5 gallons d'eau.",
-          "« Geyser » produit 30 gallons d'eau jaillissant en un geyser de 30 pieds de long et 1 pied de large. Comme action bonus, en tenant la carafe, vous pouvez diriger le geyser vers une créature visible à 9 mètres ou moins. La cible doit réussir un jet de sauvegarde de Force DC 13 ou subir 1d4 dégâts contondants et tomber à terre. Vous pouvez également cibler un objet non porté et ne pesant pas plus de 90 kg. L'objet est alors renversé ou repoussé jusqu'à 4,5 mètres de vous.",
+          "« Geyser » produit 30 gallons d'eau jaillissant en un geyser de 30 pieds de long et 1 pied de large. Comme action bonus, en tenant la carafe, vous pouvez diriger le geyser vers une créature visible à 30 pieds ou moins. La cible doit réussir un jet de sauvegarde de Force DC 13 ou subir 1d4 dégâts contondants et tomber à terre. Vous pouvez également cibler un objet non porté et ne pesant pas plus de 90 kg. L'objet est alors renversé ou repoussé jusqu'à 15 pieds de vous.",
         ]),
       ],
     ),
@@ -615,7 +615,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
         'These crystal lenses fit over the eyes. They have 3 charges. While wearing them, you can expend 1 charge as an action to cast the Charm Person spell (save DC 13) on a humanoid within 30 feet of you, provided that you and the target can see each other. The lenses regain all expended charges daily at dawn.',
       ],
       [
-        "Ces lentilles de cristal se placent sur les yeux. Elles possèdent 3 charges. Lorsque vous les portez, vous pouvez dépenser 1 charge comme action pour lancer le sort Charme-personne (jet de sauvegarde DC 13) sur un humanoïde situé à moins de 9 mètres, à condition que vous et la cible puissiez vous voir. Les lentilles récupèrent toutes leurs charges dépensées chaque jour à l'aube.",
+        "Ces lentilles de cristal se placent sur les yeux. Elles possèdent 3 charges. Lorsque vous les portez, vous pouvez dépenser 1 charge comme action pour lancer le sort Charme-personne (jet de sauvegarde DC 13) sur un humanoïde situé à moins de 30 pieds, à condition que vous et la cible puissiez vous voir. Les lentilles récupèrent toutes leurs charges dépensées chaque jour à l'aube.",
       ],
       true,
     ),
@@ -714,7 +714,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
         "<strong>Onyx Dog.</strong> This onyx statuette of a dog can become a mastiff for up to 6 hours. The mastiff has an Intelligence of 8 and can speak Common. It also has darkvision out to a range of 60 feet and can see invisible creatures and objects within that range. Once it has been used, it can't be used again until 7 days have passed.",
       ],
       descriptionFr: [
-        "<strong>Chien d'onyx.</strong> Cette statuette de chien en onyx peut se transformer en mastiff pendant 6 heures maximum. Le mastiff possède une intelligence de 8 et parle le commun. Il bénéficie également d'une vision nocturne jusqu'à 18 mètres et peut voir les créatures et objets invisibles dans ce rayon. Après utilisation, il ne peut être réutilisé qu'après 7 jours.",
+        "<strong>Chien d'onyx.</strong> Cette statuette de chien en onyx peut se transformer en mastiff pendant 6 heures maximum. Le mastiff possède une intelligence de 8 et parle le commun. Il bénéficie également d'une vision nocturne jusqu'à 60 pieds et peut voir les créatures et objets invisibles dans ce rayon. Après utilisation, il ne peut être réutilisé qu'après 7 jours.",
       ],
     },
     {
@@ -746,7 +746,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
         ...figurine.descriptionEn,
       ],
       [
-        "Une <strong>figurine merveilleuse</strong> est une statuette d'une créature suffisamment petite pour tenir dans une poche. Si vous utilisez une action pour prononcer le mot de commande et lancer la figurine au sol à moins de 18 mètres de vous, elle prend vie. Si l'espace où la créature devrait apparaître est occupé par d'autres créatures ou objets, ou s'il n'y a pas assez de place, la figurine ne se transforme pas.",
+        "Une <strong>figurine merveilleuse</strong> est une statuette d'une créature suffisamment petite pour tenir dans une poche. Si vous utilisez une action pour prononcer le mot de commande et lancer la figurine au sol à moins de 60 pieds de vous, elle prend vie. Si l'espace où la créature devrait apparaître est occupé par d'autres créatures ou objets, ou s'il n'y a pas assez de place, la figurine ne se transforme pas.",
         "La créature est amicale envers vous et vos compagnons. Elle comprend vos langues et obéit à vos ordres. Si vous ne lui donnez aucun ordre, elle se défend mais n'entreprend aucune autre action.",
         'La créature existe pendant une durée spécifique à chaque figurine. À la fin de cette durée, elle reprend sa forme de figurine. Elle reprend sa forme de figurine prématurément si ses points de vie tombent à 0 ou si vous utilisez une action pour prononcer à nouveau le mot de commande en la touchant. Une fois redevenue une figurine, sa propriété ne peut plus être utilisée avant un certain délai, indiqué dans la description de la figurine.',
         ...figurine.descriptionFr,
@@ -1040,7 +1040,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
         "While lit, this hooded lantern burns for 6 hours on 1 pint of oil, shedding bright light in a 30-foot radius and dim light for an additional 30 feet. Invisible creatures and objects are visible as long as they are in the lantern's bright light. You can use an action to lower the hood, reducing the light to dim light in a 5-foot radius.",
       ],
       [
-        "Allumée, cette lanterne à capuchon brûle pendant 6 heures avec 1 pinte d'huile, diffusant une lumière vive dans un rayon de 30 pieds et une lumière tamisée dans un rayon supplémentaire de 30 pieds. Les créatures et objets invisibles sont visibles tant qu'ils se trouvent dans le faisceau lumineux de la lanterne. Vous pouvez utiliser une action pour abaisser le capuchon, réduisant ainsi la lumière à une faible lueur dans un rayon de 1,5 mètre.",
+        "Allumée, cette lanterne à capuchon brûle pendant 6 heures avec 1 pinte d'huile, diffusant une lumière vive dans un rayon de 30 pieds et une lumière tamisée dans un rayon supplémentaire de 30 pieds. Les créatures et objets invisibles sont visibles tant qu'ils se trouvent dans le faisceau lumineux de la lanterne. Vous pouvez utiliser une action pour abaisser le capuchon, réduisant ainsi la lumière à une faible lueur dans un rayon de 5 pieds.",
       ],
     ),
     name: EquipmentName.LANTERN_OF_REVEALING,
@@ -1147,7 +1147,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       [
         'Vous devez maîtriser les instruments à vent pour utiliser ces tuyaux. Tant que vous êtes en harmonie avec les tuyaux, les rats ordinaires et les rats géants vous restent indifférents et ne vous attaqueront pas à moins que vous ne les menaciez ou ne leur fassiez du mal.',
         "Les flûtes possèdent 3 charges. Si vous jouez des cornemuses en tant qu'action, vous pouvez utiliser une action bonus pour dépenser 1 à 3 charges, appelant un essaim de rats à chaque charge dépensée, à condition qu'il y ait suffisamment de rats à moins d'un demi-mile de vous pour être appelés de cette manière (selon l'appréciation du MJ). S'il n'y a pas assez de rats pour former un essaim, la charge est perdue. Les essaims invoqués se dirigent vers la musique par le chemin le plus court, mais vous n'avez aucun contrôle sur eux. Les flûtes récupèrent 1d3 charges dépensées chaque jour à l'aube.",
-        "Lorsqu'un essaim de rats non contrôlé par une autre créature s'approche à moins de 9 mètres de vous pendant que vous jouez de la flûte, vous pouvez effectuer un jet de Charisme opposé à un jet de Sagesse de l'essaim. Si vous perdez le jet, l'essaim se comporte normalement et reste insensible à la musique de la flûte pendant 24 heures. Si vous gagnez le jet, l'essaim est influencé par la musique et devient amical envers vous et vos compagnons tant que vous continuez à jouer de la flûte à chaque round (action). Un essaim amical obéit à vos ordres. Si vous ne donnez aucun ordre à un essaim amical, il se défend mais n'entreprend aucune autre action. Si un essaim amical commence son tour et n'entend pas la musique de la flûte, vous perdez le contrôle sur lui et il se comporte normalement, restant insensible à la musique de la flûte pendant 24 heures.",
+        "Lorsqu'un essaim de rats non contrôlé par une autre créature s'approche à moins de 30 pieds de vous pendant que vous jouez de la flûte, vous pouvez effectuer un jet de Charisme opposé à un jet de Sagesse de l'essaim. Si vous perdez le jet, l'essaim se comporte normalement et reste insensible à la musique de la flûte pendant 24 heures. Si vous gagnez le jet, l'essaim est influencé par la musique et devient amical envers vous et vos compagnons tant que vous continuez à jouer de la flûte à chaque round (action). Un essaim amical obéit à vos ordres. Si vous ne donnez aucun ordre à un essaim amical, il se défend mais n'entreprend aucune autre action. Si un essaim amical commence son tour et n'entend pas la musique de la flûte, vous perdez le contrôle sur lui et il se comporte normalement, restant insensible à la musique de la flûte pendant 24 heures.",
       ],
       true,
     ),
@@ -1253,14 +1253,14 @@ export const UNCOMMON_ITEMS: Equipment[] = [
             ],
             [
               '16,22',
-              "Porte de fer (d’une largeur et d'une hauteur maximales de 3 mètres et que l’on peut barrer d'un côté) que vous pouvez encastrer dans une ouverture à votre portée ; la taille de la porte s’adapte à l’ouverture elle se fixe et se gonde d’elle-même",
+              "Porte de fer (d’une largeur et d'une hauteur maximales de 10 pieds et que l’on peut barrer d'un côté) que vous pouvez encastrer dans une ouverture à votre portée ; la taille de la porte s’adapte à l’ouverture elle se fixe et se gonde d’elle-même",
             ],
             ['23-30', '10 pierres précieuses valant 100 po chacune'],
             ['31-44', 'Échelle de bois (de 24 pieds de long)'],
             ['45-51', 'Cheval de selle avec des fontes.'],
             [
               '52-59',
-              'Fosse (un cube de 3 mètres d’arête) que vous pouvez placer sur le sol dans un rayon de 3 mètres autour de vous',
+              'Fosse (un cube de 10 pieds d’arête) que vous pouvez placer sur le sol dans un rayon de 10 pieds autour de vous',
             ],
             ['60-68', '4 potions de soins'],
             ['69-75', 'Barque (de 12 pieds de long)'],
@@ -1288,7 +1288,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
         'The rope has AC 20 and 20 hit points. It regains 1 hit point every 5 minutes as long as it has at least 1 hit point. If the rope drops to 0 hit points, it is destroyed.',
       ],
       [
-        "Cette corde de soie de 60 pieds pèse 3 livres et peut supporter jusqu'à 3000 livres. Si vous tenez une extrémité de la corde et prononcez le mot de commande, elle s'anime. Par une action bonus, vous pouvez ordonner à l'autre extrémité de se déplacer vers une destination de votre choix. Cette extrémité se déplace de 3 mètres lors de votre premier tour, puis de 3 mètres à chaque tour suivant jusqu'à atteindre sa destination, dans la limite de sa distance maximale, ou jusqu'à ce que vous lui ordonniez de s'arrêter. Vous pouvez également ordonner à la corde de s'attacher solidement à un objet ou de se détacher, de faire ou de défaire un nœud, ou de s'enrouler pour être transportée.",
+        "Cette corde de soie de 60 pieds pèse 3 livres et peut supporter jusqu'à 3000 livres. Si vous tenez une extrémité de la corde et prononcez le mot de commande, elle s'anime. Par une action bonus, vous pouvez ordonner à l'autre extrémité de se déplacer vers une destination de votre choix. Cette extrémité se déplace de 10 pieds lors de votre premier tour, puis de 10 pieds à chaque tour suivant jusqu'à atteindre sa destination, dans la limite de sa distance maximale, ou jusqu'à ce que vous lui ordonniez de s'arrêter. Vous pouvez également ordonner à la corde de s'attacher solidement à un objet ou de se détacher, de faire ou de défaire un nœud, ou de s'enrouler pour être transportée.",
         'Si vous demandez à la corde de faire des nœuds, de gros nœuds apparaissent à intervalles de 1 pied le long de la corde. Une fois nouée, la corde se raccourcit à une longueur de 50 pieds et offre un avantage lors des vérifications effectuées pour la grimper.',
         "La corde possède une CA de 20 et 20 points de vie. Elle récupère 1 point de vie toutes les 5 minutes tant qu'il lui en reste au moins 1. Si ses points de vie tombent à 0, elle est détruite.",
       ],
