@@ -227,7 +227,7 @@ export const RARE_ITEMS: Equipment[] = [
     damageResistance: [DamageType.POISON],
     conditionAdvantage: [Condition.POISONED],
     darkvision: 60,
-    abilityBonus: { ability: Ability.CONSTITUTION, score: 2 },
+    abilitiesBonus: [{ ability: Ability.CONSTITUTION, bonus: 2 }],
     spellSavingThrowAdvantage: true,
   },
   ...[

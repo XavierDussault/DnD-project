@@ -21,7 +21,6 @@ export default interface Equipment extends DescriptionText, RuleReference {
   isContainer: boolean;
   isMagical: boolean;
   uses?: LimitedUse;
-  abilityBonus?: { ability: Ability; score: number };
   stackingBonus?: { ability: Ability; score: number };
   setScore?: { ability: Ability; score: number };
   initiativeAdvantage?: boolean;
