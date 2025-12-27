@@ -46,7 +46,7 @@ const base = (
   descriptionFr: descriptionFr(equipmentNameFr, isFireArm),
 });
 
-export const AMMUNITIONS: Equipment[] = [
+const BASE_AMMUNITIONS: Equipment[] = [
   {
     ...base('Arrows', 'flèches'),
     name: EquipmentName.ARROWS,
@@ -83,3 +83,51 @@ export const AMMUNITIONS: Equipment[] = [
     cost: { value: 4, currency: MoneyType.COPPER },
   },
 ];
+
+const MAGIC_AMMUNITIONS: Equipment[] = [
+  ...[
+    { rarity: Rarity.UNCOMMON, attackBonus: 1, damageBonus: 1 },
+    { rarity: Rarity.RARE, attackBonus: 2, damageBonus: 2 },
+    { rarity: Rarity.VERY_RARE, attackBonus: 3, damageBonus: 3 },
+  ].flatMap((buff) =>
+    BASE_AMMUNITIONS.map((ammunition) => ({
+      ...ammunition,
+      isMagical: true,
+      attackBonus: buff.attackBonus,
+      damageBonus: buff.damageBonus,
+      rarity: buff.rarity,
+    })),
+  ),
+  {
+    ...base(null, null),
+    name: EquipmentName.ARROW_OF_SLAYING,
+    rarity: Rarity.VERY_RARE,
+    isMagical: true,
+    requireAttunement: { needsAttunement: false },
+    weight: 1,
+    descriptionEn: {
+      paragraphs: [
+        {
+          content: [
+            'An arrow of slaying is a magic weapon meant to slay a particular kind of creature. Some are more focused than others; for example, there are both arrows of dragon slaying and arrows of blue dragon slaying. If a creature belonging to the type, race, or group associated with an arrow of slaying takes damage from the arrow, the creature must make a DC 17 Constitution saving throw, taking an extra 6d10 piercing damage on a failed save, or half as much extra damage on a successful one.',
+            'Once an arrow of slaying deals its extra damage to a creature, it becomes a nonmagical arrow.',
+            'Other types of magic ammunition of this kind exist, such as bolts of slaying meant for a crossbow, though arrows are most common.',
+          ],
+        },
+      ],
+    },
+    descriptionFr: {
+      paragraphs: [
+        {
+          content: [
+            "Une flèche mortelle est une arme magique conçue pour tuer un type de créature particulier. Certaines sont plus spécialisées que d'autres ; par exemple, il existe des flèches tueuses de dragons et des flèches tueuses de dragons bleus. Si une créature appartenant au type, à la race ou au groupe associé à une flèche mortelle subit des dégâts de cette flèche, elle doit réussir un jet de sauvegarde de Constitution DD 17. En cas d'échec, elle subit 6d10 dégâts perforants supplémentaires, et la moitié en cas de réussite.",
+            "Une fois qu'une flèche mortelle a infligé ses dégâts supplémentaires à une créature, elle devient une flèche non magique.",
+            "Il existe d'autres types de munitions magiques de ce genre, comme les carreaux mortels destinés à une arbalète, bien que les flèches soient les plus courantes.",
+          ],
+        },
+      ],
+    },
+  },
+];
+
+export const AMMUNITIONS = [BASE_AMMUNITIONS, MAGIC_AMMUNITIONS].flat();
