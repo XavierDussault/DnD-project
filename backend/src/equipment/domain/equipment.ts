@@ -38,10 +38,12 @@ export default interface Equipment extends DescriptionText, RuleReference {
   conditionImmunity?: Condition[];
   attackBonus?: number;
   damageBonus?: number;
+  spellSaveDCBonus?: number;
   spellAttackBonus?: number;
   savingThrowBonus?: number;
   abilitiesBonus?: { ability: Ability; bonus: number }[];
   armorClassBonus?: number;
+  unarmoredArmorClass?: number;
   proficiencyBonus?: number;
   languages?: Language[];
   requireAttunement: {

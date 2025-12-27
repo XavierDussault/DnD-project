@@ -1,4 +1,5 @@
 import { Character } from 'src/character/domain/character';
+import { Alignment } from '~dtos/enums/alignment';
 import { ClassName } from '~dtos/enums/class-name';
 import { DiceRoll } from '~dtos/types/dice-roll';
 
@@ -13,6 +14,25 @@ export const meetsSpellCastingAtunementCondition = {
   fr: 'harmonisation requise avec un lanceur de sorts',
   condition: (character: Character) => character.spells.length > 0,
 };
+
+export const meetsGoodAlignmentAtunementCondition = (character: Character) =>
+  [
+    Alignment.CHAOTIC_GOOD,
+    Alignment.LAWFUL_GOOD,
+    Alignment.NEUTRAL_GOOD,
+  ].includes(character.characteristics.alignment as Alignment);
+
+export const meetsNeutralAlignmentAtunementCondition = (character: Character) =>
+  [Alignment.NEUTRAL, Alignment.NEUTRAL_EVIL, Alignment.NEUTRAL_GOOD].includes(
+    character.characteristics.alignment as Alignment,
+  );
+
+export const meetsEvilAlignmentAtunementCondition = (character: Character) =>
+  [
+    Alignment.CHAOTIC_EVIL,
+    Alignment.NEUTRAL_EVIL,
+    Alignment.LAWFUL_EVIL,
+  ].includes(character.characteristics.alignment as Alignment);
 
 export const rechargeChargesBasedOnDiceRoll = (
   dice: DiceRoll,
