@@ -1,5 +1,6 @@
-import { Character } from 'src/character/domain/character';
+import Equipment from '~dtos/constants/equipment/equipment';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
+import { Character } from '~dtos/dto/character-dto';
 import { ClassName } from '~dtos/enums/class-name';
 import { EquipmentName } from '~dtos/enums/equipment/equipment-name';
 import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
@@ -10,7 +11,6 @@ import {
   createDescriptionTable,
   createUnorderedListDescription,
 } from '~dtos/utils/descriptionsUtils';
-import Equipment from '../../../equipment';
 import {
   meetsClassAtunementCondition,
   meetsEvilAlignmentAtunementCondition,

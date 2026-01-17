@@ -1,9 +1,9 @@
-import { Rarity } from '~dtos/enums/equipment/rarity';
-import Equipment from '../../equipment';
-import { Source } from '~dtos/enums/source';
-import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
+import Equipment from '~dtos/constants/equipment/equipment';
 import { EquipmentName } from '~dtos/enums/equipment/equipment-name';
+import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
+import { Rarity } from '~dtos/enums/equipment/rarity';
 import { MoneyType } from '~dtos/enums/money-type';
+import { Source } from '~dtos/enums/source';
 
 const descriptionEn = (
   gemColor: string,

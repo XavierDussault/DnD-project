@@ -1,10 +1,10 @@
+import Equipment from '~dtos/constants/equipment/equipment';
 import { EquipmentName } from '~dtos/enums/equipment/equipment-name';
 import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
 import { Rarity } from '~dtos/enums/equipment/rarity';
 import { MoneyType } from '~dtos/enums/money-type';
 import { Source } from '~dtos/enums/source';
 import { createDescriptionTable } from '~dtos/utils/descriptionsUtils';
-import Equipment from '../../equipment';
 
 const base = (
   descriptionEn: string[],

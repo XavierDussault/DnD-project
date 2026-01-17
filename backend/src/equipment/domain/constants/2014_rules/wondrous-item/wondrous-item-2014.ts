@@ -1,8 +1,8 @@
-import Equipment from '../../../equipment';
-import { UNCOMMON_ITEMS } from './uncommon-item-2014';
-import { RARE_ITEMS } from './rare-item-2014';
-import { VERY_RARE_ITEMS } from './very-rare-item';
+import Equipment from '~dtos/constants/equipment/equipment';
 import { LEGENDARY_ITEMS } from './legendary-item-2014';
+import { RARE_ITEMS } from './rare-item-2014';
+import { UNCOMMON_ITEMS } from './uncommon-item-2014';
+import { VERY_RARE_ITEMS } from './very-rare-item';
 
 export const ITEMS: Equipment[] = [
   UNCOMMON_ITEMS,

@@ -1,15 +1,15 @@
+import Equipment from '~dtos/constants/equipment/equipment';
+import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
+import { EquipmentName } from '~dtos/enums/equipment/equipment-name';
 import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
 import { Rarity } from '~dtos/enums/equipment/rarity';
+import { SlotRecharge } from '~dtos/enums/slot-recharge';
 import { Source } from '~dtos/enums/source';
-import Equipment from '../../equipment';
-import { EquipmentName } from '~dtos/enums/equipment/equipment-name';
+import { createDescriptionTable } from '~dtos/utils/descriptionsUtils';
 import {
   meetsSpellCastingAtunementCondition,
   rechargeChargesBasedOnDiceRoll,
 } from '../../equipment-utils';
-import { SlotRecharge } from '~dtos/enums/slot-recharge';
-import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
-import { createDescriptionTable } from '~dtos/utils/descriptionsUtils';
 
 const base = (
   rarity: Rarity,

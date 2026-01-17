@@ -1,13 +1,13 @@
+import Equipment from '~dtos/constants/equipment/equipment';
+import { PERCEPTION } from '~dtos/constants/skills';
+import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
+import { ClassName } from '~dtos/enums/class-name';
+import { EquipmentName } from '~dtos/enums/equipment/equipment-name';
 import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
 import { Rarity } from '~dtos/enums/equipment/rarity';
-import { Source } from '~dtos/enums/source';
-import Equipment from '../../equipment';
-import { EquipmentName } from '~dtos/enums/equipment/equipment-name';
 import { SlotRecharge } from '~dtos/enums/slot-recharge';
-import { PERCEPTION } from '~dtos/constants/skills';
-import { ClassName } from '~dtos/enums/class-name';
+import { Source } from '~dtos/enums/source';
 import { meetsClassAtunementCondition } from '../../equipment-utils';
-import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
 
 const base = (
   rarity: Rarity,

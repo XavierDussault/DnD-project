@@ -1,18 +1,18 @@
+import Equipment from '~dtos/constants/equipment/equipment';
+import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
+import { EquipmentName } from '~dtos/enums/equipment/equipment-name';
 import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
 import { Rarity } from '~dtos/enums/equipment/rarity';
-import { Source } from '~dtos/enums/source';
-import Equipment from '../../equipment';
-import { EquipmentName } from '~dtos/enums/equipment/equipment-name';
-import { rechargeChargesBasedOnDiceRoll } from '../../equipment-utils';
 import { SlotRecharge } from '~dtos/enums/slot-recharge';
-import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
+import { Source } from '~dtos/enums/source';
+import { rechargeChargesBasedOnDiceRoll } from '../../equipment-utils';
 
 import { DamageType } from '~dtos/enums/damage-type';
+import { AQUAN, AURAN, IGNAN, TERRAN } from '~dtos/enums/languages/languages';
 import {
   createDescriptionTable,
   createUnorderedListDescription,
 } from '~dtos/utils/descriptionsUtils';
-import { AQUAN, AURAN, IGNAN, TERRAN } from '~dtos/enums/languages/languages';
 
 const base = (
   rarity: Rarity,

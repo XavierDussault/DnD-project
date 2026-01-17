@@ -1,9 +1,10 @@
+import Equipment from '~dtos/constants/equipment/equipment';
 import { EquipmentName } from '~dtos/enums/equipment/equipment-name';
 import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
 import { Rarity } from '~dtos/enums/equipment/rarity';
 import { MoneyType } from '~dtos/enums/money-type';
 import { Source } from '~dtos/enums/source';
-import Equipment from '../../equipment';
+import { BONUS_BUFFS } from './buffs';
 
 const descriptionEn = (itemName: string, isFireArm: boolean) => ({
   paragraphs: [
@@ -85,18 +86,29 @@ const BASE_AMMUNITIONS: Equipment[] = [
 ];
 
 const MAGIC_AMMUNITIONS: Equipment[] = [
-  ...[
-    { rarity: Rarity.UNCOMMON, attackBonus: 1, damageBonus: 1 },
-    { rarity: Rarity.RARE, attackBonus: 2, damageBonus: 2 },
-    { rarity: Rarity.VERY_RARE, attackBonus: 3, damageBonus: 3 },
-  ].flatMap((buff) =>
-    BASE_AMMUNITIONS.map((ammunition) => ({
-      ...ammunition,
-      isMagical: true,
-      attackBonus: buff.attackBonus,
-      damageBonus: buff.damageBonus,
-      rarity: buff.rarity,
-    })),
+  ...BONUS_BUFFS.flatMap((buff) =>
+    BASE_AMMUNITIONS.map((ammunition) => {
+      const attackBonus =
+        typeof buff.attackBonus === 'function'
+          ? buff.attackBonus(ammunition)
+          : buff.attackBonus;
+      const damageBonus =
+        typeof buff.damageBonus === 'function'
+          ? buff.damageBonus(ammunition)
+          : buff.damageBonus;
+      const rarity =
+        typeof buff.rarity === 'function'
+          ? buff.rarity(ammunition)
+          : buff.rarity;
+
+      return {
+        ...ammunition,
+        isMagical: true,
+        attackBonus,
+        damageBonus,
+        rarity,
+      };
+    }),
   ),
   {
     ...base(null, null),

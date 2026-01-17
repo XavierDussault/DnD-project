@@ -1,9 +1,9 @@
+import { Mount } from '~dtos/constants/equipment/equipment';
+import { EquipmentName } from '~dtos/enums/equipment/equipment-name';
 import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
 import { Rarity } from '~dtos/enums/equipment/rarity';
 import { MoneyType } from '~dtos/enums/money-type';
 import { Source } from '~dtos/enums/source';
-import { EquipmentName } from '~dtos/enums/equipment/equipment-name';
-import { Mount } from '~dtos/constants/equipment/equipment';
 
 const base = (value: number, speed: number, carryingCapacity: number) => ({
   speed,

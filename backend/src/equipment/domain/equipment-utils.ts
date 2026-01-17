@@ -1,4 +1,4 @@
-import { Character } from 'src/character/domain/character';
+import { Character } from '~dtos/dto/character-dto';
 import { Alignment } from '~dtos/enums/alignment';
 import { ClassName } from '~dtos/enums/class-name';
 import { DiceRoll } from '~dtos/types/dice-roll';

@@ -1,6 +1,7 @@
-import { Character } from 'src/character/domain/character';
+import Equipment from '~dtos/constants/equipment/equipment';
 import { STEALTH } from '~dtos/constants/skills';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
+import { Character } from '~dtos/dto/character-dto';
 import { Ability } from '~dtos/enums/ability';
 import { ClassName } from '~dtos/enums/class-name';
 import { Condition } from '~dtos/enums/conditions';
@@ -15,7 +16,6 @@ import {
   createDescriptionTable,
   createUnorderedListDescription,
 } from '~dtos/utils/descriptionsUtils';
-import Equipment from '../../../equipment';
 import {
   meetsClassAtunementCondition,
   rechargeChargesBasedOnDiceRoll,

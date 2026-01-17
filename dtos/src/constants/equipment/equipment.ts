@@ -1,24 +1,26 @@
-import DescriptionText from "~dtos/utils/DescriptionText";
-import RuleReference from "~dtos/types/rule-reference";
-import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
+import { Character } from "~dtos/dto/character-dto";
+import { Damage } from "~dtos/dto/damage";
 import Money from "~dtos/dto/money";
-import { Rarity } from "~dtos/enums/equipment/rarity";
-import { LimitedUse } from "~dtos/types/limited-use";
 import { Ability } from "~dtos/enums/ability";
-import { Skill } from "../skills";
+import { Condition } from "~dtos/enums/conditions";
 import { DamageType } from "~dtos/enums/damage-type";
-import ArmorCategory from "~dtos/types/armor-category";
+import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
+import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
+import { Rarity } from "~dtos/enums/equipment/rarity";
+import { ToolName } from "~dtos/enums/equipment/tools/tool-name";
 import {
   WeaponCategory,
   WeaponGroup,
   WeaponProperty,
   WeaponType,
 } from "~dtos/enums/equipment/weapon-classification";
-import { Damage } from "~dtos/dto/damage";
-import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
-import { ToolName } from "~dtos/enums/equipment/tools/tool-name";
+import { Language } from "~dtos/enums/languages/languages";
+import ArmorCategory from "~dtos/types/armor-category";
+import { LimitedUse } from "~dtos/types/limited-use";
+import RuleReference from "~dtos/types/rule-reference";
+import DescriptionText from "~dtos/utils/DescriptionText";
+import { Skill } from "../skills";
 import { SpellName } from "../spells/basic-rules-2014/spell-name";
-import { Character } from "~dtos/dto/character-dto";
 
 export default interface Equipment extends DescriptionText, RuleReference {
   name: string;
@@ -32,31 +34,42 @@ export default interface Equipment extends DescriptionText, RuleReference {
   stackingBonus?: { ability: Ability; score: number };
   setScore?: { ability: Ability; score: number };
   initiativeAdvantage?: boolean;
-  spells?: { name: SpellName; cost: number }[];
+  spells?: {
+    name: SpellName;
+    cost: number;
+    maxLevel?: number;
+    targetLevel?: number;
+  }[];
   skillAdvantage?: Skill[];
-  damageResistance: DamageType[];
+  skillDisadvantage?: Skill[];
+  spellSavingThrowAdvantage?: boolean;
+  damageResistance?: DamageType[];
+  damageImmunity?: DamageType[];
+  damageVulnerability?: DamageType[];
+  conditionAdvantage?: Condition[];
+  conditionImmunity?: Condition[];
   attackBonus?: number;
   damageBonus?: number;
+  spellSaveDCBonus?: number;
+  spellAttackBonus?: number;
+  savingThrowBonus?: number;
+  abilitiesBonus?: { ability: Ability; bonus: number }[];
+  armorClassBonus?: number;
+  unarmoredArmorClass?: number;
+  proficiencyBonus?: number;
+  languages?: Language[];
   requireAttunement: {
     needsAttunement: boolean;
     condition?: (character: Character) => boolean;
     en?: string;
     fr?: string;
   };
+  darkvision?: number;
 }
 export interface Armor extends Equipment {
-  image: string;
   armorCategory: ArmorCategory;
-  skillDisadvantage: Skill[];
-  damageVulnerability: DamageType[];
-  armorClassBonus?: number;
   alwaysProficient: boolean;
   // TODO check for  languages
-}
-
-export interface Ring extends Equipment {
-  damageResistance: DamageType[];
-  // TODO check for more properties
 }
 
 export interface Scroll extends Equipment {

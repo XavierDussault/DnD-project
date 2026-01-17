@@ -1,6 +1,7 @@
-import { Character } from 'src/character/domain/character';
 import { rechargeChargesBasedOnDiceRoll } from 'src/equipment/domain/equipment-utils';
+import Equipment from '~dtos/constants/equipment/equipment';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
+import { Character } from '~dtos/dto/character-dto';
 import { Ability } from '~dtos/enums/ability';
 import { DamageType } from '~dtos/enums/damage-type';
 import { EquipmentName } from '~dtos/enums/equipment/equipment-name';
@@ -12,7 +13,6 @@ import {
   createDescriptionTable,
   createUnorderedListDescription,
 } from '~dtos/utils/descriptionsUtils';
-import Equipment from '../../../equipment';
 const base = (
   descriptionEn: string[],
   descriptionFr: string[],
