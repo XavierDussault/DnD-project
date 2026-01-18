@@ -40,8 +40,6 @@ const base = (
     needsAttunement,
     ...attunement,
   },
-  damageResistance: [],
-  damageImmunity: [],
   source: Source.DUNGEON_MASTER_GUIDE,
   edition: 2014 as const,
   descriptionEn: {

@@ -16,46 +16,48 @@ export default interface EquipmentBuff {
   rarity: Rarity | ((equipmment: Equipment) => Rarity);
   en: string | ((equipmment: string) => string);
   fr: string | ((equipmment: string) => string);
-  descriptionEn:
-    | ExplanationSectionText
-    | ((equipmment: Equipment) => ExplanationSectionText);
-  descriptionFr:
-    | ExplanationSectionText
-    | ((equipmment: Equipment) => ExplanationSectionText);
-  stackingBonus?: { ability: Ability; score: number };
-  setScore?: { ability: Ability; score: number };
-  initiativeAdvantage?: boolean;
-  uses?: LimitedUse;
-  spells?: {
-    name: SpellName;
-    cost: number;
-    maxLevel?: number;
-    targetLevel?: number;
-  }[];
-  skillAdvantage?: Skill[];
-  skillDisadvantage?: Skill[];
-  spellSavingThrowAdvantage?: boolean;
-  damageResistance?: DamageType[];
-  damageImmunity?: DamageType[];
-  damageVulnerability?: DamageType[];
-  conditionAdvantage?: Condition[];
-  conditionImmunity?: Condition[];
-  attackBonus?: number | ((equipmment: Equipment) => number);
-  damageBonus?: number | ((equipmment: Equipment) => number);
-  spellSaveDCBonus?: number;
-  spellAttackBonus?: number;
-  savingThrowBonus?: number;
-  abilitiesBonus?: { ability: Ability; bonus: number }[];
-  strengthRequirement?: number;
-  armorClassBonus?: number | ((equipmment: Equipment) => number);
-  unarmoredArmorClass?: number;
-  proficiencyBonus?: number;
-  languages?: Language[];
   requireAttunement: {
     needsAttunement: boolean;
     condition?: (character: Character) => boolean;
     en?: string;
     fr?: string;
   };
-  darkvision?: number;
+  buff: {
+    descriptionEn:
+      | ExplanationSectionText
+      | ((equipmment: Equipment) => ExplanationSectionText);
+    descriptionFr:
+      | ExplanationSectionText
+      | ((equipmment: Equipment) => ExplanationSectionText);
+    stackingBonus?: { ability: Ability; score: number };
+    setScore?: { ability: Ability; score: number };
+    initiativeAdvantage?: boolean;
+    uses?: LimitedUse;
+    spells?: {
+      name: SpellName;
+      cost: number;
+      maxLevel?: number;
+      targetLevel?: number;
+    }[];
+    skillAdvantage?: Skill[];
+    skillDisadvantage?: Skill[];
+    spellSavingThrowAdvantage?: boolean;
+    damageResistance?: DamageType[];
+    damageImmunity?: DamageType[];
+    damageVulnerability?: DamageType[];
+    conditionAdvantage?: Condition[];
+    conditionImmunity?: Condition[];
+    attackBonus?: number | ((equipmment: Equipment) => number);
+    damageBonus?: number | ((equipmment: Equipment) => number);
+    spellSaveDCBonus?: number;
+    spellAttackBonus?: number;
+    savingThrowBonus?: number;
+    abilitiesBonus?: { ability: Ability; bonus: number }[];
+    strengthRequirement?: number;
+    armorClassBonus?: number | ((equipmment: Equipment) => number);
+    unarmoredArmorClass?: number;
+    proficiencyBonus?: number;
+    languages?: Language[];
+    darkvision?: number;
+  };
 }

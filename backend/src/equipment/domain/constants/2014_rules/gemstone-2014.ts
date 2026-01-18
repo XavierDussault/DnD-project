@@ -48,8 +48,6 @@ const base = (
   isContainer: false,
   isMagical: false,
   requireAttunement: { needsAttunement: false },
-  damageResistance: [],
-  damageImmunity: [],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014 as const,
   descriptionEn: descriptionEn(en.gemColor, value, en.adjective),

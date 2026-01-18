@@ -55,8 +55,6 @@ function base(
     weight: 0,
     rarity: spellScroll ? spellScroll.rarity : rarity,
     uses: { amount: 1, recharge: SlotRecharge.NONE, rechargeAmount: 0 },
-    damageResistance: [],
-    damageImmunity: [],
     source: Source.DUNGEON_MASTER_GUIDE,
     edition: 2014 as const,
     descriptionEn: {

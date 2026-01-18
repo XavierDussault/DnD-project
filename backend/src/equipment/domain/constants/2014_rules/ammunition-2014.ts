@@ -4,6 +4,7 @@ import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
 import { Rarity } from '~dtos/enums/equipment/rarity';
 import { MoneyType } from '~dtos/enums/money-type';
 import { Source } from '~dtos/enums/source';
+import { resolveBuffValue } from '../../equipment-utils';
 import { BONUS_BUFFS } from './buffs';
 
 const descriptionEn = (itemName: string, isFireArm: boolean) => ({
@@ -39,8 +40,6 @@ const base = (
   isContainer: false,
   isMagical: false,
   requireAttunement: { needsAttunement: false },
-  damageResistance: [],
-  damageImmunity: [],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014 as const,
   descriptionEn: descriptionEn(equipmentNameEn, isFireArm),
@@ -88,25 +87,13 @@ const BASE_AMMUNITIONS: Equipment[] = [
 const MAGIC_AMMUNITIONS: Equipment[] = [
   ...BONUS_BUFFS.flatMap((buff) =>
     BASE_AMMUNITIONS.map((ammunition) => {
-      const attackBonus =
-        typeof buff.attackBonus === 'function'
-          ? buff.attackBonus(ammunition)
-          : buff.attackBonus;
-      const damageBonus =
-        typeof buff.damageBonus === 'function'
-          ? buff.damageBonus(ammunition)
-          : buff.damageBonus;
-      const rarity =
-        typeof buff.rarity === 'function'
-          ? buff.rarity(ammunition)
-          : buff.rarity;
-
       return {
         ...ammunition,
         isMagical: true,
-        attackBonus,
-        damageBonus,
-        rarity,
+        attackBonus: resolveBuffValue(buff.buff.attackBonus, ammunition),
+        damageBonus: resolveBuffValue(buff.buff.damageBonus, ammunition),
+        rarity: resolveBuffValue(buff.rarity, ammunition),
+        buff: buff.name,
       };
     }),
   ),

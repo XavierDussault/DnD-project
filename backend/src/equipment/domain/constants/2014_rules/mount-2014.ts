@@ -15,8 +15,6 @@ const base = (value: number, speed: number, carryingCapacity: number) => ({
   isContainer: true,
   isMagical: false,
   requireAttunement: { needsAttunement: false },
-  damageResistance: [],
-  damageImmunity: [],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014 as const,
   descriptionEn: {

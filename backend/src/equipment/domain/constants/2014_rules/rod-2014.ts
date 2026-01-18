@@ -19,8 +19,6 @@ const base = (
   equipmentType: EquipmentType.ROD,
   isContainer: false,
   isMagical: true,
-  damageResistance: [],
-  damageImmunity: [],
   source: Source.DUNGEON_MASTER_GUIDE,
   edition: 2014 as const,
   descriptionEn: {

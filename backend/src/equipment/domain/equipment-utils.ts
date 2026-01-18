@@ -1,7 +1,10 @@
+import Equipment from '~dtos/constants/equipment/equipment';
 import { Character } from '~dtos/dto/character-dto';
 import { Alignment } from '~dtos/enums/alignment';
+import { BuffName } from '~dtos/enums/buff-name';
 import { ClassName } from '~dtos/enums/class-name';
 import { DiceRoll } from '~dtos/types/dice-roll';
+import EquipmentBuff from '~dtos/types/equipment-buff';
 
 export const meetsClassAtunementCondition = (
   character: Character,
@@ -47,3 +50,15 @@ export const rechargeChargesBasedOnDiceRoll = (
 
   return total + modifier;
 };
+
+export const isArmorBuff = (buff: EquipmentBuff): boolean =>
+  buff.name === BuffName.RESISTANCE ||
+  buff.name === BuffName.VULNERABILITY ||
+  buff.name === BuffName.ADAMANTINE ||
+  buff.name === BuffName.MITHRAL;
+
+export const resolveBuffValue = <T>(
+  value: T | ((equipment?: Equipment) => T),
+  equipment?: Equipment,
+): T =>
+  (typeof value === 'function' ? (value as (e?: Equipment) => T)(equipment) : value);

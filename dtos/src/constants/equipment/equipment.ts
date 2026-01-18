@@ -21,6 +21,7 @@ import RuleReference from "~dtos/types/rule-reference";
 import DescriptionText from "~dtos/utils/DescriptionText";
 import { Skill } from "../skills";
 import { SpellName } from "../spells/basic-rules-2014/spell-name";
+import { BuffName } from "~dtos/enums/buff-name";
 
 export default interface Equipment extends DescriptionText, RuleReference {
   name: string;
@@ -30,6 +31,7 @@ export default interface Equipment extends DescriptionText, RuleReference {
   rarity: Rarity;
   isContainer: boolean;
   isMagical: boolean;
+  buff?: BuffName;
   uses?: LimitedUse;
   stackingBonus?: { ability: Ability; score: number };
   setScore?: { ability: Ability; score: number };
