@@ -1,25 +1,24 @@
-import { Armor } from '~dtos/constants/equipment/equipment';
-import { PERCEPTION } from '~dtos/constants/skills';
-import { Character } from '~dtos/dto/character-dto';
-import { ArmorType } from '~dtos/enums/armor-type';
-import { DamageType } from '~dtos/enums/damage-type';
-import { ArmorCategoryName } from '~dtos/enums/equipment/armor-category-name';
-import { EquipmentName } from '~dtos/enums/equipment/equipment-name';
-import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
-import { Rarity } from '~dtos/enums/equipment/rarity';
-import { ABYSSAL, PRIMORDIAL } from '~dtos/enums/languages/languages';
-import { Source } from '~dtos/enums/source';
-import ArmorCategory from '~dtos/types/armor-category';
-import EquipmentBuff from '~dtos/types/equipment-buff';
-import { resolveBuffValue } from '../../equipment-utils';
-import {
+import ArmorCategory, {
   ARMOR_CATEGORIES,
   CHAIN_MAIL,
   CHAIN_SHIRT,
   PLATE,
   SHIELD,
   STUDDED_LEATHER,
-} from '../armor-category';
+} from "~dtos/constants/equipment/armor-category";
+import { Armor } from "~dtos/constants/equipment/equipment";
+import { PERCEPTION } from "~dtos/constants/skills";
+import { Character } from "~dtos/dto/character-dto";
+import { ArmorType } from "~dtos/enums/armor-type";
+import { DamageType } from "~dtos/enums/damage-type";
+import { ArmorCategoryName } from "~dtos/enums/equipment/armor-category-name";
+import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
+import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
+import { Rarity } from "~dtos/enums/equipment/rarity";
+import { ABYSSAL, PRIMORDIAL } from "~dtos/enums/languages/languages";
+import { Source } from "~dtos/enums/source";
+import EquipmentBuff from "~dtos/types/equipment-buff";
+import { resolveBuffValue } from "~dtos/utils/equipmentUtils";
 import {
   ADAMANTINE_BUFF,
   BONUS_BUFFS,
@@ -27,7 +26,7 @@ import {
   MITHRAL_BUFF,
   RESISTANCE_BUFFS,
   VULNERABILITY_BUFFS,
-} from './buffs';
+} from "./buffs-2014";
 
 const base = (
   rarity: Rarity,
@@ -125,14 +124,12 @@ const ARMORS_WITH_BUFFS: Armor[] = [
       (buff) => mapArmorsWithBuffs(baseArmor, buff),
     ),
   ),
-  BONUS_BUFFS.flatMap((buff) =>
-    mapArmorsWithBuffs(
-      BASE_ARMORS_2014.find(
-        (armor) => armor.armorCategory.name === ArmorCategoryName.HIDE,
-      ),
-      buff,
-    ),
-  ),
+  BONUS_BUFFS.flatMap((buff) => {
+    const hideArmor = BASE_ARMORS_2014.find(
+      (armor) => armor.armorCategory.name === ArmorCategoryName.HIDE,
+    );
+    return hideArmor ? mapArmorsWithBuffs(hideArmor, buff) : [];
+  }),
   BASE_ARMORS_2014.flatMap((baseArmor) =>
     BONUS_BUFFS.flatMap((buff) => mapArmorsWithBuffs(baseArmor, buff)),
   ),
@@ -145,7 +142,7 @@ export const ARMORS_2014: Armor[] = [
     ...base(
       Rarity.VERY_RARE,
       [
-        'While holding this Shield, you can take a Bonus Action to cause it to animate. The Shield leaps into the air and hovers in your space to protect you as if you were wielding it, leaving your hands free. The Shield remains animate for 1 minute, until you take a Bonus Action to end this effect, or until you die or have the Incapacitated condition, at which point the Shield falls to the ground or into your hand if you have one free.',
+        "While holding this Shield, you can take a Bonus Action to cause it to animate. The Shield leaps into the air and hovers in your space to protect you as if you were wielding it, leaving your hands free. The Shield remains animate for 1 minute, until you take a Bonus Action to end this effect, or until you die or have the Incapacitated condition, at which point the Shield falls to the ground or into your hand if you have one free.",
       ],
       [
         "Tout en tenant ce bouclier, vous pouvez utiliser une action bonus pour l'animer. Le bouclier saute dans les airs et flotte dans votre espace pour vous protéger comme si vous le brandissiez, laissant vos mains libres. Le bouclier reste animé pendant 1 minute, jusqu'à ce que vous utilisiez une action bonus pour mettre fin à cet effet, ou jusqu'à ce que vous mouriez ou ayez la condition d'Incapacité, auquel cas le bouclier tombe au sol ou dans votre main si vous en avez une de libre.",
@@ -173,8 +170,8 @@ export const ARMORS_2014: Armor[] = [
     ...base(
       Rarity.RARE,
       [
-        'You gain a +2 bonus to Armor Class against ranged attack rolls while you wield this Shield. This bonus is in addition to the Shield’s normal bonus to AC.',
-        'Whenever an attacker makes a ranged attack roll against a target within 5 feet of you, you can take a Reaction to become the target of the attack instead.',
+        "You gain a +2 bonus to Armor Class against ranged attack rolls while you wield this Shield. This bonus is in addition to the Shield’s normal bonus to AC.",
+        "Whenever an attacker makes a ranged attack roll against a target within 5 feet of you, you can take a Reaction to become the target of the attack instead.",
       ],
       [
         "Vous gagnez un bonus de +2 à la Classe d'Armure contre les jets d'attaque à distance tant que vous brandissez ce bouclier. Ce bonus s'ajoute au bonus normal du bouclier à la CA.",
@@ -190,8 +187,8 @@ export const ARMORS_2014: Armor[] = [
     ...base(
       Rarity.VERY_RARE,
       [
-        'While wearing this armor, you gain a +1 bonus to AC, and you can understand and speak Abyssal. In addition, the armor’s clawed gauntlets turn unarmed strikes with your hands into magic weapons that deal slashing damage, with a +1 bonus to attack rolls and damage rolls and a damage die of 1d8.',
-        '<strong>Curse.</strong> Once you don this cursed armor, you can’t doff it unless you are targeted by the remove curse spell or similar magic. While wearing the armor, you have disadvantage on attack rolls against demons and on saving throws against their spells and special abilities.',
+        "While wearing this armor, you gain a +1 bonus to AC, and you can understand and speak Abyssal. In addition, the armor’s clawed gauntlets turn unarmed strikes with your hands into magic weapons that deal slashing damage, with a +1 bonus to attack rolls and damage rolls and a damage die of 1d8.",
+        "<strong>Curse.</strong> Once you don this cursed armor, you can’t doff it unless you are targeted by the remove curse spell or similar magic. While wearing the armor, you have disadvantage on attack rolls against demons and on saving throws against their spells and special abilities.",
       ],
       [
         "Lorsque vous portez cette armure, vous gagnez un bonus de +1 à la CA, et vous pouvez comprendre et parler l'abîme. De plus, les gantelets griffés de l'armure transforment les attaques à mains nues en armes magiques infligeant des dégâts tranchants, avec un bonus de +1 aux jets d'attaque et de dégâts et un dé de dégâts de 1d8.",
@@ -208,7 +205,7 @@ export const ARMORS_2014: Armor[] = [
     ...base(
       Rarity.VERY_RARE,
       [
-        'While wearing this armor, you gain a +2 bonus to AC. In addition, if an effect moves you against your will along the ground, you can use your reaction to reduce the distance you are moved by up to 10 feet.',
+        "While wearing this armor, you gain a +2 bonus to AC. In addition, if an effect moves you against your will along the ground, you can use your reaction to reduce the distance you are moved by up to 10 feet.",
       ],
       [
         "Lorsque vous portez cette armure, vous gagnez un bonus de +2 à la CA. De plus, si un effet vous déplace contre votre volonté le long du sol, vous pouvez utiliser votre réaction pour réduire la distance à laquelle vous êtes déplacé de jusqu'à 10 pieds.",
@@ -222,7 +219,7 @@ export const ARMORS_2014: Armor[] = [
     ...base(
       Rarity.LEGENDARY,
       [
-        'While wearing this armor, you gain a +3 bonus to AC, you are immune to fire damage, and you can understand and speak Primordial. In addition, you can stand on and walk across molten rock as if it were solid ground.',
+        "While wearing this armor, you gain a +3 bonus to AC, you are immune to fire damage, and you can understand and speak Primordial. In addition, you can stand on and walk across molten rock as if it were solid ground.",
       ],
       [
         "Lorsque vous portez cette armure, vous gagnez un bonus de +3 à la CA, vous êtes immunisé aux dégâts de feu, et vous pouvez comprendre et parler le primordial. De plus, vous pouvez vous tenir debout et marcher sur de la roche en fusion comme si c'était un sol solide.",
@@ -238,7 +235,7 @@ export const ARMORS_2014: Armor[] = [
     ...base(
       Rarity.LEGENDARY,
       [
-        'While wearing this armor, you gain a +3 bonus to AC, you are immune to fire damage, and you can understand and speak Primordial. In addition, you can stand on and walk across molten rock as if it were solid ground.',
+        "While wearing this armor, you gain a +3 bonus to AC, you are immune to fire damage, and you can understand and speak Primordial. In addition, you can stand on and walk across molten rock as if it were solid ground.",
       ],
       [
         "Lorsque vous portez cette armure, vous gagnez un bonus de +3 à la CA, vous êtes immunisé aux dégâts de feu, et vous pouvez comprendre et parler le primordial. De plus, vous pouvez vous tenir debout et marcher sur de la roche en fusion comme si c'était un sol solide.",
@@ -255,7 +252,7 @@ export const ARMORS_2014: Armor[] = [
     ...base(
       Rarity.RARE,
       [
-        'You gain a +1 bonus to AC while you wear this armor. You are considered proficient with this armor even if you lack proficiency with medium armor.',
+        "You gain a +1 bonus to AC while you wear this armor. You are considered proficient with this armor even if you lack proficiency with medium armor.",
       ],
       [
         "Vous gagnez un bonus de +1 à la CA tant que vous portez cette armure. Vous êtes considéré comme compétent avec cette armure même si vous n'avez pas la compétence avec les armures moyennes.",
@@ -270,7 +267,7 @@ export const ARMORS_2014: Armor[] = [
     ...base(
       Rarity.RARE,
       [
-        'While wearing this armor, you gain a +1 bonus to Armor Class. You can also take a Bonus Action to cause the armor to assume the appearance of a normal set of clothing or some other kind of armor. You decide what it looks like—including color, style, and accessories—but the armor retains its normal bulk and weight. The illusory appearance lasts until you use this property again or doff the armor.',
+        "While wearing this armor, you gain a +1 bonus to Armor Class. You can also take a Bonus Action to cause the armor to assume the appearance of a normal set of clothing or some other kind of armor. You decide what it looks like—including color, style, and accessories—but the armor retains its normal bulk and weight. The illusory appearance lasts until you use this property again or doff the armor.",
       ],
       [
         "Lorsque vous portez cette armure, vous gagnez un bonus de +1 à la Classe d'Armure. Vous pouvez également utiliser une action bonus pour faire en sorte que l'armure prenne l'apparence d'un ensemble normal de vêtements ou d'un autre type d'armure. Vous décidez de son apparence, y compris la couleur, le style et les accessoires, mais l'armure conserve son volume et son poids normaux. L'apparence illusoire dure jusqu'à ce que vous utilisiez à nouveau cette propriété ou que vous enleviez l'armure.",
@@ -298,7 +295,7 @@ export const ARMORS_2014: Armor[] = [
     ...base(
       Rarity.UNCOMMON,
       [
-        'While holding this Shield, you have Advantage on Initiative rolls and Wisdom (Perception) checks. The Shield is emblazoned with a symbol of an eye.',
+        "While holding this Shield, you have Advantage on Initiative rolls and Wisdom (Perception) checks. The Shield is emblazoned with a symbol of an eye.",
       ],
       [
         "Tant que vous tenez ce bouclier, vous avez l'avantage sur les jets d'initiative et les tests de Sagesse (Perception). Le bouclier est orné d'un symbole d'œil.",
@@ -313,11 +310,11 @@ export const ARMORS_2014: Armor[] = [
     ...base(
       Rarity.RARE,
       [
-        'While holding this Shield, you have Resistance to damage from attacks made with Ranged weapons.',
-        '<strong>Curse.</strong> This Shield is cursed. Attuning to it curses you until you are targeted by a Remove Curse spell or similar magic. Removing the Shield fails to end the curse on you. Whenever an attack with a Ranged weapon targets a creature within 10 feet of you, the curse causes you to become the target instead.',
+        "While holding this Shield, you have Resistance to damage from attacks made with Ranged weapons.",
+        "<strong>Curse.</strong> This Shield is cursed. Attuning to it curses you until you are targeted by a Remove Curse spell or similar magic. Removing the Shield fails to end the curse on you. Whenever an attack with a Ranged weapon targets a creature within 10 feet of you, the curse causes you to become the target instead.",
       ],
       [
-        'Tant que vous tenez ce bouclier, vous avez une résistance aux dégâts des attaques effectuées avec des armes à distance.',
+        "Tant que vous tenez ce bouclier, vous avez une résistance aux dégâts des attaques effectuées avec des armes à distance.",
         "<strong>Malédiction.</strong> Ce bouclier est maudit. S'y harmoniser vous maudit jusqu'à ce que vous soyez la cible d'un sort Enlever Malédiction ou d'une magie similaire. Retirer le bouclier ne met pas fin à la malédiction sur vous. Chaque fois qu'une attaque avec une arme à distance cible une créature dans un rayon de 10 pieds de vous, la malédiction vous fait devenir la cible à la place.",
       ],
       SHIELD,
@@ -329,7 +326,7 @@ export const ARMORS_2014: Armor[] = [
     ...base(
       Rarity.VERY_RARE,
       [
-        'While holding this Shield, you have Advantage on saving throws against spells and other magical effects, and spell attack rolls have Disadvantage against you.',
+        "While holding this Shield, you have Advantage on saving throws against spells and other magical effects, and spell attack rolls have Disadvantage against you.",
       ],
       [
         "Tant que vous tenez ce bouclier, vous avez l'avantage aux jets de sauvegarde contre les sorts et autres effets magiques, et les jets d'attaque de sorts ont un désavantage contre vous.",

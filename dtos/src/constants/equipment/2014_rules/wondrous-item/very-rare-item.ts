@@ -1,4 +1,4 @@
-import { rechargeChargesBasedOnDiceRoll } from 'src/equipment/domain/equipment-utils';
+import { rechargeChargesBasedOnDiceRoll } from "~dtos/utils/equipmentUtils";
 import Equipment from '~dtos/constants/equipment/equipment';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
 import { Character } from '~dtos/dto/character-dto';

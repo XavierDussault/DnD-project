@@ -4,8 +4,8 @@ import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
 import { Rarity } from '~dtos/enums/equipment/rarity';
 import { MoneyType } from '~dtos/enums/money-type';
 import { Source } from '~dtos/enums/source';
-import { resolveBuffValue } from '../../equipment-utils';
-import { BONUS_BUFFS } from './buffs';
+import { resolveBuffValue } from "~dtos/utils/equipmentUtils";
+import { BONUS_BUFFS } from './buffs-2014';
 
 const descriptionEn = (itemName: string, isFireArm: boolean) => ({
   paragraphs: [
@@ -60,12 +60,12 @@ const BASE_AMMUNITIONS: Equipment[] = [
     cost: { value: 1, currency: MoneyType.GOLD },
   },
   {
-    ...base(null, null, true),
+    ...base("", "", true),
     name: EquipmentName.BULLETS_MODERN,
     weight: 1,
   },
   {
-    ...base(null, null, true),
+    ...base("", "", true),
     name: EquipmentName.BULLETS_RENAISSANCE,
     weight: 2,
     cost: { value: 3, currency: MoneyType.GOLD },
@@ -98,7 +98,7 @@ const MAGIC_AMMUNITIONS: Equipment[] = [
     }),
   ),
   {
-    ...base(null, null),
+    ...base("", ""),
     name: EquipmentName.ARROW_OF_SLAYING,
     rarity: Rarity.VERY_RARE,
     isMagical: true,

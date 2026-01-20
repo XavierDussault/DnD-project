@@ -2,7 +2,7 @@ import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
 import { SpeciesFeature } from "./species";
 import { Condition } from "~dtos/enums/conditions";
 import { DamageType } from "~dtos/enums/damage-type";
-import { WeaponGroup } from "~dtos/enums/equipment/weapon-classification";
+import { WeaponGroupName } from "~dtos/enums/equipment/weapon-classification";
 import {
   BREWER_SUPPLIES,
   MASON_TOOLS,
@@ -54,10 +54,10 @@ export const DWARVEN_COMBAT_TRAINING: SpeciesFeature = {
   name: SpeciesFeatureName.DWARVEN_COMBAT_TRAINING,
   weapons: {
     proficiencie: [
-      WeaponGroup.BATTLEAXE,
-      WeaponGroup.HANDAXE,
-      WeaponGroup.LIGHT_HAMMER,
-      WeaponGroup.WARHAMMER,
+      WeaponGroupName.BATTLEAXE,
+      WeaponGroupName.HANDAXE,
+      WeaponGroupName.LIGHT_HAMMER,
+      WeaponGroupName.WARHAMMER,
     ],
   },
   descriptionEn: {
@@ -311,9 +311,9 @@ export const DROW_WEAPON_TRAINING: SpeciesFeature = {
   name: SpeciesFeatureName.DROW_WEAPON_TRAINING,
   weapons: {
     proficiencie: [
-      WeaponGroup.RAPIER,
-      WeaponGroup.SHORTSWORD,
-      WeaponGroup.HAND_CROSSBOW,
+      WeaponGroupName.RAPIER,
+      WeaponGroupName.SHORTSWORD,
+      WeaponGroupName.HAND_CROSSBOW,
     ],
   },
   descriptionEn: {
@@ -378,10 +378,10 @@ export const ELF_WEAPON_TRAINING: SpeciesFeature = {
   name: SpeciesFeatureName.ELF_WEAPON_TRAINING,
   weapons: {
     proficiencie: [
-      WeaponGroup.LONGSWORD,
-      WeaponGroup.SHORTSWORD,
-      WeaponGroup.SHORTBOW,
-      WeaponGroup.LONGBOW,
+      WeaponGroupName.LONGSWORD,
+      WeaponGroupName.SHORTSWORD,
+      WeaponGroupName.SHORTBOW,
+      WeaponGroupName.LONGBOW,
     ],
   },
   descriptionEn: {

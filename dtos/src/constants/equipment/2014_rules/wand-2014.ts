@@ -9,7 +9,7 @@ import { createDescriptionTable } from '~dtos/utils/descriptionsUtils';
 import {
   meetsSpellCastingAtunementCondition,
   rechargeChargesBasedOnDiceRoll,
-} from '../../equipment-utils';
+} from '~dtos/utils/equipmentUtils';
 
 const base = (
   rarity: Rarity,

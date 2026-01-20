@@ -4,7 +4,7 @@ import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import {
   WeaponCategory,
-  WeaponGroup,
+  WeaponGroupName,
 } from "~dtos/enums/equipment/weapon-classification";
 import { SKILLS } from "../skills";
 import { Source } from "~dtos/enums/source";
@@ -35,10 +35,10 @@ export const BARD_2014: CharacterClass = {
     armor: [ArmorType.LIGHT],
     weapons: [
       WeaponCategory.SIMPLE,
-      WeaponGroup.HAND_CROSSBOW,
-      WeaponGroup.LONGSWORD,
-      WeaponGroup.RAPIER,
-      WeaponGroup.SHORTBOW,
+      WeaponGroupName.HAND_CROSSBOW,
+      WeaponGroupName.LONGSWORD,
+      WeaponGroupName.RAPIER,
+      WeaponGroupName.SHORTBOW,
     ],
     tools: {
       types: ALL_TOOLS.filter(

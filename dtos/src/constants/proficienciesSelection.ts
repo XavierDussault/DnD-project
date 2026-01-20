@@ -4,7 +4,7 @@ import { Language } from "~dtos/enums/languages/languages";
 import { OptionGroup } from "./classes/character-class";
 import {
   WeaponCategory,
-  WeaponGroup,
+  WeaponGroupName,
 } from "~dtos/enums/equipment/weapon-classification";
 import { ArmorType } from "~dtos/enums/armor-type";
 
@@ -13,7 +13,7 @@ export interface ProficienciesSelection {
     | Tool
     | Skill
     | Language
-    | WeaponGroup
+    | WeaponGroupName
     | WeaponCategory
     | ArmorType
   )[];

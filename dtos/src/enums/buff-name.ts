@@ -6,6 +6,7 @@ export enum BuffName {
   PLUS_2 = "+2",
   PLUS_3 = "+3",
   MITHRAL = "Mithral",
+  BERSERKER_AXE = "Berserker Axe",
   DANCING_SWORD = "Dancing Sword",
   DEFENDER = "Defender",
   DRAGON_SCALE_MAIL = "Dragon Scale Mail",

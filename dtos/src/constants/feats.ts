@@ -15,7 +15,7 @@ import {
 } from "~dtos/utils/spellsUtils";
 import { ClassName } from "~dtos/enums/class-name";
 import { mapManeuver } from "./subClasses/Fighter/fighterHelper";
-import { WEAPONS } from "~dtos/constants/equipment/weapon";
+import { WEAPON_GROUPS } from "~dtos/constants/equipment/weapon-group";
 import { ALL_TOOLS } from "~dtos/constants/equipment/tool";
 import { SKILLS } from "./skills";
 import { getTotalAbilityScore } from "./utils/classes-utils";
@@ -2599,7 +2599,7 @@ const WEAPON_MASTER: Feat = {
       isInfinite: false,
       section: "species",
       type: "weapons",
-      options: WEAPONS.map((weapon) => ({
+      options: WEAPON_GROUPS.map((weapon) => ({
         text: weapon.type,
         value: weapon.type,
       })),

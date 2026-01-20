@@ -13,9 +13,9 @@ import { LimitedUse } from "./limited-use";
 
 export default interface EquipmentBuff {
   name: BuffName;
-  rarity: Rarity | ((equipmment: Equipment) => Rarity);
-  en: string | ((equipmment: string) => string);
-  fr: string | ((equipmment: string) => string);
+  rarity: Rarity | ((equipment?: Equipment) => Rarity);
+  en: string | ((equipment: string) => string);
+  fr: string | ((equipment: string) => string);
   requireAttunement: {
     needsAttunement: boolean;
     condition?: (character: Character) => boolean;
@@ -25,10 +25,10 @@ export default interface EquipmentBuff {
   buff: {
     descriptionEn:
       | ExplanationSectionText
-      | ((equipmment: Equipment) => ExplanationSectionText);
+      | ((equipment?: Equipment) => ExplanationSectionText);
     descriptionFr:
       | ExplanationSectionText
-      | ((equipmment: Equipment) => ExplanationSectionText);
+      | ((equipment?: Equipment) => ExplanationSectionText);
     stackingBonus?: { ability: Ability; score: number };
     setScore?: { ability: Ability; score: number };
     initiativeAdvantage?: boolean;
@@ -47,14 +47,14 @@ export default interface EquipmentBuff {
     damageVulnerability?: DamageType[];
     conditionAdvantage?: Condition[];
     conditionImmunity?: Condition[];
-    attackBonus?: number | ((equipmment: Equipment) => number);
-    damageBonus?: number | ((equipmment: Equipment) => number);
+    attackBonus?: number | ((equipment?: Equipment) => number);
+    damageBonus?: number | ((equipment?: Equipment) => number);
     spellSaveDCBonus?: number;
     spellAttackBonus?: number;
     savingThrowBonus?: number;
     abilitiesBonus?: { ability: Ability; bonus: number }[];
     strengthRequirement?: number;
-    armorClassBonus?: number | ((equipmment: Equipment) => number);
+    armorClassBonus?: number | ((equipment?: Equipment) => number);
     unarmoredArmorClass?: number;
     proficiencyBonus?: number;
     languages?: Language[];

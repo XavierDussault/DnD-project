@@ -1,10 +1,10 @@
 import {
   WeaponCategory,
-  WeaponGroup,
+  WeaponGroupName,
 } from "~dtos/enums/equipment/weapon-classification";
 
 type WeaponsText = {
-  [key in WeaponCategory | WeaponGroup]: string;
+  [key in WeaponCategory | WeaponGroupName]: string;
 };
 
 export default WeaponsText;

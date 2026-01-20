@@ -1,8 +1,19 @@
-import { STEALTH } from '~dtos/constants/skills';
-import { ArmorType } from '~dtos/enums/armor-type';
-import { ArmorCategoryName } from '~dtos/enums/equipment/armor-category-name';
-import { MoneyType } from '~dtos/enums/money-type';
-import ArmorCategory from '~dtos/types/armor-category';
+import Money from "~dtos/dto/money";
+import { ArmorType } from "~dtos/enums/armor-type";
+import { ArmorCategoryName } from "~dtos/enums/equipment/armor-category-name";
+import { MoneyType } from "~dtos/enums/money-type";
+import DescriptionText from "~dtos/utils/DescriptionText";
+import { Skill, STEALTH } from "../skills";
+
+export default interface ArmorCategory extends DescriptionText {
+  name: ArmorCategoryName;
+  armorType: ArmorType;
+  armorClass: number;
+  weight: number;
+  cost: Money;
+  strengthRequirement?: number;
+  skillDisadvantage: Skill[];
+}
 
 export const BREASTPLATE: ArmorCategory = {
   name: ArmorCategoryName.BREASTPLATE,
@@ -43,7 +54,7 @@ export const CHAIN_MAIL: ArmorCategory = {
     paragraphs: [
       {
         content: [
-          'Made of interlocking metal rings, chain mail includes a layer of quilted fabric worn underneath the mail to prevent chafing and to cushion the impact of blows. The suit includes gauntlets.',
+          "Made of interlocking metal rings, chain mail includes a layer of quilted fabric worn underneath the mail to prevent chafing and to cushion the impact of blows. The suit includes gauntlets.",
         ],
       },
     ],
@@ -104,7 +115,7 @@ export const HALF_PLATE: ArmorCategory = {
     paragraphs: [
       {
         content: [
-          'Cette armure se compose de plaques de métal qui couvrent la majorité du corps de son porteur. Par contre, ses jambes sont seulement protégées par des grèves attachées par des lanières de cuir.',
+          "Cette armure se compose de plaques de métal qui couvrent la majorité du corps de son porteur. Par contre, ses jambes sont seulement protégées par des grèves attachées par des lanières de cuir.",
         ],
       },
     ],
@@ -119,7 +130,7 @@ export const HIDE: ArmorCategory = {
   skillDisadvantage: [],
   descriptionEn: {
     paragraphs: [
-      { content: ['This crude armor consists of thick furs and pelts.'] },
+      { content: ["This crude armor consists of thick furs and pelts."] },
     ],
   },
   descriptionFr: {
@@ -143,7 +154,7 @@ export const LEATHER: ArmorCategory = {
     paragraphs: [
       {
         content: [
-          'The breastplate and shoulder protectors of this armor are made of leather that has been stiffened by being boiled in oil. The rest of the armor is made of softer and more flexible materials.',
+          "The breastplate and shoulder protectors of this armor are made of leather that has been stiffened by being boiled in oil. The rest of the armor is made of softer and more flexible materials.",
         ],
       },
     ],
@@ -169,7 +180,7 @@ export const PADDED: ArmorCategory = {
     paragraphs: [
       {
         content: [
-          'Padded armor consists of quilted layers of cloth and batting.',
+          "Padded armor consists of quilted layers of cloth and batting.",
         ],
       },
     ],
@@ -178,7 +189,7 @@ export const PADDED: ArmorCategory = {
     paragraphs: [
       {
         content: [
-          'Une armure matelassée est faite de plusieurs couches de tissus rembourrées.',
+          "Une armure matelassée est faite de plusieurs couches de tissus rembourrées.",
         ],
       },
     ],
@@ -196,7 +207,7 @@ export const PLATE: ArmorCategory = {
     paragraphs: [
       {
         content: [
-          'Plate consists of shaped, interlocking metal plates to cover the entire body. A suit of plate includes gauntlets, heavy leather boots, a visored helmet, and thick layers of padding underneath the armor. Buckles and straps distribute the weight over the body.',
+          "Plate consists of shaped, interlocking metal plates to cover the entire body. A suit of plate includes gauntlets, heavy leather boots, a visored helmet, and thick layers of padding underneath the armor. Buckles and straps distribute the weight over the body.",
         ],
       },
     ],
@@ -248,7 +259,7 @@ export const SCALE_MAIL: ArmorCategory = {
     paragraphs: [
       {
         content: [
-          'This armor consists of a coat and leggings (and perhaps a separate skirt) of leather covered with overlapping pieces of metal, much like the scales of a fish. The suit includes gauntlets.',
+          "This armor consists of a coat and leggings (and perhaps a separate skirt) of leather covered with overlapping pieces of metal, much like the scales of a fish. The suit includes gauntlets.",
         ],
       },
     ],
@@ -274,7 +285,7 @@ export const SPIKED_ARMOR: ArmorCategory = {
     paragraphs: [
       {
         content: [
-          'Spiked armor is a rare type of medium armor made by dwarves. It consists of a leather coat and leggings covered with spikes that are usually made of metal.',
+          "Spiked armor is a rare type of medium armor made by dwarves. It consists of a leather coat and leggings covered with spikes that are usually made of metal.",
         ],
       },
     ],
@@ -301,7 +312,7 @@ export const SPLINT: ArmorCategory = {
     paragraphs: [
       {
         content: [
-          'This armor is made of narrow vertical strips of metal riveted to a backing of leather that is worn over cloth padding. Flexible chain mail protects the joints.',
+          "This armor is made of narrow vertical strips of metal riveted to a backing of leather that is worn over cloth padding. Flexible chain mail protects the joints.",
         ],
       },
     ],
@@ -327,7 +338,7 @@ export const STUDDED_LEATHER: ArmorCategory = {
     paragraphs: [
       {
         content: [
-          'Made from tough but flexible leather, studded leather is reinforced with close-set rivets or spikes.',
+          "Made from tough but flexible leather, studded leather is reinforced with close-set rivets or spikes.",
         ],
       },
     ],
@@ -353,7 +364,7 @@ export const SHIELD: ArmorCategory = {
     paragraphs: [
       {
         content: [
-          'Shields require the Utilize action to Don or Doff. You gain the Armor Class benefit of a Shield only if you have training with it.',
+          "Shields require the Utilize action to Don or Doff. You gain the Armor Class benefit of a Shield only if you have training with it.",
         ],
       },
     ],

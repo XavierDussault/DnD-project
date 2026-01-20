@@ -5,7 +5,7 @@ import { Source } from "~dtos/enums/source";
 import { ArmorType } from "~dtos/enums/armor-type";
 import {
   WeaponCategory,
-  WeaponGroup,
+  WeaponGroupName,
 } from "~dtos/enums/equipment/weapon-classification";
 import { THIEVES_TOOLS } from "~dtos/constants/equipment/tool";
 import {
@@ -45,10 +45,10 @@ export const ROGUE_2014: CharacterClass = {
     armor: [ArmorType.LIGHT],
     weapons: [
       WeaponCategory.SIMPLE,
-      WeaponGroup.HAND_CROSSBOW,
-      WeaponGroup.LONGSWORD,
-      WeaponGroup.RAPIER,
-      WeaponGroup.SHORTSWORD,
+      WeaponGroupName.HAND_CROSSBOW,
+      WeaponGroupName.LONGSWORD,
+      WeaponGroupName.RAPIER,
+      WeaponGroupName.SHORTSWORD,
     ],
     tools: [THIEVES_TOOLS],
     skills: {

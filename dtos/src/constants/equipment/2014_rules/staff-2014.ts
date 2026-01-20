@@ -12,7 +12,7 @@ import { createDescriptionTable } from '~dtos/utils/descriptionsUtils';
 import {
   meetsClassAtunementCondition,
   rechargeChargesBasedOnDiceRoll,
-} from '../../equipment-utils';
+} from '~dtos/utils/equipmentUtils';
 
 const base = (
   rarity: Rarity,

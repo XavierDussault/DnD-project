@@ -1,7 +1,7 @@
 import { ClassName } from "~dtos/enums/class-name";
 import { CharacterClass } from "./character-class";
 import { Ability } from "~dtos/enums/ability";
-import { WeaponGroup } from "~dtos/enums/equipment/weapon-classification";
+import { WeaponGroupName } from "~dtos/enums/equipment/weapon-classification";
 import {
   ARCANA,
   DECEPTION,
@@ -35,11 +35,11 @@ export const SORCERER_2014: CharacterClass = {
     savingThrows: [Ability.CONSTITUTION, Ability.CHARISMA],
     armor: [],
     weapons: [
-      WeaponGroup.DAGGER,
-      WeaponGroup.DART,
-      WeaponGroup.SLING,
-      WeaponGroup.QUARTERSTAFF,
-      WeaponGroup.LIGHT_CROSSBOW,
+      WeaponGroupName.DAGGER,
+      WeaponGroupName.DART,
+      WeaponGroupName.SLING,
+      WeaponGroupName.QUARTERSTAFF,
+      WeaponGroupName.LIGHT_CROSSBOW,
     ],
     tools: [],
     skills: {

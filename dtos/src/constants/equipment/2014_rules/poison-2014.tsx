@@ -14,23 +14,23 @@ enum AffectType {
 
 const affectedText = {
   en: {
-    INGESTED:
+    [AffectType.INGESTED]:
       '<strong>Ingestion.</strong> A creature must swallow an entire dose of ingested poison to suffer its effects. The dose can be delivered in food or a liquid. You may decide that a partial dose has a reduced effect, such as allowing advantage on the saving throw or dealing only half damage on a failed save.',
-    INHALED:
+    [AffectType.INHALED]:
       "<strong>Inhaled.</strong> These poisons are powders or gases that take effect when inhaled. Blowing the powder or releasing the gas subjects creatures in a 5-foot cube to its effect. The resulting cloud dissipates immediately afterward. Holding one's breath is ineffective against inhaled poisons, as they affect nasal membranes, tear ducts, and other parts of the body.",
-    CONTACT:
+    [AffectType.CONTACT]:
       '<strong>Contact.</strong> Contact poison can be smeared on an object and remains potent until it is touched or washed off. A creature that touches contact poison with exposed skin suffers its effects.',
-    INJURY:
+    [AffectType.INJURY]:
       '<strong>Injury.</strong> Injury poison can be applied to weapons, ammunition, trap components, and other objects that deal piercing or slashing damage and remains potent until delivered through a wound or washed off. A creature that takes piercing or slashing damage from an object coated with the poison is exposed to its effects.',
   },
   fr: {
-    INGESTED:
+    [AffectType.INGESTED]:
       "<strong>Ingestion.</strong> Une créature doit ingérer la dose complète de poison pour subir ses effets. Ce poison peut être administré mélangé à de la nourriture ou à une boisson. Vous pouvez décider qu'une dose partielle aura un effet moindre, par exemple en permettant un bonus au jet de sauvegarde ou en infligeant seulement la moitié des dégâts en cas de jet de sauvegarde raté.",
-    INHALED:
+    [AffectType.INHALED]:
       "<strong>Par inhalation.</strong> Ces poisons sont des poudres ou des gaz qui exercent leur effet lorsqu'ils sont inhalés. Le simple fait de disperser la poudre ou de libérer le gaz affecte les créatures situées dans un cube de 1,5 m de côté. Le nuage de poison se dissipe ensuite immédiatement. Rester avec la respiration retenue est inefficace contre les poisons inhalés, car ils affectent les membranes nasales, les canaux lacrymaux et d'autres parties du corps.",
-    CONTACT:
+    [AffectType.CONTACT]:
       "<strong>Contact.</strong> Un poison à contact peut être appliqué sur un objet et reste actif jusqu'à ce qu'il soit touché ou éliminé par lavage. Toute créature qui entre en contact avec ce poison par la peau nue subit ses effets.",
-    INJURY:
+    [AffectType.INJURY]:
       "<strong>Blessures.</strong> Ce poison peut être appliqué sur les armes, les munitions, les pièges et autres objets infligeant des dégâts perforants ou tranchants, et reste actif jusqu'à ce qu'il pénètre dans une plaie ou soit éliminé par lavage. Toute créature blessée par un objet imprégné de ce poison est exposée à ses effets.",
   },
 };

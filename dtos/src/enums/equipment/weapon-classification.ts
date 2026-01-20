@@ -25,7 +25,7 @@ export enum WeaponProperty {
   SILVERED = "Silvered",
 }
 
-export enum WeaponGroup {
+export enum WeaponGroupName {
   BATTLEAXE = "Battleaxe",
   BLOWGUN = "Blowgun",
   CLUB = "Club",

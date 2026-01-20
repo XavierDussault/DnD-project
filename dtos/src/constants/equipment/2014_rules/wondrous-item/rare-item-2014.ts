@@ -19,7 +19,7 @@ import {
 import {
   meetsClassAtunementCondition,
   rechargeChargesBasedOnDiceRoll,
-} from '../../../equipment-utils';
+} from "~dtos/utils/equipmentUtils";
 
 const base = (
   descriptionEn: string[],

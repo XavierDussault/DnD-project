@@ -4,7 +4,7 @@ import { ClassName } from "~dtos/enums/class-name";
 import { Tool } from "~dtos/constants/equipment/tool";
 import {
   WeaponCategory,
-  WeaponGroup,
+  WeaponGroupName,
 } from "~dtos/enums/equipment/weapon-classification";
 import { Skill } from "../skills";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
@@ -127,7 +127,7 @@ export type SpellCastingMethod = "learned" | "prepared" | "spellbook";
 export interface ProficienciesOptions {
   savingThrows: Ability[];
   armor: ArmorType[];
-  weapons: (WeaponCategory | WeaponGroup)[];
+  weapons: (WeaponCategory | WeaponGroupName)[];
   languages: Language[];
   tools: Tool[] | { types: Tool[]; maxOptions: number };
   skills: { types: Skill[]; maxOptions: number };

@@ -1,27 +1,22 @@
 import { Character } from "~dtos/dto/character-dto";
-import { Damage } from "~dtos/dto/damage";
 import Money from "~dtos/dto/money";
 import { Ability } from "~dtos/enums/ability";
+import { BuffName } from "~dtos/enums/buff-name";
 import { Condition } from "~dtos/enums/conditions";
 import { DamageType } from "~dtos/enums/damage-type";
 import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
 import { ToolName } from "~dtos/enums/equipment/tools/tool-name";
-import {
-  WeaponCategory,
-  WeaponGroup,
-  WeaponProperty,
-  WeaponType,
-} from "~dtos/enums/equipment/weapon-classification";
+import { WeaponGroupName } from "~dtos/enums/equipment/weapon-classification";
 import { Language } from "~dtos/enums/languages/languages";
-import ArmorCategory from "~dtos/types/armor-category";
+import ArmorCategory from "~dtos/constants/equipment/armor-category";
 import { LimitedUse } from "~dtos/types/limited-use";
 import RuleReference from "~dtos/types/rule-reference";
 import DescriptionText from "~dtos/utils/DescriptionText";
 import { Skill } from "../skills";
 import { SpellName } from "../spells/basic-rules-2014/spell-name";
-import { BuffName } from "~dtos/enums/buff-name";
+import { WeaponGroup } from "./weapon-group";
 
 export default interface Equipment extends DescriptionText, RuleReference {
   name: string;
@@ -71,7 +66,6 @@ export default interface Equipment extends DescriptionText, RuleReference {
 export interface Armor extends Equipment {
   armorCategory: ArmorCategory;
   alwaysProficient: boolean;
-  // TODO check for  languages
 }
 
 export interface Scroll extends Equipment {
@@ -80,12 +74,6 @@ export interface Scroll extends Equipment {
 
 export interface Weapon extends Equipment {
   group: WeaponGroup;
-  weaponType: WeaponType;
-  category: WeaponCategory;
-  damage: Damage;
-  properties: WeaponProperty[];
-  reach?: number;
-  range?: { min: number; max: number };
 }
 
 export interface Vehicle extends Equipment {
@@ -107,6 +95,6 @@ export interface EquipmentPack extends Equipment {
 }
 
 export interface EquipmentPackItem {
-  equipmentName: EquipmentName | ToolName | WeaponGroup;
+  equipmentName: EquipmentName | ToolName | WeaponGroupName;
   quantity: number;
 }

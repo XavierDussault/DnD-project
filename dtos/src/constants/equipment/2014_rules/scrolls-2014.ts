@@ -1,16 +1,16 @@
-import { Scroll } from '~dtos/constants/equipment/equipment';
-import { EquipmentName } from '~dtos/enums/equipment/equipment-name';
-import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
-import { Rarity } from '~dtos/enums/equipment/rarity';
-import { SlotRecharge } from '~dtos/enums/slot-recharge';
-import { Source } from '~dtos/enums/source';
-import { createDescriptionTable } from '~dtos/utils/descriptionsUtils';
+import { Scroll } from "~dtos/constants/equipment/equipment";
+import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
+import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
+import { Rarity } from "~dtos/enums/equipment/rarity";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
+import { Source } from "~dtos/enums/source";
+import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 
 const spellScrollDescriptionEn = (spellScroll: SpellScrollInfos) => [
-  'A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class’s spell list, you can read the scroll and cast its spell without providing any material components. Otherwise, the scroll is unintelligible. Casting the spell by reading the scroll requires the spell’s normal casting time. Once the spell is cast, the words on the scroll fade, and it crumbles to dust. If the casting is interrupted, the scroll is not lost.',
-  'If the spell is on your class’s spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 11. On a failed check, the spell disappears from the scroll with no other effect.',
+  "A spell scroll bears the words of a single spell, written in a mystical cipher. If the spell is on your class’s spell list, you can read the scroll and cast its spell without providing any material components. Otherwise, the scroll is unintelligible. Casting the spell by reading the scroll requires the spell’s normal casting time. Once the spell is cast, the words on the scroll fade, and it crumbles to dust. If the casting is interrupted, the scroll is not lost.",
+  "If the spell is on your class’s spell list but of a higher level than you can normally cast, you must make an ability check using your spellcasting ability to determine whether you cast it successfully. The DC equals 11. On a failed check, the spell disappears from the scroll with no other effect.",
   `This scroll contains a 1st level spell. The spell's saving throw DC is ${spellScroll.saveDc} and attack bonus is +${spellScroll.attackBonus}.`,
-  'A wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a spell scroll, the copier must succeed on an Intelligence (Arcana) check with a DC equal to 11. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed.',
+  "A wizard spell on a spell scroll can be copied just as spells in spellbooks can be copied. When a spell is copied from a spell scroll, the copier must succeed on an Intelligence (Arcana) check with a DC equal to 11. If the check succeeds, the spell is successfully copied. Whether the check succeeds or fails, the spell scroll is destroyed.",
 ];
 
 const spellScrollDescriptionFr = (spellScroll: SpellScrollInfos) => [
@@ -41,13 +41,16 @@ const spellScrolls: SpellScrollInfos[] = [
 ];
 
 function base(
-  spellScroll?: SpellScrollInfos,
-  rarity?: Rarity,
+  rarity: Rarity,
+  spellScroll: SpellScrollInfos | null | undefined,
   descriptionEn?: string[],
   descriptionFr?: string[],
 ) {
+  const enContent = spellScroll ? spellScrollDescriptionEn(spellScroll) : (descriptionEn ?? []);
+  const frContent = spellScroll ? spellScrollDescriptionFr(spellScroll) : (descriptionFr ?? []);
+
   return {
-    level: spellScroll.level,
+    level: spellScroll?.level,
     requireAttunement: { needsAttunement: false },
     equipmentType: EquipmentType.SCROLL,
     isContainer: false,
@@ -60,18 +63,14 @@ function base(
     descriptionEn: {
       paragraphs: [
         {
-          content: spellScroll
-            ? spellScrollDescriptionEn(spellScroll)
-            : descriptionEn,
+          content: enContent,
         },
       ],
     },
     descriptionFr: {
       paragraphs: [
         {
-          content: spellScroll
-            ? spellScrollDescriptionFr(spellScroll)
-            : descriptionFr,
+          content: frContent,
         },
       ],
     },
@@ -80,37 +79,37 @@ function base(
 
 export const SCROLLS: Scroll[] = [
   ...spellScrolls.map((spellScroll) => ({
-    ...base(spellScroll),
+    ...base(spellScroll.rarity, spellScroll),
     name: EquipmentName.SPELL_SCROLL,
   })),
   {
     ...base(
-      undefined,
       Rarity.RARE,
+      null,
       [
-        'Each scroll of protection works against a specific type of creature chosen by the DM or determined randomly by rolling on the following table',
+        "Each scroll of protection works against a specific type of creature chosen by the DM or determined randomly by rolling on the following table",
         createDescriptionTable(
-          ['d100', 'Creature Type', 'd100', 'Creature Type'],
+          ["d100", "Creature Type", "d100", "Creature Type"],
           [
-            ['01-10', 'Aberrations', '41-50', 'Fey'],
-            ['11-20', 'Beats', '51-75', 'Fiends'],
-            ['21-30', 'Celestials', '76-80', 'Plants'],
-            ['31-40', 'Elementals', '81-00', 'Undead'],
+            ["01-10", "Aberrations", "41-50", "Fey"],
+            ["11-20", "Beats", "51-75", "Fiends"],
+            ["21-30", "Celestials", "76-80", "Plants"],
+            ["31-40", "Elementals", "81-00", "Undead"],
           ],
         ),
-        'Using an action to read the scroll encloses you in a invisible barrier that extends from you to form a 5-foot radius, 10-foot-high cylinder. For 5 minutes, this barrier prevents creatures of the specified type from entering or affecting anything within the cylinder. ',
-        'The cylinder moves with you and remains centered on you. However, if you move in such a way that a creature of the specified type would be inside the cylinder, the effect ends.',
-        'A creature can attempt to overcome the barrier by using an action to make a DC 15 Charisma check. On a success, the creature ceases to be affected by the barrier.',
+        "Using an action to read the scroll encloses you in a invisible barrier that extends from you to form a 5-foot radius, 10-foot-high cylinder. For 5 minutes, this barrier prevents creatures of the specified type from entering or affecting anything within the cylinder. ",
+        "The cylinder moves with you and remains centered on you. However, if you move in such a way that a creature of the specified type would be inside the cylinder, the effect ends.",
+        "A creature can attempt to overcome the barrier by using an action to make a DC 15 Charisma check. On a success, the creature ceases to be affected by the barrier.",
       ],
       [
-        'Chaque parchemin de protection fonctionne contre un type spécifique de créature choisi par le DM ou déterminé aléatoirement en lançant sur le tableau suivant',
+        "Chaque parchemin de protection fonctionne contre un type spécifique de créature choisi par le DM ou déterminé aléatoirement en lançant sur le tableau suivant",
         createDescriptionTable(
-          ['d100', 'Type de créature', 'd100', 'Type de créature'],
+          ["d100", "Type de créature", "d100", "Type de créature"],
           [
-            ['01-10', 'Aberrations', '41-50', 'Fées'],
-            ['11-20', 'Bêtes', '51-75', 'Démons'],
-            ['21-30', 'Célestes', '76-80', 'Plantes'],
-            ['31-40', 'Élémentaires', '81-00', 'Morts-vivants'],
+            ["01-10", "Aberrations", "41-50", "Fées"],
+            ["11-20", "Bêtes", "51-75", "Démons"],
+            ["21-30", "Célestes", "76-80", "Plantes"],
+            ["31-40", "Élémentaires", "81-00", "Morts-vivants"],
           ],
         ),
         "Utiliser une action pour lire le parchemin vous enferme dans une barrière invisible qui s'étend autour de vous pour former un cylindre de 5 pieds de rayon et 10 pieds de haut. Pendant 5 minutes, cette barrière empêche les créatures du type spécifié d'entrer dans le cylindre ou d'en affecter quoi que ce soit.",

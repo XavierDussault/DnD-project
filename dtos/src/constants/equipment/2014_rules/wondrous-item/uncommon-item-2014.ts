@@ -1,8 +1,3 @@
-import {
-  meetsClassAtunementCondition,
-  meetsSpellCastingAtunementCondition,
-  rechargeChargesBasedOnDiceRoll,
-} from 'src/equipment/domain/equipment-utils';
 import Equipment from '~dtos/constants/equipment/equipment';
 import { STEALTH } from '~dtos/constants/skills';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
@@ -20,6 +15,11 @@ import {
   createDescriptionTable,
   createUnorderedListDescription,
 } from '~dtos/utils/descriptionsUtils';
+import {
+  meetsClassAtunementCondition,
+  meetsSpellCastingAtunementCondition,
+  rechargeChargesBasedOnDiceRoll,
+} from "~dtos/utils/equipmentUtils";
 
 const base = (
   descriptionEn: string[],
@@ -1013,7 +1013,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       recharge: SlotRecharge.DAY,
       rechargeAmount: 'all' as const,
     },
-    condition: (character) =>
+    condition: (character:Character) =>
       meetsClassAtunementCondition(character, [ClassName.BARD]),
     en: 'requires attunement by a Bard',
     fr: 'harmonisation requise avec un Barde',

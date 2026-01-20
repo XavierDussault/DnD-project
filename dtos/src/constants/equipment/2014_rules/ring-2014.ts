@@ -5,7 +5,7 @@ import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
 import { Rarity } from '~dtos/enums/equipment/rarity';
 import { SlotRecharge } from '~dtos/enums/slot-recharge';
 import { Source } from '~dtos/enums/source';
-import { rechargeChargesBasedOnDiceRoll } from '../../equipment-utils';
+import { rechargeChargesBasedOnDiceRoll } from '~dtos/utils/equipmentUtils';
 
 import { DamageType } from '~dtos/enums/damage-type';
 import { AQUAN, AURAN, IGNAN, TERRAN } from '~dtos/enums/languages/languages';
