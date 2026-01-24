@@ -8,7 +8,7 @@ import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
 import { ToolName } from "~dtos/enums/equipment/tools/tool-name";
-import { WeaponGroupName } from "~dtos/enums/equipment/weapon-classification";
+import { WeaponGroupName, WeaponProperty } from "~dtos/enums/equipment/weapon-classification";
 import { Language } from "~dtos/enums/languages/languages";
 import ArmorCategory from "~dtos/constants/equipment/armor-category";
 import { LimitedUse } from "~dtos/types/limited-use";
@@ -73,7 +73,10 @@ export interface Scroll extends Equipment {
 }
 
 export interface Weapon extends Equipment {
-  group: WeaponGroup;
+  weaponGroup: WeaponGroup;
+  properties: WeaponProperty[];
+    reach?: number;
+    range?: { min: number; max: number };
 }
 
 export interface Vehicle extends Equipment {

@@ -20,7 +20,7 @@ import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ALL_TOOLS, Tool } from "~dtos/constants/equipment/tool";
 import {
   WeaponCategory,
-  WeaponGroup,
+  WeaponGroupName,
 } from "~dtos/enums/equipment/weapon-classification";
 import { translateOptionText } from "../../../builder.utils";
 import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
@@ -196,7 +196,7 @@ function formatArmor(text: ArmorText, lang: string, armor: ArmorType[]) {
 function formatWeapons(
   text: WeaponsText,
   lang: string,
-  weapons: (WeaponCategory | WeaponGroup)[],
+  weapons: (WeaponCategory | WeaponGroupName)[],
 ) {
   const categories = weapons.filter((w) =>
     Object.values(WeaponCategory).includes(w as WeaponCategory),

@@ -17,6 +17,7 @@ export enum BuffName {
   HOLY_AVENGER = "Holy Avenger",
   LUCK_BLADE = "Luck Blade",
   MARINERS_ARMOR = "Mariner's Armor",
+  NINE_LIVES_STEALER = "Nine Lives Stealer",
   SWORD_OF_LIFE_STEALING = "Sword of Life Stealing",
   SWORD_OF_SHARPNESS = "Sword of Sharpness",
   SWORD_OF_VENGEANCE = "Sword of Vengeance",

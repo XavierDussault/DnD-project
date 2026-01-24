@@ -19,7 +19,7 @@ import { SourceCategory } from "~dtos/enums/source-category";
 import { THIEVES_TOOLS, Tool } from "~dtos/constants/equipment/tool";
 import {
   WeaponCategory,
-  WeaponGroup,
+  WeaponGroupName,
 } from "~dtos/enums/equipment/weapon-classification";
 import { equalsSpell } from "~dtos/utils/spellsUtils";
 import { mapSourceToSourceCategory } from "./components/Background/utils/backgroundUtils";
@@ -48,7 +48,7 @@ export function getSelectedChoices(character: Character): Set<string> {
     readonly (
       | ArmorType
       | WeaponCategory
-      | WeaponGroup
+      | WeaponGroupName
       | Ability
       | Tool
       | Skill

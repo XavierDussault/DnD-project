@@ -674,7 +674,7 @@ export const GIANT_SLAYER_BUFF: EquipmentBuff = {
         {
           content: [
             "Vous bénéficiez d'un bonus de +1 aux jets d'attaque et de dégâts effectués avec cette arme magique.",
-            `Lorsque vous touchez un géant avec cette arme, le géant subit 2d6 dégâts supplémentaires du type de l'arme et doit réussir un jet de sauvegarde de Force DD 15 ou tomber à terre. Aux fins de cette arme, « géant » fait référence à toute créature de type géant, y compris les ettins et les trolls.`,
+            `Lorsque vous touchez un géant avec cette arme, le géant subit 2d6 dégâts supplémentaires du type de l'arme et doit réussir un jet de sauvegarde de Force DC 15 ou tomber à terre. Aux fins de cette arme, « géant » fait référence à toute créature de type géant, y compris les ettins et les trolls.`,
           ],
         },
       ],
@@ -730,9 +730,9 @@ export const LUCK_BLADE_BUFF: EquipmentBuff = {
   en: (equipment: string) => `Luck Blade ${equipment}`,
   fr: (equipment: string) => `Lame porte-bonheur, ${equipment}`,
   buff: {
-    damageBonus: +1,
-    attackBonus: +1,
-    savingThrowBonus: +1,
+    damageBonus: 1,
+    attackBonus: 1,
+    savingThrowBonus: 1,
     uses: {
       amount: rechargeChargesBasedOnDiceRoll(4, -1),
       recharge: SlotRecharge.NONE,
@@ -757,6 +757,45 @@ export const LUCK_BLADE_BUFF: EquipmentBuff = {
             "Vous bénéficiez d'un bonus de +1 aux jets d'attaque et de dégâts effectués avec cette arme magique. Tant que l'épée est sur vous, vous bénéficiez également d'un bonus de +1 aux jets de sauvegarde.",
             "<strong>Chance.</strong> Si l'épée est sur vous, vous pouvez faire appel à sa chance (aucune action requise) pour relancer un jet d'attaque, un test de caractéristique ou un jet de sauvegarde que vous n'aimez pas. Vous devez utiliser le deuxième jet. Cette propriété ne peut pas être utilisée à nouveau avant la prochaine aube.",
             "<strong>Souhait.</strong> L'épée a 1d4–1 charges. Tant que vous la tenez, vous pouvez utiliser une action pour dépenser 1 charge et lancer le sort Souhait à partir de celle-ci. Cette propriété ne peut pas être utilisée à nouveau avant la prochaine aube. L'épée perd cette propriété si elle n'a plus de charges.",
+          ],
+        },
+      ],
+    },
+  },
+};
+
+export const NINE_LIVES_STEALER_BUFF: EquipmentBuff = {
+  name: BuffName.NINE_LIVES_STEALER,
+  rarity: Rarity.VERY_RARE,
+  requireAttunement: {
+    needsAttunement: true,
+  },
+  en: (equipment: string) => `Nine Lives Stealer ${equipment}`,
+  fr: (equipment: string) => `${equipment} voleuse de vies`,
+  buff: {
+    damageBonus: 2,
+    attackBonus: 2,
+    uses: {
+      amount: rechargeChargesBasedOnDiceRoll(8, 1),
+      recharge: SlotRecharge.NONE,
+      rechargeAmount: 0,
+    },
+    descriptionEn: {
+      paragraphs: [
+        {
+          content: [
+            "You gain a +2 bonus to attack rolls and damage rolls made with this magic weapon.",
+            "<strong>Life Stealing.</strong> The weapon has 1d8 + 1 charges. When you attack a creature that has fewer than 100 Hit Points with this weapon and roll a 20 on the d20 for the attack roll, the creature must succeed on a DC 15 Constitution saving throw or be slain instantly as the sword tears its life force from its body. Constructs and Undead succeed on the save automatically. The weapon loses 1 charge if the creature is slain. When the weapon has no charges remaining, it loses this property.",
+          ],
+        },
+      ],
+    },
+    descriptionFr: {
+      paragraphs: [
+        {
+          content: [
+            "Vous bénéficiez d'un bonus de +2 aux jets d'attaque et de dégâts effectués avec cette arme magique.",
+            "<strong>Vol de vie.</strong> L'arme a 1d8 + 1 charges. Lorsque vous attaquez une créature qui a moins de 100 points de vie avec cette arme et que vous obtenez un 20 naturel sur le d20 pour le jet d'attaque, la créature doit réussir un jet de sauvegarde de Constitution DC 15 ou être tuée instantanément lorsque l'épée arrache sa force vitale de son corps. Les construits et les morts-vivants réussissent automatiquement le jet de sauvegarde. L'arme perd 1 charge si la créature est tuée. Lorsque l'arme n'a plus de charges, elle perd cette propriété.",
           ],
         },
       ],
@@ -857,7 +896,7 @@ export const SWORD_OF_VENGEANCE_BUFF: EquipmentBuff = {
           content: [
             "Vous bénéficiez d'un bonus de +1 aux jets d'attaque et de dégâts effectués avec cette arme magique.",
             "<strong>Malédiction.</strong> Cette épée est maudite et possédée par un esprit vengeur. S'y harmoniser étend la malédiction à vous-même. Tant que vous restez maudit, vous ne voulez pas vous séparer de l'épée, la gardant sur vous en tout temps. Tant que vous êtes harmonisé avec cette arme, vous avez un désavantage aux jets d'attaque effectués avec des armes autres que celle-ci.",
-            "De plus, tant que l'épée est sur vous, vous devez réussir un jet de sauvegarde de Sagesse DD 15 chaque fois que vous subissez des dégâts au combat. En cas d'échec, vous devez attaquer la créature qui vous a infligé des dégâts jusqu'à ce que vous tombiez à 0 point de vie ou qu'elle le fasse, ou jusqu'à ce que vous ne puissiez plus atteindre la créature pour lui porter une attaque de mêlée.",
+            "De plus, tant que l'épée est sur vous, vous devez réussir un jet de sauvegarde de Sagesse DC 15 chaque fois que vous subissez des dégâts au combat. En cas d'échec, vous devez attaquer la créature qui vous a infligé des dégâts jusqu'à ce que vous tombiez à 0 point de vie ou qu'elle le fasse, ou jusqu'à ce que vous ne puissiez plus atteindre la créature pour lui porter une attaque de mêlée.",
             "Vous pouvez briser la malédiction de la manière habituelle. Alternativement, lancer Bannissement sur l'épée force l'esprit vengeur à la quitter. L'épée devient alors une arme +1 sans autres propriétés.",
           ],
         },
@@ -890,7 +929,7 @@ export const SWORD_OF_WOUNDING_BUFF: EquipmentBuff = {
         {
           content: [
             "Les points de vie perdus à cause des dégâts de cette arme ne peuvent être récupérés que par un repos court ou long, et non par régénération, magie ou tout autre moyen.",
-            "Une fois par tour, lorsque vous touchez une créature avec une attaque utilisant cette arme magique, vous pouvez blesser la cible. Au début de chacun des tours de la créature blessée, elle subit 1d4 dégâts nécrotiques pour chaque fois que vous l'avez blessée, et elle peut alors effectuer un jet de sauvegarde de Constitution DD 15, mettant fin à l'effet de toutes ces blessures sur elle en cas de réussite. Alternativement, la créature blessée, ou une créature située à moins de 5 pieds d'elle, peut utiliser une action pour effectuer un test de Sagesse (Médecine) DD 15, mettant fin à l'effet de ces blessures sur elle en cas de réussite.",
+            "Une fois par tour, lorsque vous touchez une créature avec une attaque utilisant cette arme magique, vous pouvez blesser la cible. Au début de chacun des tours de la créature blessée, elle subit 1d4 dégâts nécrotiques pour chaque fois que vous l'avez blessée, et elle peut alors effectuer un jet de sauvegarde de Constitution DC 15, mettant fin à l'effet de toutes ces blessures sur elle en cas de réussite. Alternativement, la créature blessée, ou une créature située à moins de 5 pieds d'elle, peut utiliser une action pour effectuer un test de Sagesse (Médecine) DC 15, mettant fin à l'effet de ces blessures sur elle en cas de réussite.",
           ],
         },
       ],
@@ -971,6 +1010,7 @@ export const WEAPON_OF_WARNING_BUFF: EquipmentBuff = {
   en: (equipment: string) => `Weapon of Warning ${equipment}`,
   fr: (equipment: string) => `Arme vigilante, ${equipment}`,
   buff: {
+    initiativeAdvantage: true,
     descriptionEn: {
       paragraphs: [
         {

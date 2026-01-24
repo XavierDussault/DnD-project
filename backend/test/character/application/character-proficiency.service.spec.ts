@@ -15,7 +15,7 @@ import {
 import { Ability } from '~dtos/enums/ability';
 import {
   WeaponCategory,
-  WeaponGroup,
+  WeaponGroupName,
 } from '~dtos/enums/weapons/weapon-classification';
 import { ArmorType } from '~dtos/enums/armor-type';
 import { COMMON, DRACONIC, ELVISH, ORC } from '~dtos/enums/languages/languages';
@@ -62,7 +62,7 @@ describe('CharacterProficiencyService', () => {
           savingThrows: [Ability.DEXTERITY],
           skills: [ATHLETICS],
           tools: [COBBLER_TOOLS],
-          weapons: [WeaponCategory.MARTIAL, WeaponGroup.BATTLEAXE],
+          weapons: [WeaponCategory.MARTIAL, WeaponGroupName.BATTLEAXE],
         },
       });
     });
@@ -214,10 +214,10 @@ describe('CharacterProficiencyService', () => {
       proficiencyService.addProficiency(
         character,
         'weapons',
-        WeaponGroup.BATTLEAXE,
+        WeaponGroupName.BATTLEAXE,
       );
 
-      expect(character.proficiencies.weapons).toContain(WeaponGroup.BATTLEAXE);
+      expect(character.proficiencies.weapons).toContain(WeaponGroupName.BATTLEAXE);
     });
     it('should add new weaponCategory to proficiencies', () => {
       proficiencyService.addProficiency(
@@ -386,8 +386,8 @@ describe('CharacterProficiencyService', () => {
           tools: [THIEVES_TOOLS],
           weapons: [
             WeaponCategory.MARTIAL,
-            WeaponGroup.SHORTBOW,
-            WeaponGroup.CLUB,
+            WeaponGroupName.SHORTBOW,
+            WeaponGroupName.CLUB,
           ],
           skills: { types: [], maxOptions: 0 },
           languages: [],
@@ -400,8 +400,8 @@ describe('CharacterProficiencyService', () => {
         tools: [THIEVES_TOOLS],
         weapons: [
           WeaponCategory.MARTIAL,
-          WeaponGroup.SHORTBOW,
-          WeaponGroup.CLUB,
+          WeaponGroupName.SHORTBOW,
+          WeaponGroupName.CLUB,
         ],
         skills: [INSIGHT, PERCEPTION],
         languages: [COMMON, ELVISH],
@@ -512,7 +512,7 @@ describe('CharacterProficiencyService', () => {
       proficiencyService.clearClassProficiencies(character, referenceClass);
 
       expect(character.proficiencies.armor).toEqual([]);
-      expect(character.proficiencies.weapons).toEqual([WeaponGroup.SHORTBOW]);
+      expect(character.proficiencies.weapons).toEqual([WeaponGroupName.SHORTBOW]);
       expect(character.proficiencies.tools).toEqual([]);
       expect(character.proficiencies.skills).toEqual([PERCEPTION]);
       expect(character.proficiencies.languages).toEqual([COMMON, ELVISH]);
@@ -533,8 +533,8 @@ describe('CharacterProficiencyService', () => {
         tools: [THIEVES_TOOLS],
         weapons: [
           WeaponCategory.MARTIAL,
-          WeaponGroup.SHORTBOW,
-          WeaponGroup.CLUB,
+          WeaponGroupName.SHORTBOW,
+          WeaponGroupName.CLUB,
         ],
         skills: [INSIGHT, PERCEPTION],
         languages: [COMMON, ELVISH],
@@ -554,7 +554,7 @@ describe('CharacterProficiencyService', () => {
           weapons: { proficiencie: [WeaponCategory.MARTIAL] },
         }),
         createSpeciesFeatureFixture({
-          weapons: { proficiencie: [WeaponGroup.CLUB] },
+          weapons: { proficiencie: [WeaponGroupName.CLUB] },
         }),
         createSpeciesFeatureFixture({
           skills: { proficiencie: [PERCEPTION] },
@@ -569,7 +569,7 @@ describe('CharacterProficiencyService', () => {
           armor: { proficiencie: [ArmorType.MEDIUM] },
         }),
         createSpeciesFeatureFixture({
-          weapons: { proficiencie: [WeaponGroup.SHORTBOW] },
+          weapons: { proficiencie: [WeaponGroupName.SHORTBOW] },
         }),
         createSpeciesFeatureFixture({
           skills: { proficiencie: [INSIGHT] },
@@ -588,8 +588,8 @@ describe('CharacterProficiencyService', () => {
       expect(character.proficiencies.weapons).toEqual(
         expect.arrayContaining([
           WeaponCategory.MARTIAL,
-          WeaponGroup.CLUB,
-          WeaponGroup.SHORTBOW,
+          WeaponGroupName.CLUB,
+          WeaponGroupName.SHORTBOW,
         ]),
       );
       expect(character.proficiencies.tools).toEqual(
@@ -622,7 +622,7 @@ describe('CharacterProficiencyService', () => {
         expect.arrayContaining([ArmorType.LIGHT, ArmorType.MEDIUM]),
       );
       expect(character.proficiencies.weapons).toEqual(
-        expect.arrayContaining([WeaponCategory.MARTIAL, WeaponGroup.CLUB]),
+        expect.arrayContaining([WeaponCategory.MARTIAL, WeaponGroupName.CLUB]),
       );
       expect(character.proficiencies.tools).toEqual(
         expect.arrayContaining([THIEVES_TOOLS]),
@@ -647,7 +647,7 @@ describe('CharacterProficiencyService', () => {
             { id: 'cls.languages', level: 0, value: ELVISH.name },
           ],
           background: [
-            { id: 'bg.weapons', level: 0, value: WeaponGroup.SHORTBOW },
+            { id: 'bg.weapons', level: 0, value: WeaponGroupName.SHORTBOW },
           ],
           species: [],
           abilityScores: [],
@@ -666,8 +666,8 @@ describe('CharacterProficiencyService', () => {
       expect(character.proficiencies.weapons).toEqual(
         expect.arrayContaining([
           WeaponCategory.MARTIAL,
-          WeaponGroup.CLUB,
-          WeaponGroup.SHORTBOW,
+          WeaponGroupName.CLUB,
+          WeaponGroupName.SHORTBOW,
         ]),
       );
       expect(character.proficiencies.tools).toEqual(
@@ -711,7 +711,7 @@ describe('CharacterProficiencyService', () => {
         expect.arrayContaining([ArmorType.LIGHT]),
       );
       expect(character.proficiencies.weapons).toEqual(
-        expect.arrayContaining([WeaponGroup.CLUB]),
+        expect.arrayContaining([WeaponGroupName.CLUB]),
       );
       expect(character.proficiencies.tools).toEqual(expect.arrayContaining([]));
       expect(character.proficiencies.skills).toEqual(
@@ -818,7 +818,7 @@ describe('CharacterProficiencyService', () => {
         proficienciesUpgrades: {
           armor: [ArmorType.HEAVY],
           tools: [THIEVES_TOOLS],
-          weapons: [WeaponGroup.BATTLEAXE],
+          weapons: [WeaponGroupName.BATTLEAXE],
           skills: { types: [], maxOptions: 0 },
           savingThrows: [],
         },
@@ -830,7 +830,7 @@ describe('CharacterProficiencyService', () => {
 
       expect(character.proficiencies.armor).toContain(ArmorType.HEAVY);
       expect(character.proficiencies.tools).toContain(THIEVES_TOOLS);
-      expect(character.proficiencies.weapons).toContain(WeaponGroup.BATTLEAXE);
+      expect(character.proficiencies.weapons).toContain(WeaponGroupName.BATTLEAXE);
       expect(character.proficiencies.skills).not.toContain(DECEPTION);
     });
 
@@ -1029,7 +1029,7 @@ describe('CharacterProficiencyService', () => {
       character = createCharacterFixture({
         proficiencies: {
           armor: [ArmorType.LIGHT, ArmorType.HEAVY],
-          weapons: [WeaponGroup.LONGSWORD],
+          weapons: [WeaponGroupName.LONGSWORD],
           languages: [],
           savingThrows: [],
           skills: [],
@@ -1049,12 +1049,12 @@ describe('CharacterProficiencyService', () => {
     });
 
     it('should remove multiple proficiencies from feat choices', () => {
-      character.proficiencies.weapons = [WeaponGroup.SHORTSWORD];
+      character.proficiencies.weapons = [WeaponGroupName.SHORTSWORD];
       character.choices[section] = [
         { id: `feats.${FeatName.RESILIENT}`, value: ArmorType.LIGHT, level: 0 },
         {
           id: `feats.${FeatName.SKILLED}`,
-          value: WeaponGroup.LONGSWORD,
+          value: WeaponGroupName.LONGSWORD,
           level: 0,
         },
       ];
@@ -1062,7 +1062,7 @@ describe('CharacterProficiencyService', () => {
       proficiencyService.clearFeatProficiencies(character, section);
 
       expect(character.proficiencies.armor).toEqual([ArmorType.HEAVY]);
-      expect(character.proficiencies.weapons).toEqual([WeaponGroup.SHORTSWORD]);
+      expect(character.proficiencies.weapons).toEqual([WeaponGroupName.SHORTSWORD]);
     });
 
     it('should keep preserved proficiencies', () => {

@@ -24,7 +24,7 @@ import { EncumbraceType } from '~dtos/enums/encumbrance-type';
 import { ArmorType } from '~dtos/enums/armor-type';
 import {
   WeaponCategory,
-  WeaponGroup,
+  WeaponGroupName,
 } from '~dtos/enums/equipment/weapon-classification';
 import { Condition } from '~dtos/enums/conditions';
 import { BackgroundName } from '~dtos/enums/background/background-name';
@@ -59,7 +59,7 @@ export type CharacterBaseData = {
     skills: SkillName[];
     languages: LanguageName[];
     armor: ArmorType[];
-    weapons: (WeaponCategory | WeaponGroup)[];
+    weapons: (WeaponCategory | WeaponGroupName)[];
     savingThrows: Ability[];
   };
   spells: DBSpell[];
@@ -149,7 +149,7 @@ export abstract class BaseCharacterRepository<TDbModel>
             .replace(' ', '_');
 
           return (
-            WeaponGroup[formattedProficiency] ||
+            WeaponGroupName[formattedProficiency] ||
             WeaponCategory[formattedProficiency]
           );
         }),

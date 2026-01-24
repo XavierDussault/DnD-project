@@ -22,6 +22,7 @@ import { resolveBuffValue } from "~dtos/utils/equipmentUtils";
 import {
   ADAMANTINE_BUFF,
   BONUS_BUFFS,
+  DRAGON_BUFFS,
   MARINERS_ARMOR_BUFF,
   MITHRAL_BUFF,
   RESISTANCE_BUFFS,
@@ -124,7 +125,7 @@ const ARMORS_WITH_BUFFS: Armor[] = [
       (buff) => mapArmorsWithBuffs(baseArmor, buff),
     ),
   ),
-  BONUS_BUFFS.flatMap((buff) => {
+  DRAGON_BUFFS.flatMap((buff) => {
     const hideArmor = BASE_ARMORS_2014.find(
       (armor) => armor.armorCategory.name === ArmorCategoryName.HIDE,
     );
@@ -214,22 +215,6 @@ export const ARMORS_2014: Armor[] = [
     ),
     name: EquipmentName.DWARVEN_PLATE,
     armorClassBonus: 2,
-  },
-  {
-    ...base(
-      Rarity.LEGENDARY,
-      [
-        "While wearing this armor, you gain a +3 bonus to AC, you are immune to fire damage, and you can understand and speak Primordial. In addition, you can stand on and walk across molten rock as if it were solid ground.",
-      ],
-      [
-        "Lorsque vous portez cette armure, vous gagnez un bonus de +3 à la CA, vous êtes immunisé aux dégâts de feu, et vous pouvez comprendre et parler le primordial. De plus, vous pouvez vous tenir debout et marcher sur de la roche en fusion comme si c'était un sol solide.",
-      ],
-      CHAIN_MAIL,
-    ),
-    name: EquipmentName.DWARVEN_PLATE,
-    armorClassBonus: 3,
-    damageImmunity: [DamageType.FIRE],
-    languages: [PRIMORDIAL],
   },
   {
     ...base(

@@ -16,7 +16,7 @@ import { SpeciesName } from '~dtos/enums/species/species-name';
 import { Tool } from '~dtos/constants/equipment//tool';
 import {
   WeaponCategory,
-  WeaponGroup,
+  WeaponGroupName,
 } from '~dtos/enums/equipment/weapon-classification';
 import { AbilityGenerationMethod } from '../../../../dtos/src/enums/ability-generation-method';
 
@@ -89,7 +89,7 @@ export interface Choice {
 
 export interface Proficiencies {
   armor: ArmorType[];
-  weapons: (WeaponCategory | WeaponGroup)[];
+  weapons: (WeaponCategory | WeaponGroupName)[];
   tools: Tool[];
   skills: Skill[];
   savingThrows: Ability[];

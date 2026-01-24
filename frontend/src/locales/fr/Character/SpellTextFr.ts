@@ -191,7 +191,7 @@ export const SpellTextFr: SpellText = {
   [SpellName.HYPNOTIC_PATTERN]: "Motif hypnotique",
   [SpellName.ICE_STORM]: "Tempête de grêle",
   [SpellName.IDENTIFY]: "Identification",
-  [SpellName.ILLUSORY_SRCIPT]: "Texte illusoire",
+  [SpellName.ILLUSORY_SCRIPT]: "Texte illusoire",
   [SpellName.IMPRISONMENT]: "Emprisonnement",
   [SpellName.INCENDIARY_CLOUD]: "Nuage incendiaire",
   [SpellName.INFLICT_WOUNDS]: "Blessure",

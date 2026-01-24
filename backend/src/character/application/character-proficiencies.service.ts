@@ -11,7 +11,7 @@ import { ALL_LANGUAGES, Language } from '~dtos/enums/languages/languages';
 import { ALL_TOOLS, Tool } from '~dtos/constants/equipment/tool';
 import {
   WeaponCategory,
-  WeaponGroup,
+  WeaponGroupName,
 } from '~dtos/enums/equipment/weapon-classification';
 import { Character, Choices, Proficiencies } from '../domain/character';
 import { Specie, SpecieCore } from '~dtos/constants/species/species';
@@ -32,7 +32,7 @@ type ProficiencyKey = keyof Proficiencies;
 type ProficiencyTypes =
   | ArmorType
   | WeaponCategory
-  | WeaponGroup
+  | WeaponGroupName
   | Tool
   | Language
   | Ability
@@ -50,7 +50,7 @@ export class CharacterProficiencyService {
 
   private readonly PROFICIENCY_SOURCES = {
     armor: Object.values(ArmorType),
-    weapons: [...Object.values(WeaponCategory), ...Object.values(WeaponGroup)],
+    weapons: [...Object.values(WeaponCategory), ...Object.values(WeaponGroupName)],
     tools: ALL_TOOLS,
     languages: ALL_LANGUAGES,
     savingThrows: Object.values(Ability),

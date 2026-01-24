@@ -188,7 +188,7 @@ export enum SpellName {
   HYPNOTIC_PATTERN = "Hypnotic Pattern",
   ICE_STORM = "Ice Storm",
   IDENTIFY = "Identify",
-  ILLUSORY_SRCIPT = "Illusory Script",
+  ILLUSORY_SCRIPT = "Illusory Script",
   IMPRISONMENT = "Imprisonment",
   INCENDIARY_CLOUD = "Incendiary Cloud",
   INFLICT_WOUNDS = "Inflict Wounds",
