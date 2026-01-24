@@ -36,7 +36,7 @@ const base = {
   descriptionFr,
 };
 
-export const ARCANE_FOCUS: Equipment[] = [
+export const ARCANE_FOCUSES_2014: Equipment[] = [
   {
     ...base,
     name: EquipmentName.CRYSTAL,

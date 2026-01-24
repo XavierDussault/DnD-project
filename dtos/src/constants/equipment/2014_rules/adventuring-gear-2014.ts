@@ -26,7 +26,7 @@ const base = (
   },
 });
 
-export const ADVENTURING_GEARS: Equipment[] = [
+export const ADVENTURING_GEARS_2014: Equipment[] = [
   {
     ...base(
       ['A standard tool used to make calculations.'],

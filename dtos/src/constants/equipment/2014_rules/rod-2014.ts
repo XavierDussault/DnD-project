@@ -38,7 +38,7 @@ const base = (
   },
 });
 
-export const RODS: Equipment[] = [
+export const RODS_2014: Equipment[] = [
   {
     ...base(
       Rarity.UNCOMMON,

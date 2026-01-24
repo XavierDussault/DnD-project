@@ -70,7 +70,7 @@ const base = (
   descriptionFr: descriptionFr(textFr, affectType),
 });
 
-export const POISONS: Equipment[] = [
+export const POISONS_2014: Equipment[] = [
   {
     name: EquipmentName.ASSASSINS_BLOOD,
     ...base(

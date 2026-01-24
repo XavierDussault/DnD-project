@@ -54,7 +54,7 @@ const base = (
   descriptionFr: descriptionFr(fr.gemColor, value, fr.adjective),
 });
 
-export const GEMSTONES: Equipment[] = [
+export const GEMSTONES_2014: Equipment[] = [
   {
     name: EquipmentName.ALEXANDRITE,
     ...base(

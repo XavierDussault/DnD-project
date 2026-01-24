@@ -39,7 +39,7 @@ const base = (value: number, speed: number, carryingCapacity: number) => ({
   },
 });
 
-export const MOUNTS: Mount[] = [
+export const MOUNTS_2014: Mount[] = [
   {
     name: EquipmentName.CAMEL,
     ...base(50, 50, 480),

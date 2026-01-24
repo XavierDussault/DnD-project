@@ -129,4 +129,4 @@ const MAGIC_AMMUNITIONS: Equipment[] = [
   },
 ];
 
-export const AMMUNITIONS = [BASE_AMMUNITIONS, MAGIC_AMMUNITIONS].flat();
+export const AMMUNITIONS_2014 = [BASE_AMMUNITIONS, MAGIC_AMMUNITIONS].flat();

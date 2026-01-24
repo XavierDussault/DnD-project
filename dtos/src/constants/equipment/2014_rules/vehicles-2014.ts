@@ -41,7 +41,7 @@ const base = (
   },
 });
 
-export const VEHICLES: Vehicle[] = [
+export const VEHICLES_2014: Vehicle[] = [
   {
     name: EquipmentName.CARRIAGE,
     ...base(EquipmentType.VEHICLE_LAND, 100, 600),

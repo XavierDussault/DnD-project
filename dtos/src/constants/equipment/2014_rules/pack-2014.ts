@@ -41,7 +41,7 @@ const base = (
   },
 });
 
-export const PACKS: EquipmentPack[] = [
+export const PACKS_2014: EquipmentPack[] = [
   {
     name: EquipmentName.BURGLARS_PACK,
     ...base(

@@ -41,7 +41,7 @@ const base = (
   },
 });
 
-export const POTIONS: Equipment[] = [
+export const POTIONS_2014: Equipment[] = [
   {
     ...base(
       Rarity.RARE,

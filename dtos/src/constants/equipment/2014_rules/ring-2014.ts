@@ -46,7 +46,7 @@ const base = (
   },
 });
 
-export const RINGS: Equipment[] = [
+export const RINGS_2014: Equipment[] = [
   {
     ...base(
       Rarity.LEGENDARY,

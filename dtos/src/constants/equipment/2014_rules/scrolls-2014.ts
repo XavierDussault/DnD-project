@@ -77,7 +77,7 @@ function base(
   };
 }
 
-export const SCROLLS: Scroll[] = [
+export const SCROLLS_2014: Scroll[] = [
   ...spellScrolls.map((spellScroll) => ({
     ...base(spellScroll.rarity, spellScroll),
     name: EquipmentName.SPELL_SCROLL,

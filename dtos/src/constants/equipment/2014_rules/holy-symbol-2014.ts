@@ -36,7 +36,7 @@ const base = {
   descriptionFr,
 };
 
-export const HOLY_SYMBOLS: Equipment[] = [
+export const HOLY_SYMBOLS_2014: Equipment[] = [
   {
     ...base,
     name: EquipmentName.AMULET,

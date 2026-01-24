@@ -34,7 +34,7 @@ const base = {
   edition: 2014 as const,
 };
 
-export const DRUIDIC_FOCUS: Equipment[] = [
+export const DRUIDIC_FOCUSES_2014: Equipment[] = [
   {
     ...base,
     name: EquipmentName.SPRIG_OF_MISTLETOE,
