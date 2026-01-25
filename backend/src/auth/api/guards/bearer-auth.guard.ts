@@ -25,13 +25,18 @@ export class BearerAuthGuard extends AuthGuard('jwt') {
       return true;
     }
 
-    const canActivate = super.canActivate(context);
+    return super.canActivate(context);
+  }
 
-    if (canActivate) {
+  handleRequest(err, user, info, context: ExecutionContext, status?) {
+    const result = super.handleRequest(err, user, info, context, status);
+
+    if (result) {
       const request = context.switchToHttp().getRequest();
-      this.cls.set(CLS_AUTH_USER, request.user as AuthUser);
+      // ensure we set the CLS key from the request.user (should be populated)
+      this.cls.set(CLS_AUTH_USER, (request.user ?? result) as AuthUser);
     }
 
-    return canActivate;
+    return result;
   }
 }

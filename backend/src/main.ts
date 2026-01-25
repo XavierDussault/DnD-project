@@ -1,16 +1,16 @@
-import { ValidationPipe, INestApplication } from '@nestjs/common';
+import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module';
+import { ExpressAdapter } from '@nestjs/platform-express';
+import * as express from 'express';
+import { https } from 'firebase-functions';
 import { ClsMiddleware } from 'nestjs-cls';
+import { AppModule } from './app.module';
 import { BaseConfig } from './config/base.config';
 import { GCPLogger, minLevel } from './logging';
-import { https } from 'firebase-functions';
-import * as express from 'express';
-import { ExpressAdapter } from '@nestjs/platform-express';
 
 let cachedNestApp: INestApplication;
 
-const isDev = !process.env.FUNCTION_NAME && !process.env.FIREBASE_CONFIG;
+const isProd = process.env.FUNCTION_NAME || process.env.FIREBASE_CONFIG;
 
 async function createNestAppInstance(
   expressInstance?: express.Express,
@@ -28,7 +28,7 @@ async function createNestAppInstance(
     new ClsMiddleware({ saveRes: false, resolveProxyProviders: false }).use,
   );
 
-  if (!isDev) {
+  if (isProd) {
     app.useLogger(app.get(GCPLogger));
     app.useLogger(minLevel('warn'));
   } else {
@@ -68,7 +68,7 @@ exports.api = https.onRequest(
   },
 );
 
-if (isDev) {
+if (!isProd) {
   (async () => {
     const localApp = await createNestAppInstance();
     const { port } = localApp.get<BaseConfig>(BaseConfig);

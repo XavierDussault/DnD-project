@@ -11,11 +11,10 @@ export class AccountService {
     private readonly accountAssembler: AccountAssembler,
     @Inject(AccountRepository)
     private readonly accountRepository: AccountRepository,
-    @Inject(AuthUser) readonly user: AuthUser,
-  ) {}
+    ) {}
 
-  async getCurrentUserAccount() {
-    const account = await this.accountRepository.findByUserId(this.user.uid);
+  async getCurrentUserAccount(authUser: AuthUser) {
+    const account = await this.accountRepository.findByUserId(authUser.uid);
 
     if (!account) {
       throw new AccountNotFoundException();
