@@ -21,6 +21,7 @@ const base = (
   needsAttunement = true,
 ) => ({
   rarity,
+  image:"https://www.dndbeyond.com/attachments/2/668/ring.jpg",
   weight: 0,
   equipmentType: EquipmentType.RING,
   isContainer: false,

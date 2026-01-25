@@ -21,6 +21,7 @@ import { WeaponGroup } from "./weapon-group";
 export default interface Equipment extends DescriptionText, RuleReference {
   name: string;
   equipmentType: EquipmentType;
+  image:string;
   weight: number;
   cost?: Money;
   rarity: Rarity;

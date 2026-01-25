@@ -36,6 +36,7 @@ const base = (
   isFireArm = false,
 ) => ({
   equipmentType: EquipmentType.AMMUNITION,
+  image:"https://www.dndbeyond.com/content/1-1-108-0/skins/waterdeep/images/icons/equipment/ammunition.jpg",
   rarity: Rarity.COMMON,
   isContainer: false,
   isMagical: false,

@@ -35,6 +35,7 @@ const descriptionFr = (category: ToolCategory, textFr?: string) => {
 
 const base = (category: ToolCategory, textEn?: string, textFr?: string) => ({
   category,
+  image:"https://www.dndbeyond.com/content/1-1-108-0/skins/waterdeep/images/icons/equipment/tool.jpg",
   equipmentType: EquipmentType.TOOL,
   rarity: Rarity.COMMON,
   isContainer: false,

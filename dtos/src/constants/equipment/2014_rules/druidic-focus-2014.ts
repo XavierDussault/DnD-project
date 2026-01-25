@@ -25,6 +25,7 @@ const descriptionFr = (itemName: string) => ({
 });
 
 const base = {
+  image:"https://www.dndbeyond.com/content/1-1-108-0/skins/waterdeep/images/icons/equipment/druidic-focus.jpg",
   equipmentType: EquipmentType.DRUIDIC_FOCUS,
   rarity: Rarity.COMMON,
   isContainer: false,

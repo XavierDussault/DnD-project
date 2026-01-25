@@ -16,6 +16,7 @@ const base = (
   items: EquipmentPackItem[],
 ) => ({
   items,
+  image:"https://www.dndbeyond.com/content/1-1-108-0/skins/waterdeep/images/icons/equipment/pack.jpg",
   weight: 0,
   equipmentType: EquipmentType.EQUIPMENT_PACK,
   cost: { value, currency: MoneyType.GOLD },

@@ -57,6 +57,7 @@ const base = (
   value: number,
   affectType?: AffectType,
 ) => ({
+  image:"https://www.dndbeyond.com/content/1-1-108-0/skins/waterdeep/images/icons/equipment/poison.jpg",
   equipmentType: EquipmentType.POISON,
   weight: 0,
   cost: { value, currency: MoneyType.GOLD },

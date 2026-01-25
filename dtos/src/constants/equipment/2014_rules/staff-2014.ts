@@ -25,6 +25,7 @@ const base = (
   },
 ) => ({
   rarity,
+  image:"https://www.dndbeyond.com/attachments/2/662/staff.jpg",
   weight: 0,
   equipmentType: EquipmentType.STAFF,
   isContainer: false,

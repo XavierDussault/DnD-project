@@ -26,6 +26,7 @@ const descriptionFr = {
 
 const base = {
   equipmentType: EquipmentType.ARCANE_FOCUS,
+  image:"https://www.dndbeyond.com/content/1-1-108-0/skins/waterdeep/images/icons/equipment/arcane-focus.jpg",
   rarity: Rarity.COMMON,
   isContainer: false,
   isMagical: false,

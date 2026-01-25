@@ -42,6 +42,7 @@ const base = (
   value: number,
 ) => ({
   equipmentType: EquipmentType.GEMSTONE,
+  image:"https://www.dndbeyond.com/content/1-1-108-0/skins/waterdeep/images/icons/equipment/gemstone.jpg",
   weight: 0,
   cost: { value, currency: MoneyType.GOLD },
   rarity: Rarity.COMMON,

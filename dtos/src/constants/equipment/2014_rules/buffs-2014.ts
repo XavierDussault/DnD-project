@@ -400,7 +400,7 @@ export const VULNERABILITY_BUFFS = physicalDamageTypes.map((damageType) => {
       `${equipment} de vulnérabilité, ${damageType.values.fr}`,
     buff: {
       damageTypeResistance: [damageType.key],
-      damageTypeVulnerability: vulnerabilities,
+      damageTypeVulnerability: vulnerabilities.map((dt) => dt.key),
       descriptionEn: {
         paragraphs: [
           {

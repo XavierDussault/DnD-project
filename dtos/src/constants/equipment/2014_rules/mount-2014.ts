@@ -8,6 +8,8 @@ import { Source } from '~dtos/enums/source';
 const base = (value: number, speed: number, carryingCapacity: number) => ({
   speed,
   carryingCapacity,
+  image:
+    "https://www.dndbeyond.com/content/1-1-108-0/skins/waterdeep/images/icons/equipment/mount.jpg",
   weight: 0,
   equipmentType: EquipmentType.MOUNT,
   cost: { value, currency: MoneyType.GOLD },
@@ -21,8 +23,8 @@ const base = (value: number, speed: number, carryingCapacity: number) => ({
     paragraphs: [
       {
         content: [
-          'A good mount can help you move more quickly through the wilderness, but its primary purpose is to carry the gear that would otherwise slow you down.',
-          'An animal pulling a carriage, cart, chariot, sled, or wagon can move weight up to five times its base carrying capacity, including the weight of the vehicle. If multiple animals pull the same vehicle, they can add their carrying capacity together.',
+          "A good mount can help you move more quickly through the wilderness, but its primary purpose is to carry the gear that would otherwise slow you down.",
+          "An animal pulling a carriage, cart, chariot, sled, or wagon can move weight up to five times its base carrying capacity, including the weight of the vehicle. If multiple animals pull the same vehicle, they can add their carrying capacity together.",
         ],
       },
     ],
@@ -31,7 +33,7 @@ const base = (value: number, speed: number, carryingCapacity: number) => ({
     paragraphs: [
       {
         content: [
-          'Une bonne monture peut vous aider à vous déplacer plus rapidement en pleine nature, mais sa fonction première est de transporter le matériel qui, autrement, vous ralentirait.',
+          "Une bonne monture peut vous aider à vous déplacer plus rapidement en pleine nature, mais sa fonction première est de transporter le matériel qui, autrement, vous ralentirait.",
           "Un animal tirant une calèche, une charrette, un char, un traîneau ou un chariot peut déplacer jusqu'à cinq fois sa capacité de charge de base, poids du véhicule compris. Si plusieurs animaux tirent le même véhicule, ils peuvent additionner leurs capacités de charge.",
         ],
       },

@@ -16,6 +16,7 @@ const base = (
   descriptionFr: string[],
 ) => ({
   rarity,
+  image:"https://www.dndbeyond.com/attachments/2/669/rod.jpg",
   weight: 0,
   equipmentType: EquipmentType.ROD,
   isContainer: false,

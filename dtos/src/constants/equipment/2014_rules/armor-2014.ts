@@ -42,6 +42,7 @@ const base = (
   },
 ) => ({
   rarity,
+  image:"https://www.dndbeyond.com/attachments/2/666/armor.jpg",
   equipmentType: EquipmentType.ARMOR,
   requireAttunement: {
     needsAttunement,
@@ -90,6 +91,7 @@ const mapArmorsWithBuffs = (baseArmor: Armor, buff: EquipmentBuff) => ({
 
 const BASE_ARMORS_2014: Armor[] = ARMOR_CATEGORIES.map((armorCategory) => ({
   ...armorCategory,
+  image:"https://www.dndbeyond.com/attachments/2/666/armor.jpg",
   name: armorCategory.name,
   armorCategory,
   weight: armorCategory.weight,

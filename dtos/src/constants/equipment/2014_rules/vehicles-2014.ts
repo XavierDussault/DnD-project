@@ -1,9 +1,9 @@
-import { Vehicle } from '~dtos/constants/equipment/equipment';
-import { EquipmentName } from '~dtos/enums/equipment/equipment-name';
-import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
-import { Rarity } from '~dtos/enums/equipment/rarity';
-import { MoneyType } from '~dtos/enums/money-type';
-import { Source } from '~dtos/enums/source';
+import { Vehicle } from "~dtos/constants/equipment/equipment";
+import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
+import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
+import { Rarity } from "~dtos/enums/equipment/rarity";
+import { MoneyType } from "~dtos/enums/money-type";
+import { Source } from "~dtos/enums/source";
 
 const base = (
   equipmentType: EquipmentType,
@@ -13,6 +13,8 @@ const base = (
 ) => ({
   equipmentType,
   speed,
+  image:
+    "https://www.dndbeyond.com/content/1-1-108-0/skins/waterdeep/images/icons/equipment/vehicle.jpg",
   weight: weight ?? 0,
   cost: { value, currency: MoneyType.GOLD },
   rarity: Rarity.COMMON,
@@ -25,7 +27,7 @@ const base = (
     paragraphs: [
       {
         content: [
-          'If you have proficiency with a certain kind of vehicle (land, water or air), you can add your proficiency bonus to any check you make to control that kind of vehicle in difficult circumstances.',
+          "If you have proficiency with a certain kind of vehicle (land, water or air), you can add your proficiency bonus to any check you make to control that kind of vehicle in difficult circumstances.",
         ],
       },
     ],
@@ -34,7 +36,7 @@ const base = (
     paragraphs: [
       {
         content: [
-          'Si vous maîtrisez un certain type de véhicule (terrestre, aquatique ou aérien), vous pouvez ajouter votre bonus de maîtrise à tout test que vous effectuez pour contrôler ce type de véhicule dans des circonstances difficiles.',
+          "Si vous maîtrisez un certain type de véhicule (terrestre, aquatique ou aérien), vous pouvez ajouter votre bonus de maîtrise à tout test que vous effectuez pour contrôler ce type de véhicule dans des circonstances difficiles.",
         ],
       },
     ],

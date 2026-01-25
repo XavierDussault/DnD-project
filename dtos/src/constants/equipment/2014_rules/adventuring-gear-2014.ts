@@ -12,6 +12,7 @@ const base = (
   isContainer = false,
 ) => ({
   isContainer,
+  image:"https://www.dndbeyond.com/content/1-1-108-0/skins/waterdeep/images/icons/equipment/adventuring-gear.jpg",
   equipmentType: EquipmentType.ADVENTURING_GEAR,
   rarity: Rarity.COMMON,
   isMagical: false,

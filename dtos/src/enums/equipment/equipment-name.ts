@@ -234,6 +234,7 @@ export enum EquipmentName {
   //Armor
   ANIMATED_SHIELD = "Animated Shield",
   ARROW_CATCHING_SHIELD = "Arrow Catching Shield",
+  ARMOR_OF_INVULNERABILITY = "Armor of Invulnerability",
   DEMON_ARMOR = "Demon Armor",
   DWARVEN_PLATE = "Dwarven Plate",
   EFREETI_CHAIN = "Efreeti Chain",

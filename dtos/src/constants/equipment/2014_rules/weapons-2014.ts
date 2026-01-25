@@ -70,6 +70,7 @@ const base = (
   },
 ) => ({
   rarity,
+  image:"https://www.dndbeyond.com/attachments/2/664/weapon.jpg",
   equipmentType: EquipmentType.WEAPON,
   requireAttunement: {
     needsAttunement,
@@ -119,6 +120,7 @@ const mapWeaponsWithBuffs = (baseWeapon: Weapon, buff: EquipmentBuff) => ({
 const BASE_WEAPONS_2014: Weapon[] = WEAPON_GROUPS.map((weaponGroup) => ({
   ...weaponGroup,
   name: weaponGroup.name,
+  image:"https://www.dndbeyond.com/attachments/2/664/weapon.jpg",
   weaponGroup,
   weight: weaponGroup.weight,
   equipmentType: EquipmentType.WEAPON,
