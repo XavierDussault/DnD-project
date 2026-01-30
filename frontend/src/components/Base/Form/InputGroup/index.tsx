@@ -25,9 +25,9 @@ InputGroup.Text = function (props: TextProps) {
     <div
       {...props}
       className={twMerge([
-        "py-2 px-3 bg-[#f1f1f1] border shadow-sm border-slate-300/60 text-slate-600 dark:bg-darkmode-900/20 dark:border-darkmode-900/20 dark:text-slate-400",
+        "py-2 px-3 bg-[#f1f1f1] border shadow-xs border-slate-300/60 text-slate-600 dark:bg-darkmode-900/20 dark:border-darkmode-900/20 dark:text-slate-400",
         inputGroup &&
-          "rounded-none [&:not(:first-child)]:border-l-transparent first:rounded-l last:rounded-r",
+          "rounded-none not-first:border-l-transparent first:rounded-l last:rounded-r",
         props.className,
       ])}
     >

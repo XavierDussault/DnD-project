@@ -40,6 +40,7 @@ function CustomSelect({
 }: Props) {
   const [isOpen, setIsOpen] = useState(false);
   const [openDirection, setOpenDirection] = useState("down");
+  const [anchorRect, setAnchorRect] = useState<DOMRect | null>(null);
   const selectRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -60,36 +61,76 @@ function CustomSelect({
   const sectionsText = t("sections", { returnObjects: true }) as SectionText;
 
   const toggleDropdown = () => {
+    if (!isOpen) {
+      const rect = selectRef.current?.getBoundingClientRect();
+      setAnchorRect(rect ?? null);
+    }
     setIsOpen(!isOpen);
   };
 
   useEffect(() => {
-    if (isOpen) {
-      const dropdownElement = dropdownRef.current;
-      if (dropdownElement) {
-        const height = dropdownElement.scrollHeight;
-
-        const rect = selectRef.current?.getBoundingClientRect();
-        if (!rect) {
-          return;
-        }
-        const spaceBelow = window.innerHeight - rect.bottom;
-        const spaceAbove = rect.top;
-
-        if (spaceBelow < height && spaceAbove > spaceBelow) {
-          setOpenDirection("up");
-        } else {
-          setOpenDirection("down");
-        }
-      }
+    if (!isOpen) {
+      return () => {};
     }
+
+    const updateAnchor = () => {
+      const rect = selectRef.current?.getBoundingClientRect();
+      if (rect) {
+        setAnchorRect(rect);
+      }
+    };
+
+    updateAnchor();
+
+    window.addEventListener("resize", updateAnchor);
+    window.addEventListener("scroll", updateAnchor, true);
+
+    return () => {
+      window.removeEventListener("resize", updateAnchor);
+      window.removeEventListener("scroll", updateAnchor, true);
+    };
   }, [isOpen]);
 
   useEffect(() => {
+    if (!isOpen || !anchorRect) {
+      return () => {};
+    }
+
+    const updateDirection = () => {
+      const dropdownElement = dropdownRef.current;
+      if (!dropdownElement) {
+        return;
+      }
+
+      const height = dropdownElement.scrollHeight;
+      const spaceBelow = window.innerHeight - anchorRect.bottom;
+      const spaceAbove = anchorRect.top;
+
+      if (spaceBelow < height && spaceAbove > spaceBelow) {
+        setOpenDirection("up");
+      } else {
+        setOpenDirection("down");
+      }
+    };
+
+    requestAnimationFrame(updateDirection);
+
+    window.addEventListener("resize", updateDirection);
+    window.addEventListener("scroll", updateDirection, true);
+
+    return () => {
+      window.removeEventListener("resize", updateDirection);
+      window.removeEventListener("scroll", updateDirection, true);
+    };
+  }, [isOpen, anchorRect]);
+
+  useEffect(() => {
     const handleClickOutside = (event: MouseEvent | TouchEvent) => {
+      const targetNode = event.target as Node;
       if (
         selectRef.current &&
-        !selectRef.current.contains(event.target as Node)
+        !selectRef.current.contains(targetNode) &&
+        !(dropdownRef.current?.contains(targetNode))
       ) {
         setIsOpen(false);
       }
@@ -114,7 +155,7 @@ function CustomSelect({
           className={`relative ${twMerge([
             "disabled:bg-slate-100 disabled:cursor-not-allowed disabled:dark:bg-darkmode-800/50",
             "[[readonly]]:bg-slate-100 [[readonly]]:cursor-not-allowed [[readonly]]:dark:bg-darkmode-800/50",
-            "transition duration-200 ease-in-out w-full text-sm border-slate-300/60 shadow-sm rounded-md dark:bg-darkmode-800 dark:border-transparent dark:focus:ring-slate-700 dark:focus:ring-opacity-50",
+            "transition duration-200 ease-in-out w-full text-sm border-slate-300/60 shadow-xs rounded-md dark:bg-darkmode-800 dark:border-transparent dark:focus:ring-slate-700/50",
             className,
           ])}`}
         >
@@ -133,7 +174,7 @@ function CustomSelect({
               }`}
               onClick={toggleDropdown}
             >
-              <span className="overflow-hidden text-nowrap">
+              <span className="overflow-hidden text-nowrap h-5">
                 {options
                   .flatMap((opt) => ("options" in opt ? opt.options : [opt]))
                   .find((option: Option) => option.value === value)?.text ??
@@ -145,11 +186,12 @@ function CustomSelect({
                   isOpen ? "rotate-180" : "rotate-0"
                 }`}
               >
-                <Lucide icon="ChevronDown" />
+                <Lucide icon="ChevronDown" size={20} strokeWidth={2} />
               </span>
             </button>
             <Dropdown
               dropdownRef={dropdownRef}
+              anchorRect={anchorRect}
               emptyOption={emptyOption}
               field={field}
               options={options}

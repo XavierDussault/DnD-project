@@ -3,6 +3,7 @@ import { Transition } from "@headlessui/react";
 function Main() {
   return (
     <Transition
+      as="div"
       show
       enter="transition-opacity duration-75"
       enterFrom="opacity-0"

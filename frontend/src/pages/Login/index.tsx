@@ -23,15 +23,15 @@ function Main() {
 
   return (
     <>
-      <div className="container grid grid-cols-12 px-5 py-10 sm:px-10 sm:py-14 md:px-36 lg:h-screen lg:max-w-[1550px] lg:py-0 lg:pl-14 lg:pr-12 xl:px-24 2xl:max-w-[1750px]">
+      <div className="container grid grid-cols-12 px-5 py-10 sm:px-10 sm:py-14 md:px-36 lg:h-screen lg:max-w-387.5 lg:py-0 lg:pl-14 lg:pr-12 xl:px-24 2xl:max-w-437.5">
         <div
           className={clsx([
             "relative z-50 col-span-12 h-full rounded-2xl bg-white p-7 sm:p-14 lg:col-span-5 lg:bg-transparent lg:p-0 lg:pr-10 xl:pr-24 2xl:col-span-4",
-            "before:absolute before:inset-0 before:mx-5 before:rounded-2xl before:bg-white/40 before:content-['']",
+            "before:absolute before:inset-0 before:block before:mx-5 before:rounded-2xl before:bg-white/40 before:content-['']",
           ])}
         >
           <div className="relative z-10 flex size-full flex-col justify-center py-2 lg:py-32">
-            <div className="flex max-h-[80px] items-center">
+            <div className="flex max-h-20 items-center">
               <img src={icon} alt="" />
             </div>
             <div className="mt-10">
@@ -108,19 +108,19 @@ function Main() {
           </div>
         </div>
       </div>
-      <div className="container fixed inset-0 grid h-screen w-screen grid-cols-12 pl-14 pr-12 lg:max-w-[1550px] xl:px-24 2xl:max-w-[1750px]">
+      <div className="container fixed inset-0 grid h-screen w-screen grid-cols-12 pl-14 pr-12 lg:max-w-387.5 xl:px-24 2xl:max-w-437.5">
         <div
           className={clsx([
             "relative z-20 col-span-12 h-screen lg:col-span-5 2xl:col-span-4",
-            "after:absolute after:inset-y-0 after:right-0 after:hidden after:w-[800%] after:rounded-[0_1.2rem_1.2rem_0/0_1.7rem_1.7rem_0] after:bg-white after:bg-gradient-to-b after:from-white after:to-slate-100/80 after:content-[''] after:lg:block",
-            "before:absolute before:inset-y-0 before:right-0 before:my-6 before:-mr-4 before:hidden before:w-[800%] before:rounded-[0_1.2rem_1.2rem_0/0_1.7rem_1.7rem_0] before:bg-white/50 before:bg-gradient-to-b before:from-white/10 before:to-slate-50/10 before:content-[''] before:lg:block",
+            "after:absolute after:inset-y-0 after:right-0 after:hidden after:w-[800%] after:rounded-[0_1.2rem_1.2rem_0/0_1.7rem_1.7rem_0] after:bg-white after:bg-linear-to-b after:from-white after:to-slate-100/80 after:content-[''] after:lg:block",
+            "before:absolute before:inset-y-0 before:right-0 before:my-6 before:-mr-4 before:hidden before:w-[800%] before:rounded-[0_1.2rem_1.2rem_0/0_1.7rem_1.7rem_0] before:bg-white/50 before:bg-linear-to-b before:from-white/10 before:to-slate-50/10 before:content-[''] before:lg:block",
           ])}
         />
         <div
           className={clsx([
             "col-span-7 h-full lg:relative 2xl:col-span-8",
-            "before:absolute before:inset-y-0 before:left-0 before:w-screen before:bg-gradient-to-b before:from-theme-1 before:to-theme-2 before:content-[''] before:lg:-ml-10 before:lg:w-[800%]",
-            "after:absolute after:inset-y-0 after:left-0 after:w-screen after:bg-texture-white after:bg-fixed after:bg-center after:bg-no-repeat after:content-[''] after:lg:w-[800%] after:lg:bg-[25rem_-25rem]",
+            "before:absolute before:inset-y-0 before:left-0 before:block before:w-screen before:bg-linear-to-b before:from-theme-1 before:to-theme-2 before:content-[''] before:lg:-ml-10 before:lg:w-[800%]",
+            "after:absolute after:inset-y-0 after:left-0 after:block after:w-screen after:bg-texture-white after:bg-fixed after:bg-center after:bg-no-repeat after:content-[''] after:lg:w-[800%] after:lg:bg-position-[25rem_-25rem]",
           ])}
         >
           <div className="sticky top-0 z-10 ml-16 hidden h-screen flex-col justify-center lg:flex xl:ml-28 2xl:ml-36">

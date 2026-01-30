@@ -16,6 +16,7 @@ function Main() {
   return (
     <div>
       <Transition
+        as="div"
         show={!isPendingAccount}
         enter="transition-opacity duration-75"
         enterFrom="opacity-0"
@@ -28,6 +29,7 @@ function Main() {
         <Toaster />
       </Transition>
       <Transition
+        as="div"
         show={isPendingAccount}
         enter="transition-opacity duration-75"
         enterFrom="opacity-0"

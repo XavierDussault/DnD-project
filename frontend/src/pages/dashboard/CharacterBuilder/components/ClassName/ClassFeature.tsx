@@ -41,8 +41,7 @@ function ClassFeature({
     const upgradeLevel = optionGroup.upgrades.level ?? 0;
     return (
       upgradeLevel <= (classLevel?.level ?? 0) &&
-      Array(optionGroup.upgrades.times)
-        .fill(null)
+      Array.from({length: optionGroup.upgrades.times})
         .some((_, i) => {
           const id = `${optionGroup.type}.${characterClassName}.${feature.name}.lv${upgradeLevel}.${index}.${i}`;
           const selectedChoice = character?.choices.classSelection.find(
@@ -83,8 +82,7 @@ function ClassFeature({
                 <div
                   key={`${optionGroup.section}-${optionGroup.type}.lv${upgradeLevel}.${index}`}
                 >
-                  {Array(optionGroup.upgrades.times)
-                    .fill(null)
+                  {Array.from({length: optionGroup.upgrades.times})
                     .map((_, i) => (
                       <OptionSelect
                         id={`${optionGroup?.type}.${characterClassName}.${feature.name}.lv${upgradeLevel}.${index}.${i}`}

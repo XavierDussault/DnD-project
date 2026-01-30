@@ -28,18 +28,16 @@ type Variant =
   | "instagram"
   | "linkedin";
 
-type Elevated = boolean;
 type Size = "sm" | "lg";
-type Rounded = boolean;
 
 type ButtonProps<C extends React.ElementType> = PolymorphicComponentPropWithRef<
   C,
   {
     as?: C extends string ? "button" | "a" : C;
     variant?: Variant;
-    elevated?: Elevated;
+    elevated?: boolean;
     size?: Size;
-    rounded?: Rounded;
+    rounded?: boolean;
   }
 >;
 
@@ -64,13 +62,12 @@ const Button: ButtonComponent = forwardRef(
 
     // General Styles
     const generalStyles = [
-      "transition duration-200 border shadow-sm inline-flex items-center justify-center py-2 px-3 rounded-md font-medium cursor-pointer", // Default
-      "focus:ring-4 focus:ring-primary focus:ring-opacity-20", // On focus
-      "focus-visible:outline-none", // On focus visible
-      "dark:focus:ring-slate-700 dark:focus:ring-opacity-50", // Dark mode
-      "[&:hover:not(:disabled)]:bg-opacity-90 [&:hover:not(:disabled)]:border-opacity-90", // On hover and not disabled
-      "[&:not(button)]:text-center", // Not a button element
-      "disabled:opacity-70 disabled:cursor-not-allowed", // Disabled
+      "transition duration-200 border shadow-xs inline-flex items-center justify-center py-2 px-3 rounded-md font-medium cursor-pointer",
+      "focus:ring-4 focus:ring-primary/20",
+      "focus-visible:outline-hidden",
+      "dark:focus:ring-slate-700/50",
+      "[&:not(button)]:text-center",
+      "disabled:opacity-70 disabled:cursor-not-allowed",
     ];
 
     // Sizes
@@ -79,127 +76,136 @@ const Button: ButtonComponent = forwardRef(
 
     // Main Colors
     const primary = [
-      "bg-primary border-primary text-white dark:border-primary", // Default
+      "bg-primary border-primary text-white dark:border-primary",
+      "[&:hover:not(:disabled)]:bg-primary/90 [&:hover:not(:disabled)]:border-primary/90",
     ];
     const secondary = [
-      "bg-secondary/70 border-secondary/70 text-slate-500", // Default
-      "dark:border-darkmode-400 dark:bg-darkmode-400 dark:text-slate-300", // Dark mode
-      "[&:hover:not(:disabled)]:bg-slate-100 [&:hover:not(:disabled)]:border-slate-100", // On hover and not disabled
-      "[&:hover:not(:disabled)]:dark:border-darkmode-300/80 [&:hover:not(:disabled)]:dark:bg-darkmode-300/80", // On hover and not disabled in dark mode
+      "bg-secondary/70 border-secondary/70 text-slate-500",
+      "dark:border-darkmode-400 dark:bg-darkmode-400 dark:text-slate-300",
+      "[&:hover:not(:disabled)]:bg-slate-100 [&:hover:not(:disabled)]:border-slate-100",
+      "[&:hover:not(:disabled)]:dark:border-darkmode-300/80 [&:hover:not(:disabled)]:dark:bg-darkmode-300/80",
     ];
     const success = [
-      "bg-success border-success text-slate-900", // Default
-      "dark:border-success", // Dark mode
+      "bg-success border-success text-slate-900",
+      "dark:border-success",
+      "[&:hover:not(:disabled)]:bg-success/90 [&:hover:not(:disabled)]:border-success/90",
     ];
     const warning = [
-      "bg-warning border-warning text-slate-900", // Default
-      "dark:border-warning", // Dark mode
+      "bg-warning border-warning text-slate-900",
+      "dark:border-warning",
+      "[&:hover:not(:disabled)]:bg-warning/90 [&:hover:not(:disabled)]:border-warning/90",
     ];
     const pending = [
-      "bg-pending border-pending text-white", // Default
-      "dark:border-pending", // Dark mode
+      "bg-pending border-pending text-white",
+      "dark:border-pending",
+      "[&:hover:not(:disabled)]:bg-pending/90 [&:hover:not(:disabled)]:border-pending/90",
     ];
     const danger = [
-      "bg-danger border-danger text-white", // Default
-      "dark:border-danger", // Dark mode
+      "bg-danger border-danger text-white",
+      "dark:border-danger",
+      "[&:hover:not(:disabled)]:bg-danger/90 [&:hover:not(:disabled)]:border-danger/90",
     ];
     const dark = [
-      "bg-dark border-dark text-white", // Default
-      "dark:bg-darkmode-800 dark:border-transparent dark:text-slate-300", // Dark mode
-      "[&:hover:not(:disabled)]:dark:dark:bg-darkmode-800/70", // On hover and not disabled in dark mode
+      "bg-dark border-dark text-white",
+      "dark:bg-darkmode-800 dark:border-transparent dark:text-slate-300",
+      "[&:hover:not(:disabled)]:bg-dark/90 [&:hover:not(:disabled)]:border-dark/90",
+      "[&:hover:not(:disabled)]:dark:bg-darkmode-800/70",
     ];
 
     // Social Media
     const facebook = [
       "bg-[#3b5998] border-[#3b5998] text-white dark:border-[#3b5998]",
+      "[&:hover:not(:disabled)]:bg-[#3b5998]/90 [&:hover:not(:disabled)]:border-[#3b5998]/90",
     ];
     const twitter = [
       "bg-[#4ab3f4] border-[#4ab3f4] text-white dark:border-[#4ab3f4]",
+      "[&:hover:not(:disabled)]:bg-[#4ab3f4]/90 [&:hover:not(:disabled)]:border-[#4ab3f4]/90",
     ];
     const instagram = [
       "bg-[#517fa4] border-[#517fa4] text-white dark:border-[#517fa4]",
+      "[&:hover:not(:disabled)]:bg-[#517fa4]/90 [&:hover:not(:disabled)]:border-[#517fa4]/90",
     ];
     const linkedin = [
       "bg-[#0077b5] border-[#0077b5] text-white dark:border-[#0077b5]",
+      "[&:hover:not(:disabled)]:bg-[#0077b5]/90 [&:hover:not(:disabled)]:border-[#0077b5]/90",
     ];
 
     // Outline
     const outlinePrimary = [
-      "border-primary text-primary", // Default
-      "dark:border-primary", // Dark mode
-      "[&:hover:not(:disabled)]:bg-primary/10", // On hover and not disabled
+      "border-primary text-primary",
+      "dark:border-primary",
+      "[&:hover:not(:disabled)]:bg-primary/10",
     ];
     const outlineSecondary = [
-      "border-secondary text-slate-500", // Default
-      "dark:border-darkmode-100/40 dark:text-slate-300", // Dark mode
-      "[&:hover:not(:disabled)]:bg-secondary/20", // On hover and not disabled
-      "[&:hover:not(:disabled)]:dark:bg-darkmode-100/10", // On hover and not disabled in dark mode
+      "border-secondary text-slate-500",
+      "dark:border-darkmode-100/40 dark:text-slate-300",
+      "[&:hover:not(:disabled)]:bg-secondary/20",
+      "[&:hover:not(:disabled)]:dark:bg-darkmode-100/10",
     ];
     const outlineSuccess = [
-      "border-success text-success", // Default
-      "dark:border-success", // Dark mode
-      "[&:hover:not(:disabled)]:bg-success/10", // On hover and not disabled
+      "border-success text-success",
+      "dark:border-success",
+      "[&:hover:not(:disabled)]:bg-success/10",
     ];
     const outlineWarning = [
-      "border-warning text-warning", // Default
-      "dark:border-warning", // Dark mode
-      "[&:hover:not(:disabled)]:bg-warning/10", // On hover and not disabled
+      "border-warning text-warning",
+      "dark:border-warning",
+      "[&:hover:not(:disabled)]:bg-warning/10",
     ];
     const outlinePending = [
-      "border-pending text-pending", // Default
-      "dark:border-pending", // Dark mode
-      "[&:hover:not(:disabled)]:bg-pending/10", // On hover and not disabled
+      "border-pending text-pending",
+      "dark:border-pending",
+      "[&:hover:not(:disabled)]:bg-pending/10",
     ];
     const outlineDanger = [
-      "border-danger text-danger", // Default
-      "dark:border-danger", // Dark mode
-      "[&:hover:not(:disabled)]:bg-danger/10", // On hover and not disabled
+      "border-danger text-danger",
+      "dark:border-danger",
+      "[&:hover:not(:disabled)]:bg-danger/10",
     ];
     const outlineDark = [
-      "border-dark text-dark", // Default
-      "dark:border-darkmode-800 dark:text-slate-300", // Dark mode
-      "[&:hover:not(:disabled)]:bg-darkmode-800/30", // On hover and not disabled
-      "[&:hover:not(:disabled)]:dark:bg-opacity-30", // On hover and not disabled in dark mode
+      "border-dark text-dark",
+      "dark:border-darkmode-800 dark:text-slate-300",
+      "[&:hover:not(:disabled)]:bg-darkmode-800/30",
     ];
 
     // Soft Color
     const softPrimary = [
-      "bg-primary border-primary bg-opacity-20 border-opacity-5 text-primary", // Default
-      "dark:border-opacity-100 dark:bg-opacity-20 dark:border-primary", // Dark mode
-      "[&:hover:not(:disabled)]:bg-opacity-10 [&:hover:not(:disabled)]:border-opacity-10", // On hover and not disabled
-      "[&:hover:not(:disabled)]:dark:border-opacity-60", // On hover and not disabled in dark mode
+      "bg-primary/20 border-primary/5 text-primary",
+      "dark:bg-primary/20 dark:border-primary",
+      "[&:hover:not(:disabled)]:bg-primary/10 [&:hover:not(:disabled)]:border-primary/10",
+      "[&:hover:not(:disabled)]:dark:border-primary/60",
     ];
     const softSecondary = [
-      "bg-slate-300 border-secondary bg-opacity-20 text-slate-500", // Default
-      "dark:bg-darkmode-100/20 dark:border-darkmode-100/30 dark:text-slate-300", // Dark mode
-      "[&:hover:not(:disabled)]:bg-opacity-10", // On hover and not disabled
-      "[&:hover:not(:disabled)]:dark:bg-darkmode-100/10 [&:hover:not(:disabled)]:dark:border-darkmode-100/20", // On hover and not disabled in dark mode
+      "bg-slate-300/20 border-secondary text-slate-500",
+      "dark:bg-darkmode-100/20 dark:border-darkmode-100/30 dark:text-slate-300",
+      "[&:hover:not(:disabled)]:bg-slate-300/10",
+      "[&:hover:not(:disabled)]:dark:bg-darkmode-100/10 [&:hover:not(:disabled)]:dark:border-darkmode-100/20",
     ];
     const softSuccess = [
-      "bg-success border-success bg-opacity-20 border-opacity-5 text-success", // Default
-      "dark:border-success dark:border-opacity-20", // Dark mode
-      "[&:hover:not(:disabled)]:bg-opacity-10 [&:hover:not(:disabled)]:border-opacity-10", // On hover and not disabled
+      "bg-success/20 border-success/5 text-success",
+      "dark:border-success/20",
+      "[&:hover:not(:disabled)]:bg-success/10 [&:hover:not(:disabled)]:border-success/10",
     ];
     const softWarning = [
-      "bg-warning border-warning bg-opacity-20 border-opacity-5 text-warning", // Default
-      "dark:border-warning dark:border-opacity-20", // Dark mode
-      "[&:hover:not(:disabled)]:bg-opacity-10 [&:hover:not(:disabled)]:border-opacity-10", // On hover and not disabled
+      "bg-warning/20 border-warning/5 text-warning",
+      "dark:border-warning/20",
+      "[&:hover:not(:disabled)]:bg-warning/10 [&:hover:not(:disabled)]:border-warning/10",
     ];
     const softPending = [
-      "bg-pending border-pending bg-opacity-20 border-opacity-5 text-pending", // Default
-      "dark:border-pending dark:border-opacity-20", // Dark mode
-      "[&:hover:not(:disabled)]:bg-opacity-10 [&:hover:not(:disabled)]:border-opacity-10", // On hover and not disabled
+      "bg-pending/20 border-pending/5 text-pending",
+      "dark:border-pending/20",
+      "[&:hover:not(:disabled)]:bg-pending/10 [&:hover:not(:disabled)]:border-pending/10",
     ];
     const softDanger = [
-      "bg-danger border-danger bg-opacity-20 border-opacity-5 text-danger", // Default
-      "dark:border-danger dark:border-opacity-20", // Dark mode
-      "[&:hover:not(:disabled)]:bg-opacity-10 [&:hover:not(:disabled)]:border-opacity-10", // On hover and not disabled
+      "bg-danger/20 border-danger/5 text-danger",
+      "dark:border-danger/20",
+      "[&:hover:not(:disabled)]:bg-danger/10 [&:hover:not(:disabled)]:border-danger/10",
     ];
     const softDark = [
-      "bg-dark border-dark bg-opacity-20 border-opacity-5 text-dark", // Default
-      "dark:bg-darkmode-800/30 dark:border-darkmode-800/60 dark:text-slate-300", // Dark mode
-      "[&:hover:not(:disabled)]:bg-opacity-10 [&:hover:not(:disabled)]:border-opacity-10", // On hover and not disabled
-      "[&:hover:not(:disabled)]:dark:bg-darkmode-800/50 [&:hover:not(:disabled)]:dark:border-darkmode-800", // On hover and not disabled in dark mode
+      "bg-dark/20 border-dark/5 text-dark",
+      "dark:bg-darkmode-800/30 dark:border-darkmode-800/60 dark:text-slate-300",
+      "[&:hover:not(:disabled)]:bg-dark/10 [&:hover:not(:disabled)]:border-dark/10",
+      "[&:hover:not(:disabled)]:dark:bg-darkmode-800/50 [&:hover:not(:disabled)]:dark:border-darkmode-800",
     ];
 
     return (

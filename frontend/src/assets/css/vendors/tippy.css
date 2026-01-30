@@ -50,10 +50,10 @@
       0 0 20px 4px #00000026,
       0 4px 80px -8px #24282f40,
       0 4px 4px -2px #5b5e6926;
-    color: rgb(var(--tw-color-slate-300));
-    background-color: rgb(var(--tw-color-darkmode-300));
+    color: rgb(var(--color-slate-300) / 1);
+    background-color: rgb(var(--color-darkmode-300) / 1);
     & > .tippy-svg-arrow {
-      fill: rgb(var(--tw-color-darkmode-300));
+      fill: rgb(var(--color-darkmode-300) / 1);
     }
   }
 }

@@ -1,6 +1,6 @@
 import { twMerge } from "tailwind-merge";
 import { Dialog as HeadlessDialog, Transition } from "@headlessui/react";
-import { Fragment, createContext, useContext, useRef, useState } from "react";
+import {  createContext, useContext, useRef, useState } from "react";
 
 type Size = "sm" | "md" | "lg" | "xl";
 
@@ -38,7 +38,7 @@ function Slideover({
         size,
       }}
     >
-      <Transition appear as={Fragment} show={open}>
+      <Transition appear as="div" show={open}>
         <HeadlessDialog
           as={as}
           onClose={(value) => {
@@ -51,7 +51,7 @@ function Slideover({
             }, 300);
           }}
           initialFocus={focusElement}
-          className={twMerge(["relative z-[60]", className])}
+          className={twMerge(["relative z-60", className])}
           {...props}
         >
           {children}
@@ -80,7 +80,7 @@ Slideover.Panel = function ({
         leave="ease-in-out duration-[400ms]"
         leaveFrom="opacity-100"
         leaveTo="opacity-0"
-        className="fixed inset-0 bg-gradient-to-b from-theme-1/50 to-black/50 backdrop-blur-sm"
+        className="bg-linear-to-b backdrop-blur-xs fixed inset-0 from-theme-1/50 to-black/50"
         aria-hidden="true"
       />
       <Transition.Child
@@ -97,10 +97,10 @@ Slideover.Panel = function ({
           as={as}
           className={twMerge([
             "w-[90%] ml-auto h-screen flex flex-col bg-white relative shadow-md transition-transform dark:bg-darkmode-600",
-            slideover.size == "md" && "sm:w-[460px]",
-            slideover.size == "sm" && "sm:w-[300px]",
-            slideover.size == "lg" && "sm:w-[600px]",
-            slideover.size == "xl" && "sm:w-[600px] lg:w-[900px]",
+            slideover.size === "md" && "sm:w-115",
+            slideover.size === "sm" && "sm:w-75",
+            slideover.size === "lg" && "sm:w-150",
+            slideover.size === "xl" && "sm:w-150 lg:w-225",
             slideover.zoom && "scale-105",
             className,
           ])}
@@ -159,7 +159,7 @@ Slideover.Footer = function <C extends React.ElementType = "div">({
   as?: C;
 } & React.PropsWithChildren &
   React.ComponentPropsWithoutRef<C>) {
-  const Component = as || "div";
+  const Component = as ?? "div";
 
   return (
     <Component

@@ -3,7 +3,7 @@ html {
     font-size: theme("fontSize.sm");
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-family: var(--tw-font-roboto);
+    font-family: var(--font-roboto);
     color: #12181C;
     line-height: theme("lineHeight.5");
   }

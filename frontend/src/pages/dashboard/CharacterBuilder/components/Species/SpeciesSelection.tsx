@@ -97,7 +97,7 @@ function SpeciesSelection() {
                 {SPECIES_NAMES[referenceSpecies.name]}
               </p>
               <button
-                className=" bg-[#1c9aef] border-none ml-auto font-roboto-condensed text-[.5rem] gap-1.5 leading-[1] py-[5px] px-2.5 text-white items-center rounded cursor-pointer inline-flex font-medium uppercase transition-all duration-200 hover:border-none hover:bg-[color-mix(in_srgb,#1c9aef,#232b2f_20%)]"
+                className=" bg-[#1c9aef] border-none ml-auto font-roboto-condensed text-[.5rem] gap-1.5 leading-none py-1.25 px-2.5 text-white items-center rounded-sm cursor-pointer inline-flex font-medium uppercase transition-all duration-200 hover:border-none hover:bg-[color-mix(in_srgb,#1c9aef,#232b2f_20%)]"
                 onClick={handleNavigate}
               >
                 Keep Species

@@ -191,7 +191,7 @@ export const SpellTextEn: SpellText = {
   [SpellName.HYPNOTIC_PATTERN]: SpellName.HYPNOTIC_PATTERN,
   [SpellName.ICE_STORM]: SpellName.ICE_STORM,
   [SpellName.IDENTIFY]: SpellName.IDENTIFY,
-  [SpellName.ILLUSORY_SRCIPT]: SpellName.ILLUSORY_SRCIPT,
+  [SpellName.ILLUSORY_SCRIPT]: SpellName.ILLUSORY_SCRIPT,
   [SpellName.IMPRISONMENT]: SpellName.IMPRISONMENT,
   [SpellName.INCENDIARY_CLOUD]: SpellName.INCENDIARY_CLOUD,
   [SpellName.INFLICT_WOUNDS]: SpellName.INFLICT_WOUNDS,

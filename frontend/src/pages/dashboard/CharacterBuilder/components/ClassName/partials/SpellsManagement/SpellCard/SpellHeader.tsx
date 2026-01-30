@@ -53,7 +53,7 @@ export default function SpellHeader({
 
   const renderDeleteButton = () => (
     <span
-      className="relative size-6 cursor-pointer before:absolute before:ml-[-20px] before:block before:size-3.5 before:bg-charsheet-atlas-red before:bg-[length:50px_14px] before:content-[''] before:[background-position-x:-34px]"
+      className="relative size-6 cursor-pointer before:absolute before:-ml-5 before:block before:size-3.5 before:bg-charsheet-atlas-red before:bg-size-[50px_14px] before:content-[''] before:[background-position-x:-34px]"
       onClick={(e) => {
         e.stopPropagation();
         onDeleteClicked(spell);
@@ -73,7 +73,7 @@ export default function SpellHeader({
 
   const renderLearnButton = (buttonText: string | null) => (
     <button
-      className={`min-w-[43px] bg-white border-[#96bf6b] text-[#96bf6b] text-[8px] min-[22px] p-[5px] border rounded-[3px] inline-block uppercase transition-all duration-[50ms] hover:bg-white hover:text-[#96bf6b] hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]`}
+      className={`min-w-10.75 bg-white border-[#96bf6b] text-[#96bf6b] text-[8px] min-[22px] p-1.25 border rounded-[3px] inline-block uppercase transition-all duration-50 hover:bg-white hover:text-[#96bf6b] hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]`}
       onClick={(e) => {
         e.stopPropagation();
         onLearnClicked(spell);
@@ -86,7 +86,7 @@ export default function SpellHeader({
 
   const renderTogglePrepareButton = (buttonText: string | null) => (
     <button
-      className={`min-w-[43px]  border-[#96bf6b] text-[8px] min-h-[22px] p-[5px] border rounded-[3px] inline-block uppercase transition-all duration-[50ms]  hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]
+      className={`min-w-10.75  border-[#96bf6b] text-[8px] min-h-5.5 p-1.25 border rounded-[3px] inline-block uppercase transition-all duration-50 hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]
         ${
           isAdded
             ? "bg-[#96bf6b] text-white hover:bg-[#96bf6b] hover:text-white"
@@ -98,7 +98,7 @@ export default function SpellHeader({
       }}
       disabled={!canLearn && !isAdded}
     >
-      {!isAdded ? buttonText : HEADER_TEXT.unprepare}
+      {isAdded ? HEADER_TEXT.unprepare : buttonText}
     </button>
   );
 
@@ -121,18 +121,18 @@ export default function SpellHeader({
 
   return (
     <TogglableLayout onOpen={onOpen} isOpen={isOpen}>
-      {!isXSmallSize ? (
+      {isXSmallSize ? null :  (
         <img
           className="block h-auto mr-2"
           src={spell.school.imageUrl}
           alt={`Icon for the ${spell.school.name} school of magic`}
           width="32"
         />
-      ) : null}
+      )}
 
       <div className="items-center flex gap-2 w-full leading-normal">
         <div>
-          <span className="text-[#12181c] text-[13px] leading-none xs:leading-[1.25] xs:text-[15px]">
+          <span className="text-[#12181c] text-[13px] leading-none xs:leading-tight xs:text-[15px]">
             {HEADER_TEXT.names[spell.name]}
             {spell.concentration && (
               <div className="ml-1 inline-flex">
@@ -152,7 +152,7 @@ export default function SpellHeader({
             )}
           </span>
           {spell.edition === 2014 && (
-            <span className="ml-1 items-center bg-[#dcdfe1] text-[#12181c] rounded-sm inline-flex flex-row text-xs py-0 px-2 leading-none xs:leading-[1.25] relative">
+            <span className="ml-1 items-center bg-[#dcdfe1] text-[#12181c] rounded-xs inline-flex flex-row text-xs py-0 px-2 leading-none xs:leading-tight relative">
               {HEADER_TEXT.legacy}
             </span>
           )}

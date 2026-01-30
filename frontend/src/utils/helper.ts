@@ -82,7 +82,7 @@ const timeAgo = (time: string) => {
   const diff = (new Date().getTime() - date.getTime()) / 1000;
   const dayDiff = Math.floor(diff / 86400);
 
-  if (isNaN(dayDiff) || dayDiff < 0 || dayDiff >= 31) {
+  if (Number.isNaN(dayDiff) || dayDiff < 0 || dayDiff >= 31) {
     return dayjs(time).format("MMMM DC, YYYY");
   }
 

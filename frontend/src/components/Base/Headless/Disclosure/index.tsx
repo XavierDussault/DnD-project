@@ -4,7 +4,6 @@ import {
   Transition,
 } from "@headlessui/react";
 import {
-  Fragment,
   createContext,
   useContext,
   useState,
@@ -49,8 +48,8 @@ function Disclosure({
       defaultOpen={group.selectedIndex === key}
       className={twMerge([
         "py-4 first:-mt-4 last:-mb-4",
-        "[&:not(:last-child)]:border-b [&:not(:last-child)]:border-slate-200/60 [&:not(:last-child)]:dark:border-darkmode-400",
-        group.variant == "boxed" &&
+        "not-last:border-b not-last:border-slate-200/60 not-last:dark:border-darkmode-400",
+        group.variant === "boxed" &&
           "p-4 first:mt-0 last:mb-0 border border-slate-200/60 mt-3 dark:border-darkmode-400",
         className,
       ])}
@@ -92,7 +91,7 @@ Disclosure.Group = function <C extends React.ElementType = "div">({
 } & React.PropsWithChildren &
   React.ComponentPropsWithoutRef<C>) {
   const [active, setActive] = useState(selectedIndex);
-  const Component = as || "div";
+  const Component = as ?? "div";
 
   return (
     <groupContext.Provider
@@ -133,7 +132,7 @@ Disclosure.Button = function ({
     <HeadlessDisclosure.Button
       as="button"
       className={twMerge([
-        "outline-none py-4 -my-4 font-medium w-full text-left dark:text-slate-400",
+        "outline-hidden py-4 -my-4 font-medium w-full text-left dark:text-slate-400",
         disclosure.open && "text-primary dark:text-slate-300",
         className,
       ])}
@@ -154,7 +153,7 @@ Disclosure.Panel = function ({
 }: ExtractProps<typeof HeadlessDisclosure.Panel>) {
   return (
     <Transition
-      as={Fragment}
+      as="div"
       enter="overflow-hidden transition-all linear duration-[400ms]"
       enterFrom="mt-0 max-h-0 invisible opacity-0"
       enterTo="mt-3 max-h-[2000px] visible opacity-100"

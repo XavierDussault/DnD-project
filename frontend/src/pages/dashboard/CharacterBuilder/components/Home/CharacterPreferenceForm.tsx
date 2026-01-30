@@ -43,7 +43,7 @@ function CharacterPreferenceForm() {
       <p className="m-0 text-2xl leading-6 tracking-[0.15px]">
         {PAGE_TEXT.title}
       </p>
-      <div className="flex flex-col gap-[25px] py-[25px] md:w-3/5">
+      <div className="flex flex-col gap-6.25 py-6.25 md:w-3/5">
         <CustomSelect
           name="preferences.advancementType"
           id="advancementType"

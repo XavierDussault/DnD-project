@@ -1,4 +1,6 @@
+import type { CSSProperties } from "react";
 import { ControllerRenderProps } from "react-hook-form";
+import { createPortal } from "react-dom";
 import {
   Option,
   SectionedOptions,
@@ -8,6 +10,7 @@ import SelectOption from "./SelectOption";
 
 interface DropdownProps {
   readonly dropdownRef?: React.RefObject<HTMLDivElement | null>;
+  readonly anchorRect?: DOMRect | null;
   readonly field: ControllerRenderProps<any, string>;
   readonly emptyOption: Option;
   readonly options: Option[] | SectionedOptions[];
@@ -22,6 +25,7 @@ interface DropdownProps {
 
 export default function Dropdown({
   dropdownRef = undefined,
+  anchorRect = null,
   field,
   emptyOption,
   options,
@@ -34,7 +38,7 @@ export default function Dropdown({
   onChange = undefined,
 }: DropdownProps) {
   const sortOptions = (a: Option, b: Option) =>
-    !isNaN(Number(a.value)) && !isNaN(Number(b.value))
+    !Number.isNaN(Number(a.value)) && !Number.isNaN(Number(b.value))
       ? Number(a.value) - Number(b.value)
       : a.text.localeCompare(b.text);
 
@@ -85,18 +89,37 @@ export default function Dropdown({
     );
   };
 
-  return (
+  if (typeof document === "undefined") {
+    return null;
+  }
+
+  if (!anchorRect) {
+    return null;
+  }
+
+  const dropdownStyle: CSSProperties = {
+    left: anchorRect.left,
+    width: anchorRect.width,
+    position: "fixed",
+    zIndex: 60,
+    ...(openDirection === "up"
+      ? { bottom: window.innerHeight - anchorRect.top }
+      : { top: anchorRect.bottom }),
+  };
+
+  const dropdown = (
     <div
-      className={`absolute z-50 w-full overflow-hidden rounded-md bg-white shadow-lg transition-all duration-200 ${
-        isOpen ? "max-h-[200px] border" : "max-h-0"
-      } ${openDirection === "up" ? "bottom-full" : "top-full"}`}
+      style={dropdownStyle}
+      className={`overflow-hidden rounded-md bg-white shadow-lg transition-all duration-200 ${
+        isOpen ? "max-h-50 border" : "max-h-0"
+      }`}
     >
       <div ref={dropdownRef} className="overflow-hidden">
         <div
           role="listbox"
           tabIndex={-1}
           aria-activedescendant={value ?? undefined}
-          className="max-h-[200px] overflow-auto"
+          className="max-h-50 overflow-auto"
         >
           {allowEmpty && (
             <SelectOption
@@ -113,4 +136,6 @@ export default function Dropdown({
       </div>
     </div>
   );
+
+  return createPortal(dropdown, document.body);
 }

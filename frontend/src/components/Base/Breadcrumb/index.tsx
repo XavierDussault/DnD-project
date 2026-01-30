@@ -1,6 +1,6 @@
 import clsx from "clsx";
-import { createContext, useContext, cloneElement } from "react";
-import { Link } from "react-router-dom";
+import { cloneElement, createContext, useContext, useMemo } from "react";
+import { Link as RouterLink } from "react-router-dom";
 
 interface BreadcrumbProps
   extends React.PropsWithChildren,
@@ -13,27 +13,6 @@ const breadcrumbContext = createContext<{
   light: boolean;
 }>({ light: false });
 
-function Breadcrumb({ className, light = false, children }: BreadcrumbProps) {
-  return (
-    <breadcrumbContext.Provider value={{ light }}>
-      <nav className={clsx(["flex", className])} aria-label="breadcrumb">
-        <ol
-          className={clsx([
-            "text-theme-1 flex items-center dark:text-slate-300",
-            { "text-white/90": light },
-          ])}
-        >
-          {Array.isArray(children)
-  ? children.map((item, key) =>
-    cloneElement(item, { key })
-    )
-  : children}
-        </ol>
-      </nav>
-    </breadcrumbContext.Provider>
-  );
-}
-
 interface LinkProps
   extends React.PropsWithChildren,
     React.ComponentPropsWithoutRef<"li"> {
@@ -42,7 +21,30 @@ interface LinkProps
   key?: number;
 }
 
-Breadcrumb.Link = function ({
+const Breadcrumb: React.FC<BreadcrumbProps> & {
+  Link: React.FC<LinkProps>;
+} = function Breadcrumb({ className, light = false, children }: BreadcrumbProps) {
+  const value = useMemo(() => ({ light }), [light]);
+
+  return (
+    <breadcrumbContext.Provider value={value}>
+      <nav className={clsx(["flex", className])} aria-label="breadcrumb">
+        <ol
+          className={clsx([
+            "flex items-center text-theme-1 dark:text-slate-300",
+            light && "text-white/90",
+          ])}
+        >
+          {Array.isArray(children)
+            ? children.map((item, key) => cloneElement(item, { key }))
+            : children}
+        </ol>
+      </nav>
+    </breadcrumbContext.Provider>
+  );
+};
+
+const BreadcrumbLink: React.FC<LinkProps> = function BreadcrumbLink({
   className,
   to = "",
   active = false,
@@ -51,6 +53,7 @@ Breadcrumb.Link = function ({
   ...attr
 }: LinkProps) {
   const breadcrumb = useContext(breadcrumbContext);
+
   return (
     <li
       className={clsx([
@@ -58,21 +61,23 @@ Breadcrumb.Link = function ({
         key > 0 && "relative ml-5 pl-0.5",
         !breadcrumb.light &&
           key > 0 &&
-          "before:bg-chevron-black before:bg-size-[100%] before:absolute before:inset-y-0 before:my-auto before:-ml-[1.125rem] before:size-[14px] before:-rotate-90 before:content-['']",
+          "before:absolute before:inset-y-0 before:my-auto before:ml-[-1.125rem] before:block before:size-3.5 before:-rotate-90 before:bg-chevron-black before:content-[''] before:[background-size:100%]",
         breadcrumb.light &&
           key > 0 &&
-          "before:bg-chevron-white before:bg-size-[100%] before:absolute before:inset-y-0 before:my-auto before:-ml-[1.125rem] before:size-[14px] before:-rotate-90 before:content-['']",
+          "before:absolute before:inset-y-0 before:my-auto before:ml-[-1.125rem] before:block before:size-3.5 before:-rotate-90 before:bg-chevron-white before:content-[''] before:[background-size:100%]",
         key > 0 && "dark:before:bg-chevron-black",
         !breadcrumb.light &&
           active &&
           "cursor-text text-slate-600 dark:text-slate-400",
-        breadcrumb.light && active && "text-white/70",
+        breadcrumb.light && "text-white/90",
       ])}
       {...attr}
     >
-      <Link to={to}>{children}</Link>
+      <RouterLink to={to}>{children}</RouterLink>
     </li>
   );
 };
+
+Breadcrumb.Link = BreadcrumbLink;
 
 export default Breadcrumb;

@@ -30,7 +30,7 @@ function SpeciesButton({
   return (
     <button
       type="button"
-      className={`flex max-h-none min-h-[3.313rem] w-full items-center gap-3.5 overflow-visible rounded-[10px] border border-[#dcdfe1] bg-white p-[10px] text-left ${
+      className={`flex max-h-none min-h-[3.313rem] w-full items-center gap-3.5 overflow-visible rounded-[10px] border border-[#dcdfe1] bg-white p-2.5 text-left ${
         isChosen ? "cursor-default" : "cursor-pointer"
       }`}
       aria-disabled="false"
@@ -39,7 +39,7 @@ function SpeciesButton({
       <img
         src={specie.image}
         alt={`${specie.name} avatar`}
-        className="size-10 rounded-sm"
+        className="size-10 rounded-xs"
       />
       <div>
         <header className="flex items-center">

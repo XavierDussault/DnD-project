@@ -1,4 +1,3 @@
-import "@/assets/css/themes/echo.css";
 import "@/assets/css/vendors/simplebar.css";
 import clsx from "clsx";
 import { useEffect, useRef, useState } from "react";
@@ -36,7 +35,7 @@ function SideBar({
   const { i18n } = useTranslation("menu");
 
   const compactMenuState = useAppSelector(selectCompactMenu);
-  const compactMenu = !onboarded ? !onboarded : compactMenuState;
+  const compactMenu = onboarded ?  compactMenuState : !onboarded;
 
   const setCompactMenu = (val: boolean) => {
     dispatch(setCompactMenuStore(val));
@@ -136,7 +135,7 @@ function SideBar({
   return (
     <div
       className={clsx([
-        "box relative z-20 flex h-full w-[275px] flex-col overflow-hidden rounded-none bg-white transition-[width] duration-300 xl:rounded-xl group-[.side-menu--collapsed.side-menu--on-hover]:xl:w-[275px] group-[.side-menu--collapsed]:xl:w-[91px] group-[.side-menu--collapsed.side-menu--on-hover]:xl:shadow-[6px_0_12px_-4px_#0000000f]",
+        "box relative z-20 flex h-full w-68.75 flex-col overflow-hidden rounded-none bg-white transition-[width] duration-300 xl:rounded-xl group-[.side-menu--collapsed.side-menu--on-hover]:xl:w-68.75 group-[.side-menu--collapsed]:xl:w-22.75 group-[.side-menu--collapsed.side-menu--on-hover]:xl:shadow-[6px_0_12px_-4px_#0000000f]",
       ])}
       onMouseOver={(e) => handleSideBar(e, true)}
       onMouseLeave={(e) => handleSideBar(e, false)}
@@ -148,11 +147,11 @@ function SideBar({
     >
       <div
         className={clsx([
-          "relative z-10 flex h-[65px] w-[275px] flex-none items-center overflow-hidden px-5 duration-300  group-[.side-menu--collapsed.side-menu--on-hover]:xl:w-[275px] group-[.side-menu--collapsed]:xl:w-[91px] gap-3",
+          "relative z-10 flex h-16.25 w-68.75 flex-none items-center overflow-hidden px-5 duration-300  group-[.side-menu--collapsed.side-menu--on-hover]:xl:w-68.75 group-[.side-menu--collapsed]:xl:w-22.75 gap-3",
         ])}
       >
         <button className="flex items-center transition-[margin] duration-300 group-[.side-menu--collapsed.side-menu--on-hover]:xl:ml-0 group-[.side-menu--collapsed]:xl:ml-2">
-          <div className="flex size-[34px] items-center justify-center rounded-lg  ">
+          <div className="flex size-8.5 items-center justify-center rounded-lg  ">
             <img alt="logo" src={icon} />
           </div>
           <div className="ml-3.5 text-xl font-medium transition-opacity group-[.side-menu--collapsed.side-menu--on-hover]:xl:opacity-100 group-[.side-menu--collapsed]:xl:opacity-0">
@@ -161,7 +160,7 @@ function SideBar({
         </button>
         <button
           onClick={toggleCompactMenu}
-          className="ml-auto hidden size-[20px] items-center justify-center rounded-full border border-slate-600/40 transition-[opacity,transform] hover:bg-slate-600/5 group-[.side-menu--collapsed]:xl:rotate-180 group-[.side-menu--collapsed.side-menu--on-hover]:xl:opacity-100 group-[.side-menu--collapsed]:xl:opacity-0 xl:flex"
+          className="ml-auto hidden size-5 items-center justify-center rounded-full border border-slate-600/40 transition-[opacity,rotate] hover:bg-slate-600/5 group-[.side-menu--collapsed]:xl:rotate-180 group-[.side-menu--collapsed.side-menu--on-hover]:xl:opacity-100 group-[.side-menu--collapsed]:xl:opacity-0 xl:flex"
         >
           <Lucide icon="ArrowLeft" className="size-3.5 stroke-[1.3]" />
         </button>
@@ -169,15 +168,21 @@ function SideBar({
       <SimpleBar
         className={clsx([
           " z-20 flex size-full flex-col overflow-y-auto overflow-x-hidden px-5 pb-3 [-webkit-mask-image:-webkit-linear-gradient(top,rgba(0,0,0,0),black_30px)] [&:-webkit-scrollbar]:w-0 [&:-webkit-scrollbar]:bg-transparent",
-          " [&_.simplebar-content]:flex  [&_.simplebar-content]:h-full [&_.simplebar-content]:flex-col [&_.simplebar-content]:p-0 [&_.simplebar-track.simplebar-vertical]:mr-0.5 [&_.simplebar-track.simplebar-vertical]:w-[10px] [&_.simplebar-track.simplebar-vertical_.simplebar-scrollbar]:before:bg-slate-400/30",
+          " [&_.simplebar-content]:flex  [&_.simplebar-content]:h-full [&_.simplebar-content]:flex-col [&_.simplebar-content]:p-0 [&_.simplebar-track.simplebar-vertical]:mr-0.5 [&_.simplebar-track.simplebar-vertical]:w-2.5 [&_.simplebar-track.simplebar-vertical_.simplebar-scrollbar]:before:bg-slate-400/30",
         ])}
       >
-        <ul className="scrollable">
+        <ul className="scrollable relative">
           {formattedMenuGroups.map((menuGroup, menuKey) => (
             <>
               {menuGroup.title && (
                 <li
-                  className="side-menu__divider relative"
+                  className={clsx([
+                    "relative mt-5 mb-3 whitespace-nowrap text-xs text-slate-500 leading-5",
+                    "group-[.side-menu--collapsed]:xl:h-5 group-[.side-menu--collapsed]:xl:text-transparent group-[.side-menu--collapsed]:xl:transition-colors group-[.side-menu--collapsed]:xl:duration-100",
+                    "group-[.side-menu--collapsed]:xl:before:absolute group-[.side-menu--collapsed]:xl:before:left-0 group-[.side-menu--collapsed]:xl:before:right-0 group-[.side-menu--collapsed]:xl:before:text-center",
+                    "group-[.side-menu--collapsed]:xl:before:content-['...'] group-[.side-menu--collapsed]:xl:before:text-slate-500/80 group-[.side-menu--collapsed]:xl:before:transition-opacity group-[.side-menu--collapsed]:xl:before:duration-100",
+                    "group-[.side-menu--collapsed.side-menu--on-hover]:xl:text-slate-500/80 group-[.side-menu--collapsed.side-menu--on-hover]:xl:before:opacity-0",
+                  ])}
                   key={`group-menu-${menuKey as unknown as string}`}
                 >
                   {menuGroup.title}

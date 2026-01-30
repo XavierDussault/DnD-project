@@ -30,21 +30,19 @@ function BuilderMenuItem({
   return (
     isRoute && (
       <div
-        className="flex justify-center text-center align-middle md:px-[5px] md:py-0"
+        className="md:px-1.25 flex justify-center text-center align-middle md:py-0"
         key={isHelpActive ? route.help : route.form}
       >
         <Link
           to={isHelpActive ? route.help : route.form}
+          data-active={page === route.form || page === route.help}
+          data-icon={isFirstOrLast}
+          data-first={isFirst}
+          data-last={isLast}
           className={clsx([
-            "relative px-[5px] pb-2.5 pt-5 font-roboto-condensed text-xs uppercase text-white after:mt-1 after:block after:border-b-[3px] after:border-transparent after:content-[''] visited:text-white md:text-sm md:font-bold [&.active]:after:border-[#1c9aef]",
-            "[&.first]:before:right-full [&.first]:before:bg-settings [&.icon]:before:absolute [&.icon]:before:mt-0.5 [&.icon]:before:size-3 [&.icon]:before:bg-[length:12px] [&.icon]:before:content-[''] [&.icon]:before:md:mt-1",
-            "[&.last]:before:left-full [&.last]:before:mt-1 [&.last]:before:size-0 [&.last]:before:border-y-[5px] [&.last]:before:border-l-[5px] [&.last]:before:border-y-transparent [&.last]:before:border-l-white",
-            {
-              active: page === route.form || page === route.help,
-              icon: isFirstOrLast,
-              first: isFirst,
-              last: isLast,
-            },
+            "px-1.25 relative pb-2.5 pt-5 font-roboto-condensed text-xs uppercase text-white after:mt-1 after:block after:border-b-[3px] after:border-transparent after:content-[''] visited:text-white data-[active=true]:after:border-[#1c9aef] md:text-sm md:font-bold",
+            "data-[icon=true]:before:bg-size-[12px] data-[icon=true]:before:absolute data-[first=true]:before:right-full data-[icon=true]:before:mt-0.5 data-[icon=true]:before:block data-[icon=true]:before:size-3 data-[first=true]:before:bg-settings data-[icon=true]:before:content-[''] data-[icon=true]:before:md:mt-1",
+            "data-[last=true]:before:left-full data-[last=true]:before:mt-1 data-[last=true]:before:block data-[last=true]:before:size-0 data-[last=true]:before:border-y-[5px] data-[last=true]:before:border-l-[5px] data-[last=true]:before:border-y-transparent data-[last=true]:before:border-l-white data-[last=true]:before:content-['']",
           ])}
         >
           {!isFirstOrLast && stepNumber}

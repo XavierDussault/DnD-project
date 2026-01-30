@@ -119,7 +119,7 @@
           margin-right: 0;
           margin-bottom: 0;
           border-radius: 0.5rem;
-          box-shadow: theme("boxShadow.sm");
+          box-shadow: theme("boxShadow.xs");
           appearance: none;
           line-height: theme("lineHeight.5");
           font-size: theme("fontSize.sm");
@@ -139,8 +139,6 @@
         .tabulator-page {
           min-width: 40px;
           display: inline-flex;
-          align-items: center;
-          justify-content: center;
           border-color: transparent;
           color: rgb(var(--tw-color-slate-700));
           transition-property: color, background-color, border-color,
@@ -185,7 +183,7 @@
           &.active {
             border-color: rgb(var(--tw-color-slate-200));
             font-weight: theme("fontWeight.medium");
-            box-shadow: theme("boxShadow.sm");
+            box-shadow: theme("boxShadow.xs");
             &:hover {
               background-color: rgb(var(--tw-color-slate-100));
             }

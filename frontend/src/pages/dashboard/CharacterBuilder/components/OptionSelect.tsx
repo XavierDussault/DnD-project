@@ -77,7 +77,7 @@ export default function OptionSelect({
       : "defaultOption";
 
   return (
-    character && (
+    character ? (
       <div>
         <CustomSelect
           label={label}
@@ -114,6 +114,6 @@ export default function OptionSelect({
           />
         )}
       </div>
-    )
+    ):<></>
   );
 }

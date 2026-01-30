@@ -2,19 +2,18 @@
   .box {
     box-shadow: 0px 3px 5px #0000000b;
     background-color: white;
-    border: 1px solid rgb(var(--tw-color-slate-200));
+    border: 1px solid  var(--color-slate-200);
     border-radius: 0.6rem;
     position: relative;
   }
 
-  .dark {
-    .box {
-      background-color: rgb(var(--tw-color-darkmode-600));
-      border-color: rgb(var(--tw-color-darkmode-500));
-      &--stacked:before {
-        background-color: rgb(var(--tw-color-darkmode-600) / 0.7);
-        border-color: rgb(var(--tw-color-slate-500) / 0.6);
-      }
-    }
+  .dark .box {
+    background-color: rgb(var(--color-darkmode-600) / 1);
+    border-color: rgb(var(--color-darkmode-500) / 1);
+  }
+
+  .dark .box--stacked::before {
+    background-color: rgb(var(--color-darkmode-600) / 0.7);
+    border-color: rgb(var(--color-slate-500) / 0.6);
   }
 }

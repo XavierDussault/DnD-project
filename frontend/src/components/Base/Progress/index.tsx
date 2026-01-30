@@ -8,7 +8,7 @@ function Progress(props: ProgressProps) {
     <div
       {...props}
       className={twMerge([
-        "w-full h-2 bg-slate-200 rounded dark:bg-black/20",
+        "w-full h-2 bg-slate-200 rounded-sm dark:bg-black/20",
         props.className,
       ])}
     >
@@ -24,7 +24,7 @@ Progress.Bar = function (props: BarProps) {
     <div
       {...props}
       className={twMerge([
-        "bg-primary h-full rounded text-xs text-white flex justify-center items-center",
+        "bg-primary h-full rounded-sm text-xs text-white flex justify-center items-center",
         props.className,
       ])}
     >

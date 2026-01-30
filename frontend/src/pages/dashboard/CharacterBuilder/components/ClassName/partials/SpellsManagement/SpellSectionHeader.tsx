@@ -21,7 +21,7 @@ function SpellSectionHeader({ isOpen, handleEvent, text, extra = "" }: Props) {
     >
       <div className="flex flex-1 items-center text-[15px] font-bold">
         {text}
-        {extra && <span className="ml-[5px] text-xs font-normal">{extra}</span>}
+        {extra && <span className="ml-1.25 text-xs font-normal">{extra}</span>}
       </div>
       <div
         aria-label={isOpen ? "Close" : "Open"}
