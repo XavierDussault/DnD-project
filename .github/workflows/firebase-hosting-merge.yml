@@ -5,11 +5,8 @@ on:
   push:
     branches:
       - master
-    paths:
-      - "frontend/**"
-      - "dtos/**"
-      - "firebase.json"
-      - ".firebaserc"
+    paths-ignore:
+      - "backend/**"
 
 jobs:
   build_and_deploy:

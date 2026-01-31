@@ -2,11 +2,9 @@ name: Verify frontend build on PR
 
 on:
   pull_request:
-    paths:
-      - "frontend/**"
-      - "dtos/**"
-      - "firebase.json"
-      - ".firebaserc"
+    paths-ignore:
+      - "backend/**"
+
 
 jobs:
   build:
