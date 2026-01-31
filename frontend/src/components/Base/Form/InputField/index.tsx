@@ -36,7 +36,7 @@ export function InputField({
   const { invalid, error } = getFieldState(name);
 
   return (
-    <div>
+    <div className="mt-2.5">
       {label && (
         <FormLabel htmlFor={name} className="text-sm">
           {label}

@@ -63,7 +63,7 @@ const Button: ButtonComponent = forwardRef(
     // General Styles
     const generalStyles = [
       "transition duration-200 border shadow-xs inline-flex items-center justify-center py-2 px-3 rounded-md font-medium cursor-pointer",
-      "focus:ring-4 focus:ring-primary/20",
+      "focus:outline-none focus:ring-2 focus:ring-primary/20 focus:ring-offset-1 focus:ring-offset-transparent focus:z-10",
       "focus-visible:outline-hidden",
       "dark:focus:ring-slate-700/50",
       "[&:not(button)]:text-center",

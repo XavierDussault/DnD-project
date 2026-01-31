@@ -63,11 +63,11 @@ FormCheck.Input = function (props: InputProps) {
 
         // Input type radio
         props.type === "radio" &&
-          "shadow-xs border-slate-300/80 cursor-pointer focus:ring-4 focus:ring-offset-0 focus:ring-primary/20 dark:bg-darkmode-800 dark:border-transparent dark:focus:ring-slate-700/50",
+          "shadow-xs border-slate-300/80 cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-offset-transparent focus:ring-primary/20 focus:z-10 dark:bg-darkmode-800 dark:border-transparent dark:focus:ring-slate-700/50",
 
         // Input type checkbox
         props.type === "checkbox" &&
-          "shadow-xs border-slate-300/80 cursor-pointer rounded-sm focus:ring-4 focus:ring-offset-0 focus:ring-theme-1/20 dark:bg-darkmode-800 dark:border-transparent dark:focus:ring-slate-700/50",
+          "shadow-xs border-slate-300/80 cursor-pointer rounded-sm focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-offset-transparent focus:ring-theme-1/20 focus:z-10 dark:bg-darkmode-800 dark:border-transparent dark:focus:ring-slate-700/50",
         "[[type='checkbox']]:bg-[#C7CDD1]/60 [[type='checkbox']]:border-[#C7CDD1]/10",
 
         // On checked

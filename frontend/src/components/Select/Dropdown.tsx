@@ -1,16 +1,14 @@
-import type { CSSProperties } from "react";
+import SectionText from "@/locales/interfaces/SourceCategoryText";
+import { useEffect } from "react";
 import { ControllerRenderProps } from "react-hook-form";
-import { createPortal } from "react-dom";
 import {
   Option,
   SectionedOptions,
 } from "~dtos/constants/classes/character-class";
-import SectionText from "@/locales/interfaces/SourceCategoryText";
 import SelectOption from "./SelectOption";
 
 interface DropdownProps {
   readonly dropdownRef?: React.RefObject<HTMLDivElement | null>;
-  readonly anchorRect?: DOMRect | null;
   readonly field: ControllerRenderProps<any, string>;
   readonly emptyOption: Option;
   readonly options: Option[] | SectionedOptions[];
@@ -25,7 +23,6 @@ interface DropdownProps {
 
 export default function Dropdown({
   dropdownRef = undefined,
-  anchorRect = null,
   field,
   emptyOption,
   options,
@@ -37,6 +34,18 @@ export default function Dropdown({
   setIsOpen,
   onChange = undefined,
 }: DropdownProps) {
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+    const close = () => setIsOpen(false);
+    window.addEventListener("resize", close);
+    window.addEventListener("scroll", close, true);
+    return () => {
+      window.removeEventListener("resize", close);
+      window.removeEventListener("scroll", close, true);
+    };
+  }, [isOpen, setIsOpen]);
   const sortOptions = (a: Option, b: Option) =>
     !Number.isNaN(Number(a.value)) && !Number.isNaN(Number(b.value))
       ? Number(a.value) - Number(b.value)
@@ -89,30 +98,11 @@ export default function Dropdown({
     );
   };
 
-  if (typeof document === "undefined") {
-    return null;
-  }
-
-  if (!anchorRect) {
-    return null;
-  }
-
-  const dropdownStyle: CSSProperties = {
-    left: anchorRect.left,
-    width: anchorRect.width,
-    position: "fixed",
-    zIndex: 60,
-    ...(openDirection === "up"
-      ? { bottom: window.innerHeight - anchorRect.top }
-      : { top: anchorRect.bottom }),
-  };
-
-  const dropdown = (
+  return (
     <div
-      style={dropdownStyle}
-      className={`overflow-hidden rounded-md bg-white shadow-lg transition-all duration-200 ${
+      className={`absolute z-9999 w-full overflow-hidden rounded-md bg-white shadow-lg transition-all duration-200 ${
         isOpen ? "max-h-50 border" : "max-h-0"
-      }`}
+      } ${openDirection === "up" ? "bottom-full" : "top-full"}`}
     >
       <div ref={dropdownRef} className="overflow-hidden">
         <div
@@ -136,6 +126,4 @@ export default function Dropdown({
       </div>
     </div>
   );
-
-  return createPortal(dropdown, document.body);
 }
