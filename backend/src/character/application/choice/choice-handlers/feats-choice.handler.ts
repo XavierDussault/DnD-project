@@ -5,7 +5,7 @@ import { Character, Choice, Choices } from 'src/character/domain/character';
 import { FeatName } from '~dtos/enums/feat-name';
 import { CharacterProficiencyService } from '../../character-proficiencies.service';
 import { SKILLS } from '~dtos/constants/skills';
-import { ALL_TOOLS } from '~dtos/enums/tools/tool';
+import { ALL_TOOLS } from '~dtos/constants/equipment/tool';
 import { Ability } from '~dtos/enums/ability';
 import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
 import { ClassFeatureName } from '~dtos/enums/class-feature-name';

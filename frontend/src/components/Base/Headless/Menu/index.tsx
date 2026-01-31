@@ -1,6 +1,5 @@
 import { twMerge } from "tailwind-merge";
 import { Menu as HeadlessMenu, Transition } from "@headlessui/react";
-import { Fragment } from "react";
 import clsx from "clsx";
 
 function Menu({
@@ -60,7 +59,7 @@ Menu.Items = function ({
 }) {
   return (
     <Transition
-      as={Fragment}
+      as={"div"}
       enter="transition-all ease-linear duration-150"
       enterFrom="mt-5 invisible opacity-0 translate-y-1"
       enterTo="mt-1 visible opacity-100 translate-y-0"

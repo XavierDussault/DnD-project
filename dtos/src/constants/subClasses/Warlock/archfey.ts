@@ -53,7 +53,7 @@ export const THE_ARCHFEY: SubClass = {
         paragraphs: [
           {
             content: [
-              "Dès le niveau 1, votre protecteur vous confère la capacité de projeter la présence envoûtante et terrifiante des fées. Par une action, vous pouvez forcer chaque créature dans un cube de 10 pieds autour de vous à effectuer un jet de sauvegarde de Sagesse contre le DD de sauvegarde de vos sorts de démoniste. Les créatures qui échouent à leur jet de sauvegarde sont toutes charmées ou effrayées par vous (au choix) jusqu'à la fin de votre prochain tour.",
+              "Dès le niveau 1, votre protecteur vous confère la capacité de projeter la présence envoûtante et terrifiante des fées. Comme action, vous pouvez forcer chaque créature dans un cube de 10 pieds autour de vous à effectuer un jet de sauvegarde de Sagesse contre le DC de sauvegarde de vos sorts de démoniste. Les créatures qui échouent à leur jet de sauvegarde sont toutes charmées ou effrayées par vous (au choix) jusqu'à la fin de votre prochain tour.",
               "Une fois que vous avez utilisé cette fonctionnalité, vous ne pouvez plus l'utiliser tant que vous n'avez pas terminé un court ou long repos.",
             ],
           },
@@ -105,7 +105,7 @@ export const THE_ARCHFEY: SubClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 10, votre protecteur vous apprend à retourner contre vous la magie mentale de vos ennemis. Vous êtes immunisé contre les charmes, et lorsqu'une autre créature tente de vous charmer, vous pouvez utiliser votre réaction pour tenter de retourner le charme contre elle. La créature doit réussir un jet de sauvegarde de Sagesse contre le DD de sauvegarde de votre sort de démoniste, sous peine d'être charmée par vous pendant 1 minute ou jusqu'à ce qu'elle subisse des dégâts.",
+              "À partir du niveau 10, votre protecteur vous apprend à retourner contre vous la magie mentale de vos ennemis. Vous êtes immunisé contre les charmes, et lorsqu'une autre créature tente de vous charmer, vous pouvez utiliser votre réaction pour tenter de retourner le charme contre elle. La créature doit réussir un jet de sauvegarde de Sagesse contre le DC de sauvegarde de votre sort de démoniste, sous peine d'être charmée par vous pendant 1 minute ou jusqu'à ce qu'elle subisse des dégâts.",
             ],
           },
         ],
@@ -134,7 +134,7 @@ export const THE_ARCHFEY: SubClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 14, vous pouvez plonger une créature dans un royaume illusoire. Par une action, choisissez une créature visible à 60 pieds ou moins de vous. Elle doit effectuer un jet de sauvegarde de Sagesse contre le DC de vos sorts de démoniste. En cas d'échec, vous la charmez ou l'effrayez (au choix) pendant 1 minute ou jusqu'à ce que votre concentration soit rompue (comme si vous vous concentriez sur un sort). Cet effet prend fin prématurément si la créature subit des dégâts.",
+              "À partir du niveau 14, vous pouvez plonger une créature dans un royaume illusoire. Comme action, choisissez une créature visible à 60 pieds ou moins de vous. Elle doit effectuer un jet de sauvegarde de Sagesse contre le DC de vos sorts de démoniste. En cas d'échec, vous la charmez ou l'effrayez (au choix) pendant 1 minute ou jusqu'à ce que votre concentration soit rompue (comme si vous vous concentriez sur un sort). Cet effet prend fin prématurément si la créature subit des dégâts.",
               "Jusqu'à ce que cette illusion disparaisse, la créature se croit perdue dans un royaume brumeux dont vous choisissez l'apparence. Elle ne peut voir et entendre qu'elle-même, vous et l'illusion.",
               "Vous devez terminer un court ou long repos avant de pouvoir utiliser à nouveau cette fonctionnalité.",
             ],

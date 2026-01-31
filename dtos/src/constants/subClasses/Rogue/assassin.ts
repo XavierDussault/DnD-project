@@ -2,7 +2,7 @@ import { SubClass } from "~dtos/constants/classes/character-class";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
-import { DISGUISE_KIT, POISONER_KIT } from "~dtos/enums/tools/tool";
+import { DISGUISE_KIT, POISONER_KIT } from "~dtos/constants/equipment/tool";
 
 export const ASSASSIN: SubClass = {
   name: SubClassName.ASSASSIN,

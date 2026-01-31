@@ -9,7 +9,12 @@ import { createAccountDto } from './account-dto.fixture';
 import { AccountNotFoundException } from 'src/account/domain/exceptions/account-not-found-exception';
 
 describe('AccountService', () => {
-  const CURRENT_USER = { uid: 'user-id', email: 'user-email' };
+  const CURRENT_USER: AuthUser = {
+    uid: 'user-id', email: 'user-email',
+    idToken: 'tokenId',
+    name: 'test_user',
+    providerId: 'google.com',
+  };
 
   let accountService: AccountService;
   let accountRepository: jest.Mocked<AccountRepository>;
@@ -39,7 +44,7 @@ describe('AccountService', () => {
       const account = createAccountFixture();
       accountRepository.findByUserId.mockResolvedValue(account);
 
-      const result = await accountService.getCurrentUserAccount();
+      const result = await accountService.getCurrentUserAccount(CURRENT_USER);
 
       expect(result).toEqual(createAccountDto(account));
     });
@@ -47,7 +52,7 @@ describe('AccountService', () => {
     it('should throw AccountNotFoundException if no account matches user ID', async () => {
       accountRepository.findByUserId.mockResolvedValue(null);
 
-      await expect(accountService.getCurrentUserAccount()).rejects.toThrow(
+      await expect(accountService.getCurrentUserAccount(CURRENT_USER)).rejects.toThrow(
         AccountNotFoundException,
       );
     });

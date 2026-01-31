@@ -1,12 +1,12 @@
-import { useState } from "react";
-import { animated, useSpring } from "@react-spring/web";
-import { useLocation, useNavigate } from "react-router-dom";
-import { useTranslation } from "react-i18next";
-import ChooseUsername from "@/pages/dashboard/Onboarding/components/ChooseUsername";
 import Button from "@/components/Base/Button";
 import LoadingIcon from "@/components/Base/LoadingIcon";
 import useMyAccount from "@/hooks/account/useMyAccount";
+import ChooseUsername from "@/pages/dashboard/Onboarding/components/ChooseUsername";
 import Welcome from "@/pages/dashboard/Onboarding/components/Welcome";
+import { animated, useSpring } from "@react-spring/web";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useLocation, useNavigate } from "react-router-dom";
 
 function Main() {
   const [index, setIndex] = useState(1);
@@ -18,6 +18,8 @@ function Main() {
   const location = useLocation();
 
   const SLIDER_LENGTH = 2;
+
+  const AnimatedDiv = animated("div");
 
   const nextSlide = () => {
     setIndex((prev) => prev + 1);
@@ -37,7 +39,7 @@ function Main() {
           onSuccess: () => {
             navigate("/", { state: { from: location }, replace: true });
           },
-        }
+        },
       );
     }
   };
@@ -62,15 +64,7 @@ function Main() {
   );
 
   const renderNextButton = () =>
-    index !== SLIDER_LENGTH ? (
-      <Button
-        variant="outline-primary"
-        onClick={nextSlide}
-        disabled={isAccountPending}
-      >
-        {t("next")}
-      </Button>
-    ) : (
+    index === SLIDER_LENGTH ? (
       <Button
         variant="outline-primary"
         onClick={finishOnboarding}
@@ -78,14 +72,22 @@ function Main() {
       >
         {t("finish")}
       </Button>
+    ) : (
+      <Button
+        variant="outline-primary"
+        onClick={nextSlide}
+        disabled={isAccountPending}
+      >
+        {t("next")}
+      </Button>
     );
 
   const renderLastButton = () =>
     index === SLIDER_LENGTH ? renderRenameButton() : renderNextButton();
   return (
-    <div className="box col-span-4 mx-auto h-full max-h-[658px] max-w-screen-md rounded-[0.6rem] p-1 shadow-sm md:col-span-2 xl:col-span-1">
+    <div className="box col-span-4 mx-auto h-full max-h-164.5 max-w-3xl rounded-[0.6rem] p-1 shadow-xs md:col-span-2 xl:col-span-1">
       <div className="relative mx-auto w-full overflow-hidden">
-        <animated.div className="flex" style={slideProps}>
+        <AnimatedDiv className="flex" style={slideProps}>
           <div className="min-w-full ">
             <Welcome />
           </div>
@@ -93,9 +95,9 @@ function Main() {
           <div className="min-w-full ">
             <ChooseUsername setUserName={setUserName} userName={userName} />
           </div>
-        </animated.div>
+        </AnimatedDiv>
 
-        <div className="absolute bottom-0 right-0 z-50 flex w-full justify-between bg-blue-50/[.4] py-2 pe-2 ps-2">
+        <div className="absolute bottom-0 right-0 z-50 flex w-full justify-between bg-blue-50/40 py-2 pe-2 ps-2">
           <div>
             {index > 1 && (
               <Button

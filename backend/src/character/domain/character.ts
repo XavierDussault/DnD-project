@@ -13,11 +13,11 @@ import { HitPointsManagement } from '~dtos/enums/hit-points-management';
 import { Language } from '~dtos/enums/languages/languages';
 import { Size } from '~dtos/enums/size';
 import { SpeciesName } from '~dtos/enums/species/species-name';
-import { Tool } from '~dtos/enums/tools/tool';
+import { Tool } from '~dtos/constants/equipment//tool';
 import {
   WeaponCategory,
-  WeaponGroup,
-} from '~dtos/enums/weapons/weapon-classification';
+  WeaponGroupName,
+} from '~dtos/enums/equipment/weapon-classification';
 import { AbilityGenerationMethod } from '../../../../dtos/src/enums/ability-generation-method';
 
 export interface Character {
@@ -89,7 +89,7 @@ export interface Choice {
 
 export interface Proficiencies {
   armor: ArmorType[];
-  weapons: (WeaponCategory | WeaponGroup)[];
+  weapons: (WeaponCategory | WeaponGroupName)[];
   tools: Tool[];
   skills: Skill[];
   savingThrows: Ability[];

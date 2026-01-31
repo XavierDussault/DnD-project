@@ -1,6 +1,6 @@
 import ToolsText from "@/locales/interfaces/Character/ToolsText";
-import { ToolCategory } from "~dtos/enums/tools/tool-category";
-import { ToolName } from "~dtos/enums/tools/tool-name";
+import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
+import { ToolName } from "~dtos/enums/equipment/tools/tool-name";
 
 export const ToolsTextEn: ToolsText = {
   [ToolCategory.ARTISAN]: "Artisan tools",
@@ -44,6 +44,7 @@ export const ToolsTextEn: ToolsText = {
   [ToolName.FORGERY_KIT]: ToolName.FORGERY_KIT,
   [ToolName.HERBALISM_KIT]: ToolName.HERBALISM_KIT,
   [ToolName.POISONER_KIT]: ToolName.POISONER_KIT,
-  [ToolName.VEHICULES_LAND]: ToolName.VEHICULES_LAND,
-  [ToolName.VEHICULES_WATER]: ToolName.VEHICULES_WATER,
+  [ToolName.VEHICLES_LAND]: ToolName.VEHICLES_LAND,
+  [ToolName.VEHICLES_WATER]: ToolName.VEHICLES_WATER,
+  [ToolName.VEHICLES_AIR]: ToolName.VEHICLES_AIR,
 };

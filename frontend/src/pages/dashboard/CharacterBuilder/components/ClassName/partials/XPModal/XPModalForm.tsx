@@ -5,6 +5,7 @@ import ManageXpModalText from "@/locales/interfaces/CharacterBuilder/ClassName/M
 import { FormInput, FormLabel } from "@/components/Base/Form";
 import { useFormContext } from "@/hooks/useFormContext";
 import { XP_TABLE } from "~dtos/constants/xp-table";
+import { handleKeyboardEvent } from "@/utils/eventHelper";
 
 interface Props {
   readonly text: ManageXpModalText["form"];
@@ -26,7 +27,7 @@ function XPModalForm({ text, currentXp, setNewXpTotal }: Props) {
   const { setValue } = useFormContext();
 
   return (
-    <div className="mx-auto my-0 flex max-w-[350px] flex-wrap">
+    <div className="mx-auto my-0 flex max-w-87.5 flex-wrap">
       <div className="mb-2.5 flex w-1/2 items-center">
         <div className="font-roboto-condensed text-sm font-bold">
           <SelectField
@@ -40,7 +41,7 @@ function XPModalForm({ text, currentXp, setNewXpTotal }: Props) {
               setValue("setLevel", value);
               setValue("setXp", "");
               setValue("changeXp", "");
-              setNewXpTotal(XP_TABLE[parseInt(value, 10) - 1] ?? 1);
+              setNewXpTotal(XP_TABLE[Number.parseInt(value, 10) - 1] ?? 1);
             }}
           />
         </div>
@@ -54,29 +55,32 @@ function XPModalForm({ text, currentXp, setNewXpTotal }: Props) {
             min={0}
             onChange={(e) => {
               const { value } = e.currentTarget;
-              const numericValue = parseInt(value, 10);
+              const numericValue = Number.parseInt(value, 10);
 
               setValue("setLevel", "--");
               setValue("setXP", value);
               setValue("changeXp", "");
-              setNewXpTotal(numericValue > 0 ? numericValue : 0);
+              setNewXpTotal(Math.max(numericValue, 0));
             }}
           />
         </div>
       </div>
-      <div className="mt-[15px] w-full">
-        <div className=" mb-[15px] flex ">
+      <div className="mt-3.75 w-full">
+        <div className=" mb-3.75 flex ">
           {tabNames.map((tab) => (
             <div
               key={tab}
               className={clsx(
                 [
-                  "border-b-2 text-[#aab0b7] border-b-transparent cursor-pointer font-roboto-condensed text-xs mr-5 py-[3px] px-0 uppercase whitespace-nowrap  xp-manager-change-type-active",
-                  "text-black [&.active]:border-b-[#96bf6b]",
+                  "border-b-2 text-[#aab0b7] border-b-transparent cursor-pointer font-roboto-condensed text-xs mr-5 py-0.75 px-0 uppercase whitespace-nowrap  xp-manager-change-type-active",
+                  "text-black",
+                  tab === selectedTab ? "border-b-[#96bf6b]" : "",
                 ],
-                { active: tab === selectedTab },
               )}
               onClick={() => setSelectedTab(tab)}
+              onKeyDown={e=>handleKeyboardEvent(e,()=>setSelectedTab(tab))}
+              tabIndex={0}
+              role="button"
             >
               {text.tabs[tab]}
             </div>
@@ -90,16 +94,14 @@ function XPModalForm({ text, currentXp, setNewXpTotal }: Props) {
             min={0}
             onChange={(e) => {
               const { value } = e.currentTarget;
-              const numericValue = value ? parseInt(value, 10) : 0;
+              const numericValue = value ? Number.parseInt(value, 10) : 0;
               setValue("setLevel", "--");
               setValue("setXP", "");
               setValue("changeXp", value);
               setNewXpTotal(
                 selectedTab === "addXp"
                   ? currentXp + numericValue
-                  : currentXp - numericValue > 0
-                  ? currentXp - numericValue
-                  : 0,
+                  :  Math.max(currentXp - numericValue, 0),
               );
             }}
           />

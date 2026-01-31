@@ -1,4 +1,4 @@
-import { Money } from "~dtos/dto/money";
+import Money from "~dtos/dto/money";
 import { LifestyleName } from "~dtos/enums/lifestyle-name";
 import { MoneyType } from "~dtos/enums/money-type";
 

@@ -7,7 +7,7 @@ import { SubclassChoiceHandler } from 'src/character/application/choice/choice-h
 import { Test } from '@nestjs/testing';
 import { createSublassFixture } from 'test/character/domain/characterClass-fixture';
 import { ArmorType } from '~dtos/enums/armor-type';
-import { CARPENTER_TOOLS } from '~dtos/enums/tools/tool';
+import { CARPENTER_TOOLS } from '~dtos/constants/equipment/tool';
 import { ClassFeatureName } from '~dtos/enums/class-feature-name';
 import { createCharacterFixture } from 'test/character/domain/character-fixture';
 

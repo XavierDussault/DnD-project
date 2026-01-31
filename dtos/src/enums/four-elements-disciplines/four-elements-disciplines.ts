@@ -163,7 +163,7 @@ export const FIST_OF_UNBROKEN_AIR: FourElementsDiscipline = {
     paragraphs: [
       {
         content: [
-          "Vous pouvez créer une explosion d'air comprimé aussi puissante qu'un poing puissant. Par une action, vous pouvez dépenser 2 points de ki et choisir une créature à 30 pieds ou moins de vous. Cette créature doit effectuer un jet de sauvegarde de Force. En cas d'échec, la créature subit 3d10 dégâts contondants, plus 1d10 dégâts contondants supplémentaires pour chaque point de ki supplémentaire dépensé. Vous pouvez également la repousser jusqu'à 20 pieds et la mettre à terre. En cas de réussite, la créature subit la moitié des dégâts, et vous ne la poussez pas et ne la mettez pas à terre.",
+          "Vous pouvez créer une explosion d'air comprimé aussi puissante qu'un poing puissant. Comme action, vous pouvez dépenser 2 points de ki et choisir une créature à 30 pieds ou moins de vous. Cette créature doit effectuer un jet de sauvegarde de Force. En cas d'échec, la créature subit 3d10 dégâts contondants, plus 1d10 dégâts contondants supplémentaires pour chaque point de ki supplémentaire dépensé. Vous pouvez également la repousser jusqu'à 20 pieds et la mettre à terre. En cas de réussite, la créature subit la moitié des dégâts, et vous ne la poussez pas et ne la mettez pas à terre.",
         ],
       },
     ],
@@ -312,7 +312,7 @@ export const SHAPE_THE_FLOWING_RIVER: FourElementsDiscipline = {
     paragraphs: [
       {
         content: [
-          "Par une action, vous pouvez dépenser 1 point de ki pour choisir une zone de glace ou d'eau ne dépassant pas 30 pieds de côté dans un rayon de 120 pieds autour de vous. Vous pouvez transformer l'eau en glace dans cette zone et inversement, et vous pouvez remodeler la glace comme bon vous semble. Vous pouvez augmenter ou diminuer la hauteur de la glace, créer ou combler une tranchée, ériger ou aplanir un mur, ou former un pilier. L'étendue de ces modifications ne peut excéder la moitié de la plus grande dimension de la zone. Par exemple, si vous affectez une case de 30 pieds, vous pouvez créer un pilier jusqu'à 15 pieds de haut, augmenter ou diminuer la hauteur de la case jusqu'à 15 pieds, creuser une tranchée jusqu'à 15 pieds de profondeur, etc. Vous ne pouvez pas modeler la glace pour piéger ou blesser une créature dans la zone.",
+          "Comme action, vous pouvez dépenser 1 point de ki pour choisir une zone de glace ou d'eau ne dépassant pas 30 pieds de côté dans un rayon de 120 pieds autour de vous. Vous pouvez transformer l'eau en glace dans cette zone et inversement, et vous pouvez remodeler la glace comme bon vous semble. Vous pouvez augmenter ou diminuer la hauteur de la glace, créer ou combler une tranchée, ériger ou aplanir un mur, ou former un pilier. L'étendue de ces modifications ne peut excéder la moitié de la plus grande dimension de la zone. Par exemple, si vous affectez une case de 30 pieds, vous pouvez créer un pilier jusqu'à 15 pieds de haut, augmenter ou diminuer la hauteur de la case jusqu'à 15 pieds, creuser une tranchée jusqu'à 15 pieds de profondeur, etc. Vous ne pouvez pas modeler la glace pour piéger ou blesser une créature dans la zone.",
         ],
       },
     ],

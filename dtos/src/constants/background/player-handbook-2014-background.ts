@@ -46,9 +46,9 @@ import {
   HERBALISM_KIT,
   NAVIGATOR_TOOLS,
   THIEVES_TOOLS,
-  VEHICULES_LAND,
-  VEHICULES_WATER,
-} from "~dtos/enums/tools/tool";
+  VEHICLES_LAND,
+  VEHICLES_WATER,
+} from "~dtos/constants/equipment/tool";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 import {
   ACOLYTE_CHARACTERISTICS,
@@ -65,7 +65,7 @@ import {
   SOLDIER_CHARACTERISTICS,
   URCHIN_CHARACTERISTICS,
 } from "./backgroud-characteristics";
-import { ToolCategory } from "~dtos/enums/tools/tool-category";
+import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
 
 export const ACOLYTE_2014: Background = {
   name: BackgroundName.ACOLYTE,
@@ -382,7 +382,7 @@ export const FOLK_HERO_2014: Background = {
   },
   tools: {
     options: getToolsChoices("background", 1, [ToolCategory.ARTISAN]),
-    proficiencie: [VEHICULES_LAND],
+    proficiencie: [VEHICLES_LAND],
   },
   feature: RUSTIC_HOSPITALITY,
   characteristics: FOLK_HERO_CHARACTERISTICS,
@@ -884,7 +884,7 @@ export const SAILOR_2014: Background = {
     proficiencie: [ATHLETICS, PERCEPTION],
   },
   tools: {
-    proficiencie: [NAVIGATOR_TOOLS, VEHICULES_WATER],
+    proficiencie: [NAVIGATOR_TOOLS, VEHICLES_WATER],
   },
   feature: SHIPS_PASSAGE,
   characteristics: SAILOR_CHARACTERISTICS,
@@ -1016,7 +1016,7 @@ export const SOLDIER_2014: Background = {
     proficiencie: [ATHLETICS, INTIMIDATION],
   },
   tools: {
-    proficiencie: [VEHICULES_LAND],
+    proficiencie: [VEHICLES_LAND],
     options: getToolsChoices("background", 1, [ToolCategory.GAMING]),
   },
   feature: MLILTARY_RANK,

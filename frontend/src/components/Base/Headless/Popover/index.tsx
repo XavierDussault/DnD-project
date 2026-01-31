@@ -1,6 +1,5 @@
 import { twMerge } from "tailwind-merge";
 import { Popover as HeadlessPopover, Transition } from "@headlessui/react";
-import { Fragment } from "react";
 import clsx from "clsx";
 
 function Popover({
@@ -60,7 +59,7 @@ Popover.Panel = function ({
 }) {
   return (
     <Transition
-      as={Fragment}
+      as={"div"}
       enter="transition-all ease-linear duration-150"
       enterFrom="mt-5 invisible opacity-0 translate-y-1"
       enterTo="mt-1 visible opacity-100 translate-y-0"

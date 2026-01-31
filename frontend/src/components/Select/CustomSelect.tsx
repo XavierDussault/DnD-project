@@ -113,8 +113,8 @@ function CustomSelect({
           ref={selectRef}
           className={`relative ${twMerge([
             "disabled:bg-slate-100 disabled:cursor-not-allowed disabled:dark:bg-darkmode-800/50",
-            "[&[readonly]]:bg-slate-100 [&[readonly]]:cursor-not-allowed [&[readonly]]:dark:bg-darkmode-800/50",
-            "transition duration-200 ease-in-out w-full text-sm border-slate-300/60 shadow-sm rounded-md dark:bg-darkmode-800 dark:border-transparent dark:focus:ring-slate-700 dark:focus:ring-opacity-50",
+            "[[readonly]]:bg-slate-100 [[readonly]]:cursor-not-allowed [[readonly]]:dark:bg-darkmode-800/50",
+            "transition duration-200 ease-in-out w-full text-sm border-slate-300/60 shadow-xs rounded-md dark:bg-darkmode-800 dark:border-transparent dark:focus:ring-slate-700/50",
             className,
           ])}`}
         >

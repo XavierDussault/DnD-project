@@ -2,7 +2,7 @@ import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Backgro
 import { Background } from "~dtos/constants/background/background";
 import OptionSelect from "../../OptionSelect";
 import { Skill } from "~dtos/constants/skills";
-import { Tool } from "~dtos/enums/tools/tool";
+import { Tool } from "~dtos/constants/equipment/tool";
 import { translateOptionText } from "../../../builder.utils";
 import { Character } from "~dtos/dto/character-dto";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";

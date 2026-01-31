@@ -290,7 +290,7 @@ export const CONJURE_FEY: Spell = {
               ],
               [
                 "2",
-                "Sanglier géant, Serpent constricteur géant, Wapiti géant, Requin chasseur, Plésiosaure, Ours polaire, Rhinocéros, Tigre à dents de sabre, Sorcière des mers",
+                "Sanglier géant, Serpent constricteur géant, Élan géant, Requin chasseur, Plésiosaure, Ours polaire, Rhinocéros, Tigre à dents de sabre, Sorcière des mers",
               ],
 
               ["3", "Scorpion géant, sorcière verte, orque"],

@@ -13,6 +13,18 @@ export const ABYSSAL: Language = {
   exotic: true,
 };
 
+export const AQUAN: Language = {
+  name: LanguageName.AQUAN,
+  source: SourceCategory.CORE_RULES,
+  exotic: true,
+};
+
+export const AURAN: Language = {
+  name: LanguageName.AURAN,
+  source: SourceCategory.CORE_RULES,
+  exotic: true,
+};
+
 export const CELESTIAL: Language = {
   name: LanguageName.CELESTIAL,
   source: SourceCategory.CORE_RULES,
@@ -79,6 +91,12 @@ export const HALFLING: Language = {
   exotic: false,
 };
 
+export const IGNAN: Language = {
+  name: LanguageName.IGNAN,
+  source: SourceCategory.CORE_RULES,
+  exotic: true,
+};
+
 export const INFERNAL: Language = {
   name: LanguageName.INFERNAL,
   source: SourceCategory.CORE_RULES,
@@ -99,6 +117,12 @@ export const PRIMORDIAL: Language = {
 
 export const SYLVAN: Language = {
   name: LanguageName.SYLVAN,
+  source: SourceCategory.CORE_RULES,
+  exotic: true,
+};
+
+export const TERRAN: Language = {
+  name: LanguageName.TERRAN,
   source: SourceCategory.CORE_RULES,
   exotic: true,
 };

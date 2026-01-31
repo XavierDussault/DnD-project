@@ -73,7 +73,7 @@ function BuilderMenuNav({
   }, [isSmallSize]);
 
   return (
-    <div className="fixed inset-x-0 top-[79px] z-[11] ml-auto flex w-full justify-center gap-x-1.5 bg-[#333333] md:relative md:top-0 md:z-[2] md:mb-5 md:bg-transparent md:px-2.5 md:py-0">
+    <div className="fixed inset-x-0 top-19.75 z-11 ml-auto flex w-full justify-center gap-x-1.5 bg-[#333333] md:relative md:top-0 md:z-2 md:mb-5 md:bg-transparent md:px-2.5 md:py-0">
       <div
         className={clsx([
           "absolute inset-y-0 left-0 flex cursor-pointer items-center p-1.5 md:static md:left-auto md:right-full md:p-0 md:px-2.5",
@@ -86,9 +86,8 @@ function BuilderMenuNav({
       >
         <div
           className={clsx([
-            "size-[30px] bg-help-disabled bg-cover bg-no-repeat",
-            "[&.help]:bg-help",
-            { help: isHelpActive },
+            "size-7.5 bg-cover bg-no-repeat",
+            isHelpActive ? "bg-help" : "bg-help-disabled",
           ])}
         />
       </div>
@@ -113,15 +112,15 @@ function BuilderMenuNav({
         </div>
       </div>
 
-      <div className="absolute inset-y-0 right-0 z-10 flex items-center bg-gradient-to-l from-[#222222] to-transparent px-1.5 md:static md:left-full md:right-auto md:bg-none md:p-0 md:px-2.5">
+      <div className="absolute inset-y-0 right-0 z-10 flex items-center bg-linear-to-l from-[#222222] to-transparent px-1.5 md:static md:left-full md:right-auto md:bg-none md:p-0 md:px-2.5">
         {canNavigateToSheet ? (
           <Link
-            className="size-[30px] bg-sheet bg-cover bg-no-repeat visited:text-white"
+            className="size-7.5 bg-sheet bg-cover bg-no-repeat visited:text-white"
             to={`/characters/${character?.id}`}
           />
         ) : (
           <div
-            className="size-[30px] bg-sheet bg-cover bg-no-repeat opacity-40"
+            className="size-7.5 bg-sheet bg-cover bg-no-repeat opacity-40"
             aria-disabled="true"
           />
         )}

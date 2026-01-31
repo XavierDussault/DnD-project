@@ -56,13 +56,13 @@ function SpeciesFeatureSelection() {
   return (
     <>
       <div className="mb-5 border-b border-b-black pb-5 md:flex md:items-center">
-        <div className="md:flex-1 md:pr-[30px]">
+        <div className="md:flex-1 md:pr-7.5">
           <div className="mb-5 flex items-center border-b border-b-[#f1f1f1] pb-5 md:mb-0 md:flex-col md:items-start md:border-b-0 md:pb-0">
             <div>
               <div className="float-right mb-2.5 ml-2.5 box-border">
                 <div className="flex justify-center">
                   <img
-                    className="rounded-[3px] size-[100px]"
+                    className="rounded-[3px] size-25"
                     src={referenceSpecies?.image}
                     alt=""
                   />
@@ -80,7 +80,7 @@ function SpeciesFeatureSelection() {
               <div className="mt-0  text-left text-2xl leading-[1.2] mb-4 ">
                 {TEXT.species[characterSpecie?.name ?? SpeciesName.HUMAN]}
               </div>
-              <div className="text-base leading-[1.5]">
+              <div className="text-base leading-normal">
                 {speciesDescriptions.map(
                   (description) =>
                     description?.paragraphs.map((paragraph) => (
@@ -93,7 +93,7 @@ function SpeciesFeatureSelection() {
                     )),
                 )}
               </div>
-              <div className="mt-4 text-sm leading-[1.5]">
+              <div className="mt-4 text-sm leading-normal">
                 <p className="text-sm font-bold">
                   {`${TEXT.specieModal.traits(
                     TEXT.species[characterSpecie?.name ?? SpeciesName.HUMAN],

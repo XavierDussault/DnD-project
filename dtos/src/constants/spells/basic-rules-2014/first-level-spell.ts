@@ -1711,8 +1711,8 @@ export const IDENTIFY: Spell = {
   },
 };
 
-export const ILLUSORY_SRCIPT: Spell = {
-  name: SpellName.ILLUSORY_SRCIPT,
+export const ILLUSORY_SCRIPT: Spell = {
+  name: SpellName.ILLUSORY_SCRIPT,
   level: 1,
   castingTime: { value: 1, unit: TimeUnit.MINUTE },
   ritual: true,
@@ -2747,7 +2747,7 @@ export const FIRST_LEVEL_SPELLS_2014: Spell[] = [
   HEX,
   HUNTERS_MARK,
   IDENTIFY,
-  ILLUSORY_SRCIPT,
+  ILLUSORY_SCRIPT,
   INFLICT_WOUNDS,
   JUMP,
   LONGSTRIDER,

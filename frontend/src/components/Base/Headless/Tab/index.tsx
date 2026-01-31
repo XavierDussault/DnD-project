@@ -1,5 +1,5 @@
 import { Tab as HeadlessTab, Transition } from "@headlessui/react";
-import { Fragment, createContext, useContext } from "react";
+import { createContext, useContext } from "react";
 import { twMerge } from "tailwind-merge";
 
 type Variant = "tabs" | "pills" | "boxed-tabs" | "link-tabs";
@@ -21,25 +21,25 @@ function Tab({
 >) {
   const list = useContext(listContext);
   return (
-    <HeadlessTab as={Fragment}>
-      {({ selected, disabled }) => (
-        <li
-          className={twMerge([
-            "focus-visible:outline-none",
-            fullWidth && "flex-1",
-            list.variant == "tabs" && "-mb-px",
-            className,
-          ])}
-          {...props}
-        >
-          <tabContext.Provider value={{ selected }}>
-            {typeof children === "function"
-              ? children({ selected, disabled })
-              : children}
-          </tabContext.Provider>
-        </li>
-      )}
-    </HeadlessTab>
+    <HeadlessTab as={"div"} className={className} {...props}>
+  {(slot) => (
+    <li
+      className={twMerge([
+        "focus-visible:outline-hidden",
+        fullWidth && "flex-1",
+        list.variant === "tabs" && "-mb-px",
+        className,
+      ])}
+      {...props}
+    >
+      <tabContext.Provider value={{ selected: slot.selected }}>
+        {typeof children === "function"
+          ? children(slot)
+          : children}
+      </tabContext.Provider>
+    </li>
+  )}
+</HeadlessTab>
   );
 }
 
@@ -54,7 +54,7 @@ Tab.Button = function <C extends React.ElementType = "a">({
   React.ComponentPropsWithoutRef<C>) {
   const tab = useContext(tabContext);
   const list = useContext(listContext);
-  const Component = as || "a";
+  const Component = as ?? "a";
 
   return (
     <Component
@@ -63,32 +63,32 @@ Tab.Button = function <C extends React.ElementType = "a">({
         tab.selected && "text-slate-700 dark:text-white",
 
         // Default
-        list.variant == "tabs" &&
+        list.variant === "tabs" &&
           "block border-transparent rounded-t-md dark:border-transparent",
-        list.variant == "tabs" &&
+        list.variant === "tabs" &&
           tab.selected &&
           "bg-white border-slate-200 border-b-transparent font-medium dark:bg-transparent dark:border-t-darkmode-400 dark:border-b-darkmode-600 dark:border-x-darkmode-400",
-        list.variant == "tabs" &&
+        list.variant === "tabs" &&
           !tab.selected &&
           "hover:bg-slate-100 dark:hover:bg-darkmode-400 dark:hover:border-transparent",
 
         // Pills
-        list.variant == "pills" && "rounded-md border-0",
-        list.variant == "pills" &&
+        list.variant === "pills" && "rounded-md border-0",
+        list.variant === "pills" &&
           tab.selected &&
           "bg-primary text-white font-medium",
 
         // Boxed tabs
-        list.variant == "boxed-tabs" &&
+        list.variant === "boxed-tabs" &&
           "rounded-md py-1.5 dark:border-transparent",
-        list.variant == "boxed-tabs" &&
+        list.variant === "boxed-tabs" &&
           tab.selected &&
-          "text-slate-700 border shadow-sm font-medium border-slate-200 bg-white dark:text-slate-300 dark:bg-darkmode-400 dark:border-darkmode-400",
+          "text-slate-700 border shadow-xs font-medium border-slate-200 bg-white dark:text-slate-300 dark:bg-darkmode-400 dark:border-darkmode-400",
 
         // Link tabs
-        list.variant == "link-tabs" &&
+        list.variant === "link-tabs" &&
           "border-b-2 border-transparent dark:border-transparent",
-        list.variant == "link-tabs" &&
+        list.variant === "link-tabs" &&
           tab.selected &&
           "border-b-[#96bf6b] font-medium dark:border-b-[#96bf6b]",
 
@@ -129,9 +129,9 @@ Tab.List = function ({
       <HeadlessTab.List
         as="ul"
         className={twMerge([
-          variant == "tabs" &&
+          variant === "tabs" &&
             "border-b border-slate-200 dark:border-darkmode-400",
-          variant == "boxed-tabs" &&
+          variant === "boxed-tabs" &&
             "p-0.5 border bg-slate-50/70 border-slate-200/70 rounded-lg dark:border-darkmode-400",
           "w-full flex",
           className,
@@ -162,12 +162,12 @@ Tab.Panel = function ({
   ...props
 }: ExtractProps<typeof HeadlessTab.Panel>) {
   return (
-    <HeadlessTab.Panel as={Fragment}>
-      {({ selected }) => (
-        <Transition
+    <HeadlessTab.Panel as="div">
+  {(slot) => (
+    <Transition
           appear
           as="div"
-          show={selected}
+          show={slot.selected}
           enter="transition-opacity duration-300"
           enterFrom="opacity-0"
           enterTo="opacity-100"
@@ -177,16 +177,12 @@ Tab.Panel = function ({
           className={className}
           {...props}
         >
-          <>
-            {typeof children === "function"
-              ? children({
-                  selected,
-                })
-              : children}
-          </>
-        </Transition>
-      )}
-    </HeadlessTab.Panel>
+           {typeof children === "function"
+        ? children(slot)
+        : children}
+    </Transition>
+  )}
+</HeadlessTab.Panel>
   );
 };
 

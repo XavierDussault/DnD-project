@@ -1,7 +1,6 @@
 import dayjs from "dayjs";
 import i18next from "i18next";
 import duration from "dayjs/plugin/duration";
-import { parseColor } from "tailwindcss/lib/util/color";
 
 dayjs.extend(duration);
 
@@ -83,7 +82,7 @@ const timeAgo = (time: string) => {
   const diff = (new Date().getTime() - date.getTime()) / 1000;
   const dayDiff = Math.floor(diff / 86400);
 
-  if (isNaN(dayDiff) || dayDiff < 0 || dayDiff >= 31) {
+  if (Number.isNaN(dayDiff) || dayDiff < 0 || dayDiff >= 31) {
     return dayjs(time).format("MMMM DC, YYYY");
   }
 
@@ -147,8 +146,6 @@ const randomNumbers = (from: number, to: number, length: number) => {
 
   return numbers;
 };
-
-const toRGB = (value: string) => parseColor(value).color.join(" ");
 
 const stringToHTML = (arg: string) => {
   const parser = new DOMParser();
@@ -242,7 +239,6 @@ export {
   isset,
   toRaw,
   randomNumbers,
-  toRGB,
   stringToHTML,
   slideUp,
   slideDown,

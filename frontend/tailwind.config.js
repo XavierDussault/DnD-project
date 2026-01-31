@@ -1,20 +1,21 @@
 const plugin = require("tailwindcss/plugin");
 const colors = require("tailwindcss/colors");
-const { parseColor } = require("tailwindcss/lib/util/color");
 
-/** Converts HEX color to RGB */
-const toRGB = (value) => parseColor(value).color.join(" ");
+const toRGB = (hex) => {
+  const normalized = hex.replace("#", "");
 
+  const bigint = Number.parseInt(normalized, 16);
+  const r = (bigint >> 16) & 255;
+  const g = (bigint >> 8) & 255;
+  const b = bigint & 255;
+
+  return `${r} ${g} ${b}`;
+};
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: ["./src/**/*.{js,jsx,ts,tsx}"],
   darkMode: "class",
   theme: {
-    container: {
-      screens: {
-        "2xl": "1320px",
-      },
-    },
     extend: {
       screens: {
         xs: "410px",
@@ -22,29 +23,29 @@ module.exports = {
       },
       colors: {
         theme: {
-          1: "rgb(var(--color-theme-1) / <alpha-value>)",
-          2: "rgb(var(--color-theme-2) / <alpha-value>)",
+          1: "rgb(from var(--color-theme-1) r g b / <alpha-value>)",
+          2: "rgb(from var(--color-theme-2) r g b / <alpha-value>)",
         },
-        primary: "rgb(var(--color-primary) / <alpha-value>)",
-        secondary: "rgb(var(--color-secondary) / <alpha-value>)",
-        success: "rgb(var(--color-success) / <alpha-value>)",
-        info: "rgb(var(--color-info) / <alpha-value>)",
-        warning: "rgb(var(--color-warning) / <alpha-value>)",
-        pending: "rgb(var(--color-pending) / <alpha-value>)",
-        danger: "rgb(var(--color-danger) / <alpha-value>)",
-        light: "rgb(var(--color-light) / <alpha-value>)",
-        dark: "rgb(var(--color-dark) / <alpha-value>)",
+        primary: "rgb(from var(--color-primary) r g b / <alpha-value>)",
+        secondary: "rgb(from var(--color-secondary) r g b / <alpha-value>)",
+        success: "rgb(from var(--color-success) r g b / <alpha-value>)",
+        info: "rgb(from var(--color-info) r g b / <alpha-value>)",
+        warning: "rgb(from var(--color-warning) r g b / <alpha-value>)",
+        pending: "rgb(from var(--color-pending) r g b / <alpha-value>)",
+        danger: "rgb(from var(--color-danger) r g b / <alpha-value>)",
+        light: "rgb(from var(--color-light) r g b / <alpha-value>)",
+        dark: "rgb(from var(--color-dark) r g b / <alpha-value>)",
         darkmode: {
-          50: "rgb(var(--color-darkmode-50) / <alpha-value>)",
-          100: "rgb(var(--color-darkmode-100) / <alpha-value>)",
-          200: "rgb(var(--color-darkmode-200) / <alpha-value>)",
-          300: "rgb(var(--color-darkmode-300) / <alpha-value>)",
-          400: "rgb(var(--color-darkmode-400) / <alpha-value>)",
-          500: "rgb(var(--color-darkmode-500) / <alpha-value>)",
-          600: "rgb(var(--color-darkmode-600) / <alpha-value>)",
-          700: "rgb(var(--color-darkmode-700) / <alpha-value>)",
-          800: "rgb(var(--color-darkmode-800) / <alpha-value>)",
-          900: "rgb(var(--color-darkmode-900) / <alpha-value>)",
+          50: "rgb(from var(--color-darkmode-50) r g b / <alpha-value>)",
+          100: "rgb(from var(--color-darkmode-100) r g b / <alpha-value>)",
+          200: "rgb(from var(--color-darkmode-200) r g b / <alpha-value>)",
+          300: "rgb(from var(--color-darkmode-300) r g b / <alpha-value>)",
+          400: "rgb(from var(--color-darkmode-400) r g b / <alpha-value>)",
+          500: "rgb(from var(--color-darkmode-500) r g b / <alpha-value>)",
+          600: "rgb(from var(--color-darkmode-600) r g b / <alpha-value>)",
+          700: "rgb(from var(--color-darkmode-700) r g b / <alpha-value>)",
+          800: "rgb(from var(--color-darkmode-800) r g b / <alpha-value>)",
+          900: "rgb(from var(--color-darkmode-900) r g b / <alpha-value>)",
         },
       },
       fontFamily: {
@@ -85,333 +86,10 @@ module.exports = {
         "downgrade-icon":
           "url('https://www.dndbeyond.com/Content/Skins/Waterdeep/images/icons/menu_items/leveldown.svg')",
       },
-      container: {
-        center: true,
-      },
     },
   },
   plugins: [
     require("@tailwindcss/forms"),
-    plugin(({ addBase, matchUtilities }) => {
-      addBase({
-        // Default colors
-        ":root": {
-          "--color-theme-1": toRGB("#C53131"),
-          "--color-theme-2": toRGB("#FFFFFF"),
-          "--color-primary": toRGB("#000000"),
-          "--color-secondary": toRGB(colors.slate["200"]),
-          "--color-success": toRGB(colors.teal["600"]),
-          "--color-info": toRGB(colors.cyan["600"]),
-          "--color-warning": toRGB(colors.yellow["600"]),
-          "--color-pending": toRGB(colors.orange["700"]),
-          "--color-danger": toRGB(colors.red["700"]),
-          "--color-light": toRGB(colors.slate["100"]),
-          "--color-dark": toRGB("#0F1426"),
-        },
-        // Default dark-mode colors
-        ".dark": {
-          "--color-primary": toRGB(colors.blue["700"]),
-          "--color-darkmode-50": "87 103 132",
-          "--color-darkmode-100": "74 90 121",
-          "--color-darkmode-200": "65 81 114",
-          "--color-darkmode-300": "53 69 103",
-          "--color-darkmode-400": "48 61 93",
-          "--color-darkmode-500": "41 53 82",
-          "--color-darkmode-600": "40 51 78",
-          "--color-darkmode-700": "35 45 69",
-          "--color-darkmode-800": "27 37 59",
-          "--color-darkmode-900": "15 23 42",
-        },
-        // Theme 1 colors
-        ".theme-1": {
-          "--color-theme-1": toRGB(colors.violet["900"]),
-          "--color-theme-2": toRGB(colors.rose["800"]),
-          "--color-primary": toRGB(colors.violet["900"]),
-          "--color-secondary": toRGB(colors.slate["200"]),
-          "--color-success": toRGB(colors.teal["600"]),
-          "--color-info": toRGB(colors.cyan["600"]),
-          "--color-warning": toRGB(colors.yellow["600"]),
-          "--color-pending": toRGB(colors.orange["700"]),
-          "--color-danger": toRGB(colors.red["700"]),
-          "--color-light": toRGB(colors.slate["100"]),
-          "--color-dark": toRGB(colors.slate["800"]),
-          "&.dark": {
-            "--color-primary": toRGB(colors.sky["800"]),
-          },
-        },
-        // Theme 2 colors
-        ".theme-2": {
-          "--color-theme-1": toRGB(colors.purple["900"]),
-          "--color-theme-2": toRGB(colors.cyan["700"]),
-          "--color-primary": toRGB(colors.purple["900"]),
-          "--color-secondary": toRGB(colors.slate["200"]),
-          "--color-success": toRGB(colors.teal["600"]),
-          "--color-info": toRGB(colors.cyan["600"]),
-          "--color-warning": toRGB(colors.yellow["600"]),
-          "--color-pending": toRGB(colors.orange["700"]),
-          "--color-danger": toRGB(colors.red["700"]),
-          "--color-light": toRGB(colors.slate["100"]),
-          "--color-dark": toRGB(colors.slate["800"]),
-          "&.dark": {
-            "--color-primary": toRGB(colors.sky["800"]),
-          },
-        },
-        // Theme 3 colors
-        ".theme-3": {
-          "--color-theme-1": toRGB(colors.cyan["700"]),
-          "--color-theme-2": toRGB(colors.violet["800"]),
-          "--color-primary": toRGB(colors.cyan["700"]),
-          "--color-secondary": toRGB(colors.slate["200"]),
-          "--color-success": toRGB(colors.teal["600"]),
-          "--color-info": toRGB(colors.cyan["600"]),
-          "--color-warning": toRGB(colors.yellow["600"]),
-          "--color-pending": toRGB(colors.orange["700"]),
-          "--color-danger": toRGB(colors.red["700"]),
-          "--color-light": toRGB(colors.slate["100"]),
-          "--color-dark": toRGB(colors.slate["800"]),
-          "&.dark": {
-            "--color-primary": toRGB(colors.sky["800"]),
-          },
-        },
-        // Theme 4 colors
-        ".theme-4": {
-          "--color-theme-1": toRGB(colors.sky["700"]),
-          "--color-theme-2": toRGB(colors.rose["800"]),
-          "--color-primary": toRGB(colors.sky["700"]),
-          "--color-secondary": toRGB(colors.slate["200"]),
-          "--color-success": toRGB(colors.teal["600"]),
-          "--color-info": toRGB(colors.cyan["600"]),
-          "--color-warning": toRGB(colors.yellow["600"]),
-          "--color-pending": toRGB(colors.orange["700"]),
-          "--color-danger": toRGB(colors.red["700"]),
-          "--color-light": toRGB(colors.slate["100"]),
-          "--color-dark": toRGB(colors.slate["800"]),
-          "&.dark": {
-            "--color-primary": toRGB(colors.sky["800"]),
-          },
-        },
-        // Theme 5 colors
-        ".theme-5": {
-          "--color-theme-1": toRGB(colors.sky["800"]),
-          "--color-theme-2": toRGB(colors.emerald["800"]),
-          "--color-primary": toRGB(colors.sky["800"]),
-          "--color-secondary": toRGB(colors.slate["200"]),
-          "--color-success": toRGB(colors.teal["600"]),
-          "--color-info": toRGB(colors.cyan["600"]),
-          "--color-warning": toRGB(colors.yellow["600"]),
-          "--color-pending": toRGB(colors.orange["700"]),
-          "--color-danger": toRGB(colors.red["700"]),
-          "--color-light": toRGB(colors.slate["100"]),
-          "--color-dark": toRGB(colors.slate["800"]),
-          "&.dark": {
-            "--color-primary": toRGB(colors.sky["800"]),
-          },
-        },
-        // Theme 6 colors
-        ".theme-6": {
-          "--color-theme-1": toRGB("#247ba0"),
-          "--color-theme-2": toRGB("#0a2463"),
-          "--color-primary": toRGB("#247ba0"),
-          "--color-secondary": toRGB(colors.slate["200"]),
-          "--color-success": toRGB(colors.teal["600"]),
-          "--color-info": toRGB(colors.cyan["600"]),
-          "--color-warning": toRGB(colors.yellow["600"]),
-          "--color-pending": toRGB(colors.orange["700"]),
-          "--color-danger": toRGB(colors.red["700"]),
-          "--color-light": toRGB(colors.slate["100"]),
-          "--color-dark": toRGB(colors.slate["800"]),
-          "&.dark": {
-            "--color-primary": toRGB(colors.sky["800"]),
-          },
-        },
-        // Theme 7 colors
-        ".theme-7": {
-          "--color-theme-1": toRGB(colors.lime["950"]),
-          "--color-theme-2": toRGB(colors.teal["900"]),
-          "--color-primary": toRGB(colors.lime["950"]),
-          "--color-secondary": toRGB(colors.slate["200"]),
-          "--color-success": toRGB(colors.teal["600"]),
-          "--color-info": toRGB(colors.cyan["600"]),
-          "--color-warning": toRGB(colors.yellow["600"]),
-          "--color-pending": toRGB(colors.orange["700"]),
-          "--color-danger": toRGB(colors.red["700"]),
-          "--color-light": toRGB(colors.slate["100"]),
-          "--color-dark": toRGB(colors.slate["800"]),
-          "&.dark": {
-            "--color-primary": toRGB(colors.sky["800"]),
-          },
-        },
-        // Theme 8 colors
-        ".theme-8": {
-          "--color-theme-1": toRGB("#357266"),
-          "--color-theme-2": toRGB("#0E3B43"),
-          "--color-primary": toRGB("#357266"),
-          "--color-secondary": toRGB(colors.slate["200"]),
-          "--color-success": toRGB(colors.teal["600"]),
-          "--color-info": toRGB(colors.cyan["600"]),
-          "--color-warning": toRGB(colors.yellow["600"]),
-          "--color-pending": toRGB(colors.orange["700"]),
-          "--color-danger": toRGB(colors.red["700"]),
-          "--color-light": toRGB(colors.slate["100"]),
-          "--color-dark": toRGB(colors.slate["800"]),
-          "&.dark": {
-            "--color-primary": toRGB(colors.sky["800"]),
-          },
-        },
-        // Theme 9 colors
-        ".theme-9": {
-          "--color-theme-1": toRGB("#6C6C60"),
-          "--color-theme-2": toRGB("#4D4D42"),
-          "--color-primary": toRGB("#6C6C60"),
-          "--color-secondary": toRGB(colors.slate["200"]),
-          "--color-success": toRGB(colors.teal["600"]),
-          "--color-info": toRGB(colors.cyan["600"]),
-          "--color-warning": toRGB(colors.yellow["600"]),
-          "--color-pending": toRGB(colors.orange["700"]),
-          "--color-danger": toRGB(colors.red["700"]),
-          "--color-light": toRGB(colors.slate["100"]),
-          "--color-dark": toRGB(colors.slate["800"]),
-          "&.dark": {
-            "--color-primary": toRGB(colors.sky["800"]),
-          },
-        },
-        // Theme 10 colors
-        ".theme-10": {
-          "--color-theme-1": toRGB(colors.indigo["800"]),
-          "--color-theme-2": toRGB(colors.blue["900"]),
-          "--color-primary": toRGB(colors.indigo["800"]),
-          "--color-secondary": toRGB(colors.slate["200"]),
-          "--color-success": toRGB(colors.teal["600"]),
-          "--color-info": toRGB(colors.cyan["600"]),
-          "--color-warning": toRGB(colors.yellow["600"]),
-          "--color-pending": toRGB(colors.orange["700"]),
-          "--color-danger": toRGB(colors.red["700"]),
-          "--color-light": toRGB(colors.slate["100"]),
-          "--color-dark": toRGB(colors.slate["800"]),
-          "&.dark": {
-            "--color-primary": toRGB(colors.sky["800"]),
-          },
-        },
-        // Theme 11 colors
-        ".theme-11": {
-          "--color-theme-1": toRGB("#2f3e46"),
-          "--color-theme-2": toRGB("#52796f"),
-          "--color-primary": toRGB("#2f3e46"),
-          "--color-secondary": toRGB(colors.slate["200"]),
-          "--color-success": toRGB(colors.teal["600"]),
-          "--color-info": toRGB(colors.cyan["600"]),
-          "--color-warning": toRGB(colors.yellow["600"]),
-          "--color-pending": toRGB(colors.orange["700"]),
-          "--color-danger": toRGB(colors.red["700"]),
-          "--color-light": toRGB(colors.slate["100"]),
-          "--color-dark": toRGB(colors.slate["800"]),
-          "&.dark": {
-            "--color-primary": toRGB(colors.sky["800"]),
-          },
-        },
-        // Theme 12 colors
-        ".theme-12": {
-          "--color-theme-1": toRGB("#5e503f"),
-          "--color-theme-2": toRGB("#22333b"),
-          "--color-primary": toRGB("#5e503f"),
-          "--color-secondary": toRGB(colors.slate["200"]),
-          "--color-success": toRGB(colors.teal["600"]),
-          "--color-info": toRGB(colors.cyan["600"]),
-          "--color-warning": toRGB(colors.yellow["600"]),
-          "--color-pending": toRGB(colors.orange["700"]),
-          "--color-danger": toRGB(colors.red["700"]),
-          "--color-light": toRGB(colors.slate["100"]),
-          "--color-dark": toRGB(colors.slate["800"]),
-          "&.dark": {
-            "--color-primary": toRGB(colors.sky["800"]),
-          },
-        },
-        // Theme 13 colors
-        ".theme-13": {
-          "--color-theme-1": toRGB("#5e548e"),
-          "--color-theme-2": toRGB("#231942"),
-          "--color-primary": toRGB("#5e548e"),
-          "--color-secondary": toRGB(colors.slate["200"]),
-          "--color-success": toRGB(colors.teal["600"]),
-          "--color-info": toRGB(colors.cyan["600"]),
-          "--color-warning": toRGB(colors.yellow["600"]),
-          "--color-pending": toRGB(colors.orange["700"]),
-          "--color-danger": toRGB(colors.red["700"]),
-          "--color-light": toRGB(colors.slate["100"]),
-          "--color-dark": toRGB(colors.slate["800"]),
-          "&.dark": {
-            "--color-primary": toRGB(colors.sky["800"]),
-          },
-        },
-        // Theme 14 colors
-        ".theme-14": {
-          "--color-theme-1": toRGB("#02292f"),
-          "--color-theme-2": toRGB("#767522"),
-          "--color-primary": toRGB("#02292f"),
-          "--color-secondary": toRGB(colors.slate["200"]),
-          "--color-success": toRGB(colors.teal["600"]),
-          "--color-info": toRGB(colors.cyan["600"]),
-          "--color-warning": toRGB(colors.yellow["600"]),
-          "--color-pending": toRGB(colors.orange["700"]),
-          "--color-danger": toRGB(colors.red["700"]),
-          "--color-light": toRGB(colors.slate["100"]),
-          "--color-dark": toRGB(colors.slate["800"]),
-          "&.dark": {
-            "--color-primary": toRGB(colors.sky["800"]),
-          },
-        },
-        // Theme 15 colors
-        ".theme-15": {
-          "--color-theme-1": toRGB("#4c956c"),
-          "--color-theme-2": toRGB("#006466"),
-          "--color-primary": toRGB("#4c956c"),
-          "--color-secondary": toRGB(colors.slate["200"]),
-          "--color-success": toRGB(colors.teal["600"]),
-          "--color-info": toRGB(colors.cyan["600"]),
-          "--color-warning": toRGB(colors.yellow["600"]),
-          "--color-pending": toRGB(colors.orange["700"]),
-          "--color-danger": toRGB(colors.red["700"]),
-          "--color-light": toRGB(colors.slate["100"]),
-          "--color-dark": toRGB(colors.slate["800"]),
-          "&.dark": {
-            "--color-primary": toRGB(colors.sky["800"]),
-          },
-        },
-        // Theme 16 colors
-        ".theme-16": {
-          "--color-theme-1": toRGB(colors.sky["900"]),
-          "--color-theme-2": toRGB(colors.blue["950"]),
-          "--color-primary": toRGB(colors.sky["900"]),
-          "--color-secondary": toRGB(colors.slate["200"]),
-          "--color-success": toRGB(colors.teal["600"]),
-          "--color-info": toRGB(colors.cyan["600"]),
-          "--color-warning": toRGB(colors.yellow["600"]),
-          "--color-pending": toRGB(colors.orange["700"]),
-          "--color-danger": toRGB(colors.red["700"]),
-          "--color-light": toRGB(colors.slate["100"]),
-          "--color-dark": toRGB(colors.slate["800"]),
-          "&.dark": {
-            "--color-primary": toRGB(colors.sky["800"]),
-          },
-        },
-        // Theme 17 colors
-        ".theme-17": {
-          "--color-theme-1": toRGB(colors.slate["900"]),
-          "--color-theme-2": toRGB(colors.slate["800"]),
-          "--color-primary": toRGB(colors.slate["900"]),
-          "--color-secondary": toRGB(colors.slate["200"]),
-          "--color-success": toRGB(colors.teal["600"]),
-          "--color-info": toRGB(colors.cyan["600"]),
-          "--color-warning": toRGB(colors.yellow["600"]),
-          "--color-pending": toRGB(colors.orange["700"]),
-          "--color-danger": toRGB(colors.red["700"]),
-          "--color-light": toRGB(colors.slate["100"]),
-          "--color-dark": toRGB(colors.slate["800"]),
-          "&.dark": {
-            "--color-primary": toRGB(colors.sky["800"]),
-          },
-        },
-      });
-    }),
+    require("@tailwindcss/typography"),
   ],
 };

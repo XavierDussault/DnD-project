@@ -14,8 +14,16 @@ function SelectOption({ isSelected, handleClick, text }: Props) {
       className={`cursor-pointer px-3 py-1 hover:bg-[#f1f5f9] ${
         isSelected ? "bg-primary text-white hover:bg-primary" : ""
       }`}
-      onClick={handleClick}
-      onKeyDown={(e) => handleKeyboardEvent(e, () => handleClick)}
+      onMouseDown={(event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        handleClick();
+      }}
+      onClick={(event) => {
+        event.preventDefault();
+        event.stopPropagation();
+      }}
+      onKeyDown={(e) => handleKeyboardEvent(e, () => handleClick())}
       role="option"
     >
       {text}

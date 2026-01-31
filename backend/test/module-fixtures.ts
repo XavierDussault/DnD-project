@@ -6,7 +6,6 @@ import { CharacterRepository } from 'src/character/domain/character-repository';
 import { BaseConfig } from 'src/config/base.config';
 import { RequestLogger } from 'src/logging';
 import { PeopleRepository } from 'src/organization/domain/people-repository';
-import { DatabaseModule } from 'src/database.module';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { FirestoreService } from 'src/firebase/firestore.service';
 

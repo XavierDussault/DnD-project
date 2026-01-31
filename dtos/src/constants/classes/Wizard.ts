@@ -2,7 +2,7 @@ import { ClassName } from "~dtos/enums/class-name";
 import { CharacterClass } from "./character-class";
 import { Ability } from "~dtos/enums/ability";
 import { Source } from "~dtos/enums/source";
-import { WeaponGroup } from "~dtos/enums/weapons/weapon-classification";
+import { WeaponGroupName } from "~dtos/enums/equipment/weapon-classification";
 import {
   ARCANA,
   HISTORY,
@@ -31,11 +31,11 @@ export const WIZARD_2014: CharacterClass = {
     savingThrows: [Ability.INTELLIGENCE, Ability.WISDOM],
     armor: [],
     weapons: [
-      WeaponGroup.DAGGER,
-      WeaponGroup.DART,
-      WeaponGroup.SLING,
-      WeaponGroup.QUARTERSTAFF,
-      WeaponGroup.LIGHT_CROSSBOW,
+      WeaponGroupName.DAGGER,
+      WeaponGroupName.DART,
+      WeaponGroupName.SLING,
+      WeaponGroupName.QUARTERSTAFF,
+      WeaponGroupName.LIGHT_CROSSBOW,
     ],
     tools: [],
     skills: {
@@ -172,7 +172,7 @@ export const WIZARD_2014: CharacterClass = {
           {
             title: "Concentration pour lancer des sorts",
             content: [
-              "Vous pouvez utiliser un focus arcanique comme focus de lancement de sorts pour vos sorts de magicien.",
+              "Vous pouvez utiliser un Focus arcanique comme focus de lancement de sorts pour vos sorts de magicien.",
             ],
           },
           {

@@ -15,22 +15,21 @@ import {
 } from "~dtos/utils/spellsUtils";
 import { ClassName } from "~dtos/enums/class-name";
 import { mapManeuver } from "./subClasses/Fighter/fighterHelper";
-import { WEAPONS } from "~dtos/enums/weapons/weapon";
-import { ALL_TOOLS } from "~dtos/enums/tools/tool";
+import { WEAPON_GROUPS } from "~dtos/constants/equipment/weapon-group";
+import { ALL_TOOLS } from "~dtos/constants/equipment/tool";
 import { SKILLS } from "./skills";
 import { getTotalAbilityScore } from "./utils/classes-utils";
 import { LimitedUse } from "~dtos/types/limited-use";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
+import RuleReference from "~dtos/types/rule-reference";
 
-export interface Feat extends DescriptionText {
+export interface Feat extends DescriptionText, RuleReference {
   name: FeatName;
   options?: OptionGroup[];
   prerequesite?: {
     condition: (character: Character) => boolean;
   } & ShortDescription;
   armor?: ArmorType[];
-  source: Source;
-  edition: 2014 | 2024;
   abilityIncrease?: {
     abilities: Ability[];
     score: number;
@@ -507,7 +506,7 @@ const HEALER: Feat = {
           "Vous êtes un médecin compétent, ce qui vous permet de soigner rapidement les blessures et de remettre vos alliés au combat. Vous bénéficiez des avantages suivants :",
           createUnorderedListDescription([
             "Lorsque vous utilisez un kit de guérisseur pour stabiliser une créature mourante, cette créature récupère également 1 point de vie.",
-            "Par une action, vous pouvez dépenser une utilisation de votre trousse de soin pour soigner une créature et lui rendre 1d6 + 4 points de vie, plus un nombre de points de vie supplémentaire égal à son nombre maximal de dés de vie. La créature ne peut pas récupérer de points de vie grâce à ce don avant d'avoir terminé un repos court  ou long.",
+            "Comme action, vous pouvez dépenser une utilisation de votre trousse de soin pour soigner une créature et lui rendre 1d6 + 4 points de vie, plus un nombre de points de vie supplémentaire égal à son nombre maximal de dés de vie. La créature ne peut pas récupérer de points de vie grâce à ce don avant d'avoir terminé un court repos  ou long.",
           ]),
         ],
       },
@@ -627,7 +626,7 @@ const INSPIRING_LEADER: Feat = {
     paragraphs: [
       {
         content: [
-          "Vous pouvez consacrer 10 minutes à inspirer vos compagnons et à renforcer leur détermination au combat. Ce faisant, choisissez jusqu'à six créatures alliées (vous y compris) dans un rayon de 9 mètres autour de vous, qui peuvent vous voir, vous entendre et vous comprendre. Chaque créature peut gagner un nombre de points de vie temporaires égal à votre niveau + votre modificateur de Charisme. Une créature ne peut pas gagner de points de vie temporaires grâce à ce don avant d'avoir terminé un repos court  ou long.",
+          "Vous pouvez consacrer 10 minutes à inspirer vos compagnons et à renforcer leur détermination au combat. Ce faisant, choisissez jusqu'à six créatures alliées (vous y compris) dans un rayon de 30pieds autour de vous, qui peuvent vous voir, vous entendre et vous comprendre. Chaque créature peut gagner un nombre de points de vie temporaires égal à votre niveau + votre modificateur de Charisme. Une créature ne peut pas gagner de points de vie temporaires grâce à ce don avant d'avoir terminé un court repos  ou long.",
         ],
       },
     ],
@@ -765,7 +764,7 @@ const LINGUIST: Feat = {
           createUnorderedListDescription([
             "Augmente votre score d'intelligence de 1, jusqu'à un maximum de 20.",
             "Vous apprenez trois langues de votre choix.",
-            "Vous pouvez créer des codes écrits avec brio. Les autres ne peuvent déchiffrer un code que vous créez que si vous le leur apprenez, s'ils réussissent un test d'Intelligence (DD égal à votre score d'Intelligence + votre bonus de maîtrise) ou s'ils utilisent la magie pour le déchiffrer.",
+            "Vous pouvez créer des codes écrits avec brio. Les autres ne peuvent déchiffrer un code que vous créez que si vous le leur apprenez, s'ils réussissent un test d'Intelligence (DC égal à votre score d'Intelligence + votre bonus de maîtrise) ou s'ils utilisent la magie pour le déchiffrer.",
           ]),
         ],
       },
@@ -2600,7 +2599,7 @@ const WEAPON_MASTER: Feat = {
       isInfinite: false,
       section: "species",
       type: "weapons",
-      options: WEAPONS.map((weapon) => ({
+      options: WEAPON_GROUPS.map((weapon) => ({
         text: weapon.type,
         value: weapon.type,
       })),

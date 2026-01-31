@@ -1,6 +1,13 @@
-import { forwardRef, Fragment, useState } from "react";
+import { forwardRef, useState, ReactNode, ElementType } from "react";
 import { twMerge } from "tailwind-merge";
 import { Transition } from "@headlessui/react";
+
+type PolymorphicRef<C extends ElementType> =
+  React.ComponentPropsWithRef<C>["ref"];
+
+type PolymorphicProps<C extends ElementType, Props = {}> = Props & {
+  as?: C;
+} & Omit<React.ComponentPropsWithoutRef<C>, keyof Props | "as">;
 
 type Variant =
   | "primary"
@@ -25,130 +32,124 @@ type Variant =
   | "soft-danger"
   | "soft-dark";
 
-type AlertProps<C extends React.ElementType> = PolymorphicComponentPropWithRef<
+interface AlertOwnProps {
+  children?: ReactNode | ((props: { dismiss: () => void }) => ReactNode);
+  dismissible?: boolean;
+  variant?: Variant;
+  onShow?: () => void;
+  onShown?: () => void;
+  onHide?: () => void;
+  onHidden?: () => void;
+  className?: string;
+}
+
+export type AlertProps<C extends ElementType = "div"> = PolymorphicProps<
   C,
-  {
-    children:
-      | React.ReactNode
-      | ((props: { dismiss: () => void }) => JSX.Element);
-    dismissible?: boolean;
-    variant?: Variant;
-    onShow?: () => void;
-    onShown?: () => void;
-    onHide?: () => void;
-    onHidden?: () => void;
-    className?: string;
-  }
+  AlertOwnProps
 >;
 
-type PolymorphicComponentPropWithRef<
-  C extends React.ElementType,
-  Props,
-> = Props & {
-  as?: C;
-  ref?: React.Ref<React.ElementRef<C>>;
-};
-const Alert = forwardRef(
-  <C extends React.ElementType = "div">(
-    { as, dismissible, variant, className, ...props }: AlertProps<C>,
-    ref?: PolymorphicRef<C>
-  ) => {
-    const [show, setShow] = useState<boolean>(true);
-    const Component = as ?? "div";
+type AlertComponent = <C extends ElementType = "div">(
+  props: AlertProps<C> & { ref?: PolymorphicRef<C> }
+) => ReactNode;
+
+function AlertImpl<C extends ElementType = "div">({ as, dismissible, variant, className, children, ...rest }: AlertProps<C>,
+  ref: PolymorphicRef<C>) {
+  const [show, setShow] = useState(true);
+  const Component = as ?? "div";
 
     // Main Colors
     const primary = [
-      "bg-primary border-primary text-white", // Default
-      "dark:border-primary", // Dark
+      "bg-primary border-primary text-white",
+      "dark:border-primary",
     ];
     const secondary = [
-      "bg-secondary/70 border-secondary/70 text-slate-500", // Default
-      "dark:border-darkmode-400 dark:bg-darkmode-400 dark:text-slate-300", // Dark mode
+      "bg-secondary/70 border-secondary/70 text-slate-500",
+      "dark:border-dark-400 dark:bg-dark-400 dark:text-slate-300",
     ];
     const success = [
-      "bg-success border-success text-slate-900", // Default
-      "dark:border-success", // Dark mode
+      "bg-success border-success text-slate-900",
+      "dark:border-success",
     ];
     const warning = [
-      "bg-warning border-warning text-slate-900", // Default
-      "dark:border-warning", // Dark mode
+      "bg-warning border-warning text-slate-900",
+      "dark:border-warning",
     ];
     const pending = [
-      "bg-pending border-pending text-white", // Default
-      "dark:border-pending", // Dark mode
+      "bg-pending border-pending text-white",
+      "dark:border-pending",
     ];
     const danger = [
-      "bg-danger border-danger text-white", // Default
-      "dark:border-danger", // Dark mode
+      "bg-danger border-danger text-white",
+      "dark:border-danger",
     ];
     const dark = [
-      "bg-dark border-dark text-white", // Default
-      "dark:bg-darkmode-800 dark:border-transparent dark:text-slate-300", // Dark mode
+      "bg-dark border-dark text-white",
+      "dark:bg-dark-800 dark:border-transparent dark:text-slate-300",
     ];
 
     // Outline
     const outlinePrimary = [
-      "border-primary text-primary", // Default
-      "dark:border-primary", // Dark mode
+      "border-primary text-primary",
+      "dark:border-primary",
     ];
     const outlineSecondary = [
-      "border-secondary text-slate-500", // Default
-      "dark:border-darkmode-100/40 dark:text-slate-300", // Dark mode
+      "border-secondary text-slate-500",
+      "dark:border-dark-100/40 dark:text-slate-300",
     ];
     const outlineSuccess = [
-      "border-success text-success dark:border-success", // Default
-      "dark:border-success", // Dark mode
+      "border-success text-success dark:border-success",
+      "dark:border-success",
     ];
     const outlineWarning = [
-      "border-warning text-warning", // Default
-      "dark:border-warning", // Dark mode
+      "border-warning text-warning",
+      "dark:border-warning",
     ];
     const outlinePending = [
-      "border-pending text-pending", // Default
-      "dark:border-pending", // Dark mode
+      "border-pending text-pending",
+      "dark:border-pending",
     ];
     const outlineDanger = [
-      "border-danger text-danger", // Default
-      "dark:border-danger", // Dark mode
+      "border-danger text-danger",
+      "dark:border-danger",
     ];
     const outlineDark = [
-      "border-dark text-dark", // Default
-      "dark:border-darkmode-800 dark:text-slate-300", // Dark mode
+      "border-dark text-dark",
+      "dark:border-dark-800 dark:text-slate-300",
     ];
 
     // Soft Color
     const softPrimary = [
-      "bg-primary border-primary bg-opacity-20 border-opacity-5 text-primary", // Default
-      "dark:border-opacity-100 dark:bg-opacity-20 dark:border-primary", // Dark mode
+      "bg-primary/20 border-primary/5 text-primary",
+      "dark:bg-primary/20 dark:border-primary",
     ];
     const softSecondary = [
-      "bg-slate-300 border-secondary bg-opacity-10 text-slate-500", // Default
-      "dark:bg-darkmode-100/20 dark:border-darkmode-100/30 dark:text-slate-300", // Dark mode
+      "bg-slate-300/10 border-secondary text-slate-500",
+      "dark:bg-dark-100/20 dark:border-dark-100/30 dark:text-slate-300",
     ];
     const softSuccess = [
-      "bg-success border-success bg-opacity-20 border-opacity-5 text-success", // Default
-      "dark:border-success dark:border-opacity-20", // Dark mode
+      "bg-success/20 border-success/5 text-success",
+      "dark:border-success/20",
     ];
     const softWarning = [
-      "bg-warning border-warning bg-opacity-20 border-opacity-5 text-warning", // Default
-      "dark:border-warning dark:border-opacity-20", // Dark mode
+      "bg-warning/20 border-warning/5 text-warning",
+      "dark:border-warning/20",
     ];
     const softPending = [
-      "bg-pending border-pending bg-opacity-20 border-opacity-5 text-pending", // Default
-      "dark:border-pending dark:border-opacity-20", // Dark mode
+      "bg-pending/20 border-pending/5 text-pending",
+      "dark:border-pending/20",
     ];
     const softDanger = [
-      "bg-danger border-danger bg-opacity-20 border-opacity-5 text-danger", // Default
-      "dark:border-danger dark:border-opacity-20", // Dark mode
+      "bg-danger/20 border-danger/5 text-danger",
+      "dark:border-danger/20",
     ];
     const softDark = [
-      "bg-dark border-dark bg-opacity-20 border-opacity-5 text-dark", // Default
-      "dark:bg-darkmode-800/30 dark:border-darkmode-800/60 dark:text-slate-300", // Dark mode
+      "bg-dark/20 border-dark/5 text-dark",
+      "dark:bg-dark-800/30 dark:border-dark-800/60 dark:text-slate-300",
     ];
 
     return (
       <Transition
-        as={Fragment}
+        as="div"
         show={show}
         enter="transition-all ease-linear duration-150"
         enterFrom="invisible opacity-0 translate-y-1"
@@ -158,7 +159,7 @@ const Alert = forwardRef(
         leaveTo="invisible opacity-0 translate-y-1"
       >
         <Component
-          {...props}
+          {...rest}
           ref={ref}
           role="alert"
           className={twMerge([
@@ -188,18 +189,20 @@ const Alert = forwardRef(
             className,
           ])}
         >
-          {typeof props.children === "function"
-            ? props.children({
-                dismiss: () => {
-                  setShow(false);
-                },
-              })
-            : props.children}
+          {typeof children === "function"
+            ? children({ dismiss: () => setShow(false) })
+            : children}
         </Component>
       </Transition>
     );
   }
-);
+
+const Alert = forwardRef(
+  AlertImpl as unknown as (
+    props: AlertProps<ElementType>,
+    ref: React.ForwardedRef<any>
+  ) => ReactNode
+) as AlertComponent;
 
 type DismissButtonProps<C extends React.ElementType> = PolymorphicComponentProp<
   C,
@@ -230,6 +233,6 @@ function DismissButton<C extends React.ElementType = "button">({
   );
 }
 
-const AlertComponent = Object.assign(Alert, { DismissButton });
+const AlertComponentObject = Object.assign(Alert, { DismissButton });
 
-export default AlertComponent;
+export default AlertComponentObject;

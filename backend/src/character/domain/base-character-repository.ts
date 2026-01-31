@@ -13,7 +13,7 @@ import { CharacterRepository } from 'src/character/domain/character-repository';
 import { CharacterNotFoundException } from 'src/character/domain/exceptions/character-not-found-exception';
 import Spell, { ALL_SPELLS } from '~dtos/constants/spells/spell';
 import { SKILLS } from '~dtos/constants/skills';
-import { ALL_TOOLS } from '~dtos/enums/tools/tool';
+import { ALL_TOOLS } from '~dtos/constants/equipment/tool';
 import { ALL_LANGUAGES } from '~dtos/enums/languages/languages';
 import { ClassName } from '~dtos/enums/class-name';
 import { Size } from '~dtos/enums/size';
@@ -24,15 +24,15 @@ import { EncumbraceType } from '~dtos/enums/encumbrance-type';
 import { ArmorType } from '~dtos/enums/armor-type';
 import {
   WeaponCategory,
-  WeaponGroup,
-} from '~dtos/enums/weapons/weapon-classification';
+  WeaponGroupName,
+} from '~dtos/enums/equipment/weapon-classification';
 import { Condition } from '~dtos/enums/conditions';
 import { BackgroundName } from '~dtos/enums/background/background-name';
 import { DamageType } from '~dtos/enums/damage-type';
 import { Ability } from '~dtos/enums/ability';
 import { AbilityGenerationMethod } from '~dtos/enums/ability-generation-method';
 import { Characteristics, CharacterNotes } from '~dtos/dto/character-dto';
-import { ToolName } from '~dtos/enums/tools/tool-name';
+import { ToolName } from '~dtos/enums/equipment/tools/tool-name';
 import { SkillName } from '~dtos/enums/skill-name';
 import { LanguageName } from '~dtos/enums/languages/language-name';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
@@ -59,7 +59,7 @@ export type CharacterBaseData = {
     skills: SkillName[];
     languages: LanguageName[];
     armor: ArmorType[];
-    weapons: (WeaponCategory | WeaponGroup)[];
+    weapons: (WeaponCategory | WeaponGroupName)[];
     savingThrows: Ability[];
   };
   spells: DBSpell[];
@@ -149,7 +149,7 @@ export abstract class BaseCharacterRepository<TDbModel>
             .replace(' ', '_');
 
           return (
-            WeaponGroup[formattedProficiency] ||
+            WeaponGroupName[formattedProficiency] ||
             WeaponCategory[formattedProficiency]
           );
         }),

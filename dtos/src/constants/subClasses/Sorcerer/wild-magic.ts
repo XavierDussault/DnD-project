@@ -438,7 +438,7 @@ export const WILD_MAGIC: SubClass = {
               ],
               [
                 "43-44",
-                "Pendant la minute qui vient, vous pouvez vous téléporter d'au maximum 20 pieds par une action bonus à chacun de vos tours",
+                "Pendant la minute qui vient, vous pouvez vous téléporter d'au maximum 20 pieds comme action bonus à chacun de vos tours",
                 "93-94",
                 "Votre taille augmente d'une catégorie pendant la minute qui vient.",
               ],

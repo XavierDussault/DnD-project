@@ -1,7 +1,7 @@
 .ck-editor,
 .document-editor,
 .ck-editor__editable {
-  box-shadow: theme("boxShadow.sm");
+  box-shadow: theme("boxShadow.xs");
 }
 
 .document-editor {
@@ -9,15 +9,15 @@
   max-height: 700px;
   flex-flow: column nowrap;
   border-radius: var(--ck-border-radius);
-  border: 1px solid theme("colors.slate.200");
+  border: 1px solid rgb(var(--color-slate-200) / 1);
   .document-editor__toolbar {
     z-index: 1;
-    border-bottom: 1px solid theme("colors.slate.200");
+    border-bottom: 1px solid rgb(var(--color-slate-200) / 1);
   }
   .document-editor__toolbar .ck-toolbar {
     border: 0;
     border-radius: 0;
-    background-color: theme("colors.slate.100");
+    background-color: rgb(var(--color-slate-100) / 1);
     .ck-icon {
       width: 16px;
     }
@@ -25,7 +25,7 @@
   .document-editor__editable-container {
     overflow-y: scroll;
     padding: calc(2 * var(--ck-spacing-large));
-    background-color: theme("colors.slate.100");
+    background-color: rgb(var(--color-slate-100) / 1);
   }
   .document-editor__editable-container .ck-editor__editable {
     width: 15.8cm;
@@ -34,8 +34,8 @@
     background: white;
     padding: 1cm 2cm 2cm;
     border-radius: var(--ck-border-radius);
-    border: 1px solid theme("colors.slate.200");
-    box-shadow: theme("boxShadow.sm");
+    border: 1px solid rgb(var(--color-slate-200) / 1);
+    box-shadow: theme("boxShadow.xs");
   }
   .ck-heading-dropdown .ck-list .ck-button__label {
     line-height: calc(
@@ -100,7 +100,7 @@
 .ck.ck-content {
   min-height: 250px;
   &.ck-editor__editable_inline {
-    border: 1px solid theme("colors.slate.200");
+    border: 1px solid rgb(var(--color-slate-200) / 1);
   }
 }
 
@@ -108,7 +108,7 @@
   .ck-content {
     min-height: 250px;
     &.ck-editor__editable_inline {
-      border: 1px solid theme("colors.slate.200");
+      border: 1px solid rgb(var(--color-slate-200) / 1);
     }
     blockquote,
     dl,
@@ -154,135 +154,135 @@
   }
   &.ck-reset_all,
   &.ck-reset_all * {
-    color: theme("colors.slate.800");
+    color: rgb(var(--color-slate-800) / 1);
   }
   &.ck-toolbar,
   &.ck-balloon-panel {
-    background-color: theme("colors.slate.100");
-    border-color: theme("colors.slate.200");
+    background-color: rgb(var(--color-slate-100) / 1);
+    border-color: rgb(var(--color-slate-200) / 1);
     .ck-icon {
       width: 16px;
     }
   }
   &.ck-editor__main > .ck-editor__editable:not(.ck-focused) {
-    border-color: theme("colors.slate.200");
+    border-color: rgb(var(--color-slate-200) / 1);
   }
   &.ck-button:not(.ck-disabled):hover,
   &a.ck-button:not(.ck-disabled):hover {
-    background-color: theme("colors.slate.200");
+    background-color: rgb(var(--color-slate-200) / 1);
   }
 }
 
 .dark {
   .document-editor {
-    border-color: theme("colors.darkmode.900" / 30%);
+    border-color: rgb(var(--color-darkmode-200) / 0.3);
     .document-editor__toolbar {
-      border-color: theme("colors.darkmode.900" / 20%);
+      border-color: rgb(var(--color-darkmode-200) / 0.2);
     }
     .document-editor__toolbar .ck-toolbar {
-      background-color: theme("colors.darkmode.900" / 20%);
+      background-color: rgb(var(--color-darkmode-200) / 0.2);
       .ck-toolbar__separator {
-        background-color: theme("colors.darkmode.800");
+        background-color: rgb(var(--color-darkmode-800) / 1);
       }
       .ck-tooltip .ck-tooltip__text {
-        color: theme("colors.slate.200");
-        background-color: theme("colors.darkmode.800");
+        color: rgb( var(--color-slate-200) / 1);
+        background-color: rgb(var(--color-darkmode-800) / 1);
         &:after {
-          border-bottom: theme("colors.darkmode.800");
+          border-bottom: rgb(var(--color-darkmode-800) / 1);
         }
       }
       .ck.ck-icon :not([fill]) {
-        fill: theme("colors.slate.300");
+        fill: rgb(var(--color-slate-300) / 1);
       }
       .ck.ck-dropdown__panel {
-        border-color: theme("colors.darkmode.800");
+        border-color: rgb(var(--color-darkmode-800) / 1);
       }
       .ck.ck-button.ck-on,
       a.ck.ck-button.ck-on {
-        background-color: theme("colors.darkmode.800");
+        background-color: rgb(var(--color-darkmode-800) / 1);
       }
     }
     .document-editor__editable-container {
-      background-color: theme("colors.darkmode.600");
+      background-color: rgb(var(--color-darkmode-600) / 1);
     }
     .document-editor__editable-container .ck-editor__editable {
-      border-color: theme("colors.darkmode.900" / 20%);
-      background-color: theme("colors.darkmode.800");
+      border-color: rgb(var(--color-darkmode-200) / 0.2);
+      background-color: rgb(var(--color-darkmode-800) / 1);
     }
   }
 
   .ck.ck-content.ck-editor__editable_inline {
-    border-color: theme("colors.darkmode.900" / 20%);
-    background-color: theme("colors.darkmode.800");
+    border-color: rgb(var(--color-darkmode-200) / 0.2);
+    background-color: rgb(var(--color-darkmode-800) / 1);
   }
 
   .ck {
     &.ck-list {
-      background-color: theme("colors.darkmode.800");
+      background-color: rgb(var(--color-darkmode-800) / 1);
     }
     &.ck-dropdown__panel {
-      background-color: theme("colors.darkmode.800");
-      border-color: theme("colors.darkmode.800");
+      background-color: rgb(var(--color-darkmode-800) / 1);
+      border-color: rgb(var(--color-darkmode-800) / 1);
     }
     &.ck.ck-input-text {
-      background-color: theme("colors.darkmode.400");
-      border-color: theme("colors.darkmode.400");
+      background-color: rgb(var(--color-darkmode-400) / 1);
+      border-color: rgb(var(--color-darkmode-400) / 1);
       &:focus {
         box-shadow: none;
       }
     }
     .ck-insert-table-dropdown-grid-box {
-      border-color: theme("colors.darkmode.400");
+      border-color: rgb(var(--color-darkmode-400) / 1);
     }
     &.ck-reset_all,
     &.ck-reset_all * {
-      color: theme("colors.slate.300") !important;
+      color: rgb(var(--color-slate-300) / 1) !important;
     }
     .ck {
       .ck-content.ck-editor__editable_inline {
-        border-color: theme("colors.darkmode.900" / 20%);
-        background-color: theme("colors.darkmode.800");
+        border-color: rgb(var(--tw-color-darkmode-200) / 0.2);
+        background-color: rgb(var(--tw-color-darkmode-800));
       }
       &.ck-toolbar,
       &.ck-balloon-panel {
-        background-color: theme("colors.darkmode.700");
-        border-color: theme("colors.darkmode.900" / 20%);
+        background-color: rgb(var(--tw-color-darkmode-700));
+        border-color: rgb(var(--tw-color-darkmode-200) / 0.2);
         &:before {
-          border-bottom-color: theme("colors.darkmode.900" / 20%) !important;
+          border-bottom-color: rgb(var(--tw-color-darkmode-200) / 0.2) !important;
         }
         &:after {
-          border-bottom-color: theme("colors.darkmode.900" / 20%) !important;
+          border-bottom-color: rgb(var(--tw-color-darkmode-200) / 0.2) !important;
         }
         .ck-toolbar__separator {
-          background-color: theme("colors.darkmode.800");
+          background-color: rgb(var(--tw-color-darkmode-800));
         }
         .ck-tooltip .ck-tooltip__text {
-          color: theme("colors.slate.200");
-          background-color: theme("colors.darkmode.800");
+          color: rgb(var(--tw-color-slate-200));
+          background-color: rgb(var(--tw-color-darkmode-800));
           &:after {
-            border-bottom-color: theme("colors.darkmode.900" / 20%);
+            border-bottom-color: rgb(var(--tw-color-darkmode-200) / 0.2);
           }
         }
         .ck.ck-icon :not([fill]) {
-          fill: theme("colors.slate.300");
+          fill: rgb(var(--tw-color-slate-300));
         }
         .ck.ck-dropdown__panel {
-          border-color: theme("colors.darkmode.800");
+          border-color: rgb(var(--tw-color-darkmode-800));
         }
         .ck.ck-button.ck-on,
         a.ck.ck-button.ck-on {
-          background-color: theme("colors.darkmode.800");
+          background-color: rgb(var(--tw-color-darkmode-800));
         }
       }
       &.ck-editor__main > .ck-editor__editable {
-        background-color: theme("colors.darkmode.800");
+        background-color: rgb(var(--tw-color-darkmode-800));
         &:not(.ck-focused) {
-          border-color: theme("colors.darkmode.900" / 20%);
+          border-color: rgb(var(--tw-color-darkmode-200) / 0.2);
         }
       }
       &.ck-button:not(.ck-disabled):hover,
       &a.ck-button:not(.ck-disabled):hover {
-        background-color: theme("colors.darkmode.900" / 20%);
+        background-color: rgb(var(--tw-color-darkmode-200) / 0.2);
       }
     }
   }

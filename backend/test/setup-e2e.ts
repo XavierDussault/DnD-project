@@ -77,6 +77,6 @@ export async function setupE2ETest({
 
   return {
     app,
-    get: (token) => moduleRef.get(token, { strict: false }),
+    get: <T>(token): T => moduleRef.get<T>(token, { strict: false }),
   };
 }

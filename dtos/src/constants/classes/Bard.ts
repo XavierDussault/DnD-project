@@ -4,12 +4,12 @@ import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import {
   WeaponCategory,
-  WeaponGroup,
-} from "~dtos/enums/weapons/weapon-classification";
+  WeaponGroupName,
+} from "~dtos/enums/equipment/weapon-classification";
 import { SKILLS } from "../skills";
 import { Source } from "~dtos/enums/source";
-import { ALL_TOOLS } from "~dtos/enums/tools/tool";
-import { ToolCategory } from "~dtos/enums/tools/tool-category";
+import { ALL_TOOLS } from "~dtos/constants/equipment/tool";
+import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import {
   getAbilityScoresImprovementBaseOptions,
@@ -35,10 +35,10 @@ export const BARD_2014: CharacterClass = {
     armor: [ArmorType.LIGHT],
     weapons: [
       WeaponCategory.SIMPLE,
-      WeaponGroup.HAND_CROSSBOW,
-      WeaponGroup.LONGSWORD,
-      WeaponGroup.RAPIER,
-      WeaponGroup.SHORTBOW,
+      WeaponGroupName.HAND_CROSSBOW,
+      WeaponGroupName.LONGSWORD,
+      WeaponGroupName.RAPIER,
+      WeaponGroupName.SHORTBOW,
     ],
     tools: {
       types: ALL_TOOLS.filter(

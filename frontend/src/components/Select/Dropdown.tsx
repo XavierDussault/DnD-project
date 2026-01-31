@@ -1,13 +1,14 @@
+import SectionText from "@/locales/interfaces/SourceCategoryText";
+import { useEffect } from "react";
 import { ControllerRenderProps } from "react-hook-form";
 import {
   Option,
   SectionedOptions,
 } from "~dtos/constants/classes/character-class";
-import SectionText from "@/locales/interfaces/SourceCategoryText";
 import SelectOption from "./SelectOption";
 
 interface DropdownProps {
-  readonly dropdownRef?: React.RefObject<HTMLDivElement>;
+  readonly dropdownRef?: React.RefObject<HTMLDivElement | null>;
   readonly field: ControllerRenderProps<any, string>;
   readonly emptyOption: Option;
   readonly options: Option[] | SectionedOptions[];
@@ -33,8 +34,20 @@ export default function Dropdown({
   setIsOpen,
   onChange = undefined,
 }: DropdownProps) {
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+    const close = () => setIsOpen(false);
+    window.addEventListener("resize", close);
+    window.addEventListener("scroll", close, true);
+    return () => {
+      window.removeEventListener("resize", close);
+      window.removeEventListener("scroll", close, true);
+    };
+  }, [isOpen, setIsOpen]);
   const sortOptions = (a: Option, b: Option) =>
-    !isNaN(Number(a.value)) && !isNaN(Number(b.value))
+    !Number.isNaN(Number(a.value)) && !Number.isNaN(Number(b.value))
       ? Number(a.value) - Number(b.value)
       : a.text.localeCompare(b.text);
 
@@ -87,8 +100,8 @@ export default function Dropdown({
 
   return (
     <div
-      className={`absolute z-50 w-full overflow-hidden rounded-md bg-white shadow-lg transition-all duration-200 ${
-        isOpen ? "max-h-[200px] border" : "max-h-0"
+      className={`absolute z-9999 w-full overflow-hidden rounded-md bg-white shadow-lg transition-all duration-200 ${
+        isOpen ? "max-h-50 border" : "max-h-0"
       } ${openDirection === "up" ? "bottom-full" : "top-full"}`}
     >
       <div ref={dropdownRef} className="overflow-hidden">
@@ -96,7 +109,7 @@ export default function Dropdown({
           role="listbox"
           tabIndex={-1}
           aria-activedescendant={value ?? undefined}
-          className="max-h-[200px] overflow-auto"
+          className="max-h-50 overflow-auto"
         >
           {allowEmpty && (
             <SelectOption

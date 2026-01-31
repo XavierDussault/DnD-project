@@ -141,7 +141,7 @@ export const DRACONIC_BLOODLINE: SubClass = {
         paragraphs: [
           {
             content: [
-              "Au niveau 14, vous obtenez la capacité de faire pousser une paire d'ailes de dragon dans votre dos, gagnant ainsi une vitesse de vol égale à votre vitesse actuelle. Vous pouvez créer ces ailes par une action bonus à votre tour. Elles restent en place jusqu'à ce que vous les éliminiez par une action bonus à votre tour.",
+              "Au niveau 14, vous obtenez la capacité de faire pousser une paire d'ailes de dragon dans votre dos, gagnant ainsi une vitesse de vol égale à votre vitesse actuelle. Vous pouvez créer ces ailes comme action bonus à votre tour. Elles restent en place jusqu'à ce que vous les éliminiez comme action bonus à votre tour.",
               "Vous ne pouvez pas manifester vos ailes lorsque vous portez une armure, à moins que l'armure ne soit conçue pour les accueillir, et les vêtements qui ne sont pas conçus pour accueillir vos ailes pourraient être détruits lorsque vous les manifestez.",
             ],
           },
@@ -164,7 +164,7 @@ export const DRACONIC_BLOODLINE: SubClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 18, vous pouvez canaliser la présence terrifiante de votre ancêtre dragon, provoquant la stupeur ou la peur autour de vous. Par une action, vous pouvez dépenser 5 points de sorcellerie pour utiliser ce pouvoir et dégager une aura de crainte ou de peur (au choix) à une distance de 60 pieds. Pendant 1 minute ou jusqu'à ce que vous perdiez votre concentration (comme si vous lanciez un sort de concentration), chaque créature hostile qui commence son tour dans cette aura doit réussir un jet de sauvegarde de Sagesse ou être charmée (si vous avez choisi la crainte) ou effrayée (si vous avez choisi la peur) jusqu'à ce que l'aura disparaisse. Une créature qui réussit ce jet de sauvegarde est immunisée contre votre aura pendant 24 heures.",
+              "À partir du niveau 18, vous pouvez canaliser la présence terrifiante de votre ancêtre dragon, provoquant la stupeur ou la peur autour de vous. Comme action, vous pouvez dépenser 5 points de sorcellerie pour utiliser ce pouvoir et dégager une aura de crainte ou de peur (au choix) à une distance de 60 pieds. Pendant 1 minute ou jusqu'à ce que vous perdiez votre concentration (comme si vous lanciez un sort de concentration), chaque créature hostile qui commence son tour dans cette aura doit réussir un jet de sauvegarde de Sagesse ou être charmée (si vous avez choisi la crainte) ou effrayée (si vous avez choisi la peur) jusqu'à ce que l'aura disparaisse. Une créature qui réussit ce jet de sauvegarde est immunisée contre votre aura pendant 24 heures.",
             ],
           },
         ],

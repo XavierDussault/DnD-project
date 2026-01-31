@@ -2,12 +2,12 @@ import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
 import { SpeciesFeature } from "./species";
 import { Condition } from "~dtos/enums/conditions";
 import { DamageType } from "~dtos/enums/damage-type";
-import { WeaponGroup } from "~dtos/enums/weapons/weapon-classification";
+import { WeaponGroupName } from "~dtos/enums/equipment/weapon-classification";
 import {
   BREWER_SUPPLIES,
   MASON_TOOLS,
   SMITH_TOOLS,
-} from "~dtos/enums/tools/tool";
+} from "~dtos/constants/equipment/tool";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { PERCEPTION, SKILLS as ALL_SKILLS, INTIMIDATION } from "../skills";
 import { SpellName } from "../spells/basic-rules-2014/spell-name";
@@ -54,10 +54,10 @@ export const DWARVEN_COMBAT_TRAINING: SpeciesFeature = {
   name: SpeciesFeatureName.DWARVEN_COMBAT_TRAINING,
   weapons: {
     proficiencie: [
-      WeaponGroup.BATTLEAXE,
-      WeaponGroup.HANDAXE,
-      WeaponGroup.LIGHT_HAMMER,
-      WeaponGroup.WARHAMMER,
+      WeaponGroupName.BATTLEAXE,
+      WeaponGroupName.HANDAXE,
+      WeaponGroupName.LIGHT_HAMMER,
+      WeaponGroupName.WARHAMMER,
     ],
   },
   descriptionEn: {
@@ -311,9 +311,9 @@ export const DROW_WEAPON_TRAINING: SpeciesFeature = {
   name: SpeciesFeatureName.DROW_WEAPON_TRAINING,
   weapons: {
     proficiencie: [
-      WeaponGroup.RAPIER,
-      WeaponGroup.SHORTSWORD,
-      WeaponGroup.HAND_CROSSBOW,
+      WeaponGroupName.RAPIER,
+      WeaponGroupName.SHORTSWORD,
+      WeaponGroupName.HAND_CROSSBOW,
     ],
   },
   descriptionEn: {
@@ -378,10 +378,10 @@ export const ELF_WEAPON_TRAINING: SpeciesFeature = {
   name: SpeciesFeatureName.ELF_WEAPON_TRAINING,
   weapons: {
     proficiencie: [
-      WeaponGroup.LONGSWORD,
-      WeaponGroup.SHORTSWORD,
-      WeaponGroup.SHORTBOW,
-      WeaponGroup.LONGBOW,
+      WeaponGroupName.LONGSWORD,
+      WeaponGroupName.SHORTSWORD,
+      WeaponGroupName.SHORTBOW,
+      WeaponGroupName.LONGBOW,
     ],
   },
   descriptionEn: {
@@ -723,7 +723,7 @@ export const BREATH_WEAPON: SpeciesFeature = {
     paragraphs: [
       {
         content: [
-          "Vous pouvez utiliser votre action pour exhaler une énergie destructrice. Elle inflige des dégâts dans une zone déterminée par votre ascendance. Lorsque vous utilisez votre souffle, toutes les créatures présentes doivent effectuer un jet de sauvegarde, dont le type est déterminé par votre ascendance. Le DD de ce jet est de 8 + votre modificateur de Constitution + votre bonus de maîtrise. Une créature subit 2d6 dégâts en cas d'échec, et la moitié en cas de réussite. Les dégâts augmentent à 3d6 au niveau 6, 4d6 au niveau 11 et 5d6 au niveau 16. Après avoir utilisé votre souffle, vous ne pouvez plus l'utiliser avant d'avoir effectué un repos court  ou long.",
+          "Vous pouvez utiliser votre action pour exhaler une énergie destructrice. Elle inflige des dégâts dans une zone déterminée par votre ascendance. Lorsque vous utilisez votre souffle, toutes les créatures présentes doivent effectuer un jet de sauvegarde, dont le type est déterminé par votre ascendance. Le DC de ce jet est de 8 + votre modificateur de Constitution + votre bonus de maîtrise. Une créature subit 2d6 dégâts en cas d'échec, et la moitié en cas de réussite. Les dégâts augmentent à 3d6 au niveau 6, 4d6 au niveau 11 et 5d6 au niveau 16. Après avoir utilisé votre souffle, vous ne pouvez plus l'utiliser avant d'avoir effectué un repos court  ou long.",
         ],
       },
     ],
@@ -863,7 +863,7 @@ export const TINKER: SpeciesFeature = {
         content: [
           "Vous maîtrisez les outils d'artisan (outils de bricoleur). Grâce à ces outils, vous pouvez dépenser 1 heure et 10 po de matériaux pour construire un mécanisme d'horlogerie miniature (CA 5, 1 pv). L'appareil cesse de fonctionner après 24 heures (sauf si vous consacrez 1 heure à le réparer pour le maintenir en état de marche), ou lorsque vous utilisez votre action pour le démonter ; vous pouvez alors récupérer les matériaux utilisés pour le créer. Vous pouvez avoir jusqu'à trois appareils de ce type actifs simultanément. Pour créer un appareil, choisissez l'une des options suivantes :",
           createUnorderedListDescription([
-            "<strong>Jouet mécanique.</strong> Ce jouet représente un animal, un monstre ou un personnage mécanique, comme une grenouille, une souris, un oiseau, un dragon ou un soldat. Posé au sol, il se déplace de 1,50 mètre à chaque tour, dans une direction aléatoire. Il émet des sons adaptés à la créature qu'il représente.",
+            "<strong>Jouet mécanique.</strong> Ce jouet représente un animal, un monstre ou un personnage mécanique, comme une grenouille, une souris, un oiseau, un dragon ou un soldat. Posé au sol, il se déplace de 5 pieds à chaque tour, dans une direction aléatoire. Il émet des sons adaptés à la créature qu'il représente.",
             "<strong>Briquet.</strong> Cet appareil produit une flamme miniature permettant d'allumer une bougie, une torche ou un feu de camp. Son utilisation requiert votre intervention.",
             "<strong>Boîte à musique.</strong> Ouverte, cette boîte à musique diffuse une chanson à volume modéré. La lecture s'arrête à la fin de la chanson ou lorsqu'elle est refermée.",
           ]),

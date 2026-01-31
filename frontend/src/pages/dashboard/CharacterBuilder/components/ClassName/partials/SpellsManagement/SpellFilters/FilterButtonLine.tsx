@@ -20,7 +20,7 @@ export default function FilterButtonLine({
 
   return (
     <div className="my-2.5 mx-0">
-      <div className="bg-none border-none shadow-none m-0 rounded-sm overflow-hidden transition-[height] duration-[0.3s]">
+      <div className="bg-none border-none shadow-none m-0 rounded-xs overflow-hidden transition-[height] duration-300">
         <summary
           tabIndex={0}
           role="switch"
@@ -38,14 +38,14 @@ export default function FilterButtonLine({
               icon="ChevronDown"
               strokeWidth={2}
               className={`m-0 cursor-pointer text-[#374045] transition-all duration-300 ${
-                !isOpen ? "rotate-180" : ""
+                isOpen ? "" : "rotate-180"
               }`}
             />
           </div>
         </summary>
         <div
           className={`p-0 relative transition-all duration-500 ${
-            isOpen ? "max-h-[300px]" : "max-h-0"
+            isOpen ? "max-h-75" : "max-h-0"
           }`}
         >
           <div className="flex flex-wrap mt-1">

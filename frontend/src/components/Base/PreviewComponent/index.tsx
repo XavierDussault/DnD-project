@@ -53,7 +53,7 @@ type PreviewSourceProps = React.PropsWithChildren;
 
 function Source(props: PreviewSourceProps) {
   const previewCode = useContext(previewCodeContext);
-  return <div>{!previewCode ? props.children : ""}</div>;
+  return <div>{previewCode ? "":props.childrens}</div>;
 }
 
 interface HighlightProps
@@ -127,11 +127,12 @@ function Highlight(props: HighlightProps) {
       >
         <pre className="relative grid">
           <code
+            data-language={props.type}
             className={clsx([
               "text-xs leading-relaxed [&.hljs]:bg-slate-50 [&.hljs]:px-5 [&.hljs]:py-4",
               "[&.hljs]:dark:bg-darkmode-700 [&.hljs]:dark:text-slate-200 [&.hljs_.hljs-attr]:dark:text-sky-500 [&.hljs_.hljs-name]:dark:text-emerald-500 [&.hljs_.hljs-string]:dark:text-slate-200 [&.hljs_.hljs-tag]:dark:text-slate-200",
-              "before:font-roboto before:absolute before:right-0 before:top-0 before:block before:rounded-bl before:bg-slate-200 before:bg-opacity-70 before:px-4 before:py-2 before:font-medium before:content-['HTML'] before:dark:bg-darkmode-400",
-              "[&.javascript]:before:content-['JS']",
+              "before:font-roboto before:absolute before:right-0 before:top-0 before:block before:rounded-bl before:bg-slate-200/70 before:px-4 before:py-2 before:font-medium before:content-['HTML'] before:dark:bg-darkmode-400",
+              "data-[language=javascript]:before:content-['JS']",
               props.type,
             ])}
           >

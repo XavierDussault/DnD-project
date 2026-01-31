@@ -1,6 +1,4 @@
 import { Module } from '@nestjs/common';
-import { ClsModule } from 'nestjs-cls';
-import { AuthUser } from 'src/auth/domain/auth-user';
 import { DatabaseModule } from 'src/database.module';
 import { CharacterAssembler } from './application/assemblers/character.assembler';
 import { CharacterController } from './api/character.controller';
@@ -18,7 +16,6 @@ import { CharacterSpellFactoryModule } from './character-spell-factory.module';
   controllers: [CharacterController],
   imports: [
     DatabaseModule.forRoot(),
-    ClsModule.forFeature(AuthUser),
     CharacterProficiencyModule,
     CharacterChoiceModule,
     CharacterClassModule,

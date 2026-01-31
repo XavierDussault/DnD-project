@@ -2,7 +2,7 @@ import { ClassName } from "~dtos/enums/class-name";
 import { CharacterClass } from "./character-class";
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
-import { WeaponCategory } from "~dtos/enums/weapons/weapon-classification";
+import { WeaponCategory } from "~dtos/enums/equipment/weapon-classification";
 import {
   ARCANA,
   DECEPTION,
@@ -219,7 +219,7 @@ export const WARLOCK_2014: CharacterClass = {
           {
             title: "Concentration pour lancer des sorts",
             content: [
-              "Vous pouvez utiliser un focus arcanique comme focus de lancement de sorts pour vos sorts de démoniste.",
+              "Vous pouvez utiliser un Focus arcanique comme focus de lancement de sorts pour vos sorts de démoniste.",
             ],
           },
         ],

@@ -1,7 +1,78 @@
 import { Injectable } from '@nestjs/common';
 import { Character } from 'src/character/domain/character';
-import { Character as CharacterModel } from '@prisma/client';
 import { PrismaService } from 'src/prisma/prisma.service';
+export interface CharacterModel {
+  id: string;
+  accountId: string;
+  name: string;
+  maxLevel: number;
+  proficiencyBonus: number;
+  xp: number;
+  classes: Array<{ name: string; level: number; edition: number }>;
+  background: { feature?: string | null; characteristics?: string | null };
+  characteristics: {
+    personality?: string | null;
+    ideals?: string | null;
+    bonds?: string | null;
+    flaws?: string | null;
+    alignment?: string | null;
+    faith?: string | null;
+    lifestyle?: string | null;
+    hair?: string | null;
+    skin?: string | null;
+    eyes?: string | null;
+    height?: string | null;
+    weight?: string | null;
+    age?: string | null;
+    gender?: string | null;
+  };
+  notes: {
+    organizations?: string | null;
+    allies?: string | null;
+    enemies?: string | null;
+    backstory?: string | null;
+    other?: string | null;
+  };
+  species?: { name: string; edition: number } | null;
+  preferences: {
+    advancementType: string;
+    hitPointType: string;
+    encumbranceType: string;
+    coinWeight: boolean;
+  };
+  healthPoints: { rolledHp: number; hpModifier?: number | null; overrideHp?: number | null };
+  choices: {
+    classSelection: Array<{ id: string; value: string; level?: number }>;
+    background: Array<{ id: string; value: string; level?: number }>;
+    species: Array<{ id: string; value: string; level?: number }>;
+    abilityScores: Array<{ id: string; value: string; level?: number }>;
+  };
+  proficiencies: {
+    armor: string[];
+    weapons: string[];
+    tools: string[];
+    skills: string[];
+    savingThrows: string[];
+    languages: string[];
+  };
+  spells: Array<{ name: string; edition: number }>;
+  spellbook: Array<{ name: string; edition: number }>;
+  abilityGenerationMethod?: string | null;
+  abilityScores: Record<string, {
+  baseScore     :number|null
+  bonus         :number
+  scoreModifier :number|null
+  overrideScore :number|null
+}>;
+  darkvision: number;
+  speed?: number | null;
+  size?: string | null;
+  conditionAdvantage: string[];
+  conditionImmunity: string[];
+  damageResistance: string[];
+  damageImmunity: string[];
+  diceGroups: Array<{ id: string; rolls: Array<{ dice: number[] }> }>;
+}
 import {
   BaseCharacterRepository,
   CharacterBaseData,

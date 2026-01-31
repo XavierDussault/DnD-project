@@ -58,21 +58,21 @@ export function mergeSpeciesFeatures(
   subSpecieName?: SpeciesName,
 ): SpeciesFeature[] {
   const subSpecie = specie?.subSpecies.find((ss) => ss.name === subSpecieName);
-
+  const subSpeciesFeatures = subSpecie
+    ? mergeFeaturesOptions(subSpecie.features)
+    : [];
   if (subSpecieName === SpeciesName.HUMAN_VARIANT) {
     return specie
       ? mergeFeaturesOptions(
           specie.features.filter(
             (feat) => feat.name !== SpeciesFeatureName.ABILITY_SCORE_INCREASE,
           ),
-        ).concat(subSpecie ? mergeFeaturesOptions(subSpecie.features) : [])
+        ).concat(subSpeciesFeatures)
       : [];
   }
 
   return specie
-    ? mergeFeaturesOptions(specie.features).concat(
-        subSpecie ? mergeFeaturesOptions(subSpecie.features) : [],
-      )
+    ? mergeFeaturesOptions(specie.features).concat(subSpeciesFeatures)
     : [];
 }
 

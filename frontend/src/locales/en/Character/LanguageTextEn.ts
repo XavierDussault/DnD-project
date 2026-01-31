@@ -3,6 +3,8 @@ import { LanguageName } from "~dtos/enums/languages/language-name";
 
 export const LanguageTextEn: LanguageText = {
   [LanguageName.ABYSSAL]: LanguageName.ABYSSAL,
+  [LanguageName.AQUAN]: LanguageName.AQUAN,
+  [LanguageName.AURAN]: LanguageName.AURAN,
   [LanguageName.CELESTIAL]: LanguageName.CELESTIAL,
   [LanguageName.COMMON]: LanguageName.COMMON,
   [LanguageName.DEEP_SPEECH]: LanguageName.DEEP_SPEECH,
@@ -14,10 +16,12 @@ export const LanguageTextEn: LanguageText = {
   [LanguageName.GNOMISH]: LanguageName.GNOMISH,
   [LanguageName.GOBLIN]: LanguageName.GOBLIN,
   [LanguageName.HALFLING]: LanguageName.HALFLING,
+  [LanguageName.IGNAN]: LanguageName.IGNAN,
   [LanguageName.INFERNAL]: LanguageName.INFERNAL,
   [LanguageName.ORC]: LanguageName.ORC,
   [LanguageName.PRIMORDIAL]: LanguageName.PRIMORDIAL,
   [LanguageName.SYLVAN]: LanguageName.SYLVAN,
+  [LanguageName.TERRAN]: LanguageName.TERRAN,
   [LanguageName.THIEVES_CANT]: LanguageName.THIEVES_CANT,
   [LanguageName.UNDERCOMMON]: LanguageName.UNDERCOMMON,
   [LanguageName.ABANASINIAN]: LanguageName.ABANASINIAN,

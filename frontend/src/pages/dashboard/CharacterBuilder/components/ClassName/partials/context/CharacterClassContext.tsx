@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, ReactNode } from "react";
 import { findReferenceClass } from "~dtos/utils/classNameUtils";
 import { Character, ClassLevel } from "~dtos/dto/character-dto";
 import { CharacterClassContext } from "../hooks/useCharacterClassContext";
@@ -6,7 +6,7 @@ import { CharacterClassContext } from "../hooks/useCharacterClassContext";
 interface ProviderProps {
   readonly character?: Character;
   readonly classLevel: ClassLevel;
-  readonly children: JSX.Element | JSX.Element[];
+  readonly children: ReactNode;
 }
 
 export function CharacterClassProvider({

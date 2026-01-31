@@ -49,7 +49,7 @@ export const SCHOOL_OF_ENCHANTMENT: SubClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 2, lorsque vous choisissez cette école, vos paroles douces et votre regard enchanteur peuvent envoûter une autre créature par magie. Par une action, choisissez une créature visible à 5 pieds ou moins de vous. Si la cible vous voit ou vous entend, elle doit réussir un jet de sauvegarde de Sagesse contre le DC de sauvegarde de votre sort de magicien, sous peine d'être charmée par vous jusqu'à la fin de votre prochain tour. La vitesse de la créature charmée tombe à 0, et elle est neutralisée et visiblement hébétée.",
+              "À partir du niveau 2, lorsque vous choisissez cette école, vos paroles douces et votre regard enchanteur peuvent envoûter une autre créature par magie. Comme action, choisissez une créature visible à 5 pieds ou moins de vous. Si la cible vous voit ou vous entend, elle doit réussir un jet de sauvegarde de Sagesse contre le DC de sauvegarde de votre sort de magicien, sous peine d'être charmée par vous jusqu'à la fin de votre prochain tour. La vitesse de la créature charmée tombe à 0, et elle est neutralisée et visiblement hébétée.",
               "Lors des tours suivants, vous pouvez utiliser votre action pour maintenir cet effet et prolonger sa durée jusqu'à la fin de votre prochain tour. Cependant, l'effet prend fin si vous vous éloignez de plus de 5 pieds de la créature, si elle ne vous voit ni ne vous entend, ou si elle subit des dégâts.",
               "Une fois l'effet terminé, ou si la créature réussit son jet de sauvegarde initial contre cet effet, vous ne pouvez plus utiliser cette capacité sur cette créature jusqu'à ce que vous ayez terminé un long repos.",
             ],
@@ -80,7 +80,7 @@ export const SCHOOL_OF_ENCHANTMENT: SubClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 6, lorsqu'une créature visible à moins de 30 pieds de vous effectue un jet d'attaque contre vous, vous pouvez utiliser votre réaction pour dévier l'attaque, à condition qu'une autre créature se trouve à portée. L'attaquant doit effectuer un jet de sauvegarde de Sagesse contre le DD de sauvegarde de votre sort de magicien. En cas d'échec, l'attaquant doit cibler la créature la plus proche, à l'exclusion de vous et de lui-même. Si plusieurs créatures sont les plus proches, l'attaquant choisit celle qu'il cible.",
+              "À partir du niveau 6, lorsqu'une créature visible à moins de 30 pieds de vous effectue un jet d'attaque contre vous, vous pouvez utiliser votre réaction pour dévier l'attaque, à condition qu'une autre créature se trouve à portée. L'attaquant doit effectuer un jet de sauvegarde de Sagesse contre le DC de sauvegarde de votre sort de magicien. En cas d'échec, l'attaquant doit cibler la créature la plus proche, à l'exclusion de vous et de lui-même. Si plusieurs créatures sont les plus proches, l'attaquant choisit celle qu'il cible.",
               "En cas de sauvegarde réussie, vous ne pouvez plus utiliser cette fonctionnalité sur l'attaquant jusqu'à ce que vous ayez terminé un long repos.",
               "Vous devez choisir d'utiliser cette capacité avant de savoir si l'attaque touche ou rate. Les créatures qui ne peuvent pas être charmées sont immunisées contre cet effet.",
             ],

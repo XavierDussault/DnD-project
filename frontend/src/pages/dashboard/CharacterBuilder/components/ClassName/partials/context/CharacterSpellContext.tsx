@@ -1,11 +1,11 @@
-import { useMemo } from "react";
+import { useMemo, ReactNode } from "react";
 import { useCharacterClassContext } from "../hooks/useCharacterClassContext";
 import { CharacterSpellContext } from "../hooks/useCharacterSpellContext";
 
 export function CharacterSpellProvider({
   children,
 }: Readonly<{
-  children: JSX.Element | JSX.Element[];
+  children: ReactNode;
 }>) {
   const { referenceClass, character, classLevel, subClass } =
     useCharacterClassContext();

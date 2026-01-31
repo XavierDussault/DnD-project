@@ -13,7 +13,6 @@ import { INQUIRER } from '@nestjs/core';
 import { Request } from 'express';
 import { CLS_REQ } from 'nestjs-cls';
 import { CloudConfig } from './config/cloud.config';
-import { AuthUser } from './auth/domain/auth-user';
 
 type GCPLogLevel =
   | 'DEFAULT'
@@ -115,7 +114,6 @@ export class RequestLogger implements LoggerService {
 
   constructor(
     @Inject(CLS_REQ) readonly request: Request,
-    @Inject(AuthUser) readonly user: AuthUser,
     @Inject(INQUIRER) inquirer: object,
   ) {
     this.context = inquirer.constructor.name;
@@ -168,8 +166,8 @@ export class RequestLogger implements LoggerService {
   }
 
   private toMessage(message: string, details?: object): Message {
-    return details || this.user?.uid
-      ? { message, user: this.user?.uid, ...details }
+    return details || this.request.user?.uid
+      ? { message, user: this.request.user?.uid, ...details }
       : message;
   }
 }
