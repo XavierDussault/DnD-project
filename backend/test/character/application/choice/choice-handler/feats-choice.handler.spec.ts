@@ -5,7 +5,7 @@ import { UpdateChoiceRequest } from 'src/character/api/requests/update-choice-re
 import { FeatName } from '~dtos/enums/feat-name';
 import { Ability } from '~dtos/enums/ability';
 import { FeatChoiceHandler } from 'src/character/application/choice/choice-handlers/feats-choice.handler';
-import { THIEVES_TOOLS } from '~dtos/enums/tools/tool';
+import { THIEVES_TOOLS } from '~dtos/constants/equipment/tool';
 import { AbilityScores } from 'src/character/domain/character';
 import { ArmorType } from '~dtos/enums/armor-type';
 import { getReferenceFeat } from '~dtos/utils/speciesUtils';
