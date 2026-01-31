@@ -13,7 +13,7 @@ describe('AccountService', () => {
     uid: 'user-id', email: 'user-email',
     idToken: 'tokenId',
     name: 'test_user',
-    providerId: 'google.com'
+    providerId: 'google.com',
   };
 
   let accountService: AccountService;
