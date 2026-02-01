@@ -1,4 +1,4 @@
-import WeaponsText from "@/locales/interfaces/Character/WeaponsText";
+import WeaponsText from "@/locales/interfaces/CharacterBuilder/Equipment/WeaponsText";
 import {
   WeaponCategory,
   WeaponGroupName,

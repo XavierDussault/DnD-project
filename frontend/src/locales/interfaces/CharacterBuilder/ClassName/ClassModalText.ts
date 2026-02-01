@@ -1,10 +1,10 @@
 import AbilityText from "../../Character/AbilityText";
-import ArmorText from "../../Character/ArmorText";
+import ArmorText from "../Equipment/ArmorText";
 import CharacterClassText from "../../Character/CharacterClassText";
 import CharacterFeatureText from "../../Character/CharacterFeatureText";
 import SkillsText from "../../Character/SkillsText";
-import ToolsText from "../../Character/ToolsText";
-import WeaponsText from "../../Character/WeaponsText";
+import ToolsText from "../Equipment/ToolsText";
+import WeaponsText from "../Equipment/WeaponsText";
 import FormsText from "../../FormsText";
 
 export default interface ClassModalText {

@@ -1,4 +1,4 @@
-import ArmorText from "@/locales/interfaces/Character/ArmorText";
+import ArmorText from "@/locales/interfaces/CharacterBuilder/Equipment/ArmorText";
 import { ArmorType } from "~dtos/enums/armor-type";
 
 export const ArmorTextEn: ArmorText = {

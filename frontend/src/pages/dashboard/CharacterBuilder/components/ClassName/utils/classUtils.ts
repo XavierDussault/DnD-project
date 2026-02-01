@@ -1,9 +1,9 @@
 import AbilityText from "@/locales/interfaces/Character/AbilityText";
-import ArmorText from "@/locales/interfaces/Character/ArmorText";
+import ArmorText from "@/locales/interfaces/CharacterBuilder/Equipment/ArmorText";
 import CharacterClassText from "@/locales/interfaces/Character/CharacterClassText";
 import SkillsText from "@/locales/interfaces/Character/SkillsText";
-import ToolsText from "@/locales/interfaces/Character/ToolsText";
-import WeaponsText from "@/locales/interfaces/Character/WeaponsText";
+import ToolsText from "@/locales/interfaces/CharacterBuilder/Equipment/ToolsText";
+import WeaponsText from "@/locales/interfaces/CharacterBuilder/Equipment/WeaponsText";
 import BuilderClassNameText from "@/locales/interfaces/CharacterBuilder/ClassName/BuilderClassNameText";
 import { getAverageHitDieValue } from "@/pages/dashboard/Characters/utils/utils";
 import {

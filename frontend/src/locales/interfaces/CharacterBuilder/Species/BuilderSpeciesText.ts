@@ -2,7 +2,7 @@ import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
 import SpecieModalText from "./SpecieModalText";
 import LanguageText from "../../Character/LanguageText";
 import SkillsText from "../../Character/SkillsText";
-import ToolsText from "../../Character/ToolsText";
+import ToolsText from "../Equipment/ToolsText";
 import DragonColorText from "./DragonColorText";
 import SpeciesNameText from "./SpeciesNameText";
 import SpeciesFeatureNameText from "./SpeciesFeatureNameText";

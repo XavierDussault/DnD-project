@@ -1,4 +1,4 @@
-import ArmorCategoryText from "../../interfaces/Character/ArmorCategoryText";
+import ArmorCategoryText from "@/locales/interfaces/CharacterBuilder/Equipment/ArmorCategoryText";
 import { ArmorCategoryName } from "~dtos/enums/equipment/armor-category-name";
 
 export const ArmorCategoryTextEn: ArmorCategoryText = {

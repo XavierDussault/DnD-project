@@ -3,7 +3,7 @@ import AlignmentText from "../../Character/AlignmentText";
 import LanguageText from "../../Character/LanguageText";
 import LifestyleText from "../../Character/LifestyleText";
 import SkillsText from "../../Character/SkillsText";
-import ToolsText from "../../Character/ToolsText";
+import ToolsText from "../Equipment/ToolsText";
 import FormsText from "../../FormsText";
 import BackgroundFeatureNameText from "./BackgroundFeatureNameText";
 import BackgroundNameText from "./BackgroundNameText";

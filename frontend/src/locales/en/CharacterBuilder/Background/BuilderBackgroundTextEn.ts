@@ -6,7 +6,7 @@ import { ActionTextEn } from "../../ActionTextEn";
 import { NoteTextEn } from "./NoteTextEn";
 import { CharacteristicsTextEn } from "./CharacteristicsTextEn";
 import { BackgroundNameTextEn } from "./BackgroundNameTextEn";
-import { ToolsTextEn } from "../../Character/ToolsTextEn";
+import { ToolsTextEn } from "../Equipment/ToolsTextEn";
 import { LanguageTextEn } from "../../Character/LanguageTextEn";
 import { AlignmentTextEn } from "../../Character/AlignmentTextEn";
 import { LifestyleTextEn } from "../../Character/LifestyleTextEn";

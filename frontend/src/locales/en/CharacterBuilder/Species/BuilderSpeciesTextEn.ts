@@ -2,7 +2,7 @@ import BuilderSpeciesText from "@/locales/interfaces/CharacterBuilder/Species/Bu
 import { SpeciesNameTextEn } from "./SpeciesNameTextEn";
 import { SpeciesFeatureNameTextEn } from "./SpeciesFeatureNameTextEn";
 import { SkillsTextEn } from "../../Character/SkillsTextEn";
-import { ToolsTextEn } from "../../Character/ToolsTextEn";
+import { ToolsTextEn } from "../Equipment/ToolsTextEn";
 import { LanguageTextEn } from "../../Character/LanguageTextEn";
 import { DragonColorTextEn } from "./DragonColorTextEn";
 import { SpecieModalTextEn } from "./SpecieModalTextEn";

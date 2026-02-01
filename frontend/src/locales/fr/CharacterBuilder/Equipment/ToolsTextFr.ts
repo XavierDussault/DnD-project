@@ -1,4 +1,4 @@
-import ToolsText from "@/locales/interfaces/Character/ToolsText";
+import ToolsText from "@/locales/interfaces/CharacterBuilder/Equipment/ToolsText";
 import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
 import { ToolName } from "~dtos/enums/equipment/tools/tool-name";
 
