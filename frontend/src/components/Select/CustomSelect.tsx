@@ -150,6 +150,7 @@ function CustomSelect({
             </button>
             <Dropdown
               dropdownRef={dropdownRef}
+              anchorRef={selectRef}
               emptyOption={emptyOption}
               field={field}
               options={options}

@@ -1,5 +1,7 @@
 import SectionText from "@/locales/interfaces/SourceCategoryText";
-import { useEffect } from "react";
+import type { CSSProperties, RefObject } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { ControllerRenderProps } from "react-hook-form";
 import {
   Option,
@@ -9,6 +11,7 @@ import SelectOption from "./SelectOption";
 
 interface DropdownProps {
   readonly dropdownRef?: React.RefObject<HTMLDivElement | null>;
+  readonly anchorRef?: RefObject<HTMLElement | null>;
   readonly field: ControllerRenderProps<any, string>;
   readonly emptyOption: Option;
   readonly options: Option[] | SectionedOptions[];
@@ -23,6 +26,7 @@ interface DropdownProps {
 
 export default function Dropdown({
   dropdownRef = undefined,
+  anchorRef = undefined,
   field,
   emptyOption,
   options,
@@ -36,7 +40,7 @@ export default function Dropdown({
 }: DropdownProps) {
   useEffect(() => {
     if (!isOpen) {
-      return;
+      return () => {};
     }
     const close = () => setIsOpen(false);
     window.addEventListener("resize", close);
@@ -46,6 +50,42 @@ export default function Dropdown({
       window.removeEventListener("scroll", close, true);
     };
   }, [isOpen, setIsOpen]);
+
+  const [anchorRectState, setAnchorRectState] = useState<DOMRect | null>(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      const rect = anchorRef?.current?.getBoundingClientRect();
+      if (rect) {
+        setAnchorRectState(rect);
+      }
+    } else {
+      const t = setTimeout(() => setAnchorRectState(null), 160);
+      return () => clearTimeout(t);
+    }
+    return () => {};
+  }, [isOpen, anchorRef]);
+
+  const style = useMemo((): CSSProperties | null => {
+    const rect =
+      anchorRectState ?? anchorRef?.current?.getBoundingClientRect?.();
+    if (!rect) {
+      return null;
+    }
+    const base: CSSProperties = {
+      position: "fixed",
+      left: Math.max(0, rect.left),
+      width: rect.width,
+      zIndex: 9999,
+      transform: "translateZ(0)",
+    };
+    if (openDirection === "up") {
+      base.bottom = Math.max(0, window.innerHeight - rect.top);
+    } else {
+      base.top = rect.bottom;
+    }
+    return base;
+  }, [anchorRectState, anchorRef, openDirection]);
   const sortOptions = (a: Option, b: Option) =>
     !Number.isNaN(Number(a.value)) && !Number.isNaN(Number(b.value))
       ? Number(a.value) - Number(b.value)
@@ -98,13 +138,22 @@ export default function Dropdown({
     );
   };
 
-  return (
+  if (typeof document === "undefined" || !style) {
+    return null;
+  }
+
+  const dropdown = (
     <div
-      className={`absolute z-9999 w-full overflow-hidden rounded-md bg-white shadow-lg transition-all duration-200 ${
-        isOpen ? "max-h-50 border" : "max-h-0"
-      } ${openDirection === "up" ? "bottom-full" : "top-full"}`}
+      ref={dropdownRef}
+      style={style}
+      className={`w-full max-w-[calc(100vw-8px)] overflow-hidden rounded-md bg-white shadow-lg duration-150 ${
+        isOpen
+          ? "max-h-50 border opacity-100"
+          : "max-h-0 opacity-0 pointer-events-none"
+      }`}
+      aria-hidden={!isOpen}
     >
-      <div ref={dropdownRef} className="overflow-hidden">
+      <div className="overflow-hidden">
         <div
           role="listbox"
           tabIndex={-1}
@@ -126,4 +175,6 @@ export default function Dropdown({
       </div>
     </div>
   );
+
+  return createPortal(dropdown, document.body);
 }
