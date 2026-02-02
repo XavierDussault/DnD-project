@@ -14,7 +14,7 @@ export const WeaponsTextFr: WeaponsText = {
   [WeaponGroupName.DAGGER]: "Dague",
   [WeaponGroupName.DART]: "Fléchette",
   [WeaponGroupName.FLAIL]: "Fléau",
-  [WeaponGroupName.GLAIVE]: "Glaive",
+  [WeaponGroupName.GLAIVE]: "Coutille",
   [WeaponGroupName.GREATAXE]: "Hache à deux mains",
   [WeaponGroupName.GREATCLUB]: "Massue",
   [WeaponGroupName.GREATSWORD]: "Épée à deux mains",

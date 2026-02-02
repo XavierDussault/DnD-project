@@ -133,7 +133,7 @@ export const GLAIVE: WeaponGroup = {
   descriptionEn: {
     paragraphs: [{ content: [descriptionEn(WeaponGroupName.GLAIVE)] }],
   },
-  descriptionFr: { paragraphs: [{ content: [descriptionFr("un glaive")] }] },
+  descriptionFr: { paragraphs: [{ content: [descriptionFr("une coutille")] }] },
 };
 export const GREATAXE: WeaponGroup = {
   name: WeaponGroupName.GREATAXE,

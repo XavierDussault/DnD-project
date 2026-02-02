@@ -598,7 +598,7 @@ export const RARE_ITEMS: Equipment[] = [
         "Chaque utilisation du pouvoir magique du cor a 20 % de chances de provoquer son explosion. L'explosion inflige 10d6 dégâts de feu au sonneur et détruit le cor.",
       ],
     ),
-    name: EquipmentName.HORN_OF_BALSTING,
+    name: EquipmentName.HORN_OF_BLASTING,
     weight: 5,
   },
   ...[

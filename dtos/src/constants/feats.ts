@@ -1573,8 +1573,8 @@ const POLEARM_MASTER: Feat = {
         content: [
           "Vous bénéficiez des avantages suivants :",
           createUnorderedListDescription([
-            "Lorsque vous effectuez l'action Attaquer et attaquez avec seulement une glaive, une hallebarde, un bâton ou une lance, vous pouvez utiliser une action bonus pour effectuer une attaque au corps à corps avec l'extrémité opposée de l'arme. Cette attaque utilise le même modificateur de caractéristique que l'attaque principale. Le dé de dégâts de l'arme pour cette attaque est un d4 et inflige des dégâts contondants.",
-            "Lorsque vous maniez une glaive, une hallebarde, un pique, un bâton ou une lance, d'autres créatures provoquent une attaque d'opportunité de votre part lorsqu'elles entrent dans la portée de votre arme.",
+            "Lorsque vous effectuez l'action Attaquer et attaquez avec seulement une coutille, une hallebarde, un bâton ou une lance, vous pouvez utiliser une action bonus pour effectuer une attaque au corps à corps avec l'extrémité opposée de l'arme. Cette attaque utilise le même modificateur de caractéristique que l'attaque principale. Le dé de dégâts de l'arme pour cette attaque est un d4 et inflige des dégâts contondants.",
+            "Lorsque vous maniez une coutille, une hallebarde, un pique, un bâton ou une lance, d'autres créatures provoquent une attaque d'opportunité de votre part lorsqu'elles entrent dans la portée de votre arme.",
           ]),
         ],
       },
