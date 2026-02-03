@@ -31,7 +31,7 @@ export default function AbilityScoreSelector({
 
   const totalScore = getTotalAbilityScore(ability, character?.abilityScores);
   return (
-    <div className="mt-2.5 w-1/3 px-[5px] py-0 md:w-1/6">
+    <div className="mt-2.5 w-1/3 px-1.25 py-0 md:w-1/6">
       <div className="m-0">
         <span className="text-center uppercase">
           {options.length ? (
@@ -60,7 +60,7 @@ export default function AbilityScoreSelector({
               max={18}
               onBlur={(e) => {
                 const { value } = e.currentTarget;
-                const numericValue = value ? parseInt(value, 10) : undefined;
+                const numericValue = value ? Number.parseInt(value, 10) : undefined;
                 if (
                   character.abilityScores[ability].baseScore !==
                   (numericValue ?? null)

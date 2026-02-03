@@ -1,4 +1,6 @@
 import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/Equipment/BuilderEquipmentText";
+import { MoneyTypeTextShortFr } from "../../Character/MoneyTypeTextShortFr";
+import { MoneyTypeTextLongFr } from "../../Character/MoneyTypeTextLongFr";
 
 export const BuilderEquipmentTextFr: BuilderEquipmentText = {
   title: "Choisir l’équipement",
@@ -23,7 +25,9 @@ export const BuilderEquipmentTextFr: BuilderEquipmentText = {
   currency: {
     tabTitle: "Monnaie",
     totalInGPShort: "Total en PO",
-    totalInGPLong: "Total de monnaie en pièces d’or",
+    totalInGPLong: "Total de monnaie en PO",
+    currencyShort:MoneyTypeTextShortFr,
+    currencyLong:MoneyTypeTextLongFr,
   },
   explanations: [
     {

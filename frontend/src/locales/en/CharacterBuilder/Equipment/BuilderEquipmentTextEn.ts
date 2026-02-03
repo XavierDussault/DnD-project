@@ -1,4 +1,6 @@
 import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/Equipment/BuilderEquipmentText";
+import { MoneyTypeTextShortEn } from "../../Character/MoneyTypeTextShortEn";
+import { MoneyTypeTextLongEn } from "../../Character/MoneyTypeTextLongEn";
 
 export const BuilderEquipmentTextEn: BuilderEquipmentText = {
   title: "Choose Equipment",
@@ -13,7 +15,7 @@ export const BuilderEquipmentTextEn: BuilderEquipmentText = {
   otherPossessions: {
     tabTitle: "Other Possessions",
     personalPossessions: {
-      sectionTitle: "Personnal Possessions",
+      sectionTitle: "Personal Possessions",
       edit: "Edit Possessions",
     },
   },
@@ -24,6 +26,8 @@ export const BuilderEquipmentTextEn: BuilderEquipmentText = {
     tabTitle: "Currency",
     totalInGPShort: "Total in GP",
     totalInGPLong: "Total Currency in GP",
+    currencyShort: MoneyTypeTextShortEn,
+    currencyLong: MoneyTypeTextLongEn,
   },
   explanations: [
     {

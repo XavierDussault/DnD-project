@@ -29,7 +29,7 @@ export default function ScoreCalculation({ character, text }: Props) {
       <div className="my-2.5 text-center text-2xl md:text-left">
         {text.subtitle}
       </div>
-      <p className="m-0 mb-[15px]">{text.calculationParagraph}</p>
+      <p className="m-0 mb-3.75">{text.calculationParagraph}</p>
       <div className="flex flex-col gap-2 md:grid md:grid-cols-[1fr_1fr_1fr] md:gap-3">
         {Object.values(Ability).map((ability) => (
           <AbilityScoreSummary

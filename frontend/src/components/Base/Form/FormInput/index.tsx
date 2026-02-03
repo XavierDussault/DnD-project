@@ -20,7 +20,7 @@ const FormInput = forwardRef((props: FormInputProps) => {
     register,
     formState: { errors },
   } = useFormContext();
-  const { formInputSize, rounded, type, ...computedProps } = props;
+  const { formInputSize, rounded, type, className, ...computedProps } = props;
 
   return (
     <input
@@ -37,14 +37,14 @@ const FormInput = forwardRef((props: FormInputProps) => {
         "disabled:bg-slate-100 disabled:cursor-not-allowed dark:disabled:bg-darkmode-800/50 dark:disabled:border-transparent",
         "[[readonly]]:bg-slate-100 [[readonly]]:cursor-not-allowed [[readonly]]:dark:bg-darkmode-800/50 [[readonly]]:dark:border-transparent",
         "transition duration-200 ease-in-out w-full text-sm border-slate-300/60 shadow-xs rounded-md placeholder:text-slate-400/90 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:ring-offset-1 focus:ring-offset-transparent focus:z-10 focus:border-primary/40 dark:bg-darkmode-800 dark:border-transparent dark:focus:ring-slate-700/50 dark:placeholder:text-slate-500/80",
-        props.formInputSize === "sm" && "text-xs py-1.5 px-2",
-        props.type === "number" && "text-sm py-1.5 px-2.5",
-        props.formInputSize === "lg" && "text-lg py-1.5 px-4",
-        props.rounded && "rounded-full",
+        formInputSize === "sm" && "text-xs py-1.5 px-2",
+        type === "number" && "text-sm py-1.5 px-2.5",
+        formInputSize === "lg" && "text-lg py-1.5 px-4",
+        rounded && "rounded-full",
         formInline && "flex-1",
         inputGroup &&
           "rounded-none not-first:border-l-transparent first:rounded-l last:rounded-r z-10",
-        props.className,
+        className,
       ])}
       {...computedProps}
     />
