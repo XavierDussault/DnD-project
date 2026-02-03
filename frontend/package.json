@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "test": "vitest --coverage --config test/vitest.config.ts",
-    "dev": "vite",
+    "dev": "vite --port 4000",
     "build": "tsc -b && vite build",
     "lint:fix": "eslint --ext js,ts,tsx src --fix",
     "lint": "eslint . --ext js,ts,tsx --report-unused-disable-directives --max-warnings 0",
