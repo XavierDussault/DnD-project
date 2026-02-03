@@ -53,6 +53,7 @@ export class CharacterAssembler {
         'damageImmunity',
       ),
       character.diceGroups,
+      {items: [],currency:{CP:0,SP:0,EP:0,GP:0,PP:0}},
       character.abilityGenerationMethod,
       character.species,
       this.characterStatsService.calculateSpeed(character),

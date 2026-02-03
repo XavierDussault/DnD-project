@@ -16,6 +16,7 @@ import { Size } from '~dtos/enums/size';
 import { Condition } from '~dtos/enums/conditions';
 import { DamageType } from '~dtos/enums/damage-type';
 import { AbilityGenerationMethod } from '~dtos/enums/ability-generation-method';
+import { Inventory } from '~dtos/dto/inventory';
 
 export class CharacterDto implements Character {
   constructor(
@@ -42,6 +43,7 @@ export class CharacterDto implements Character {
     public damageResistance: DamageType[],
     public damageImmunity: DamageType[],
     public diceGroups: DiceGroup[],
+    public inventory: Inventory,
     public abilityGenerationMethod?: AbilityGenerationMethod,
     public species?: CharacterSpecie,
     public speed?: number,
