@@ -1,6 +1,30 @@
-import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/BuilderEquipmentText";
+import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/Equipment/BuilderEquipmentText";
 
 export const BuilderEquipmentTextFr: BuilderEquipmentText = {
+  title: "Choisir l’équipement",
+  startingEquipment: {
+    tabTitle: "Équipement de départ",
+  },
+  currentInventory: {
+    tabTitle: "Inventaire actuel",
+    totalWeight: "Poids total",
+    emptyInventory: "Inventaire vide",
+  },
+  otherPossessions: {
+    tabTitle: "Autres possessions",
+    personalPossessions: {
+      sectionTitle: "Possessions personnelles",
+      edit: "Modifier les possessions",
+    },
+  },
+  addItems: {
+    tabTitle: "Ajouter des items",
+  },
+  currency: {
+    tabTitle: "Monnaie",
+    totalInGPShort: "Total en PO",
+    totalInGPLong: "Total de monnaie en pièces d’or",
+  },
   explanations: [
     {
       title: "Choisir l’équipement",

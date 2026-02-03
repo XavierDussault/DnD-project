@@ -1,6 +1,30 @@
-import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/BuilderEquipmentText";
+import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/Equipment/BuilderEquipmentText";
 
 export const BuilderEquipmentTextEn: BuilderEquipmentText = {
+  title: "Choose Equipment",
+  startingEquipment: {
+    tabTitle: "Starting Equipment",
+  },
+  currentInventory: {
+    tabTitle: "Current Inventory",
+    totalWeight: "Total Weight",
+    emptyInventory: "Empty Inventory",
+  },
+  otherPossessions: {
+    tabTitle: "Other Possessions",
+    personalPossessions: {
+      sectionTitle: "Personnal Possessions",
+      edit: "Edit Possessions",
+    },
+  },
+  addItems: {
+    tabTitle: "Add Items",
+  },
+  currency: {
+    tabTitle: "Currency",
+    totalInGPShort: "Total in GP",
+    totalInGPLong: "Total Currency in GP",
+  },
   explanations: [
     {
       title: "Choose Equipment",

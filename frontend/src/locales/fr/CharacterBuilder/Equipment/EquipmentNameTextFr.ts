@@ -56,7 +56,7 @@ export const EquipmentNameTextFr: EquipmentNameText = {
   [EquipmentName.HOLY_WATER_FLASK]: "Eau bénite (flasque)",
   [EquipmentName.HOURGLASS]: "Sablier",
   [EquipmentName.HUNTING_TRAP]: "Piège à machoires",
-  [EquipmentName.INK]: "Encre (bouteille de 30g)",
+  [EquipmentName.INK]: "Encre (bouteille de 1 once)",
   [EquipmentName.INK_PEN]: "Porte plume",
   [EquipmentName.JUG_OR_PITCHER]: "Cruche ou pichet",
   [EquipmentName.LADDER]: "Échelle (10 pieds)",

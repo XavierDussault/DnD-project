@@ -4,7 +4,7 @@ import { BuilderMenuTextFr } from "./BuilderMenuTextFr";
 import { BuilderBackgroundTextFr } from "./Background/BuilderBackgroundTextFr";
 import { BuilderClassNameTextFr } from "./ClassName/BuilderClassNameTextFr";
 import { BuilderSpeciesTextFr } from "./Species/BuilderSpeciesTextFr";
-import { BuilderEquipmentTextFr } from "./BuilderEquipmentTextFr";
+import { BuilderEquipmentTextFr } from "./Equipment/BuilderEquipmentTextFr";
 import { BuilderAbilityScoresTextFr } from "./AbilityScores/BuilderAbilityScoresTextFr";
 
 export const BuilderTextFr: BuilderText = {
