@@ -1,11 +1,12 @@
-import { findReferenceClass } from "~dtos/utils/classNameUtils";
 import { getAbilityScoreModifier } from "~dtos/constants/utils/classes-utils";
 import { Character } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
-import { HitPointsManagement } from "~dtos/enums/hit-points-management";
-import { SpeciesName } from "~dtos/enums/species/species-name";
 import { FeatName } from "~dtos/enums/feat-name";
+import { HitPointsManagement } from "~dtos/enums/hit-points-management";
+import { MoneyType } from "~dtos/enums/money-type";
+import { SpeciesName } from "~dtos/enums/species/species-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { findReferenceClass } from "~dtos/utils/classNameUtils";
 
 export const getTextFromValue = (
   arr: {
@@ -203,8 +204,8 @@ function sumHitDice(
 ): number {
   return hitDice.reduce((total, hitDie) => {
     const [countStr, dieStr] = hitDie.split("d");
-    const count = parseInt(countStr ?? "0", 10);
-    const die = parseInt(dieStr ?? "0", 10);
+    const count = Number.parseInt(countStr ?? "0", 10);
+    const die = Number.parseInt(dieStr ?? "0", 10);
     return total + transform(count, die);
   }, 0);
 }
@@ -223,4 +224,18 @@ export function getTotalPossibleHp(character: Character) {
       (count, die) => count * (die + constitutionModifier),
     ) + optionnalModifiers
   );
+}
+
+export function getTotalInGoldPieces(currency?: Record<MoneyType, number>) {
+  if (!currency) {
+    return 0;
+  }
+
+  const cp = currency[MoneyType.COPPER] ?? 0;
+  const sp = currency[MoneyType.SILVER] ?? 0;
+  const ep = currency[MoneyType.ELECTRUM] ?? 0;
+  const gp = currency[MoneyType.GOLD] ?? 0;
+  const pp = currency[MoneyType.PLATINUM] ?? 0;
+
+  return Math.floor(gp + (cp / 100) + (sp / 10) + (ep / 2) + (pp * 10));
 }
