@@ -3,7 +3,6 @@ import { Character } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
 import { FeatName } from "~dtos/enums/feat-name";
 import { HitPointsManagement } from "~dtos/enums/hit-points-management";
-import { MoneyType } from "~dtos/enums/money-type";
 import { SpeciesName } from "~dtos/enums/species/species-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
 import { findReferenceClass } from "~dtos/utils/classNameUtils";
@@ -224,18 +223,4 @@ export function getTotalPossibleHp(character: Character) {
       (count, die) => count * (die + constitutionModifier),
     ) + optionnalModifiers
   );
-}
-
-export function getTotalInGoldPieces(currency?: Record<MoneyType, number>) {
-  if (!currency) {
-    return 0;
-  }
-
-  const cp = currency[MoneyType.COPPER] ?? 0;
-  const sp = currency[MoneyType.SILVER] ?? 0;
-  const ep = currency[MoneyType.ELECTRUM] ?? 0;
-  const gp = currency[MoneyType.GOLD] ?? 0;
-  const pp = currency[MoneyType.PLATINUM] ?? 0;
-
-  return Math.floor(gp + (cp / 100) + (sp / 10) + (ep / 2) + (pp * 10));
 }
