@@ -13,15 +13,12 @@ export enum EquipmentType {
   DRUIDIC_FOCUS = "Druidic Focus",
   POTION = "Potion",
   TOOL = "Tool",
-
   ARMOR = "Armor",
   WEAPON = "Weapon",
-
   RING = "Ring",
   ROD = "Rod",
   SCROLL = "Scroll",
   STAFF = "Staff",
   WAND = "Wand",
-
   WONDROUS_ITEM = "Wondrous Item",
 }

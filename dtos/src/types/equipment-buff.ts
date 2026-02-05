@@ -14,8 +14,8 @@ import { LimitedUse } from "./limited-use";
 export default interface EquipmentBuff {
   name: BuffName;
   rarity: Rarity | ((equipment?: Equipment) => Rarity);
-  en: string | ((equipment: string) => string);
-  fr: string | ((equipment: string) => string);
+  en: ((equipment: string) => string);
+  fr: ((equipment: string) => string);
   requireAttunement: {
     needsAttunement: boolean;
     condition?: (character: Character) => boolean;
