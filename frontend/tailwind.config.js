@@ -73,7 +73,9 @@ module.exports = {
           'url("https://www.dndbeyond.com/Content/Skins/Waterdeep/images/character-sheet/collapsible-700-highlight.png")',
         "old-paper-highlight":
           'url("https://www.dndbeyond.com/Content/Skins/Waterdeep/images/character-sheet/collapsible-700-hover-highlight.png")',
-        "charsheet-atlas":
+        "plus-minus-white":
+          "url('https://www.dndbeyond.com/Content/Skins/Waterdeep/images/sprites/plus_minus-white.svg')",
+          "charsheet-atlas":
           "url('https://www.dndbeyond.com/Content/Skins/Waterdeep/images/sprites/charsheet-atlas.svg')",
         "charsheet-atlas-red":
           "url('https://www.dndbeyond.com/Content/Skins/Waterdeep/images/sprites/charsheet-atlas-red.svg')",
