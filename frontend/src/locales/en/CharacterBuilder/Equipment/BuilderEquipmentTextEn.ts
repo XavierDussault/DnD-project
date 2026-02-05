@@ -1,6 +1,8 @@
 import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/Equipment/BuilderEquipmentText";
-import { MoneyTypeTextShortEn } from "../../Character/MoneyTypeTextShortEn";
+import { ActionTextEn } from "../../ActionTextEn";
 import { MoneyTypeTextLongEn } from "../../Character/MoneyTypeTextLongEn";
+import { MoneyTypeTextShortEn } from "../../Character/MoneyTypeTextShortEn";
+import { EquipmentCardTextEn } from "./EquipmentCardTextEn";
 
 export const BuilderEquipmentTextEn: BuilderEquipmentText = {
   title: "Choose Equipment",
@@ -10,17 +12,27 @@ export const BuilderEquipmentTextEn: BuilderEquipmentText = {
   currentInventory: {
     tabTitle: "Current Inventory",
     totalWeight: "Total Weight",
-    emptyInventory: "Empty Inventory",
+    emptyInventory: "You currently have no items in your inventory. Add Starting Equipment above or Add Items from the list of available items below.",
+    equipmentCard:EquipmentCardTextEn,
   },
   otherPossessions: {
     tabTitle: "Other Possessions",
     personalPossessions: {
       sectionTitle: "Personal Possessions",
-      edit: "Edit Possessions",
+      edit: ActionTextEn.edit,
+      add: ActionTextEn.add,
     },
+    buttons: {
+      cancelButton: ActionTextEn.cancel,
+      confirmButton: ActionTextEn.save,
+    },
+    textAreaPlaceHolder: (value: string) =>
+      `Add ${value.toLocaleLowerCase("en")} here...`,
   },
   addItems: {
     tabTitle: "Add Items",
+    equipmentCard:EquipmentCardTextEn,
+
   },
   currency: {
     tabTitle: "Currency",

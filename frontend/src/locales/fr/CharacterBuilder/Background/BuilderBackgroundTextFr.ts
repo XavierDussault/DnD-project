@@ -22,7 +22,6 @@ export const BuilderBackgroundTextFr: BuilderBackgroundText = {
   language: "Maîtrise de langue",
   feature: "Aptitude d'historique",
   suggestedCharacteristics: "Personnalités suggérées",
-
   details: "Détails du personnage",
   physical: "Caractéristiques physiques",
   personnalCharacteristics: "Caractéristiques personnelles",

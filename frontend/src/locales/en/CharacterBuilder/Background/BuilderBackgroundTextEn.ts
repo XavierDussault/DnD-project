@@ -22,7 +22,6 @@ export const BuilderBackgroundTextEn: BuilderBackgroundText = {
   language: "Language Proficiencies",
   feature: "Background Feature",
   suggestedCharacteristics: "Suggested Characteristics",
-
   details: "Character Details",
   physical: "Physical Characteristics",
   personnalCharacteristics: "Personal Characteristics",

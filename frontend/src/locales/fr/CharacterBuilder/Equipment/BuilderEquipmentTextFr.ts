@@ -1,6 +1,8 @@
 import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/Equipment/BuilderEquipmentText";
-import { MoneyTypeTextShortFr } from "../../Character/MoneyTypeTextShortFr";
+import { ActionTextFr } from "../../ActionTextFr";
 import { MoneyTypeTextLongFr } from "../../Character/MoneyTypeTextLongFr";
+import { MoneyTypeTextShortFr } from "../../Character/MoneyTypeTextShortFr";
+import { EquipmentCardTextFr } from "./EquipmentCardTextFr";
 
 export const BuilderEquipmentTextFr: BuilderEquipmentText = {
   title: "Choisir l’équipement",
@@ -10,24 +12,33 @@ export const BuilderEquipmentTextFr: BuilderEquipmentText = {
   currentInventory: {
     tabTitle: "Inventaire actuel",
     totalWeight: "Poids total",
-    emptyInventory: "Inventaire vide",
+    emptyInventory:
+      "Votre inventaire est actuellement vide. Ajoutez de l'équipement de départ ci-dessus ou des objets depuis la liste ci-dessous.",
+    equipmentCard: EquipmentCardTextFr,
   },
   otherPossessions: {
     tabTitle: "Autres possessions",
     personalPossessions: {
       sectionTitle: "Possessions personnelles",
-      edit: "Modifier les possessions",
+      edit: ActionTextFr.edit,
+      add: ActionTextFr.add,
     },
+    buttons: {
+      cancelButton: ActionTextFr.cancel,
+      confirmButton: ActionTextFr.save,
+    },
+    textAreaPlaceHolder: (value: string) => `${value} ici...`,
   },
   addItems: {
     tabTitle: "Ajouter des items",
+    equipmentCard: EquipmentCardTextFr,
   },
   currency: {
     tabTitle: "Monnaie",
     totalInGPShort: "Total en PO",
     totalInGPLong: "Total de monnaie en PO",
-    currencyShort:MoneyTypeTextShortFr,
-    currencyLong:MoneyTypeTextLongFr,
+    currencyShort: MoneyTypeTextShortFr,
+    currencyLong: MoneyTypeTextLongFr,
   },
   explanations: [
     {
