@@ -1,6 +1,6 @@
 import { SpellCardProps } from "./SpellCard";
 import SpellCardText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellCardText";
-import { SectionIds } from "../SpellManagementTabBody";
+import { SpellSectionIds } from "../SpellManagementTabBody";
 import TogglableLayout, {
   TogglableLayoutProps,
 } from "../../../../TogglableLayout";
@@ -38,12 +38,12 @@ export default function SpellHeader({
       return spell.level === 0 ? HEADER_TEXT.learn : HEADER_TEXT.prepare;
     }
     if (spellcastingMethod === "spellbook") {
-      if (sectionId === SectionIds.ADD_SPELL) {
+      if (sectionId === SpellSectionIds.ADD_SPELL) {
         return HEADER_TEXT.learn;
       }
       if (
-        sectionId === SectionIds.SPELLBOOK ||
-        sectionId === SectionIds.KNOWN_SPELLS
+        sectionId === SpellSectionIds.SPELLBOOK ||
+        sectionId === SpellSectionIds.KNOWN_SPELLS
       ) {
         return spell.level === 0 ? null : HEADER_TEXT.prepare;
       }
@@ -105,13 +105,13 @@ export default function SpellHeader({
   const renderSpellActionButton = () => {
     const buttonText = getButtonText();
 
-    if ((!buttonText && sectionId !== SectionIds.ADD_SPELL) || alwaysReady) {
+    if ((!buttonText && sectionId !== SpellSectionIds.ADD_SPELL) || alwaysReady) {
       return null;
     }
 
     if (
       spellcastingMethod === "spellbook" &&
-      sectionId !== SectionIds.ADD_SPELL
+      sectionId !== SpellSectionIds.ADD_SPELL
     ) {
       return renderTogglePrepareButton(buttonText);
     }

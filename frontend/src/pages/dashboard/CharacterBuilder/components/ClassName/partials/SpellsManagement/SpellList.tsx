@@ -6,7 +6,7 @@ import { Character } from "~dtos/dto/character-dto";
 import useCharacterClass from "@/pages/dashboard/Characters/hooks/useCharacterClass";
 import { filterPreciseLevelsSpells } from "~dtos/utils/spellsUtils";
 import { SpellCastingMethod } from "~dtos/constants/classes/character-class";
-import { SectionIds } from "./SpellManagementTabBody";
+import { SpellSectionIds } from "./SpellManagementTabBody";
 import { useSubClassSpells } from "../hooks/useSubClassSpells";
 import { useCharacterClassContext } from "../hooks/useCharacterClassContext";
 
@@ -20,7 +20,7 @@ interface Props {
   readonly maxSpells: number;
   readonly maxSpellLevel: number;
   readonly spellcastingMethod: SpellCastingMethod;
-  readonly sectionId: SectionIds;
+  readonly sectionId: SpellSectionIds;
 }
 
 export default function SpellList({
@@ -41,7 +41,7 @@ export default function SpellList({
     useSubClassSpells(classLevel, subClass, character);
 
   const isSpellbookList =
-    sectionId === SectionIds.ADD_SPELL && spellcastingMethod === "spellbook";
+    sectionId === SpellSectionIds.ADD_SPELL && spellcastingMethod === "spellbook";
   const addSpell = (spell: Spell) => {
     learnSpell({
       name: spell.name,

@@ -4,7 +4,7 @@ import { useState } from "react";
 import SpellCardText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellCardText";
 import SpellDescription from "./SpellDescription";
 import { SpellCastingMethod } from "~dtos/constants/classes/character-class";
-import { SectionIds } from "../SpellManagementTabBody";
+import { SpellSectionIds } from "../SpellManagementTabBody";
 import ToggableBody from "../../../../ToggableBody";
 
 export interface SpellCardProps {
@@ -16,7 +16,7 @@ export interface SpellCardProps {
   readonly spellcastingMethod: SpellCastingMethod;
   readonly onLearnClicked: (spell: Spell) => void;
   readonly onDeleteClicked: (spell: Spell) => void;
-  readonly sectionId: SectionIds;
+  readonly sectionId: SpellSectionIds;
   readonly alwaysReady: boolean;
 }
 export default function SpellCard({

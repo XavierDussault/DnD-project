@@ -18,7 +18,7 @@ function XpModalProgression({ currentXp }: Props) {
       <div className="mb-5 text-center font-roboto-condensed text-[15px] font-bold">
         {t("xpTotal", { xp: currentXp, level: currentLevel })}
       </div>
-      <div className="mx-auto my-0 max-w-[350px]">
+      <div className="mx-auto my-0 max-w-87.5">
         <div className="flex items-center">
           <span className="font-roboto-condensed text-sm font-bold">
             <span>
@@ -28,11 +28,11 @@ function XpModalProgression({ currentXp }: Props) {
           <span className="grow px-2.5 py-0 text-[7px]">
             <span className="block bg-[#5f6473]">
               <span
-                className="relative block h-[3px] bg-[#c53131]"
+                className="relative block h-0.75 bg-[#c53131]"
                 style={{ width: `${progression}%` }}
               >
-                <span className="absolute right-0 top-0 before:absolute before:left-[-3px] before:top-[-3px] before:block before:size-[9px] before:rounded-full before:bg-[#c53131] before:content-['']">
-                  <span className="absolute bottom-full left-[-8px] mb-1 text-xs">
+                <span className="absolute right-0 top-0 before:absolute before:-left-0.75 before:-top-0.75 before:block before:size-2.25 before:rounded-full before:bg-[#c53131] before:content-['']">
+                  <span className="absolute bottom-full -left-2 mb-1 text-xs">
                     {currentXp}
                   </span>
                 </span>
@@ -46,7 +46,7 @@ function XpModalProgression({ currentXp }: Props) {
           </span>
         </div>
       </div>
-      <div className="mx-auto my-0 flex max-w-[350px] justify-between text-xs uppercase">
+      <div className="mx-auto my-0 flex max-w-87.5 justify-between text-xs uppercase">
         <div>{previousLevelXp}</div>
         <div>{nextLevelXp}</div>
       </div>

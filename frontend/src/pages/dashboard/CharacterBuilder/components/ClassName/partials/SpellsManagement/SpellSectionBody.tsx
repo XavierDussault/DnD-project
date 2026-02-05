@@ -1,5 +1,5 @@
 import SpellManagementText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellManagementText";
-import { SectionIds } from "./SpellManagementTabBody";
+import { SpellSectionIds } from "./SpellManagementTabBody";
 import { useEffect, useState } from "react";
 import {
   equalsSpell,
@@ -18,7 +18,7 @@ import { getMaxSpellsToLearn } from "../../utils/spellUtils";
 
 interface Props {
   readonly hasFilters: boolean;
-  readonly sectionId: SectionIds;
+  readonly sectionId: SpellSectionIds;
 }
 
 export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
@@ -71,7 +71,7 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
 
   function getSpellList() {
     switch (sectionId) {
-      case SectionIds.ADD_SPELL:
+      case SpellSectionIds.ADD_SPELL:
         return [
           learnableSpells,
           expendableSpells,
@@ -85,7 +85,7 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
                 .concat(additionalCantrips)
                 .some((leanedSpell) => equalsSpell(spell, leanedSpell)),
           );
-      case SectionIds.SPELLBOOK:
+      case SpellSectionIds.SPELLBOOK:
         return character?.spellbook;
       default:
         return [
@@ -110,10 +110,10 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
     ? getMaxSpellsToLearn(classLevel, character.abilityScores, subClass)
     : { maxCantrips: 0, maxSpells: 0 };
   function getEmptyDataText() {
-    if (sectionId === SectionIds.SPELLBOOK) {
+    if (sectionId === SpellSectionIds.SPELLBOOK) {
       return TEXT.emptyList.spellbook;
     }
-    if (sectionId === SectionIds.KNOWN_SPELLS) {
+    if (sectionId === SpellSectionIds.KNOWN_SPELLS) {
       return isPreparedCaster || isSpellbookUser
         ? TEXT.emptyList.preparedSpells
         : TEXT.emptyList.knownSpells;
@@ -124,7 +124,7 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
   }
 
   const sortingReference =
-    spellCastingMethod === "spellbook" && sectionId === SectionIds.ADD_SPELL
+    spellCastingMethod === "spellbook" && sectionId === SpellSectionIds.ADD_SPELL
       ? [
           character?.spellbook ?? [],
           additionalCantrips,
@@ -160,7 +160,7 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
         character={character}
         maxCantrips={maxCantrips}
         maxSpells={
-          sectionId === SectionIds.ADD_SPELL && isSpellbookUser
+          sectionId === SpellSectionIds.ADD_SPELL && isSpellbookUser
             ? 1000
             : maxSpells
         }

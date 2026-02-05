@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useCharacterSpellContext } from "../hooks/useCharacterSpellContext";
 import { useSubClassSpells } from "../hooks/useSubClassSpells";
 
-export enum SectionIds {
+export enum SpellSectionIds {
   KNOWN_SPELLS = "knownSpells",
   SPELLBOOK = "spellbook",
   ADD_SPELL = "addSpell",
@@ -41,7 +41,7 @@ export default function SpellManagementTabBody() {
     character && (
       <div>
         <SpellSection
-          sectionId={SectionIds.KNOWN_SPELLS}
+          sectionId={SpellSectionIds.KNOWN_SPELLS}
           headerText={
             isPreparedCaster || isSpellbookUser
               ? TEXT.sections.preparedSpells
@@ -53,13 +53,13 @@ export default function SpellManagementTabBody() {
             additionalSpells.length
           })`}
           handleEvent={handleEvent}
-          isOpen={isOpenedSection(SectionIds.KNOWN_SPELLS)}
+          isOpen={isOpenedSection(SpellSectionIds.KNOWN_SPELLS)}
           hasFilters={false}
         />
 
         {isSpellbookUser && (
           <SpellSection
-            sectionId={SectionIds.SPELLBOOK}
+            sectionId={SpellSectionIds.SPELLBOOK}
             headerText={TEXT.sections.spellbook}
             headerExtra={`(${
               character.spellbook.length +
@@ -67,19 +67,19 @@ export default function SpellManagementTabBody() {
               additionalCantrips.length
             })`}
             handleEvent={handleEvent}
-            isOpen={isOpenedSection(SectionIds.SPELLBOOK)}
+            isOpen={isOpenedSection(SpellSectionIds.SPELLBOOK)}
           />
         )}
 
         <SpellSection
-          sectionId={SectionIds.ADD_SPELL}
+          sectionId={SpellSectionIds.ADD_SPELL}
           headerText={
             isPreparedCaster
               ? TEXT.sections.knownSpells
               : TEXT.sections.addSpells
           }
           handleEvent={handleEvent}
-          isOpen={isOpenedSection(SectionIds.ADD_SPELL)}
+          isOpen={isOpenedSection(SpellSectionIds.ADD_SPELL)}
         />
       </div>
     )

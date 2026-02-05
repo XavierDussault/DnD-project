@@ -1,12 +1,12 @@
+import useCharacterAbility from "@/pages/dashboard/Characters/hooks/useCharacterAbility";
 import { DiceGroup as Group } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
-import DiceRoll from "./DiceRoll";
-import { DiceRollSectionBodyProps } from "./DiceRollSection";
-import DelayedActionButton from "../../DelayedActionButton";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
-import useCharacterAbility from "@/pages/dashboard/Characters/hooks/useCharacterAbility";
 import { UpdateDiceGroupRequest } from "~dtos/requests/character/update-dice-group-request";
 import { calculateTopThreeSum } from "~dtos/utils/abilityUtils";
+import DelayedActionButton from "../../DelayedActionButton";
+import DiceRoll from "./DiceRoll";
+import { DiceRollSectionBodyProps } from "./DiceRollSection";
 
 interface Props extends DiceRollSectionBodyProps {
   readonly isLast: boolean;
@@ -33,14 +33,16 @@ export default function DiceGroup({
 
   const handleApplyRolls = (value: UpdateDiceGroupRequest) => {
     const group = character.diceGroups.find((g) => g.id === value.diceGroupId);
-    if (!group) return;
+    if (!group) {
+      return;
+    }
 
     const groupChoices = character.choices.abilityScores.filter((choice) =>
       choice.id.endsWith(value.diceGroupId),
     );
     const needsUpdate = groupChoices.some((choice) => {
       const [_, rollIndexStr] = choice.id.split(".");
-      const rollIndex = parseInt(rollIndexStr ?? "0", 10);
+      const rollIndex = Number.parseInt(rollIndexStr ?? "0", 10);
       const ability = choice.value;
 
       const roll = group.rolls[rollIndex];
@@ -56,7 +58,7 @@ export default function DiceGroup({
   };
 
   return (
-    <div className={`mb-4 ${!isLast ? " border-b border-[#edeae8] pb-5" : ""}`}>
+    <div className={`mb-4 ${!isLast && " border-b border-[#edeae8] pb-5"}`}>
       <div>
         {canRemove && (
           <DelayedActionButton
@@ -101,7 +103,7 @@ export default function DiceGroup({
             disabled={character.choices.abilityScores.every(
               (choice) => !choice.id.includes(diceGroup.id),
             )}
-            className="relative ml-2 mt-5 inline-block min-h-[22px] rounded-[3px] border-2 border-transparent bg-[#96bf6b] px-2.5 py-1.5 font-roboto-condensed text-[10px] uppercase leading-none text-white transition-all duration-[50ms] hover:bg-[#7dac4b] focus:bg-[#7dac4b] active:bg-[#7dac4b] active:shadow-[inset_0_0_10px_2px_#7dac4b] disabled:border-transparent disabled:bg-[#eaeaea] disabled:text-[#777777] disabled:shadow-none "
+            className="relative ml-2 mt-5 inline-block min-h-5.5 rounded-[3px] border-2 border-transparent bg-[#96bf6b] px-2.5 py-1.5 font-roboto-condensed text-[10px] uppercase leading-none text-white transition-all duration-50 hover:bg-[#7dac4b] focus:bg-[#7dac4b] active:bg-[#7dac4b] active:shadow-[inset_0_0_10px_2px_#7dac4b] disabled:border-transparent disabled:bg-[#eaeaea] disabled:text-[#777777] disabled:shadow-none "
             type="button"
             onClick={() => handleApplyRolls({ diceGroupId: diceGroup.id })}
           >

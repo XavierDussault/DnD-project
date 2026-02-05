@@ -1,4 +1,4 @@
-import { forwardRef, useState, ReactNode, ElementType } from "react";
+import { forwardRef, useState, ReactNode, ElementType, Fragment } from "react";
 import { twMerge } from "tailwind-merge";
 import { Transition } from "@headlessui/react";
 
@@ -149,7 +149,7 @@ function AlertImpl<C extends ElementType = "div">({ as, dismissible, variant, cl
 
     return (
       <Transition
-        as="div"
+        as={Fragment}
         show={show}
         enter="transition-all ease-linear duration-150"
         enterFrom="invisible opacity-0 translate-y-1"

@@ -39,7 +39,7 @@ function OptionDescription({
             </div>
           </div>
         </div>
-        <div className="mx-2 flex size-[18px] min-w-[18px] cursor-pointer items-center">
+        <div className="mx-2 flex size-4.5 min-w-4.5 cursor-pointer items-center">
           <span
             className={`transition-transform duration-200 ${
               isDescriptionOpen ? "rotate-180" : "rotate-0"

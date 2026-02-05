@@ -22,7 +22,7 @@ function HpModalDescription({
     character && (
       <div className="my-5 flex border-y border-y-[#f1f1f1] py-5">
         <div className="w-1/2">
-          <div className="mb-[5px] mt-0 text-left font-roboto-condensed text-lg leading-[1.2]">
+          <div className="mb-1.25 mt-0 text-left font-roboto-condensed text-lg leading-[1.2]">
             {text.hitDice}
           </div>
           {character?.classes.map((classLevel, index) => (
@@ -35,7 +35,7 @@ function HpModalDescription({
           ))}
         </div>
         <div className="w-1/2">
-          <div className="mb-[5px] mt-0 text-left font-roboto-condensed text-lg leading-[1.2]">
+          <div className="mb-1.25 mt-0 text-left font-roboto-condensed text-lg leading-[1.2]">
             {text.potentialValues.header}
           </div>
           <div>

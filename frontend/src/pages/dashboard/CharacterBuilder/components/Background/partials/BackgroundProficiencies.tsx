@@ -54,7 +54,7 @@ function BackgroundProficiencies({
       {referenceBackground?.skills && (
         <div>
           <div>
-            <span className="font-bold mr-[5px]">
+            <span className="font-bold mr-1.25">
               {`${text.skillSection.header}:`}
             </span>
             <div className="inline">
@@ -68,7 +68,7 @@ function BackgroundProficiencies({
       {referenceBackground?.tools && (
         <div>
           <div>
-            <span className="font-bold mr-[5px]">
+            <span className="font-bold mr-1.25">
               {`${text.toolSection.header}:`}
             </span>
             <div className="inline">
@@ -77,7 +77,7 @@ function BackgroundProficiencies({
                 .join(", ")}
             </div>
             {toolsOption &&
-              Array(toolsOption.upgrades.times)
+              Array.from({length: toolsOption.upgrades.times})
                 .fill(null)
                 .map((_, i) => (
                   <OptionSelect
@@ -96,10 +96,10 @@ function BackgroundProficiencies({
       {referenceBackground?.languages && (
         <div>
           <div>
-            <span className="font-bold mr-[5px]">{`${text.language}:`}</span>
+            <span className="font-bold mr-1.25">{`${text.language}:`}</span>
           </div>
           {languageOption &&
-            Array(languageOption.upgrades.times)
+            Array.from({length: languageOption.upgrades.times})
               .fill(null)
               .map((_, i) => (
                 <OptionSelect

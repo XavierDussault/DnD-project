@@ -8,6 +8,7 @@ import {
   useContext,
   useState,
   useEffect,
+  Fragment,
 } from "react";
 
 type Variant = "default" | "boxed";
@@ -153,7 +154,7 @@ Disclosure.Panel = function ({
 }: ExtractProps<typeof HeadlessDisclosure.Panel>) {
   return (
     <Transition
-      as="div"
+      as={Fragment}
       enter="overflow-hidden transition-all linear duration-[400ms]"
       enterFrom="mt-0 max-h-0 invisible opacity-0"
       enterTo="mt-3 max-h-[2000px] visible opacity-100"

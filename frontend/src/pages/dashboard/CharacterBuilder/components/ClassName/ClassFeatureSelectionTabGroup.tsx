@@ -21,7 +21,7 @@ export default function ClassFeatureSelectionTabGroup({
   const { learnedSpells } = useSubClassSpells(classLevel, subClass);
 
   return (
-    <div className=" mb-[15px]">
+    <div className=" mb-3.75">
       <Tab.Group selectedIndex={selectedIndex}>
         <div className="flex flex-col px-4">
           <div className="mb-4 items-center gap-3.5 px-3 py-2">
@@ -30,7 +30,7 @@ export default function ClassFeatureSelectionTabGroup({
                 <Tab className="flex-none">
                   <Tab.Button
                     className={`py-2 ${
-                      selectedIndex !== 0 ? "border-none" : ""
+                      selectedIndex === 0 ? "" : "border-none"
                     }`}
                     as="button"
                     onClick={() =>
@@ -46,7 +46,7 @@ export default function ClassFeatureSelectionTabGroup({
                   <Tab className="flex-none">
                     <Tab.Button
                       className={`py-2 ${
-                        selectedIndex !== 1 ? "border-none" : ""
+                        selectedIndex === 1 ? "" : "border-none"
                       }`}
                       as="button"
                       onClick={() =>

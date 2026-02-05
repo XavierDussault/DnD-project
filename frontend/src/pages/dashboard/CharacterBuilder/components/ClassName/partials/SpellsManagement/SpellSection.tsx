@@ -1,9 +1,9 @@
 import SpellSectionHeader from "./SpellSectionHeader";
 import SpellSectionBody from "./SpellSectionBody";
-import { SectionIds } from "./SpellManagementTabBody";
+import { SpellSectionIds } from "./SpellManagementTabBody";
 
 interface Props {
-  readonly sectionId: SectionIds;
+  readonly sectionId: SpellSectionIds;
   readonly headerText: string;
   readonly headerExtra?: string;
   readonly handleEvent: (sectionId: string) => void;

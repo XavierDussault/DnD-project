@@ -98,8 +98,8 @@ function ClassFeatureTabBody() {
           );
         })}
 
-        <div className="mt-[15px] ">
-          <div className="mx-0 my-[5px] flex items-center font-bold">
+        <div className="mt-3.75 ">
+          <div className="mx-0 my-1.25 flex items-center font-bold">
             <div className="font-roboto-condensed text-base">
               {t("availableLater")} ({lockedFeatures.length})
             </div>

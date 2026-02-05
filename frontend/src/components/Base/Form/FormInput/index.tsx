@@ -1,9 +1,9 @@
 import { forwardRef, useContext } from "react";
-import { twMerge } from "tailwind-merge";
 import type { RegisterOptions } from "react-hook-form";
+import { twMerge } from "tailwind-merge";
+import { useFormContext } from "../../../../hooks/useFormContext";
 import { formInlineContext } from "../FormInline";
 import { inputGroupContext } from "../InputGroup";
-import { useFormContext } from "../../../../hooks/useFormContext";
 
 interface FormInputProps extends React.ComponentPropsWithoutRef<"input"> {
   formInputSize?: "sm" | "lg";
@@ -13,26 +13,83 @@ interface FormInputProps extends React.ComponentPropsWithoutRef<"input"> {
   type?: string;
 }
 
-const FormInput = forwardRef((props: FormInputProps) => {
+const FormInput = forwardRef((props: FormInputProps, _ref) => {
   const formInline = useContext(formInlineContext);
   const inputGroup = useContext(inputGroupContext);
   const {
     register,
     formState: { errors },
+    setValue,
   } = useFormContext();
-  const { formInputSize, rounded, type, className, ...computedProps } = props;
+  const { formInputSize, rounded, type, className, onBlur, ...computedProps } =
+    props;
+
+  const registration = register(props.name, {
+    ...props.rules,
+    setValueAs:
+      type === "number"
+        ? (v) => (v === "" ? undefined : Number.parseInt(v, 10))
+        : undefined,
+  });
+
+  const getMinMaxValues = () => {
+    const min =
+      computedProps.min === undefined ? undefined : Number(computedProps.min);
+    const max =
+      computedProps.max === undefined ? undefined : Number(computedProps.max);
+
+    return { min, max };
+  };
+
+  const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+    const callFinal = (ev: React.FocusEvent<HTMLInputElement>) => {
+      if (registration && typeof (registration as any).onBlur === "function") {
+        (registration as any).onBlur(ev as any);
+      }
+      if (onBlur) {
+        onBlur(ev as any);
+      }
+    };
+    try {
+      if (type !== "number") {
+        return;
+      }
+
+      const raw = e.currentTarget.value;
+      const parsed = raw === "" ? undefined : Number.parseInt(raw, 10);
+      if (parsed === undefined || Number.isNaN(parsed)) {
+        return;
+      }
+
+      const { min, max } = getMinMaxValues();
+
+      let clamped = parsed;
+      if (min !== undefined && clamped < min) {
+        clamped = min;
+      }
+      if (max !== undefined && clamped > max) {
+        clamped = max;
+      }
+
+      if (clamped === parsed) {
+        return;
+      }
+
+      e.currentTarget.value = String(clamped);
+      setValue(props.name, clamped, {
+        shouldValidate: true,
+        shouldDirty: true,
+      });
+    } finally {
+      callFinal(e);
+    }
+  };
 
   return (
     <input
-      {...register(props.name, {
-        ...props.rules,
-        setValueAs:
-          type === "number"
-            ? (v) => (v === "" ? undefined : Number.parseInt(v, 10))
-            : undefined,
-      })}
+      {...registration}
       id={props.name}
-      aria-invalid={errors[props.name] ? "true" : "false"}
+      aria-invalid={(errors as any)[props.name] ? "true" : "false"}
       className={twMerge([
         "disabled:bg-slate-100 disabled:cursor-not-allowed dark:disabled:bg-darkmode-800/50 dark:disabled:border-transparent",
         "[[readonly]]:bg-slate-100 [[readonly]]:cursor-not-allowed [[readonly]]:dark:bg-darkmode-800/50 [[readonly]]:dark:border-transparent",
@@ -46,6 +103,7 @@ const FormInput = forwardRef((props: FormInputProps) => {
           "rounded-none not-first:border-l-transparent first:rounded-l last:rounded-r z-10",
         className,
       ])}
+      onBlur={handleBlur}
       {...computedProps}
     />
   );

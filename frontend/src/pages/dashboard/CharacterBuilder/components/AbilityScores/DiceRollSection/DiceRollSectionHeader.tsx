@@ -32,13 +32,13 @@ export default function DiceRollSectionHeader({
           </div>
         </div>
       </div>
-      <div className="ml-2.5 flex size-[18px] cursor-pointer items-center justify-center">
+      <div className="ml-2.5 flex size-4.5 cursor-pointer items-center justify-center">
         <Lucide
           icon="ChevronUp"
           strokeWidth={2}
           size={18}
-          className={`ml-[5px] cursor-pointer transition-all duration-200 ${
-            !isOpen ? "rotate-180" : ""
+          className={`ml-1.25 cursor-pointer transition-all duration-200 ${
+            !isOpen && "rotate-180"
           }`}
         />
       </div>
