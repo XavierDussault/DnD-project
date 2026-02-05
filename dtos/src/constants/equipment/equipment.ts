@@ -17,9 +17,10 @@ import DescriptionText from "~dtos/utils/DescriptionText";
 import { Skill } from "../skills";
 import { SpellName } from "../spells/basic-rules-2014/spell-name";
 import { WeaponGroup } from "./weapon-group";
+import { ArmorCategoryName } from "~dtos/enums/equipment/armor-category-name";
 
 export default interface Equipment extends DescriptionText, RuleReference {
-  name: string;
+  name: EquipmentName | ArmorCategoryName | WeaponGroupName | ToolName;
   equipmentType: EquipmentType;
   image:string;
   weight: number;
@@ -27,6 +28,7 @@ export default interface Equipment extends DescriptionText, RuleReference {
   rarity: Rarity;
   isContainer: boolean;
   isMagical: boolean;
+  canStack: boolean;
   buff?: BuffName;
   uses?: LimitedUse;
   stackingBonus?: { ability: Ability; score: number };

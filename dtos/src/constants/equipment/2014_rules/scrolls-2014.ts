@@ -52,6 +52,7 @@ function base(
   return {
     level: spellScroll?.level,
     image:"https://www.dndbeyond.com/attachments/2/661/scroll.jpg",
+    canStack: true,
     requireAttunement: { needsAttunement: false },
     equipmentType: EquipmentType.SCROLL,
     isContainer: false,

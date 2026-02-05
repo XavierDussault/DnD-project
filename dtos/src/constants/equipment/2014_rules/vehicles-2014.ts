@@ -15,6 +15,7 @@ const base = (
   speed,
   image:
     "https://www.dndbeyond.com/content/1-1-108-0/skins/waterdeep/images/icons/equipment/vehicle.jpg",
+  canStack: false,
   weight: weight ?? 0,
   cost: { value, currency: MoneyType.GOLD },
   rarity: Rarity.COMMON,

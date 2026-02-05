@@ -5,7 +5,7 @@ import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
 import { Rarity } from '~dtos/enums/equipment/rarity';
 import { SlotRecharge } from '~dtos/enums/slot-recharge';
 import { Source } from '~dtos/enums/source';
-import { rechargeChargesBasedOnDiceRoll } from '~dtos/utils/equipmentUtils';
+import { rechargeChargesBasedOnDiceRoll } from '~dtos/utils/equipmentBuilderUtils';
 
 import { DamageType } from '~dtos/enums/damage-type';
 import { AQUAN, AURAN, IGNAN, TERRAN } from '~dtos/enums/languages/languages';
@@ -22,6 +22,7 @@ const base = (
 ) => ({
   rarity,
   image:"https://www.dndbeyond.com/attachments/2/668/ring.jpg",
+  canStack: false,
   weight: 0,
   equipmentType: EquipmentType.RING,
   isContainer: false,

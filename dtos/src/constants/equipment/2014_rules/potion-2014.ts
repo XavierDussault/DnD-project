@@ -12,6 +12,7 @@ const base = (
 ) => ({
   rarity,
   image:"https://www.dndbeyond.com/attachments/2/667/potion.jpg",
+  canStack: true,
   weight: 0,
   equipmentType: EquipmentType.POTION,
   isContainer: false,

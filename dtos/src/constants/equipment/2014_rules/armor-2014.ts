@@ -18,7 +18,7 @@ import { Rarity } from "~dtos/enums/equipment/rarity";
 import { ABYSSAL, PRIMORDIAL } from "~dtos/enums/languages/languages";
 import { Source } from "~dtos/enums/source";
 import EquipmentBuff from "~dtos/types/equipment-buff";
-import { resolveBuffValue } from "~dtos/utils/equipmentUtils";
+import { resolveBuffValue } from "~dtos/utils/equipmentBuilderUtils";
 import {
   ADAMANTINE_BUFF,
   BONUS_BUFFS,
@@ -43,6 +43,7 @@ const base = (
 ) => ({
   rarity,
   image:"https://www.dndbeyond.com/attachments/2/666/armor.jpg",
+  canStack: false,
   equipmentType: EquipmentType.ARMOR,
   requireAttunement: {
     needsAttunement,
@@ -92,6 +93,7 @@ const mapArmorsWithBuffs = (baseArmor: Armor, buff: EquipmentBuff) => ({
 const BASE_ARMORS_2014: Armor[] = ARMOR_CATEGORIES.map((armorCategory) => ({
   ...armorCategory,
   image:"https://www.dndbeyond.com/attachments/2/666/armor.jpg",
+  canStack: false,
   name: armorCategory.name,
   armorCategory,
   weight: armorCategory.weight,

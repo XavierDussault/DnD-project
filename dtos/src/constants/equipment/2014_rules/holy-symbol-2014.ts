@@ -26,6 +26,7 @@ const descriptionFr = {
 
 const base = {
   image:"https://www.dndbeyond.com/content/1-1-108-0/skins/waterdeep/images/icons/equipment/holy-symbol.jpg",
+  canStack: true,
   equipmentType: EquipmentType.HOLY_SYMBOL,
   rarity: Rarity.COMMON,
   isContainer: false,

@@ -11,7 +11,7 @@ import EquipmentBuff from "~dtos/types/equipment-buff";
 import {
   meetsClassAtunementCondition,
   rechargeChargesBasedOnDiceRoll,
-} from "~dtos/utils/equipmentUtils";
+} from "~dtos/utils/equipmentBuilderUtils";
 import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
 
 const damageTypes: {
@@ -97,8 +97,7 @@ export const BONUS_BUFFS: EquipmentBuff[] = [
 ].map((bonus): EquipmentBuff => {
   const rarityFn = (equipment?: Equipment): Rarity => {
     if (
-      equipment &&
-      equipment.equipmentType === EquipmentType.ARMOR &&
+      equipment?.equipmentType === EquipmentType.ARMOR &&
       (equipment as Armor).armorCategory.name === ArmorCategoryName.SHIELD
     ) {
       const rarities = Object.values(Rarity) as Rarity[];
@@ -298,8 +297,8 @@ export const DRAGON_BUFFS: EquipmentBuff[] = [
   name: BuffName.DRAGON_SCALE_MAIL,
   rarity: Rarity.UNCOMMON,
   requireAttunement: { needsAttunement: false },
-  en: `Dragon Scale Mail (${dragonType.colorEn})`,
-  fr: `Armure d'écailles de dragon (${dragonType.colorFr})`,
+  en: () => `Dragon Scale Mail (${dragonType.colorEn})`,
+  fr: () => `Armure d'écailles de dragon (${dragonType.colorFr})`,
   buff: {
     armorClassBonus: 1,
     damageTypeResistance: [dragonType.damageType],
@@ -1007,7 +1006,7 @@ export const WEAPON_OF_WARNING_BUFF: EquipmentBuff = {
   requireAttunement: {
     needsAttunement: true,
   },
-  en: (equipment: string) => `Weapon of Warning ${equipment}`,
+  en: (equipment: string) => `Weapon of Warning, ${equipment}`,
   fr: (equipment: string) => `Arme vigilante, ${equipment}`,
   buff: {
     initiativeAdvantage: true,

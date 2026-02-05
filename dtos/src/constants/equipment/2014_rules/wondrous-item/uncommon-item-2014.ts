@@ -19,7 +19,7 @@ import {
   meetsClassAtunementCondition,
   meetsSpellCastingAtunementCondition,
   rechargeChargesBasedOnDiceRoll,
-} from "~dtos/utils/equipmentUtils";
+} from "~dtos/utils/equipmentBuilderUtils";
 
 const base = (
   descriptionEn: string[],
@@ -33,6 +33,7 @@ const base = (
 ) => ({
   rarity: Rarity.UNCOMMON,
   image: "https://www.dndbeyond.com/attachments/2/665/wondrousitem.jpg",
+  canStack: false,
   weight: 0,
   equipmentType: EquipmentType.WONDROUS_ITEM,
   isContainer: false,

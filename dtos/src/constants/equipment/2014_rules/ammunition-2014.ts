@@ -4,7 +4,7 @@ import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
 import { Rarity } from '~dtos/enums/equipment/rarity';
 import { MoneyType } from '~dtos/enums/money-type';
 import { Source } from '~dtos/enums/source';
-import { resolveBuffValue } from "~dtos/utils/equipmentUtils";
+import { resolveBuffValue } from "~dtos/utils/equipmentBuilderUtils";
 import { BONUS_BUFFS } from './buffs-2014';
 
 const descriptionEn = (itemName: string, isFireArm: boolean) => ({
@@ -37,6 +37,7 @@ const base = (
 ) => ({
   equipmentType: EquipmentType.AMMUNITION,
   image:"https://www.dndbeyond.com/content/1-1-108-0/skins/waterdeep/images/icons/equipment/ammunition.jpg",
+  canStack: true,
   rarity: Rarity.COMMON,
   isContainer: false,
   isMagical: false,
