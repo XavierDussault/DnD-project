@@ -4,10 +4,18 @@ import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
 import useRouteData from "@/pages/dashboard/Characters/hooks/useRouteData";
 import { useTranslation } from "react-i18next";
 import CurrencySection from "./CurrencySection";
+import OtherPossessionsSection from "./OtherPossessionsSection";
+import CurrentInventorySection from "./CurrentInventorySection";
+import AddInventoryItemsSection from "./AddInventoryItemsSection";
+
+export enum EquipmentSectionIds {
+  CURRENT_INVENTORY = "currentInventory",
+  ADD_ITEMS = "addItems",
+}
 
 function Main() {
   const { characterId } = useRouteData();
-  const { t } = useTranslation("characterBuilder");
+  const { t,i18n } = useTranslation("characterBuilder");
 
   const { character, isPending, error } = useCharacter(characterId);
 
@@ -30,12 +38,12 @@ function Main() {
           <div className="mb-2.5 text-center text-2xl md:text-left">
             {EQUIPMENT_PAGE_TEXT.title}
           </div>
-          <div className="flex flex-col">
-          {/* <StartingEquipmentSection />
-          <CurrentInventorySection />
-          <OtherPossessionsSection />
-          <AddInventoryItemsSection /> */}
-          <CurrencySection character={character} sectiontext={EQUIPMENT_PAGE_TEXT.currency} />
+          <div className="flex flex-col gap-2">
+          {/* <StartingEquipmentSection /> */}
+          <CurrentInventorySection character={character} sectionText={EQUIPMENT_PAGE_TEXT.currentInventory} lang={i18n.language} />
+          <OtherPossessionsSection character={character} sectionText={EQUIPMENT_PAGE_TEXT.otherPossessions} />
+          <AddInventoryItemsSection character={character} sectionText={EQUIPMENT_PAGE_TEXT.addItems} lang={i18n.language} />
+          <CurrencySection character={character} sectionText={EQUIPMENT_PAGE_TEXT.currency} />
           </div>
         </div>
       )}
