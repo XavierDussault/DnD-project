@@ -1,8 +1,8 @@
 import { FormInput } from "@/components/Base/Form";
+import { useFormContext } from "@/hooks/useFormContext";
 import EquipmentCardText from "@/locales/interfaces/CharacterBuilder/Equipment/EquipmentCardText";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
 import clsx from "clsx";
-import { useState } from "react";
 import { CharacterEquipmentItem } from "../../CurrentInventorySection";
 
 interface Props {
@@ -26,8 +26,14 @@ export default function EquipmentActionsSection({
   onEquipClicked,
   onUnequipClicked,
 }: Props) {
-  const [amountToAdd, setAmountToAdd] = useState(1);
+  const { setValue, getValues, watch } = useFormContext();
 
+  const getCurrentFieldValue = () => {
+    const fieldName = `add-${item.equipment.name}`;
+    const watched = watch(fieldName);
+    const current = watched ?? getValues(fieldName) ?? 1;
+    return Number(current);
+  };
   const renderToggleEquipButton = () => (
     <button
       className={`min-w-10.75  border-[#96bf6b] text-[8px] min-h-5.5 p-1.25 border rounded-[3px] inline-block uppercase transition-all duration-50 hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]
@@ -60,6 +66,11 @@ export default function EquipmentActionsSection({
                       "disabled:bg-[#eaeaea] disabled:text-[#777] opacity-100",
                       "before:bg-plus-minus-white before:bg-position-[-17px_0] before:bg-no-repeat before:bg-cover before:block before:size-4",
                     ])}
+                    disabled={getCurrentFieldValue() <= 1}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setValue(`add-${item.equipment.name}`, getCurrentFieldValue() - 1);
+                    }}
                   >
                     <span></span>
                   </button>
@@ -71,6 +82,9 @@ export default function EquipmentActionsSection({
                     max={10}
                     type="number"
                     name={`add-${item.equipment.name}`}
+                    defaultValue={1}
+                    onChange={(e) => setValue(`add-${item.equipment.name}`, Number(e.currentTarget.value))}
+                    onBlur={(e) => setValue(`add-${item.equipment.name}`, Number(e.currentTarget.value))}
                   />
                 </div>
                 <div>
@@ -80,6 +94,11 @@ export default function EquipmentActionsSection({
                       "disabled:bg-[#eaeaea] disabled:text-[#777] opacity-100",
                       "before:bg-plus-minus-white before:bg-position-[0_0] before:bg-no-repeat before:bg-cover before:block before:size-4",
                     ])}
+                    disabled={getCurrentFieldValue() >= 10}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setValue(`add-${item.equipment.name}`, getCurrentFieldValue() + 1);
+                    }}
                   >
                     <span></span>
                   </button>
@@ -91,7 +110,7 @@ export default function EquipmentActionsSection({
           <div>
             <button
               className="border-[#96bf6b] text-[10px] py-2.25 px-3.75 border rounded-[3px] inline-block uppercase transition-all duration-50 hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa] bg-[#96bf6b] text-white hover:bg-[#96bf6b] hover:text-white"
-              onClick={() => onAddClicked(amountToAdd)}
+              onClick={() => onAddClicked(getCurrentFieldValue())}
             >
               <span className="ct-button__content">{text.addItem}</span>
             </button>

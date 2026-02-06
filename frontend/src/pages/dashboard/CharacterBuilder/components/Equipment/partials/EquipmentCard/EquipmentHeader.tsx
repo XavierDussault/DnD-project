@@ -197,7 +197,7 @@ export default function EquipmentHeader({
         <div>
           <span
             className={clsx([
-              "text-[13px] leading-none xs:leading-tight xs:text-[15px] font-medium",
+              "text-[13px] leading-none xs:leading-tight xs:text-[15px] font-medium align-middle",
               item.equipment.rarity === Rarity.LEGENDARY && "text-[#fea227]",
               item.equipment.rarity === Rarity.VERY_RARE && "text-[#9810e0]",
               item.equipment.rarity === Rarity.RARE && "text-[#4990e2]",
@@ -210,7 +210,7 @@ export default function EquipmentHeader({
               <div className="ml-1 inline-flex">
                 <img
                   src={Attunement}
-                  className="size-4 ml-1"
+                  className="size-4 ml-1 relative top-1"
                   alt="Attunement"
                 />
                 <div className="inline-flex"></div>

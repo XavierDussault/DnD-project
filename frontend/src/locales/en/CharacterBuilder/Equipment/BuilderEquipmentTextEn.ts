@@ -12,8 +12,9 @@ export const BuilderEquipmentTextEn: BuilderEquipmentText = {
   currentInventory: {
     tabTitle: "Current Inventory",
     totalWeight: "Total Weight",
-    emptyInventory: "You currently have no items in your inventory. Add Starting Equipment above or Add Items from the list of available items below.",
-    equipmentCard:EquipmentCardTextEn,
+    emptyInventory:
+      "You currently have no items in your inventory. Add Starting Equipment above or Add Items from the list of available items below.",
+    equipmentCard: EquipmentCardTextEn,
   },
   otherPossessions: {
     tabTitle: "Other Possessions",
@@ -31,8 +32,8 @@ export const BuilderEquipmentTextEn: BuilderEquipmentText = {
   },
   addItems: {
     tabTitle: "Add Items",
-    equipmentCard:EquipmentCardTextEn,
-
+    equipmentCard: EquipmentCardTextEn,
+    loadMore: "Load More",
   },
   currency: {
     tabTitle: "Currency",

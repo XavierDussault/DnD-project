@@ -18,7 +18,8 @@ export default interface BuilderEquipmentText {
     buttons: { cancelButton: string; confirmButton: string };
     textAreaPlaceHolder: (value: string) => string;
   };
-  addItems: { tabTitle: string; equipmentCard: EquipmentCardText };
+  addItems: { tabTitle: string; equipmentCard: EquipmentCardText,loadMore:string;
+ };
   currency: {
     tabTitle: string;
     totalInGPShort: string;

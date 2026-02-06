@@ -32,6 +32,7 @@ export const BuilderEquipmentTextFr: BuilderEquipmentText = {
   addItems: {
     tabTitle: "Ajouter des items",
     equipmentCard: EquipmentCardTextFr,
+    loadMore: "Charger plus",
   },
   currency: {
     tabTitle: "Monnaie",

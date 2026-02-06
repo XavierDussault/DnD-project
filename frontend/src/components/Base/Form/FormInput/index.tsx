@@ -1,3 +1,4 @@
+// ...existing code...
 import { forwardRef, useContext } from "react";
 import type { RegisterOptions } from "react-hook-form";
 import { twMerge } from "tailwind-merge";
@@ -21,8 +22,15 @@ const FormInput = forwardRef((props: FormInputProps, _ref) => {
     formState: { errors },
     setValue,
   } = useFormContext();
-  const { formInputSize, rounded, type, className, onBlur, ...computedProps } =
-    props;
+  const {
+    formInputSize,
+    rounded,
+    type,
+    className,
+    onBlur,
+    onChange,
+    ...computedProps
+  } = props;
 
   const registration = register(props.name, {
     ...props.rules,
@@ -41,47 +49,76 @@ const FormInput = forwardRef((props: FormInputProps, _ref) => {
     return { min, max };
   };
 
+  const callFinalBlur = (ev: React.FocusEvent<HTMLInputElement>) => {
+    if (registration && typeof (registration as any).onBlur === "function") {
+      (registration as any).onBlur(ev);
+    }
+    if (onBlur) {
+      onBlur(ev as any);
+    }
+  };
+
+  const handleNumberInputLimits = (e: React.SyntheticEvent<HTMLInputElement>) => {
+    if (type !== "number") {
+      return;
+    }
+
+    const raw = e.currentTarget.value;
+    const parsed = raw === "" ? undefined : Number.parseInt(raw, 10);
+    if (parsed === undefined || Number.isNaN(parsed)) {
+      return;
+    }
+
+    const { min, max } = getMinMaxValues();
+
+    let clamped = parsed;
+    if (min !== undefined && clamped < min) {
+      clamped = min;
+    }
+    if (max !== undefined && clamped > max) {
+      clamped = max;
+    }
+
+    if (clamped === parsed) {
+      return;
+    }
+
+    e.currentTarget.value = String(clamped);
+    setValue(props.name, clamped, {
+      shouldValidate: true,
+      shouldDirty: true,
+    });
+  };
+
   const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
-    const callFinal = (ev: React.FocusEvent<HTMLInputElement>) => {
-      if (registration && typeof (registration as any).onBlur === "function") {
-        (registration as any).onBlur(ev as any);
-      }
-      if (onBlur) {
-        onBlur(ev as any);
-      }
-    };
     try {
-      if (type !== "number") {
-        return;
-      }
-
-      const raw = e.currentTarget.value;
-      const parsed = raw === "" ? undefined : Number.parseInt(raw, 10);
-      if (parsed === undefined || Number.isNaN(parsed)) {
-        return;
-      }
-
-      const { min, max } = getMinMaxValues();
-
-      let clamped = parsed;
-      if (min !== undefined && clamped < min) {
-        clamped = min;
-      }
-      if (max !== undefined && clamped > max) {
-        clamped = max;
-      }
-
-      if (clamped === parsed) {
-        return;
-      }
-
-      e.currentTarget.value = String(clamped);
-      setValue(props.name, clamped, {
-        shouldValidate: true,
-        shouldDirty: true,
-      });
+      handleNumberInputLimits(e);
     } finally {
-      callFinal(e);
+      callFinalBlur(e);
+    }
+  };
+
+  const callFinalChange = (ev: React.ChangeEvent<HTMLInputElement>) => {
+    if (registration && typeof (registration as any).onChange === "function") {
+      (registration as any).onChange(ev);
+    }
+    if (onChange) {
+      onChange(ev as any);
+    }
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (type !== "number") {
+      callFinalChange(e);
+      return;
+    }
+
+    try{
+      handleNumberInputLimits(e)
+    }
+    finally{
+          callFinalChange(e);
+
     }
   };
 
@@ -104,6 +141,7 @@ const FormInput = forwardRef((props: FormInputProps, _ref) => {
         className,
       ])}
       onBlur={handleBlur}
+      onChange={handleChange}
       {...computedProps}
     />
   );
