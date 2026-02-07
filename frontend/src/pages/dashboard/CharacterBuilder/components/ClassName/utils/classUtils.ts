@@ -17,7 +17,7 @@ import { XP_TABLE } from "~dtos/constants/xp-table";
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
-import { ALL_TOOLS, Tool } from "~dtos/constants/equipment/tool";
+import { TOOLS_2014, Tool } from "~dtos/constants/equipment/tool";
 import {
   WeaponCategory,
   WeaponGroupName,
@@ -72,7 +72,7 @@ function mapClassFeatures(
             })),
             upgrades: {
               level:
-                choice.upgrades.level !== 0 ? choice.upgrades.level : level,
+                choice.upgrades.level === 0 ? level : choice.upgrades.level,
               times: choice.upgrades.times,
             },
           })),
@@ -158,7 +158,7 @@ function allSameOrFullCategories(tools: Tool[]) {
   const completeCategories: ToolCategory[] = [];
 
   for (const [category, selectedTools] of Object.entries(toolsByCategory)) {
-    const allToolsInCategory = ALL_TOOLS.filter((t) => t.category === category);
+    const allToolsInCategory = TOOLS_2014.filter((t) => t.category === category);
     if (selectedTools.length === allToolsInCategory.length) {
       completeCategories.push(category as ToolCategory);
     }
@@ -184,7 +184,10 @@ function formatItem<T extends ArmorText | WeaponsText>(
     .join(", ");
 }
 
-function formatArmor(text: ArmorText, lang: string, armor: ArmorType[]) {
+export function formatArmor(text: ArmorText, lang: string, armor: ArmorType[]) {
+  if(armor.length === 1 && armor.includes(ArmorType.SHIELDS)){
+  return text[ArmorType.SHIELDS];
+}
   const armors = armor.filter((armorType) => armorType !== ArmorType.SHIELDS);
   const armorString = formatItem(text, lang, armors, " armor", "Armure ");
 
@@ -235,7 +238,7 @@ function formatTools(
     }
   }
 
-  if (toolsOptions.length === ALL_TOOLS.length) {
+  if (toolsOptions.length === TOOLS_2014.length) {
     return lang === "en"
       ? `Choose any ${tools.maxOptions}`
       : `Choisissez-en ${tools.maxOptions}`;
@@ -257,7 +260,7 @@ function formatSkills(
   skills: { types: Skill[]; maxOptions: number },
 ) {
   const skillNames = skills.types
-    .map((skill) => text[skill.name as keyof SkillsText])
+    .map((skill) => text[skill.name])
     .join(", ");
 
   if (skills.types.length === SKILLS.length) {
