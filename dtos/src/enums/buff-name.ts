@@ -9,7 +9,6 @@ export enum BuffName {
   BERSERKER_AXE = "Berserker Axe",
   DANCING_SWORD = "Dancing Sword",
   DEFENDER = "Defender",
-  DRAGON_SCALE_MAIL = "Dragon Scale Mail",
   DRAGONSLAYER = "Dragon Slayer",
   FLAME_TONGUE = "Flame Tongue",
   FROST_BRAND = "Frost Brand",

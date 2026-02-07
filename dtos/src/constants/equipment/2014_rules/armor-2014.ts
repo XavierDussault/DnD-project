@@ -2,6 +2,7 @@ import ArmorCategory, {
   ARMOR_CATEGORIES,
   CHAIN_MAIL,
   CHAIN_SHIRT,
+  HIDE,
   PLATE,
   SHIELD,
   STUDDED_LEATHER,
@@ -22,7 +23,6 @@ import { resolveBuffValue } from "~dtos/utils/equipmentBuilderUtils";
 import {
   ADAMANTINE_BUFF,
   BONUS_BUFFS,
-  DRAGON_BUFFS,
   MARINERS_ARMOR_BUFF,
   MITHRAL_BUFF,
   RESISTANCE_BUFFS,
@@ -42,7 +42,7 @@ const base = (
   },
 ) => ({
   rarity,
-  image:"https://www.dndbeyond.com/attachments/2/666/armor.jpg",
+  image: "https://www.dndbeyond.com/attachments/2/666/armor.jpg",
   canStack: false,
   equipmentType: EquipmentType.ARMOR,
   requireAttunement: {
@@ -92,7 +92,7 @@ const mapArmorsWithBuffs = (baseArmor: Armor, buff: EquipmentBuff) => ({
 
 const BASE_ARMORS_2014: Armor[] = ARMOR_CATEGORIES.map((armorCategory) => ({
   ...armorCategory,
-  image:"https://www.dndbeyond.com/attachments/2/666/armor.jpg",
+  image: "https://www.dndbeyond.com/attachments/2/666/armor.jpg",
   canStack: false,
   name: armorCategory.name,
   armorCategory,
@@ -129,12 +129,6 @@ const ARMORS_WITH_BUFFS: Armor[] = [
       (buff) => mapArmorsWithBuffs(baseArmor, buff),
     ),
   ),
-  DRAGON_BUFFS.flatMap((buff) => {
-    const hideArmor = BASE_ARMORS_2014.find(
-      (armor) => armor.armorCategory.name === ArmorCategoryName.HIDE,
-    );
-    return hideArmor ? mapArmorsWithBuffs(hideArmor, buff) : [];
-  }),
   BASE_ARMORS_2014.flatMap((baseArmor) =>
     BONUS_BUFFS.flatMap((buff) => mapArmorsWithBuffs(baseArmor, buff)),
   ),
@@ -206,6 +200,108 @@ export const ARMORS_2014: Armor[] = [
     armorClassBonus: 1,
     languages: [ABYSSAL],
   },
+  ...[
+    {
+      name: EquipmentName.DRAGON_SCALE_MAIL_BLACK,
+      colorEn: "Black",
+      colorFr: "Noir",
+      damageType: DamageType.ACID,
+      damageTypeEn: "Acid",
+      damageTypeFr: "d'acide",
+    },
+    {
+      name: EquipmentName.DRAGON_SCALE_MAIL_BLUE,
+      colorEn: "Blue",
+      colorFr: "Bleu",
+      damageType: DamageType.LIGHTNING,
+      damageTypeEn: "Lightning",
+      damageTypeFr: "de foudre",
+    },
+    {
+      name: EquipmentName.DRAGON_SCALE_MAIL_BRASS,
+      colorEn: "Brass",
+      colorFr: "Laiton",
+      damageType: DamageType.FIRE,
+      damageTypeEn: "Fire",
+      damageTypeFr: "de feu",
+    },
+    {
+      name: EquipmentName.DRAGON_SCALE_MAIL_BRONZE,
+      colorEn: "Bronze",
+      colorFr: "Bronze",
+      damageType: DamageType.LIGHTNING,
+      damageTypeEn: "Lightning",
+      damageTypeFr: "de foudre",
+    },
+    {
+      name: EquipmentName.DRAGON_SCALE_MAIL_COPPER,
+      colorEn: "Copper",
+      colorFr: "Cuivre",
+      damageType: DamageType.ACID,
+      damageTypeEn: "Acid",
+      damageTypeFr: "d'acide",
+    },
+    {
+      name: EquipmentName.DRAGON_SCALE_MAIL_GOLD,
+      colorEn: "Gold",
+      colorFr: "Or",
+      damageType: DamageType.FIRE,
+      damageTypeEn: "Fire",
+      damageTypeFr: "de feu",
+    },
+    {
+      name: EquipmentName.DRAGON_SCALE_MAIL_GREEN,
+      colorEn: "Green",
+      colorFr: "Vert",
+      damageType: DamageType.POISON,
+      damageTypeEn: "Poison",
+      damageTypeFr: "de poison",
+    },
+    {
+      name: EquipmentName.DRAGON_SCALE_MAIL_RED,
+      colorEn: "Red",
+      colorFr: "Rouge",
+      damageType: DamageType.FIRE,
+      damageTypeEn: "Fire",
+      damageTypeFr: "de feu",
+    },
+    {
+      name: EquipmentName.DRAGON_SCALE_MAIL_SILVER,
+      colorEn: "Silver",
+      colorFr: "Argent",
+      damageType: DamageType.COLD,
+      damageTypeEn: "Cold",
+      damageTypeFr: "de froid",
+    },
+    {
+      name: EquipmentName.DRAGON_SCALE_MAIL_WHITE,
+      colorEn: "White",
+      colorFr: "Blanc",
+      damageType: DamageType.COLD,
+      damageTypeEn: "Cold",
+      damageTypeFr: "de froid",
+    },
+  ].map((dragonType) => ({
+    ...base(
+      Rarity.VERY_RARE,
+      [
+        "Dragon scale mail is made of the scales of one kind of dragon. Sometimes dragons collect their cast-off scales and gift them to humanoids. Other times, hunters carefully skin and preserve the hide of a dead dragon. In either case, dragon scale mail is highly valued.",
+        `While wearing this armor, you gain a +1 bonus to AC, you have advantage on saving throws against the Frightful Presence and breath weapons of dragons, and you have resistance to ${dragonType.damageTypeEn} damage`,
+        "Additionally, you can focus your senses as an action to magically discern the distance and direction to the closest dragon of the type of armor within 30 miles of you. This special action can't be used again until the next dawn.",
+      ],
+      [
+        "L'armure d'écailles de dragon est fabriquée à partir des écailles d'un type de dragon. Parfois, les dragons recueillent leurs écailles tombées et les offrent aux humanoïdes. D'autres fois, des chasseurs dépècent soigneusement et conservent la peau d'un dragon mort. Dans les deux cas, l'armure d'écailles de dragon est très prisée.",
+        `Lorsque vous portez cette armure, vous bénéficiez d'un bonus de +1 à la CA, vous avez l'avantage aux jets de sauvegarde contre la Présence terrifiante et les armes de souffle des dragons, et vous avez une résistance aux dégâts ${dragonType.damageTypeFr}.`,
+        "De plus, vous pouvez concentrer vos sens en tant qu'action pour discerner magiquement la distance et la direction du dragon le plus proche du type de l'armure dans un rayon de 30 miles autour de vous. Cette action spéciale ne peut pas être utilisée à nouveau avant l'aube suivante.",
+      ],
+      HIDE,
+    ),
+    name: dragonType.name,
+    rarity: Rarity.VERY_RARE,
+    requireAttunement: { needsAttunement: false },
+    armorClassBonus: 1,
+    damageTypeResistance: [dragonType.damageType],
+  })),
   {
     ...base(
       Rarity.VERY_RARE,

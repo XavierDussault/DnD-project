@@ -1,4 +1,6 @@
+import { ToolName } from "~dtos/enums/equipment/tools/tool-name";
 import Equipment from "../equipment";
+import { TOOLS_2014 } from "../tool";
 import { ADVENTURING_GEARS_2014 } from "./adventuring-gear-2014";
 import { AMMUNITIONS_2014 } from "./ammunition-2014";
 import { ARCANE_FOCUSES_2014 } from "./arcane-focus-2014";
@@ -36,6 +38,14 @@ export const EQUIPMENT_2014: Equipment[] = [
   RODS_2014,
   SCROLLS_2014,
   STAFFS_2014,
+  TOOLS_2014.filter(
+    (tool) =>
+      ![
+        ToolName.VEHICLES_LAND,
+        ToolName.VEHICLES_WATER,
+        ToolName.VEHICLES_AIR,
+      ].includes(tool.name as ToolName),
+  ),
   VEHICLES_2014,
   WANDS_2014,
   WEAPONS_2014,
