@@ -1,5 +1,20 @@
-import Equipment from "~dtos/constants/equipment/equipment";
+import { AllEquipmentNamesText } from "@/locales/interfaces/CharacterBuilder/Equipment/EquipmentCardText";
+import EquipmentTypeText from "@/locales/interfaces/CharacterBuilder/Equipment/EquipmentTypeText";
+import Equipment, { Armor, Weapon } from "~dtos/constants/equipment/equipment";
+import { Vehicle } from "~dtos/constants/equipment/tool";
+import { Character } from "~dtos/dto/character-dto";
+import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { MoneyType } from "~dtos/enums/money-type";
+import { getReferenceBuff } from "~dtos/utils/buffsUtils";
+
+const RARITY_ORDER: Record<string, number> = {
+  COMMON: 0,
+  UNCOMMON: 1,
+  RARE: 2,
+  VERY_RARE: 3,
+  LEGENDARY: 4,
+  ARTIFACT: 5,
+};
 
 export function getTotalInGoldPieces(currency?: Record<MoneyType, number>) {
   if (!currency) {
@@ -12,9 +27,156 @@ export function getTotalInGoldPieces(currency?: Record<MoneyType, number>) {
   const gp = currency[MoneyType.GOLD] ?? 0;
   const pp = currency[MoneyType.PLATINUM] ?? 0;
 
-  return Math.floor(gp + (cp / 100) + (sp / 10) + (ep / 2) + (pp * 10));
+  return Math.floor(gp + cp / 100 + sp / 10 + ep / 2 + pp * 10);
 }
 
-export function getTotalWeight(items: { equipment: Equipment; quantity: number }[]){
-  return items.reduce((totalWeight, item) => totalWeight + item.equipment.weight * item.quantity, 0);
+export function getTotalWeight(
+  items: { equipment: Equipment; quantity: number }[],
+) {
+  return items.reduce(
+    (totalWeight, item) => totalWeight + item.equipment.weight * item.quantity,
+    0,
+  );
+}
+
+export const getEquipmentName = (
+  equipment: Equipment,
+  lang: string,
+  equipmentNames: AllEquipmentNamesText,
+) => {
+  if (equipment.buff) {
+    const referenceBuff = getReferenceBuff(equipment.buff);
+
+    if (referenceBuff) {
+      return lang === "en"
+        ? referenceBuff.en(equipmentNames[equipment.name])
+        : referenceBuff.fr(equipmentNames[equipment.name]);
+    }
+  }
+  return equipmentNames[equipment.name];
+};
+
+export const mapEquipmentToSortable = (
+  equipment: Equipment,
+  lang: string,
+  equipmentTypesText: EquipmentTypeText,
+  equipmentNames: AllEquipmentNamesText,
+): {
+  equipment: Equipment;
+  typeLabel: string;
+  nameLabel: string;
+  rarityRank: number;
+} => {
+  const typeLabel = equipmentTypesText[equipment.equipmentType];
+  const nameLabel =
+    getEquipmentName(equipment, lang, equipmentNames) ?? equipment.name;
+
+  const rarityKey = (equipment.rarity ?? "").toString().toUpperCase();
+  const rarityRank = RARITY_ORDER[rarityKey] ?? Number.MAX_SAFE_INTEGER;
+
+  return { equipment, typeLabel, nameLabel, rarityRank };
+};
+
+export const sortEquipment = (
+  a: {
+    equipment: Equipment;
+    typeLabel: string;
+    nameLabel: string;
+    rarityRank: number;
+  },
+  b: {
+    equipment: Equipment;
+    typeLabel: string;
+    nameLabel: string;
+    rarityRank: number;
+  },
+  lang: string,
+) => {
+  const typeCmp = a.typeLabel.localeCompare(b.typeLabel, lang, {
+    numeric: true,
+    sensitivity: "base",
+  });
+  if (typeCmp !== 0) {
+    return typeCmp;
+  }
+
+  const rarityComp = a.rarityRank - b.rarityRank;
+  if (rarityComp !== 0) {
+    return rarityComp;
+  }
+
+  return a.nameLabel.localeCompare(b.nameLabel, lang, {
+    numeric: true,
+    sensitivity: "base",
+  });
+};
+
+function isToolEquipment(equipmentType: EquipmentType): boolean {
+  return [
+    EquipmentType.TOOL,
+    EquipmentType.VEHICLE_AIR,
+    EquipmentType.VEHICLE_LAND,
+    EquipmentType.VEHICLE_WATER,
+  ].includes(equipmentType);
+}
+
+function checkArmorProficiency(
+  equipment: Equipment,
+  character: Character,
+): boolean {
+  return (
+    character.proficiencies.armor.includes(
+      (equipment as Armor).armorCategory.armorType,
+    ) || (equipment as Armor).alwaysProficient
+  );
+}
+
+function checkWeaponProficiency(
+  equipment: Equipment,
+  character: Character,
+): boolean {
+  return (
+    character.proficiencies.weapons.includes(
+      (equipment as Weapon).weaponGroup.category,
+    ) ||
+    character.proficiencies.weapons.includes(
+      (equipment as Weapon).weaponGroup.name,
+    )
+  );
+}
+
+function checkToolProficiency(
+  equipment: Equipment,
+  character: Character,
+): boolean {
+  return character.proficiencies.tools.some(
+    (tool) =>
+      tool.name === equipment.name ||
+      tool.name === (equipment as Vehicle).toolName,
+  );
+}
+
+export function isProficientWith(
+  equipment: Equipment,
+  character?: Character,
+): boolean {
+  if (!character) {
+    return false;
+  }
+
+  const isArmor = equipment.equipmentType === EquipmentType.ARMOR;
+  const isWeapon = equipment.equipmentType === EquipmentType.WEAPON;
+  const isTool = isToolEquipment(equipment.equipmentType);
+
+  if (!isArmor && !isWeapon && !isTool) {
+    return false;
+  }
+
+  const isProficientArmor =
+    isArmor && checkArmorProficiency(equipment, character);
+  const isProficientWeapon =
+    isWeapon && checkWeaponProficiency(equipment, character);
+  const isProficientTool = isTool && checkToolProficiency(equipment, character);
+
+  return isProficientArmor || isProficientWeapon || isProficientTool;
 }

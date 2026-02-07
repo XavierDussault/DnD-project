@@ -2,6 +2,7 @@ import EquipmentCardText from "@/locales/interfaces/CharacterBuilder/Equipment/E
 import { ActionTextEn } from "../../ActionTextEn";
 import { SpellTextEn } from "../../Character/SpellTextEn";
 import { ArmorCategoryTextEn } from "./ArmorCategoryTextEn";
+import { ArmorTextEn } from "./ArmorTextEn";
 import { EquipmentNameTextEn } from "./EquipmentNameTextEn";
 import { EquipmentTypeTextEn } from "./EquipmentTypeTextEn";
 import { ToolsTextEn } from "./ToolsTextEn";
@@ -41,6 +42,7 @@ export const EquipmentCardTextEn: EquipmentCardText = {
     },
     equipmentTypes: EquipmentTypeTextEn,
     armorCategories: ArmorCategoryTextEn,
+    armorTypes: ArmorTextEn,
     weaponGroups: WeaponsTextEn,
     gear: "Gear",
     legacy: "Legacy",

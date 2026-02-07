@@ -18,8 +18,30 @@ export default interface BuilderEquipmentText {
     buttons: { cancelButton: string; confirmButton: string };
     textAreaPlaceHolder: (value: string) => string;
   };
-  addItems: { tabTitle: string; equipmentCard: EquipmentCardText,loadMore:string;
- };
+  addItems: {
+    tabTitle: string;
+    equipmentCard: EquipmentCardText;
+    loadMore: string;
+    filters: {
+      armor: string;
+      potion: string;
+      ring: string;
+      rod: string;
+      scroll: string;
+      staff: string;
+      wand: string;
+      weapon: string;
+      wondrous: string;
+      otherGear: string;
+      filterByType: string;
+      searchLabel: string;
+      searchPlaceholder: string;
+      proficient:string;
+      common:string;
+      isMagical:string;
+      container:string;
+    };
+  };
   currency: {
     tabTitle: string;
     totalInGPShort: string;

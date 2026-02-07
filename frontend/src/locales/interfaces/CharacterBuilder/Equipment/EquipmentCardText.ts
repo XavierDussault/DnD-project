@@ -1,9 +1,12 @@
 import SpellText from "../../Character/SpellText";
 import ArmorCategoryText from "./ArmorCategoryText";
+import ArmorText from "./ArmorText";
 import EquipmentNameText from "./EquipmentNameText";
 import EquipmentTypeText from "./EquipmentTypeText";
 import ToolsText from "./ToolsText";
 import WeaponsText from "./WeaponsText";
+
+export type AllEquipmentNamesText   = EquipmentNameText & ArmorCategoryText & WeaponsText & ToolsText
 
 export default interface EquipmentCardText {
   header: {
@@ -14,9 +17,10 @@ export default interface EquipmentCardText {
     wearing: string;
     wielding: string;
     inUse: string;
-    names: EquipmentNameText & ArmorCategoryText & WeaponsText & ToolsText;
+    names: AllEquipmentNamesText;
     equipmentTypes: EquipmentTypeText;
     armorCategories: ArmorCategoryText;
+    armorTypes: ArmorText;
     weaponGroups: WeaponsText;
     gear: string;
     legacy: string;

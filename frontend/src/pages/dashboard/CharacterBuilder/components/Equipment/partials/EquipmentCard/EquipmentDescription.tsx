@@ -3,9 +3,11 @@ import { CharacterEquipmentItem } from "../../CurrentInventorySection";
 import EquipmentActionsSection from "./EquipmentActionsSection";
 import EquipmentChargesSection from "./EquipmentChargesSection";
 import EquipmentSpellSection from "./EquipmentSpellSection";
+import Paragraph from "@/pages/dashboard/CharacterBuilder/components/Paragraph";
 
 interface Props {
   readonly item: CharacterEquipmentItem;
+  readonly lang: string;
   readonly isReadonly?: boolean;
   readonly text: EquipmentCardText["description"];
   readonly isAdded?: boolean;
@@ -17,6 +19,7 @@ interface Props {
 
 export default function EquipmentDescription({
   item,
+  lang,
   isReadonly = true,
   text,
   isAdded = false,
@@ -25,6 +28,8 @@ export default function EquipmentDescription({
   onEquipClicked,
   onUnequipClicked,
 }: Props) {
+    const description = lang === "en" ? item.equipment.descriptionEn : item.equipment.descriptionFr;
+
   return (
     <>
       <div>
@@ -76,13 +81,11 @@ export default function EquipmentDescription({
           </p>
         </div>
       </div>
-      <div className="ddbc-html-content ct-item-detail__description ct-item-detail__description--rich">
-        <p>
-          This wand has 3 charges. While holding it, you can expend 1 charge as
-          an action to cast the <strong></strong>
-          <strong>detect magic</strong> spell from it. The wand regains 1d3
-          expended charges daily at dawn.
-        </p>
+      <div className="mt-2.5 border-t border-t-[#eaeaea] pt-2.5">
+        {description?.paragraphs.map((paragraph, index) => {
+          const key = `equipment-paragraph-${lang}${index}`;
+          return <Paragraph key={key} paragraph={paragraph} />;
+        })}
       </div>
       <EquipmentActionsSection
         item={item}

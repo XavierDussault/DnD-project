@@ -4,11 +4,12 @@ import { clsx } from "clsx";
 import Equipment, { Armor, Weapon } from "~dtos/constants/equipment/equipment";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
-import { getReferenceBuff } from "~dtos/utils/buffsUtils";
+import { formatArmor } from "../../../ClassName/utils/classUtils";
 import TogglableLayout, {
   TogglableLayoutProps,
 } from "../../../TogglableLayout";
 import { EquipmentSectionIds } from "../../index";
+import { getEquipmentName } from "../../utils/equipmentUtils";
 import { EquipmentCardProps } from "./EquipmentCard";
 
 interface Props extends EquipmentCardProps, TogglableLayoutProps {
@@ -81,18 +82,6 @@ export default function EquipmentHeader({
     return null;
   };
 
-  const getEquipmentName = (equipment: Equipment) => {
-    if (equipment.buff) {
-      const referenceBuff = getReferenceBuff(equipment.buff);
-      if (referenceBuff) {
-        return lang === "en"
-          ? referenceBuff.en(HEADER_TEXT.names[equipment.name])
-          : referenceBuff.fr(HEADER_TEXT.names[equipment.name]);
-      }
-    }
-    return HEADER_TEXT.names[equipment.name];
-  };
-
   const getSubEquipmentInfos = (equipment: Equipment): string[] => {
     const baseType = HEADER_TEXT.equipmentTypes[equipment.equipmentType];
     const gearTypes = new Set<EquipmentType>([
@@ -111,8 +100,8 @@ export default function EquipmentHeader({
 
     if (equipment.equipmentType === EquipmentType.ARMOR) {
       return [
-        baseType,
         HEADER_TEXT.armorCategories[(equipment as Armor).armorCategory.name],
+        formatArmor(HEADER_TEXT.armorTypes, lang, [(equipment as Armor).armorCategory.armorType]),
       ];
     }
 
@@ -205,7 +194,7 @@ export default function EquipmentHeader({
               item.equipment.rarity === Rarity.COMMON && "text-[#12181c]",
             ])}
           >
-            {getEquipmentName(item.equipment)}
+            {getEquipmentName(item.equipment, lang, HEADER_TEXT.names)}
             {item.equipment.requireAttunement.needsAttunement && (
               <div className="ml-1 inline-flex">
                 <img

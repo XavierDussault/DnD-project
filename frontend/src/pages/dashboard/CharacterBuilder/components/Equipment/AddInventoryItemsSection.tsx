@@ -1,11 +1,14 @@
 import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/Equipment/BuilderEquipmentText";
 import { useCallback, useMemo, useState } from "react";
 import { EQUIPMENT_2014 } from "~dtos/constants/equipment/2014_rules/equipment-2014";
+import Equipment from "~dtos/constants/equipment/equipment";
 import { Character } from "~dtos/dto/character-dto";
 import { EquipmentSectionIds } from ".";
 import EquipmentCard from "./partials/EquipmentCard/EquipmentCard";
+import EquipmentFilters from "./partials/EquipmentFilters";
 import EquipmentSectionBody from "./partials/EquipmentSectionBody";
 import EquipmentSectionHeader from "./partials/EquipmentSectionHeader";
+import { mapEquipmentToSortable, sortEquipment } from "./utils/equipmentUtils";
 
 interface Props {
   readonly character?: Character;
@@ -19,13 +22,28 @@ export default function AddInventoryItemsSection({
   lang,
 }: Props) {
   const [isOpen, setIsOpen] = useState(false);
+  const [filteredEquipment, setFilteredEquipment] =
+    useState<Equipment[]>(EQUIPMENT_2014);
   const [visibleCount, setVisibleCount] = useState(() =>
     Math.min(25, EQUIPMENT_2014.length),
   );
 
+  const sortedEquipment = useMemo(() => {
+    return filteredEquipment
+      .map((e) =>
+        mapEquipmentToSortable(
+          e,
+          lang,
+          sectionText.equipmentCard.header.equipmentTypes,
+          sectionText.equipmentCard.header.names,
+        ),
+      )
+      .sort((a, b) => sortEquipment(a, b, lang));
+  }, [filteredEquipment, lang, sectionText]);
+
   const visibleEquipment = useMemo(
-    () => EQUIPMENT_2014.slice(0, visibleCount),
-    [visibleCount],
+    () => sortedEquipment.slice(0, visibleCount),
+    [sortedEquipment, visibleCount],
   );
 
   const loadMore = useCallback(() => {
@@ -40,9 +58,17 @@ export default function AddInventoryItemsSection({
         onOpen={setIsOpen}
       />
       <EquipmentSectionBody isOpen={isOpen}>
-        {visibleEquipment.map((equipment, idx) => (
+        <EquipmentFilters
+          character={character}
+          equipment={EQUIPMENT_2014}
+          lang={lang}
+          equipmentNames={sectionText.equipmentCard.header.names}
+          text={sectionText.filters}
+          setFilteredEquipment={setFilteredEquipment}
+        />
+        {visibleEquipment.map(({ equipment, nameLabel }, idx) => (
           <EquipmentCard
-            key={`${equipment.name}-${idx}`}
+            key={`${nameLabel}-${idx}`}
             item={{ equipment, isEquipped: false, quantity: 0, chargeUsed: 0 }}
             lang={lang}
             text={sectionText.equipmentCard}
@@ -50,8 +76,8 @@ export default function AddInventoryItemsSection({
           />
         ))}
 
-        {visibleCount < EQUIPMENT_2014.length && (
-          <div style={{ textAlign: "center", marginTop: 12 }}>
+        {visibleCount < filteredEquipment.length && (
+          <div className="text-center mt-3">
             <button
               onClick={loadMore}
               className={`block w-full align-baseline m-0 font-roboto-condensed text-[10px] bg-[#96bf6b] border-[#96bf6b] text-white py-2.25 px-3.75 border rounded-[3px] uppercase transition-all duration-50 hover:bg-[#96bf6b] hover:text-white hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]`}

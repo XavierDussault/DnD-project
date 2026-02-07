@@ -2,9 +2,9 @@ import EquipmentNameText from "@/locales/interfaces/CharacterBuilder/Equipment/E
 import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
 
 export const EquipmentNameTextFr: EquipmentNameText = {
-  [EquipmentName.ABACUS]:"Boulier" ,
+  [EquipmentName.ABACUS]: "Boulier",
   [EquipmentName.ACID_VIAL]: "Acide (fiole)",
-  [EquipmentName.AIRSHIP]: "Engin aérien" ,
+  [EquipmentName.AIRSHIP]: "Engin aérien",
   [EquipmentName.ALCHEMISTS_FIRE]: "Feu grégeois (flasque)",
   [EquipmentName.ALMS_BOX]: "tronc à offrandes",
   [EquipmentName.ANTITOXIN]: "Antitoxine (fiole)",
@@ -224,13 +224,29 @@ export const EquipmentNameTextFr: EquipmentNameText = {
   [EquipmentName.ARROW_CATCHING_SHIELD]: "Bouclier antiprojectile",
   [EquipmentName.ARMOR_OF_INVULNERABILITY]: "Armure d'invulnérabilité",
   [EquipmentName.DEMON_ARMOR]: "Armure démoniaque",
+  [EquipmentName.DRAGON_SCALE_MAIL_BLACK]: "Armure d'écailles de dragon (Noir)",
+  [EquipmentName.DRAGON_SCALE_MAIL_BLUE]: "Armure d'écailles de dragon (Bleu)",
+  [EquipmentName.DRAGON_SCALE_MAIL_BRASS]:
+    "Armure d'écailles de dragon (Laiton)",
+  [EquipmentName.DRAGON_SCALE_MAIL_BRONZE]:
+    "Armure d'écailles de dragon (Bronze)",
+  [EquipmentName.DRAGON_SCALE_MAIL_COPPER]:
+    "Armure d'écailles de dragon (Cuivre)",
+  [EquipmentName.DRAGON_SCALE_MAIL_GOLD]: "Armure d'écailles de dragon (Or)",
+  [EquipmentName.DRAGON_SCALE_MAIL_GREEN]: "Armure d'écailles de dragon (Vert)",
+  [EquipmentName.DRAGON_SCALE_MAIL_RED]: "Armure d'écailles de dragon (Rouge)",
+  [EquipmentName.DRAGON_SCALE_MAIL_SILVER]:
+    "Armure d'écailles de dragon (Argent)",
+  [EquipmentName.DRAGON_SCALE_MAIL_WHITE]:
+    "Armure d'écailles de dragon (Blanc)",
   [EquipmentName.DWARVEN_PLATE]: "Harnois nain",
   [EquipmentName.EFREETI_CHAIN]: "Cotte de mailles de l'éfrit",
   [EquipmentName.ELVEN_CHAIN]: "Chemise de mailles elfique",
   [EquipmentName.GLAMOURED_STUDDED_LEATHER]: "Armure de cuir clouté glamour",
   [EquipmentName.PLATE_ARMOR_OF_ETHERREALNESS]: "Harnois éthéré",
   [EquipmentName.SENTINEL_SHIELD]: "Bouclier sentinelle",
-  [EquipmentName.SHIELD_OF_MISSILE_ATTRACTION]: "Bouclier d'attraction des projectiles",
+  [EquipmentName.SHIELD_OF_MISSILE_ATTRACTION]:
+    "Bouclier d'attraction des projectiles",
   [EquipmentName.SPELLGUARD_SHIELD]: "Bouclier de protection contre la magie",
   [EquipmentName.POTION_OF_HEALING]: "Potion de soins",
   [EquipmentName.GREATER_POTION_OF_HEALING]: "Potion de soins majeurs",
@@ -241,19 +257,26 @@ export const EquipmentNameTextFr: EquipmentNameText = {
   [EquipmentName.OIL_OF_SHARPNESS]: "Huile d'affûtage",
   [EquipmentName.OIL_OF_SLIPERINESS]: "Huile d'insaisissabilité",
   [EquipmentName.PHILTER_OF_LOVE]: "Filtre d'amour",
-  [EquipmentName.POTION_OF_ANIMAL_FRIENSHIP]: "Potion d'amitié avec les animaux",
+  [EquipmentName.POTION_OF_ANIMAL_FRIENSHIP]:
+    "Potion d'amitié avec les animaux",
   [EquipmentName.POTION_OF_CLAIVOYANCE]: "Potion de clairvoyance",
   [EquipmentName.POTION_OF_CLIMBING]: "Potion d'escalade",
   [EquipmentName.POTION_OF_DIMINUTION]: "Potion de rétrécissement",
   [EquipmentName.POTION_OF_FIRE_BREATH]: "Potion de souffle enflammé",
   [EquipmentName.POTION_OF_FLYING]: "Potion de vol",
   [EquipmentName.POTION_OF_GASEOUS_FORM]: "Potion de forme gazeuse",
-  [EquipmentName.POTION_OF_HILL_GIANT_STRENGTH]: "Potion de force de géant des collines",
-  [EquipmentName.POTION_OF_FROST_GIANT_STRENGTH]: "Potion de force de géant de givre",
-  [EquipmentName.POTION_OF_STONE_GIANT_STRENGTH]: "Potion de force de géant de pierre",
-  [EquipmentName.POTION_OF_FIRE_GIANT_STRENGTH]: "Potion de force de géant du feu",
-  [EquipmentName.POTION_OF_CLOUD_GIANT_STRENGTH]: "Potion de force de géant des nuages",
-  [EquipmentName.POTION_OF_STORM_GIANT_STRENGTH]: "Potion de force de géant des tempêtes",
+  [EquipmentName.POTION_OF_HILL_GIANT_STRENGTH]:
+    "Potion de force de géant des collines",
+  [EquipmentName.POTION_OF_FROST_GIANT_STRENGTH]:
+    "Potion de force de géant de givre",
+  [EquipmentName.POTION_OF_STONE_GIANT_STRENGTH]:
+    "Potion de force de géant de pierre",
+  [EquipmentName.POTION_OF_FIRE_GIANT_STRENGTH]:
+    "Potion de force de géant du feu",
+  [EquipmentName.POTION_OF_CLOUD_GIANT_STRENGTH]:
+    "Potion de force de géant des nuages",
+  [EquipmentName.POTION_OF_STORM_GIANT_STRENGTH]:
+    "Potion de force de géant des tempêtes",
   [EquipmentName.POTION_OF_GROWTH]: "Potion d'agrandissement",
   [EquipmentName.POTION_OF_HEROISM]: "Potion d'héroïsme",
   [EquipmentName.POTION_OF_INVISIBILITY]: "Potion d'invisibilité",
@@ -265,25 +288,32 @@ export const EquipmentNameTextFr: EquipmentNameText = {
   [EquipmentName.POTION_OF_COLD_RESISTANCE]: "Potion de résistance au froid",
   [EquipmentName.POTION_OF_FIRE_RESISTANCE]: "Potion de résistance au feu",
   [EquipmentName.POTION_OF_FORCE_RESISTANCE]: "Potion de résistance à la force",
-  [EquipmentName.POTION_OF_LIGHTNING_RESISTANCE]: "Potion de résistance à la foudre",
-  [EquipmentName.POTION_OF_NECROTIC_RESISTANCE]: "Potion de résistance nécrotique",
+  [EquipmentName.POTION_OF_LIGHTNING_RESISTANCE]:
+    "Potion de résistance à la foudre",
+  [EquipmentName.POTION_OF_NECROTIC_RESISTANCE]:
+    "Potion de résistance nécrotique",
   [EquipmentName.POTION_OF_POISON_RESISTANCE]: "Potion de résistance au poison",
-  [EquipmentName.POTION_OF_PSYCHIC_RESISTANCE]: "Potion de résistance psychique",
+  [EquipmentName.POTION_OF_PSYCHIC_RESISTANCE]:
+    "Potion de résistance psychique",
   [EquipmentName.POTION_OF_RADIANT_RESISTANCE]: "Potion de résistance radiante",
-  [EquipmentName.POTION_OF_THUNDER_RESISTANCE]: "Potion de résistance au tonnerre",
+  [EquipmentName.POTION_OF_THUNDER_RESISTANCE]:
+    "Potion de résistance au tonnerre",
   [EquipmentName.POTION_OF_SPEED]: "Potion de vitesse",
   [EquipmentName.POTION_OF_VITALITY]: "Potion de vitalité",
   [EquipmentName.POTION_OF_WATER_BREATHING]: "Potion de respiration aquatique",
-  [EquipmentName.RING_OF_AIR_ELEMENTAL_COMMAND]: "Anneau de maîtrise élémentaire de l'air",
-  [EquipmentName.RING_OF_ANIMAL_INFLUENCE]: "Anneau D'influence animale",
+  [EquipmentName.RING_OF_AIR_ELEMENTAL_COMMAND]:
+    "Anneau de maîtrise élémentaire de l'air",
+  [EquipmentName.RING_OF_ANIMAL_INFLUENCE]: "Anneau d'influence animale",
   [EquipmentName.RING_OF_DJINNI_SUMMONING]: "Anneau de convocation de Djinn",
-  [EquipmentName.RING_OF_EARTH_ELEMENTAL_COMMAND]: "Anneau de maîtrise élémentaire de la terre",
+  [EquipmentName.RING_OF_EARTH_ELEMENTAL_COMMAND]:
+    "Anneau de maîtrise élémentaire de la terre",
   [EquipmentName.RING_OF_EVASION]: "Anneau de dérobade",
   [EquipmentName.RING_OF_FEATHER_FALLING]: "Anneau de légèretés",
-  [EquipmentName.RING_OF_FIRE_ELEMENTAL_COMMAND]: "Anneau de maîtrise élémentaire du feu",
+  [EquipmentName.RING_OF_FIRE_ELEMENTAL_COMMAND]:
+    "Anneau de maîtrise élémentaire du feu",
   [EquipmentName.RING_OF_FREE_ACTION]: "Anneau d'action libre",
   [EquipmentName.RING_OF_INVISIBILITY]: "Anneau d'invisibilité",
-  [EquipmentName.RING_OF_JUMPING]: "Ring  de saut",
+  [EquipmentName.RING_OF_JUMPING]: "Anneau de saut",
   [EquipmentName.RING_OF_MIND_SHIELDING]: "Anneau de protection mentale",
   [EquipmentName.RING_OF_PROTECTION]: "Anneau de protection",
   [EquipmentName.RING_OF_REGENERATION]: "Anneau de régénération",
@@ -291,26 +321,30 @@ export const EquipmentNameTextFr: EquipmentNameText = {
   [EquipmentName.RING_OF_COLD_RESISTANCE]: "Anneau de résistance au froid",
   [EquipmentName.RING_OF_FIRE_RESISTANCE]: "Anneau de résistance au feu",
   [EquipmentName.RING_OF_FORCE_RESISTANCE]: "Anneau de résistance de force",
-  [EquipmentName.RING_OF_LIGHTNING_RESISTANCE]: "Anneau de résistance à la foudre",
-  [EquipmentName.RING_OF_NECROTIC_RESISTANCE]: "Anneau de résistance nécrotique",
+  [EquipmentName.RING_OF_LIGHTNING_RESISTANCE]:
+    "Anneau de résistance à la foudre",
+  [EquipmentName.RING_OF_NECROTIC_RESISTANCE]:
+    "Anneau de résistance nécrotique",
   [EquipmentName.RING_OF_POISON_RESISTANCE]: "Anneau de résistance au poison",
   [EquipmentName.RING_OF_PSYCHIC_RESISTANCE]: "Anneau de résistance psychique",
   [EquipmentName.RING_OF_RADIANT_RESISTANCE]: "Anneau de résistance radiant",
-  [EquipmentName.RING_OF_THUNDER_RESISTANCE]: "Anneau de résistance au tonnerre",
+  [EquipmentName.RING_OF_THUNDER_RESISTANCE]:
+    "Anneau de résistance au tonnerre",
   [EquipmentName.RING_OF_SHOOTING_STARS]: "Anneau de feu d'étoiles",
   [EquipmentName.RING_OF_SPELL_STORING]: "Anneau de stockage de sort",
   [EquipmentName.RING_OF_SPELL_TURNING]: "Anneau de renvoi des sorts",
   [EquipmentName.RING_OF_SWIMMING]: "Anneau de nage",
   [EquipmentName.RING_OF_TELEKINESIS]: "Anneau de télékinésie",
   [EquipmentName.RING_OF_THE_RAM]: "Anneau du bélier",
-  [EquipmentName.RING_OF_THREE_WISHES]: "Anneau de rtiple souhaits",
+  [EquipmentName.RING_OF_THREE_WISHES]: "Anneau de triple souhaits",
   [EquipmentName.RING_OF_WARMTH]: "Anneau de chaleur",
-  [EquipmentName.RING_OF_WATER_ELEMENTAL_COMMAND]: "Anneau de maîtrise élémentaire de l'eau",
+  [EquipmentName.RING_OF_WATER_ELEMENTAL_COMMAND]:
+    "Anneau de maîtrise élémentaire de l'eau",
   [EquipmentName.RING_OF_WATER_WALKING]: "Anneau de marche sur l'eau",
   [EquipmentName.RING_OF_XRAY_VISION]: "Anneau de vision aux rayons X",
   [EquipmentName.IMMOVABLE_ROD]: "Sceptre inamovible",
   [EquipmentName.ROD_OF_ABSOPTION]: "Sceptre d'absorption",
-  [EquipmentName.ROD_OF_ALERTNESS]: "Scepter de vigilance",
+  [EquipmentName.ROD_OF_ALERTNESS]: "Sceptre de vigilance",
   [EquipmentName.ROD_OF_LORDLY_MIGHT]: "Sceptre de puissance signeuriale",
   [EquipmentName.ROD_OF_RESURRECTION]: "Sceptre de résurrection",
   [EquipmentName.ROD_OF_RULERSHIP]: "Sceptre de suzeraineté",
@@ -318,7 +352,16 @@ export const EquipmentNameTextFr: EquipmentNameText = {
   [EquipmentName.ROD_OF_THE_PACT_KEEPER]: "Sceptre du gardien des pactes",
   [EquipmentName.TENTACLE_ROD]: "Sceptre-tentacule",
   [EquipmentName.SCROLL_OF_PROTECTION]: "Parchemin de protection",
-  [EquipmentName.SPELL_SCROLL]: "Parchemin de sort",
+  [EquipmentName.SPELL_SCROLL_CANTRIP]: "Parchemin de sort (0 - Tour de magie)",
+  [EquipmentName.SPELL_SCROLL_1]: "Parchemin de sort (Niveau 1)",
+  [EquipmentName.SPELL_SCROLL_2]: "Parchemin de sort (Niveau 2)",
+  [EquipmentName.SPELL_SCROLL_3]: "Parchemin de sort (Niveau 3)",
+  [EquipmentName.SPELL_SCROLL_4]: "Parchemin de sort (Niveau 4)",
+  [EquipmentName.SPELL_SCROLL_5]: "Parchemin de sort (Niveau 5)",
+  [EquipmentName.SPELL_SCROLL_6]: "Parchemin de sort (Niveau 6)",
+  [EquipmentName.SPELL_SCROLL_7]: "Parchemin de sort (Niveau 7)",
+  [EquipmentName.SPELL_SCROLL_8]: "Parchemin de sort (Niveau 8)",
+  [EquipmentName.SPELL_SCROLL_9]: "Parchemin de sort (Niveau 9)",
   [EquipmentName.STAFF_OF_CHARMING]: "Bâton d'envoutement",
   [EquipmentName.STAFF_OF_FIRE]: "Bâton de feu",
   [EquipmentName.STAFF_OF_FROST]: "Bâton de givre",
@@ -330,7 +373,8 @@ export const EquipmentNameTextFr: EquipmentNameText = {
   [EquipmentName.STAFF_OF_THE_MAGI]: "Bâton du thaumaturge",
   [EquipmentName.STAFF_OF_THE_PYTHON]: "Bâton du python",
   [EquipmentName.STAFF_OF_THE_WOODLANDS]: "Bâton des forêts",
-  [EquipmentName.STAFF_OF_THUNDER_AND_LIGHTING]: "Bâton de tonnerre et de foudre",
+  [EquipmentName.STAFF_OF_THUNDER_AND_LIGHTING]:
+    "Bâton de tonnerre et de foudre",
   [EquipmentName.STAFF_WITHERING]: "Bâton de flétrissement",
   [EquipmentName.WAND_OF_BINDING]: "Bagguette des entraves",
   [EquipmentName.WAND_OF_ENEMY_DETECTION]: "Baguette de détection de l'ennemi",
@@ -375,7 +419,8 @@ export const EquipmentNameTextFr: EquipmentNameText = {
   [EquipmentName.WHELM]: "Déluge",
   [EquipmentName.ALCHEMY_JUG]: "Cruche alchimique",
   [EquipmentName.AMULET_OF_HEALTH]: "Amulette de bonne santé",
-  [EquipmentName.AMULET_OF_PROOF_AGAINST_DETECTION_AND_LOCATION]: "Amulette d'antidétection",
+  [EquipmentName.AMULET_OF_PROOF_AGAINST_DETECTION_AND_LOCATION]:
+    "Amulette d'antidétection",
   [EquipmentName.AMULET_OF_THE_PLANES]: "Amulette des planss",
   [EquipmentName.APPARATUS_OF_KWALISH]: "Submersible de Kwalish",
   [EquipmentName.BAG_OF_BEANS]: "Sac de haricots",
@@ -386,23 +431,32 @@ export const EquipmentNameTextFr: EquipmentNameText = {
   [EquipmentName.TAN_BAG_OF_TRICKS]: "Sac à malice brun",
   [EquipmentName.BEAD_OF_FORCE]: "Perle de force",
   [EquipmentName.BELT_OF_DWARVENKIND]: "Ceinturon des nains",
-  [EquipmentName.BELT_OF_HILL_GIANT_STRENGTH]: "Ceinturon de force de géant des collines",
-  [EquipmentName.BELT_OF_FROST_GIANT_STRENGTH]: "Ceinturon de force de géant de givre",
-  [EquipmentName.BELT_OF_STONE_GIANT_STRENGTH]: "Ceinturon de force de géant de pierres",
-  [EquipmentName.BELT_OF_FIRE_GIANT_STRENGTH]: "Ceinturon de force de géant de feu",
-  [EquipmentName.BELT_OF_CLOUD_GIANT_STRENGTH]: "Ceinturon de force de géant des nuages",
-  [EquipmentName.BELT_OF_STORM_GIANT_STRENGTH]: "Ceinturon de force de géant des tempêtes",
+  [EquipmentName.BELT_OF_HILL_GIANT_STRENGTH]:
+    "Ceinturon de force de géant des collines",
+  [EquipmentName.BELT_OF_FROST_GIANT_STRENGTH]:
+    "Ceinturon de force de géant de givre",
+  [EquipmentName.BELT_OF_STONE_GIANT_STRENGTH]:
+    "Ceinturon de force de géant de pierres",
+  [EquipmentName.BELT_OF_FIRE_GIANT_STRENGTH]:
+    "Ceinturon de force de géant de feu",
+  [EquipmentName.BELT_OF_CLOUD_GIANT_STRENGTH]:
+    "Ceinturon de force de géant des nuages",
+  [EquipmentName.BELT_OF_STORM_GIANT_STRENGTH]:
+    "Ceinturon de force de géant des tempêtes",
   [EquipmentName.BOOK_OF_EXALTED_DEEDS]: "Livre d'exaltation suprême",
   [EquipmentName.BOOK_OF_VILE_DARKNESS]: "Livre de noire vilénie",
   [EquipmentName.BOOTS_OF_ELVENKIND]: "Bottes elfiques",
   [EquipmentName.BOOTS_OF_LEVITATION]: "Bottes de lévitation",
   [EquipmentName.BOOTS_OF_SPEED]: "Bottes de rapidité",
-  [EquipmentName.BOOTS_OF_STRIDING_AND_SPRINGING]: "Bottes de marche et de saut",
+  [EquipmentName.BOOTS_OF_STRIDING_AND_SPRINGING]:
+    "Bottes de marche et de saut",
   [EquipmentName.BOOTS_OF_THE_WINTERLANDS]: "Bottes des contrées hivernales",
-  [EquipmentName.BOWL_OF_CAMMANDING_WATER_ELEMENTALS]: "Bol de contrôle des élémentaires de l'eau",
+  [EquipmentName.BOWL_OF_CAMMANDING_WATER_ELEMENTALS]:
+    "Bol de contrôle des élémentaires de l'eau",
   [EquipmentName.BRACERS_OF_ARCHERY]: "Bracelets d'archers",
   [EquipmentName.BRACERS_OF_DEFENSE]: "Bracelets de défense",
-  [EquipmentName.BRAZIER_OF_COMMANDING_FIRE_ELEMENTAL]: "Braséro de contrôle des élémentaires du feu",
+  [EquipmentName.BRAZIER_OF_COMMANDING_FIRE_ELEMENTAL]:
+    "Braséro de contrôle des élémentaires du feu",
   [EquipmentName.BROOCH_OF_SHIELDING]: "Broche de protection",
   [EquipmentName.BROOM_OF_FLYING]: "Balai volant",
   [EquipmentName.CANDLE_OF_INVOCATION]: "Cierge d'invocation",
@@ -412,7 +466,8 @@ export const EquipmentNameTextFr: EquipmentNameText = {
   [EquipmentName.CARPET_OF_FLYING_4_6]: "Tapis volant (4x6)",
   [EquipmentName.CARPET_OF_FLYING_5_7]: "Tapis volant (5x7)",
   [EquipmentName.CARPET_OF_FLYING_6_9]: "Tapis volant (6x9)",
-  [EquipmentName.CENSER_OF_CONTROLLING_AIR_ELEMENTALS]: "Encensoir de contrôle des élémentaires de l'air",
+  [EquipmentName.CENSER_OF_CONTROLLING_AIR_ELEMENTALS]:
+    "Encensoir de contrôle des élémentaires de l'air",
   [EquipmentName.CHIME_OF_OPENING]: "Carillon d'ouerture",
   [EquipmentName.CIRCLET_OF_BLASTING]: "Diadème de destruction",
   [EquipmentName.CLOAK_OF_ARACHNIDA]: "Cape de l'arachnide",
@@ -423,9 +478,12 @@ export const EquipmentNameTextFr: EquipmentNameText = {
   [EquipmentName.CLOAK_OF_THE_BAT]: "Cape de la chauve-souris",
   [EquipmentName.CLOAK_OF_THE_MANTA_RAY]: "Cape de la raie manta",
   [EquipmentName.CRYSTAL_BALL]: "Boule de cristal",
-  [EquipmentName.CRYSTAL_BALL_OF_MIND_READING]: "Boule de cristal de lecture de pensées",
-  [EquipmentName.CRYSTAL_BALL_OF_TELEPATHY]: "Boule de cristal de lecture de télépathie",
-  [EquipmentName.CRYSTAL_BALL_OF_TRUE_SEEING]: "Boule de cristal de vision véritable",
+  [EquipmentName.CRYSTAL_BALL_OF_MIND_READING]:
+    "Boule de cristal de lecture de pensées",
+  [EquipmentName.CRYSTAL_BALL_OF_TELEPATHY]:
+    "Boule de cristal de lecture de télépathie",
+  [EquipmentName.CRYSTAL_BALL_OF_TRUE_SEEING]:
+    "Boule de cristal de vision véritable",
   [EquipmentName.CUBE_OF_FORCE]: "Cube de force",
   [EquipmentName.CUBIC_GATE]: "Portail cubique",
   [EquipmentName.DAERNS_INSTANT_FORTRESS]: "Forteresse instantanée de Daern",
@@ -444,27 +502,38 @@ export const EquipmentNameTextFr: EquipmentNameText = {
   [EquipmentName.EYES_OF_CHARMING]: "Regard charmeur",
   [EquipmentName.EYES_OF_MINUTE_SEEING]: "Lentilles de netteté",
   [EquipmentName.EYES_OF_THE_EAGLE]: "Oeil de lynx",
-  [EquipmentName.FIGURINE_OF_WONDROUS_POWER_BRONZE_GRIFFON]: "Figurine merveilleuse (griffon de bronze)",
-  [EquipmentName.FIGURINE_OF_WONDROUS_POWER_EBONY_FLY]: "Figurine merveilleuse (mouche d'ébène)",
-  [EquipmentName.FIGURINE_OF_WONDROUS_POWER_GOLDEN_LIONS]: "Figurine merveilleuse (lions d'or)",
-  [EquipmentName.FIGURINE_OF_WONDROUS_POWER_IVORY_GOAT]: "Figurine merveilleuse (chèvre d'ivoire)",
-  [EquipmentName.FIGURINE_OF_WONDROUS_POWER_MARBLE_ELEPHANT]: "Figurine merveilleuse (éléphant de marbre)",
-  [EquipmentName.FIGURINE_OF_WONDROUS_POWER_OBSIDIAN_STEED]: "Figurine merveilleuse (destrier d'obsidienne)",
-  [EquipmentName.FIGURINE_OF_WONDROUS_POWER_ONYX_DOG]: "Figurine merveilleuse (chien d'onyx)",
-  [EquipmentName.FIGURINE_OF_WONDROUS_POWER_SERPENTINE_OWL]: "Figurine merveilleuse (chouette de serpentine)",
-  [EquipmentName.FIGURINE_OF_WONDROUS_POWER_SILVER_RAVEN]: "Figurine merveilleuse (corbeau d'argent)",
+  [EquipmentName.FIGURINE_OF_WONDROUS_POWER_BRONZE_GRIFFON]:
+    "Figurine merveilleuse (griffon de bronze)",
+  [EquipmentName.FIGURINE_OF_WONDROUS_POWER_EBONY_FLY]:
+    "Figurine merveilleuse (mouche d'ébène)",
+  [EquipmentName.FIGURINE_OF_WONDROUS_POWER_GOLDEN_LIONS]:
+    "Figurine merveilleuse (lions d'or)",
+  [EquipmentName.FIGURINE_OF_WONDROUS_POWER_IVORY_GOAT]:
+    "Figurine merveilleuse (chèvre d'ivoire)",
+  [EquipmentName.FIGURINE_OF_WONDROUS_POWER_MARBLE_ELEPHANT]:
+    "Figurine merveilleuse (éléphant de marbre)",
+  [EquipmentName.FIGURINE_OF_WONDROUS_POWER_OBSIDIAN_STEED]:
+    "Figurine merveilleuse (destrier d'obsidienne)",
+  [EquipmentName.FIGURINE_OF_WONDROUS_POWER_ONYX_DOG]:
+    "Figurine merveilleuse (chien d'onyx)",
+  [EquipmentName.FIGURINE_OF_WONDROUS_POWER_SERPENTINE_OWL]:
+    "Figurine merveilleuse (chouette de serpentine)",
+  [EquipmentName.FIGURINE_OF_WONDROUS_POWER_SILVER_RAVEN]:
+    "Figurine merveilleuse (corbeau d'argent)",
   [EquipmentName.FOLDING_BOAT]: "Bateau pliable",
   [EquipmentName.GAUNTLETS_OF_OGRE_POWER]: "Gantelets de puissance d'ogre",
   [EquipmentName.GEM_OF_BRIGHTNESS]: "Gemme lumineuse",
   [EquipmentName.GEM_OF_SEEING]: "Gemme de vision",
   [EquipmentName.GLOVES_OF_MISSILE_SNARING]: "Gants piégeurs de projectiles",
-  [EquipmentName.GLOVES_OF_SWIMMING_AND_CLIMBING]: "Gants de nage et d'escalade",
+  [EquipmentName.GLOVES_OF_SWIMMING_AND_CLIMBING]:
+    "Gants de nage et d'escalade",
   [EquipmentName.GLOVES_OF_THIEVERY]: "Gants de cambrioleur",
   [EquipmentName.GOGGLES_OF_NIGHT]: "Lunettes du nyctalope",
   [EquipmentName.HAT_OF_DISGUISE]: "Chapeau de déguisement",
   [EquipmentName.HEADBAND_OF_INTELLECT]: "Bandeau d'intelligence",
   [EquipmentName.HELM_OF_BRILLANCE]: "Heaume scintillant",
-  [EquipmentName.HELM_OF_COMPREHENDING_LANGUAGES]: "Heaume de compréhension des langages",
+  [EquipmentName.HELM_OF_COMPREHENDING_LANGUAGES]:
+    "Heaume de compréhension des langages",
   [EquipmentName.HELM_OF_TELEPATHY]: "Heaume de télépathie",
   [EquipmentName.HELM_OF_TELEPORTATION]: "Heaume de téléportation",
   [EquipmentName.HEWARDS_HANDY_HAVERSACK]: "Havresac magique d'Hévard",
@@ -475,18 +544,26 @@ export const EquipmentNameTextFr: EquipmentNameText = {
   [EquipmentName.HORN_OF_VALHALLA_IRON]: "Cor du Valhalla (fer)",
   [EquipmentName.HORSESHOES_OF_A_ZEPHYR]: "Fers du zéphyr",
   [EquipmentName.HORSESHOE_OF_SPEED]: "Fers de rapidité",
-  [EquipmentName.INSTRUMENT_OF_THE_BARDS_ANSTRUTH_HARP]: "Instrument de barde, Harpe d'Anstruth",
-  [EquipmentName.INSTRUMENT_OF_THE_BARDS_CANAITH_MANDOLIN]: "Instrument de barde, Mandoline de Canaith",
-  [EquipmentName.INSTRUMENT_OF_THE_BARDS_CLI_LYRE]: "Instrument de barde, Lyre de Cli",
-  [EquipmentName.INSTRUMENT_OF_THE_BARDS_DOSS_LUTH]: "Instrument de barde, Luth de Doss",
-  [EquipmentName.INSTRUMENT_OF_THE_BARDS_FOCHLUAN_BANDORE]: "Instrument de barde, Bandore de Fochlucan",
-  [EquipmentName.INSTRUMENT_OF_THE_BARDS_MAC_FUIRMIDH_CITTERN]: "Instrument de barde, Cistre de Mac-Fuirmidh",
-  [EquipmentName.INSTRUMENT_OF_THE_BARDS_OLLAMH_HARP]: "Instrument de barde, Harpe d'Ollamh",
+  [EquipmentName.INSTRUMENT_OF_THE_BARDS_ANSTRUTH_HARP]:
+    "Instrument de barde, Harpe d'Anstruth",
+  [EquipmentName.INSTRUMENT_OF_THE_BARDS_CANAITH_MANDOLIN]:
+    "Instrument de barde, Mandoline de Canaith",
+  [EquipmentName.INSTRUMENT_OF_THE_BARDS_CLI_LYRE]:
+    "Instrument de barde, Lyre de Cli",
+  [EquipmentName.INSTRUMENT_OF_THE_BARDS_DOSS_LUTH]:
+    "Instrument de barde, Luth de Doss",
+  [EquipmentName.INSTRUMENT_OF_THE_BARDS_FOCHLUAN_BANDORE]:
+    "Instrument de barde, Bandore de Fochlucan",
+  [EquipmentName.INSTRUMENT_OF_THE_BARDS_MAC_FUIRMIDH_CITTERN]:
+    "Instrument de barde, Cistre de Mac-Fuirmidh",
+  [EquipmentName.INSTRUMENT_OF_THE_BARDS_OLLAMH_HARP]:
+    "Instrument de barde, Harpe d'Ollamh",
   [EquipmentName.IOUN_STONE_OF_ABSORPTION]: "Pierre de Ioun d'absoption",
   [EquipmentName.IOUN_STONE_OF_AGILITY]: "Pierre de Ioun d'agilité",
   [EquipmentName.IOUN_STONE_OF_AWARENESS]: "Pierre de Ioun de vigilance",
   [EquipmentName.IOUN_STONE_OF_FORTITUDE]: "Pierre de Ioun de vigueur",
-  [EquipmentName.IOUN_STONE_OF_GREATER_ABSORPTION]: "Pierre de Ioun d'absoption supérieure",
+  [EquipmentName.IOUN_STONE_OF_GREATER_ABSORPTION]:
+    "Pierre de Ioun d'absoption supérieure",
   [EquipmentName.IOUN_STONE_OF_INSIGHT]: "Pierre de Ioun d'intuition",
   [EquipmentName.IOUN_STONE_OF_INTELLECT]: "Pierre de Ioun d'intellect",
   [EquipmentName.IOUN_STONE_OF_LEADERSHIP]: "Pierre de Ioun du dirigeant",
@@ -496,12 +573,18 @@ export const EquipmentNameTextFr: EquipmentNameText = {
   [EquipmentName.IOUN_STONE_OF_RESERVE]: "Pierre de Ioun de réserve",
   [EquipmentName.IOUN_STONE_OF_STRENGTH]: "Pierre de Ioun de force",
   [EquipmentName.IOUN_STONE_OF_SUSTENANCE]: "Pierre de Ioun de nourriture",
-  [EquipmentName.IOUN_STONE_OF_SUPREME_INTELLECT]: "Pierre de Ioun d'intellect suprême",
-  [EquipmentName.IOUN_STONE_OF_HISTORICAL_KNOWLEDGE]: "Pierre de Ioun de connaissance historique",
-  [EquipmentName.IOUN_STONE_OF_NATURAL_KNOWLEDGE]: "Pierre de Ioun de connaissance naturelle",
-  [EquipmentName.IOUN_STONE_OF_RELIGIOUS_KNOWLEDGE]: "Pierre de Ioun de connaissance religieuse",
-  [EquipmentName.IOUN_STONE_OF_LANGUAGE_KNOWLEDGE]: "Pierre de Ioun de connaissance des langues",
-  [EquipmentName.IOUN_STONE_OF_SELF_PRESERVATION]: "Pierre de Ioun de préservation de soi",
+  [EquipmentName.IOUN_STONE_OF_SUPREME_INTELLECT]:
+    "Pierre de Ioun d'intellect suprême",
+  [EquipmentName.IOUN_STONE_OF_HISTORICAL_KNOWLEDGE]:
+    "Pierre de Ioun de connaissance historique",
+  [EquipmentName.IOUN_STONE_OF_NATURAL_KNOWLEDGE]:
+    "Pierre de Ioun de connaissance naturelle",
+  [EquipmentName.IOUN_STONE_OF_RELIGIOUS_KNOWLEDGE]:
+    "Pierre de Ioun de connaissance religieuse",
+  [EquipmentName.IOUN_STONE_OF_LANGUAGE_KNOWLEDGE]:
+    "Pierre de Ioun de connaissance des langues",
+  [EquipmentName.IOUN_STONE_OF_SELF_PRESERVATION]:
+    "Pierre de Ioun de préservation de soi",
   [EquipmentName.IRON_BANDS_OF_BILARRO]: "Liens de fer de Bilarro",
   [EquipmentName.IRON_FLASK]: "Flasque de fer",
   [EquipmentName.KEOGHTOMS_OINTMENT]: "Baume de Keoghtom",
@@ -524,15 +607,17 @@ export const EquipmentNameTextFr: EquipmentNameText = {
   [EquipmentName.ORB_OF_DRAGONKIND]: "Orbe des dragons",
   [EquipmentName.PEARL_OF_POWER]: "Perle de puissance",
   [EquipmentName.PERIAPT_OF_HEALTH]: "Amulette de santé",
-  [EquipmentName.PERIAPT_OF_PROOF_AGAINST_POISON]: "Amulette de protection contre le poison",
-  [EquipmentName.PERIAPT_OF_WOUND_CLOSURE]: "Amulette de cicatrisation"        ,
+  [EquipmentName.PERIAPT_OF_PROOF_AGAINST_POISON]:
+    "Amulette de protection contre le poison",
+  [EquipmentName.PERIAPT_OF_WOUND_CLOSURE]: "Amulette de cicatrisation",
   [EquipmentName.PIPES_OF_HAUNTING]: "Flûte terrifiante",
   [EquipmentName.PIPES_OF_THE_SEWERS]: "Flûte des égouts",
   [EquipmentName.PORTABLE_HOLE]: "Puits portable",
   [EquipmentName.QUAALS_FEATHER_TOKEN_ANCHOR]: "Plume magique de Quaal (ancre)",
   [EquipmentName.QUAALS_FEATHER_TOKEN_BIRD]: "Plume magique de Quaal (oiseau)",
   [EquipmentName.QUAALS_FEATHER_TOKEN_FAN]: "Plume magique de Quaal (éventail)",
-  [EquipmentName.QUAALS_FEATHER_TOKEN_SWAN_BOAT]: "Plume magique de Quaal (bateau-cygne)",
+  [EquipmentName.QUAALS_FEATHER_TOKEN_SWAN_BOAT]:
+    "Plume magique de Quaal (bateau-cygne)",
   [EquipmentName.QUAALS_FEATHER_TOKEN_TREE]: "Plume magique de Quaal (arbre)",
   [EquipmentName.QUAALS_FEATHER_TOKEN_WHIP]: "Plume magique de Quaal (fouet)",
   [EquipmentName.QUIVER_OF_EHLONNA]: "Carquois d'ehlonna",
@@ -549,13 +634,15 @@ export const EquipmentNameTextFr: EquipmentNameText = {
   [EquipmentName.SLIPPERS_OF_SPIDER_CLIMBING]: "Chaussons de l'araignée",
   [EquipmentName.SOVEREIGN_GLUE]: "Colle universelle",
   [EquipmentName.SPHERE_OF_ANNIHILATION]: "Sphère d'annihilation",
-  [EquipmentName.STONE_OF_CONTROLLING_EARTH_ELEMENTALS]: "Pierre de contrôle des élémentaires de la terre",
+  [EquipmentName.STONE_OF_CONTROLLING_EARTH_ELEMENTALS]:
+    "Pierre de contrôle des élémentaires de la terre",
   [EquipmentName.STONE_OF_GOOD_LUCK]: "Pierre porte-bonheur",
   [EquipmentName.TALISMAN_OF_PURE_GOOD]: "Talisman du bien ultime",
   [EquipmentName.TALISMAN_OF_THE_SPHERE]: "Talisman de la sphère",
   [EquipmentName.TALISMAN_OF_ULTIMATE_EVIL]: "Talisman du mal ultime",
   [EquipmentName.TOME_OF_CLEAR_THOUGHT]: "Traité de perspicacité",
-  [EquipmentName.TOME_OF_LEADERSHIP_AND_INFLUENCE]: "Traité d'autorité et d'influence",
+  [EquipmentName.TOME_OF_LEADERSHIP_AND_INFLUENCE]:
+    "Traité d'autorité et d'influence",
   [EquipmentName.TOME_OF_THE_STILLED_TONGUE]: "Tome de la langue nouée",
   [EquipmentName.TOME_OF_UNDERSTANDING]: "Traité de compréhension",
   [EquipmentName.UNIVERSAL_SOLVENT]: "Solvant universel",

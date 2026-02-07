@@ -57,6 +57,7 @@ export default function EquipmentCard({
       <ToggableBody isOpen={isOpen}>
         <EquipmentDescription
           item={item}
+          lang={lang}
           isReadonly={isReadonly}
           text={text.description}
           onAddClicked={(amountToAdd) => handleOnAddClicked(amountToAdd)}

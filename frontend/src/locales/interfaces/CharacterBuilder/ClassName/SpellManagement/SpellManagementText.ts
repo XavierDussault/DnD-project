@@ -19,8 +19,9 @@ export default interface SpellManagementText {
     cantripsKnown: string;
     knownSpells: string;
     preparedSpells: string;
-    inputPlaceholder: string;
     buttonsLabel: string;
     spellNames: SpellText;
+    searchLabel:string;
+    searchPlaceholder: string;
   };
 }
