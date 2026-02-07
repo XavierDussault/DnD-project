@@ -1,6 +1,6 @@
 import { CHOOSABLE_LANGUAGES } from "~dtos/enums/languages/languages";
 import { OptionGroup } from "../classes/character-class";
-import { ALL_TOOLS } from "~dtos/constants/equipment/tool";
+import { TOOLS_2014 } from "~dtos/constants/equipment/tool";
 import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
 import { FEATS } from "../feats";
 import { Choices } from "~dtos/dto/character-dto";
@@ -30,7 +30,7 @@ export function getToolsChoices(
     section,
     type: "tools",
     isInfinite: false,
-    options: ALL_TOOLS.filter(
+    options: TOOLS_2014.filter(
       (tool) => !categories || categories.includes(tool.category),
     ).map((tool) => ({
       value: tool.name,

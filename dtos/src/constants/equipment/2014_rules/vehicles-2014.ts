@@ -1,18 +1,27 @@
-import { Vehicle } from "~dtos/constants/equipment/equipment";
 import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
+import { ToolName } from "~dtos/enums/equipment/tools/tool-name";
 import { MoneyType } from "~dtos/enums/money-type";
 import { Source } from "~dtos/enums/source";
+import { Vehicle, VEHICLES_AIR, VEHICLES_LAND, VEHICLES_WATER } from "../tool";
 
 const base = (
   equipmentType: EquipmentType,
   value: number,
+  toolName:
+    | ToolName.VEHICLES_LAND
+    | ToolName.VEHICLES_WATER
+    | ToolName.VEHICLES_AIR,
   weight?: number,
   speed?: number,
 ) => ({
+  ...([VEHICLES_LAND, VEHICLES_WATER, VEHICLES_AIR].find(
+    (vehicle) => vehicle.name === toolName,
+  ) as Vehicle),
   equipmentType,
   speed,
+  toolName,
   image:
     "https://www.dndbeyond.com/content/1-1-108-0/skins/waterdeep/images/icons/equipment/vehicle.jpg",
   canStack: false,
@@ -46,52 +55,53 @@ const base = (
 
 export const VEHICLES_2014: Vehicle[] = [
   {
+    ...base(EquipmentType.VEHICLE_LAND, 100, ToolName.VEHICLES_LAND, 600),
     name: EquipmentName.CARRIAGE,
-    ...base(EquipmentType.VEHICLE_LAND, 100, 600),
   },
   {
+    ...base(EquipmentType.VEHICLE_LAND, 15, ToolName.VEHICLES_LAND, 200),
     name: EquipmentName.CART,
-    ...base(EquipmentType.VEHICLE_LAND, 15, 200),
   },
   {
+    ...base(EquipmentType.VEHICLE_LAND, 250, ToolName.VEHICLES_LAND, 100),
     name: EquipmentName.CHARIOT,
-    ...base(EquipmentType.VEHICLE_LAND, 250, 100),
   },
   {
+    ...base(EquipmentType.VEHICLE_LAND, 20, ToolName.VEHICLES_LAND, 300),
     name: EquipmentName.SLED,
-    ...base(EquipmentType.VEHICLE_LAND, 20, 300),
   },
   {
+    ...base(EquipmentType.VEHICLE_LAND, 35, ToolName.VEHICLES_LAND, 400),
     name: EquipmentName.WAGON,
-    ...base(EquipmentType.VEHICLE_LAND, 35, 400),
   },
   {
+    ...base(EquipmentType.VEHICLE_WATER, 30000, ToolName.VEHICLES_WATER, 4),
     name: EquipmentName.GALLEY,
-    ...base(EquipmentType.VEHICLE_WATER, 30000, 0, 4),
   },
   {
+    ...base(EquipmentType.VEHICLE_WATER, 3000, ToolName.VEHICLES_WATER, 1),
     name: EquipmentName.KEELBOAT,
-    ...base(EquipmentType.VEHICLE_WATER, 3000, 0, 1),
   },
   {
+    ...base(EquipmentType.VEHICLE_WATER, 10000, ToolName.VEHICLES_WATER, 3),
     name: EquipmentName.LONGSHIP,
-    ...base(EquipmentType.VEHICLE_WATER, 10000, 0, 3),
   },
   {
+    ...base(EquipmentType.VEHICLE_WATER, 50, ToolName.VEHICLES_WATER, 1.5),
     name: EquipmentName.ROWBOAT,
-    ...base(EquipmentType.VEHICLE_WATER, 50, 100, 1.5),
   },
   {
+    ...base(EquipmentType.VEHICLE_WATER, 10000, ToolName.VEHICLES_WATER, 2),
     name: EquipmentName.SAILING_SHIP,
-    ...base(EquipmentType.VEHICLE_WATER, 10000, 0, 2),
   },
   {
+    ...base(EquipmentType.VEHICLE_WATER, 25000, ToolName.VEHICLES_WATER, 2.5),
     name: EquipmentName.WARSHIP,
-    ...base(EquipmentType.VEHICLE_WATER, 25000, 0, 2.5),
   },
   {
+    ...base(EquipmentType.VEHICLE_AIR, 20000, ToolName.VEHICLES_AIR, 8),
     name: EquipmentName.AIRSHIP,
-    ...base(EquipmentType.VEHICLE_AIR, 20000, 0, 8),
+
     source: Source.DUNGEON_MASTER_GUIDE,
   },
 ];

@@ -58,6 +58,20 @@ export interface Tool extends Equipment {
   weight: number;
 }
 
+export interface Vehicle extends Tool {
+  toolName: ToolName.VEHICLES_LAND | ToolName.VEHICLES_WATER | ToolName.VEHICLES_AIR;
+  cost: Money;
+  speed?: number;
+}
+
+export interface WaterVehicle extends Vehicle {
+  speed: number;
+}
+
+export interface AirVehicle extends Vehicle {
+  speed: number;
+}
+
 export const ALCHEMIST_SUPPLIES: Tool = {
   ...base(ToolCategory.ARTISAN),
   name: ToolName.ALCHEMIST_SUPPLIES,
@@ -365,7 +379,7 @@ export const VEHICLES_AIR: Tool = {
   weight: 0,
 };
 
-export const ALL_TOOLS: Tool[] = [
+export const TOOLS_2014: Tool[] = [
   ALCHEMIST_SUPPLIES,
   BREWER_SUPPLIES,
   CALLIGRAPHER_SUPPLIES,

@@ -8,7 +8,7 @@ import {
 } from "~dtos/enums/equipment/weapon-classification";
 import { SKILLS } from "../skills";
 import { Source } from "~dtos/enums/source";
-import { ALL_TOOLS } from "~dtos/constants/equipment/tool";
+import { TOOLS_2014 } from "~dtos/constants/equipment/tool";
 import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import {
@@ -41,7 +41,7 @@ export const BARD_2014: CharacterClass = {
       WeaponGroupName.SHORTBOW,
     ],
     tools: {
-      types: ALL_TOOLS.filter(
+      types: TOOLS_2014.filter(
         (tool) => tool.category === ToolCategory.INSTRUMENTS,
       ),
       maxOptions: 3,

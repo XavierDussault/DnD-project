@@ -6,7 +6,7 @@ import {
   WeaponCategory,
   WeaponGroupName,
 } from "~dtos/enums/equipment/weapon-classification";
-import { ALL_TOOLS } from "~dtos/constants/equipment/tool";
+import { TOOLS_2014 } from "~dtos/constants/equipment/tool";
 import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
 import {
   ACROBATICS,
@@ -40,7 +40,7 @@ export const MONK_2014: CharacterClass = {
     armor: [],
     weapons: [WeaponCategory.SIMPLE, WeaponGroupName.SHORTSWORD],
     tools: {
-      types: ALL_TOOLS.filter((tool) =>
+      types: TOOLS_2014.filter((tool) =>
         [ToolCategory.INSTRUMENTS, ToolCategory.ARTISAN].includes(
           tool.category,
         ),

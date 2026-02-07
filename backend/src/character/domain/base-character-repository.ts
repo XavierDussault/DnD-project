@@ -13,7 +13,7 @@ import { CharacterRepository } from 'src/character/domain/character-repository';
 import { CharacterNotFoundException } from 'src/character/domain/exceptions/character-not-found-exception';
 import Spell, { ALL_SPELLS } from '~dtos/constants/spells/spell';
 import { SKILLS } from '~dtos/constants/skills';
-import { ALL_TOOLS } from '~dtos/constants/equipment/tool';
+import { TOOLS_2014 } from '~dtos/constants/equipment/tool';
 import { ALL_LANGUAGES } from '~dtos/enums/languages/languages';
 import { ClassName } from '~dtos/enums/class-name';
 import { Size } from '~dtos/enums/size';
@@ -198,7 +198,7 @@ export abstract class BaseCharacterRepository<TDbModel>
   }
 
   private mapTools(tools: string[]) {
-    return tools.map((tool) => ALL_TOOLS.find((t) => t?.name === tool));
+    return tools.map((tool) => TOOLS_2014.find((t) => t?.name === tool));
   }
 
   private mapSkills(skills: string[]) {

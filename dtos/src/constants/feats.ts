@@ -16,7 +16,7 @@ import {
 import { ClassName } from "~dtos/enums/class-name";
 import { mapManeuver } from "./subClasses/Fighter/fighterHelper";
 import { WEAPON_GROUPS } from "~dtos/constants/equipment/weapon-group";
-import { ALL_TOOLS } from "~dtos/constants/equipment/tool";
+import { TOOLS_2014 } from "~dtos/constants/equipment/tool";
 import { SKILLS } from "./skills";
 import { getTotalAbilityScore } from "./utils/classes-utils";
 import { LimitedUse } from "~dtos/types/limited-use";
@@ -2079,7 +2079,7 @@ const SKILLED: Feat = {
           value: skill.name,
           type: "skill",
         })),
-        ...ALL_TOOLS.map((tool) => ({
+        ...TOOLS_2014.map((tool) => ({
           text: tool.name,
           value: tool.name,
           type: "tool",

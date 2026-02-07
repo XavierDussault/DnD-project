@@ -82,15 +82,6 @@ export interface Weapon extends Equipment {
     range?: { min: number; max: number };
 }
 
-export interface Vehicle extends Equipment {
-  cost: Money;
-  speed?: number;
-}
-
-export interface WaterVehicle extends Vehicle {
-  speed: number;
-}
-
 export interface Mount extends Equipment {
   speed: number;
   carryingCapacity: number;

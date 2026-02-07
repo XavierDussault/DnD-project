@@ -5,7 +5,7 @@ import { Character, Choice, Choices } from 'src/character/domain/character';
 import { FeatName } from '~dtos/enums/feat-name';
 import { CharacterProficiencyService } from '../../character-proficiencies.service';
 import { SKILLS } from '~dtos/constants/skills';
-import { ALL_TOOLS } from '~dtos/constants/equipment/tool';
+import { TOOLS_2014 } from '~dtos/constants/equipment/tool';
 import { Ability } from '~dtos/enums/ability';
 import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
 import { ClassFeatureName } from '~dtos/enums/class-feature-name';
@@ -141,7 +141,7 @@ export class FeatChoiceHandler extends ChoiceHandler {
       const value = choice.value;
 
       const isSkill = SKILLS.some((skill) => skill.name === value);
-      const isTool = ALL_TOOLS.some((tool) => tool.name === value);
+      const isTool = TOOLS_2014.some((tool) => tool.name === value);
 
       if (isSkill) {
         this.proficiencyService.addProficiency(character, 'skills', value);

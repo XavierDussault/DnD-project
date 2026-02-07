@@ -8,7 +8,7 @@ import { Skill, SKILLS } from '~dtos/constants/skills';
 import { Ability } from '~dtos/enums/ability';
 import { ArmorType } from '~dtos/enums/armor-type';
 import { ALL_LANGUAGES, Language } from '~dtos/enums/languages/languages';
-import { ALL_TOOLS, Tool } from '~dtos/constants/equipment/tool';
+import { TOOLS_2014, Tool } from '~dtos/constants/equipment/tool';
 import {
   WeaponCategory,
   WeaponGroupName,
@@ -51,7 +51,7 @@ export class CharacterProficiencyService {
   private readonly PROFICIENCY_SOURCES = {
     armor: Object.values(ArmorType),
     weapons: [...Object.values(WeaponCategory), ...Object.values(WeaponGroupName)],
-    tools: ALL_TOOLS,
+    tools: TOOLS_2014,
     languages: ALL_LANGUAGES,
     savingThrows: Object.values(Ability),
     skills: SKILLS,
