@@ -214,7 +214,9 @@ export abstract class BaseCharacterRepository<TDbModel>
   private mapProficienciesToDB(character: Character) {
     return {
       ...character.proficiencies,
-      tools: character.proficiencies.tools.map((tool) => tool?.name),
+      tools: character.proficiencies.tools
+        .map((tool) => tool?.name)
+        .filter((name) => Object.values(ToolName).includes(name as ToolName)) as ToolName[],
       skills: character.proficiencies.skills.map((skill) => skill?.name),
       languages: character.proficiencies.languages.map((l) => l?.name),
     };
