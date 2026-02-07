@@ -179,12 +179,12 @@ export default function EquipmentFilters({
               <div className="flex flex-wrap mt-1">
                 {typeFilters.buttons.map((filter) => (
                   <div
-                    className="flex-1/5 m-0 pt-0 px-0.5 pb-1 w-15"
+                    className="xs:flex-1/4 flex-1/3 m-0 pt-0 px-0.5 pb-1 w-15"
                     key={filter.key}
                   >
                     <button
                       className={clsx([
-                        "border border-[#96bf6b] text-nowrap text-[11px] w-full min-w-7.5 gap-1.5 py-1.25 px-3 items-center rounded-sm box-border cursor-pointer inline-flex font-roboto font-medium justify-center leading-[1.7333] no-underline uppercase transition-all duration-250 m-0 align-baseline",
+                        "border border-[#96bf6b] text-nowrap text-[8px] xs:text-[11px] w-full min-w-7.5 gap-1.5 py-1.25 px-3 items-center rounded-sm box-border cursor-pointer inline-flex font-roboto font-medium justify-center leading-[1.7333] no-underline uppercase transition-all duration-250 m-0 align-baseline",
                         filter.values.every((type) =>
                           selectedTypes.includes(type),
                         ) &&
@@ -201,10 +201,10 @@ export default function EquipmentFilters({
                   </div>
                 ))}
               </div>
-              <div className="flex flex-nowrap mt-2.5">
+              <div className="flex flex-wrap mt-2.5">
                 {typeFilters.checkbox.map((filter) => (
                   <div
-                    className="flex-1/4 items-center flex pt-0 px-0 pb-2.5"
+                    className="xs:flex-1/4 flex-1/3 items-center flex pt-0 px-0 pb-2.5"
                     key={filter.key}
                   >
                     <div

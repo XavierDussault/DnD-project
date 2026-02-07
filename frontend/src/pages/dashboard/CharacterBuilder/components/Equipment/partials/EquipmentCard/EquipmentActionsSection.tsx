@@ -36,7 +36,7 @@ export default function EquipmentActionsSection({
   };
   const renderToggleEquipButton = () => (
     <button
-      className={`min-w-10.75  border-[#96bf6b] text-[8px] min-h-5.5 p-1.25 border rounded-[3px] inline-block uppercase transition-all duration-50 hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]
+      className={`min-w-10.75 border-[#96bf6b] text-[8px] min-h-5.5 p-1.25 border rounded-[3px] inline-block uppercase transition-all duration-50 hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]
         ${
           isAdded
             ? "bg-[#96bf6b] text-white hover:bg-[#96bf6b] hover:text-white"
@@ -56,7 +56,7 @@ export default function EquipmentActionsSection({
       {isReadonly ? (
         <>
           <div>
-            <div className="min-w-75 items-center flex justify-center mb-2.5 w-full">
+            <div className="min-w-75 items-center flex flex-col xs:flex-row justify-center mb-2.5 w-full">
               <div className="font-bold mr-1.25">{text.amountToAdd}</div>
               <div className="items-center flex">
                 <div>
