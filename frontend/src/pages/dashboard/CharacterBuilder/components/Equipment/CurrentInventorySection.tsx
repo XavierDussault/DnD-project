@@ -103,7 +103,7 @@ export default function CurrentInventorySection({
     <>
       <EquipmentSectionHeader
         title={`${sectionText.tabTitle} (${
-          character?.inventory.items.length ?? 0
+          character?.inventory.items.flat().length ?? 0
         })`}
         endContent={`${sectionText.totalWeight}: ${getTotalWeight(
           mappedEquipmentItems,
@@ -112,7 +112,7 @@ export default function CurrentInventorySection({
         onOpen={setIsOpen}
       />
       <EquipmentSectionBody isOpen={isOpen}>
-        {character?.inventory.items.length ? (
+        {character?.inventory.items.flat().length ? (
           mappedEquipmentItems.map((item, idx) => (
             <EquipmentCard
               key={`${item.equipment.name}-${idx}`}

@@ -80,7 +80,7 @@ export default function AddInventoryItemsSection({
           <div className="text-center mt-3">
             <button
               onClick={loadMore}
-              className={`block w-full align-baseline m-0 font-roboto-condensed text-[10px] bg-[#96bf6b] border-[#96bf6b] text-white py-2.25 px-3.75 border rounded-[3px] uppercase transition-all duration-50 hover:bg-[#96bf6b] hover:text-white hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]`}
+              className={`block w-full align-baseline m-0 font-roboto-condensed text-[10px] bg-[#96bf6b] border-[#96bf6b] text-white py-2.25 px-3.75 border rounded-[3px] uppercase transition-all duration-50 hover:bg-[#96bf6b] hover:text-white hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:hover:shadow-none disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]`}
             >
               {sectionText.loadMore}
             </button>
