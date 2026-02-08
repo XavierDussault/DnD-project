@@ -129,11 +129,11 @@ function CustomSelect({
             <button
               type="button"
               className={`inline-flex w-full justify-between gap-0.5 rounded-md border bg-white px-3 py-2.5 text-left ${
-                !value || value === "" ? " border-[#1c9aef]" : ""
+                !allowEmpty && (!value || value === "") ? " border-[#1c9aef]" : ""
               }`}
               onClick={toggleDropdown}
             >
-              <span className="overflow-hidden text-nowrap">
+              <span className="overflow-hidden text-nowrap leading-6">
                 {options
                   .flatMap((opt) => ("options" in opt ? opt.options : [opt]))
                   .find((option: Option) => option.value === value)?.text ??
