@@ -258,6 +258,7 @@ export class CharacterService {
         background: [],
         species: [],
         abilityScores: [],
+        equipment: [],
       },
       proficiencies: {
         armor: [],

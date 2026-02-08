@@ -74,7 +74,7 @@ const BASE_AMMUNITIONS: Equipment[] = [
   },
   {
     ...base('Crossbow Bolts', "carreaux d'arbalète"),
-    name: EquipmentName.CROSBOW_BOLTS,
+    name: EquipmentName.CROSSBOW_BOLTS,
     weight: 1.5,
     cost: { value: 1, currency: MoneyType.GOLD },
   },

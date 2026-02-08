@@ -1,7 +1,16 @@
-import { ClassName } from "~dtos/enums/class-name";
-import { CharacterClass } from "./character-class";
 import { Ability } from "~dtos/enums/ability";
-import { WeaponGroupName } from "~dtos/enums/equipment/weapon-classification";
+import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { ClassName } from "~dtos/enums/class-name";
+import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
+import {
+  WeaponCategory,
+  WeaponGroupName,
+} from "~dtos/enums/equipment/weapon-classification";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
+import { Source } from "~dtos/enums/source";
+import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
+import { ARCANE_FOCUSES_2014 } from "../equipment/2014_rules/arcane-focus-2014";
+import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
 import {
   ARCANA,
   DECEPTION,
@@ -10,16 +19,13 @@ import {
   PERSUASION,
   RELIGION,
 } from "../skills";
-import { Source } from "~dtos/enums/source";
-import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { SORCERER_SUBCLASSES } from "../subClasses/Sorcerer/sorcerer-subclasses";
 import {
   getAbilityScoresImprovementBaseOptions,
   mapMetamagic,
 } from "../utils/classes-utils";
+import { CharacterClass } from "./character-class";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
-import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
-import { SORCERER_SUBCLASSES } from "../subClasses/Sorcerer/sorcerer-subclasses";
-import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export const SORCERER_2014: CharacterClass = {
   type: ClassName.SORCERER,
@@ -53,6 +59,94 @@ export const SORCERER_2014: CharacterClass = {
   edition: 2014,
   spellCastingMethod: "learned",
   subclasses: SORCERER_SUBCLASSES,
+  startingEquipment: {
+    equipment: {
+      groups: [
+        [
+          {
+            quantity: 1,
+            requireProficiency: false,
+            en: "a light crossbow and 20 bolts",
+            fr: "une arbalète légère et 20 carreaux",
+            bundleItems: [
+              { name: WeaponGroupName.LIGHT_CROSSBOW, quantity: 1 },
+              { name: EquipmentName.CROSSBOW_BOLTS, quantity: 20 },
+            ],
+          },
+          {
+            quantity: 1,
+            requireProficiency: false,
+            en: "any simple weapon",
+            fr: "n'importe quelle arme courante",
+            choices: {
+              type: "weapons",
+              isInfinite: false,
+              section: "equipment",
+              options: BASE_WEAPONS_2014.filter(
+                (weapon) =>
+                  weapon.weaponGroup.category === WeaponCategory.SIMPLE,
+              ).map((weapon) => ({
+                text: weapon.name,
+                value: weapon.name,
+              })),
+              upgrades: { times: 1 },
+            },
+          },
+        ],
+        [
+          {
+            name: EquipmentName.COMPONENT_POUCH,
+            quantity: 1,
+            requireProficiency: false,
+            en: "a component pouch",
+            fr: "une sacoche à composantes",
+          },
+          {
+            quantity: 1,
+            requireProficiency: false,
+            en: "an arcane focus",
+            fr: "un focus arcanique",
+            choices: {
+              type: "arcaneFocuses",
+              isInfinite: false,
+              section: "equipment",
+              options: ARCANE_FOCUSES_2014.map((focus) => ({
+                text: focus.name,
+                value: focus.name,
+              })),
+              upgrades: { times: 1 },
+            },
+          },
+        ],
+        [
+          {
+            name: EquipmentName.DUNGEONEERS_PACK,
+            quantity: 1,
+            requireProficiency: false,
+            en: "a dungeoneer's pack",
+            fr: "un paquetage d'exploration souterraine",
+          },
+          {
+            name: EquipmentName.EXPLORERS_PACK,
+            quantity: 1,
+            requireProficiency: false,
+            en: "an explorer's pack",
+            fr: "un paquetage d'explorateur",
+          },
+        ],
+        [
+          {
+            name: WeaponGroupName.DAGGER,
+            quantity: 2,
+            en: "two daggers",
+            fr: "deux dagues",
+            requireProficiency: false,
+          },
+        ],
+      ],
+    },
+    gold: { diceAmount: 3, multiplied: true },
+  },
   table: {
     columns: [
       {

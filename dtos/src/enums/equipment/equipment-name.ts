@@ -181,7 +181,7 @@ export enum EquipmentName {
   BLOWGUN_NEEDLES = "Blowgun Needles",
   BULLETS_MODERN = "Bullets, Modern",
   BULLETS_RENAISSANCE = "Bullets, Renaissance",
-  CROSBOW_BOLTS = "Crossbow Bolts",
+  CROSSBOW_BOLTS = "Crossbow Bolts",
   SLING_BULLETS = "Sling Bullets",
 
   //Poison

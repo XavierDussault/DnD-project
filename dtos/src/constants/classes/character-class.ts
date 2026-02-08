@@ -1,13 +1,24 @@
+import { Tool } from "~dtos/constants/equipment/tool";
+import { Choices } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
+import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
-import { Tool } from "~dtos/constants/equipment/tool";
+import { Condition } from "~dtos/enums/conditions";
+import { DamageType } from "~dtos/enums/damage-type";
 import {
   WeaponCategory,
   WeaponGroupName,
 } from "~dtos/enums/equipment/weapon-classification";
+import { Language } from "~dtos/enums/languages/languages";
+import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
+import { SubClassName } from "~dtos/enums/subclass-name";
+import { LimitedUse } from "~dtos/types/limited-use";
+import RuleReference from "~dtos/types/rule-reference";
+import DescriptionText, { ShortDescription } from "~dtos/utils/DescriptionText";
+import StartingEquipmentItem from "../equipment/starting-equipment";
 import { Skill } from "../skills";
-import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { SpellName } from "../spells/basic-rules-2014/spell-name";
 import { BARBARIAN_2014 } from "./Barbarian";
 import { BARD_2014 } from "./Bard";
 import { CLERIC_2014 } from "./Cleric";
@@ -20,16 +31,6 @@ import { ROGUE_2014 } from "./Rogue";
 import { SORCERER_2014 } from "./Sorcerer";
 import { WARLOCK_2014 } from "./Warlock";
 import { WIZARD_2014 } from "./Wizard";
-import DescriptionText, { ShortDescription } from "~dtos/utils/DescriptionText";
-import { SubClassName } from "~dtos/enums/subclass-name";
-import { SpellName } from "../spells/basic-rules-2014/spell-name";
-import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
-import { Language } from "~dtos/enums/languages/languages";
-import { DamageType } from "~dtos/enums/damage-type";
-import { Condition } from "~dtos/enums/conditions";
-import { LimitedUse } from "~dtos/types/limited-use";
-import { Choices } from "~dtos/dto/character-dto";
-import RuleReference from "~dtos/types/rule-reference";
 
 export const MULTICLASS_ABILITY_MINIMUM = 13;
 
@@ -54,7 +55,7 @@ export interface CharacterClass extends Class {
     upgrades: Partial<ProficienciesOptions>;
   }[];
   spellCastingMethod?: SpellCastingMethod;
-  // TODO startingEquipement:???
+  startingEquipment:{equipment:{groups:StartingEquipmentItem[][]}, gold:{diceAmount: number, multiplied:boolean}}
   subclasses: SubClass[];
   multiclassRequirements: Ability | Ability[] | { or: Ability[] };
 }

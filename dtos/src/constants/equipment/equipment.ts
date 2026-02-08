@@ -19,8 +19,10 @@ import { SpellName } from "../spells/basic-rules-2014/spell-name";
 import { WeaponGroup } from "./weapon-group";
 import { ArmorCategoryName } from "~dtos/enums/equipment/armor-category-name";
 
+export type AllEquipmentNames = EquipmentName | ArmorCategoryName | WeaponGroupName | ToolName
+
 export default interface Equipment extends DescriptionText, RuleReference {
-  name: EquipmentName | ArmorCategoryName | WeaponGroupName | ToolName;
+  name: AllEquipmentNames;
   equipmentType: EquipmentType;
   image:string;
   weight: number;

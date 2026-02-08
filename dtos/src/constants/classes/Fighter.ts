@@ -1,9 +1,16 @@
-import { ClassName } from "~dtos/enums/class-name";
-import { CharacterClass } from "./character-class";
 import { Ability } from "~dtos/enums/ability";
-import { Source } from "~dtos/enums/source";
 import { ArmorType } from "~dtos/enums/armor-type";
-import { WeaponCategory } from "~dtos/enums/equipment/weapon-classification";
+import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { ClassName } from "~dtos/enums/class-name";
+import { ArmorCategoryName } from "~dtos/enums/equipment/armor-category-name";
+import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
+import {
+  WeaponCategory,
+  WeaponGroupName,
+} from "~dtos/enums/equipment/weapon-classification";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
+import { Source } from "~dtos/enums/source";
+import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
 import {
   ACROBATICS,
   ANIMAL_HANDLING,
@@ -13,15 +20,14 @@ import {
   PERCEPTION,
   SURVIVAL,
 } from "../skills";
-import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { FIGHTER_SUBCLASSES } from "../subClasses/Fighter/fighter-subclasses";
 import {
   getAbilityScoresImprovementBaseOptions,
   getActionSurgeCharges,
   getFightingStyleInformations,
   getIndomitaleCharges,
 } from "../utils/classes-utils";
-import { FIGHTER_SUBCLASSES } from "../subClasses/Fighter/fighter-subclasses";
-import { SlotRecharge } from "~dtos/enums/slot-recharge";
+import { CharacterClass } from "./character-class";
 
 export const FIGHTER_2014: CharacterClass = {
   type: ClassName.FIGHTER,
@@ -62,6 +68,110 @@ export const FIGHTER_2014: CharacterClass = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   subclasses: FIGHTER_SUBCLASSES,
+  startingEquipment: {
+    equipment: {
+      groups: [
+        [
+          {
+            name: ArmorCategoryName.CHAIN_MAIL,
+            quantity: 1,
+            requireProficiency: false,
+            en: "a chain mail",
+            fr: "une cotte de mailles",
+          },
+          {
+            quantity: 1,
+            requireProficiency: false,
+            en: "a leather armor, a longbow, and 20 arrows",
+            fr: "une armure de cuir, un arc long et 20 flèches",
+            bundleItems: [
+              { name: ArmorCategoryName.LEATHER, quantity: 1 },
+              { name: WeaponGroupName.LONGBOW, quantity: 1 },
+              { name: EquipmentName.ARROWS, quantity: 20 },
+            ],
+          },
+        ],
+        [
+          {
+            quantity: 1,
+            requireProficiency: false,
+            en: "a martial weapon and a shield",
+            fr: "une arme de guerre et un bouclier",
+            bundleItems: [
+              {
+                choices: {
+                  type: "weapons",
+                  isInfinite: false,
+                  section: "equipment",
+                  options: BASE_WEAPONS_2014.filter(
+                    (weapon) =>
+                      weapon.weaponGroup.category === WeaponCategory.MARTIAL,
+                  ).map((weapon) => ({
+                    text: weapon.name,
+                    value: weapon.name,
+                  })),
+                  upgrades: { times: 1 },
+                },
+              },
+              { name: ArmorCategoryName.SHIELD, quantity: 1 },
+            ],
+          },
+          {
+            quantity: 1,
+            requireProficiency: false,
+            en: "two martial weapons",
+            fr: "deux armes de guerre",
+            choices: {
+              type: "weapons",
+              isInfinite: false,
+              section: "equipment",
+              options: BASE_WEAPONS_2014.filter(
+                (weapon) =>
+                  weapon.weaponGroup.category === WeaponCategory.MARTIAL,
+              ).map((weapon) => ({ text: weapon.name, value: weapon.name })),
+              upgrades: { times: 2 },
+            },
+          },
+        ],
+        [
+          {
+            quantity: 1,
+            requireProficiency: false,
+            en: "a light crossbow and 20 bolts",
+            fr: "une arbalète légère et 20 carreaux",
+            bundleItems: [
+              { name: WeaponGroupName.LIGHT_CROSSBOW, quantity: 1 },
+              { name: EquipmentName.CROSSBOW_BOLTS, quantity: 20 },
+            ],
+          },
+          {
+            name: WeaponGroupName.HANDAXE,
+            quantity: 2,
+            requireProficiency: false,
+            en: "two handaxes",
+            fr: "deux hachettes",
+          },
+        ],
+        [
+          {
+            name: EquipmentName.DUNGEONEERS_PACK,
+            quantity: 1,
+            requireProficiency: false,
+            en: "a dungeoneer's pack",
+            fr: "un paquetage d'exploration souterraine",
+          },
+          {
+            name: EquipmentName.EXPLORERS_PACK,
+            quantity: 1,
+            requireProficiency: false,
+            en: "an explorer's pack",
+            fr: "un paquetage d'explorateur",
+          },
+        ],
+      ],
+    },
+    gold: { diceAmount: 5, multiplied: true },
+  },
   features: [
     {
       ...getFightingStyleInformations(ClassName.FIGHTER),

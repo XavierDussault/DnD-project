@@ -1,24 +1,28 @@
-import { ClassName } from "~dtos/enums/class-name";
-import { CharacterClass } from "./character-class";
+import { TOOLS_2014 } from "~dtos/constants/equipment/tool";
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
+import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { ClassName } from "~dtos/enums/class-name";
+import { ArmorCategoryName } from "~dtos/enums/equipment/armor-category-name";
+import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
+import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
+import { ToolName } from "~dtos/enums/equipment/tools/tool-name";
 import {
   WeaponCategory,
   WeaponGroupName,
 } from "~dtos/enums/equipment/weapon-classification";
-import { SKILLS } from "../skills";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
-import { TOOLS_2014 } from "~dtos/constants/equipment/tool";
-import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
-import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
+import { SKILLS } from "../skills";
+import { BARD_SUBCLASSES } from "../subClasses/Bard/bard-subclasses";
 import {
   getAbilityScoresImprovementBaseOptions,
   getChargesFromModifier,
   getExpertiseChoices,
 } from "../utils/classes-utils";
+import { CharacterClass } from "./character-class";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
-import { BARD_SUBCLASSES } from "../subClasses/Bard/bard-subclasses";
-import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export const BARD_2014: CharacterClass = {
   type: ClassName.BARD,
@@ -57,6 +61,103 @@ export const BARD_2014: CharacterClass = {
   multiclassRequirements: Ability.CHARISMA,
   spellCastingMethod: "learned",
   subclasses: BARD_SUBCLASSES,
+  startingEquipment: {
+    equipment: {
+      groups: [
+        [
+          {
+            name: WeaponGroupName.RAPIER,
+            quantity: 1,
+            requireProficiency: false,
+            en: "a rapier",
+            fr: "un rapière",
+          },
+          {
+            name: WeaponGroupName.LONGSWORD,
+            quantity: 1,
+            requireProficiency: false,
+            en: "a longsword",
+            fr: "une épée longue",
+          },
+          {
+            quantity: 1,
+            requireProficiency: false,
+            en: "any simple weapon",
+            fr: "n'importe quelle arme courante",
+            choices: {
+              type: "weapons",
+              isInfinite: false,
+              section: "equipment",
+              options: BASE_WEAPONS_2014.filter(
+                (weapon) =>
+                  weapon.weaponGroup.category === WeaponCategory.SIMPLE,
+              ).map((weapon) => ({
+                text: weapon.name,
+                value: weapon.name,
+              })),
+              upgrades: { times: 1 },
+            },
+          },
+        ],
+        [
+          {
+            name: EquipmentName.DIPLOMATS_PACK,
+            quantity: 1,
+            requireProficiency: false,
+            en: "a diplomat's pack",
+            fr: "un paquetage de diplomate",
+          },
+          {
+            name: EquipmentName.ENTERTAINERS_PACK,
+            quantity: 1,
+            requireProficiency: false,
+            en: "an entertainer's pack",
+            fr: "un paquetage d'artiste",
+          },
+        ],
+        [
+          {
+            name: ToolName.LUTE,
+            quantity: 1,
+            requireProficiency: false,
+            en: "a lute",
+            fr: "un luth",
+          },
+          {
+            quantity: 1,
+            requireProficiency: false,
+            en: "any other musical instrument",
+            fr: "n'importe quel autre instrument de musique",
+            choices: {
+              type: "tools",
+              isInfinite: false,
+              section: "equipment",
+              options: TOOLS_2014.filter(
+                (tool) => tool.category === ToolCategory.INSTRUMENTS,
+              ).map((tool) => ({
+                text: tool.name,
+                value: tool.name,
+              })),
+              upgrades: { times: 1 },
+            },
+          },
+        ],
+        [
+          {
+            quantity: 1,
+            requireProficiency: false,
+            en: "a leather armor and a dagger",
+            fr: "une armure de cuir et une dague",
+            bundleItems: [
+              { name: ArmorCategoryName.LEATHER, quantity: 1 },
+              { name: WeaponGroupName.DAGGER, quantity: 1 },
+            ],
+          },
+        ],
+      ],
+    },
+    gold: { diceAmount: 5, multiplied: true },
+  },
   table: {
     columns: [
       {

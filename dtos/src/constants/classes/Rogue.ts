@@ -1,13 +1,18 @@
-import { ClassName } from "~dtos/enums/class-name";
-import { CharacterClass } from "./character-class";
+import { THIEVES_TOOLS } from "~dtos/constants/equipment/tool";
 import { Ability } from "~dtos/enums/ability";
-import { Source } from "~dtos/enums/source";
 import { ArmorType } from "~dtos/enums/armor-type";
+import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { ClassName } from "~dtos/enums/class-name";
+import { ArmorCategoryName } from "~dtos/enums/equipment/armor-category-name";
+import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
+import { ToolName } from "~dtos/enums/equipment/tools/tool-name";
 import {
   WeaponCategory,
   WeaponGroupName,
 } from "~dtos/enums/equipment/weapon-classification";
-import { THIEVES_TOOLS } from "~dtos/constants/equipment/tool";
+import { THIEVES_CANT } from "~dtos/enums/languages/languages";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
+import { Source } from "~dtos/enums/source";
 import {
   ACROBATICS,
   ATHLETICS,
@@ -21,14 +26,12 @@ import {
   SLEIGHT_OF_HAND,
   STEALTH,
 } from "../skills";
-import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { ROGUE_SUBCLASSES } from "../subClasses/Rogue/rogue-subclasses";
 import {
   getAbilityScoresImprovementBaseOptions,
   getExpertiseChoices,
 } from "../utils/classes-utils";
-import { ROGUE_SUBCLASSES } from "../subClasses/Rogue/rogue-subclasses";
-import { THIEVES_CANT } from "~dtos/enums/languages/languages";
-import { SlotRecharge } from "~dtos/enums/slot-recharge";
+import { CharacterClass } from "./character-class";
 
 export const ROGUE_2014: CharacterClass = {
   type: ClassName.ROGUE,
@@ -78,6 +81,84 @@ export const ROGUE_2014: CharacterClass = {
   multiclassRequirements: Ability.DEXTERITY,
   source: Source.PLAYER_HANDBOOK,
   subclasses: ROGUE_SUBCLASSES,
+  startingEquipment: {
+    equipment: {
+      groups: [
+        [
+          {
+            name: WeaponGroupName.RAPIER,
+            quantity: 1,
+            requireProficiency: false,
+            en: "a rapier",
+            fr: "un rapière",
+          },
+          {
+            name: WeaponGroupName.SHORTSWORD,
+            quantity: 1,
+            requireProficiency: false,
+            en: "a shortsword",
+            fr: "une épée courte",
+          },
+        ],
+        [
+          {
+            quantity: 1,
+            requireProficiency: false,
+            en: "a shortbow and a quiver of 20 arrows",
+            fr: "un arc court et un carquois de 20 flèches",
+            bundleItems: [
+              { name: WeaponGroupName.SHORTBOW, quantity: 1 },
+              { name: EquipmentName.ARROWS, quantity: 20 },
+            ],
+          },
+          {
+            name: WeaponGroupName.SHORTSWORD,
+            quantity: 1,
+            requireProficiency: false,
+            en: "a shortsword",
+            fr: "une épée courte",
+          },
+        ],
+        [
+          {
+            name: EquipmentName.BURGLARS_PACK,
+            quantity: 1,
+            requireProficiency: false,
+            en: "a burglar's pack",
+            fr: "un paquetage de cambrioleur",
+          },
+          {
+            name: EquipmentName.DUNGEONEERS_PACK,
+            quantity: 1,
+            requireProficiency: false,
+            en: "a dungeoneer's pack",
+            fr: "un paquetage d'exploration souterraine",
+          },
+          {
+            name: EquipmentName.EXPLORERS_PACK,
+            quantity: 1,
+            requireProficiency: false,
+            en: "an explorer's pack",
+            fr: "un paquetage d'explorateur",
+          },
+        ],
+        [
+          {
+            quantity: 1,
+            requireProficiency: false,
+            en: "a leather armor, two dagger, and thieves' tools",
+            fr: "une armure de cuir, deux dagues, et des outils de voleur",
+            bundleItems: [
+              { name: ArmorCategoryName.LEATHER, quantity: 1 },
+              { name: WeaponGroupName.DAGGER, quantity: 2 },
+              { name: ToolName.THIEVES_TOOLS, quantity: 1 },
+            ],
+          },
+        ],
+      ],
+    },
+    gold: { diceAmount: 4, multiplied: true },
+  },
   edition: 2014,
   table: {
     columns: [

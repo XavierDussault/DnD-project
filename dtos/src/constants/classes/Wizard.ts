@@ -1,8 +1,11 @@
-import { ClassName } from "~dtos/enums/class-name";
-import { CharacterClass } from "./character-class";
 import { Ability } from "~dtos/enums/ability";
-import { Source } from "~dtos/enums/source";
+import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { ClassName } from "~dtos/enums/class-name";
+import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
 import { WeaponGroupName } from "~dtos/enums/equipment/weapon-classification";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
+import { Source } from "~dtos/enums/source";
+import { ARCANE_FOCUSES_2014 } from "../equipment/2014_rules/arcane-focus-2014";
 import {
   ARCANA,
   HISTORY,
@@ -11,11 +14,10 @@ import {
   MEDICINE,
   RELIGION,
 } from "../skills";
-import { ClassFeatureName } from "~dtos/enums/class-feature-name";
-import { getAbilityScoresImprovementBaseOptions } from "../utils/classes-utils";
-import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
 import { WIZARD_SUBCLASSES } from "../subClasses/Wizard/wizard-subclasses";
-import { SlotRecharge } from "~dtos/enums/slot-recharge";
+import { getAbilityScoresImprovementBaseOptions } from "../utils/classes-utils";
+import { CharacterClass } from "./character-class";
+import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
 
 export const WIZARD_2014: CharacterClass = {
   type: ClassName.WIZARD,
@@ -49,6 +51,79 @@ export const WIZARD_2014: CharacterClass = {
   edition: 2014,
   spellCastingMethod: "spellbook",
   subclasses: WIZARD_SUBCLASSES,
+  startingEquipment: {
+    equipment: {
+      groups: [
+        [
+          {
+            quantity: 1,
+            requireProficiency: false,
+            en: "a quarterstaff",
+            fr: "un bâton",
+            name: WeaponGroupName.QUARTERSTAFF,
+          },
+          {
+            quantity: 1,
+            requireProficiency: false,
+            en: "a dagger",
+            fr: "une dague",
+            name: WeaponGroupName.DAGGER,
+          },
+        ],
+        [
+          {
+            name: EquipmentName.COMPONENT_POUCH,
+            quantity: 1,
+            requireProficiency: false,
+            en: "a component pouch",
+            fr: "une sacoche à composantes",
+          },
+          {
+            quantity: 1,
+            requireProficiency: false,
+            en: "an arcane focus",
+            fr: "un focus arcanique",
+            choices: {
+              type: "arcaneFocuses",
+              isInfinite: false,
+              section: "equipment",
+              options: ARCANE_FOCUSES_2014.map((focus) => ({
+                text: focus.name,
+                value: focus.name,
+              })),
+              upgrades: { times: 1 },
+            },
+          },
+        ],
+        [
+          {
+            name: EquipmentName.SCHOLARS_PACK,
+            quantity: 1,
+            requireProficiency: false,
+            en: "a scholar's pack",
+            fr: "un paquetage d'érudit",
+          },
+          {
+            name: EquipmentName.EXPLORERS_PACK,
+            quantity: 1,
+            requireProficiency: false,
+            en: "an explorer's pack",
+            fr: "un paquetage d'explorateur",
+          },
+        ],
+        [
+          {
+            quantity: 1,
+            en: "a spellbook",
+            fr: "un grimoire",
+            requireProficiency: false,
+            name: EquipmentName.SPELLBOOK,
+          },
+        ],
+      ],
+    },
+    gold: { diceAmount: 4, multiplied: true },
+  },
   table: {
     columns: [
       {

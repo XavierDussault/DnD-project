@@ -118,7 +118,7 @@ const mapWeaponsWithBuffs = (baseWeapon: Weapon, buff: EquipmentBuff) => ({
   descriptionFr: resolveBuffValue(buff.buff.descriptionFr, baseWeapon),
 });
 
-const BASE_WEAPONS_2014: Weapon[] = WEAPON_GROUPS.map((weaponGroup) => ({
+export const BASE_WEAPONS_2014: Weapon[] = WEAPON_GROUPS.map((weaponGroup) => ({
   ...weaponGroup,
   name: weaponGroup.name,
   image:"https://www.dndbeyond.com/attachments/2/664/weapon.jpg",

@@ -83,6 +83,7 @@ export interface Choices {
   background: Choice[];
   species: Choice[];
   abilityScores: Choice[];
+  equipment: Choice[];
 }
 
 export interface Choice {
