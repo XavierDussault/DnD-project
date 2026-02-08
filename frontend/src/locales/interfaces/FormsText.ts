@@ -7,6 +7,7 @@ export default interface FormsText {
   placeholdersValues: {
     skills: string;
     tools: string;
+    weapons: string;
     abilityScores: string;
     fightingStyle: string;
     favoredTerrain: string;

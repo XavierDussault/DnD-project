@@ -6,7 +6,7 @@ import { useFormContext } from "react-hook-form";
 import { CharacterClass } from "~dtos/constants/classes/character-class";
 
 interface Props {
-  readonly sectionText: BuilderEquipmentText["startingEquipment"]["goldSection"];
+  readonly sectionText: BuilderEquipmentText["startingEquipment"];
   readonly onAddClicked: (amountToAdd: number) => void;
   readonly startingClass?: CharacterClass;
 }
@@ -38,12 +38,13 @@ export default function StartingGold({
   );
 
   const randomizeGold = () => {
-    const value = Math.floor(Math.random() * (maxRoll - diceAmount + 1)) + diceAmount
+    const value =
+      Math.floor(Math.random() * (maxRoll - diceAmount + 1)) + diceAmount;
     setValue("starting-gold", value.toString(), {
       shouldDirty: true,
       shouldValidate: true,
     });
-  }
+  };
 
   return startingClass ? (
     <div className="text-center">
@@ -90,8 +91,6 @@ export default function StartingGold({
       </div>
     </div>
   ) : (
-    <div className="my-5 text-center">
-      {sectionText.noClass}
-    </div>
+    <div className="my-5 text-center">{sectionText.noClass}</div>
   );
 }

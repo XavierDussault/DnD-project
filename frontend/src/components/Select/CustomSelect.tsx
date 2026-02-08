@@ -1,12 +1,12 @@
+import SectionText from "@/locales/interfaces/SourceCategoryText";
 import { useEffect, useRef, useState } from "react";
-import { twMerge } from "tailwind-merge";
 import { Control, Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { twMerge } from "tailwind-merge";
 import {
   Option,
   SectionedOptions,
 } from "~dtos/constants/classes/character-class";
-import SectionText from "@/locales/interfaces/SourceCategoryText";
 import FormLabel from "../Base/Form/FormLabel";
 import Lucide from "../Base/Lucide";
 import Dropdown from "./Dropdown";
@@ -129,7 +129,9 @@ function CustomSelect({
             <button
               type="button"
               className={`inline-flex w-full justify-between gap-0.5 rounded-md border bg-white px-3 py-2.5 text-left ${
-                !allowEmpty && (!value || value === "") ? " border-[#1c9aef]" : ""
+                !allowEmpty && (!value || value === "")
+                  ? " border-[#1c9aef]"
+                  : ""
               }`}
               onClick={toggleDropdown}
             >

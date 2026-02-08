@@ -1,6 +1,7 @@
 import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
 import CharacterClassText from "../../Character/CharacterClassText";
 import MoneyTypeText from "../../Character/MoneyTypeShortText";
+import FormsText from "../../FormsText";
 import ModalPreviewText from "../../Modals/ModalPreviewText";
 import EquipmentCardText from "./EquipmentCardText";
 
@@ -12,21 +13,17 @@ export default interface BuilderEquipmentText {
     equipment: string;
     or: string;
     gold: string;
-    equipmentSection:{
-      classes: CharacterClassText;
-      ifProficient: string;
-      missingRequiredProficiency: string;
-      noClassAndBackground: string;
-      startingEquipment: string;
-    },
-    goldSection: {
-      classes: CharacterClassText;
-      startingGold: string;
-      randomize: string;
-      addGold: string;
-      goldPieces: string;
-      noClass: string;
-    };
+    classes: CharacterClassText;
+    ifProficient: string;
+    missingRequiredProficiency: string;
+    noClassAndBackground: string;
+    startingEquipment: string;
+    formsText: FormsText;
+    startingGold: string;
+    randomize: string;
+    addGold: string;
+    goldPieces: string;
+    noClass: string;
   };
   currentInventory: {
     tabTitle: string;

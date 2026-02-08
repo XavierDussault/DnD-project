@@ -3,9 +3,11 @@ import { useState } from "react";
 import { Background } from "~dtos/constants/background/background";
 import { CharacterClass } from "~dtos/constants/classes/character-class";
 import EquipmentGroup from "./EquipmentGroup";
+import { Character } from "~dtos/dto/character-dto";
 
 interface Props {
-  readonly sectionText: BuilderEquipmentText["startingEquipment"]["equipmentSection"];
+  readonly character: Character;
+  readonly sectionText: BuilderEquipmentText["startingEquipment"];
   readonly onAddClicked: (amountToAdd: number) => void;
   readonly startingClass?: CharacterClass;
   readonly characterBackground?: Background;
@@ -13,12 +15,16 @@ interface Props {
 }
 
 export default function StartingEquipment({
+  character,
   sectionText,
   onAddClicked,
   startingClass = undefined,
   characterBackground = undefined,
   lang,
 }: Props) {
+
+  console.log(character);
+
   const [selectedClassEquipmentIndex, setSelectedClassEquipmentIndex] =
     useState<(number | null)[]>(
       startingClass
@@ -49,6 +55,7 @@ export default function StartingEquipment({
                 return (
                   <EquipmentGroup
                     key={key}
+                    character={character}
                     group={group}
                     groupIndex={index}
                     onChange={(newSelected: number|null) => onClassEquipmentChange(index, newSelected)}

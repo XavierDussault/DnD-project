@@ -1,16 +1,18 @@
 import Checkbox from "@/components/CheckBox";
-import CustomSelect from "@/components/Select/CustomSelect";
 import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/Equipment/BuilderEquipmentText";
 import clsx from "clsx";
 import Item from "~dtos/constants/equipment/starting-equipment";
+import { Character } from "~dtos/dto/character-dto";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { findReferenceEquipment } from "~dtos/utils/equipmentUtils";
+import OptionSelect from "../../OptionSelect";
 import Paragraph from "../../Paragraph";
 import { isProficientWith } from "../utils/equipmentUtils";
 
 export interface StartingEquipmentItemProps {
   readonly lang: string;
-  readonly text: BuilderEquipmentText["startingEquipment"]["equipmentSection"];
+  readonly text: BuilderEquipmentText["startingEquipment"];
+  readonly character: Character;
 }
 
 interface Props extends StartingEquipmentItemProps {
@@ -23,6 +25,7 @@ interface Props extends StartingEquipmentItemProps {
 }
 
 export default function StartingEquipmentItem({
+  character,
   item,
   checked,
   lang,
@@ -52,7 +55,9 @@ export default function StartingEquipmentItem({
       className={clsx([
         "cursor-pointer flex p-2.5 relative",
         !isFirstInGroup &&
-          `border-t border-dotted border-t-[#f2f2f2] before:bg-transparent before:text-[#979a9e] before:text-[11px] before:left-8.25 before:leading-none before:p-1.25 before:absolute before:uppercase before:-top-2.75 ${lang === "en" ? "before:content-['or']" : "before:content-['ou']"}`,
+          `border-t border-dotted border-t-[#f2f2f2] before:bg-transparent before:text-[#979a9e] before:text-[11px] before:left-8.25 before:leading-none before:p-1.25 before:absolute before:uppercase before:-top-2.75 ${
+            lang === "en" ? "before:content-['or']" : "before:content-['ou']"
+          }`,
         item.requireProficiency && !isProficient && "cursor-default",
         ((!isProficient && item.requireProficiency) || otherChecked) &&
           "bg-[#f2f2f2] text-[#aaa]",
@@ -74,11 +79,12 @@ export default function StartingEquipmentItem({
         )}
         {checked && item.choices !== undefined && (
           <div className="mt-1.25">
-            <CustomSelect
-              name={itemKey}
+            <OptionSelect
               id={itemKey}
-              options={item.choices.options}
-              allowEmpty
+              lang={lang}
+              text={text.formsText}
+              optionGroup={item.choices}
+              character={character}
             />
           </div>
         )}

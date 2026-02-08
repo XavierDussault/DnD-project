@@ -3,6 +3,7 @@ import { ActionTextEn } from "../../ActionTextEn";
 import { CharacterClassTextEn } from "../../Character/CharacterClassTextEn";
 import { MoneyTypeTextLongEn } from "../../Character/MoneyTypeTextLongEn";
 import { MoneyTypeTextShortEn } from "../../Character/MoneyTypeTextShortEn";
+import { FormsTextEn } from "../../FormsTextEn";
 import { EquipmentCardTextEn } from "./EquipmentCardTextEn";
 
 export const BuilderEquipmentTextEn: BuilderEquipmentText = {
@@ -13,22 +14,18 @@ export const BuilderEquipmentTextEn: BuilderEquipmentText = {
     equipment: "Equipment",
     or: "or",
     gold: "Gold",
-    equipmentSection: {
-      classes: CharacterClassTextEn,
-      ifProficient: "if proficient",
-      missingRequiredProficiency: "Missing required proficiency",
-      noClassAndBackground:
-        "Choose a class or background to view starting equipment options.",
-      startingEquipment: "Starting Equipment",
-    },
-    goldSection: {
-      classes: CharacterClassTextEn,
-      startingGold: "Starting Gold",
-      randomize: "Randomize",
-      addGold: "Add Starting Gold",
-      goldPieces: MoneyTypeTextShortEn.GP,
-      noClass: "Choose a class to view starting gold.",
-    },
+    classes: CharacterClassTextEn,
+    ifProficient: "if proficient",
+    missingRequiredProficiency: "Missing required proficiency",
+    noClassAndBackground:
+      "Choose a class or background to view starting equipment options.",
+    startingEquipment: "Starting Equipment",
+    formsText: FormsTextEn,
+    startingGold: "Starting Gold",
+    randomize: "Randomize",
+    addGold: "Add Starting Gold",
+    goldPieces: MoneyTypeTextShortEn.GP,
+    noClass: "Choose a class to view starting gold.",
   },
   currentInventory: {
     tabTitle: "Current Inventory",

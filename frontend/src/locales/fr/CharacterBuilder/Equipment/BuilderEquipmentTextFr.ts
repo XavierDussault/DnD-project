@@ -3,6 +3,7 @@ import { ActionTextFr } from "../../ActionTextFr";
 import { CharacterClassTextFr } from "../../Character/CharacterClassTextFr";
 import { MoneyTypeTextLongFr } from "../../Character/MoneyTypeTextLongFr";
 import { MoneyTypeTextShortFr } from "../../Character/MoneyTypeTextShortFr";
+import { FormsTextFr } from "../../FormsTextFr";
 import { EquipmentCardTextFr } from "./EquipmentCardTextFr";
 
 export const BuilderEquipmentTextFr: BuilderEquipmentText = {
@@ -13,22 +14,18 @@ export const BuilderEquipmentTextFr: BuilderEquipmentText = {
     equipment: "Équipement",
     or: "ou",
     gold: "Or",
-    equipmentSection: {
-            classes: CharacterClassTextFr,
-      ifProficient: "si maîtrisé",
-      missingRequiredProficiency: "Maîtrise requise manquante",
-      noClassAndBackground:
-        "Choisissez une classe ou un historique pour voir les options d’équipement de départ.",
-      startingEquipment: "Équipement de départ",
-    },
-    goldSection: {
-      classes: CharacterClassTextFr,
-      startingGold: "Or de départ",
-      randomize: "Aléatoire",
-      addGold: "Ajouter l'or de départ",
-      goldPieces: MoneyTypeTextShortFr.GP,
-      noClass: "Choisissez une classe pour voir l'or de départ.",
-    },
+    classes: CharacterClassTextFr,
+    ifProficient: "si maîtrisé",
+    missingRequiredProficiency: "Maîtrise requise manquante",
+    noClassAndBackground:
+      "Choisissez une classe ou un historique pour voir les options d’équipement de départ.",
+    startingEquipment: "Équipement de départ",
+    formsText: FormsTextFr,
+    startingGold: "Or de départ",
+    randomize: "Aléatoire",
+    addGold: "Ajouter l'or de départ",
+    goldPieces: MoneyTypeTextShortFr.GP,
+    noClass: "Choisissez une classe pour voir l'or de départ.",
   },
   currentInventory: {
     tabTitle: "Inventaire actuel",

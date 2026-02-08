@@ -11,6 +11,7 @@ interface Props extends StartingEquipmentItemProps {
 }
 
 export default function EquipmentGroup({
+  character,
   group,
   onChange,
   lang,
@@ -28,6 +29,7 @@ export default function EquipmentGroup({
         return (
           <StartingEquipmentItem
             key={key}
+            character={character}
             item={item}
             checked={selectedItemIndex === itemIndex}
             onClick={() => {

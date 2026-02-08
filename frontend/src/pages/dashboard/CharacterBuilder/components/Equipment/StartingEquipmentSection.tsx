@@ -10,7 +10,7 @@ import StartingEquipment from "./partials/StartingEquipment";
 import StartingGold from "./partials/StartingGold";
 
 interface Props {
-  readonly character?: Character;
+  readonly character: Character;
   readonly sectionText: BuilderEquipmentText["startingEquipment"];
   readonly lang: string;
 }
@@ -25,12 +25,12 @@ export default function StartingEquipmentSection({
     "equipment" | "gold" | null
   >(null);
 
-  const baseClass = character?.classes[0];
+  const baseClass = character.classes[0];
   const referenceClass = baseClass
     ? findReferenceClass(baseClass.name, baseClass.edition)
     : undefined;
 
-  const referenceBackground = character?.background
+  const referenceBackground = character.background
     ? findReferenceBackground(character.background.feature)
     : undefined;
 
@@ -44,19 +44,21 @@ export default function StartingEquipmentSection({
 
   const renderOpnenedSection = () => {
     if (openedSection === "equipment") {
+
       return (
         <StartingEquipment
+          character={character}
           startingClass={referenceClass}
           characterBackground={referenceBackground}
           lang={lang}
           onAddClicked={onAddEquipmentClicked}
-          sectionText={sectionText.equipmentSection}
+          sectionText={sectionText}
         />
       );
     } else if (openedSection === "gold") {
       return (
         <StartingGold
-          sectionText={sectionText.goldSection}
+          sectionText={sectionText}
           startingClass={referenceClass}
           onAddClicked={onAddGoldClicked}
         />
