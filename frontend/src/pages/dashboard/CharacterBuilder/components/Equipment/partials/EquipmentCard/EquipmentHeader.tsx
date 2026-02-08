@@ -121,7 +121,7 @@ export default function EquipmentHeader({
 
   const renderAddButton = (buttonText: string | null) => (
     <button
-      className={`min-w-10.75 bg-[#96bf6b] border-[#96bf6b] text-white text-[8px] min-[22px] p-1.25 border rounded-[3px] inline-block uppercase transition-all duration-50 hover:bg-[#96bf6b] hover:text-white hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]`}
+      className={`min-w-10.75 bg-[#96bf6b] border-[#96bf6b] text-white text-[8px] min-[22px] p-1.25 border rounded-[3px] inline-block uppercase transition-all duration-50 hover:bg-[#96bf6b] hover:text-white hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:hover:shadow-none disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]`}
       onClick={(e) => {
         e.stopPropagation();
         onAddClicked();
@@ -133,7 +133,7 @@ export default function EquipmentHeader({
 
   const renderToggleEquipButton = (buttonText: string | null) => (
     <button
-      className={`min-w-10.75  border-[#96bf6b] text-[8px] min-h-5.5 p-1.25 border rounded-[3px] inline-block uppercase transition-all duration-50 hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]
+      className={`min-w-10.75  border-[#96bf6b] text-[8px] min-h-5.5 p-1.25 border rounded-[3px] inline-block uppercase transition-all duration-50 hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:hover:shadow-none disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]
         ${
           isAdded
             ? "bg-[#96bf6b] text-white hover:bg-[#96bf6b] hover:text-white"

@@ -117,7 +117,7 @@ function ClassFeatureSelection({ characterId = "" }: Props) {
               </div>
               {character.preferences.advancementType === AdvancementType.XP ? (
                 <div>
-                  <a
+                  <div
                     className="cursor-pointer text-[#1c9aef] no-underline"
                     onClick={() => setShowManageXpModal(true)}
                     onKeyDown={(e) =>
@@ -127,7 +127,7 @@ function ClassFeatureSelection({ characterId = "" }: Props) {
                     role="button"
                   >
                     {t("manageXp")}
-                  </a>
+                  </div>
                 </div>
               ) : (
                 <div className="font-roboto-condensed">

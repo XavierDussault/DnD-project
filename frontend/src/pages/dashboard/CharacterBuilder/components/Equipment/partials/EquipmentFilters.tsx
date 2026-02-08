@@ -1,5 +1,6 @@
 import { InputField } from "@/components/Base/Form/InputField";
 import Lucide from "@/components/Base/Lucide";
+import Checkbox from "@/components/CheckBox";
 import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/Equipment/BuilderEquipmentText";
 import { AllEquipmentNamesText } from "@/locales/interfaces/CharacterBuilder/Equipment/EquipmentCardText";
 import { filterWithLanguageQueryText } from "@/pages/dashboard/CharacterBuilder/builder.utils";
@@ -207,33 +208,11 @@ export default function EquipmentFilters({
                     className="xs:flex-1/4 flex-1/3 items-center flex pt-0 px-0 pb-2.5"
                     key={filter.key}
                   >
-                    <div
-                      className="items-center inline-flex cursor-pointer "
-                      role="checkbox"
-                      aria-checked={selectedConditions.includes(filter.key)}
-                      onClick={() => toggleConditionFilter(filter.key)}
-                      onKeyDown={(e) =>
-                        handleKeyboardEvent(e, () =>
-                          toggleConditionFilter(filter.key),
-                        )
-                      }
-                      tabIndex={0}
-                    >
-                      <div className="bg-white border border-[#d8dde3] text-[#242527] inline-flex text-base font-bold min-h-5 min-w-5 relative shadow-[inset_0_0_4px_0_rgba(138,177,198,0.48)]">
-                        {selectedConditions.includes(filter.key) && (
-                          <Lucide
-                            icon="Check"
-                            size={15}
-                            className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 left-1/2"
-                            stroke="#00c680"
-                            strokeWidth={4}
-                             />
-                        )}
-                      </div>
-                      <div className="text-[13px] font-bold cursor-pointer ml-1.25">
-                        {filter.text}
-                      </div>
-                    </div>
+                    <Checkbox
+                      checked={selectedConditions.includes(filter.key)}
+                      onChange={() => toggleConditionFilter(filter.key)}
+                      label={filter.text}
+                    />
                   </div>
                 ))}
               </div>
