@@ -6,7 +6,7 @@ import EquipmentTypeText from "./EquipmentTypeText";
 import ToolsText from "./ToolsText";
 import WeaponsText from "./WeaponsText";
 
-export type AllEquipmentNamesText   = EquipmentNameText & ArmorCategoryText & WeaponsText & ToolsText
+export type AllEquipmentNamesText = EquipmentNameText & ArmorCategoryText & WeaponsText & ToolsText
 
 export default interface EquipmentCardText {
   header: {

@@ -1,11 +1,33 @@
 import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
+import CharacterClassText from "../../Character/CharacterClassText";
 import MoneyTypeText from "../../Character/MoneyTypeShortText";
 import ModalPreviewText from "../../Modals/ModalPreviewText";
 import EquipmentCardText from "./EquipmentCardText";
 
 export default interface BuilderEquipmentText {
   title: string;
-  startingEquipment: { tabTitle: string };
+  startingEquipment: {
+    tabTitle: string;
+    choose: string;
+    equipment: string;
+    or: string;
+    gold: string;
+    equipmentSection:{
+      classes: CharacterClassText;
+      ifProficient: string;
+      missingRequiredProficiency: string;
+      noClassAndBackground: string;
+      startingEquipment: string;
+    },
+    goldSection: {
+      classes: CharacterClassText;
+      startingGold: string;
+      randomize: string;
+      addGold: string;
+      goldPieces: string;
+      noClass: string;
+    };
+  };
   currentInventory: {
     tabTitle: string;
     totalWeight: string;
@@ -36,10 +58,10 @@ export default interface BuilderEquipmentText {
       filterByType: string;
       searchLabel: string;
       searchPlaceholder: string;
-      proficient:string;
-      common:string;
-      isMagical:string;
-      container:string;
+      proficient: string;
+      common: string;
+      isMagical: string;
+      container: string;
     };
   };
   currency: {

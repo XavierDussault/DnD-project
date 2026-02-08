@@ -177,7 +177,7 @@ export const EquipmentNameTextFr: EquipmentNameText = {
   [EquipmentName.BLOWGUN_NEEDLES]: "Dards de sarbacane",
   [EquipmentName.BULLETS_MODERN]: "Balles modernes",
   [EquipmentName.BULLETS_RENAISSANCE]: "Balles, Renaissance",
-  [EquipmentName.CROSBOW_BOLTS]: "Carreaux d'arbalète",
+  [EquipmentName.CROSSBOW_BOLTS]: "Carreaux d'arbalète",
   [EquipmentName.SLING_BULLETS]: "Billes de fronde",
   [EquipmentName.ASSASSINS_BLOOD]: "Sand d'assassin",
   [EquipmentName.BURNT_OTHUR_FUMES]: "Fumées d'othur",

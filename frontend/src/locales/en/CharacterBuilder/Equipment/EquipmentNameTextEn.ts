@@ -177,7 +177,7 @@ export const EquipmentNameTextEn: EquipmentNameText = {
   [EquipmentName.BLOWGUN_NEEDLES]: EquipmentName.BLOWGUN_NEEDLES,
   [EquipmentName.BULLETS_MODERN]: EquipmentName.BULLETS_MODERN,
   [EquipmentName.BULLETS_RENAISSANCE]: EquipmentName.BULLETS_RENAISSANCE,
-  [EquipmentName.CROSBOW_BOLTS]: EquipmentName.CROSBOW_BOLTS,
+  [EquipmentName.CROSSBOW_BOLTS]: EquipmentName.CROSSBOW_BOLTS,
   [EquipmentName.SLING_BULLETS]: EquipmentName.SLING_BULLETS,
   [EquipmentName.ASSASSINS_BLOOD]: EquipmentName.ASSASSINS_BLOOD,
   [EquipmentName.BURNT_OTHUR_FUMES]: EquipmentName.BURNT_OTHUR_FUMES,
