@@ -1,12 +1,12 @@
-import SectionText from "@/locales/interfaces/SourceCategoryText";
 import { useEffect, useRef, useState } from "react";
+import { twMerge } from "tailwind-merge";
 import { Control, Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { twMerge } from "tailwind-merge";
 import {
   Option,
   SectionedOptions,
 } from "~dtos/constants/classes/character-class";
+import SectionText from "@/locales/interfaces/SourceCategoryText";
 import FormLabel from "../Base/Form/FormLabel";
 import Lucide from "../Base/Lucide";
 import Dropdown from "./Dropdown";
@@ -87,12 +87,17 @@ function CustomSelect({
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent | TouchEvent) => {
-      if (
-        selectRef.current &&
-        !selectRef.current.contains(event.target as Node)
-      ) {
-        setIsOpen(false);
+      const target = event.target as Node;
+
+      if (selectRef.current?.contains(target)) {
+        return;
       }
+
+      if (dropdownRef.current?.contains(target)) {
+        return;
+      }
+
+      setIsOpen(false);
     };
 
     document.addEventListener("mousedown", handleClickOutside);
@@ -114,7 +119,7 @@ function CustomSelect({
           className={`relative ${twMerge([
             "disabled:bg-slate-100 disabled:cursor-not-allowed disabled:dark:bg-darkmode-800/50",
             "[[readonly]]:bg-slate-100 [[readonly]]:cursor-not-allowed [[readonly]]:dark:bg-darkmode-800/50",
-            "transition duration-200 ease-in-out w-full text-sm border-slate-300/60 shadow-xs rounded-md dark:bg-darkmode-800 dark:border-transparent dark:focus:ring-slate-700/50",
+            "transition duration-200 ease-in-out w-full text-sm border-slate-300/60 shadow-sm rounded-md dark:bg-darkmode-800 dark:border-transparent dark:focus:ring-slate-700 dark:focus:ring-opacity-50",
             className,
           ])}`}
         >
@@ -129,9 +134,7 @@ function CustomSelect({
             <button
               type="button"
               className={`inline-flex w-full justify-between gap-0.5 rounded-md border bg-white px-3 py-2.5 text-left ${
-                !allowEmpty && (!value || value === "")
-                  ? " border-[#1c9aef]"
-                  : ""
+                !value || value === "" ? " border-[#1c9aef]" : ""
               }`}
               onClick={toggleDropdown}
             >
@@ -150,7 +153,7 @@ function CustomSelect({
                 <Lucide icon="ChevronDown" />
               </span>
             </button>
-            <Dropdown
+           <Dropdown
               dropdownRef={dropdownRef}
               anchorRef={selectRef}
               emptyOption={emptyOption}

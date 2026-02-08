@@ -1,17 +1,16 @@
-import SectionText from "@/locales/interfaces/SourceCategoryText";
-import type { CSSProperties, RefObject } from "react";
-import { useEffect, useMemo, useState } from "react";
-import { createPortal } from "react-dom";
 import { ControllerRenderProps } from "react-hook-form";
 import {
   Option,
   SectionedOptions,
 } from "~dtos/constants/classes/character-class";
+import SectionText from "@/locales/interfaces/SourceCategoryText";
 import SelectOption from "./SelectOption";
+import { CSSProperties, RefObject, useEffect, useLayoutEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 interface DropdownProps {
-  readonly dropdownRef?: React.RefObject<HTMLDivElement | null>;
-  readonly anchorRef?: RefObject<HTMLElement | null>;
+  readonly dropdownRef?: RefObject<HTMLDivElement | null>;
+    readonly anchorRef?: RefObject<HTMLElement | null>;
   readonly field: ControllerRenderProps<any, string>;
   readonly emptyOption: Option;
   readonly options: Option[] | SectionedOptions[];
@@ -38,54 +37,50 @@ export default function Dropdown({
   setIsOpen,
   onChange = undefined,
 }: DropdownProps) {
-  useEffect(() => {
+ const [style, setStyle] = useState<CSSProperties>({});
+
+  useLayoutEffect(() => {
+    if (!isOpen || !anchorRef?.current) {
+      return;
+    }
+    const rect = anchorRef.current.getBoundingClientRect();
+    const next: CSSProperties = {
+      position: "fixed",
+      left: rect.left,
+      width: rect.width,
+      zIndex: 50,
+    };
+
+    if (openDirection === "up") {
+      next.bottom = window.innerHeight - rect.top;
+    } else {
+      next.top = rect.bottom;
+    }
+
+    setStyle(next);
+  }, [isOpen, openDirection, anchorRef]);
+
+   useEffect(() => {
     if (!isOpen) {
       return () => {};
     }
-    const close = () => setIsOpen(false);
-    window.addEventListener("resize", close);
-    window.addEventListener("scroll", close, true);
-    return () => {
-      window.removeEventListener("resize", close);
-      window.removeEventListener("scroll", close, true);
-    };
-  }, [isOpen, setIsOpen]);
 
-  const [anchorRectState, setAnchorRectState] = useState<DOMRect | null>(null);
+    const handleScroll = (event: Event) => {
+      const target = event.target as Node | null;
 
-  useEffect(() => {
-    if (isOpen) {
-      const rect = anchorRef?.current?.getBoundingClientRect();
-      if (rect) {
-        setAnchorRectState(rect);
+      if (dropdownRef?.current && target && dropdownRef.current.contains(target)) {
+        return;
       }
-    } else {
-      const t = setTimeout(() => setAnchorRectState(null), 160);
-      return () => clearTimeout(t);
-    }
-    return () => {};
-  }, [isOpen, anchorRef]);
 
-  const style = useMemo((): CSSProperties | null => {
-    const rect =
-      anchorRectState ?? anchorRef?.current?.getBoundingClientRect?.();
-    if (!rect) {
-      return null;
-    }
-    const base: CSSProperties = {
-      position: "fixed",
-      left: Math.max(0, rect.left),
-      width: rect.width,
-      zIndex: 9999,
-      transform: "translateZ(0)",
+      setIsOpen(false);
     };
-    if (openDirection === "up") {
-      base.bottom = Math.max(0, window.innerHeight - rect.top);
-    } else {
-      base.top = rect.bottom;
-    }
-    return base;
-  }, [anchorRectState, anchorRef, openDirection]);
+
+    window.addEventListener("scroll", handleScroll, true);
+    return () => {
+      window.removeEventListener("scroll", handleScroll, true);
+    };
+  }, [isOpen, dropdownRef, setIsOpen]);
+
   const sortOptions = (a: Option, b: Option) =>
     !Number.isNaN(Number(a.value)) && !Number.isNaN(Number(b.value))
       ? Number(a.value) - Number(b.value)
@@ -138,22 +133,14 @@ export default function Dropdown({
     );
   };
 
-  if (typeof document === "undefined" || !style) {
-    return null;
-  }
-
   const dropdown = (
     <div
-      ref={dropdownRef}
       style={style}
-      className={`w-full max-w-[calc(100vw-8px)] overflow-hidden rounded-md bg-white shadow-lg duration-150 ${
-        isOpen
-          ? "max-h-50 border opacity-100"
-          : "max-h-0 opacity-0 pointer-events-none"
+      className={`overflow-hidden rounded-md bg-white shadow-lg transition-all duration-200 ${
+        isOpen ? "max-h-50 border" : "max-h-0"
       }`}
-      aria-hidden={!isOpen}
     >
-      <div className="overflow-hidden">
+      <div ref={dropdownRef} className="overflow-hidden">
         <div
           role="listbox"
           tabIndex={-1}
