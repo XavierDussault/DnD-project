@@ -74,6 +74,7 @@ export default function StartingGold({
           allowEmpty
           className="max-w-30 px-2.5"
           value={startingGold}
+          hasRequiredValue={false}
         />
         {multiplied && <div> x 10 {sectionText.goldPieces}</div>}
         <div className="pl-1.25">

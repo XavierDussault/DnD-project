@@ -1,18 +1,17 @@
 import Checkbox from "@/components/CheckBox";
+import CustomSelect from "@/components/Select/CustomSelect";
 import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/Equipment/BuilderEquipmentText";
 import clsx from "clsx";
 import Item from "~dtos/constants/equipment/starting-equipment";
-import { Character } from "~dtos/dto/character-dto";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { findReferenceEquipment } from "~dtos/utils/equipmentUtils";
-import OptionSelect from "../../OptionSelect";
 import Paragraph from "../../Paragraph";
 import { isProficientWith } from "../utils/equipmentUtils";
+import { useFormContext } from "@/hooks/useFormContext";
 
 export interface StartingEquipmentItemProps {
   readonly lang: string;
   readonly text: BuilderEquipmentText["startingEquipment"];
-  readonly character: Character;
 }
 
 interface Props extends StartingEquipmentItemProps {
@@ -25,7 +24,6 @@ interface Props extends StartingEquipmentItemProps {
 }
 
 export default function StartingEquipmentItem({
-  character,
   item,
   checked,
   lang,
@@ -35,6 +33,8 @@ export default function StartingEquipmentItem({
   itemKey,
   otherChecked,
 }: Props) {
+  const {watch} = useFormContext()
+
   const referenceEquipment = item.name
     ? findReferenceEquipment(item.name)
     : null;
@@ -49,6 +49,14 @@ export default function StartingEquipmentItem({
     (lang === "en"
       ? referenceEquipment.descriptionEn
       : referenceEquipment.descriptionFr);
+
+  const placeholdersValues = (
+    item.choices && item.choices.type in text.formsText.placeholdersValues
+      ? item.choices?.type
+      : "defaultOption"
+  ) as keyof BuilderEquipmentText["startingEquipment"]["formsText"]["placeholdersValues"];
+
+  const value = watch(itemKey);
 
   return (
     <div
@@ -79,12 +87,16 @@ export default function StartingEquipmentItem({
         )}
         {checked && item.choices !== undefined && (
           <div className="mt-1.25">
-            <OptionSelect
+            <CustomSelect
               id={itemKey}
-              lang={lang}
-              text={text.formsText}
-              optionGroup={item.choices}
-              character={character}
+              name={itemKey}
+              placeholder={text.formsText.placeholder(
+                text.formsText.placeholdersValues[placeholdersValues],
+              )}
+              options={item.choices.options}
+              allowEmpty
+              value={value}
+              hasRequiredValue={false}
             />
           </div>
         )}
