@@ -29,7 +29,7 @@ const base = (
   },
 ) => ({
   rarity: Rarity.LEGENDARY,
-  image:"https://www.dndbeyond.com/attachments/2/665/wondrousitem.jpg",
+  image: "https://www.dndbeyond.com/attachments/2/665/wondrousitem.jpg",
   canStack: false,
   weight: 0,
   equipmentType: EquipmentType.WONDROUS_ITEM,
@@ -61,6 +61,9 @@ export const LEGENDARY_ITEMS: Equipment[] = [
   {
     ...base([], []),
     name: EquipmentName.APPARATUS_OF_KWALISH,
+    weight: 500,
+    isContainer: true,
+    capacity: 0,
     descriptionEn: {
       paragraphs: [
         {

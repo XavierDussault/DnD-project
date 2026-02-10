@@ -1,20 +1,20 @@
-import Equipment from '~dtos/constants/equipment/equipment';
-import { STEALTH } from '~dtos/constants/skills';
-import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
-import { Character } from '~dtos/dto/character-dto';
-import { Ability } from '~dtos/enums/ability';
-import { ClassName } from '~dtos/enums/class-name';
-import { Condition } from '~dtos/enums/conditions';
-import { DamageType } from '~dtos/enums/damage-type';
-import { EquipmentName } from '~dtos/enums/equipment/equipment-name';
-import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
-import { Rarity } from '~dtos/enums/equipment/rarity';
-import { SlotRecharge } from '~dtos/enums/slot-recharge';
-import { Source } from '~dtos/enums/source';
+import Equipment from "~dtos/constants/equipment/equipment";
+import { STEALTH } from "~dtos/constants/skills";
+import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
+import { Character } from "~dtos/dto/character-dto";
+import { Ability } from "~dtos/enums/ability";
+import { ClassName } from "~dtos/enums/class-name";
+import { Condition } from "~dtos/enums/conditions";
+import { DamageType } from "~dtos/enums/damage-type";
+import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
+import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
+import { Rarity } from "~dtos/enums/equipment/rarity";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
+import { Source } from "~dtos/enums/source";
 import {
   createDescriptionTable,
   createUnorderedListDescription,
-} from '~dtos/utils/descriptionsUtils';
+} from "~dtos/utils/descriptionsUtils";
 import {
   meetsClassAtunementCondition,
   meetsSpellCastingAtunementCondition,
@@ -124,6 +124,8 @@ export const UNCOMMON_ITEMS: Equipment[] = [
     name: EquipmentName.BAG_OF_HOLDING,
     spells: [{ name: SpellName.PLANE_SHIFT, cost: 0 }],
     uses: { amount: 3, recharge: SlotRecharge.DAY, rechargeAmount: "all" },
+    isContainer: true,
+    capacity: 500,
   },
   ...[
     {
@@ -1183,20 +1185,8 @@ export const UNCOMMON_ITEMS: Equipment[] = [
     ),
     name: EquipmentName.QUIVER_OF_EHLONNA,
     weight: 2,
-  },
-  {
-    ...base(
-      [
-        "Each of the quiver’s three compartments connects to an extradimensional space that allows the quiver to hold numerous items while never weighing more than 2 pounds. The shortest compartment can hold up to 60 Arrows, Bolts, or similar objects. The midsize compartment holds up to 18 Javelins or similar objects. The longest compartment holds up to 6 long objects, such as bows, Quarterstaffs, or Spears.",
-        "You can draw any item the quiver contains as if doing so from a regular quiver or scabbard.",
-      ],
-      [
-        "Chacun des trois compartiments du carquois est relié à un espace extradimensionnel permettant de contenir de nombreux objets sans jamais dépasser un kilo. Le plus petit compartiment peut contenir jusqu'à 60 flèches, carreaux d'arbalète ou objets similaires. Le compartiment moyen peut contenir jusqu'à 18 javelots ou objets similaires. Le plus long peut contenir jusqu'à 6 objets longs, tels que des arcs, des bâtons ou des lances.",
-        "Vous pouvez tirer n'importe quel objet contenu dans le carquois comme s'il s'agissait d'un carquois ou d'un fourreau ordinaire.",
-      ],
-    ),
-    name: EquipmentName.QUIVER_OF_EHLONNA,
-    weight: 2,
+    isContainer: true,
+    capacity: 0,
   },
   {
     ...base(
@@ -1291,6 +1281,8 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       ],
     ),
     name: EquipmentName.ROBE_OF_USEFUL_ITEMS,
+    isContainer: true,
+    capacity: 0,
   },
   {
     ...base(

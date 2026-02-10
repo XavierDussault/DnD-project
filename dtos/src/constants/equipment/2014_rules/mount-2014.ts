@@ -5,9 +5,9 @@ import { Rarity } from '~dtos/enums/equipment/rarity';
 import { MoneyType } from '~dtos/enums/money-type';
 import { Source } from '~dtos/enums/source';
 
-const base = (value: number, speed: number, carryingCapacity: number) => ({
+const base = (value: number, speed: number, capacity: number) => ({
   speed,
-  carryingCapacity,
+  capacity,
   image:
     "https://www.dndbeyond.com/content/1-1-108-0/skins/waterdeep/images/icons/equipment/mount.jpg",
   canStack: false,

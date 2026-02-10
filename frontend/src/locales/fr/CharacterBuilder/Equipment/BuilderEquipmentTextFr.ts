@@ -30,6 +30,8 @@ export const BuilderEquipmentTextFr: BuilderEquipmentText = {
     noClass: "Choisissez une classe pour voir l'or de départ.",
     itemsAddedTo:"Le(s) items(s) seront ajoutés à la section",
     otherPossessions: "Autres possessions",
+    addStartingEquipment: "Ajouter l'équipement de départ",
+    clearAll: "Tout supprimer",
   },
   currentInventory: {
     tabTitle: "Inventaire actuel",

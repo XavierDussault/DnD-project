@@ -19,31 +19,43 @@ export default function StartingEquipment({
   characterBackground = undefined,
   lang,
 }: Props) {
-
   const [selectedClassEquipmentIndex, setSelectedClassEquipmentIndex] =
     useState<(number | null)[]>(
       startingClass
-        ? startingClass.startingEquipment.equipment.groups.map(() => null)
+        ? startingClass.startingEquipment.equipment.groups.map((group) =>
+            group.length === 1 ? 0 : null,
+          )
         : [],
     );
 
-  const [selectedBackgroundEquipmentIndex, setSelectedBackgroundEquipmentIndex] =
-    useState<(number | null)[]>(
-      characterBackground
-        ? characterBackground.startingEquipment.groups.map(() => null)
-        : [],
-    );
+  const [
+    selectedBackgroundEquipmentIndex,
+    setSelectedBackgroundEquipmentIndex,
+  ] = useState<(number | null)[]>(
+    characterBackground
+      ? characterBackground.startingEquipment.groups.map((group) =>
+          group.length === 1 ? 0 : null,
+        )
+      : [],
+  );
 
-  const onClassEquipmentChange = (groupIndex: number, newSelected: number|null) => {
+  const onClassEquipmentChange = (groupIndex: number, itemIndex: number) => {
     setSelectedClassEquipmentIndex((prev) => {
+      const currentlySelected = prev[groupIndex] === itemIndex;
+      const newSelected = currentlySelected ? null : itemIndex;
       const newSelectedClassEquipmentIndex = [...prev];
       newSelectedClassEquipmentIndex[groupIndex] = newSelected;
       return newSelectedClassEquipmentIndex;
     });
   };
 
-  const onBackgroundEquipmentChange = (groupIndex: number, newSelected: number|null) => {
+  const onBackgroundEquipmentChange = (
+    groupIndex: number,
+    itemIndex: number,
+  ) => {
     setSelectedBackgroundEquipmentIndex((prev) => {
+      const currentlySelected = prev[groupIndex] === itemIndex;
+      const newSelected = currentlySelected ? null : itemIndex;
       const newSelectedBackgroundEquipmentIndex = [...prev];
       newSelectedBackgroundEquipmentIndex[groupIndex] = newSelected;
       return newSelectedBackgroundEquipmentIndex;
@@ -67,7 +79,10 @@ export default function StartingEquipment({
                     key={key}
                     group={group}
                     groupIndex={index}
-                    onChange={(newSelected: number|null) => onClassEquipmentChange(index, newSelected)}
+                    selectedIndexes={selectedClassEquipmentIndex}
+                    onChange={(itemIndex: number) =>
+                      onClassEquipmentChange(index, itemIndex)
+                    }
                     lang={lang}
                     text={sectionText}
                   />
@@ -80,10 +95,11 @@ export default function StartingEquipment({
       {characterBackground && (
         <div>
           <div className="text-center font-roboto text-lg leading-[1.2] my-3.75 md:text-left">
-            {sectionText.backgrounds[characterBackground.name]} - {sectionText.startingEquipment}
+            {sectionText.backgrounds[characterBackground.name]} -{" "}
+            {sectionText.startingEquipment}
           </div>
           <div className="flex flex-col gap-2">
-         {characterBackground.startingEquipment.groups.map(
+            {characterBackground.startingEquipment.groups.map(
               (group, index) => {
                 const key = `starting-equipment-background-group-${index}`;
                 return (
@@ -91,7 +107,10 @@ export default function StartingEquipment({
                     key={key}
                     group={group}
                     groupIndex={index}
-                    onChange={(newSelected: number|null) => onBackgroundEquipmentChange(index, newSelected)}
+                    selectedIndexes={selectedBackgroundEquipmentIndex}
+                    onChange={(itemIndex: number) =>
+                      onBackgroundEquipmentChange(index, itemIndex)
+                    }
                     lang={lang}
                     text={sectionText}
                   />
@@ -101,14 +120,19 @@ export default function StartingEquipment({
           </div>
         </div>
       )}
-      <div className="starting-equipment-gear-actions">
+      <div className="text-center mt-3.75">
         <button
-          className="ct-theme-button ct-theme-button--filled ct-theme-button--interactive ct-button character-button ddbc-button character-button"
-          role="button"
+          className={`inline-block mr-3.75 align-baseline m-0 font-roboto-condensed text-[10px] bg-[#c53131] border-[] text-white py-2.25 px-3.75 border rounded-[3px] uppercase transition-all duration-50 hover:bg-[#9c2727] hover:text-white hover:shadow-[inset_0_0_10px_2px_#731d1d] disabled:hover:shadow-none disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]`}
+          disabled={
+            selectedClassEquipmentIndex.every((index) => index === null) &&
+            selectedBackgroundEquipmentIndex.every((index) => index === null)
+          }
         >
-          <span className="ct-button__content">Add Starting Equipment</span>
+          <span>{sectionText.addStartingEquipment}</span>
         </button>
-        <a className="ddbc-link">Clear All</a>
+        <span className="text-[#1c9aef] cursor-pointer no-underline">
+          {sectionText.clearAll}
+        </span>
       </div>
     </div>
   ) : (

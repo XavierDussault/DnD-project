@@ -4,16 +4,17 @@ import Equipment, { Armor, Weapon } from "~dtos/constants/equipment/equipment";
 import { Vehicle } from "~dtos/constants/equipment/tool";
 import { Character } from "~dtos/dto/character-dto";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
+import { Rarity } from "~dtos/enums/equipment/rarity";
 import { MoneyType } from "~dtos/enums/money-type";
 import { getReferenceBuff } from "~dtos/utils/buffsUtils";
 
-const RARITY_ORDER: Record<string, number> = {
-  COMMON: 0,
-  UNCOMMON: 1,
-  RARE: 2,
-  VERY_RARE: 3,
-  LEGENDARY: 4,
-  ARTIFACT: 5,
+const RARITY_ORDER: Record<Rarity, number> = {
+  [Rarity.COMMON]: 0,
+  [Rarity.UNCOMMON]: 1,
+  [Rarity.RARE]: 2,
+  [Rarity.VERY_RARE]: 3,
+  [Rarity.LEGENDARY]: 4,
+  [Rarity.ARTIFACT]: 5,
 };
 
 export function getTotalInGoldPieces(currency?: Record<MoneyType, number>) {
@@ -71,8 +72,7 @@ export const mapEquipmentToSortable = (
   const nameLabel =
     getEquipmentName(equipment, lang, equipmentNames) ?? equipment.name;
 
-  const rarityKey = (equipment.rarity ?? "").toString().toUpperCase();
-  const rarityRank = RARITY_ORDER[rarityKey] ?? Number.MAX_SAFE_INTEGER;
+  const rarityRank = RARITY_ORDER[equipment.rarity ?? ""] ?? Number.MAX_SAFE_INTEGER;
 
   return { equipment, typeLabel, nameLabel, rarityRank };
 };

@@ -1,4 +1,3 @@
-import { useState } from "react";
 import Item from "~dtos/constants/equipment/starting-equipment";
 import StartingEquipmentItem, {
   StartingEquipmentItemProps,
@@ -7,7 +6,8 @@ import StartingEquipmentItem, {
 interface Props extends StartingEquipmentItemProps {
   readonly group: Item[];
   readonly groupIndex: number;
-  readonly onChange: (itemIndex: number | null) => void;
+  readonly onChange: (itemIndex: number) => void;
+  readonly selectedIndexes: (number | null)[];
 }
 
 export default function EquipmentGroup({
@@ -16,11 +16,8 @@ export default function EquipmentGroup({
   lang,
   text,
   groupIndex,
+  selectedIndexes,
 }: Props) {
-  const [selectedItemIndex, setSelectedItemIndex] = useState<number | null>(
-    null,
-  );
-
   return (
     <div className="bg-white border border-[#eaeaea] rounded-[3px]">
       {group.map((item, itemIndex) => {
@@ -29,21 +26,21 @@ export default function EquipmentGroup({
           <StartingEquipmentItem
             key={key}
             item={item}
-            checked={selectedItemIndex === itemIndex}
+            checked={selectedIndexes[groupIndex] === itemIndex}
             onClick={() => {
-              const currentlySelected = selectedItemIndex === itemIndex;
-              const newSelected = currentlySelected ? null : itemIndex;
-              setSelectedItemIndex(newSelected);
-              onChange(newSelected);
+              onChange(itemIndex);
             }}
             lang={lang}
             text={text}
             itemKey={key}
             isFirstInGroup={itemIndex === 0}
-            otherChecked={selectedItemIndex !== null && selectedItemIndex !== itemIndex}
+            otherChecked={
+              selectedIndexes[groupIndex] !== null &&
+              selectedIndexes[groupIndex] !== itemIndex
+            }
           />
         );
-      })}{" "}
+      })}
     </div>
   );
 }

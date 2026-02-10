@@ -30,6 +30,8 @@ export const BuilderEquipmentTextEn: BuilderEquipmentText = {
     noClass: "Choose a class to view starting gold.",
     itemsAddedTo: "Item(s) will be added to",
     otherPossessions: "Other Possessions",
+    addStartingEquipment: "Add Starting Equipment",
+    clearAll: "Clear All",
   },
   currentInventory: {
     tabTitle: "Current Inventory",

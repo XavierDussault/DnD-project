@@ -29,6 +29,7 @@ export default interface Equipment extends DescriptionText, RuleReference {
   cost?: Money;
   rarity: Rarity;
   isContainer: boolean;
+  capacity?: number;
   isMagical: boolean;
   canStack: boolean;
   buff?: BuffName;
@@ -86,7 +87,6 @@ export interface Weapon extends Equipment {
 
 export interface Mount extends Equipment {
   speed: number;
-  carryingCapacity: number;
 }
 
 export interface EquipmentPack extends Equipment {

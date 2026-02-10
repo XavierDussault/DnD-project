@@ -29,6 +29,7 @@ const base = (
   cost: { value, currency: MoneyType.GOLD },
   rarity: Rarity.COMMON,
   isContainer: true,
+  capacity: 0,
   isMagical: false,
   requireAttunement: { needsAttunement: false },
   source: Source.PLAYER_HANDBOOK,

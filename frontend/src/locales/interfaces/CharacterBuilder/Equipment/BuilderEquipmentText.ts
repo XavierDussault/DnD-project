@@ -28,6 +28,8 @@ export default interface BuilderEquipmentText {
     noClass: string;
     itemsAddedTo: string;
     otherPossessions: string;
+    addStartingEquipment: string;
+    clearAll: string;
   };
   currentInventory: {
     tabTitle: string;
