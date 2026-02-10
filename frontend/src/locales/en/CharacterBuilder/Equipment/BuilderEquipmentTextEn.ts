@@ -4,6 +4,7 @@ import { CharacterClassTextEn } from "../../Character/CharacterClassTextEn";
 import { MoneyTypeTextLongEn } from "../../Character/MoneyTypeTextLongEn";
 import { MoneyTypeTextShortEn } from "../../Character/MoneyTypeTextShortEn";
 import { FormsTextEn } from "../../FormsTextEn";
+import { BackgroundNameTextEn } from "../Background/BackgroundNameTextEn";
 import { EquipmentCardTextEn } from "./EquipmentCardTextEn";
 
 export const BuilderEquipmentTextEn: BuilderEquipmentText = {
@@ -15,6 +16,7 @@ export const BuilderEquipmentTextEn: BuilderEquipmentText = {
     or: "or",
     gold: "Gold",
     classes: CharacterClassTextEn,
+    backgrounds: BackgroundNameTextEn,
     ifProficient: "if proficient",
     missingRequiredProficiency: "Missing required proficiency",
     noClassAndBackground:
@@ -26,6 +28,8 @@ export const BuilderEquipmentTextEn: BuilderEquipmentText = {
     addGold: "Add Starting Gold",
     goldPieces: MoneyTypeTextShortEn.GP,
     noClass: "Choose a class to view starting gold.",
+    itemsAddedTo: "Item(s) will be added to",
+    otherPossessions: "Other Possessions",
   },
   currentInventory: {
     tabTitle: "Current Inventory",

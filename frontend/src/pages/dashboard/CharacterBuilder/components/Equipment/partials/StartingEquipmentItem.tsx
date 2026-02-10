@@ -1,13 +1,14 @@
 import Checkbox from "@/components/CheckBox";
 import CustomSelect from "@/components/Select/CustomSelect";
+import { useFormContext } from "@/hooks/useFormContext";
 import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/Equipment/BuilderEquipmentText";
+import { handleKeyboardEvent } from "@/utils/eventHelper";
 import clsx from "clsx";
 import Item from "~dtos/constants/equipment/starting-equipment";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { findReferenceEquipment } from "~dtos/utils/equipmentUtils";
 import Paragraph from "../../Paragraph";
 import { isProficientWith } from "../utils/equipmentUtils";
-import { useFormContext } from "@/hooks/useFormContext";
 
 export interface StartingEquipmentItemProps {
   readonly lang: string;
@@ -33,7 +34,7 @@ export default function StartingEquipmentItem({
   itemKey,
   otherChecked,
 }: Props) {
-  const {watch} = useFormContext()
+  const { watch } = useFormContext();
 
   const referenceEquipment = item.name
     ? findReferenceEquipment(item.name)
@@ -41,6 +42,9 @@ export default function StartingEquipmentItem({
   const isProficient = referenceEquipment
     ? isProficientWith(referenceEquipment)
     : false;
+
+  const isPossession =
+    !item.name && !item.gold && !item.choices && !item.bundleItems;
 
   const itemName = lang === "en" ? item.en : item.fr;
 
@@ -78,7 +82,21 @@ export default function StartingEquipmentItem({
       </div>
       <div className="flex flex-1 flex-col leading-[1.4]">
         <div className={checked ? "font-bold" : ""}>
-          {itemName} {item.requireProficiency && `(${text.ifProficient})`}
+          <span
+            onClick={
+              item.requireProficiency && !isProficient ? undefined : onClick
+            }
+            onKeyDown={(e) =>
+              handleKeyboardEvent(
+                e,
+                item.requireProficiency && !isProficient ? undefined : onClick,
+              )
+            }
+            role="button"
+            tabIndex={0}
+          >
+            {itemName} {item.requireProficiency && `(${text.ifProficient})`}
+          </span>
         </div>
         {item.requireProficiency && !isProficient && (
           <div className="text-[#ff0000] text-xs">
@@ -100,7 +118,13 @@ export default function StartingEquipmentItem({
             />
           </div>
         )}
-
+        {checked && isPossession && (
+          <div>
+            <div className="border-t border-t-[#f2f2f2] leading-[1.3] mt-2.5 pt-2.5 text-xs">
+              {text.itemsAddedTo} <strong>{text.otherPossessions}</strong>
+            </div>
+          </div>
+        )}
         {checked &&
           referenceEquipment?.equipmentType ===
             EquipmentType.EQUIPMENT_PACK && (

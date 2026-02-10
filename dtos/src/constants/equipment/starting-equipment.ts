@@ -17,7 +17,7 @@ type StartingEquipmentBundleEntry =
 
 export default interface StartingEquipmentItem {
   name?: AllEquipmentNames;
-  gold?: Money;
+  gold?: number;
   en: string;
   fr: string;
   requireProficiency: boolean;

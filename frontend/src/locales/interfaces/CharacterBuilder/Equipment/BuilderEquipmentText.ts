@@ -3,6 +3,7 @@ import CharacterClassText from "../../Character/CharacterClassText";
 import MoneyTypeText from "../../Character/MoneyTypeShortText";
 import FormsText from "../../FormsText";
 import ModalPreviewText from "../../Modals/ModalPreviewText";
+import BackgroundNameText from "../Background/BackgroundNameText";
 import EquipmentCardText from "./EquipmentCardText";
 
 export default interface BuilderEquipmentText {
@@ -14,6 +15,7 @@ export default interface BuilderEquipmentText {
     or: string;
     gold: string;
     classes: CharacterClassText;
+    backgrounds: BackgroundNameText;
     ifProficient: string;
     missingRequiredProficiency: string;
     noClassAndBackground: string;
@@ -24,6 +26,8 @@ export default interface BuilderEquipmentText {
     addGold: string;
     goldPieces: string;
     noClass: string;
+    itemsAddedTo: string;
+    otherPossessions: string;
   };
   currentInventory: {
     tabTitle: string;

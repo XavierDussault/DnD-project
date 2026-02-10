@@ -47,7 +47,6 @@ export default function StartingEquipmentSection({
 
       return (
         <StartingEquipment
-          character={character}
           startingClass={referenceClass}
           characterBackground={referenceBackground}
           lang={lang}

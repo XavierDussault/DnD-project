@@ -74,7 +74,7 @@ export enum EquipmentName {
   PICK_MINER = "Pick, Miner’s",
   PITON = "Piton",
   POLE = "Pole (10 foot)",
-  POT_IRON = "Pot,Iron",
+  POT_IRON = "Pot, Iron",
   POUCH = "Pouch",
   QUIVER = "Quiver",
   RAM_PORTABLE = "Ram, Portable",

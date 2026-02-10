@@ -5,6 +5,7 @@ import { MoneyTypeTextLongFr } from "../../Character/MoneyTypeTextLongFr";
 import { MoneyTypeTextShortFr } from "../../Character/MoneyTypeTextShortFr";
 import { FormsTextFr } from "../../FormsTextFr";
 import { EquipmentCardTextFr } from "./EquipmentCardTextFr";
+import { BackgroundNameTextFr } from "../Background/BackgroundNameTextFr";
 
 export const BuilderEquipmentTextFr: BuilderEquipmentText = {
   title: "Choisir l’équipement",
@@ -15,6 +16,7 @@ export const BuilderEquipmentTextFr: BuilderEquipmentText = {
     or: "ou",
     gold: "Or",
     classes: CharacterClassTextFr,
+    backgrounds: BackgroundNameTextFr,
     ifProficient: "si maîtrisé",
     missingRequiredProficiency: "Maîtrise requise manquante",
     noClassAndBackground:
@@ -26,6 +28,8 @@ export const BuilderEquipmentTextFr: BuilderEquipmentText = {
     addGold: "Ajouter l'or de départ",
     goldPieces: MoneyTypeTextShortFr.GP,
     noClass: "Choisissez une classe pour voir l'or de départ.",
+    itemsAddedTo:"Le(s) items(s) seront ajoutés à la section",
+    otherPossessions: "Autres possessions",
   },
   currentInventory: {
     tabTitle: "Inventaire actuel",

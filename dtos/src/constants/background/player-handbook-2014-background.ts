@@ -1,6 +1,22 @@
+import {
+  DISGUISE_KIT,
+  FORGERY_KIT,
+  HERBALISM_KIT,
+  NAVIGATOR_TOOLS,
+  THIEVES_TOOLS,
+  TOOLS_2014,
+  VEHICLES_LAND,
+  VEHICLES_WATER,
+} from "~dtos/constants/equipment/tool";
 import { BackgroundName } from "~dtos/enums/background/background-name";
-import { Background } from "./background";
+import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
+import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
+import { ToolName } from "~dtos/enums/equipment/tools/tool-name";
+import { WeaponGroupName } from "~dtos/enums/equipment/weapon-classification";
 import { Source } from "~dtos/enums/source";
+import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
+import { HOLY_SYMBOLS_2014 } from "../equipment/2014_rules/holy-symbol-2014";
+import { NET, TRIDENT } from "../equipment/weapon-group";
 import {
   ACROBATICS,
   ANIMAL_HANDLING,
@@ -24,6 +40,22 @@ import {
   getToolsChoices,
 } from "../utils/common-choice-utils";
 import {
+  ACOLYTE_CHARACTERISTICS,
+  CHARLATAN_CHARACTERISTICS,
+  CRIMINAL_CHARACTERISTICS,
+  ENTERTAINER_CHARACTERISTICS,
+  FOLK_HERO_CHARACTERISTICS,
+  GUILD_ARTISAN_CHARACTERISTICS,
+  HERMIT_CHARACTERISTICS,
+  NOBLE_CHARACTERISTICS,
+  OUTLANDER_CHARACTERISTICS,
+  SAGE_CHARACTERISTICS,
+  SAILOR_CHARACTERISTICS,
+  SOLDIER_CHARACTERISTICS,
+  URCHIN_CHARACTERISTICS,
+} from "./backgroud-characteristics";
+import { Background } from "./background";
+import {
   BAD_REPUTATION,
   BY_POPULAR_DEMAND,
   CITY_SECRETS,
@@ -40,32 +72,6 @@ import {
   SHIPS_PASSAGE,
   WANDERER,
 } from "./background-feature";
-import {
-  DISGUISE_KIT,
-  FORGERY_KIT,
-  HERBALISM_KIT,
-  NAVIGATOR_TOOLS,
-  THIEVES_TOOLS,
-  VEHICLES_LAND,
-  VEHICLES_WATER,
-} from "~dtos/constants/equipment/tool";
-import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
-import {
-  ACOLYTE_CHARACTERISTICS,
-  CHARLATAN_CHARACTERISTICS,
-  CRIMINAL_CHARACTERISTICS,
-  ENTERTAINER_CHARACTERISTICS,
-  FOLK_HERO_CHARACTERISTICS,
-  GUILD_ARTISAN_CHARACTERISTICS,
-  HERMIT_CHARACTERISTICS,
-  NOBLE_CHARACTERISTICS,
-  OUTLANDER_CHARACTERISTICS,
-  SAGE_CHARACTERISTICS,
-  SAILOR_CHARACTERISTICS,
-  SOLDIER_CHARACTERISTICS,
-  URCHIN_CHARACTERISTICS,
-} from "./backgroud-characteristics";
-import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
 
 export const ACOLYTE_2014: Background = {
   name: BackgroundName.ACOLYTE,
@@ -78,6 +84,77 @@ export const ACOLYTE_2014: Background = {
   featureVariant: [],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  startingEquipment: {
+    groups: [
+      [
+        {
+          en: "a holy symbol (a gift to you when you entered the priesthood)",
+          fr: "un symbole sacré (un cadeau que vous avez reçu lorsque vous êtes entré dans les ordres)",
+          quantity: 1,
+          requireProficiency: false,
+          choices: {
+            type: "holySymbols",
+            isInfinite: false,
+            section: "equipment",
+            options: HOLY_SYMBOLS_2014.map((symbol) => ({
+              text: symbol.name,
+              value: symbol.name,
+            })),
+            upgrades: { times: 1 },
+          },
+        },
+      ],
+      [
+        {
+          en: "a prayer book",
+          fr: "un livre de prières",
+          quantity: 1,
+          requireProficiency: false,
+        },
+        {
+          en: "a prayer wheel",
+          fr: "un moulin à prières",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+      [
+        {
+          en: "5 sticks of incense",
+          fr: "5 bâtons d'encens",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+      [
+        {
+          name: EquipmentName.VESTMENTS,
+          en: "vestments",
+          fr: "des vêtements de cérémonie",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+      [
+        {
+          name: EquipmentName.CLOTHES_COMMON,
+          en: "a set of common clothes",
+          fr: "des habits courants",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+      [
+        {
+          gold: 15,
+          en: "a belt pouch containing 15 GP",
+          fr: "une bourse contenant 15 PO",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+    ],
+  },
   descriptionEn: {
     paragraphs: [
       {
@@ -113,6 +190,63 @@ export const CHARLATAN_2014: Background = {
   featureVariant: [],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  startingEquipment: {
+    groups: [
+      [
+        {
+          name: EquipmentName.CLOTHES_FINE,
+          en: "a set of fine clothes",
+          fr: "des beaux habits",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+      [
+        {
+          name: ToolName.DISGUISE_KIT,
+          en: "a disguise kit",
+          fr: "des accessoires de déguisement",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+      [
+        {
+          en: "ten stoppered bottles filled with colored liquid",
+          fr: "dix bouteilles scellées remplies de liquide coloré",
+          quantity: 1,
+          requireProficiency: false,
+        },
+        {
+          en: "a set of weighted dice",
+          fr: "un jeu de dés pipés",
+          quantity: 1,
+          requireProficiency: false,
+        },
+        {
+          en: "a deck of marked cards",
+          fr: "un jeu de cartes truquées",
+          quantity: 1,
+          requireProficiency: false,
+        },
+        {
+          en: "a signet ring of an imaginary duke",
+          fr: "la chevalière d'un duc imaginaire",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+      [
+        {
+          gold: 15,
+          en: "a belt pouch containing 15 GP",
+          fr: "une bourse contenant 15 PO",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+    ],
+  },
   descriptionEn: {
     paragraphs: [
       {
@@ -195,6 +329,37 @@ export const CRIMINAL_2014: Background = {
   featureVariant: [],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  startingEquipment: {
+    groups: [
+      [
+        {
+          name: EquipmentName.CROWBAR,
+          en: "a crowbar",
+          fr: "un pied-de-biche",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+      [
+        {
+          name: EquipmentName.CLOTHES_COMMON,
+          en: "a set of dark common clothes including a hood",
+          fr: "des vêtements communs sombres incluant une capuche",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+      [
+        {
+          gold: 15,
+          en: "a belt pouch containing 15 GP",
+          fr: "une bourse contenant 15 PO",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+    ],
+  },
   descriptionEn: {
     paragraphs: [
       {
@@ -290,6 +455,88 @@ export const ENTERTAINER_2014: Background = {
   featureVariant: [],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  startingEquipment: {
+    groups: [
+      [
+        {
+          quantity: 1,
+          requireProficiency: false,
+          en: "any other musical instrument",
+          fr: "n'importe quel autre instrument de musique",
+          choices: {
+            type: "tools",
+            isInfinite: false,
+            section: "equipment",
+            options: TOOLS_2014.filter(
+              (tool) => tool.category === ToolCategory.INSTRUMENTS,
+            ).map((tool) => ({
+              text: tool.name,
+              value: tool.name,
+            })),
+            upgrades: { times: 1 },
+          },
+        },
+      ],
+      [
+        {
+          quantity: 1,
+          requireProficiency: false,
+          en: "a musical instrument",
+          fr: "un instrument de musique",
+          choices: {
+            type: "tools",
+            isInfinite: false,
+            section: "equipment",
+            options: TOOLS_2014.filter(
+              (tool) => tool.category === ToolCategory.INSTRUMENTS,
+            ).map((tool) => ({
+              text: tool.name,
+              value: tool.name,
+            })),
+            upgrades: { times: 1 },
+          },
+        },
+      ],
+      [
+        {
+          quantity: 1,
+          requireProficiency: false,
+          en: "the favor of an admirer (love letter)",
+          fr: "la faveur d'un admirateur (lettre d'amour)",
+        },
+        {
+          quantity: 1,
+          requireProficiency: false,
+          en: "the favor of an admirer (lock of hair)",
+          fr: "la faveur d'un admirateur (mèche de cheveux)",
+        },
+        {
+          quantity: 1,
+          requireProficiency: false,
+          en: "the favor of an admirer (trinket)",
+          fr: "la faveur d'un admirateur (babiole)",
+        },
+      ],
+      [
+        {
+          name: EquipmentName.CLOTHES_COSTUME,
+          quantity: 1,
+          requireProficiency: false,
+          en: "a costume",
+          fr: "un costume",
+        },
+      ],
+      [
+        {
+          gold: 15,
+          en: "a belt pouch containing 15 GP",
+          fr: "une bourse contenant 15 PO",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+    ],
+  },
   descriptionEn: {
     paragraphs: [
       {
@@ -355,6 +602,86 @@ export const ENTERTAINER_2014: Background = {
 export const GLADIATOR_2014: Background = {
   ...ENTERTAINER_2014,
   name: BackgroundName.GLADIATOR,
+  startingEquipment: {
+    groups: [
+      [
+        {
+          quantity: 1,
+          requireProficiency: false,
+          en: "any other musical instrument",
+          fr: "n'importe quel autre instrument de musique",
+          choices: {
+            type: "tools",
+            isInfinite: false,
+            section: "equipment",
+            options: TOOLS_2014.filter(
+              (tool) => tool.category === ToolCategory.INSTRUMENTS,
+            ).map((tool) => ({
+              text: tool.name,
+              value: tool.name,
+            })),
+            upgrades: { times: 1 },
+          },
+        },
+      ],
+      [
+        {
+          quantity: 1,
+          requireProficiency: false,
+          en: " an inexpensive but unusual weapon",
+          fr: "une arme peu coûteuse mais originale",
+          choices: {
+            type: "tools",
+            isInfinite: false,
+            section: "equipment",
+            options: [TRIDENT, NET].map((weapon) => ({
+              text: weapon.name,
+              value: weapon.name,
+            })),
+            upgrades: { times: 1 },
+          },
+        },
+      ],
+      [
+        {
+          quantity: 1,
+          requireProficiency: false,
+          en: "the favor of an admirer (love letter)",
+          fr: "la faveur d'un admirateur (lettre d'amour)",
+        },
+        {
+          quantity: 1,
+          requireProficiency: false,
+          en: "the favor of an admirer (lock of hair)",
+          fr: "la faveur d'un admirateur (mèche de cheveux)",
+        },
+        {
+          quantity: 1,
+          requireProficiency: false,
+          en: "the favor of an admirer (trinket)",
+          fr: "la faveur d'un admirateur (babiole)",
+        },
+      ],
+      [
+        {
+          name: EquipmentName.CLOTHES_COSTUME,
+          quantity: 1,
+          requireProficiency: false,
+          en: "a costume",
+          fr: "un costume",
+        },
+      ],
+      [
+        {
+          gold: 15,
+          en: "a belt pouch containing 15 GP",
+          fr: "une bourse contenant 15 PO",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+    ],
+  },
   descriptionEn: {
     paragraphs: [
       {
@@ -389,6 +716,86 @@ export const FOLK_HERO_2014: Background = {
   featureVariant: [],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  startingEquipment: {
+    groups: [
+      [
+        {
+          quantity: 1,
+          requireProficiency: false,
+          en: "any other musical instrument",
+          fr: "n'importe quel autre instrument de musique",
+          choices: {
+            type: "tools",
+            isInfinite: false,
+            section: "equipment",
+            options: TOOLS_2014.filter(
+              (tool) => tool.category === ToolCategory.INSTRUMENTS,
+            ).map((tool) => ({
+              text: tool.name,
+              value: tool.name,
+            })),
+            upgrades: { times: 1 },
+          },
+        },
+      ],
+      [
+        {
+          quantity: 1,
+          requireProficiency: false,
+          en: "a set of artisan’s tools",
+          fr: "un ensemble d'outils d'artisan",
+          choices: {
+            type: "tools",
+            isInfinite: false,
+            section: "equipment",
+            options: TOOLS_2014.filter(
+              (tool) => tool.category === ToolCategory.ARTISAN,
+            ).map((tool) => ({
+              text: tool.name,
+              value: tool.name,
+            })),
+            upgrades: { times: 1 },
+          },
+        },
+      ],
+      [
+        {
+          name: EquipmentName.SHOVEL,
+          quantity: 1,
+          requireProficiency: false,
+          en: "a shovel",
+          fr: "une pelle",
+        },
+      ],
+      [
+        {
+          name: EquipmentName.POT_IRON,
+          quantity: 1,
+          requireProficiency: false,
+          en: "an iron pot",
+          fr: "un pot en fer",
+        },
+      ],
+      [
+        {
+          name: EquipmentName.CLOTHES_COMMON,
+          quantity: 1,
+          requireProficiency: false,
+          en: "a set of common clothes",
+          fr: "des vêtements courants",
+        },
+      ],
+      [
+        {
+          gold: 10,
+          en: "a belt pouch containing 10 GP",
+          fr: "une bourse contenant 10 PO",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+    ],
+  },
   descriptionEn: {
     paragraphs: [
       {
@@ -499,6 +906,76 @@ export const GUILD_ARTISAN_2014: Background = {
   featureVariant: [],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  startingEquipment: {
+    groups: [
+      [
+        {
+          quantity: 1,
+          requireProficiency: false,
+          en: "any other musical instrument",
+          fr: "n'importe quel autre instrument de musique",
+          choices: {
+            type: "tools",
+            isInfinite: false,
+            section: "equipment",
+            options: TOOLS_2014.filter(
+              (tool) => tool.category === ToolCategory.INSTRUMENTS,
+            ).map((tool) => ({
+              text: tool.name,
+              value: tool.name,
+            })),
+            upgrades: { times: 1 },
+          },
+        },
+      ],
+      [
+        {
+          quantity: 1,
+          requireProficiency: false,
+          en: "a set of artisan’s tools",
+          fr: "un ensemble d'outils d'artisan",
+          choices: {
+            type: "tools",
+            isInfinite: false,
+            section: "equipment",
+            options: TOOLS_2014.filter(
+              (tool) => tool.category === ToolCategory.ARTISAN,
+            ).map((tool) => ({
+              text: tool.name,
+              value: tool.name,
+            })),
+            upgrades: { times: 1 },
+          },
+        },
+      ],
+      [
+        {
+          quantity: 1,
+          requireProficiency: false,
+          en: "a letter of introduction from your guild",
+          fr: "une lettre de recommandation de votre guilde",
+        },
+      ],
+      [
+        {
+          name: EquipmentName.CLOTHES_TRAVELER,
+          quantity: 1,
+          requireProficiency: false,
+          en: "a traveler's clothes",
+          fr: "une tenue de voyage",
+        },
+      ],
+      [
+        {
+          gold: 15,
+          en: "a belt pouch containing 15 GP",
+          fr: "une bourse contenant 15 PO",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+    ],
+  },
   descriptionEn: {
     paragraphs: [
       {
@@ -599,6 +1076,86 @@ export const GUILD_MERCHANT_2014: Background = {
       },
     ],
   },
+  startingEquipment: {
+    groups: [
+      [
+        {
+          quantity: 1,
+          requireProficiency: false,
+          en: "any other musical instrument",
+          fr: "n'importe quel autre instrument de musique",
+          choices: {
+            type: "tools",
+            isInfinite: false,
+            section: "equipment",
+            options: TOOLS_2014.filter(
+              (tool) => tool.category === ToolCategory.INSTRUMENTS,
+            ).map((tool) => ({
+              text: tool.name,
+              value: tool.name,
+            })),
+            upgrades: { times: 1 },
+          },
+        },
+      ],
+      [
+        {
+          quantity: 1,
+          requireProficiency: false,
+          en: "a set of artisan’s tools",
+          fr: "un ensemble d'outils d'artisan",
+          choices: {
+            type: "tools",
+            isInfinite: false,
+            section: "equipment",
+            options: TOOLS_2014.filter(
+              (tool) => tool.category === ToolCategory.ARTISAN,
+            ).map((tool) => ({
+              text: tool.name,
+              value: tool.name,
+            })),
+            upgrades: { times: 1 },
+          },
+        },
+        {
+          quantity: 1,
+          requireProficiency: false,
+          en: "a mule and a cart",
+          fr: "une mule et un chariot",
+          bundleItems: [
+            { name: EquipmentName.DONKEY_MULE, quantity: 1 },
+            { name: EquipmentName.CART, quantity: 1 },
+          ],
+        },
+      ],
+      [
+        {
+          quantity: 1,
+          requireProficiency: false,
+          en: "a letter of introduction from your guild",
+          fr: "une lettre de recommandation de votre guilde",
+        },
+      ],
+      [
+        {
+          name: EquipmentName.CLOTHES_TRAVELER,
+          quantity: 1,
+          requireProficiency: false,
+          en: "a traveler's clothes",
+          fr: "une tenue de voyage",
+        },
+      ],
+      [
+        {
+          gold: 15,
+          en: "a belt pouch containing 15 GP",
+          fr: "une bourse contenant 15 PO",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+    ],
+  },
   descriptionEn: {
     paragraphs: [
       {
@@ -635,6 +1192,75 @@ export const HERMIT_2014: Background = {
   featureVariant: [],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  startingEquipment: {
+    groups: [
+      [
+        {
+          quantity: 1,
+          requireProficiency: false,
+          en: "any other musical instrument",
+          fr: "n'importe quel autre instrument de musique",
+          choices: {
+            type: "tools",
+            isInfinite: false,
+            section: "equipment",
+            options: TOOLS_2014.filter(
+              (tool) => tool.category === ToolCategory.INSTRUMENTS,
+            ).map((tool) => ({
+              text: tool.name,
+              value: tool.name,
+            })),
+            upgrades: { times: 1 },
+          },
+        },
+      ],
+      [
+        {
+          name: EquipmentName.CASE_MAP_OR_SCROLL,
+          quantity: 1,
+          requireProficiency: false,
+          en: "a scroll case stuffed full of notes from your studies or prayers",
+          fr: "un étui à parchemins rempli de notes sur vos études ou vos prières",
+        },
+      ],
+      [
+        {
+          name: EquipmentName.BLANKET,
+          quantity: 1,
+          requireProficiency: false,
+          en: "a winter blanket",
+          fr: "une couverture d'hiver",
+        },
+      ],
+      [
+        {
+          name: EquipmentName.CLOTHES_COMMON,
+          quantity: 1,
+          requireProficiency: false,
+          en: "a set of clothes",
+          fr: "des vêtements courants",
+        },
+      ],
+      [
+        {
+          name: ToolName.HERBALISM_KIT,
+          quantity: 1,
+          requireProficiency: false,
+          en: "an herbalism kit",
+          fr: "du matériel d'herboriste",
+        },
+      ],
+      [
+        {
+          gold: 5,
+          en: "5 GP",
+          fr: "5 PO",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+    ],
+  },
   descriptionEn: {
     paragraphs: [
       {
@@ -744,6 +1370,45 @@ export const NOBLE_2014: Background = {
   featureVariant: [RETAINERS],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  startingEquipment: {
+    groups: [
+      [
+        {
+          name: EquipmentName.CLOTHES_FINE,
+          quantity: 1,
+          requireProficiency: false,
+          en: "a set of fine clothes",
+          fr: "des beaux habits",
+        },
+      ],
+      [
+        {
+          name: EquipmentName.SIGNET_RING,
+          quantity: 1,
+          requireProficiency: false,
+          en: "a signet ring",
+          fr: "une chevalière",
+        },
+      ],
+      [
+        {
+          quantity: 1,
+          requireProficiency: false,
+          en: "a scroll of pedigree",
+          fr: "un arbre généalogique",
+        },
+      ],
+      [
+        {
+          gold: 25,
+          en: "a purse containing 25 GP",
+          fr: "une bourse contenant 25 PO",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+    ],
+  },
   descriptionEn: {
     paragraphs: [
       {
@@ -816,6 +1481,54 @@ export const OUTLANDER_2014: Background = {
   featureVariant: [],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  startingEquipment: {
+    groups: [
+      [
+        {
+          name: WeaponGroupName.QUARTERSTAFF,
+          en: "a staff",
+          fr: "un bâton",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+      [
+        {
+          name: EquipmentName.HUNTING_TRAP,
+          en: "a hunting trap",
+          fr: "un piège à mâchoires",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+      [
+        {
+          en: "a trophy from an animal you killed",
+          fr: "un trophée pris sur un animal que vous avez tué",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+      [
+        {
+          name: EquipmentName.CLOTHES_TRAVELER,
+          en: "a set of traveler's clothes",
+          fr: "une tenue de voyageur",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+      [
+        {
+          gold: 10,
+          en: "a belt pouch containing 10 GP",
+          fr: "une bourse contenant 10 PO",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+    ],
+  },
   descriptionEn: {
     paragraphs: [
       {
@@ -878,43 +1591,6 @@ export const OUTLANDER_2014: Background = {
   },
 };
 
-export const SAILOR_2014: Background = {
-  name: BackgroundName.SAILOR,
-  skills: {
-    proficiencie: [ATHLETICS, PERCEPTION],
-  },
-  tools: {
-    proficiencie: [NAVIGATOR_TOOLS, VEHICLES_WATER],
-  },
-  feature: SHIPS_PASSAGE,
-  characteristics: SAILOR_CHARACTERISTICS,
-  featureVariant: [],
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
-  descriptionEn: {
-    paragraphs: [
-      {
-        content: [
-          "You sailed on a seagoing vessel for years. In that time, you faced down mighty storms, monsters of the deep, and those who wanted to sink your craft to the bottomless depths. Your first love is the distant line of the horizon, but the time has come to try your hand at something new.",
-          "Discuss the nature of the ship you previously sailed with your DM. Was it a merchant ship, a naval vessel, a ship of discovery, or a pirate ship? How famous (or infamous) is it? Is it widely traveled? Is it still sailing, or is it missing and presumed lost with all hands?",
-          "What were your duties on board – boatswain, captain, navigator, cook, or some other position? Who were the captain and first mate? Did you leave your ship on good terms with your fellows, or on the run?",
-        ],
-      },
-    ],
-  },
-  descriptionFr: {
-    paragraphs: [
-      {
-        content: [
-          "Vous avez navigué des années en mer et affronté de violentes tempêtes, des monstres surgis des profondeurs et des individus désireux d'envoyer votre bateau par le fond. Votre premier amour restera toujours la ligne d'horizon au loin, mais le temps est venu pour vous de passer à autre chose.",
-          "Discutez avec votre DM de la nature du bateau sur lequel vous avez vogué. Était-ce un navire marchand, un vaisseau de guerre, un navire d'exploration ou encore un bateau pirate? Était-il célèbre ou redouté? Voyageait-il au loin? Navigue-t-il encore ou est-il porté disparu et tous ses marins présumés morts?",
-          "Quelles étaient vos fonctions à bord ? Maître d'équipage, capitaine, navigateur, cuisinier, autre ? Qui était le capitaine ? Et le second ? Avez-vous quitté votre équipage en bons termes ou vous êtes-vous enfui ?",
-        ],
-      },
-    ],
-  },
-};
-
 export const SAGE_2014: Background = {
   name: BackgroundName.SAGE,
   skills: {
@@ -926,6 +1602,62 @@ export const SAGE_2014: Background = {
   featureVariant: [],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  startingEquipment: {
+    groups: [
+      [
+        {
+          name: EquipmentName.INK,
+          en: "a bottle of black ink",
+          fr: "une bouteille d'encre noire",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+      [
+        {
+          en: "a quill",
+          fr: "une plume",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+      [
+        {
+          name: EquipmentName.SMALL_KNIFE,
+          en: "a small knife",
+          fr: "un petit couteau",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+      [
+        {
+          en: "a letter from a dead colleague posing a question you have not yet been able to answer",
+          fr: "une lettre émanant d'un collègue décédé vous posant une question à laquelle vous n'avez pas encore trouvé de réponse",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+      [
+        {
+          name: EquipmentName.CLOTHES_COMMON,
+          quantity: 1,
+          requireProficiency: false,
+          en: "a set of clothes",
+          fr: "des vêtements courants",
+        },
+      ],
+      [
+        {
+          gold: 10,
+          en: "a belt pouch containing 10 GP",
+          fr: "une bourse contenant 10 PO",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+    ],
+  },
   descriptionEn: {
     paragraphs: [
       {
@@ -984,6 +1716,91 @@ export const SAGE_2014: Background = {
   },
 };
 
+export const SAILOR_2014: Background = {
+  name: BackgroundName.SAILOR,
+  skills: {
+    proficiencie: [ATHLETICS, PERCEPTION],
+  },
+  tools: {
+    proficiencie: [NAVIGATOR_TOOLS, VEHICLES_WATER],
+  },
+  feature: SHIPS_PASSAGE,
+  characteristics: SAILOR_CHARACTERISTICS,
+  featureVariant: [],
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014,
+  startingEquipment: {
+    groups: [
+      [
+        {
+          name: WeaponGroupName.CLUB,
+          en: "a delaying pin (club)",
+          fr: "cabillot (gourdin)",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+      [
+        {
+          name: EquipmentName.ROPE_SILK,
+          en: "50 feet of silk rope",
+          fr: "50 pieds de corde en soie",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+      [
+        {
+          en: "a lucky charm such as a rabbit foot or a small stone with a hole in the center",
+          fr: "un porte-bonheur comme un pied de lapin ou une petite pierre avec un trou au centre",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+      [
+        {
+          name: EquipmentName.CLOTHES_COMMON,
+          quantity: 1,
+          requireProficiency: false,
+          en: "a set of clothes",
+          fr: "des vêtements courants",
+        },
+      ],
+      [
+        {
+          gold: 10,
+          en: "a belt pouch containing 10 GP",
+          fr: "une bourse contenant 10 PO",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+    ],
+  },
+  descriptionEn: {
+    paragraphs: [
+      {
+        content: [
+          "You sailed on a seagoing vessel for years. In that time, you faced down mighty storms, monsters of the deep, and those who wanted to sink your craft to the bottomless depths. Your first love is the distant line of the horizon, but the time has come to try your hand at something new.",
+          "Discuss the nature of the ship you previously sailed with your DM. Was it a merchant ship, a naval vessel, a ship of discovery, or a pirate ship? How famous (or infamous) is it? Is it widely traveled? Is it still sailing, or is it missing and presumed lost with all hands?",
+          "What were your duties on board – boatswain, captain, navigator, cook, or some other position? Who were the captain and first mate? Did you leave your ship on good terms with your fellows, or on the run?",
+        ],
+      },
+    ],
+  },
+  descriptionFr: {
+    paragraphs: [
+      {
+        content: [
+          "Vous avez navigué des années en mer et affronté de violentes tempêtes, des monstres surgis des profondeurs et des individus désireux d'envoyer votre bateau par le fond. Votre premier amour restera toujours la ligne d'horizon au loin, mais le temps est venu pour vous de passer à autre chose.",
+          "Discutez avec votre DM de la nature du bateau sur lequel vous avez vogué. Était-ce un navire marchand, un vaisseau de guerre, un navire d'exploration ou encore un bateau pirate? Était-il célèbre ou redouté? Voyageait-il au loin? Navigue-t-il encore ou est-il porté disparu et tous ses marins présumés morts?",
+          "Quelles étaient vos fonctions à bord ? Maître d'équipage, capitaine, navigateur, cuisinier, autre ? Qui était le capitaine ? Et le second ? Avez-vous quitté votre équipage en bons termes ou vous êtes-vous enfui ?",
+        ],
+      },
+    ],
+  },
+};
+
 export const PIRATE_2014: Background = {
   ...SAILOR_2014,
   name: BackgroundName.PIRATE,
@@ -1024,6 +1841,73 @@ export const SOLDIER_2014: Background = {
   featureVariant: [],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  startingEquipment: {
+    groups: [
+      [
+        {
+          en: "an insigna of rank",
+          fr: "un insigne de grade",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+      [
+        {
+          name: WeaponGroupName.DAGGER,
+          en: "a trophy taken from a fallen enemy  (a dagger)",
+          fr: "un trophée pris à un ennemi tombé (un poignard)",
+          quantity: 1,
+          requireProficiency: false,
+        },
+        {
+          en: "a trophy taken from a fallen enemy  (broken blade)",
+          fr: "un trophée pris à un ennemi tombé (une lame brisée)",
+          quantity: 1,
+          requireProficiency: false,
+        },
+        {
+          en: "a trophy taken from a fallen enemy  (piece of a banner)",
+          fr: "un trophée pris à un ennemi tombé (un morceau de bannière)",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+      [
+        {
+          name: ToolName.DICE_SET,
+          en: "a set of bone dice",
+          fr: "un jeu de dés en os",
+          quantity: 1,
+          requireProficiency: false,
+        },
+        {
+          name: ToolName.PLAYING_CARD_SET,
+          en: "deck of cards",
+          fr: "un jeu de cartes",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+      [
+        {
+          name: EquipmentName.CLOTHES_COMMON,
+          quantity: 1,
+          requireProficiency: false,
+          en: "a set of clothes",
+          fr: "des vêtements courants",
+        },
+      ],
+      [
+        {
+          gold: 10,
+          en: "a belt pouch containing 10 GP",
+          fr: "une bourse contenant 10 PO",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+    ],
+  },
   descriptionEn: {
     paragraphs: [
       {
@@ -1097,6 +1981,61 @@ export const URCHIN_2014: Background = {
   featureVariant: [],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  startingEquipment: {
+    groups: [
+      [
+        {
+          name: EquipmentName.SMALL_KNIFE,
+          en: "a small knife",
+          fr: "un petit couteau",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+      [
+        {
+          en: "a map of the city you grew up in",
+          fr: "une carte de la ville où vous avez grandi",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+      [
+        {
+          en: "a pet mouse",
+          fr: "une souris domestiquée",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+      [
+        {
+          en: "a token to remember your parents",
+          fr: "un souvenir de vos parents",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+      [
+        {
+          name: EquipmentName.CLOTHES_COMMON,
+          quantity: 1,
+          requireProficiency: false,
+          en: "a set of clothes",
+          fr: "des vêtements courants",
+        },
+      ],
+      [
+        {
+          gold: 10,
+          en: "a belt pouch containing 10 GP",
+          fr: "une bourse contenant 10 PO",
+          quantity: 1,
+          requireProficiency: false,
+        },
+      ],
+    ],
+  },
   descriptionEn: {
     paragraphs: [
       {
