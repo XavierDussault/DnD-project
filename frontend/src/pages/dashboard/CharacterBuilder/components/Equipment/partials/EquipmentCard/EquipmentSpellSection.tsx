@@ -1,6 +1,6 @@
+import Concentration from "@/assets/icons/Concentration.svg";
 import Tippy from "@/components/Base/Tippy";
 import EquipmentCardText from "@/locales/interfaces/CharacterBuilder/Equipment/EquipmentCardText";
-import Concentration from "@/assets/icons/Concentration.svg";
 import { findReferenceSpell } from "~dtos/utils/spellsUtils";
 import { CharacterEquipmentItem } from "../../CurrentInventorySection";
 interface Props {
@@ -33,12 +33,13 @@ export default function EquipmentSpellSection({ item, text }: Props) {
                 {text.spellNames[spell.name]}
                 {referenceSpell?.concentration && (
                   <div className="ml-0.75 inline-block">
-                    <img
-                      src={Concentration}
-                      className="size-3 mr-0"
-                      alt={text.concentration}
-                    />
-                    <Tippy content={text.concentration} />
+                    <Tippy content={text.concentration}>
+                      <img
+                        src={Concentration}
+                        className="size-3 mr-0"
+                        alt={text.concentration}
+                      />
+                    </Tippy>
                   </div>
                 )}
                 <span className="text-[#75838b] font-normal ml-0.75">{`(${text.level(
@@ -49,9 +50,7 @@ export default function EquipmentSpellSection({ item, text }: Props) {
                 )}
               </span>
             </div>
-            <div>{`${
-              spell.cost
-            } ${getChargesText(spell.cost)}`}</div>
+            <div>{`${spell.cost} ${getChargesText(spell.cost)}`}</div>
           </div>
         );
       })}
