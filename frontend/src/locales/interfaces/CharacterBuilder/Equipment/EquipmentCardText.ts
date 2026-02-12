@@ -1,12 +1,20 @@
+import DamageTypeText from "../../Character/DamageTypeText";
+import MoneyTypeText from "../../Character/MoneyTypeShortText";
 import SpellText from "../../Character/SpellText";
 import ArmorCategoryText from "./ArmorCategoryText";
 import ArmorText from "./ArmorText";
 import EquipmentNameText from "./EquipmentNameText";
 import EquipmentTypeText from "./EquipmentTypeText";
+import RarityText from "./RarityText";
 import ToolsText from "./ToolsText";
+import WeaponPropertiesText from "./WeaponPropertiesText";
 import WeaponsText from "./WeaponsText";
+import WeaponTypeText from "./WeaponTypeText";
 
-export type AllEquipmentNamesText = EquipmentNameText & ArmorCategoryText & WeaponsText & ToolsText
+export type AllEquipmentNamesText = EquipmentNameText &
+  ArmorCategoryText &
+  WeaponsText &
+  ToolsText;
 
 export default interface EquipmentCardText {
   header: {
@@ -24,8 +32,11 @@ export default interface EquipmentCardText {
     weaponGroups: WeaponsText;
     gear: string;
     legacy: string;
+    quantity: string;
   };
   description: {
+    legacy: string;
+    rarity: RarityText;
     charges: {
       charges: string;
       confirm: string;
@@ -40,6 +51,31 @@ export default interface EquipmentCardText {
       level: (level: number) => string;
       concentration: string;
     };
-    actions: {equip: string; unequip: string; addItem: string; removeItem: string; amountToAdd: string;};
+    actions: {
+      equip: string;
+      unequip: string;
+      addItem: string;
+      removeItem: string;
+      amountToAdd: string;
+    };
+    properties: {
+      yes: string;
+      no: string;
+      proficient: string;
+      armorClass: string;
+      cost: string;
+      currencies: MoneyTypeText;
+      source: string;
+      attackType: string;
+      weaponType: WeaponTypeText;
+      reach: string;
+      range: string;
+      damage: string;
+      properties: string;
+      weaponProperties: WeaponPropertiesText;
+      weight: string;
+      damageType: string;
+      damageTypes: DamageTypeText;
+    };
   };
 }

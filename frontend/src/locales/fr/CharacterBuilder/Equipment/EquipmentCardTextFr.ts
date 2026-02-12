@@ -1,12 +1,17 @@
 import EquipmentCardText from "@/locales/interfaces/CharacterBuilder/Equipment/EquipmentCardText";
 import { ActionTextFr } from "../../ActionTextFr";
+import { DamageTypeTextFr } from "../../Character/DamageTypeTextFr";
+import { MoneyTypeTextShortFr } from "../../Character/MoneyTypeTextShortFr";
 import { SpellTextFr } from "../../Character/SpellTextFr";
 import { ArmorCategoryTextFr } from "./ArmorCategoryTextFr";
 import { ArmorTextFr } from "./ArmorTextFr";
 import { EquipmentNameTextFr } from "./EquipmentNameTextFr";
 import { EquipmentTypeTextFr } from "./EquipmentTypeTextFr";
+import { RarityTextFr } from "./RarityTextFr";
 import { ToolsTextFr } from "./ToolsTextFr";
+import { WeaponPropertiesTextFr } from "./WeaponPropertiesTextFr";
 import { WeaponsTextFr } from "./WeaponsTextFr";
+import { WeaponTypeTextFr } from "./WeaponTypeTextFr";
 
 const levelTranslation = (level: number) => {
   if (level === 0) {
@@ -15,8 +20,11 @@ const levelTranslation = (level: number) => {
   return `Niveau ${level}`;
 };
 
+const legacy = "Héritage";
+
 export const EquipmentCardTextFr: EquipmentCardText = {
   header: {
+    legacy,
     add: ActionTextFr.add,
     wear: "Porter",
     wield: "Manier",
@@ -35,20 +43,22 @@ export const EquipmentCardTextFr: EquipmentCardText = {
     armorTypes: ArmorTextFr,
     weaponGroups: WeaponsTextFr,
     gear: "Équipement",
-    legacy: "Héritage",
+    quantity: "Qté",
   },
   description: {
+    legacy,
+    rarity: RarityTextFr,
     charges: {
       charges: "Charges",
       confirm: ActionTextFr.confirm,
       clear: "Effacer",
     },
     spells: {
+      legacy,
       spellNames: SpellTextFr,
       atWill: "À volonté",
       charges: "Charges",
       charge: "Charge",
-      legacy: "Héritage",
       level: levelTranslation,
       concentration: "Concentration",
     },
@@ -58,6 +68,25 @@ export const EquipmentCardTextFr: EquipmentCardText = {
       addItem: "Ajouter un objet",
       removeItem: "Retirer un objet",
       amountToAdd: "Quantité à ajouter",
+    },
+    properties: {
+      yes: "Oui",
+      no: "Non",
+      proficient: "Maîtrisé",
+      armorClass: "Classe d'armure",
+      cost: "Coût",
+      currencies: MoneyTypeTextShortFr,
+      source: "Source",
+      attackType: "Type d'attaque",
+      weaponType: WeaponTypeTextFr,
+      reach: "Portée",
+      range: "Distance",
+      damage: "Dégâts",
+      properties: "Propriétés",
+      weaponProperties: WeaponPropertiesTextFr,
+      weight: "Poids",
+      damageType: "Type de dégâts",
+      damageTypes: DamageTypeTextFr,
     },
   },
 };
