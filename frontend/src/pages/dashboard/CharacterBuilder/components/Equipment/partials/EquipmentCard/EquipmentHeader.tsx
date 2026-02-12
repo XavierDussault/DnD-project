@@ -9,7 +9,7 @@ import TogglableLayout, {
   TogglableLayoutProps,
 } from "../../../TogglableLayout";
 import { EquipmentSectionIds } from "../../index";
-import { getEquipmentName } from "../../utils/equipmentUtils";
+import { getEquipmentName, isLegacyItem } from "../../utils/equipmentUtils";
 import { EquipmentCardProps } from "./EquipmentCard";
 
 interface Props extends EquipmentCardProps, TogglableLayoutProps {
@@ -155,7 +155,7 @@ export default function EquipmentHeader({
       return (
         <div className="items-center flex">
           <span className="block text-[10px] leading-none max-w-15.5 pr-1.25 text-right uppercase ">
-            Qty
+            {HEADER_TEXT.quantity}
           </span>
           <span className="text-[20px]">{item.quantity}</span>
         </div>
@@ -206,7 +206,7 @@ export default function EquipmentHeader({
               </div>
             )}
           </span>
-          {item.equipment.edition === 2014 && (
+          {isLegacyItem(item.equipment) && (
             <span className="ml-1 items-center bg-[#dcdfe1] text-[#12181c] rounded-xs inline-flex flex-row text-xs py-0 px-2 leading-none xs:leading-tight relative">
               {HEADER_TEXT.legacy}
             </span>

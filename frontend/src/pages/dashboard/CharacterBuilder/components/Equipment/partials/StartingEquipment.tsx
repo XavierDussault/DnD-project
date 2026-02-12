@@ -1,4 +1,5 @@
 import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/Equipment/BuilderEquipmentText";
+import { handleKeyboardEvent } from "@/utils/eventHelper";
 import { useState } from "react";
 import { Background } from "~dtos/constants/background/background";
 import { CharacterClass } from "~dtos/constants/classes/character-class";
@@ -6,7 +7,10 @@ import EquipmentGroup from "./EquipmentGroup";
 
 interface Props {
   readonly sectionText: BuilderEquipmentText["startingEquipment"];
-  readonly onAddClicked: (amountToAdd: number) => void;
+  readonly onAddClicked: (
+    selectedClassIndexes: (number | null)[],
+    selectedBackgroundIndexes: (number | null)[],
+  ) => void;
   readonly startingClass?: CharacterClass;
   readonly characterBackground?: Background;
   readonly lang: string;
@@ -60,6 +64,15 @@ export default function StartingEquipment({
       newSelectedBackgroundEquipmentIndex[groupIndex] = newSelected;
       return newSelectedBackgroundEquipmentIndex;
     });
+  };
+
+  const handleClearAll = () => {
+    setSelectedClassEquipmentIndex((prev) =>
+      prev.map(() => null),
+    );
+    setSelectedBackgroundEquipmentIndex((prev) =>
+      prev.map(() => null),
+    );
   };
 
   return startingClass || characterBackground ? (
@@ -127,10 +140,22 @@ export default function StartingEquipment({
             selectedClassEquipmentIndex.every((index) => index === null) &&
             selectedBackgroundEquipmentIndex.every((index) => index === null)
           }
+          onClick={() =>
+            onAddClicked(
+              selectedClassEquipmentIndex,
+              selectedBackgroundEquipmentIndex,
+            )
+          }
         >
           <span>{sectionText.addStartingEquipment}</span>
         </button>
-        <span className="text-[#1c9aef] cursor-pointer no-underline">
+        <span
+          className="text-[#1c9aef] cursor-pointer no-underline"
+          onClick={handleClearAll}
+          onKeyDown={(e) => handleKeyboardEvent(e, handleClearAll)}
+          role="button"
+          tabIndex={0}
+        >
           {sectionText.clearAll}
         </span>
       </div>

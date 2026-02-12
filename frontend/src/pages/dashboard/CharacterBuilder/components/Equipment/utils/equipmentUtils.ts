@@ -1,12 +1,27 @@
+import Acid from "@/assets/icons/damageTypes/Acid.svg";
+import Bludgeoning from "@/assets/icons/damageTypes/Bludgeoning.svg";
+import Cold from "@/assets/icons/damageTypes/Cold.svg";
+import Fire from "@/assets/icons/damageTypes/Fire.svg";
+import Force from "@/assets/icons/damageTypes/Force.svg";
+import Lightning from "@/assets/icons/damageTypes/Lightning.svg";
+import Necrotic from "@/assets/icons/damageTypes/Necrotic.svg";
+import Piercing from "@/assets/icons/damageTypes/Piercing.svg";
+import Poison from "@/assets/icons/damageTypes/Poison.svg";
+import Psychic from "@/assets/icons/damageTypes/Psychic.svg";
+import Radiant from "@/assets/icons/damageTypes/Radiant.svg";
+import Slashing from "@/assets/icons/damageTypes/Slashing.svg";
+import Thunder from "@/assets/icons/damageTypes/Thunder.svg";
 import { AllEquipmentNamesText } from "@/locales/interfaces/CharacterBuilder/Equipment/EquipmentCardText";
 import EquipmentTypeText from "@/locales/interfaces/CharacterBuilder/Equipment/EquipmentTypeText";
 import Equipment, { Armor, Weapon } from "~dtos/constants/equipment/equipment";
 import { Vehicle } from "~dtos/constants/equipment/tool";
 import { Character } from "~dtos/dto/character-dto";
+import { DamageType } from "~dtos/enums/damage-type";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
 import { MoneyType } from "~dtos/enums/money-type";
 import { getReferenceBuff } from "~dtos/utils/buffsUtils";
+
 
 const RARITY_ORDER: Record<Rarity, number> = {
   [Rarity.COMMON]: 0,
@@ -16,6 +31,28 @@ const RARITY_ORDER: Record<Rarity, number> = {
   [Rarity.LEGENDARY]: 4,
   [Rarity.ARTIFACT]: 5,
 };
+
+export const DAMAGE_TYPE_ICONS: Record<DamageType, string> = {
+  [DamageType.ACID]: Acid,
+  [DamageType.BLUDGEONING]: Bludgeoning,
+  [DamageType.COLD]: Cold,
+  [DamageType.FIRE]: Fire,
+  [DamageType.FORCE]: Force,
+  [DamageType.LIGHTNING]: Lightning,
+  [DamageType.NECROTIC]: Necrotic,
+  [DamageType.PIERCING]: Piercing,
+  [DamageType.POISON]: Poison,
+  [DamageType.PSYCHIC]: Psychic,
+  [DamageType.RADIANT]: Radiant,
+  [DamageType.SLASHING]: Slashing,
+  [DamageType.THUNDER]: Thunder,
+  [DamageType.NONE]: "",
+}
+
+export function isLegacyItem(equipment: Equipment): boolean {
+
+  return equipment.edition === 2014;
+}
 
 export function getTotalInGoldPieces(currency?: Record<MoneyType, number>) {
   if (!currency) {

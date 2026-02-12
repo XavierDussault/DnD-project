@@ -1,5 +1,6 @@
 import EquipmentCardText from "@/locales/interfaces/CharacterBuilder/Equipment/EquipmentCardText";
 import { useState } from "react";
+import { Character } from "~dtos/dto/character-dto";
 import { EquipmentSectionIds } from "../..";
 import ToggableBody from "../../../ToggableBody";
 import { CharacterEquipmentItem } from "../../CurrentInventorySection";
@@ -8,6 +9,7 @@ import EquipmentHeader from "./EquipmentHeader";
 
 export interface EquipmentCardProps {
   readonly item: CharacterEquipmentItem;
+  readonly character?: Character;
   readonly isReadonly?: boolean;
   readonly text: EquipmentCardText;
   readonly lang: string;
@@ -16,6 +18,7 @@ export interface EquipmentCardProps {
 
 export default function EquipmentCard({
   item,
+  character = undefined,
   isReadonly = true,
   text,
   lang,
@@ -23,9 +26,10 @@ export default function EquipmentCard({
 }: EquipmentCardProps) {
   const [isOpen, setIsOpen] = useState(false);
 
-
-    const handleOnAddClicked = (amountToAdd: number) => {
-    console.info(`Add ${amountToAdd} ${item.equipment.name} to character.inventory`);
+  const handleOnAddClicked = (amountToAdd: number) => {
+    console.info(
+      `Add ${amountToAdd} ${item.equipment.name} to character.inventory`,
+    );
   };
 
   const handleOnRemoveClicked = () => {
@@ -49,7 +53,7 @@ export default function EquipmentCard({
         text={text}
         isReadonly={isReadonly}
         lang={lang}
-        onAddClicked={()=> handleOnAddClicked(1)}
+        onAddClicked={() => handleOnAddClicked(1)}
         onEquipClicked={handleOnEquipClicked}
         onUnequipClicked={handleOnUnequipClicked}
         sectionId={sectionId}
@@ -57,9 +61,10 @@ export default function EquipmentCard({
       <ToggableBody isOpen={isOpen}>
         <EquipmentDescription
           item={item}
+          character={character}
           lang={lang}
           isReadonly={isReadonly}
-          text={text.description}
+          text={text}
           onAddClicked={(amountToAdd) => handleOnAddClicked(amountToAdd)}
           onRemoveClicked={handleOnRemoveClicked}
           onEquipClicked={handleOnEquipClicked}
