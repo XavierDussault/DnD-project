@@ -1,4 +1,3 @@
-import Money from "~dtos/dto/money";
 import { OptionGroup } from "../classes/character-class";
 import { AllEquipmentNames } from "./equipment";
 

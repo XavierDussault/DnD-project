@@ -67,6 +67,7 @@ export const CLUB: WeaponGroup = {
   cost: { value: 1, currency: MoneyType.SILVER },
   damage: { value: { amount: 1, dieValue: 4 }, type: DamageType.BLUDGEONING },
   weight: 2,
+  reach: 5,
   properties: [WeaponProperty.LIGHT],
   descriptionEn: {
     paragraphs: [{ content: [descriptionEn(WeaponGroupName.CLUB)] }],
@@ -80,6 +81,7 @@ export const DAGGER: WeaponGroup = {
   cost: { value: 2, currency: MoneyType.GOLD },
   damage: { value: { amount: 1, dieValue: 4 }, type: DamageType.PIERCING },
   weight: 1,
+  reach: 5,
   properties: [
     WeaponProperty.FINESSE,
     WeaponProperty.LIGHT,
@@ -97,6 +99,7 @@ export const DART: WeaponGroup = {
   cost: { value: 5, currency: MoneyType.COPPER },
   damage: { value: { amount: 1, dieValue: 4 }, type: DamageType.PIERCING },
   weight: 0.25,
+  range: { min: 20, max: 60 },
   properties: [WeaponProperty.FINESSE, WeaponProperty.THROWN],
   descriptionEn: {
     paragraphs: [{ content: [descriptionEn(WeaponGroupName.DART)] }],
@@ -112,6 +115,7 @@ export const FLAIL: WeaponGroup = {
   cost: { value: 10, currency: MoneyType.GOLD },
   damage: { value: { amount: 1, dieValue: 8 }, type: DamageType.BLUDGEONING },
   weight: 2,
+  reach: 5,
   properties: [],
   descriptionEn: {
     paragraphs: [{ content: [descriptionEn(WeaponGroupName.FLAIL)] }],
@@ -125,6 +129,7 @@ export const GLAIVE: WeaponGroup = {
   cost: { value: 20, currency: MoneyType.GOLD },
   damage: { value: { amount: 1, dieValue: 10 }, type: DamageType.SLASHING },
   weight: 6,
+  reach: 10,
   properties: [
     WeaponProperty.HEAVY,
     WeaponProperty.REACH,
@@ -145,6 +150,7 @@ export const GREATAXE: WeaponGroup = {
     type: DamageType.SLASHING,
   },
   weight: 7,
+  reach: 5,
   properties: [WeaponProperty.HEAVY, WeaponProperty.TWO_HANDED],
   descriptionEn: {
     paragraphs: [{ content: [descriptionEn(WeaponGroupName.GREATAXE)] }],
@@ -160,6 +166,7 @@ export const GREATCLUB: WeaponGroup = {
   cost: { value: 2, currency: MoneyType.SILVER },
   damage: { value: { amount: 1, dieValue: 8 }, type: DamageType.BLUDGEONING },
   weight: 10,
+  reach: 5,
   properties: [WeaponProperty.TWO_HANDED],
   descriptionEn: {
     paragraphs: [{ content: [descriptionEn(WeaponGroupName.GREATCLUB)] }],
@@ -173,6 +180,7 @@ export const GREATSWORD: WeaponGroup = {
   cost: { value: 50, currency: MoneyType.GOLD },
   damage: { value: { amount: 2, dieValue: 6 }, type: DamageType.SLASHING },
   weight: 6,
+  reach: 5,
   properties: [WeaponProperty.HEAVY, WeaponProperty.TWO_HANDED],
   descriptionEn: {
     paragraphs: [{ content: [descriptionEn(WeaponGroupName.GREATSWORD)] }],
@@ -188,6 +196,7 @@ export const HALBERD: WeaponGroup = {
   cost: { value: 20, currency: MoneyType.GOLD },
   damage: { value: { amount: 1, dieValue: 10 }, type: DamageType.SLASHING },
   weight: 6,
+  reach: 10,
   properties: [
     WeaponProperty.HEAVY,
     WeaponProperty.REACH,
@@ -207,6 +216,8 @@ export const HANDAXE: WeaponGroup = {
   cost: { value: 5, currency: MoneyType.GOLD },
   damage: { value: { amount: 1, dieValue: 6 }, type: DamageType.SLASHING },
   weight: 2,
+  reach: 5,
+  range: { min: 20, max: 60 },
   properties: [WeaponProperty.LIGHT, WeaponProperty.THROWN],
   descriptionEn: {
     paragraphs: [{ content: [descriptionEn(WeaponGroupName.HANDAXE)] }],
@@ -222,6 +233,8 @@ export const JAVELIN: WeaponGroup = {
   cost: { value: 5, currency: MoneyType.SILVER },
   damage: { value: { amount: 1, dieValue: 6 }, type: DamageType.PIERCING },
   weight: 2,
+  reach: 5,
+  range: { min: 30, max: 120 },
   properties: [WeaponProperty.THROWN],
   descriptionEn: {
     paragraphs: [{ content: [descriptionEn(WeaponGroupName.JAVELIN)] }],
@@ -235,6 +248,7 @@ export const LANCE: WeaponGroup = {
   cost: { value: 10, currency: MoneyType.GOLD },
   damage: { value: { amount: 1, dieValue: 12 }, type: DamageType.PIERCING },
   weight: 6,
+  reach: 10,
   properties: [WeaponProperty.REACH, WeaponProperty.SPECIAL],
   descriptionEn: {
     paragraphs: [{ content: [descriptionEn(WeaponGroupName.LANCE)] }],
@@ -250,6 +264,8 @@ export const LIGHT_HAMMER: WeaponGroup = {
   cost: { value: 2, currency: MoneyType.GOLD },
   damage: { value: { amount: 1, dieValue: 4 }, type: DamageType.BLUDGEONING },
   weight: 2,
+  reach: 5,
+  range: { min: 20, max: 60 },
   properties: [WeaponProperty.LIGHT, WeaponProperty.THROWN],
   descriptionEn: {
     paragraphs: [{ content: [descriptionEn(WeaponGroupName.LIGHT_HAMMER)] }],
@@ -265,6 +281,7 @@ export const LONGSWORD: WeaponGroup = {
   cost: { value: 15, currency: MoneyType.GOLD },
   damage: { value: { amount: 1, dieValue: 8 }, type: DamageType.SLASHING },
   weight: 3,
+  reach: 5,
   properties: [WeaponProperty.VERSATILE],
   descriptionEn: {
     paragraphs: [{ content: [descriptionEn(WeaponGroupName.LONGSWORD)] }],
@@ -280,6 +297,7 @@ export const MACE: WeaponGroup = {
   cost: { value: 5, currency: MoneyType.GOLD },
   damage: { value: { amount: 1, dieValue: 6 }, type: DamageType.BLUDGEONING },
   weight: 4,
+  reach: 5,
   properties: [],
   descriptionEn: {
     paragraphs: [{ content: [descriptionEn(WeaponGroupName.MACE)] }],
@@ -293,6 +311,7 @@ export const MAUL: WeaponGroup = {
   cost: { value: 10, currency: MoneyType.GOLD },
   damage: { value: { amount: 2, dieValue: 6 }, type: DamageType.BLUDGEONING },
   weight: 10,
+  reach: 5,
   properties: [WeaponProperty.HEAVY, WeaponProperty.TWO_HANDED],
   descriptionEn: {
     paragraphs: [{ content: [descriptionEn(WeaponGroupName.MAUL)] }],
@@ -306,6 +325,7 @@ export const MORNINGSTAR: WeaponGroup = {
   cost: { value: 15, currency: MoneyType.GOLD },
   damage: { value: { amount: 1, dieValue: 8 }, type: DamageType.PIERCING },
   weight: 4,
+  reach: 5,
   properties: [],
   descriptionEn: {
     paragraphs: [{ content: [descriptionEn(WeaponGroupName.MORNINGSTAR)] }],
@@ -321,6 +341,7 @@ export const PIKE: WeaponGroup = {
   cost: { value: 5, currency: MoneyType.GOLD },
   damage: { value: { amount: 1, dieValue: 10 }, type: DamageType.PIERCING },
   weight: 18,
+  reach: 10,
   properties: [
     WeaponProperty.HEAVY,
     WeaponProperty.REACH,
@@ -338,6 +359,7 @@ export const QUARTERSTAFF: WeaponGroup = {
   cost: { value: 2, currency: MoneyType.SILVER },
   damage: { value: { amount: 1, dieValue: 6 }, type: DamageType.BLUDGEONING },
   weight: 4,
+  reach: 5,
   properties: [WeaponProperty.VERSATILE],
   descriptionEn: {
     paragraphs: [{ content: [descriptionEn(WeaponGroupName.QUARTERSTAFF)] }],
@@ -351,6 +373,7 @@ export const SCIMITAR: WeaponGroup = {
   cost: { value: 25, currency: MoneyType.GOLD },
   damage: { value: { amount: 1, dieValue: 6 }, type: DamageType.SLASHING },
   weight: 3,
+  reach: 5,
   properties: [WeaponProperty.FINESSE, WeaponProperty.LIGHT],
   descriptionEn: {
     paragraphs: [{ content: [descriptionEn(WeaponGroupName.SCIMITAR)] }],
@@ -366,6 +389,7 @@ export const SHORTSWORD: WeaponGroup = {
   cost: { value: 10, currency: MoneyType.GOLD },
   damage: { value: { amount: 1, dieValue: 6 }, type: DamageType.PIERCING },
   weight: 2,
+  reach: 5,
   properties: [WeaponProperty.FINESSE, WeaponProperty.LIGHT],
   descriptionEn: {
     paragraphs: [{ content: [descriptionEn(WeaponGroupName.SHORTSWORD)] }],
@@ -381,6 +405,7 @@ export const SICKLE: WeaponGroup = {
   cost: { value: 1, currency: MoneyType.GOLD },
   damage: { value: { amount: 1, dieValue: 4 }, type: DamageType.SLASHING },
   weight: 2,
+  reach: 5,
   properties: [WeaponProperty.LIGHT],
   descriptionEn: {
     paragraphs: [{ content: [descriptionEn(WeaponGroupName.SICKLE)] }],
@@ -394,6 +419,8 @@ export const SPEAR: WeaponGroup = {
   cost: { value: 1, currency: MoneyType.GOLD },
   damage: { value: { amount: 1, dieValue: 6 }, type: DamageType.PIERCING },
   weight: 3,
+  reach: 5,
+  range: { min: 20, max: 60 },
   properties: [WeaponProperty.THROWN, WeaponProperty.VERSATILE],
   descriptionEn: {
     paragraphs: [{ content: [descriptionEn(WeaponGroupName.SPEAR)] }],
@@ -407,6 +434,7 @@ export const TRIDENT: WeaponGroup = {
   cost: { value: 5, currency: MoneyType.GOLD },
   damage: { value: { amount: 1, dieValue: 6 }, type: DamageType.PIERCING },
   weight: 4,
+  reach: 5,
   properties: [WeaponProperty.VERSATILE, WeaponProperty.THROWN],
   descriptionEn: {
     paragraphs: [{ content: [descriptionEn(WeaponGroupName.TRIDENT)] }],
@@ -420,6 +448,7 @@ export const WAR_PICK: WeaponGroup = {
   cost: { value: 5, currency: MoneyType.GOLD },
   damage: { value: { amount: 1, dieValue: 8 }, type: DamageType.PIERCING },
   weight: 2,
+  reach: 5,
   properties: [],
   descriptionEn: {
     paragraphs: [{ content: [descriptionEn(WeaponGroupName.WAR_PICK)] }],
@@ -435,6 +464,7 @@ export const WARHAMMER: WeaponGroup = {
   cost: { value: 15, currency: MoneyType.GOLD },
   damage: { value: { amount: 1, dieValue: 8 }, type: DamageType.BLUDGEONING },
   weight: 2,
+  reach: 5,
   properties: [WeaponProperty.VERSATILE],
   descriptionEn: {
     paragraphs: [{ content: [descriptionEn(WeaponGroupName.WARHAMMER)] }],
@@ -450,6 +480,7 @@ export const WHIP: WeaponGroup = {
   cost: { value: 2, currency: MoneyType.GOLD },
   damage: { value: { amount: 1, dieValue: 4 }, type: DamageType.SLASHING },
   weight: 3,
+  reach: 10,
   properties: [WeaponProperty.FINESSE, WeaponProperty.REACH],
   descriptionEn: {
     paragraphs: [{ content: [descriptionEn(WeaponGroupName.WHIP)] }],
@@ -463,6 +494,7 @@ export const LONGBOW: WeaponGroup = {
   cost: { value: 50, currency: MoneyType.GOLD },
   damage: { value: { amount: 1, dieValue: 8 }, type: DamageType.PIERCING },
   weight: 2,
+  range: { min: 150, max: 600 },
   properties: [WeaponProperty.AMMUNITION, WeaponProperty.RANGE],
   descriptionEn: {
     paragraphs: [{ content: [descriptionEn(WeaponGroupName.LONGBOW)] }],
@@ -478,6 +510,7 @@ export const RAPIER: WeaponGroup = {
   cost: { value: 25, currency: MoneyType.GOLD },
   damage: { value: { amount: 1, dieValue: 8 }, type: DamageType.PIERCING },
   weight: 2,
+  reach: 5,
   properties: [WeaponProperty.FINESSE],
   descriptionEn: {
     paragraphs: [{ content: [descriptionEn(WeaponGroupName.RAPIER)] }],
@@ -491,6 +524,7 @@ export const SHORTBOW: WeaponGroup = {
   cost: { value: 25, currency: MoneyType.GOLD },
   damage: { value: { amount: 1, dieValue: 6 }, type: DamageType.PIERCING },
   weight: 2,
+  range: { min: 80, max: 320 },
   properties: [
     WeaponProperty.AMMUNITION,
     WeaponProperty.RANGE,
@@ -510,6 +544,7 @@ export const SLING: WeaponGroup = {
   cost: { value: 1, currency: MoneyType.SILVER },
   damage: { value: { amount: 1, dieValue: 4 }, type: DamageType.BLUDGEONING },
   weight: 0,
+  range: { min: 30, max: 120 },
   properties: [WeaponProperty.AMMUNITION],
   descriptionEn: {
     paragraphs: [{ content: [descriptionEn(WeaponGroupName.SLING)] }],
@@ -523,6 +558,7 @@ export const LIGHT_CROSSBOW: WeaponGroup = {
   cost: { value: 25, currency: MoneyType.GOLD },
   damage: { value: { amount: 1, dieValue: 8 }, type: DamageType.PIERCING },
   weight: 5,
+  range: { min: 80, max: 320 },
   properties: [
     WeaponProperty.AMMUNITION,
     WeaponProperty.LOADING,
@@ -542,6 +578,7 @@ export const HAND_CROSSBOW: WeaponGroup = {
   cost: { value: 75, currency: MoneyType.GOLD },
   damage: { value: { amount: 1, dieValue: 6 }, type: DamageType.PIERCING },
   weight: 3,
+  range: { min: 30, max: 120 },
   properties: [
     WeaponProperty.AMMUNITION,
     WeaponProperty.LOADING,
@@ -561,6 +598,7 @@ export const HEAVY_CROSSBOW: WeaponGroup = {
   cost: { value: 50, currency: MoneyType.GOLD },
   damage: { value: { amount: 1, dieValue: 10 }, type: DamageType.PIERCING },
   weight: 18,
+  range: { min: 100, max: 400 },
   properties: [
     WeaponProperty.AMMUNITION,
     WeaponProperty.LOADING,
@@ -581,6 +619,7 @@ export const NET: WeaponGroup = {
   cost: { value: 1, currency: MoneyType.GOLD },
   damage: { value: { amount: 0, dieValue: 0 }, type: DamageType.NONE },
   weight: 3,
+  range: { min: 5, max: 15 },
   properties: [WeaponProperty.SPECIAL, WeaponProperty.THROWN],
   descriptionEn: {
     paragraphs: [
