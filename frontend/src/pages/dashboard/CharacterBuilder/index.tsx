@@ -41,6 +41,7 @@ function Main() {
             background: [],
             species: [],
             abilityScores: [],
+            equipment:[],
           },
           spells: [],
           spellbook: [],
@@ -58,6 +59,7 @@ function Main() {
           inventory: {
             items: [],
             currency: { CP: 0, SP: 0, EP: 0, GP: 0, PP: 0 },
+            possessions:"",
           },
         },
   });

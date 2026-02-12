@@ -25,6 +25,7 @@ function BuilderMenuNav({
   navButtonText,
 }: Props) {
   const { i18n } = useTranslation("characterBuilder");
+  const lang = i18n.language;
 
   const { pathname } = useLocation();
   const { isSmallSize } = useScreenSize();
@@ -98,6 +99,7 @@ function BuilderMenuNav({
             route={route}
             isHelpActive={isHelpActive}
             page={page}
+            lang={lang}
           />
         ))}
       </div>
@@ -106,7 +108,7 @@ function BuilderMenuNav({
         <div className="flex w-full">
           {menuItems.map((route) => (
             <div key={route.form} className="min-w-0 flex-[0_0_33%]">
-              <BuilderMenuItem route={route} isHelpActive={false} page={page} />
+              <BuilderMenuItem route={route} isHelpActive={false} page={page} lang={lang} />
             </div>
           ))}
         </div>

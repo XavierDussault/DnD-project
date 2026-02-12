@@ -1,4 +1,5 @@
 import clsx from "clsx";
+import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import {
   BuilderPageRoutes,
@@ -9,23 +10,37 @@ interface MenuItemProps {
   readonly route: BuilderPageRoutes;
   readonly isHelpActive: boolean;
   readonly page?: string;
+  readonly lang: string;
 }
 
 function BuilderMenuItem({
   route,
   isHelpActive,
   page = undefined,
+  lang,
 }: MenuItemProps) {
-  const menuRoutes = getBuilderMenuRoutes("en");
-  const routeIndex = menuRoutes.findIndex(
-    (menuRoute) => menuRoute.tabName === route.tabName,
+  const menuRoutes = useMemo(() => getBuilderMenuRoutes(lang), [lang]);
+  const routeName = useMemo(() => {
+    const currentRoute = menuRoutes.find(
+      (menuRoute) => menuRoute.form === route.form,
+    );
+    return currentRoute?.tabName || "";
+  }, [isHelpActive, menuRoutes, route.form, route.help]);
+  const routeIndex = useMemo(
+    () => menuRoutes.findIndex((menuRoute) => menuRoute.form === route.form),
+    [menuRoutes, route.form],
   );
 
-  const stepNumber = `${routeIndex}. `;
-  const isFirst = routeIndex === 0;
-  const isLast = routeIndex === menuRoutes.length - 1;
-  const isFirstOrLast = isFirst || isLast;
-  const isRoute = !!route.tabName;
+  const stepNumber = useMemo(() => `${routeIndex}. `, [routeIndex]);
+  const isFirst = useMemo(() => routeIndex === 0, [routeIndex]);
+  const isLast = useMemo(
+    () => routeIndex === menuRoutes.length - 1,
+    [routeIndex, menuRoutes.length],
+  );
+  const isFirstOrLast = useMemo(() => isFirst || isLast, [isFirst, isLast]);
+  const isRoute = useMemo(() => !!route.tabName, [route.tabName]);
+
+  console.log({ menuRoutes, route, routeIndex, stepNumber });
 
   return (
     isRoute && (
@@ -46,7 +61,7 @@ function BuilderMenuItem({
           ])}
         >
           {!isFirstOrLast && stepNumber}
-          {route.tabName}
+          {routeName}
         </Link>
       </div>
     )
