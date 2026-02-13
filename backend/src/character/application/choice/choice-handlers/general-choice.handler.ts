@@ -4,7 +4,7 @@ import { UpdateChoiceRequest } from 'src/character/api/requests/update-choice-re
 import { Character, Choice, Choices } from 'src/character/domain/character';
 import { DRACONIC_ANCESTRIES } from '~dtos/enums/draconic-ancestry/draconicAncestry';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
-import { FEATS } from '~dtos/constants/feats';
+import { FEATS_2014 } from '~dtos/constants/feats-2014';
 import { ChoiceValidationService } from '../choice-validation.service';
 
 @Injectable()
@@ -85,7 +85,7 @@ export class GeneralChoiceHandler extends ChoiceHandler {
   }
 
   private isFeatSubChoice(choiceId: string): boolean {
-    return FEATS.some((feat) => choiceId.includes(feat.name));
+    return FEATS_2014.some((feat) => choiceId.includes(feat.name));
   }
 
   private isEldritchBlastSpell(newChoice: Choice, existingChoice?: Choice) {

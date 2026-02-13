@@ -73,7 +73,7 @@ function BackgroundProficiencies({
             </span>
             <div className="inline">
               {(referenceBackground.tools.proficiencie as Tool[])
-                .map((tool) => text.toolSection.values[tool.name])
+                .map((tool) => text.toolSection.values[tool.name as keyof typeof text.toolSection.values])
                 .join(", ")}
             </div>
             {toolsOption &&

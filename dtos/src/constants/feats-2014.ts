@@ -1,41 +1,24 @@
-import DescriptionText, { ShortDescription } from "~dtos/utils/DescriptionText";
-import { OptionGroup } from "./classes/character-class";
+import { TOOLS_2014 } from "~dtos/constants/equipment/tool";
+import { WEAPON_GROUPS } from "~dtos/constants/equipment/weapon-group";
 import { Character } from "~dtos/dto/character-dto";
-import { Source } from "~dtos/enums/source";
-import { FeatName } from "~dtos/enums/feat-name";
-import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
-import { ArmorType } from "~dtos/enums/armor-type";
 import { Ability } from "~dtos/enums/ability";
+import { ArmorType } from "~dtos/enums/armor-type";
+import { ClassName } from "~dtos/enums/class-name";
 import { DamageType } from "~dtos/enums/damage-type";
+import { FeatName } from "~dtos/enums/feat-name";
 import { CHOOSABLE_LANGUAGES } from "~dtos/enums/languages/languages";
-import { ALL_SPELLS } from "./spells/spell";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
+import { Source } from "~dtos/enums/source";
+import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 import {
   filterPreciseLevelsSpells,
   filterSpellClass,
 } from "~dtos/utils/spellsUtils";
-import { ClassName } from "~dtos/enums/class-name";
-import { mapManeuver } from "./subClasses/Fighter/fighterHelper";
-import { WEAPON_GROUPS } from "~dtos/constants/equipment/weapon-group";
-import { TOOLS_2014 } from "~dtos/constants/equipment/tool";
 import { SKILLS } from "./skills";
+import { ALL_SPELLS } from "./spells/spell";
+import { mapManeuver } from "./subClasses/Fighter/fighterHelper";
 import { getTotalAbilityScore } from "./utils/classes-utils";
-import { LimitedUse } from "~dtos/types/limited-use";
-import { SlotRecharge } from "~dtos/enums/slot-recharge";
-import RuleReference from "~dtos/types/rule-reference";
-
-export interface Feat extends DescriptionText, RuleReference {
-  name: FeatName;
-  options?: OptionGroup[];
-  prerequesite?: {
-    condition: (character: Character) => boolean;
-  } & ShortDescription;
-  armor?: ArmorType[];
-  abilityIncrease?: {
-    abilities: Ability[];
-    score: number;
-  }[];
-  uses?: LimitedUse;
-}
+import { Feat } from "~dtos/types/feats";
 
 const meetAbilityScoreMinimum = (character: Character, ability: Ability) =>
   getTotalAbilityScore(ability, character.abilityScores) >= 13;
@@ -2634,7 +2617,7 @@ const WEAPON_MASTER: Feat = {
   },
 };
 
-export const FEATS: Feat[] = [
+export const FEATS_2014: Feat[] = [
   ACTOR,
   ALERT,
   ATHLETE,

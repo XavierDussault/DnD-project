@@ -626,7 +626,9 @@ export const SKILLS: SpeciesFeature = {
 
 export const FEAT: SpeciesFeature = {
   name: SpeciesFeatureName.FEAT,
-  options: [getFeatOptions("species")],
+  get options() {
+    return [getFeatOptions("species")];
+  },
   descriptionEn: {
     paragraphs: [
       {

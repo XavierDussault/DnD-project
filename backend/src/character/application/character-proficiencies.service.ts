@@ -26,7 +26,7 @@ import {
 } from '~dtos/utils/classNameUtils';
 import { Background } from '~dtos/constants/background/background';
 import { SubClassName } from '~dtos/enums/subclass-name';
-import { FEATS } from '~dtos/constants/feats';
+import { FEATS_2014 } from '~dtos/constants/feats-2014';
 
 type ProficiencyKey = keyof Proficiencies;
 type ProficiencyTypes =
@@ -304,7 +304,7 @@ export class CharacterProficiencyService {
 
   clearFeatProficiencies(character: Character, section: keyof Choices) {
     const featChoices = character.choices[section].filter((choice) =>
-      FEATS.some((feat) => choice.id.includes(feat.name)),
+      FEATS_2014.some((feat) => choice.id.includes(feat.name)),
     );
 
     for (const key of this.PROFICIENCY_KEYS) {

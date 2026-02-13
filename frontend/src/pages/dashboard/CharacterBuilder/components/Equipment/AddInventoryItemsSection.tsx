@@ -69,7 +69,14 @@ export default function AddInventoryItemsSection({
         {visibleEquipment.map(({ equipment, nameLabel }, idx) => (
           <EquipmentCard
             key={`${nameLabel}-${idx}`}
-            item={{ equipment, isEquipped: false, quantity: 0, chargeUsed: 0 }}
+            item={{
+              equipment,
+              isEquipped: false,
+              quantity: 0,
+              chargeUsed: 0,
+              isContainer: false,
+              hasParentContainer: false,
+            }}
             character={character}
             lang={lang}
             text={sectionText.equipmentCard}
