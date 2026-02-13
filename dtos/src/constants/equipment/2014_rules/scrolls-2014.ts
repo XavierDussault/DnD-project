@@ -21,6 +21,7 @@ const spellScrollDescriptionFr = (spellScroll: SpellScrollInfos) => [
 ];
 
 type SpellScrollInfos = {
+  name: EquipmentName
   level: number;
   rarity: Rarity;
   saveDc: number;
@@ -28,16 +29,16 @@ type SpellScrollInfos = {
 };
 
 const spellScrolls: SpellScrollInfos[] = [
-  { level: 0, rarity: Rarity.COMMON, saveDc: 13, attackBonus: 5 },
-  { level: 1, rarity: Rarity.COMMON, saveDc: 13, attackBonus: 5 },
-  { level: 2, rarity: Rarity.UNCOMMON, saveDc: 13, attackBonus: 5 },
-  { level: 3, rarity: Rarity.UNCOMMON, saveDc: 15, attackBonus: 7 },
-  { level: 4, rarity: Rarity.RARE, saveDc: 15, attackBonus: 7 },
-  { level: 5, rarity: Rarity.RARE, saveDc: 17, attackBonus: 9 },
-  { level: 6, rarity: Rarity.VERY_RARE, saveDc: 17, attackBonus: 9 },
-  { level: 7, rarity: Rarity.VERY_RARE, saveDc: 18, attackBonus: 10 },
-  { level: 8, rarity: Rarity.VERY_RARE, saveDc: 18, attackBonus: 10 },
-  { level: 9, rarity: Rarity.VERY_RARE, saveDc: 19, attackBonus: 11 },
+  {name:EquipmentName.SPELL_SCROLL_CANTRIP, level: 0, rarity: Rarity.COMMON, saveDc: 13, attackBonus: 5 },
+  {name:EquipmentName.SPELL_SCROLL_1, level: 1, rarity: Rarity.COMMON, saveDc: 13, attackBonus: 5 },
+  {name:EquipmentName.SPELL_SCROLL_2, level: 2, rarity: Rarity.UNCOMMON, saveDc: 13, attackBonus: 5 },
+  {name:EquipmentName.SPELL_SCROLL_3, level: 3, rarity: Rarity.UNCOMMON, saveDc: 15, attackBonus: 7 },
+  {name:EquipmentName.SPELL_SCROLL_4, level: 4, rarity: Rarity.RARE, saveDc: 15, attackBonus: 7 },
+  {name:EquipmentName.SPELL_SCROLL_5, level: 5, rarity: Rarity.RARE, saveDc: 17, attackBonus: 9 },
+  {name:EquipmentName.SPELL_SCROLL_6, level: 6, rarity: Rarity.VERY_RARE, saveDc: 17, attackBonus: 9 },
+  {name:EquipmentName.SPELL_SCROLL_7, level: 7, rarity: Rarity.VERY_RARE, saveDc: 18, attackBonus: 10 },
+  {name:EquipmentName.SPELL_SCROLL_8, level: 8, rarity: Rarity.VERY_RARE, saveDc: 18, attackBonus: 10 },
+  {name:EquipmentName.SPELL_SCROLL_9, level: 9, rarity: Rarity.VERY_RARE, saveDc: 19, attackBonus: 11 },
 ];
 
 function base(
@@ -52,6 +53,7 @@ function base(
   return {
     level: spellScroll?.level,
     image:"https://www.dndbeyond.com/attachments/2/661/scroll.jpg",
+    canStack: true,
     requireAttunement: { needsAttunement: false },
     equipmentType: EquipmentType.SCROLL,
     isContainer: false,
@@ -81,7 +83,7 @@ function base(
 export const SCROLLS_2014: Scroll[] = [
   ...spellScrolls.map((spellScroll) => ({
     ...base(spellScroll.rarity, spellScroll),
-    name: EquipmentName.SPELL_SCROLL,
+    name: spellScroll.name,
   })),
   {
     ...base(

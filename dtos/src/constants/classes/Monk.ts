@@ -1,13 +1,17 @@
-import { ClassName } from "~dtos/enums/class-name";
-import { CharacterClass } from "./character-class";
+import { TOOLS_2014 } from "~dtos/constants/equipment/tool";
 import { Ability } from "~dtos/enums/ability";
-import { Source } from "~dtos/enums/source";
+import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { ClassName } from "~dtos/enums/class-name";
+import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
+import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
 import {
   WeaponCategory,
   WeaponGroupName,
 } from "~dtos/enums/equipment/weapon-classification";
-import { ALL_TOOLS } from "~dtos/constants/equipment/tool";
-import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
+import { Source } from "~dtos/enums/source";
+import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
+import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
 import {
   ACROBATICS,
   ATHLETICS,
@@ -16,14 +20,12 @@ import {
   RELIGION,
   STEALTH,
 } from "../skills";
-import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { MONK_SUBCLASSES } from "../subClasses/Monk/monk-subclasses";
 import {
   getAbilityScoresImprovementBaseOptions,
   getKiPointsCharges,
 } from "../utils/classes-utils";
-import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
-import { MONK_SUBCLASSES } from "../subClasses/Monk/monk-subclasses";
-import { SlotRecharge } from "~dtos/enums/slot-recharge";
+import { CharacterClass } from "./character-class";
 
 export const MONK_2014: CharacterClass = {
   type: ClassName.MONK,
@@ -40,7 +42,7 @@ export const MONK_2014: CharacterClass = {
     armor: [],
     weapons: [WeaponCategory.SIMPLE, WeaponGroupName.SHORTSWORD],
     tools: {
-      types: ALL_TOOLS.filter((tool) =>
+      types: TOOLS_2014.filter((tool) =>
         [ToolCategory.INSTRUMENTS, ToolCategory.ARTISAN].includes(
           tool.category,
         ),
@@ -63,6 +65,66 @@ export const MONK_2014: CharacterClass = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   subclasses: MONK_SUBCLASSES,
+  startingEquipment: {
+    equipment: {
+      groups: [
+        [
+          {
+            name: WeaponGroupName.SHORTSWORD,
+            quantity: 1,
+            requireProficiency: false,
+            en: "a shortsword",
+            fr: "une épée courte",
+          },
+          {
+            quantity: 1,
+            requireProficiency: false,
+            en: "any simple weapon",
+            fr: "n'importe quelle arme courante",
+            choices: {
+              type: "weapons",
+              isInfinite: false,
+              section: "equipment",
+              options: BASE_WEAPONS_2014.filter(
+                (weapon) =>
+                  weapon.weaponGroup.category === WeaponCategory.SIMPLE,
+              ).map((weapon) => ({
+                text: weapon.name,
+                value: weapon.name,
+              })),
+              upgrades: { times: 1 },
+            },
+          },
+        ],
+        [
+          {
+            name: EquipmentName.DUNGEONEERS_PACK,
+            quantity: 1,
+            requireProficiency: false,
+            en: "a dungeoneer's pack",
+            fr: "un paquetage d'exploration souterraine",
+          },
+          {
+            name: EquipmentName.EXPLORERS_PACK,
+            quantity: 1,
+            requireProficiency: false,
+            en: "an explorer's pack",
+            fr: "un paquetage d'explorateur",
+          },
+        ],
+        [
+          {
+            name: WeaponGroupName.DART,
+            quantity: 10,
+            requireProficiency: false,
+            en: "10 darts",
+            fr: "dix fléchettes",
+          },
+        ],
+      ],
+    },
+    gold: { diceAmount: 5, multiplied: false },
+  },
   table: {
     columns: [
       {

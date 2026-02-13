@@ -1,4 +1,4 @@
-import { FEATS } from "~dtos/constants/feats";
+import { FEATS_2014 } from "~dtos/constants/feats-2014";
 import {
   Specie,
   SPECIES,
@@ -93,5 +93,5 @@ function mergeFeaturesOptions(features: SpeciesFeature[]): SpeciesFeature[] {
 }
 
 export function getReferenceFeat(featName?: string) {
-  return FEATS.find((feat) => feat.name === featName);
+  return FEATS_2014.find((feat) => feat.name === featName);
 }

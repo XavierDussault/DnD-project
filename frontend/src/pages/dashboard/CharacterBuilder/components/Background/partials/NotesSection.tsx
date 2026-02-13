@@ -2,7 +2,7 @@ import { useState } from "react";
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
 import { Character } from "~dtos/dto/character-dto";
 import NotesModal from "./NotesModal";
-import BackgroundModalSectionPreview from "./BackgroundModalSectionPreview";
+import ModalSectionPreview from "../../ModalSectionPreview";
 
 interface Props {
   readonly text: BuilderBackgroundText;
@@ -19,7 +19,7 @@ function NotesSection({ text, sectionKey, character }: Props) {
   const [showNotesModal, setShowNotesModal] = useState(false);
 
   return (
-    <BackgroundModalSectionPreview
+    <ModalSectionPreview
       text={text}
       section={text.notes[sectionKey]}
       setShowCharacteristicModal={setShowNotesModal}
@@ -33,7 +33,7 @@ function NotesSection({ text, sectionKey, character }: Props) {
         showNotesModal={showNotesModal}
         setNotesModal={setShowNotesModal}
       />
-    </BackgroundModalSectionPreview>
+    </ModalSectionPreview>
   );
 }
 export default NotesSection;

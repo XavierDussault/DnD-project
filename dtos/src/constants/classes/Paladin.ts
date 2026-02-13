@@ -1,8 +1,18 @@
-import { ClassName } from "~dtos/enums/class-name";
-import { CharacterClass } from "./character-class";
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
-import { WeaponCategory } from "~dtos/enums/equipment/weapon-classification";
+import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { ClassName } from "~dtos/enums/class-name";
+import { ArmorCategoryName } from "~dtos/enums/equipment/armor-category-name";
+import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
+import {
+  WeaponCategory,
+  WeaponGroupName,
+  WeaponType,
+} from "~dtos/enums/equipment/weapon-classification";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
+import { Source } from "~dtos/enums/source";
+import { HOLY_SYMBOLS_2014 } from "../equipment/2014_rules/holy-symbol-2014";
+import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
 import {
   ATHLETICS,
   INSIGHT,
@@ -11,17 +21,15 @@ import {
   PERSUASION,
   RELIGION,
 } from "../skills";
-import { Source } from "~dtos/enums/source";
-import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { PALADIN_SUBLASSES } from "../subClasses/Paladin/paladin-subclasses";
 import {
   getAbilityScoresImprovementBaseOptions,
   getChargesFromModifier,
   getFightingStyleInformations,
   getLayOnHandPool,
 } from "../utils/classes-utils";
+import { CharacterClass } from "./character-class";
 import { HALFCASTER_SPELL_SLOTS } from "./spellSlots";
-import { PALADIN_SUBLASSES } from "../subClasses/Paladin/paladin-subclasses";
-import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export const PALADIN_2014: CharacterClass = {
   type: ClassName.PALADIN,
@@ -52,6 +60,123 @@ export const PALADIN_2014: CharacterClass = {
   edition: 2014,
   spellCastingMethod: "prepared",
   subclasses: PALADIN_SUBLASSES,
+  startingEquipment: {
+    equipment: {
+      groups: [
+        [
+          {
+            quantity: 1,
+            requireProficiency: false,
+            en: "a martial weapon and a shield",
+            fr: "une arme de guerre et un bouclier",
+            bundleItems: [
+              {
+                choices: {
+                  type: "weapons",
+                  isInfinite: false,
+                  section: "equipment",
+                  options: BASE_WEAPONS_2014.filter(
+                    (weapon) =>
+                      weapon.weaponGroup.category === WeaponCategory.MARTIAL,
+                  ).map((weapon) => ({
+                    text: weapon.name,
+                    value: weapon.name,
+                  })),
+                  upgrades: { times: 1 },
+                },
+              },
+              { name: ArmorCategoryName.SHIELD, quantity: 1 },
+            ],
+          },
+          {
+            quantity: 1,
+            requireProficiency: false,
+            en: "two martial weapons",
+            fr: "deux armes de guerre",
+            choices: {
+              type: "weapons",
+              isInfinite: false,
+              section: "equipment",
+              options: BASE_WEAPONS_2014.filter(
+                (weapon) =>
+                  weapon.weaponGroup.category === WeaponCategory.MARTIAL,
+              ).map((weapon) => ({ text: weapon.name, value: weapon.name })),
+              upgrades: { times: 2 },
+            },
+          },
+        ],
+        [
+          {
+            name: WeaponGroupName.JAVELIN,
+            quantity: 5,
+            requireProficiency: false,
+            en: "five javelins",
+            fr: "cinq javelots",
+          },
+          {
+            quantity: 1,
+            requireProficiency: false,
+            en: "any simple melee weapon",
+            fr: "n'importe quelle arme courante de corps à corps",
+            choices: {
+              type: "weapons",
+              isInfinite: false,
+              section: "equipment",
+              options: BASE_WEAPONS_2014.filter(
+                (weapon) =>
+                  weapon.weaponGroup.category === WeaponCategory.SIMPLE &&
+                  weapon.weaponGroup.type === WeaponType.MELEE,
+              ).map((weapon) => ({
+                text: weapon.name,
+                value: weapon.name,
+              })),
+              upgrades: { times: 1 },
+            },
+          },
+        ],
+        [
+          {
+            name: EquipmentName.PRIESTS_PACK,
+            quantity: 1,
+            requireProficiency: false,
+            en: "a priest's pack",
+            fr: "un paquetage d'ecclésiastique",
+          },
+          {
+            name: EquipmentName.EXPLORERS_PACK,
+            quantity: 1,
+            requireProficiency: false,
+            en: "an explorer's pack",
+            fr: "un paquetage d'explorateur",
+          },
+        ],
+        [
+          {
+            quantity: 1,
+            requireProficiency: false,
+            en: "a chain mail and a holy symbol",
+            fr: "une cotte de mailles et un symbole sacré",
+            bundleItems: [
+              { name: ArmorCategoryName.CHAIN_MAIL, quantity: 1 },
+              {
+                choices: {
+                  type: "holySymbols",
+                  isInfinite: false,
+                  section: "equipment",
+                  options: HOLY_SYMBOLS_2014.map((symbol) => ({
+                    text: symbol.name,
+                    value: symbol.name,
+                  })),
+                  upgrades: { times: 1 },
+                },
+              },
+            ],
+          },
+        ],
+      ],
+    },
+    gold: { diceAmount: 5, multiplied: true },
+  },
   table: { spellsSlotsColumns: HALFCASTER_SPELL_SLOTS },
   features: [
     {

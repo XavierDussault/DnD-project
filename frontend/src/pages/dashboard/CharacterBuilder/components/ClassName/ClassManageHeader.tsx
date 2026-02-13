@@ -59,14 +59,14 @@ function ClassManageHeader({
             onChange={(e) => {
               onApplyUpdate({
                 className: characterClass?.type ?? ClassName.BARBARIAN,
-                level: parseInt(e.currentTarget.value, 10),
+                level: Number.parseInt(e.currentTarget.value, 10),
               });
             }}
           />
         </div>
         <div>
           <button
-            className="relative size-6 cursor-pointer before:relative before:left-1/2 before:top-1/2 before:ml-[-8px] before:block before:size-4 before:bg-charsheet-atlas-red before:bg-[length:50px_16px] before:content-[''] before:[background-position-x:-34px]"
+            className="relative size-6 cursor-pointer before:relative before:left-1/2 before:top-1/2 before:-ml-2 before:block before:size-4 before:bg-charsheet-atlas-red before:bg-size-[50px_16px] before:content-[''] before:[background-position-x:-34px]"
             aria-label="Remove Class"
             onClick={() => onRemoveClass()}
             type="button"

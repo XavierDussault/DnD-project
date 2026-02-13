@@ -180,8 +180,8 @@ function getAvailableSavingThrows(
   return optionGroup.options.filter(
     (option) =>
       keepCurrent(option, currentValue) ||
-      !character.proficiencies.savingThrows.some(
-        (ability) => ability === option.value,
+      !character.proficiencies.savingThrows.includes(
+        option.value as Ability,
       ),
   );
 }
@@ -215,7 +215,7 @@ function getAvailableRollAbilities(
       keepCurrent(option, currentValue) ||
       !character.choices.abilityScores
         .filter((choice) => choice.id.includes(diceGroupId))
-        .find((choice) => choice.value === option.value) ||
+        .some((choice) => choice.value === option.value) ||
       allSelectedValues.has(`abilities:${currentValue}`),
   );
 }
@@ -324,4 +324,29 @@ export function getAvailableOptions(
     optionGroup.type,
     filterPossibleChoices(character, optionGroup, currentValue),
   );
+}
+
+export function filterWithLanguageQueryText(name: string, query: string) {
+  if (!query) {
+    return true;
+  }
+  const localSpellName = name.toLocaleLowerCase();
+  const formattedQuery = query.toLowerCase();
+  if (localSpellName.includes(formattedQuery)) {
+    return true;
+  }
+  const splittedSpellName = localSpellName.split(" ");
+  const splittedChars = formattedQuery.split("");
+
+  if (splittedSpellName.length >= splittedChars.length) {
+    return splittedChars.length === 1
+      ? splittedSpellName.some((word) =>
+          word.startsWith(splittedChars[0] ?? ""),
+        )
+      : splittedSpellName.every((word, index) =>
+          word.startsWith(splittedChars[index] ?? ""),
+        );
+  }
+
+  return false;
 }

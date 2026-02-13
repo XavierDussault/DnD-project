@@ -8,7 +8,7 @@ import { Skill, SKILLS } from '~dtos/constants/skills';
 import { Ability } from '~dtos/enums/ability';
 import { ArmorType } from '~dtos/enums/armor-type';
 import { ALL_LANGUAGES, Language } from '~dtos/enums/languages/languages';
-import { ALL_TOOLS, Tool } from '~dtos/constants/equipment/tool';
+import { TOOLS_2014, Tool } from '~dtos/constants/equipment/tool';
 import {
   WeaponCategory,
   WeaponGroupName,
@@ -26,7 +26,7 @@ import {
 } from '~dtos/utils/classNameUtils';
 import { Background } from '~dtos/constants/background/background';
 import { SubClassName } from '~dtos/enums/subclass-name';
-import { FEATS } from '~dtos/constants/feats';
+import { FEATS_2014 } from '~dtos/constants/feats-2014';
 
 type ProficiencyKey = keyof Proficiencies;
 type ProficiencyTypes =
@@ -51,7 +51,7 @@ export class CharacterProficiencyService {
   private readonly PROFICIENCY_SOURCES = {
     armor: Object.values(ArmorType),
     weapons: [...Object.values(WeaponCategory), ...Object.values(WeaponGroupName)],
-    tools: ALL_TOOLS,
+    tools: TOOLS_2014,
     languages: ALL_LANGUAGES,
     savingThrows: Object.values(Ability),
     skills: SKILLS,
@@ -304,7 +304,7 @@ export class CharacterProficiencyService {
 
   clearFeatProficiencies(character: Character, section: keyof Choices) {
     const featChoices = character.choices[section].filter((choice) =>
-      FEATS.some((feat) => choice.id.includes(feat.name)),
+      FEATS_2014.some((feat) => choice.id.includes(feat.name)),
     );
 
     for (const key of this.PROFICIENCY_KEYS) {

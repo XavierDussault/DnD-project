@@ -1,9 +1,24 @@
-import { ClassName } from "~dtos/enums/class-name";
-import { CharacterClass } from "./character-class";
+import { HERBALISM_KIT } from "~dtos/constants/equipment/tool";
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
-import { WeaponGroupName } from "~dtos/enums/equipment/weapon-classification";
-import { HERBALISM_KIT } from "~dtos/constants/equipment/tool";
+import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { ClassName } from "~dtos/enums/class-name";
+import { ArmorCategoryName } from "~dtos/enums/equipment/armor-category-name";
+import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
+import {
+  WeaponCategory,
+  WeaponGroupName,
+  WeaponType,
+} from "~dtos/enums/equipment/weapon-classification";
+import { DRUIDIC } from "~dtos/enums/languages/languages";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
+import { Source } from "~dtos/enums/source";
+import {
+  createDescriptionTable,
+  createUnorderedListDescription,
+} from "~dtos/utils/descriptionsUtils";
+import { DRUIDIC_FOCUSES_2014 } from "../equipment/2014_rules/druidic-focus-2014";
+import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
 import {
   ANIMAL_HANDLING,
   ARCANA,
@@ -14,17 +29,10 @@ import {
   RELIGION,
   SURVIVAL,
 } from "../skills";
-import { Source } from "~dtos/enums/source";
-import { ClassFeatureName } from "~dtos/enums/class-feature-name";
-import { getAbilityScoresImprovementBaseOptions } from "../utils/classes-utils";
-import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
-import {
-  createDescriptionTable,
-  createUnorderedListDescription,
-} from "~dtos/utils/descriptionsUtils";
 import { DRUID_SUBCLASSES } from "../subClasses/Druid/druid-subclasses";
-import { DRUIDIC } from "~dtos/enums/languages/languages";
-import { SlotRecharge } from "~dtos/enums/slot-recharge";
+import { getAbilityScoresImprovementBaseOptions } from "../utils/classes-utils";
+import { CharacterClass } from "./character-class";
+import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
 
 export const DRUID_2014: CharacterClass = {
   type: ClassName.DRUID,
@@ -72,6 +80,94 @@ export const DRUID_2014: CharacterClass = {
   edition: 2014,
   spellCastingMethod: "prepared",
   subclasses: DRUID_SUBCLASSES,
+  startingEquipment: {
+    equipment: {
+      groups: [
+        [
+          {
+            name: ArmorCategoryName.SHIELD,
+            quantity: 1,
+            requireProficiency: false,
+            en: "a wooden shield",
+            fr: "un bouclier en bois",
+          },
+          {
+            quantity: 1,
+            requireProficiency: false,
+            en: "any simple weapon",
+            fr: "n'importe quelle arme courante",
+            choices: {
+              type: "weapons",
+              isInfinite: false,
+              section: "equipment",
+              options: BASE_WEAPONS_2014.filter(
+                (weapon) =>
+                  weapon.weaponGroup.category === WeaponCategory.SIMPLE,
+              ).map((weapon) => ({
+                text: weapon.name,
+                value: weapon.name,
+              })),
+              upgrades: { times: 1 },
+            },
+          },
+        ],
+        [
+          {
+            name: WeaponGroupName.SCIMITAR,
+            quantity: 1,
+            requireProficiency: false,
+            en: "a scimitar",
+            fr: "une cimeterre",
+          },
+          {
+            quantity: 1,
+            requireProficiency: false,
+            en: "any simple melee weapon",
+            fr: "n'importe quelle arme courante de corps à corps",
+            choices: {
+              type: "weapons",
+              isInfinite: false,
+              section: "equipment",
+              options: BASE_WEAPONS_2014.filter(
+                (weapon) =>
+                  weapon.weaponGroup.category === WeaponCategory.SIMPLE &&
+                  weapon.weaponGroup.type === WeaponType.MELEE,
+              ).map((weapon) => ({
+                text: weapon.name,
+                value: weapon.name,
+              })),
+              upgrades: { times: 1 },
+            },
+          },
+        ],
+        [
+          {
+            quantity: 1,
+            requireProficiency: false,
+            en: "a leather armor, an explorer's pack and a druidic focus",
+            fr: "une armure de cuir, un paquetage d'explorateur et un focalisateur druidique",
+            bundleItems: [
+              { name: ArmorCategoryName.LEATHER, quantity: 1 },
+              { name: EquipmentName.EXPLORERS_PACK, quantity: 1 },
+              {
+                choices: {
+                  type: "druidicFocus",
+                  isInfinite: false,
+                  section: "equipment",
+                  options: DRUIDIC_FOCUSES_2014.map((focus) => ({
+                    text: focus.name,
+                    value: focus.name,
+                  })),
+                  upgrades: { times: 1 },
+                },
+              },
+            ],
+          },
+        ],
+      ],
+    },
+    gold: { diceAmount: 2, multiplied: true },
+  },
   table: {
     columns: [
       {

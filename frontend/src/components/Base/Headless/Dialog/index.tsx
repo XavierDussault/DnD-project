@@ -1,6 +1,6 @@
 import { twMerge } from "tailwind-merge";
-import { Dialog as HeadlessDialog, Transition } from "@headlessui/react";
-import { createContext, useContext, useRef, useState } from "react";
+import { Dialog as HeadlessDialog, Transition, TransitionChild } from "@headlessui/react";
+import { createContext, Fragment, useContext, useRef, useState } from "react";
 
 type Size = "sm" | "md" | "lg" | "xl";
 
@@ -38,7 +38,7 @@ function Dialog({
         size,
       }}
     >
-      <Transition appear as="div" show={open}>
+      <Transition appear as={Fragment} show={open}>
         <HeadlessDialog
           as={as}
           onClose={(value) => {
@@ -72,7 +72,7 @@ Dialog.Panel = function ({
   const dialog = useContext(dialogContext);
   return (
     <>
-      <Transition.Child
+      <TransitionChild
         as="div"
         enter="ease-in-out duration-500"
         enterFrom="opacity-0"
@@ -83,7 +83,7 @@ Dialog.Panel = function ({
         className="bg-linear-to-b backdrop-blur-xs fixed inset-0 from-theme-1/50 to-black/50"
         aria-hidden="true"
       />
-      <Transition.Child
+      <TransitionChild
         as="div"
         enter="ease-in-out duration-500"
         enterFrom="opacity-0 -mt-16"
@@ -108,7 +108,7 @@ Dialog.Panel = function ({
         >
           {children}
         </HeadlessDialog.Panel>
-      </Transition.Child>
+      </TransitionChild>
     </>
   );
 };

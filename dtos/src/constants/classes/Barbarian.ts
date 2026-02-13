@@ -2,8 +2,16 @@ import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
+import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
+import {
+  WeaponCategory,
+  WeaponGroupName,
+  WeaponType,
+} from "~dtos/enums/equipment/weapon-classification";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
-import { WeaponCategory } from "~dtos/enums/equipment/weapon-classification";
+import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
+import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
 import {
   ANIMAL_HANDLING,
   ATHLETICS,
@@ -12,14 +20,12 @@ import {
   PERCEPTION,
   SURVIVAL,
 } from "../skills";
-import { CharacterClass } from "./character-class";
+import { BARBARIAN_SUBCLASSES } from "../subClasses/Barbarian/barbarian-subclasses";
 import {
   getAbilityScoresImprovementBaseOptions,
   getRageCharges,
 } from "../utils/classes-utils";
-import { BARBARIAN_SUBCLASSES } from "../subClasses/Barbarian/barbarian-subclasses";
-import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
-import { SlotRecharge } from "~dtos/enums/slot-recharge";
+import { CharacterClass } from "./character-class";
 
 export const BARBARIAN_2014: CharacterClass = {
   type: ClassName.BARBARIAN,
@@ -51,6 +57,82 @@ export const BARBARIAN_2014: CharacterClass = {
   edition: 2014,
   multiclassRequirements: Ability.STRENGTH,
   subclasses: BARBARIAN_SUBCLASSES,
+  startingEquipment: {
+    equipment: {
+      groups: [
+        [
+          {
+            name: WeaponGroupName.GREATAXE,
+            quantity: 1,
+            requireProficiency: false,
+            en: "a greataxe",
+            fr: "une hache à deux mains",
+          },
+          {
+            quantity: 1,
+            requireProficiency: false,
+            en: "any martial melee weapon",
+            fr: "n'importe quelle arme de guerre de corps à corps",
+            choices: {
+              type: "weapons",
+              isInfinite: false,
+              section: "equipment",
+              options: BASE_WEAPONS_2014.filter(
+                (weapon) =>
+                  weapon.weaponGroup.category === WeaponCategory.MARTIAL &&
+                  weapon.weaponGroup.type === WeaponType.MELEE,
+              ).map((weapon) => ({
+                text: weapon.name,
+                value: weapon.name,
+              })),
+              upgrades: { times: 1 },
+            },
+          },
+        ],
+        [
+          {
+            name: WeaponGroupName.HANDAXE,
+            quantity: 2,
+            requireProficiency: false,
+            en: "two handaxes",
+            fr: "deux hachettes",
+          },
+          {
+            quantity: 1,
+            requireProficiency: false,
+            en: "any simple weapon",
+            fr: "n'importe quelle arme courante",
+            choices: {
+              type: "weapons",
+              isInfinite: false,
+              section: "equipment",
+              options: BASE_WEAPONS_2014.filter(
+                (weapon) =>
+                  weapon.weaponGroup.category === WeaponCategory.SIMPLE,
+              ).map((weapon) => ({
+                text: weapon.name,
+                value: weapon.name,
+              })),
+              upgrades: { times: 1 },
+            },
+          },
+        ],
+        [
+          {
+            quantity: 1,
+            requireProficiency: false,
+            en: "an explorer's pack and four javelins",
+            fr: "un paquetage d'explorateur et quatre javelots",
+            bundleItems: [
+              { name: EquipmentName.EXPLORERS_PACK, quantity: 1 },
+              { name: WeaponGroupName.JAVELIN, quantity: 4 },
+            ],
+          },
+        ],
+      ],
+    },
+    gold: { diceAmount: 2, multiplied: true },
+  },
   table: {
     columns: [
       {

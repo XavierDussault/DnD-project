@@ -3,7 +3,7 @@ import { SpecieModalTextFr } from "./SpecieModalTextFr";
 import { SpeciesNameTextFr } from "./SpeciesNameTextFr";
 import { SpeciesFeatureNameTextFr } from "./SpeciesFeatureNameTextFr";
 import { SkillsTextFr } from "../../Character/SkillsTextFr";
-import { ToolsTextFr } from "../../Character/ToolsTextFr";
+import { ToolsTextFr } from "../Equipment/ToolsTextFr";
 import { LanguageTextFr } from "../../Character/LanguageTextFr";
 import { DragonColorTextFr } from "./DragonColorTextFr";
 import { AbilityTextFr } from "../../Character/AbilityTextFr";

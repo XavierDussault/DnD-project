@@ -9,7 +9,7 @@ export function createDescriptionTable(
 
 function createTableHeader(header: (string | number)[]) {
   return `<thead className='border-b-2 border-b-slate-300 '>
-    <tr h-[45px]>
+    <tr className='h-11.25'>
     ${header.map((data) => createTableHeadData(data)).join("")}
     </tr>
     </thead>`;
@@ -22,7 +22,7 @@ function createTableHeadData(data: string | number) {
 function createTableBody(rows: (string | number)[][]) {
   return `<tbody>${rows
     .map(
-      (row) => `<tr>${row.map((data) => createTableData(data)).join("")}</tr>`,
+      (row) => `<tr className='h-11.25'>${row.map((data) => createTableData(data)).join("")}</tr>`,
     )
     .join("")}</tbody>`;
 }

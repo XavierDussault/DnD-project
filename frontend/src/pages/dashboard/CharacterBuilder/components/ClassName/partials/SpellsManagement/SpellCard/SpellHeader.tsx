@@ -1,6 +1,6 @@
 import { SpellCardProps } from "./SpellCard";
 import SpellCardText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellCardText";
-import { SectionIds } from "../SpellManagementTabBody";
+import { SpellSectionIds } from "../SpellManagementTabBody";
 import TogglableLayout, {
   TogglableLayoutProps,
 } from "../../../../TogglableLayout";
@@ -38,12 +38,12 @@ export default function SpellHeader({
       return spell.level === 0 ? HEADER_TEXT.learn : HEADER_TEXT.prepare;
     }
     if (spellcastingMethod === "spellbook") {
-      if (sectionId === SectionIds.ADD_SPELL) {
+      if (sectionId === SpellSectionIds.ADD_SPELL) {
         return HEADER_TEXT.learn;
       }
       if (
-        sectionId === SectionIds.SPELLBOOK ||
-        sectionId === SectionIds.KNOWN_SPELLS
+        sectionId === SpellSectionIds.SPELLBOOK ||
+        sectionId === SpellSectionIds.KNOWN_SPELLS
       ) {
         return spell.level === 0 ? null : HEADER_TEXT.prepare;
       }
@@ -73,7 +73,7 @@ export default function SpellHeader({
 
   const renderLearnButton = (buttonText: string | null) => (
     <button
-      className={`min-w-10.75 bg-white border-[#96bf6b] text-[#96bf6b] text-[8px] min-[22px] p-1.25 border rounded-[3px] inline-block uppercase transition-all duration-50 hover:bg-white hover:text-[#96bf6b] hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]`}
+      className={`min-w-10.75 bg-white border-[#96bf6b] text-[#96bf6b] text-[8px] min-[22px] p-1.25 border rounded-[3px] inline-block uppercase transition-all duration-50 hover:bg-white hover:text-[#96bf6b] hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:hover:shadow-none disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]`}
       onClick={(e) => {
         e.stopPropagation();
         onLearnClicked(spell);
@@ -86,7 +86,7 @@ export default function SpellHeader({
 
   const renderTogglePrepareButton = (buttonText: string | null) => (
     <button
-      className={`min-w-10.75  border-[#96bf6b] text-[8px] min-h-5.5 p-1.25 border rounded-[3px] inline-block uppercase transition-all duration-50 hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]
+      className={`min-w-10.75  border-[#96bf6b] text-[8px] min-h-5.5 p-1.25 border rounded-[3px] inline-block uppercase transition-all duration-50 hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:hover:shadow-none disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]
         ${
           isAdded
             ? "bg-[#96bf6b] text-white hover:bg-[#96bf6b] hover:text-white"
@@ -105,13 +105,13 @@ export default function SpellHeader({
   const renderSpellActionButton = () => {
     const buttonText = getButtonText();
 
-    if ((!buttonText && sectionId !== SectionIds.ADD_SPELL) || alwaysReady) {
+    if ((!buttonText && sectionId !== SpellSectionIds.ADD_SPELL) || alwaysReady) {
       return null;
     }
 
     if (
       spellcastingMethod === "spellbook" &&
-      sectionId !== SectionIds.ADD_SPELL
+      sectionId !== SpellSectionIds.ADD_SPELL
     ) {
       return renderTogglePrepareButton(buttonText);
     }

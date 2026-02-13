@@ -1,43 +1,43 @@
-import { INestApplication, HttpStatus } from '@nestjs/common';
-import * as request from 'supertest';
-import { setupE2ETest } from 'test/setup-e2e';
-import { CharacterModule } from 'src/character/character.module';
-import { CharacterRepository } from 'src/character/domain/character-repository';
+import { HttpStatus, INestApplication } from '@nestjs/common';
 import { AccountRepository } from 'src/account/domain/account-repository';
-import { CharacterAssembler } from 'src/character/application/assemblers/character.assembler';
-import { CharacterService } from 'src/character/application/character.service';
-import { createCharacterDtoFixture } from '../application/character-dto.fixture';
-import { createCharacterFixture } from '../domain/character-fixture';
-import { createAccountFixture } from 'test/account/domain/account.fixture';
-import { CharacterClassSelectionService } from 'src/character/application/classSelection/character-classSelection.service';
-import { CharacterBackgroundService } from 'src/character/application/character-background.service';
-import { CharacterSpeciesService } from 'src/character/application/character-species.service';
-import { CharacterProficiencyService } from 'src/character/application/character-proficiencies.service';
-import { CharacterChoiceService } from 'src/character/application/choice/character-choices.service';
-import { CharacterSpellService } from 'src/character/application/classSelection/spells/character-spells.service';
-import { CHOICE_HANDLERS } from 'src/character/choice-handler.token';
-import { AdvancementType } from '~dtos/enums/advancement-type';
-import { HitPointsManagement } from '~dtos/enums/hit-points-management';
-import { EncumbraceType } from '~dtos/enums/encumbrance-type';
-import { ClassName } from '~dtos/enums/class-name';
-import { Character } from 'src/character/domain/character';
-import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
-import { findReferenceSpell } from '~dtos/utils/spellsUtils';
-import { SpeciesName } from '~dtos/enums/species/species-name';
-import { CharacterStatsService } from 'src/character/application/character-stats.service';
-import { CharacterAbilityService } from 'src/character/application/abilityScores/character-ability.service';
-import { UpdateSpellStrategyFactory } from 'src/character/application/classSelection/spells/action-strategy/update-spell-strategy.factory';
-import { UpdateDiceGroupStrategyFactory } from 'src/character/application/abilityScores/action-strategy/update-dice-group-strategy.factory';
-import { ChoiceValidationService } from 'src/character/application/choice/choice-validation.service';
-import { LearnSpellStrategy } from 'src/character/application/classSelection/spells/action-strategy/learn-spell.strategy';
-import { RemoveSpellStrategy } from 'src/character/application/classSelection/spells/action-strategy/remove-spell.strategy';
 import { AddDiceGroupStrategy } from 'src/character/application/abilityScores/action-strategy/add-dice-group.strategy';
+import { ApplyDiceGroupStrategy } from 'src/character/application/abilityScores/action-strategy/apply-dice-group.strategy';
 import { RemoveDiceGroupStrategy } from 'src/character/application/abilityScores/action-strategy/remove-dice-group.strategy';
 import { ResetDiceGroupStrategy } from 'src/character/application/abilityScores/action-strategy/reset-dice-group.strategy';
 import { RollDiceGroupStrategy } from 'src/character/application/abilityScores/action-strategy/roll-dice-group.strategy';
-import { ApplyDiceGroupStrategy } from 'src/character/application/abilityScores/action-strategy/apply-dice-group.strategy';
+import { UpdateDiceGroupStrategyFactory } from 'src/character/application/abilityScores/action-strategy/update-dice-group-strategy.factory';
+import { CharacterAbilityService } from 'src/character/application/abilityScores/character-ability.service';
+import { CharacterAssembler } from 'src/character/application/assemblers/character.assembler';
+import { CharacterBackgroundService } from 'src/character/application/character-background.service';
+import { CharacterProficiencyService } from 'src/character/application/character-proficiencies.service';
+import { CharacterSpeciesService } from 'src/character/application/character-species.service';
+import { CharacterStatsService } from 'src/character/application/character-stats.service';
+import { CharacterService } from 'src/character/application/character.service';
+import { CharacterChoiceService } from 'src/character/application/choice/character-choices.service';
 import { FeatChoiceHandler } from 'src/character/application/choice/choice-handlers/feats-choice.handler';
+import { ChoiceValidationService } from 'src/character/application/choice/choice-validation.service';
+import { CharacterClassSelectionService } from 'src/character/application/classSelection/character-classSelection.service';
+import { LearnSpellStrategy } from 'src/character/application/classSelection/spells/action-strategy/learn-spell.strategy';
+import { RemoveSpellStrategy } from 'src/character/application/classSelection/spells/action-strategy/remove-spell.strategy';
+import { UpdateSpellStrategyFactory } from 'src/character/application/classSelection/spells/action-strategy/update-spell-strategy.factory';
+import { CharacterSpellService } from 'src/character/application/classSelection/spells/character-spells.service';
+import { CharacterModule } from 'src/character/character.module';
+import { CHOICE_HANDLERS } from 'src/character/choice-handler.token';
+import { Character } from 'src/character/domain/character';
+import { CharacterRepository } from 'src/character/domain/character-repository';
+import * as request from 'supertest';
+import { createAccountFixture } from 'test/account/domain/account.fixture';
+import { setupE2ETest } from 'test/setup-e2e';
+import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
+import { AdvancementType } from '~dtos/enums/advancement-type';
+import { ClassName } from '~dtos/enums/class-name';
+import { EncumbraceType } from '~dtos/enums/encumbrance-type';
+import { HitPointsManagement } from '~dtos/enums/hit-points-management';
+import { SpeciesName } from '~dtos/enums/species/species-name';
 import { SubClassName } from '~dtos/enums/subclass-name';
+import { findReferenceSpell } from '~dtos/utils/spellsUtils';
+import { createCharacterDtoFixture } from '../application/character-dto.fixture';
+import { createCharacterFixture } from '../domain/character-fixture';
 
 describe('CharacterController (e2e)', () => {
   let app: INestApplication;
@@ -347,6 +347,7 @@ describe('CharacterController (e2e)', () => {
         classSelection: [],
         species: [],
         abilityScores: [],
+        equipment: [],
       };
 
       characterRepository.findById.mockResolvedValue(character);
@@ -375,6 +376,7 @@ describe('CharacterController (e2e)', () => {
         classSelection: [],
         species: [],
         abilityScores: [],
+        equipment: [],
       };
 
       characterRepository.findById.mockResolvedValue(character);
@@ -405,6 +407,7 @@ describe('CharacterController (e2e)', () => {
         ],
         species: [],
         abilityScores: [],
+        equipment: [],
       };
 
       characterRepository.findById.mockResolvedValue(character);
@@ -432,6 +435,7 @@ describe('CharacterController (e2e)', () => {
         classSelection: [{ id: 'spell.test', level: 0, value: 'Wish' }],
         species: [],
         abilityScores: [],
+        equipment: [],
       };
 
       characterRepository.findById.mockResolvedValue(character);
@@ -466,6 +470,7 @@ describe('CharacterController (e2e)', () => {
         ],
         species: [],
         abilityScores: [],
+        equipment: [],
       };
 
       characterRepository.findById.mockResolvedValue(character);

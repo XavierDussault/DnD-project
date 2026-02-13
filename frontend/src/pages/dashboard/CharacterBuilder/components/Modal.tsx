@@ -1,4 +1,4 @@
-import {  ReactNode } from "react";
+import {  Fragment, ReactNode } from "react";
 import { DialogPanel, Dialog as HeadlessDialog, Transition, TransitionChild } from "@headlessui/react";
 import ModalButtons from "@/components/Modal/ModalButtons";
 import ModalHeader from "@/components/Modal/ModalHeader";
@@ -36,14 +36,14 @@ function Modal({
   };
 
   return (
-    <Transition appear show={showModal} as={"div"}>
+    <Transition appear show={showModal} as={Fragment}>
       <HeadlessDialog
         as="div"
         className="z-60 relative"
         onClose={onModalClose}
       >
         <TransitionChild
-          as="div"
+          as={Fragment}
           enter="ease-out duration-50"
           enterFrom="opacity-0"
           enterTo="opacity-100"
@@ -56,7 +56,7 @@ function Modal({
         <div className="fixed inset-0 overflow-y-auto">
           <div className="my-2 flex justify-center sm:mt-28">
             <TransitionChild
-              as="div"
+              as={Fragment}
               enter="ease-out duration-50"
               enterFrom="opacity-0 scale-95"
               enterTo="opacity-100 scale-100"

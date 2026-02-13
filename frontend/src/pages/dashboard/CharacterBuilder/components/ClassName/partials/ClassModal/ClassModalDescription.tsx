@@ -39,25 +39,25 @@ function ClassModalDescription({
     ) ?? [];
   return (
     <div>
-      <div className="float-right mb-[10px] ml-[10px]">
+      <div className="float-right mb-2.5 ml-2.5">
         <div>
           <img
-            className="size-[100px] rounded-[3px]"
+            className="size-25 rounded-[3px]"
             src={characterClass?.imageUrl ?? ""}
             alt=""
           />
         </div>
       </div>
-      <div className="mb-[15px] mt-0 text-left font-roboto text-2xl leading-[1.2]">
+      <div className="mb-3.75 mt-0 text-left font-roboto text-2xl leading-[1.2]">
         {classNames[characterClass?.type ?? ClassName.BARBARIAN]}
       </div>
       <div>
-        <p className="mb-[15px]">
+        <p className="mb-3.75">
           {lang === "en"
             ? characterClass?.descriptionEn
             : characterClass?.descriptionFr}
         </p>
-        <p className="mb-[15px] font-roboto-condensed text-sm">
+        <p className="mb-3.75 font-roboto-condensed text-sm">
           <strong>{text.hitDie}:</strong>
           {" d"}
           {characterClass?.hitDie}

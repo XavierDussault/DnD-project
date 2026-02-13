@@ -23,10 +23,10 @@ function Main() {
 
   return (
     <>
-      <div className="container grid grid-cols-12 px-5 py-10 sm:px-10 sm:py-14 md:px-36 lg:h-screen lg:max-w-387.5 lg:py-0 lg:pl-14 lg:pr-12 xl:px-24 2xl:max-w-437.5">
+      <div className="grid grid-cols-12 px-5 py-10 sm:px-10 sm:py-14 md:px-36 lg:h-screen lg:max-w-387.5 lg:py-0 lg:pl-14 lg:pr-12 2xl:px-24 2xl:max-w-437.5 2xl:container">
         <div
           className={clsx([
-            "relative z-50 col-span-12 h-full rounded-2xl bg-white p-7 sm:p-14 lg:col-span-5 lg:bg-transparent lg:p-0 lg:pr-10 xl:pr-24 2xl:col-span-4",
+            "relative z-50 col-span-12 h-full rounded-2xl bg-white p-7 sm:p-14 lg:col-span-5 lg:bg-transparent lg:p-0 lg:pr-10 2xl:col-span-4",
             "before:absolute before:inset-0 before:block before:mx-5 before:rounded-2xl before:bg-white/40 before:content-['']",
           ])}
         >
@@ -40,7 +40,7 @@ function Main() {
                 variant="outline-primary"
                 className="my-7 flex items-center rounded-[0.6rem] border-primary/20 bg-primary/5 px-4 py-3 leading-[1.7]"
               >
-                {({ dismiss }: { dismiss: () => void }) => (
+                {({ dismiss }) => (
                   <>
                     <div className="">
                       <Lucide
@@ -83,7 +83,7 @@ function Main() {
                   variant="outline-danger"
                   className="my-7 flex items-center rounded-[0.6rem] border-danger/20 bg-danger/5 px-4 py-3 leading-[1.7]"
                 >
-                  {({ dismiss }: { dismiss: () => void }) => (
+                  {({ dismiss }) => (
                     <>
                       <div className="">
                         <Lucide
@@ -108,7 +108,7 @@ function Main() {
           </div>
         </div>
       </div>
-      <div className="container fixed inset-0 grid h-screen w-screen grid-cols-12 pl-14 pr-12 lg:max-w-387.5 xl:px-24 2xl:max-w-437.5">
+      <div className="fixed inset-0 grid h-screen w-screen grid-cols-12 pl-14 pr-12 lg:max-w-387.5 xl:px-24 2xl:max-w-437.5 2xl:container">
         <div
           className={clsx([
             "relative z-20 col-span-12 h-screen lg:col-span-5 2xl:col-span-4",

@@ -37,25 +37,25 @@ export default function AbilityScoreSummary({
   return (
     <div>
       <div className="flex items-center bg-[#242528] p-2.5">
-        <img src={icon} alt="" className="mr-[5px] size-[18px]" />
+        <img src={icon} alt="" className="mr-1.25 size-4.5" />
         <div className="font-roboto-condensed font-bold uppercase leading-[1.1] text-white">
           {abilities[ability]}
         </div>
       </div>
       <div className="table w-full border-collapse border border-[#edeae8]">
         <div className="table-row bg-[#a1c3ec] font-medium">
-          <div className="table-cell border border-[#edeae8] px-2.5 py-[5px] align-middle leading-none">
+          <div className="table-cell border border-[#edeae8] px-2.5 py-1.25 align-middle leading-none">
             {text.totalScore}
           </div>
-          <div className="table-cell w-[4.375rem] border-b border-l-2 bg-[#fefefe] p-[5px] text-center">
+          <div className="table-cell w-17.5 border-b border-l-2 bg-[#fefefe] p-1.25 text-center">
             {totalScore > 0 ? totalScore : "--"}
           </div>
         </div>
         <div className="table-row bg-[#a1c3ec] font-medium">
-          <div className="table-cell border border-[#edeae8] px-2.5 py-[5px] align-middle leading-none">
+          <div className="table-cell border border-[#edeae8] px-2.5 py-1.25 align-middle leading-none">
             {text.modifier}
           </div>
-          <div className="table-cell w-[4.375rem] border-b border-l-2 bg-[#fefefe] p-[5px] text-center">
+          <div className="table-cell w-17.5 border-b border-l-2 bg-[#fefefe] p-1.25 text-center">
             {totalScore > 0 ? (
               <span className="inline-flex items-center align-top text-[#12181c]">
                 <span
@@ -72,18 +72,18 @@ export default function AbilityScoreSummary({
           </div>
         </div>
         <div className="table-row font-medium">
-          <div className="table-cell border border-[#edeae8] px-2.5 py-[5px] align-middle leading-none">
+          <div className="table-cell border border-[#edeae8] px-2.5 py-1.25 align-middle leading-none">
             {text.baseScore}
           </div>
-          <div className="table-cell w-[4.375rem] border-b border-l-2 bg-[#fefefe] p-[5px] text-center">
+          <div className="table-cell w-17.5 border-b border-l-2 bg-[#fefefe] p-1.25 text-center">
             {character.abilityScores[ability].baseScore ?? "--"}
           </div>
         </div>
         <div className="table-row font-medium">
-          <div className="table-cell border border-[#edeae8] px-2.5 py-[5px] align-middle leading-none">
+          <div className="table-cell border border-[#edeae8] px-2.5 py-1.25 align-middle leading-none">
             <div>{text.bonus}</div>
           </div>
-          <div className="table-cell w-[4.375rem] border-b border-l-2 bg-[#fefefe] p-[5px] text-center">
+          <div className="table-cell w-17.5 border-b border-l-2 bg-[#fefefe] p-1.25 text-center">
             <span className="inline-flex items-center align-top text-[#12181c]">
               <span className="text-[#75838b]" aria-label="plus">
                 +
@@ -94,19 +94,19 @@ export default function AbilityScoreSummary({
         </div>
         <div className="table-row-group border-b border-[#edeae8]" />
         <div className="table-row font-medium">
-          <div className="table-cell border border-[#edeae8] px-2.5 py-[5px] align-middle leading-none">
+          <div className="table-cell border border-[#edeae8] px-2.5 py-1.25 align-middle leading-none">
             <div>{text.setScrore}</div>
           </div>
-          <div className="table-cell w-[4.375rem] border-b border-l-2 bg-[#fefefe] p-[5px] text-center">
+          <div className="table-cell w-17.5 border-b border-l-2 bg-[#fefefe] p-1.25 text-center">
             0
           </div>
         </div>
         <div className="table-row-group border-b border-[#edeae8]" />
         <div className="table-row font-medium">
-          <div className="table-cell border border-[#edeae8] px-2.5 py-[5px] align-middle leading-none">
+          <div className="table-cell border border-[#edeae8] px-2.5 py-1.25 align-middle leading-none">
             <div>{text.stackingBonus}</div>
           </div>
-          <div className="table-cell w-[4.375rem] border-b border-l-2 bg-[#fefefe] p-[5px] text-center">
+          <div className="table-cell w-17.5 border-b border-l-2 bg-[#fefefe] p-1.25 text-center">
             <span className="inline-flex items-center align-top text-[#12181c]">
               <span className="text-[#75838b]" aria-label="plus">
                 +
@@ -117,12 +117,12 @@ export default function AbilityScoreSummary({
         </div>
         <div className="table-row-group border-b border-[#edeae8]" />
       </div>
-      <div className="my-[5px] table w-full">
+      <div className="my-1.25 table w-full">
         <div className="table-row">
-          <div className="table-cell border border-[#edeae8] px-2.5 py-[5px] align-middle leading-none">
+          <div className="table-cell border border-[#edeae8] px-2.5 py-1.25 align-middle leading-none">
             {text.otherModifier}
           </div>
-          <div className="table-cell w-[4.375rem] border bg-[#fefefe] p-[5px] text-center">
+          <div className="table-cell w-17.5 border bg-[#fefefe] p-1.25 text-center">
             <FormInput
               name={`abilityScores.${ability}.scoreModifier`}
               type="number"
@@ -130,7 +130,7 @@ export default function AbilityScoreSummary({
               max={10}
               onBlur={(e) => {
                 const { value } = e.currentTarget;
-                const numericValue = value ? parseInt(value, 10) : undefined;
+                const numericValue = value ? Number.parseInt(value, 10) : undefined;
                 if (
                   character.abilityScores[ability].scoreModifier !==
                   (numericValue ?? null)
@@ -146,10 +146,10 @@ export default function AbilityScoreSummary({
           </div>
         </div>
         <div className="table-row">
-          <div className="table-cell border border-[#edeae8] px-2.5 py-[5px] align-middle leading-none">
+          <div className="table-cell border border-[#edeae8] px-2.5 py-1.25 align-middle leading-none">
             {text.overrideScore}
           </div>
-          <div className="table-cell w-[4.375rem] border bg-[#fefefe] p-[5px] text-center">
+          <div className="table-cell w-17.5 border bg-[#fefefe] p-1.25 text-center">
             <FormInput
               name={`abilityScores.${ability}.overrideScore`}
               type="number"
@@ -157,7 +157,7 @@ export default function AbilityScoreSummary({
               max={30}
               onBlur={(e) => {
                 const { value } = e.currentTarget;
-                const numericValue = value ? parseInt(value, 10) : undefined;
+                const numericValue = value ? Number.parseInt(value, 10) : undefined;
                 if (
                   character.abilityScores[ability].overrideScore !==
                   (numericValue ?? null)

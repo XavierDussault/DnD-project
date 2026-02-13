@@ -58,6 +58,7 @@ const base = (
   affectType?: AffectType,
 ) => ({
   image:"https://www.dndbeyond.com/content/1-1-108-0/skins/waterdeep/images/icons/equipment/poison.jpg",
+  canStack: true,
   equipmentType: EquipmentType.POISON,
   weight: 0,
   cost: { value, currency: MoneyType.GOLD },
@@ -91,7 +92,7 @@ export const POISONS_2014: Equipment[] = [
     ),
   },
   {
-    name: EquipmentName.CRAWLER_MUSUS,
+    name: EquipmentName.CRAWLER_MUCUS,
     ...base(
       'This poison must be harvested from a dead or incapacitated crawler. A creature subjected to this poison must succeed on a DC 13 Constitution saving throw or be poisoned for 1 minute. The poisoned creature is paralyzed. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.',
       "Ce poison doit être prélevé sur un crawler mort ou affaibli. Une créature exposée à ce poison doit réussir un jet de sauvegarde de Constitution (DC 13) ; sinon, elle sera empoisonnée pendant 1 minute et paralysée. La créature peut refaire le jet de sauvegarde à la fin de chaque tour ; un succès met fin à l'effet de l'empoisonnement.",

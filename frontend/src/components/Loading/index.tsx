@@ -1,9 +1,10 @@
 import { Transition } from "@headlessui/react";
+import { Fragment } from "react/jsx-runtime";
 
 function Main() {
   return (
     <Transition
-      as="div"
+      as={Fragment}
       show
       enter="transition-opacity duration-75"
       enterFrom="opacity-0"

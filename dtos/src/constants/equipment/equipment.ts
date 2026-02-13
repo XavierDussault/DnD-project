@@ -17,16 +17,21 @@ import DescriptionText from "~dtos/utils/DescriptionText";
 import { Skill } from "../skills";
 import { SpellName } from "../spells/basic-rules-2014/spell-name";
 import { WeaponGroup } from "./weapon-group";
+import { ArmorCategoryName } from "~dtos/enums/equipment/armor-category-name";
+
+export type AllEquipmentNames = EquipmentName | ArmorCategoryName | WeaponGroupName | ToolName
 
 export default interface Equipment extends DescriptionText, RuleReference {
-  name: string;
+  name: AllEquipmentNames;
   equipmentType: EquipmentType;
   image:string;
   weight: number;
   cost?: Money;
   rarity: Rarity;
   isContainer: boolean;
+  capacity?: number;
   isMagical: boolean;
+  canStack: boolean;
   buff?: BuffName;
   uses?: LimitedUse;
   stackingBonus?: { ability: Ability; score: number };
@@ -80,18 +85,8 @@ export interface Weapon extends Equipment {
     range?: { min: number; max: number };
 }
 
-export interface Vehicle extends Equipment {
-  cost: Money;
-  speed?: number;
-}
-
-export interface WaterVehicle extends Vehicle {
-  speed: number;
-}
-
 export interface Mount extends Equipment {
   speed: number;
-  carryingCapacity: number;
 }
 
 export interface EquipmentPack extends Equipment {

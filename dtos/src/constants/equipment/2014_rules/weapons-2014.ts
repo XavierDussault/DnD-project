@@ -21,7 +21,7 @@ import {
   meetsRacialAtunementCondition,
   rechargeChargesBasedOnDiceRoll,
   resolveBuffValue,
-} from "~dtos/utils/equipmentUtils";
+} from "~dtos/utils/equipmentBuilderUtils";
 import {
   DAGGER,
   GREATSWORD,
@@ -71,6 +71,7 @@ const base = (
 ) => ({
   rarity,
   image:"https://www.dndbeyond.com/attachments/2/664/weapon.jpg",
+  canStack: false,
   equipmentType: EquipmentType.WEAPON,
   requireAttunement: {
     needsAttunement,
@@ -117,10 +118,11 @@ const mapWeaponsWithBuffs = (baseWeapon: Weapon, buff: EquipmentBuff) => ({
   descriptionFr: resolveBuffValue(buff.buff.descriptionFr, baseWeapon),
 });
 
-const BASE_WEAPONS_2014: Weapon[] = WEAPON_GROUPS.map((weaponGroup) => ({
+export const BASE_WEAPONS_2014: Weapon[] = WEAPON_GROUPS.map((weaponGroup) => ({
   ...weaponGroup,
   name: weaponGroup.name,
   image:"https://www.dndbeyond.com/attachments/2/664/weapon.jpg",
+  canStack: false,
   weaponGroup,
   weight: weaponGroup.weight,
   equipmentType: EquipmentType.WEAPON,
@@ -428,7 +430,7 @@ export const WEAPONS_2014: Weapon[] = [
         "The sword's luminous blade emits bright light in a 15-foot radius and dim light for an additional 15 feet. The light is sunlight. While the blade persists, you can use an action to expand or reduce its radius of bright and dim light by 5 feet each, to a maximum of 30 feet each or a minimum of 10 feet each.",
       ],
       [
-        "Cet objet ressemble à une poignée d'épée longue. En saisissant la poignée, vous pouvez utiliser une action bonus pour faire apparaître une lame de pure radiance, ou faire disparaître la lame. Tant que la lame existe, cette épée longue magique possède la propriété de finesse. Si vous êtes compétent avec les épées courtes ou longues, vous êtes compétent avec la lame solaire.",
+        "Cet objet semble être la garde d'une épée longue. En saisissant la poignée, vous pouvez utiliser une action bonus pour faire apparaître une lame de pure radiance, ou faire disparaître la lame. Tant que la lame existe, cette épée longue magique possède la propriété de finesse. Si vous êtes compétent avec les épées courtes ou longues, vous êtes compétent avec la lame solaire.",
         "Vous bénéficiez d'un bonus de +2 aux jets d'attaque et de dégâts effectués avec cette arme, qui inflige des dégâts radiants au lieu de dégâts tranchants. Lorsque vous touchez un mort-vivant avec elle, cette cible subit 1d8 dégâts radiants supplémentaires.",
         "La lame lumineuse de l'épée émet une lumière vive dans un rayon de 15 pieds et une lumière tamisée sur 15 pieds supplémentaires. La lumière est une lumière du jour. Tant que la lame persiste, vous pouvez utiliser une action pour agrandir ou réduire son rayon de lumière vive et tamisée de 5 pieds chacun, jusqu'à un maximum de 30 pieds chacun ou un minimum de 10 pieds chacun.",
       ],

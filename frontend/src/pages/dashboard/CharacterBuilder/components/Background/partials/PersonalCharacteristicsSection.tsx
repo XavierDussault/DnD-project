@@ -3,7 +3,7 @@ import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Backgro
 import CharacteristicsModal from "./CharacteristicsModal";
 import { Character } from "~dtos/dto/character-dto";
 import { ShortDescription } from "~dtos/utils/DescriptionText";
-import BackgroundModalSectionPreview from "./BackgroundModalSectionPreview";
+import ModalSectionPreview from "../../ModalSectionPreview";
 
 interface Props {
   readonly text: BuilderBackgroundText;
@@ -23,7 +23,7 @@ function PersonalCharacteristicsSection({
   const [showCharacteristicModal, setShowCharacteristicModal] = useState(false);
 
   return (
-    <BackgroundModalSectionPreview
+    <ModalSectionPreview
       text={text}
       section={text.characteristics[sectionKey]}
       setShowCharacteristicModal={setShowCharacteristicModal}
@@ -41,7 +41,7 @@ function PersonalCharacteristicsSection({
         showCharacteristicsModal={showCharacteristicModal}
         setShowCharacteristicsModal={setShowCharacteristicModal}
       />
-    </BackgroundModalSectionPreview>
+    </ModalSectionPreview>
   );
 }
 export default PersonalCharacteristicsSection;

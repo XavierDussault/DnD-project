@@ -70,6 +70,11 @@ export class ChoiceValidationService {
         ...character,
         name: character.name ?? '',
         hitDice: [],
+        inventory: {
+          items: [],
+          currency: { CP: 0, SP: 0, EP: 0, GP: 0, PP: 0 },
+          possessions: '',
+        },
       })
     );
   }
@@ -104,6 +109,11 @@ export class ChoiceValidationService {
         ...character,
         name: character.name ?? '',
         hitDice: [],
+        inventory: {
+          items: [],
+          currency: { CP: 0, SP: 0, EP: 0, GP: 0, PP: 0 },
+          possessions: '',
+        },
       })
     );
   }

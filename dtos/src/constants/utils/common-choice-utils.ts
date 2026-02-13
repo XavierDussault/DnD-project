@@ -1,8 +1,8 @@
 import { CHOOSABLE_LANGUAGES } from "~dtos/enums/languages/languages";
 import { OptionGroup } from "../classes/character-class";
-import { ALL_TOOLS } from "~dtos/constants/equipment/tool";
+import { TOOLS_2014 } from "~dtos/constants/equipment/tool";
 import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
-import { FEATS } from "../feats";
+import { FEATS_2014 } from "../feats-2014";
 import { Choices } from "~dtos/dto/character-dto";
 
 export function getLanguagesChoices(
@@ -30,7 +30,7 @@ export function getToolsChoices(
     section,
     type: "tools",
     isInfinite: false,
-    options: ALL_TOOLS.filter(
+    options: TOOLS_2014.filter(
       (tool) => !categories || categories.includes(tool.category),
     ).map((tool) => ({
       value: tool.name,
@@ -48,12 +48,12 @@ export function getFeatOptions(
     isInfinite: false,
     section,
     type: "feats",
-    options: FEATS.map((feat) => ({
+    options: FEATS_2014.map((feat) => ({
       text: feat.name,
       value: feat.name,
       descriptionEn: feat.descriptionEn,
       descriptionFr: feat.descriptionFr,
     })),
-    upgrades: level !== undefined ? { times: 1, level } : { times: 1 },
+    upgrades: level === undefined ? { times: 1 } : { times: 1, level },
   };
 }

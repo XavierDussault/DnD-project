@@ -14,6 +14,7 @@ import Background from "@/pages/dashboard/CharacterBuilder/components/Background
 import SpeciesSelection from "@/pages/dashboard/CharacterBuilder/components/Species/SpeciesSelection";
 import Species from "@/pages/dashboard/CharacterBuilder/components/Species";
 import AbiltyScores from "@/pages/dashboard/CharacterBuilder/components/AbilityScores";
+import Equipment from "@/pages/dashboard/CharacterBuilder/components/Equipment";
 
 function Router() {
   const helpRoutes = BUILDER_ROUTES.map((route) => ({
@@ -69,6 +70,10 @@ function Router() {
                 {
                   path: "abilityScores-manage",
                   element: <AbiltyScores />,
+                },
+                {
+                  path: "equipment-manage",
+                  element: <Equipment />,
                 },
                 ...helpRoutes,
               ],

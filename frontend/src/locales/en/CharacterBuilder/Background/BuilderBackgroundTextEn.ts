@@ -6,7 +6,7 @@ import { ActionTextEn } from "../../ActionTextEn";
 import { NoteTextEn } from "./NoteTextEn";
 import { CharacteristicsTextEn } from "./CharacteristicsTextEn";
 import { BackgroundNameTextEn } from "./BackgroundNameTextEn";
-import { ToolsTextEn } from "../../Character/ToolsTextEn";
+import { ToolsTextEn } from "../Equipment/ToolsTextEn";
 import { LanguageTextEn } from "../../Character/LanguageTextEn";
 import { AlignmentTextEn } from "../../Character/AlignmentTextEn";
 import { LifestyleTextEn } from "../../Character/LifestyleTextEn";
@@ -22,7 +22,6 @@ export const BuilderBackgroundTextEn: BuilderBackgroundText = {
   language: "Language Proficiencies",
   feature: "Background Feature",
   suggestedCharacteristics: "Suggested Characteristics",
-
   details: "Character Details",
   physical: "Physical Characteristics",
   personnalCharacteristics: "Personal Characteristics",

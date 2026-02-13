@@ -1,4 +1,4 @@
-import { rechargeChargesBasedOnDiceRoll } from "~dtos/utils/equipmentUtils";
+import { rechargeChargesBasedOnDiceRoll } from "~dtos/utils/equipmentBuilderUtils";
 import Equipment from '~dtos/constants/equipment/equipment';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
 import { Character } from '~dtos/dto/character-dto';
@@ -25,6 +25,7 @@ const base = (
 ) => ({
   rarity: Rarity.VERY_RARE,
   image:"https://www.dndbeyond.com/attachments/2/665/wondrousitem.jpg",
+  canStack: false,
   weight: 0,
   equipmentType: EquipmentType.WONDROUS_ITEM,
   isContainer: false,
@@ -81,6 +82,8 @@ export const VERY_RARE_ITEMS: Equipment[] = [
       ],
     ),
     name: EquipmentName.BAG_OF_DEVOURING,
+    isContainer: true,
+    capacity: 0,
   },
   {
     ...base(
@@ -186,6 +189,8 @@ export const VERY_RARE_ITEMS: Equipment[] = [
       ],
     ),
     name: carpet.name,
+    isContainer: true,
+    capacity: carpet.capacity * 2,
   })),
   {
     ...base(

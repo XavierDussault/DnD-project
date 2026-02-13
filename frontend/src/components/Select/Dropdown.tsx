@@ -1,14 +1,16 @@
-import SectionText from "@/locales/interfaces/SourceCategoryText";
-import { useEffect } from "react";
 import { ControllerRenderProps } from "react-hook-form";
 import {
   Option,
   SectionedOptions,
 } from "~dtos/constants/classes/character-class";
+import SectionText from "@/locales/interfaces/SourceCategoryText";
 import SelectOption from "./SelectOption";
+import { CSSProperties, RefObject, useEffect, useLayoutEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 interface DropdownProps {
-  readonly dropdownRef?: React.RefObject<HTMLDivElement | null>;
+  readonly dropdownRef?: RefObject<HTMLDivElement | null>;
+    readonly anchorRef?: RefObject<HTMLElement | null>;
   readonly field: ControllerRenderProps<any, string>;
   readonly emptyOption: Option;
   readonly options: Option[] | SectionedOptions[];
@@ -23,6 +25,7 @@ interface DropdownProps {
 
 export default function Dropdown({
   dropdownRef = undefined,
+  anchorRef = undefined,
   field,
   emptyOption,
   options,
@@ -34,18 +37,50 @@ export default function Dropdown({
   setIsOpen,
   onChange = undefined,
 }: DropdownProps) {
-  useEffect(() => {
-    if (!isOpen) {
+ const [style, setStyle] = useState<CSSProperties>({});
+
+  useLayoutEffect(() => {
+    if (!isOpen || !anchorRef?.current) {
       return;
     }
-    const close = () => setIsOpen(false);
-    window.addEventListener("resize", close);
-    window.addEventListener("scroll", close, true);
-    return () => {
-      window.removeEventListener("resize", close);
-      window.removeEventListener("scroll", close, true);
+    const rect = anchorRef.current.getBoundingClientRect();
+    const next: CSSProperties = {
+      position: "fixed",
+      left: rect.left,
+      width: rect.width,
+      zIndex: 50,
     };
-  }, [isOpen, setIsOpen]);
+
+    if (openDirection === "up") {
+      next.bottom = window.innerHeight - rect.top;
+    } else {
+      next.top = rect.bottom;
+    }
+
+    setStyle(next);
+  }, [isOpen, openDirection, anchorRef]);
+
+   useEffect(() => {
+    if (!isOpen) {
+      return () => {};
+    }
+
+    const handleScroll = (event: Event) => {
+      const target = event.target as Node | null;
+
+      if (dropdownRef?.current && target && dropdownRef.current.contains(target)) {
+        return;
+      }
+
+      setIsOpen(false);
+    };
+
+    window.addEventListener("scroll", handleScroll, true);
+    return () => {
+      window.removeEventListener("scroll", handleScroll, true);
+    };
+  }, [isOpen, dropdownRef, setIsOpen]);
+
   const sortOptions = (a: Option, b: Option) =>
     !Number.isNaN(Number(a.value)) && !Number.isNaN(Number(b.value))
       ? Number(a.value) - Number(b.value)
@@ -98,11 +133,12 @@ export default function Dropdown({
     );
   };
 
-  return (
+  const dropdown = (
     <div
-      className={`absolute z-9999 w-full overflow-hidden rounded-md bg-white shadow-lg transition-all duration-200 ${
+      style={style}
+      className={`overflow-hidden rounded-md bg-white shadow-lg transition-all duration-200 ${
         isOpen ? "max-h-50 border" : "max-h-0"
-      } ${openDirection === "up" ? "bottom-full" : "top-full"}`}
+      }`}
     >
       <div ref={dropdownRef} className="overflow-hidden">
         <div
@@ -126,4 +162,6 @@ export default function Dropdown({
       </div>
     </div>
   );
+
+  return createPortal(dropdown, document.body);
 }

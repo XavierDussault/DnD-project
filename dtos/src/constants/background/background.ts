@@ -6,6 +6,7 @@ import { OptionGroup } from "../classes/character-class";
 import { PLAYER_HANDBOOK__2014_BACKGROUNDS } from "./player-handbook-2014-background";
 import { ProficienciesSelection } from "../proficienciesSelection";
 import RuleReference from "~dtos/types/rule-reference";
+import StartingEquipmentItem from "../equipment/starting-equipment";
 
 type ProficiencyAlternative = {
   tools?: ProficienciesSelection;
@@ -24,7 +25,7 @@ export interface Background extends DescriptionText, RuleReference {
   feature: BackgroundFeature;
   characteristics: BackgroundCharacteristics;
   featureVariant: BackgroundFeature[];
-  // TODO startingEquipment: [];
+  startingEquipment: {groups:StartingEquipmentItem[][]};
 }
 
 export interface BackgroundVariants {

@@ -1,5 +1,5 @@
 import { Tab as HeadlessTab, Transition } from "@headlessui/react";
-import { createContext, useContext } from "react";
+import { createContext, Fragment, useContext } from "react";
 import { twMerge } from "tailwind-merge";
 
 type Variant = "tabs" | "pills" | "boxed-tabs" | "link-tabs";
@@ -162,7 +162,7 @@ Tab.Panel = function ({
   ...props
 }: ExtractProps<typeof HeadlessTab.Panel>) {
   return (
-    <HeadlessTab.Panel as="div">
+    <HeadlessTab.Panel as={Fragment}>
   {(slot) => (
     <Transition
           appear

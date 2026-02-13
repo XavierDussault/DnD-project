@@ -1,23 +1,24 @@
-import { Language } from "~dtos/enums/languages/languages";
+import { Tool } from "~dtos/constants/equipment/tool";
 import { Skill } from "~dtos/constants/skills";
+import Spell from "~dtos/constants/spells/spell";
 import { Ability } from "~dtos/enums/ability";
+import { AbilityGenerationMethod } from "~dtos/enums/ability-generation-method";
 import { AdvancementType } from "~dtos/enums/advancement-type";
 import { ArmorType } from "~dtos/enums/armor-type";
+import { BackgroundName } from "~dtos/enums/background/background-name";
 import { ClassName } from "~dtos/enums/class-name";
+import { Condition } from "~dtos/enums/conditions";
+import { DamageType } from "~dtos/enums/damage-type";
 import { EncumbraceType } from "~dtos/enums/encumbrance-type";
-import { HitPointsManagement } from "~dtos/enums/hit-points-management";
-import { Tool } from "~dtos/constants/equipment/tool";
 import {
   WeaponCategory,
   WeaponGroupName,
 } from "~dtos/enums/equipment/weapon-classification";
-import Spell from "~dtos/constants/spells/spell";
-import { BackgroundName } from "~dtos/enums/background/background-name";
-import { SpeciesName } from "~dtos/enums/species/species-name";
+import { HitPointsManagement } from "~dtos/enums/hit-points-management";
+import { Language } from "~dtos/enums/languages/languages";
 import { Size } from "~dtos/enums/size";
-import { Condition } from "~dtos/enums/conditions";
-import { DamageType } from "~dtos/enums/damage-type";
-import { AbilityGenerationMethod } from "~dtos/enums/ability-generation-method";
+import { SpeciesName } from "~dtos/enums/species/species-name";
+import { Inventory } from "./inventory";
 
 export interface CharacterUpdatable {
   name: string;
@@ -32,6 +33,7 @@ export interface CharacterUpdatable {
   characteristics: Characteristics;
   notes: CharacterNotes;
   diceGroups: DiceGroup[];
+  inventory: Inventory;
 }
 
 export interface Character extends CharacterUpdatable {
@@ -81,6 +83,7 @@ export interface Choices {
   background: Choice[];
   species: Choice[];
   abilityScores: Choice[];
+  equipment: Choice[];
 }
 
 export interface Choice {

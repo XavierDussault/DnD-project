@@ -1,14 +1,13 @@
 import FilterButtonLine from "./FilterButtonLine";
 import {
-  filterPreciseLevelsSpells,
-  filterWithLanguageQueryText,
-} from "~dtos/utils/spellsUtils";
+  filterPreciseLevelsSpells} from "~dtos/utils/spellsUtils";
 import Spell from "~dtos/constants/spells/spell";
 import { useState, useEffect } from "react";
 import { InputField } from "@/components/Base/Form/InputField";
 import Lucide from "@/components/Base/Lucide";
 import SpellManagementText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellManagementText";
 import { SpellCastingMethod } from "~dtos/constants/classes/character-class";
+import { filterWithLanguageQueryText } from "@/pages/dashboard/CharacterBuilder/builder.utils";
 
 interface Props {
   readonly spells: Spell[];
@@ -44,7 +43,7 @@ export default function SpellFilters({
     }
 
     filteredSpells = filteredSpells.filter((spell) =>
-      filterWithLanguageQueryText(spell, text.spellNames, queryFilter),
+      filterWithLanguageQueryText(text.spellNames[spell.name], queryFilter),
     );
 
     setFilteredSpells(filteredSpells);
@@ -94,9 +93,9 @@ export default function SpellFilters({
       <div className="my-2.5 mx-0">
         <InputField
           name="spellFilter"
-          label="Filter By Name"
+          label={text.searchLabel}
           startContent={<Lucide icon="Search" />}
-          placeholder="Enter Spell Name"
+          placeholder={text.searchPlaceholder}
           onChange={(e) => setQueryFilter(e.target.value.trim())}
         />
       </div>

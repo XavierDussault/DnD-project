@@ -6,7 +6,7 @@ import { CharacteristicsTextFr } from "./CharacteristicsTextFr";
 import { ActionTextFr } from "../../ActionTextFr";
 import { BackgroundFeatureNameTextFr } from "./BackgroundFeatureNameTextFr";
 import { BackgroundNameTextFr } from "./BackgroundNameTextFr";
-import { ToolsTextFr } from "../../Character/ToolsTextFr";
+import { ToolsTextFr } from "../Equipment/ToolsTextFr";
 import { LanguageTextFr } from "../../Character/LanguageTextFr";
 import { AlignmentTextFr } from "../../Character/AlignmentTextFr";
 import { LifestyleTextFr } from "../../Character/LifestyleTextFr";
@@ -22,7 +22,6 @@ export const BuilderBackgroundTextFr: BuilderBackgroundText = {
   language: "Maîtrise de langue",
   feature: "Aptitude d'historique",
   suggestedCharacteristics: "Personnalités suggérées",
-
   details: "Détails du personnage",
   physical: "Caractéristiques physiques",
   personnalCharacteristics: "Caractéristiques personnelles",

@@ -33,7 +33,7 @@ function ClassList({ classList, title, setSelectedClass }: Props) {
           strokeWidth={2}
           size={28}
           className={`m-0 cursor-pointer text-[#374045] transition-all duration-300 ${
-            !isOpen ? "rotate-180" : ""
+            isOpen ? "" : "rotate-180"
           }`}
         />
       </div>

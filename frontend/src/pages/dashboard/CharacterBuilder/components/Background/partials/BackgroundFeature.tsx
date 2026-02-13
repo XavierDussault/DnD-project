@@ -1,9 +1,10 @@
-import { useState } from "react";
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
-import ToggableHeader from "../../ToggableHeader";
-import Paragraph from "../../Paragraph";
-import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
+import { useState } from "react";
 import { BackgroundFeature as Feature } from "~dtos/constants/background/background";
+import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
+import Paragraph from "../../Paragraph";
+import ToggableBody from "../../ToggableBody";
+import ToggableHeader from "../../ToggableHeader";
 
 interface Props {
   readonly text: BuilderBackgroundText;
@@ -31,24 +32,12 @@ function BackgroundFeature({ text, feature = undefined, lang }: Props) {
         isOpen={isOpen}
         onOpen={(value) => setIsOpen(value)}
       />
-
-      <div
-        className={`relative -top-2.5 mx-0.5 block border-x-2 border-x-[#ece9e9]
-              bg-white px-3.75 text-sm leading-[1.7]
-              after:absolute after:-inset-x-0.75 after:-bottom-2
-              after:block after:h-7 after:bg-paper-bottom after:bg-size-[100%_28px]
-              after:bg-no-repeat after:content-['']
-              transition-all duration-200 ${
-                isOpen
-                  ? "max-h-250 py-5"
-                  : "max-h-0 py-0 border-none overflow-hidden after:hidden"
-              }`}
-      >
+      <ToggableBody isOpen={isOpen}>
         {description?.paragraphs.map((paragraph, index) => {
-          const key = `spell-paragraph-${lang}${index}`;
+          const key = `backgroundFeature-paragraph-${lang}${index}`;
           return <Paragraph key={key} paragraph={paragraph} />;
         })}
-      </div>
+      </ToggableBody>
     </div>
   );
 }

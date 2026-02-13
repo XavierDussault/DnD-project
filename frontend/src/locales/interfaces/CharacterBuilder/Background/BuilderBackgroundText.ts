@@ -3,14 +3,15 @@ import AlignmentText from "../../Character/AlignmentText";
 import LanguageText from "../../Character/LanguageText";
 import LifestyleText from "../../Character/LifestyleText";
 import SkillsText from "../../Character/SkillsText";
-import ToolsText from "../../Character/ToolsText";
+import ToolsText from "../Equipment/ToolsText";
 import FormsText from "../../FormsText";
 import BackgroundFeatureNameText from "./BackgroundFeatureNameText";
 import BackgroundNameText from "./BackgroundNameText";
 import CharacteristicsText from "./CharacteristicsText";
 import NoteText from "./NoteText";
+import ModalPreviewText from "../../Modals/ModalPreviewText";
 
-export default interface BuilderBackgroundText {
+export default interface BuilderBackgroundText extends ModalPreviewText {
   title: string;
   select: FormsText;
   skillSection: { header: string; values: SkillsText };
@@ -25,8 +26,6 @@ export default interface BuilderBackgroundText {
     title: string;
   } & NoteText;
   characteristics: CharacteristicsText;
-  add: string;
-  edit: string;
   random: string;
   backgroundFeature: BackgroundFeatureNameText;
   background: BackgroundNameText;

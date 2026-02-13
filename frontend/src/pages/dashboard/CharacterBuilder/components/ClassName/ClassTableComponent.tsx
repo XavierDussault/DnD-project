@@ -102,7 +102,7 @@ export default function ClassTableComponent({ classTable, lang }: Props) {
                       key={col.key}
                       className="px-4 py-2 text-center"
                     >
-                      {value !== 0 ? value : "—"}
+                      {value === 0 ? "—" : value}
                     </Table.Td>
                   );
                 })}
@@ -116,7 +116,7 @@ export default function ClassTableComponent({ classTable, lang }: Props) {
                       key={id}
                       className="px-4 py-2 text-center"
                     >
-                      {value !== 0 ? value : "—"}
+                      {value === 0 ? "—" : value}
                     </Table.Td>
                   );
                 })}

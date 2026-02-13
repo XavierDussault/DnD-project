@@ -1,8 +1,19 @@
-import { ClassName } from "~dtos/enums/class-name";
-import { CharacterClass } from "./character-class";
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
-import { WeaponCategory } from "~dtos/enums/equipment/weapon-classification";
+import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { ClassName } from "~dtos/enums/class-name";
+import { ArmorCategoryName } from "~dtos/enums/equipment/armor-category-name";
+import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
+import {
+  WeaponCategory,
+  WeaponGroupName,
+} from "~dtos/enums/equipment/weapon-classification";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
+import { Source } from "~dtos/enums/source";
+import { Terrain } from "~dtos/enums/terrains";
+import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
+import { ENEMY_CATEGORIES } from "../../enums/enemies/enemy-category";
+import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
 import {
   ANIMAL_HANDLING,
   ATHLETICS,
@@ -13,19 +24,14 @@ import {
   STEALTH,
   SURVIVAL,
 } from "../skills";
-import { Source } from "~dtos/enums/source";
-import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { RANGER_SUBCLASSES } from "../subClasses/Ranger/ranger-subclasses";
 import {
   getAbilityScoresImprovementBaseOptions,
   getFightingStyleInformations,
 } from "../utils/classes-utils";
-import { Terrain } from "~dtos/enums/terrains";
-import { ENEMY_CATEGORIES } from "../../enums/enemies/enemy-category";
-import { HALFCASTER_SPELL_SLOTS } from "./spellSlots";
-import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
-import { RANGER_SUBCLASSES } from "../subClasses/Ranger/ranger-subclasses";
 import { getLanguagesChoices } from "../utils/common-choice-utils";
-import { SlotRecharge } from "~dtos/enums/slot-recharge";
+import { CharacterClass } from "./character-class";
+import { HALFCASTER_SPELL_SLOTS } from "./spellSlots";
 
 export const RANGER_2014: CharacterClass = {
   type: ClassName.RANGER,
@@ -62,6 +68,85 @@ export const RANGER_2014: CharacterClass = {
   edition: 2014,
   spellCastingMethod: "learned",
   subclasses: RANGER_SUBCLASSES,
+  startingEquipment: {
+    equipment: {
+      groups: [
+        [
+          {
+            name: ArmorCategoryName.SCALE_MAIL,
+            quantity: 1,
+            requireProficiency: false,
+            en: "a scale mail",
+            fr: "une armure d'écailles",
+          },
+          {
+            name: ArmorCategoryName.LEATHER,
+            quantity: 1,
+            requireProficiency: false,
+            en: "a leather armor",
+            fr: "une armure de cuir",
+          },
+        ],
+        [
+          {
+            name: WeaponGroupName.SHORTSWORD,
+            quantity: 2,
+            requireProficiency: false,
+            en: "a shortsword",
+            fr: "une épée courte",
+          },
+          {
+            quantity: 1,
+            requireProficiency: false,
+            en: "any simple weapon",
+            fr: "n'importe quelle arme courante",
+            choices: {
+              type: "weapons",
+              isInfinite: false,
+              section: "equipment",
+              options: BASE_WEAPONS_2014.filter(
+                (weapon) =>
+                  weapon.weaponGroup.category === WeaponCategory.SIMPLE,
+              ).map((weapon) => ({
+                text: weapon.name,
+                value: weapon.name,
+              })),
+              upgrades: { times: 2 },
+            },
+          },
+        ],
+        [
+          {
+            name: EquipmentName.DUNGEONEERS_PACK,
+            quantity: 1,
+            requireProficiency: false,
+            en: "a dungeoneer's pack",
+            fr: "un paquetage d'exploration souterraine",
+          },
+          {
+            name: EquipmentName.EXPLORERS_PACK,
+            quantity: 1,
+            requireProficiency: false,
+            en: "an explorer's pack",
+            fr: "un paquetage d'explorateur",
+          },
+        ],
+        [
+          {
+            quantity: 1,
+            requireProficiency: false,
+            en: "a longbow and a quiver of 20 arrows",
+            fr: "un arc long et un carquois de 20 flèches",
+            bundleItems: [
+              { name: WeaponGroupName.LONGBOW, quantity: 1 },
+              { name: EquipmentName.ARROWS, quantity: 20 },
+            ],
+          },
+        ],
+      ],
+    },
+    gold: { diceAmount: 5, multiplied: true },
+  },
   table: {
     columns: [
       {

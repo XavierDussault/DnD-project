@@ -1,19 +1,26 @@
-import { ClassName } from "~dtos/enums/class-name";
-import { CharacterClass } from "./character-class";
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
-import { WeaponCategory } from "~dtos/enums/equipment/weapon-classification";
-import { HISTORY, INSIGHT, MEDICINE, PERSUASION, RELIGION } from "../skills";
-import { Source } from "~dtos/enums/source";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { ClassName } from "~dtos/enums/class-name";
+import { ArmorCategoryName } from "~dtos/enums/equipment/armor-category-name";
+import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
+import {
+  WeaponCategory,
+  WeaponGroupName,
+} from "~dtos/enums/equipment/weapon-classification";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
+import { Source } from "~dtos/enums/source";
+import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
+import { HOLY_SYMBOLS_2014 } from "../equipment/2014_rules/holy-symbol-2014";
+import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
+import { HISTORY, INSIGHT, MEDICINE, PERSUASION, RELIGION } from "../skills";
+import { CLERIC_SUBLASSES } from "../subClasses/Cleric/cleric-subclasses";
 import {
   getAbilityScoresImprovementBaseOptions,
   getChannelDivinityCharges,
 } from "../utils/classes-utils";
+import { CharacterClass } from "./character-class";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
-import { CLERIC_SUBLASSES } from "../subClasses/Cleric/cleric-subclasses";
-import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
-import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export const CLERIC_2014: CharacterClass = {
   type: ClassName.CLERIC,
@@ -41,6 +48,122 @@ export const CLERIC_2014: CharacterClass = {
   edition: 2014,
   spellCastingMethod: "prepared",
   subclasses: CLERIC_SUBLASSES,
+  startingEquipment: {
+    equipment: {
+      groups: [
+        [
+          {
+            name: WeaponGroupName.MACE,
+            quantity: 1,
+            requireProficiency: false,
+            en: "a mace",
+            fr: "une masse d'armes",
+          },
+          {
+            name: WeaponGroupName.WARHAMMER,
+            quantity: 1,
+            requireProficiency: true,
+            en: "a warhammer",
+            fr: "un marteau de guerre",
+          },
+        ],
+        [
+          {
+            name: ArmorCategoryName.SCALE_MAIL,
+            quantity: 1,
+            requireProficiency: false,
+            en: "a scale mail",
+            fr: "une armure d'écailles",
+          },
+          {
+            name: ArmorCategoryName.LEATHER,
+            quantity: 1,
+            requireProficiency: false,
+            en: "a leather armor",
+            fr: "une armure de cuir",
+          },
+          {
+            name: ArmorCategoryName.CHAIN_MAIL,
+            quantity: 1,
+            requireProficiency: true,
+            en: "a chain mail",
+            fr: "une cotte de mailles",
+          },
+        ],
+        [
+          {
+            quantity: 1,
+            requireProficiency: false,
+            en: "a light crossbow and 20 bolts",
+            fr: "une arbalète légère et 20 carreaux",
+            bundleItems: [
+              { name: WeaponGroupName.LIGHT_CROSSBOW, quantity: 1 },
+              { name: EquipmentName.CROSSBOW_BOLTS, quantity: 20 },
+            ],
+          },
+          {
+            quantity: 1,
+            requireProficiency: false,
+            en: "any simple weapon",
+            fr: "n'importe quelle arme courante",
+            choices: {
+              type: "weapons",
+              isInfinite: false,
+              section: "equipment",
+              options: BASE_WEAPONS_2014.filter(
+                (weapon) =>
+                  weapon.weaponGroup.category === WeaponCategory.SIMPLE,
+              ).map((weapon) => ({
+                text: weapon.name,
+                value: weapon.name,
+              })),
+              upgrades: { times: 1 },
+            },
+          },
+        ],
+        [
+          {
+            name: EquipmentName.PRIESTS_PACK,
+            quantity: 1,
+            requireProficiency: false,
+            en: "a priest's pack",
+            fr: "un paquetage d'ecclésiastique",
+          },
+          {
+            name: EquipmentName.EXPLORERS_PACK,
+            quantity: 1,
+            requireProficiency: false,
+            en: "an explorer's pack",
+            fr: "un paquetage d'explorateur",
+          },
+        ],
+        [
+          {
+            quantity: 1,
+            requireProficiency: false,
+            en: "a shield and a holy symbol",
+            fr: "un bouclier et un symbole sacré",
+            bundleItems: [
+              { name: ArmorCategoryName.SHIELD, quantity: 1 },
+              {
+                choices: {
+                  type: "holySymbols",
+                  isInfinite: false,
+                  section: "equipment",
+                  options: HOLY_SYMBOLS_2014.map((symbol) => ({
+                    text: symbol.name,
+                    value: symbol.name,
+                  })),
+                  upgrades: { times: 1 },
+                },
+              },
+            ],
+          },
+        ],
+      ],
+    },
+    gold: { diceAmount: 5, multiplied: true },
+  },
   table: {
     columns: [
       {

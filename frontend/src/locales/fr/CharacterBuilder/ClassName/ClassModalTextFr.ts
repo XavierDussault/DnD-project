@@ -3,11 +3,11 @@ import { AbilityTextFr } from "../../Character/AbilityTextFr";
 import { CharacterFeatureTextFr } from "../../Character/CharacterFeatureTextFr";
 import { FormsTextFr } from "../../FormsTextFr";
 import { ActionTextFr } from "../../ActionTextFr";
-import { ArmorTextFr } from "../../Character/ArmorTextFr";
+import { ArmorTextFr } from "../Equipment/ArmorTextFr";
 import { CharacterClassTextFr } from "../../Character/CharacterClassTextFr";
 import { SkillsTextFr } from "../../Character/SkillsTextFr";
-import { ToolsTextFr } from "../../Character/ToolsTextFr";
-import { WeaponsTextFr } from "../../Character/WeaponsTextFr";
+import { ToolsTextFr } from "../Equipment/ToolsTextFr";
+import { WeaponsTextFr } from "../Equipment/WeaponsTextFr";
 
 export const ClassModalTextFr: ClassModalText = {
   title: "Confirmer la classe",

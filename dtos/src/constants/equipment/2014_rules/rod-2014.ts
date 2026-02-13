@@ -8,7 +8,7 @@ import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
-import { meetsClassAtunementCondition } from "~dtos/utils/equipmentUtils";
+import { meetsClassAtunementCondition } from "~dtos/utils/equipmentBuilderUtils";
 
 const base = (
   rarity: Rarity,
@@ -17,6 +17,7 @@ const base = (
 ) => ({
   rarity,
   image:"https://www.dndbeyond.com/attachments/2/669/rod.jpg",
+  canStack: false,
   weight: 0,
   equipmentType: EquipmentType.ROD,
   isContainer: false,

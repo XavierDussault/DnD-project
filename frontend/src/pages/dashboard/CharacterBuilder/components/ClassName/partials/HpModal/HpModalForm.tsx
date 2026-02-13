@@ -19,7 +19,7 @@ function HpModalForm({ text, character = undefined, onValueChanged }: Props) {
   const characterValues = getValues();
   return (
     <div className="mx-auto mb-5 mt-0 flex">
-      <div className="w-1/3 px-[5px] py-0 pl-0">
+      <div className="w-1/3 px-1.25 py-0 pl-0">
         {character?.preferences.hitPointType === HitPointsManagement.FIXED ? (
           <div>
             <div className=" mb-2 text-center font-bold leading-normal">
@@ -38,7 +38,7 @@ function HpModalForm({ text, character = undefined, onValueChanged }: Props) {
               onBlur={(e) => {
                 const { value } = e.currentTarget;
                 const numericValue = value.length
-                  ? parseInt(value, 10)
+                  ? Number.parseInt(value, 10)
                   : undefined;
                 const maxValue = getTotalPossibleRolledHp(
                   character?.hitDice ?? [],
@@ -58,7 +58,7 @@ function HpModalForm({ text, character = undefined, onValueChanged }: Props) {
         )}
       </div>
 
-      <div className="w-1/3 px-[5px] py-0 pl-0">
+      <div className="w-1/3 px-1.25 py-0 pl-0">
         <div className="m-0">
           <InputField
             name="healthPoints.hpModifier"
@@ -67,18 +67,18 @@ function HpModalForm({ text, character = undefined, onValueChanged }: Props) {
             onBlur={(e) => {
               const { value } = e.currentTarget;
               const numericValue = value.length
-                ? parseInt(value, 10)
+                ? Number.parseInt(value, 10)
                 : undefined;
               setValue(
                 "healthPoints.hpModifier",
-                numericValue !== 0 ? numericValue : undefined,
+                numericValue === 0 ? undefined : numericValue,
               );
               onValueChanged(characterValues);
             }}
           />
         </div>
       </div>
-      <div className="w-1/3 px-[5px] py-0 pl-0">
+      <div className="w-1/3 px-1.25 py-0 pl-0">
         <div className="m-0">
           <InputField
             name="healthPoints.overrideHp"
@@ -87,7 +87,7 @@ function HpModalForm({ text, character = undefined, onValueChanged }: Props) {
             onBlur={(e) => {
               const { value } = e.currentTarget;
               const numericValue = value.length
-                ? parseInt(value, 10)
+                ? Number.parseInt(value, 10)
                 : undefined;
               const fieldValue =
                 numericValue && numericValue > 0 ? numericValue : 1;

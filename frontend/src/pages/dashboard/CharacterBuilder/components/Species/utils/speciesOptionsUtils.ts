@@ -1,7 +1,7 @@
 import { OptionGroup } from "~dtos/constants/classes/character-class";
 import { Character, Choices } from "~dtos/dto/character-dto";
 import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
-import { FEATS } from "~dtos/constants/feats";
+import { FEATS_2014 } from "~dtos/constants/feats-2014";
 import { translateOptionText } from "../../../builder.utils";
 import { getReferenceFeat } from "~dtos/utils/speciesUtils";
 
@@ -11,7 +11,7 @@ export function recalculateFeatOptions(
   section: keyof Choices,
   level?: number,
 ): OptionGroup[] {
-  const availableFeats = FEATS.filter(
+  const availableFeats = FEATS_2014.filter(
     (feat) =>
       (feat.prerequesite && feat.prerequesite.condition(character)) ||
       !feat.prerequesite,

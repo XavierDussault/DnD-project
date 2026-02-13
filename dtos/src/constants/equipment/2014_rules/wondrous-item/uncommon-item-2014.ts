@@ -1,25 +1,25 @@
-import Equipment from '~dtos/constants/equipment/equipment';
-import { STEALTH } from '~dtos/constants/skills';
-import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
-import { Character } from '~dtos/dto/character-dto';
-import { Ability } from '~dtos/enums/ability';
-import { ClassName } from '~dtos/enums/class-name';
-import { Condition } from '~dtos/enums/conditions';
-import { DamageType } from '~dtos/enums/damage-type';
-import { EquipmentName } from '~dtos/enums/equipment/equipment-name';
-import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
-import { Rarity } from '~dtos/enums/equipment/rarity';
-import { SlotRecharge } from '~dtos/enums/slot-recharge';
-import { Source } from '~dtos/enums/source';
+import Equipment from "~dtos/constants/equipment/equipment";
+import { STEALTH } from "~dtos/constants/skills";
+import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
+import { Character } from "~dtos/dto/character-dto";
+import { Ability } from "~dtos/enums/ability";
+import { ClassName } from "~dtos/enums/class-name";
+import { Condition } from "~dtos/enums/conditions";
+import { DamageType } from "~dtos/enums/damage-type";
+import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
+import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
+import { Rarity } from "~dtos/enums/equipment/rarity";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
+import { Source } from "~dtos/enums/source";
 import {
   createDescriptionTable,
   createUnorderedListDescription,
-} from '~dtos/utils/descriptionsUtils';
+} from "~dtos/utils/descriptionsUtils";
 import {
   meetsClassAtunementCondition,
   meetsSpellCastingAtunementCondition,
   rechargeChargesBasedOnDiceRoll,
-} from "~dtos/utils/equipmentUtils";
+} from "~dtos/utils/equipmentBuilderUtils";
 
 const base = (
   descriptionEn: string[],
@@ -32,7 +32,8 @@ const base = (
   },
 ) => ({
   rarity: Rarity.UNCOMMON,
-  image:"https://www.dndbeyond.com/attachments/2/665/wondrousitem.jpg",
+  image: "https://www.dndbeyond.com/attachments/2/665/wondrousitem.jpg",
+  canStack: false,
   weight: 0,
   equipmentType: EquipmentType.WONDROUS_ITEM,
   isContainer: false,
@@ -63,17 +64,17 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'This ceramic jug appears to be able to hold a gallon of liquid and weighs 12 pounds whether full or empty. Sloshing sounds can be heard from within the jug when it is shaken, even if the jug is empty.',
-        'You can use an action and name one liquid from the table below to cause the jug to produce the chosen liquid. Afterward, you can uncork the jug as an action and pour that liquid out, up to 2 gallons per minute. The maximum amount of liquid the jug can produce depends on the liquid you named.',
+        "This ceramic jug appears to be able to hold a gallon of liquid and weighs 12 pounds whether full or empty. Sloshing sounds can be heard from within the jug when it is shaken, even if the jug is empty.",
+        "You can use an action and name one liquid from the table below to cause the jug to produce the chosen liquid. Afterward, you can uncork the jug as an action and pour that liquid out, up to 2 gallons per minute. The maximum amount of liquid the jug can produce depends on the liquid you named.",
         "Once the jug starts producing a liquid, it can't produce a different one, or more of one that has reached its maximum, until the next dawn.",
         createDescriptionTable(
-          ['Liquid', 'Max Amount', 'Liquid', 'Max Amount'],
+          ["Liquid", "Max Amount", "Liquid", "Max Amount"],
           [
-            ['Acid', '8 ounces', 'Oil', '1 quart'],
-            ['Basic Poison', '1/2 ounce', 'Vinegar', '2 gallons'],
-            ['Beer', '4 gallons', 'Water, fresh', '8 gallons'],
-            ['Honey', '1 gallon', 'Water, salt', '12 gallons'],
-            ['Mayonnaise', '2 gallons', 'Wine', '1 gallon'],
+            ["Acid", "8 ounces", "Oil", "1 quart"],
+            ["Basic Poison", "1/2 ounce", "Vinegar", "2 gallons"],
+            ["Beer", "4 gallons", "Water, fresh", "8 gallons"],
+            ["Honey", "1 gallon", "Water, salt", "12 gallons"],
+            ["Mayonnaise", "2 gallons", "Wine", "1 gallon"],
           ],
         ),
       ],
@@ -82,13 +83,13 @@ export const UNCOMMON_ITEMS: Equipment[] = [
         "Vous pouvez utiliser une action et nommer un liquide du tableau ci-dessous pour que la carafe produise le liquide choisi. Ensuite, vous pouvez déboucher la carafe d'un simple geste et verser le liquide, jusqu'à 2 gallons par minute. La quantité maximale de liquide que la carafe peut produire dépend du liquide que vous avez nommé.",
         "Une fois que la cruche commence à produire un liquide, elle ne peut pas en produire un autre, ni davantage d'un liquide ayant atteint son niveau maximal, avant l'aube suivante.",
         createDescriptionTable(
-          ['Liquide', 'Quantité max.', 'Liquide', 'Quantité max.'],
+          ["Liquide", "Quantité max.", "Liquide", "Quantité max."],
           [
-            ['Acide', '8 onces', 'Hle', '1 quart'],
-            ['Poison', '1/2 once', 'Vinaigre', '2 gallons'],
-            ['Bière', '4 gallons', 'Eau douce', '8 gallons'],
-            ['Miel', '1 gallon', 'Eau salée', '12 gallons'],
-            ['Mayonnaise', '2 gallons', 'Vin', '1 gallon'],
+            ["Acide", "8 onces", "Hle", "1 quart"],
+            ["Poison", "1/2 once", "Vinaigre", "2 gallons"],
+            ["Bière", "4 gallons", "Eau douce", "8 gallons"],
+            ["Miel", "1 gallon", "Eau salée", "12 gallons"],
+            ["Mayonnaise", "2 gallons", "Vin", "1 gallon"],
           ],
         ),
       ],
@@ -98,10 +99,10 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'While wearing this amulet, you can’t be targeted by Divination spells or perceived through magical scrying sensors unless you allow it.',
+        "While wearing this amulet, you can’t be targeted by Divination spells or perceived through magical scrying sensors unless you allow it.",
       ],
       [
-        'Lorsque vous portez cette amulette, vous ne pouvez pas être la cible de sorts de divination ni être perçu par des capteurs de divination magique, sauf si vous le permettez.',
+        "Lorsque vous portez cette amulette, vous ne pouvez pas être la cible de sorts de divination ni être perçu par des capteurs de divination magique, sauf si vous le permettez.",
       ],
       true,
     ),
@@ -110,9 +111,9 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'This bag has an interior space considerably larger than its outside dimensions, roughly 2 feet in diameter at the mouth and 4 feet deep. The bag can hold up to 500 pounds, not exceeding a volume of 64 cubic feet. The bag weighs 15 pounds, regardless of its contents. Retrieving an item from the bag requires an action.',
-        'If the bag is overloaded, pierced, or torn, it ruptures and is destroyed, and its contents are scattered in the Astral Plane. If the bag is turned inside out, its contents spill forth, unharmed, but the bag must be put right before it can be used again. Breathing creatures inside the bag can survive up to a number of minutes equal to 10 divided by the number of creatures (minimum 1 minute), after which time they begin to suffocate.',
-        'Placing a bag of holding inside an extradimensional space created by a handy haversack, portable hole, or similar item instantly destroys both items and opens a gate to the Astral Plane. The gate originates where the one item was placed inside the other. Any creature within 10 feet of the gate is sucked through it to a random location on the Astral Plane. The gate then closes. The gate is one-way only and can’t be reopened.',
+        "This bag has an interior space considerably larger than its outside dimensions, roughly 2 feet in diameter at the mouth and 4 feet deep. The bag can hold up to 500 pounds, not exceeding a volume of 64 cubic feet. The bag weighs 15 pounds, regardless of its contents. Retrieving an item from the bag requires an action.",
+        "If the bag is overloaded, pierced, or torn, it ruptures and is destroyed, and its contents are scattered in the Astral Plane. If the bag is turned inside out, its contents spill forth, unharmed, but the bag must be put right before it can be used again. Breathing creatures inside the bag can survive up to a number of minutes equal to 10 divided by the number of creatures (minimum 1 minute), after which time they begin to suffocate.",
+        "Placing a bag of holding inside an extradimensional space created by a handy haversack, portable hole, or similar item instantly destroys both items and opens a gate to the Astral Plane. The gate originates where the one item was placed inside the other. Any creature within 10 feet of the gate is sucked through it to a random location on the Astral Plane. The gate then closes. The gate is one-way only and can’t be reopened.",
       ],
       [
         "Ce sac possède un volume intérieur nettement supérieur à ses dimensions extérieures: environ 2 pieds de diamètre à l'ouverture et 4 pieds de profondeur. Le sac peut contenir jusqu'à 500 livres, sans dépasser un volume de 64 pieds cubes. Le sac pèse 15 livres, quel que soit son contenu. Récupérer un objet à l’intérieur du sac nécessite une action.",
@@ -122,107 +123,109 @@ export const UNCOMMON_ITEMS: Equipment[] = [
     ),
     name: EquipmentName.BAG_OF_HOLDING,
     spells: [{ name: SpellName.PLANE_SHIFT, cost: 0 }],
-    uses: { amount: 3, recharge: SlotRecharge.DAY, rechargeAmount: 'all' },
+    uses: { amount: 3, recharge: SlotRecharge.DAY, rechargeAmount: "all" },
+    isContainer: true,
+    capacity: 500,
   },
   ...[
     {
       name: EquipmentName.GRAY_BAG_OF_TRICKS,
       tableEn: createDescriptionTable(
-        ['d8', 'Creature'],
+        ["d8", "Creature"],
         [
-          [1, 'Weasel'],
-          [2, 'Giant rat'],
-          [3, 'Badger'],
-          [4, 'Boar'],
-          [5, 'Panther'],
-          [6, 'Giant badger'],
-          [7, 'Dire wolf'],
-          [8, 'Giant elk'],
+          [1, "Weasel"],
+          [2, "Giant rat"],
+          [3, "Badger"],
+          [4, "Boar"],
+          [5, "Panther"],
+          [6, "Giant badger"],
+          [7, "Dire wolf"],
+          [8, "Giant elk"],
         ],
       ),
       tableFr: createDescriptionTable(
-        ['d8', 'Créature'],
+        ["d8", "Créature"],
         [
-          [1, 'Belette'],
-          [2, 'Rat géant'],
-          [3, 'Blaireau'],
-          [4, 'Sanglier'],
-          [5, 'Panthère'],
-          [6, 'Blaireau géant'],
-          [7, 'Loup sanguinaire'],
-          [8, 'Élan géant'],
+          [1, "Belette"],
+          [2, "Rat géant"],
+          [3, "Blaireau"],
+          [4, "Sanglier"],
+          [5, "Panthère"],
+          [6, "Blaireau géant"],
+          [7, "Loup sanguinaire"],
+          [8, "Élan géant"],
         ],
       ),
     },
     {
       name: EquipmentName.RUST_BAG_OF_TRICKS,
       tableEn: createDescriptionTable(
-        ['d8', 'Creature'],
+        ["d8", "Creature"],
         [
-          [1, 'Rat'],
-          [2, 'Owl'],
-          [3, 'Mastiff'],
-          [4, 'Goat'],
-          [5, 'Giant goat'],
-          [6, 'Giant boar'],
-          [7, 'Lion'],
-          [8, 'Brown bear'],
+          [1, "Rat"],
+          [2, "Owl"],
+          [3, "Mastiff"],
+          [4, "Goat"],
+          [5, "Giant goat"],
+          [6, "Giant boar"],
+          [7, "Lion"],
+          [8, "Brown bear"],
         ],
       ),
       tableFr: createDescriptionTable(
-        ['d8', 'Créature'],
+        ["d8", "Créature"],
         [
-          [1, 'Rat'],
-          [2, 'Chouette'],
-          [3, 'Mastiff'],
-          [4, 'Chèvre'],
-          [5, 'Chèvre géante'],
-          [6, 'Sanglier géant'],
-          [7, 'Lion'],
-          [8, 'Ours brun'],
+          [1, "Rat"],
+          [2, "Chouette"],
+          [3, "Mastiff"],
+          [4, "Chèvre"],
+          [5, "Chèvre géante"],
+          [6, "Sanglier géant"],
+          [7, "Lion"],
+          [8, "Ours brun"],
         ],
       ),
     },
     {
       name: EquipmentName.TAN_BAG_OF_TRICKS,
       tableEn: createDescriptionTable(
-        ['d8', 'Creature'],
+        ["d8", "Creature"],
         [
-          [1, 'Jackal'],
-          [2, 'Ape'],
-          [3, 'Baboon'],
-          [4, 'Axe beak'],
-          [5, 'Black bear'],
-          [6, 'Giant weasel'],
-          [7, 'Giant hyena'],
-          [8, 'Tiger'],
+          [1, "Jackal"],
+          [2, "Ape"],
+          [3, "Baboon"],
+          [4, "Axe beak"],
+          [5, "Black bear"],
+          [6, "Giant weasel"],
+          [7, "Giant hyena"],
+          [8, "Tiger"],
         ],
       ),
       tableFr: createDescriptionTable(
-        ['d8', 'Créature'],
+        ["d8", "Créature"],
         [
-          [1, 'Chacal'],
-          [2, 'Gand singe'],
-          [3, 'Babouin'],
-          [4, 'Bec de hache'],
-          [5, 'Ours noir'],
-          [6, 'Belette géante'],
-          [7, 'Hyène géante'],
-          [8, 'Tigre'],
+          [1, "Chacal"],
+          [2, "Gand singe"],
+          [3, "Babouin"],
+          [4, "Bec de hache"],
+          [5, "Ours noir"],
+          [6, "Belette géante"],
+          [7, "Hyène géante"],
+          [8, "Tigre"],
         ],
       ),
     },
   ].map((bag) => ({
     ...base(
       [
-        'This ordinary bag, made from gray, rust, or tan cloth, appears empty. Reaching inside the bag, however, reveals the presence of a small, fuzzy object. The bag weighs 1/2 pound.',
+        "This ordinary bag, made from gray, rust, or tan cloth, appears empty. Reaching inside the bag, however, reveals the presence of a small, fuzzy object. The bag weighs 1/2 pound.",
         "You can use an action to pull the fuzzy object from the bag and throw it up to 20 feet. When the object lands, it transforms into a creature you determine by rolling a d8 and consulting the table that corresponds to the bag's color. See the Monsters Listing for the creature's statistics. The creature vanishes at the next dawn or when it is reduced to 0 hit points.",
-        'The creature is friendly to you and your companions, and it acts on your turn. You can use a bonus action to command how the creature moves and what action it takes on its next turn, or to give it general orders, such as to attack your enemies. In the absence of such orders, the creature acts in a fashion appropriate to its nature.',
+        "The creature is friendly to you and your companions, and it acts on your turn. You can use a bonus action to command how the creature moves and what action it takes on its next turn, or to give it general orders, such as to attack your enemies. In the absence of such orders, the creature acts in a fashion appropriate to its nature.",
         "Once three fuzzy objects have been pulled from the bag, the bag can't be used again until the next dawn.",
         bag.tableEn,
       ],
       [
-        'Ce sac ordinaire, en tissu gris, rouille ou beige, paraît vide. Pourtant, en y plongeant la main, on découvre un petit objet duveteux. Le sac pèse 1/2 livre.',
+        "Ce sac ordinaire, en tissu gris, rouille ou beige, paraît vide. Pourtant, en y plongeant la main, on découvre un petit objet duveteux. Le sac pèse 1/2 livre.",
         "Vous pouvez utiliser une action pour sortir l'objet duveteux du sac et le lancer jusqu'à 20 pieds. À l'atterrissage, l'objet se transforme en une créature que vous déterminez en lançant un d8 et en consultant la table correspondant à la couleur du sac. Consultez la liste des monstres pour connaître les caractéristiques de la créature. La créature disparaît à l'aube suivante ou lorsqu'il ne lui reste plus aucun point de vie.",
         "La créature est amicale envers vous et vos compagnons, et elle agit pendant votre tour. Vous pouvez utiliser une action bonus pour lui commander ses déplacements et l'action qu'elle effectuera à son prochain tour, ou pour lui donner des ordres généraux, comme attaquer vos ennemis. En l'absence de tels ordres, la créature agit conformément à sa nature.",
         "Une fois que trois objets duveteux ont été retirés du sac, celui-ci ne peut plus être utilisé avant l'aube suivante.",
@@ -233,13 +236,13 @@ export const UNCOMMON_ITEMS: Equipment[] = [
     uses: {
       amount: 3,
       recharge: SlotRecharge.DAY,
-      rechargeAmount: 'all' as const,
+      rechargeAmount: "all" as const,
     },
   })),
   {
     ...base(
       [
-        'While you wear these boots, your steps make no sound, regardless of the surface you are moving across. You also have Advantage on Dexterity (Stealth) checks.',
+        "While you wear these boots, your steps make no sound, regardless of the surface you are moving across. You also have Advantage on Dexterity (Stealth) checks.",
       ],
       [
         "Lorsque vous portez ces bottes, vos pas sont silencieux, quelle que soit la surface sur laquelle vous vous déplacez. Vous bénéficiez également d'un avantage aux jets de Dextérité (Discrétion).",
@@ -262,14 +265,14 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'These furred boots are snug and feel warm. While wearing them, you gain the following benefits.',
-        '<strong>Cold Resistance.</strong> You have Resistance to Cold damage and can tolerate temperatures of 0 degrees Fahrenheit or lower without any additional protection.',
-        '<strong>Winter Strider.</strong> You ignore Difficult Terrain created by ice or snow.',
+        "These furred boots are snug and feel warm. While wearing them, you gain the following benefits.",
+        "<strong>Cold Resistance.</strong> You have Resistance to Cold damage and can tolerate temperatures of 0 degrees Fahrenheit or lower without any additional protection.",
+        "<strong>Winter Strider.</strong> You ignore Difficult Terrain created by ice or snow.",
       ],
       [
-        'Ces bottes fourrées sont confortables et chaudes. En les portant, vous bénéficiez des avantages suivants.',
+        "Ces bottes fourrées sont confortables et chaudes. En les portant, vous bénéficiez des avantages suivants.",
         "<strong>Résistance au froid.</strong> Vous bénéficiez d'une résistance aux dommages causés par le froid et pouvez supporter des températures de 0 degré Fahrenheit ou moins sans protection supplémentaire.",
-        '<strong>Marche hivernale.</strong> Vous ignorez les terrains difficiles créés par la glace ou la neige.',
+        "<strong>Marche hivernale.</strong> Vous ignorez les terrains difficiles créés par la glace ou la neige.",
       ],
       true,
     ),
@@ -279,7 +282,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'While wearing these bracers, you have proficiency with the Longbow and Shortbow, and you gain a +2 bonus to damage rolls made with such weapons.',
+        "While wearing these bracers, you have proficiency with the Longbow and Shortbow, and you gain a +2 bonus to damage rolls made with such weapons.",
       ],
       [
         "Lorsque vous portez ces brassards, vous maîtrisez l'arc long et l'arc court, et vous obtenez un bonus de +2 aux jets de dégâts effectués avec ces armes.",
@@ -291,7 +294,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'While wearing this brooch, you have Resistance to Force damage, and you have Immunity to damage from the Magic Missile spell.',
+        "While wearing this brooch, you have Resistance to Force damage, and you have Immunity to damage from the Magic Missile spell.",
       ],
       [
         "Lorsque vous portez cette broche, vous bénéficiez d'une résistance aux dégâts de force et d'une immunité aux dégâts du sort Projectile magique.",
@@ -304,8 +307,8 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'This wooden broom, which weighs 3 pounds, functions like a mundane broom until you stand astride it and speak its command word. It then hovers beneath you and can be ridden in the air. It has a flying speed of 50 feet. It can carry up to 400 pounds, but its flying speed becomes 30 feet while carrying over 200 pounds. The broom stops hovering when you land.',
-        'You can send the broom to travel alone to a destination within 1 mile of you if you speak the command word, name the location, and are familiar with that place. The broom comes back to you when you speak another command word, provided that the broom is still within 1 mile of you.',
+        "This wooden broom, which weighs 3 pounds, functions like a mundane broom until you stand astride it and speak its command word. It then hovers beneath you and can be ridden in the air. It has a flying speed of 50 feet. It can carry up to 400 pounds, but its flying speed becomes 30 feet while carrying over 200 pounds. The broom stops hovering when you land.",
+        "You can send the broom to travel alone to a destination within 1 mile of you if you speak the command word, name the location, and are familiar with that place. The broom comes back to you when you speak another command word, provided that the broom is still within 1 mile of you.",
       ],
       [
         "Ce balai en bois, qui pèse 3 livres, fonctionne comme un balai ordinaire jusqu'à ce que vous vous teniez à califourchon dessus et prononciez son mot de commande. Il se met alors à léviter sous vous et vous pouvez vous en servir pour voler. Sa vitesse de vol est de 50 pieds. Il peut transporter jusqu'à 400 livres, mais sa vitesse de vol est réduite à 30 pieds lorsqu'il transporte plus de 90 kg. Le balai cesse de léviter lorsque vous atterrissez.",
@@ -319,7 +322,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'While wearing this cap underwater, you can speak its command word as an action to create a bubble of air around your head. It allows you to breathe normally underwater. This bubble stays with you until you speak the command word again, the cap is removed, or you are no longer underwater. ',
+        "While wearing this cap underwater, you can speak its command word as an action to create a bubble of air around your head. It allows you to breathe normally underwater. This bubble stays with you until you speak the command word again, the cap is removed, or you are no longer underwater. ",
       ],
       [
         "Sous l'eau, en portant ce bonnet, vous pouvez prononcer son mot de commande pour créer une bulle d'air autour de votre tête. Cela vous permet de respirer normalement sous l'eau. Cette bulle reste en place jusqu'à ce que vous prononciez à nouveau le mot de commande, que vous retiriez le bonnet ou que vous sortiez de l'eau.",
@@ -330,7 +333,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'While wearing this circlet, you can cast Scorching Ray with it (+5 to hit). The circlet can’t cast this spell again until the next dawn.',
+        "While wearing this circlet, you can cast Scorching Ray with it (+5 to hit). The circlet can’t cast this spell again until the next dawn.",
       ],
       [
         "En portant ce diadème, vous pouvez lancer Rayon ardent (+5 au jet d'attaque). Le diadème ne peut pas relancer ce sort avant l'aube suivante.",
@@ -338,7 +341,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
     ),
     name: EquipmentName.CIRCLET_OF_BLASTING,
     spells: [{ name: SpellName.SCORCHING_RAY, cost: 1 }],
-    uses: { amount: 1, recharge: SlotRecharge.DAY, rechargeAmount: 'all' },
+    uses: { amount: 1, recharge: SlotRecharge.DAY, rechargeAmount: "all" },
   },
   {
     ...base(
@@ -356,10 +359,10 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'You gain a +1 bonus to Armor Class and saving throws while you wear this cloak.',
+        "You gain a +1 bonus to Armor Class and saving throws while you wear this cloak.",
       ],
       [
-        'You gain a +1 bonus to Armor Class and saving throws while you wear this cloak.',
+        "You gain a +1 bonus to Armor Class and saving throws while you wear this cloak.",
       ],
       true,
     ),
@@ -370,7 +373,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'While wearing this cloak with its hood up, you can breathe underwater, and you have a swimming speed of 60 feet. Pulling the hood up or down requires an action.',
+        "While wearing this cloak with its hood up, you can breathe underwater, and you have a swimming speed of 60 feet. Pulling the hood up or down requires an action.",
       ],
       [
         "Lorsque vous portez cette cape avec sa capuche relevée, vous pouvez respirer sous l'eau et vous avez une vitesse de nage de 60 pieds. Relever ou abaisser la capuche nécessite une action.",
@@ -382,10 +385,10 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'The typical crystal ball, a very rare item, is about 6 inches in diameter. While touching it, you can cast the Scrying spell (save DC 17) with it.',
+        "The typical crystal ball, a very rare item, is about 6 inches in diameter. While touching it, you can cast the Scrying spell (save DC 17) with it.",
       ],
       [
-        'La boule de cristal classique, objet très rare, mesure environ 6 pouces de diamètre. En la touchant, vous pouvez lancer le sort Scrutation (jet de sauvegarde DC 17).',
+        "La boule de cristal classique, objet très rare, mesure environ 6 pouces de diamètre. En la touchant, vous pouvez lancer le sort Scrutation (jet de sauvegarde DC 17).",
       ],
     ),
     name: EquipmentName.CRYSTAL_BALL,
@@ -394,8 +397,8 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'This stoppered flask sloshes when shaken, as if it contains water. The decanter weighs 2 pounds.',
-        'You can use an action to remove the stopper and speak one of three command words, whereupon an amount of fresh water or salt water (your choice) pours out of the flask. The water stops pouring out at the start of your next turn. Choose from the following options:',
+        "This stoppered flask sloshes when shaken, as if it contains water. The decanter weighs 2 pounds.",
+        "You can use an action to remove the stopper and speak one of three command words, whereupon an amount of fresh water or salt water (your choice) pours out of the flask. The water stops pouring out at the start of your next turn. Choose from the following options:",
         createUnorderedListDescription([
           `"Stream" produces 1 gallon of water.`,
           `"Fountain" produces 5 gallons of water.`,
@@ -418,90 +421,90 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'This box contains a set of parchment cards. A full deck has 34 cards. A deck found as treasure is usually missing 1d20 - 1 cards.',
-        'The magic of the deck functions only if cards are drawn at random (you can use an altered deck of playing cards to simulate the deck). You can use an action to draw a card at random from the deck and throw it to the ground at a point within 30 feet of you.',
-        'An illusion of one or more creatures forms over the thrown card and remains until dispelled. An illusory creature appears real, of the appropriate size, and behaves as if it were a real creature except that it can do no harm. While you are within 120 feet of the illusory creature and can see it, you can use an action to move it magically anywhere within 30 feet of its card. Any physical interaction with the illusory creature reveals it to be an illusion, because objects pass through it. Someone who uses an action to visually inspect the creature identifies it as illusory with a successful DC 15 Intelligence (Investigation) check. The creature then appears translucent.',
+        "This box contains a set of parchment cards. A full deck has 34 cards. A deck found as treasure is usually missing 1d20 - 1 cards.",
+        "The magic of the deck functions only if cards are drawn at random (you can use an altered deck of playing cards to simulate the deck). You can use an action to draw a card at random from the deck and throw it to the ground at a point within 30 feet of you.",
+        "An illusion of one or more creatures forms over the thrown card and remains until dispelled. An illusory creature appears real, of the appropriate size, and behaves as if it were a real creature except that it can do no harm. While you are within 120 feet of the illusory creature and can see it, you can use an action to move it magically anywhere within 30 feet of its card. Any physical interaction with the illusory creature reveals it to be an illusion, because objects pass through it. Someone who uses an action to visually inspect the creature identifies it as illusory with a successful DC 15 Intelligence (Investigation) check. The creature then appears translucent.",
         "The illusion lasts until its card is moved or the illusion is dispelled. When the illusion ends, the image on its card disappears, and that card can't be used again.",
         createDescriptionTable(
-          ['Playing Card', 'Illusion'],
+          ["Playing Card", "Illusion"],
           [
-            ['Ace of hearts', 'Red dragon'],
-            ['King of hearts', 'Knight and four guards'],
-            ['Queen of hearts', 'Succubus or incubus'],
-            ['Jack of hearts', 'Druid'],
-            ['Ten of hearts', 'Cloud giant'],
-            ['Nine of hearts', 'Ettin'],
-            ['Eight of hearts', 'Bugbear'],
-            ['Two of hearts', 'Goblin'],
-            ['Ace of diamonds', 'Beholder'],
-            ['King of diamonds', 'Archmage and mage apprentice'],
-            ['Queen of diamonds', 'Night hag'],
-            ['Jack of diamonds', 'Assassin'],
-            ['Ten of diamonds', 'Fire giant'],
-            ['Nine of diamonds', 'Ogre mage'],
-            ['Eight of diamonds', 'Gnoll'],
-            ['Two of diamonds', 'Kobold'],
-            ['Ace of spades', 'Lich'],
-            ['King of spades', 'Priest and two acolytes'],
-            ['Queen of spades', 'Medusa'],
-            ['Jack of spades', 'Veteran'],
-            ['Ten of spades', 'Frost giant'],
-            ['Nine of spades', 'Troll'],
-            ['Eight of spades', 'Hobgoblin'],
-            ['Two of spades', 'Goblin'],
-            ['Ace of clubs', 'Iron golem'],
-            ['King of clubs', 'Bandit captain and three bandits'],
-            ['Queen of clubs', 'Erinyes'],
-            ['Jack of clubs', 'Berserker'],
-            ['Ten of clubs', 'Hill giant'],
-            ['Nine of clubs', 'Ogre'],
-            ['Eight of clubs', 'Orc'],
-            ['Two of clubs', 'Kobold'],
-            ['Jokers (2)', "You (the deck's owner)"],
+            ["Ace of hearts", "Red dragon"],
+            ["King of hearts", "Knight and four guards"],
+            ["Queen of hearts", "Succubus or incubus"],
+            ["Jack of hearts", "Druid"],
+            ["Ten of hearts", "Cloud giant"],
+            ["Nine of hearts", "Ettin"],
+            ["Eight of hearts", "Bugbear"],
+            ["Two of hearts", "Goblin"],
+            ["Ace of diamonds", "Beholder"],
+            ["King of diamonds", "Archmage and mage apprentice"],
+            ["Queen of diamonds", "Night hag"],
+            ["Jack of diamonds", "Assassin"],
+            ["Ten of diamonds", "Fire giant"],
+            ["Nine of diamonds", "Ogre mage"],
+            ["Eight of diamonds", "Gnoll"],
+            ["Two of diamonds", "Kobold"],
+            ["Ace of spades", "Lich"],
+            ["King of spades", "Priest and two acolytes"],
+            ["Queen of spades", "Medusa"],
+            ["Jack of spades", "Veteran"],
+            ["Ten of spades", "Frost giant"],
+            ["Nine of spades", "Troll"],
+            ["Eight of spades", "Hobgoblin"],
+            ["Two of spades", "Goblin"],
+            ["Ace of clubs", "Iron golem"],
+            ["King of clubs", "Bandit captain and three bandits"],
+            ["Queen of clubs", "Erinyes"],
+            ["Jack of clubs", "Berserker"],
+            ["Ten of clubs", "Hill giant"],
+            ["Nine of clubs", "Ogre"],
+            ["Eight of clubs", "Orc"],
+            ["Two of clubs", "Kobold"],
+            ["Jokers (2)", "You (the deck's owner)"],
           ],
         ),
       ],
       [
-        'Cette boîte contient un jeu de cartes en parchemin. Un jeu complet compte 34 cartes. Un jeu trouvé en guise de trésor est généralement incomplet (il manque généralement 1d20 - 1 cartes).',
+        "Cette boîte contient un jeu de cartes en parchemin. Un jeu complet compte 34 cartes. Un jeu trouvé en guise de trésor est généralement incomplet (il manque généralement 1d20 - 1 cartes).",
         "La magie du jeu n'opère que si les cartes sont tirées au hasard (vous pouvez utiliser un jeu de cartes modifié pour simuler le tirage). Vous pouvez utiliser une action pour tirer une carte au hasard et la jeter au sol à un point situé à moins de 30 pieds de vous.",
         "Une illusion d'une ou plusieurs créatures se forme au-dessus de la carte lancée et persiste jusqu'à sa dissipation. La créature illusoire paraît réelle, de la taille appropriée, et se comporte comme telle, à l'exception de son incapacité à nuire. Tant que vous vous trouvez à moins de 120 pieds de la créature illusoire et que vous pouvez la voir, vous pouvez utiliser une action pour la déplacer magiquement n'importe où à moins de 30 pieds de sa carte. Toute interaction physique avec la créature illusoire révèle qu'il s'agit d'une illusion, car les objets la traversent. Une personne qui utilise une action pour examiner visuellement la créature l'identifie comme illusoire en réussissant un jet d'Intelligence (Investigation) DC 15. La créature apparaît alors translucide.",
         "L'illusion persiste jusqu'à ce que la carte soit déplacée ou qu'elle soit dissipée. Une fois l'illusion terminée, l'image sur la carte disparaît et cette dernière ne peut plus être utilisée.",
         createDescriptionTable(
-          ['Carte `jouer', 'Illusion'],
+          ["Carte `jouer", "Illusion"],
           [
-            ['As de coeur', 'Dragon rouge'],
-            ['Roi de coeur', 'Chevalier et quatre gardes'],
-            ['Dame de coeur', 'Succube ou incube'],
-            ['Valet de coeur', 'Druide'],
-            ['Dix de coeur', 'Géant des nuages'],
-            ['Neuf de coeur', 'Ettin'],
-            ['Huit de coeur', 'Gobelours'],
-            ['Deux de coeur', 'Gobelin'],
-            ['As de carreau', 'Tyrannœil'],
-            ['Roi de carreau', 'Archimage et apprenti-magicien'],
-            ['Dame de carreau', 'Guenaude noire'],
-            ['Valet de carreau', 'Assassin'],
-            ['Dix de carreau', 'Géant du feu'],
-            ['Neuf de carreau', 'Ogre mage'],
-            ['Huit de carreau', 'Gnoll'],
-            ['Deux de carreau', 'Kobold'],
-            ['As de pique', 'Liche'],
-            ['Roi de pique', 'Prêtre et deux acolytes'],
-            ['Dame de pique', 'Méduse'],
-            ['Valet de pique', 'Vétéran'],
-            ['Dix de pique', 'Géant du givre'],
-            ['Neuf de pique', 'Troll'],
-            ['Huit de pique', 'Hobgobelin'],
-            ['Deux de pique', 'Gobelin'],
-            ['As de trèfle', 'Golem de fer'],
-            ['Roi de trèfle', 'Capitaine-bandit et trois bandits'],
-            ['Dame de trèfle', 'Érinye'],
-            ['Valet de trèfle', 'Berserker'],
-            ['Dix de trèfle', 'Géant des collines'],
-            ['Neuf de trèfle', 'Ogre'],
-            ['Huit de trèfle', 'Orc'],
-            ['Deux de trèfle', 'Kobold'],
-            ['Jokers (2)', 'Vous (le propriétaire du jeu)'],
+            ["As de coeur", "Dragon rouge"],
+            ["Roi de coeur", "Chevalier et quatre gardes"],
+            ["Dame de coeur", "Succube ou incube"],
+            ["Valet de coeur", "Druide"],
+            ["Dix de coeur", "Géant des nuages"],
+            ["Neuf de coeur", "Ettin"],
+            ["Huit de coeur", "Gobelours"],
+            ["Deux de coeur", "Gobelin"],
+            ["As de carreau", "Tyrannœil"],
+            ["Roi de carreau", "Archimage et apprenti-magicien"],
+            ["Dame de carreau", "Guenaude noire"],
+            ["Valet de carreau", "Assassin"],
+            ["Dix de carreau", "Géant du feu"],
+            ["Neuf de carreau", "Ogre mage"],
+            ["Huit de carreau", "Gnoll"],
+            ["Deux de carreau", "Kobold"],
+            ["As de pique", "Liche"],
+            ["Roi de pique", "Prêtre et deux acolytes"],
+            ["Dame de pique", "Méduse"],
+            ["Valet de pique", "Vétéran"],
+            ["Dix de pique", "Géant du givre"],
+            ["Neuf de pique", "Troll"],
+            ["Huit de pique", "Hobgobelin"],
+            ["Deux de pique", "Gobelin"],
+            ["As de trèfle", "Golem de fer"],
+            ["Roi de trèfle", "Capitaine-bandit et trois bandits"],
+            ["Dame de trèfle", "Érinye"],
+            ["Valet de trèfle", "Berserker"],
+            ["Dix de trèfle", "Géant des collines"],
+            ["Neuf de trèfle", "Ogre"],
+            ["Huit de trèfle", "Orc"],
+            ["Deux de trèfle", "Kobold"],
+            ["Jokers (2)", "Vous (le propriétaire du jeu)"],
           ],
         ),
       ],
@@ -512,10 +515,10 @@ export const UNCOMMON_ITEMS: Equipment[] = [
     ...base(
       [
         "This small sphere of thick glass weighs 1 pound. If you are within 60 feet of it, you can speak its command word and cause it to emanate the Light or Daylight spell. Once used, the Daylight effect can't be used again until the next dawn.",
-        'You can speak another command word as an action to make the illuminated globe rise into the air and float no more than 5 feet off the ground. The globe hovers in this way until you or another creature grasps it. If you move more than 60 feet from the hovering globe, it follows you until it is within 60 feet of you. It takes the shortest route to do so. If prevented from moving, the globe sinks gently to the ground and becomes inactive, and its light winks out.',
+        "You can speak another command word as an action to make the illuminated globe rise into the air and float no more than 5 feet off the ground. The globe hovers in this way until you or another creature grasps it. If you move more than 60 feet from the hovering globe, it follows you until it is within 60 feet of you. It takes the shortest route to do so. If prevented from moving, the globe sinks gently to the ground and becomes inactive, and its light winks out.",
       ],
       [
-        'Cette petite sphère en verre épais pèse 1 livre. Si vous vous trouvez à 60 pieds ou moins d’elle, vous pouvez prononcer son mot de commande pour qu’elle produise l’effet d’un sort de Lumière ou de Lumière du jour. Une fois l’effet de lumière du jour utilisé, vous devez attendre l’aube prochaine avant de pouvoir le réutiliser.',
+        "Cette petite sphère en verre épais pèse 1 livre. Si vous vous trouvez à 60 pieds ou moins d’elle, vous pouvez prononcer son mot de commande pour qu’elle produise l’effet d’un sort de Lumière ou de Lumière du jour. Une fois l’effet de lumière du jour utilisé, vous devez attendre l’aube prochaine avant de pouvoir le réutiliser.",
         "Vous pouvez prononcer un autre mot de commande pour faire s'élever le globe lumineux dans les airs et le maintenir à une hauteur maximale de 5 pieds. Le globe reste ainsi en suspension jusqu'à ce que vous ou une autre créature le saisissiez. Si vous vous éloignez de plus de 60 pieds du globe, il vous suit jusqu'à ce qu'il se trouve à moins de 60 pieds de vous, en empruntant le chemin le plus court. Si vous l'empêchez de bouger, le globe retombe doucement au sol, s'éteint et sa lumière s'éteint également.",
       ],
     ),
@@ -525,12 +528,12 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       { name: SpellName.LIGHT, cost: 0 },
       { name: SpellName.DAYLIGHT, cost: 1 },
     ],
-    uses: { amount: 1, recharge: SlotRecharge.DAY, rechargeAmount: 'all' },
+    uses: { amount: 1, recharge: SlotRecharge.DAY, rechargeAmount: "all" },
   },
   {
     ...base(
       [
-        'Found in a small packet, this powder resembles very fine sand. There is enough of it for one use. When you use an action to throw the dust into the air, you and each creature and object within 10 feet of you become invisible for 2d4 minutes. The duration is the same for all subjects, and the dust is consumed when its magic takes effect. If a creature affected by the dust attacks or casts a spell, the invisibility ends for that creature.',
+        "Found in a small packet, this powder resembles very fine sand. There is enough of it for one use. When you use an action to throw the dust into the air, you and each creature and object within 10 feet of you become invisible for 2d4 minutes. The duration is the same for all subjects, and the dust is consumed when its magic takes effect. If a creature affected by the dust attacks or casts a spell, the invisibility ends for that creature.",
       ],
       [
         "Cette poudre, contenue dans un petit sachet, ressemble à du sable très fin. La quantité est suffisante pour une utilisation. Lorsque vous utilisez une action pour jeter la poussière en l'air, vous et chaque créature et objet à moins de 10 pieds de vous devenez invisibles pendant 2d4 minutes. La durée est identique pour tous, et la poudre est consommée dès que son effet magique se produit. Si une créature affectée par la poudre attaque ou lance un sort, son invisibilité prend fin.",
@@ -543,7 +546,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       [
         "This small packet contains 1d6 + 4 pinches of dust. You can use an action to sprinkle a pinch of it over water. The dust turns a cube of water 15 feet on a side into one marble-sized pellet, which floats or rests near where the dust was sprinkled. The pellet's weight is negligible.",
         "Someone can use an action to smash the pellet against a hard surface, causing the pellet to shatter and release the water the dust absorbed. Doing so ends that pellet's magic.",
-        'An elemental composed mostly of water that is exposed to a pinch of the dust must make a DC 13 Constitution saving throw, taking 10d6 necrotic damage on a failed save, or half as much damage on a successful one.',
+        "An elemental composed mostly of water that is exposed to a pinch of the dust must make a DC 13 Constitution saving throw, taking 10d6 necrotic damage on a failed save, or half as much damage on a successful one.",
       ],
       [
         "Ce petit sachet contient 1d6 + 4 pincées de poussière. Vous pouvez utiliser une action pour en saupoudrer une pincée sur de l'eau. La poussière transforme un cube d'eau de 15 pieds de côté en une petite bille de la taille d'une bille, qui flotte ou se dépose près de l'endroit où la poussière a été saupoudrée. Le poids de la bille est négligeable.",
@@ -556,8 +559,8 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'Found in a small container, this powder resembles very fine sand. It appears to be Dust of disappearance, and an identify spell reveals it to be such. There is enough of it for one use.',
-        'When you use an action to throw a handful of the dust into the air, you and each creature that needs to breathe within 30 feet of you must succeed on a DC 15 Constitution saving throw or become unable to breathe, while sneezing uncontrollably. A creature affected in this way is incapacitated and suffocating. As long as it is conscious, a creature can repeat the saving throw at the end of each of its turns, ending the effect on it on a success. The lesser restoration spell can also end the effect on a creature.',
+        "Found in a small container, this powder resembles very fine sand. It appears to be Dust of disappearance, and an identify spell reveals it to be such. There is enough of it for one use.",
+        "When you use an action to throw a handful of the dust into the air, you and each creature that needs to breathe within 30 feet of you must succeed on a DC 15 Constitution saving throw or become unable to breathe, while sneezing uncontrollably. A creature affected in this way is incapacitated and suffocating. As long as it is conscious, a creature can repeat the saving throw at the end of each of its turns, ending the effect on it on a success. The lesser restoration spell can also end the effect on a creature.",
       ],
       [
         "Cette poudre, contenue dans un petit récipient, ressemble à du sable très fin. Elle semble être une Poussière de disparition, et un sort d'identification le confirme. La quantité est suffisante pour une seule utilisation.",
@@ -571,24 +574,24 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       [
         "This gem contains a mote of elemental energy. When you use an action to break the gem, an elemental is summoned as if you had cast the Conjure Elemental spell, and the gem's magic is lost. The type of gem determines the elemental summoned by the spell.",
         createDescriptionTable(
-          ['Gem', 'Summoned Elemental'],
+          ["Gem", "Summoned Elemental"],
           [
-            ['Blue Sapphire', 'Air Elemental'],
-            ['Yellow Diamond', 'Earth Elemental'],
-            ['Red Corundum', 'Fire Elemental'],
-            ['Emerald', 'Water Elemental'],
+            ["Blue Sapphire", "Air Elemental"],
+            ["Yellow Diamond", "Earth Elemental"],
+            ["Red Corundum", "Fire Elemental"],
+            ["Emerald", "Water Elemental"],
           ],
         ),
       ],
       [
         "Cette gemme renferme une particule d'énergie élémentaire. Si vous la brisez, un élémentaire est invoqué comme si vous aviez lancé le sort Invoquer un élémentaire, et la magie de la gemme disparaît. Le type de gemme détermine l'élémentaire invoqué.",
         createDescriptionTable(
-          ['Gemme', 'Élémentaire convoqué'],
+          ["Gemme", "Élémentaire convoqué"],
           [
-            ['Saphir bleu', "Élémentiare de l'air"],
-            ['Diamant jaune', 'Élémentiare de la terre'],
-            ['Corindon rouge', 'Élémentiare de feu'],
-            ['Émeraude', "Élémentiare de l'eau"],
+            ["Saphir bleu", "Élémentiare de l'air"],
+            ["Diamant jaune", "Élémentiare de la terre"],
+            ["Corindon rouge", "Élémentiare de feu"],
+            ["Émeraude", "Élémentiare de l'eau"],
           ],
         ),
       ],
@@ -599,11 +602,11 @@ export const UNCOMMON_ITEMS: Equipment[] = [
     ...base(
       [
         "Smoke leaks from the lead-stoppered mouth of this brass bottle, which weighs 1 pound. When you use an action to remove the stopper, a cloud of thick smoke pours out in a 60-foot radius from the bottle. The cloud's area is heavily obscured. Each minute the bottle remains open and within the cloud, the radius increases by 10 feet until it reaches its maximum radius of 120 feet.",
-        'The cloud persists as long as the bottle is open. Closing the bottle requires you to speak its command word as an action. Once the bottle is closed, the cloud disperses after 10 minutes. A moderate wind (11 to 20 miles per hour) can also disperse the smoke after 1 minute, and a strong wind (21 or more miles per hour) can do so after 1 round.',
+        "The cloud persists as long as the bottle is open. Closing the bottle requires you to speak its command word as an action. Once the bottle is closed, the cloud disperses after 10 minutes. A moderate wind (11 to 20 miles per hour) can also disperse the smoke after 1 minute, and a strong wind (21 or more miles per hour) can do so after 1 round.",
       ],
       [
         "De la fumée s'échappe du goulot en laiton de cette bouteille de 450 grammes, fermé par un bouchon de plomb. Lorsqu'on retire le bouchon, un épais nuage de fumée se répand dans un rayon de 60 pieds autour de la bouteille. La zone d'influence de ce nuage est fortement obscurcie. À chaque minute où la bouteille reste ouverte et à l'intérieur du nuage, le rayon augmente de 10 pieds jusqu'à atteindre son rayon maximal de 120 pieds.",
-        'Le nuage persiste tant que la bouteille est ouverte. Pour la fermer, il faut prononcer le mot de commande. Une fois fermée, le nuage se dissipe au bout de 10 minutes. Un vent modéré (11 à 20 miles par heure) peut également disperser la fumée après 1 minute, et un vent fort (21 miles par heure ou plus) peut le faire après 1 tour.',
+        "Le nuage persiste tant que la bouteille est ouverte. Pour la fermer, il faut prononcer le mot de commande. Une fois fermée, le nuage se dissipe au bout de 10 minutes. Un vent modéré (11 à 20 miles par heure) peut également disperser la fumée après 1 minute, et un vent fort (21 miles par heure ou plus) peut le faire après 1 tour.",
       ],
     ),
     name: EquipmentName.EVERSMOKING_BOTTLE,
@@ -611,7 +614,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'These crystal lenses fit over the eyes. They have 3 charges. While wearing them, you can expend 1 charge as an action to cast the Charm Person spell (save DC 13) on a humanoid within 30 feet of you, provided that you and the target can see each other. The lenses regain all expended charges daily at dawn.',
+        "These crystal lenses fit over the eyes. They have 3 charges. While wearing them, you can expend 1 charge as an action to cast the Charm Person spell (save DC 13) on a humanoid within 30 feet of you, provided that you and the target can see each other. The lenses regain all expended charges daily at dawn.",
       ],
       [
         "Ces lentilles de cristal se placent sur les yeux. Elles possèdent 3 charges. Lorsque vous les portez, vous pouvez dépenser 1 charge comme action pour lancer le sort Charme-personne (jet de sauvegarde DC 13) sur un humanoïde situé à moins de 30 pieds, à condition que vous et la cible puissiez vous voir. Les lentilles récupèrent toutes leurs charges dépensées chaque jour à l'aube.",
@@ -620,18 +623,30 @@ export const UNCOMMON_ITEMS: Equipment[] = [
     ),
     name: EquipmentName.EYES_OF_CHARMING,
     spells: [{ name: SpellName.CHARM_PERSON, cost: 1 }],
-    uses: { amount: 3, recharge: SlotRecharge.DAY, rechargeAmount: 'all' },
+    uses: { amount: 3, recharge: SlotRecharge.DAY, rechargeAmount: "all" },
   },
   {
     ...base(
       [
-        'These crystal lenses fit over the eyes. While wearing them, you can see much better than normal out to a range of 1 foot. You have advantage on Intelligence (Investigation) checks that rely on sight while searching an area or studying an object within that range.',
+        "These crystal lenses fit over the eyes. While wearing them, you can see much better than normal out to a range of 1 foot. You have advantage on Intelligence (Investigation) checks that rely on sight while searching an area or studying an object within that range.",
       ],
       [
         "Ces lentilles en cristal se placent sur les yeux. Grâce à elles, votre vision est nettement améliorée jusqu'à 1 pied. Vous bénéficiez d'un avantage aux jets d'Intelligence (Investigation) basés sur la vue lorsque vous explorez une zone ou examinez un objet dans cette zone.",
       ],
     ),
     name: EquipmentName.EYES_OF_MINUTE_SEEING,
+  },
+  {
+    ...base(
+      [
+        "These crystal lenses fit over the eyes. While wearing them, you have advantage on Wisdom (Perception) checks that rely on sight. In conditions of clear visibility, you can make out details of even extremely distant creatures and objects as small as 2 feet across.",
+      ],
+      [
+        "Ces lentilles de cristal se placent sur les yeux. Lorsque vous les portez, vous bénéficiez d'un avantage aux jets de Sagesse (Perception) basés sur la vue. Par temps clair, vous pouvez distinguer les détails des créatures et objets extrêmement éloignés, même s'ils ne mesurent que 2 pieds de large.",
+      ],
+      true,
+    ),
+    name: EquipmentName.EYES_OF_THE_EAGLE,
   },
   ...[
     {
@@ -648,7 +663,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       name: EquipmentName.FIGURINE_OF_WONDROUS_POWER_EBONY_FLY,
       rarity: Rarity.RARE,
       descriptionEn: [
-        '<strong>Ebony Fly.</strong> This ebony statuette is carved in the likeness of a horsefly. It can become a giant fly for up to 12 hours and can be ridden as a mount. Once it has been used, it can’t be used again until 2 days have passed.',
+        "<strong>Ebony Fly.</strong> This ebony statuette is carved in the likeness of a horsefly. It can become a giant fly for up to 12 hours and can be ridden as a mount. Once it has been used, it can’t be used again until 2 days have passed.",
       ],
       descriptionFr: [
         "<strong>Mouche d'ébène.</strong> Cette statuette en ébène est sculptée à l'image d'un taon. Elle peut se transformer en mouche géante pendant 12 heures et servir de monture. Après utilisation, il faut attendre deux jours avant de pouvoir l'utiliser à nouveau.",
@@ -668,7 +683,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       name: EquipmentName.FIGURINE_OF_WONDROUS_POWER_IVORY_GOAT,
       rarity: Rarity.RARE,
       descriptionEn: [
-        '<strong>Ivory Goats.</strong> These ivory statuettes of goats are always created in sets of three. Each goat looks unique and functions differently from the others. Their properties are as follows:',
+        "<strong>Ivory Goats.</strong> These ivory statuettes of goats are always created in sets of three. Each goat looks unique and functions differently from the others. Their properties are as follows:",
         createUnorderedListDescription([
           "The goat of traveling can become a Large goat with the same statistics as a riding horse. It has 24 charges, and each hour or portion thereof it spends in beast form costs 1 charge. While it has charges, you can use it as often as you wish. When it runs out of charges, it reverts to a figurine and can't be used again until 7 days have passed, when it regains all its charges.",
           "The goat of travail becomes a giant goat for up to 3 hours. Once it has been used, it can't be used again until 30 days have passed.",
@@ -676,10 +691,10 @@ export const UNCOMMON_ITEMS: Equipment[] = [
         ]),
       ],
       descriptionFr: [
-        '<strong>Chèvres d’ivoire.</strong> Ces statuettes de chèvre en ivoire sont toujours créées par trois. Chaque chèvre est différente et fonctionne différemment des autres. Voici leurs propriétés :',
+        "<strong>Chèvres d’ivoire.</strong> Ces statuettes de chèvre en ivoire sont toujours créées par trois. Chaque chèvre est différente et fonctionne différemment des autres. Voici leurs propriétés :",
         createUnorderedListDescription([
           "La chèvre voyageuse peut se transformer en une chèvre de grande taille possédant les mêmes statistiques qu'un cheval de selle. Elle dispose de 24 charges, et chaque heure passée sous forme animale consomme 1 charge. Tant qu'elle a des charges, vous pouvez l'utiliser à volonté. Lorsqu'elle n'a plus de charges, elle redevient une figurine et ne peut être réutilisée qu'après 7 jours, le temps qu'elle récupère toutes ses charges.",
-          'La chèvre des travaux se transforme en chèvre géante pendant trois heures maximum. Une fois utilisée, elle ne peut être réutilisée avant trente jours.',
+          "La chèvre des travaux se transforme en chèvre géante pendant trois heures maximum. Une fois utilisée, elle ne peut être réutilisée avant trente jours.",
           "La chèvre de la terreur se transforme en chèvre géante pendant 3 heures maximum. Elle ne peut pas attaquer, mais vous pouvez lui retirer ses cornes et les utiliser comme armes. Une corne devient une lance (+1) et l'autre une épée longue (+2). Retirer une corne nécessite une action. Les armes disparaissent et les cornes réapparaissent lorsque la chèvre reprend sa forme de figurine. De plus, la chèvre dégage une aura de terreur de 30 pieds de rayon tant que vous la chevauchez. Toute créature hostile qui commence son tour dans cette aura doit réussir un jet de sauvegarde de Sagesse DC 15 sous peine d'être effrayée par la chèvre pendant 1 minute, ou jusqu'à ce qu'elle reprenne sa forme de figurine. La créature effrayée peut retenter le jet de sauvegarde à la fin de chacun de ses tours; en cas de réussite, l'effet prend fin. Une fois le jet de sauvegarde réussi, la créature est immunisée contre l'aura de la chèvre pendant 24 heures. Après utilisation, la figurine ne peut être réutilisée avant 15 jours.",
         ]),
       ],
@@ -699,11 +714,11 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       rarity: Rarity.VERY_RARE,
       descriptionEn: [
         "<strong>Obsidian Steed.</strong> This polished obsidian horse can become a Nightmare for up to 24 hours. The Nightmare fights only to defend itself. Once it has been used, it can't be used again until 5 days have passed.",
-        'If you have a good alignment, the figurine has a 10 percent chance each time you use it to ignore your orders, including a command to revert to figurine form. If you mount the nightmare while it is ignoring your orders, you and the nightmare are instantly transported to a random location on the plane of Hades, where the nightmare reverts to figurine form.',
+        "If you have a good alignment, the figurine has a 10 percent chance each time you use it to ignore your orders, including a command to revert to figurine form. If you mount the nightmare while it is ignoring your orders, you and the nightmare are instantly transported to a random location on the plane of Hades, where the nightmare reverts to figurine form.",
       ],
       descriptionFr: [
         "<strong>Destrier d'obsidienne.</strong> Ce cheval d’obsidienne lustré peut prendre la forme d’un destrier noir pendant une durée maximale de 24 heures. Le destrier noir combat uniquement pour se défendre. Une fois utilisé, vous devez attendre que 5 jours se soient écoulés avant de pouvoir le réutiliser.",
-        'Si vous êtes d’alignement bon, il y a 10% de chances, lors de chaque utilisation, que le destrier n’obéisse pas à vos ordres, y compris lorsque vous prononcez le mot de commande pour qu’il reprenne sa forme de figurine. Si vous chevauchez le destrier noir alors qu’il ignore vos ordres, vous et lui êtes instantanément transportés vers un endroit aléatoire sur le plan d’Hadès, suite à quoi le destrier noir redevient une figurine.',
+        "Si vous êtes d’alignement bon, il y a 10% de chances, lors de chaque utilisation, que le destrier n’obéisse pas à vos ordres, y compris lorsque vous prononcez le mot de commande pour qu’il reprenne sa forme de figurine. Si vous chevauchez le destrier noir alors qu’il ignore vos ordres, vous et lui êtes instantanément transportés vers un endroit aléatoire sur le plan d’Hadès, suite à quoi le destrier noir redevient une figurine.",
       ],
     },
     {
@@ -740,14 +755,14 @@ export const UNCOMMON_ITEMS: Equipment[] = [
     ...base(
       [
         "A <strong>figurine of wondrous</strong> power is a statuette of a beast small enough to fit in a pocket. If you use an action to speak the command word and throw the figurine to a point on the ground within 60 feet of you, the figurine becomes a living creature. If the space where the creature would appear is occupied by other creatures or objects, or if there isn't enough space for the creature, the figurine doesn't become a creature.",
-        'The creature is friendly to you and your companions. It understands your languages and obeys your spoken commands. If you issue no commands, the creature defends itself but takes no other actions.',
+        "The creature is friendly to you and your companions. It understands your languages and obeys your spoken commands. If you issue no commands, the creature defends itself but takes no other actions.",
         "The creature exists for a duration specific to each figurine. At the end of the duration, the creature reverts to its figurine form. It reverts to a figurine early if it drops to 0 hit points or if you use an action to speak the command word again while touching it. When the creature becomes a figurine again, its property can't be used again until a certain amount of time has passed, as specified in the figurine's description.",
         ...figurine.descriptionEn,
       ],
       [
         "Une <strong>figurine merveilleuse</strong> est une statuette d'une créature suffisamment petite pour tenir dans une poche. Si vous utilisez une action pour prononcer le mot de commande et lancer la figurine au sol à moins de 60 pieds de vous, elle prend vie. Si l'espace où la créature devrait apparaître est occupé par d'autres créatures ou objets, ou s'il n'y a pas assez de place, la figurine ne se transforme pas.",
         "La créature est amicale envers vous et vos compagnons. Elle comprend vos langues et obéit à vos ordres. Si vous ne lui donnez aucun ordre, elle se défend mais n'entreprend aucune autre action.",
-        'La créature existe pendant une durée spécifique à chaque figurine. À la fin de cette durée, elle reprend sa forme de figurine. Elle reprend sa forme de figurine prématurément si ses points de vie tombent à 0 ou si vous utilisez une action pour prononcer à nouveau le mot de commande en la touchant. Une fois redevenue une figurine, sa propriété ne peut plus être utilisée avant un certain délai, indiqué dans la description de la figurine.',
+        "La créature existe pendant une durée spécifique à chaque figurine. À la fin de cette durée, elle reprend sa forme de figurine. Elle reprend sa forme de figurine prématurément si ses points de vie tombent à 0 ou si vous utilisez une action pour prononcer à nouveau le mot de commande en la touchant. Une fois redevenue une figurine, sa propriété ne peut plus être utilisée avant un certain délai, indiqué dans la description de la figurine.",
         ...figurine.descriptionFr,
       ],
     ),
@@ -757,7 +772,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'Your Strength score is 19 while you wear these gauntlets. They have no effect on you if your Strength is 19 or higher without them.',
+        "Your Strength score is 19 while you wear these gauntlets. They have no effect on you if your Strength is 19 or higher without them.",
       ],
       [
         "Votre score de Force est de 19 lorsque vous portez ces gantelets. Ils n'ont aucun effet si votre Force est déjà de 19 ou plus sans eux.",
@@ -770,11 +785,11 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'This prism has 50 charges. While you are holding it, you can use an action to speak one of three command words to cause one of the following effects:',
+        "This prism has 50 charges. While you are holding it, you can use an action to speak one of three command words to cause one of the following effects:",
         createUnorderedListDescription([
           "The first command word causes the gem to shed bright light in a 30-foot radius and dim light for an additional 30 feet. This effect doesn't expend a charge. It lasts until you use a bonus action to repeat the command word or until you use another function of the gem.",
-          'The second command word expends 1 charge and causes the gem to fire a brilliant beam of light at one creature you can see within 60 feet of you. The creature must succeed on a DC 15 Constitution saving throw or become blinded for 1 minute. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.',
-          'The third command word expends 5 charges and causes the gem to flare with blinding light in a 30- foot cone originating from it. Each creature in the cone must make a saving throw as if struck by the beam created with the second command word.',
+          "The second command word expends 1 charge and causes the gem to fire a brilliant beam of light at one creature you can see within 60 feet of you. The creature must succeed on a DC 15 Constitution saving throw or become blinded for 1 minute. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+          "The third command word expends 5 charges and causes the gem to flare with blinding light in a 30- foot cone originating from it. Each creature in the cone must make a saving throw as if struck by the beam created with the second command word.",
         ]),
         "When all of the gem's charges are expended, the gem becomes a nonmagical jewel worth 50 gp.",
       ],
@@ -818,7 +833,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'These gloves are invisible while worn. While wearing them, you gain a +5 bonus to Dexterity (Sleight of Hand) checks and Dexterity checks made to pick locks.',
+        "These gloves are invisible while worn. While wearing them, you gain a +5 bonus to Dexterity (Sleight of Hand) checks and Dexterity checks made to pick locks.",
       ],
       [
         "Ces gants sont invisibles lorsqu'on les porte. En les portant, vous bénéficiez d'un bonus de +5 aux tests de Dextérité (Escamotage) et aux tests de Dextérité effectués pour crocheter des serrures.",
@@ -829,7 +844,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'While wearing these dark lenses, you have Darkvision out to 60 feet. If you already have Darkvision, wearing the goggles increases its range by 60 feet.',
+        "While wearing these dark lenses, you have Darkvision out to 60 feet. If you already have Darkvision, wearing the goggles increases its range by 60 feet.",
       ],
       [
         "Avec ces verres foncés, vous bénéficiez d'une vision nocturne jusqu'à 60 pieds. Si vous possédez déjà un système de vision nocturne, le port de ces lunettes augmente sa portée de 60 pieds.",
@@ -841,10 +856,10 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'While wearing this hat, you can cast the Disguise Self spell. The spell ends if the hat is removed.',
+        "While wearing this hat, you can cast the Disguise Self spell. The spell ends if the hat is removed.",
       ],
       [
-        'En portant ce chapeau, vous pouvez lancer le sort Déguisement. Le sort prend fin si le chapeau est retiré.',
+        "En portant ce chapeau, vous pouvez lancer le sort Déguisement. Le sort prend fin si le chapeau est retiré.",
       ],
       true,
     ),
@@ -854,7 +869,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'Your Intelligence score is 19 while you wear this headband. They have no effect on you if your Intelligence is 19 or higher without it.',
+        "Your Intelligence score is 19 while you wear this headband. They have no effect on you if your Intelligence is 19 or higher without it.",
       ],
       [
         "Votre score d'Intelligence est de 19 lorsque vous portez ce bandeau. Ils n'ont aucun effet si votre Intelligence est déjà de 19 ou plus sans lui.",
@@ -866,9 +881,9 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   },
   {
     ...base(
-      ['While wearing this helm, you can cast Comprehend Languages from it.'],
+      ["While wearing this helm, you can cast Comprehend Languages from it."],
       [
-        'Lorsque vous portez ce casque, vous pouvez lancer le sort Comprendre les langues.',
+        "Lorsque vous portez ce casque, vous pouvez lancer le sort Comprendre les langues.",
       ],
     ),
     name: EquipmentName.HELM_OF_COMPREHENDING_LANGUAGES,
@@ -877,11 +892,11 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'While wearing this helm, you can use an action to cast the Detect Thoughts spell (save DC 13) from it. As long as you maintain concentration on the spell, you can use a bonus action to send a telepathic message to a creature you are focused on. It can reply--using a bonus action to do so--while your focus on it continues.',
+        "While wearing this helm, you can use an action to cast the Detect Thoughts spell (save DC 13) from it. As long as you maintain concentration on the spell, you can use a bonus action to send a telepathic message to a creature you are focused on. It can reply--using a bonus action to do so--while your focus on it continues.",
         "While focusing on a creature with Detect Thoughts, you can use an action to cast the Suggestion spell (save DC 13) from the helm on that creature. Once used, the Suggestion property can't be used again until the next dawn.",
       ],
       [
-        'Lorsque vous portez ce heaume, vous pouvez utiliser une action pour lancer le sort Détection de la pensée (jet de sauvegarde DC 13). Tant que vous maintenez votre concentration sur le sort, vous pouvez utiliser une action bonus pour envoyer un message télépathique à une créature sur laquelle vous vous concentrez. Celle-ci peut répondre (en utilisant une action bonus pour ce faire) tant que votre concentration sur elle se poursuit.',
+        "Lorsque vous portez ce heaume, vous pouvez utiliser une action pour lancer le sort Détection de la pensée (jet de sauvegarde DC 13). Tant que vous maintenez votre concentration sur le sort, vous pouvez utiliser une action bonus pour envoyer un message télépathique à une créature sur laquelle vous vous concentrez. Celle-ci peut répondre (en utilisant une action bonus pour ce faire) tant que votre concentration sur elle se poursuit.",
         "En vous concentrant sur une créature dotée du don Détection de la pensée, vous pouvez utiliser une action pour lancer le sort Suggestion (jet de sauvegarde DC 13) depuis le heaume de cette créature. Une fois utilisé, le sort Suggestion ne peut être réutilisé qu'à l'aube suivante.",
       ],
       true,
@@ -891,7 +906,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       { name: SpellName.DETECT_THOUGHTS, cost: 0 },
       { name: SpellName.SUGGESTION, cost: 1 },
     ],
-    uses: { amount: 1, recharge: SlotRecharge.DAY, rechargeAmount: 'all' },
+    uses: { amount: 1, recharge: SlotRecharge.DAY, rechargeAmount: "all" },
   },
   ...[
     {
@@ -989,9 +1004,9 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   ].map((instrument) => ({
     ...base(
       [
-        'An instrument of the bards is an exquisite example of its kind, superior to an ordinary instrument in every way. Seven types of these instruments exist, each named after a legendary bard college. A creature that attempts to play the instrument without being attuned to it must succeed on a DC 15 Wisdom saving throw or take 2d4 psychic damage.',
+        "An instrument of the bards is an exquisite example of its kind, superior to an ordinary instrument in every way. Seven types of these instruments exist, each named after a legendary bard college. A creature that attempts to play the instrument without being attuned to it must succeed on a DC 15 Wisdom saving throw or take 2d4 psychic damage.",
         instrument.descriptionEn,
-        'When you use the instrument to cast a spell that causes targets to become charmed on a failed save, the targets have disadvantage on the saving throw. This effect applies whether you are using the instrument as the source of the spell or as a spellcasting focus.',
+        "When you use the instrument to cast a spell that causes targets to become charmed on a failed save, the targets have disadvantage on the saving throw. This effect applies whether you are using the instrument as the source of the spell or as a spellcasting focus.",
       ],
       [
         "Un instrument de barde est un exemple exquis de son genre, supérieur en tout point à un instrument ordinaire. Il existe sept types de ces instruments, chacun portant le nom d'un collège de bardes légendaire. Une créature qui tente d'en jouer sans y être accordée doit réussir un jet de sauvegarde de Sagesse DC 15 ou subir 2d4 dégâts psychiques.",
@@ -1012,18 +1027,18 @@ export const UNCOMMON_ITEMS: Equipment[] = [
     uses: {
       amount: 1,
       recharge: SlotRecharge.DAY,
-      rechargeAmount: 'all' as const,
+      rechargeAmount: "all" as const,
     },
-    condition: (character:Character) =>
+    condition: (character: Character) =>
       meetsClassAtunementCondition(character, [ClassName.BARD]),
-    en: 'requires attunement by a Bard',
-    fr: 'harmonisation requise avec un Barde',
+    en: "requires attunement by a Bard",
+    fr: "harmonisation requise avec un Barde",
   })),
   {
     ...base(
       [
-        'This glass jar, 3 inches in diameter, contains 1d4 + 1 doses of a thick mixture that smells faintly of aloe. The jar and its contents weigh 1/2 pound.',
-        'As an action, one dose of the ointment can be swallowed or applied to the skin. The creature that receives it regains 2d8 + 2 hit points, ceases to be poisoned, and is cured of any disease.',
+        "This glass jar, 3 inches in diameter, contains 1d4 + 1 doses of a thick mixture that smells faintly of aloe. The jar and its contents weigh 1/2 pound.",
+        "As an action, one dose of the ointment can be swallowed or applied to the skin. The creature that receives it regains 2d8 + 2 hit points, ceases to be poisoned, and is cured of any disease.",
       ],
       [
         "Ce bocal en verre de 3 pouces de diamètre contient 1d4 + 1 doses d'une préparation épaisse à l'odeur légère d'aloès. Le bocal et son contenu pèsent 1/2 livre.",
@@ -1048,7 +1063,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'The medallion has 3 charges. While wearing it, you can use an action and expend 1 charge to cast the Detect Thoughts spell (save DC 13) from it. The medallion regains 1d3 expended charges daily at dawn.',
+        "The medallion has 3 charges. While wearing it, you can use an action and expend 1 charge to cast the Detect Thoughts spell (save DC 13) from it. The medallion regains 1d3 expended charges daily at dawn.",
       ],
       [
         "Le médaillon possède 3 charges. Lorsque vous le portez, vous pouvez utiliser une action et dépenser 1 charge pour lancer le sort Détection de la pensée (jet de sauvegarde DC 13). Le médaillon récupère 1d3 charges dépensées chaque jour à l'aube.",
@@ -1066,7 +1081,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'While wearing this necklace, you can breathe normally in any environment, and you have Advantage on saving throws made to avoid or end the Poisoned condition.',
+        "While wearing this necklace, you can breathe normally in any environment, and you have Advantage on saving throws made to avoid or end the Poisoned condition.",
       ],
       [
         "Lorsque vous portez ce collier, vous pouvez respirer normalement dans n'importe quel environnement et vous bénéficiez d'un avantage aux jets de sauvegarde effectués pour éviter ou mettre fin à l'état Empoisonné.",
@@ -1089,7 +1104,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
     uses: {
       amount: 1,
       recharge: SlotRecharge.DAY,
-      rechargeAmount: 'all',
+      rechargeAmount: "all",
     },
     requireAttunement: {
       needsAttunement: true,
@@ -1099,7 +1114,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'You are immune to contracting any disease while you wear this pendant. If you are already infected with a disease, the effects of the disease are suppressed while you wear the pendant.',
+        "You are immune to contracting any disease while you wear this pendant. If you are already infected with a disease, the effects of the disease are suppressed while you wear the pendant.",
       ],
       [
         "Vous êtes immunisé contre toute maladie tant que vous portez ce pendentif. Si vous êtes déjà atteint d'une maladie, ses effets sont atténués tant que vous portez le pendentif.",
@@ -1110,10 +1125,10 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'While you wear this pendant, you stabilize whenever you are dying at the start of your turn. In addition, whenever you roll a Hit Die to regain hit points, double the number of hit points it restores.',
+        "While you wear this pendant, you stabilize whenever you are dying at the start of your turn. In addition, whenever you roll a Hit Die to regain hit points, double the number of hit points it restores.",
       ],
       [
-        'Lorsque vous portez ce pendentif, vous êtes stabilisé lorsque vous êtes sur le point de mourir au début de votre tour. De plus, chaque fois que vous lancez un dé de vie pour récupérer des points de vie, doublez le nombre de points de vie restaurés.',
+        "Lorsque vous portez ce pendentif, vous êtes stabilisé lorsque vous êtes sur le point de mourir au début de votre tour. De plus, chaque fois que vous lancez un dé de vie pour récupérer des points de vie, doublez le nombre de points de vie restaurés.",
       ],
       true,
     ),
@@ -1122,10 +1137,10 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'While you wear this pendant, you stabilize whenever you are dying at the start of your turn. In addition, whenever you roll a Hit Die to regain hit points, double the number of hit points it restores.',
+        "While you wear this pendant, you stabilize whenever you are dying at the start of your turn. In addition, whenever you roll a Hit Die to regain hit points, double the number of hit points it restores.",
       ],
       [
-        'Lorsque vous portez ce pendentif, vous êtes stabilisé lorsque vous êtes sur le point de mourir au début de votre tour. De plus, chaque fois que vous lancez un dé de vie pour récupérer des points de vie, doublez le nombre de points de vie restaurés.',
+        "Lorsque vous portez ce pendentif, vous êtes stabilisé lorsque vous êtes sur le point de mourir au début de votre tour. De plus, chaque fois que vous lancez un dé de vie pour récupérer des points de vie, doublez le nombre de points de vie restaurés.",
       ],
       true,
     ),
@@ -1139,12 +1154,12 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'You must be proficient with wind instruments to use these pipes. While you are attuned to the pipes, ordinary rats and giant rats are indifferent toward you and will not attack you unless you threaten or harm them.',
+        "You must be proficient with wind instruments to use these pipes. While you are attuned to the pipes, ordinary rats and giant rats are indifferent toward you and will not attack you unless you threaten or harm them.",
         "The pipes have 3 charges. If you play the pipes as an action, you can use a bonus action to expend 1 to 3 charges, calling forth one swarm of rats with each expended charge, provided that enough rats are within half a mile of you to be called in this fashion (as determined by the GM). If there aren't enough rats to form a swarm, the charge is wasted. Called swarms move toward the music by the shortest available route but aren't under your control otherwise. The pipes regain 1d3 expended charges daily at dawn.",
         "Whenever a swarm of rats that isn't under another creature's control comes within 30 feet of you while you are playing the pipes, you can make a Charisma check contested by the swarm's Wisdom check. If you lose the contest, the swarm behaves as it normally would and can't be swayed by the pipes' music for the next 24 hours. If you win the contest, the swarm is swayed by the pipes' music and becomes friendly to you and your companions for as long as you continue to play the pipes each round as an action. A friendly swarm obeys your commands. If you issue no commands to a friendly swarm, it defends itself but otherwise takes no actions. If a friendly swarm starts its turn and can't hear the pipes' music, your control over that swarm ends, and the swarm behaves as it normally would and can't be swayed by the pipes' music for the next 24 hours.",
       ],
       [
-        'Vous devez maîtriser les instruments à vent pour utiliser ces tuyaux. Tant que vous êtes en harmonie avec les tuyaux, les rats ordinaires et les rats géants vous restent indifférents et ne vous attaqueront pas à moins que vous ne les menaciez ou ne leur fassiez du mal.',
+        "Vous devez maîtriser les instruments à vent pour utiliser ces tuyaux. Tant que vous êtes en harmonie avec les tuyaux, les rats ordinaires et les rats géants vous restent indifférents et ne vous attaqueront pas à moins que vous ne les menaciez ou ne leur fassiez du mal.",
         "Les flûtes possèdent 3 charges. Si vous jouez des cornemuses en tant qu'action, vous pouvez utiliser une action bonus pour dépenser 1 à 3 charges, appelant un essaim de rats à chaque charge dépensée, à condition qu'il y ait suffisamment de rats à moins d'un demi-mile de vous pour être appelés de cette manière (selon l'appréciation du MJ). S'il n'y a pas assez de rats pour former un essaim, la charge est perdue. Les essaims invoqués se dirigent vers la musique par le chemin le plus court, mais vous n'avez aucun contrôle sur eux. Les flûtes récupèrent 1d3 charges dépensées chaque jour à l'aube.",
         "Lorsqu'un essaim de rats non contrôlé par une autre créature s'approche à moins de 30 pieds de vous pendant que vous jouez de la flûte, vous pouvez effectuer un jet de Charisme opposé à un jet de Sagesse de l'essaim. Si vous perdez le jet, l'essaim se comporte normalement et reste insensible à la musique de la flûte pendant 24 heures. Si vous gagnez le jet, l'essaim est influencé par la musique et devient amical envers vous et vos compagnons tant que vous continuez à jouer de la flûte à chaque round (action). Un essaim amical obéit à vos ordres. Si vous ne donnez aucun ordre à un essaim amical, il se défend mais n'entreprend aucune autre action. Si un essaim amical commence son tour et n'entend pas la musique de la flûte, vous perdez le contrôle sur lui et il se comporte normalement, restant insensible à la musique de la flûte pendant 24 heures.",
       ],
@@ -1160,8 +1175,8 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'Each of the quiver’s three compartments connects to an extradimensional space that allows the quiver to hold numerous items while never weighing more than 2 pounds. The shortest compartment can hold up to 60 Arrows, Bolts, or similar objects. The midsize compartment holds up to 18 Javelins or similar objects. The longest compartment holds up to 6 long objects, such as bows, Quarterstaffs, or Spears.',
-        'You can draw any item the quiver contains as if doing so from a regular quiver or scabbard.',
+        "Each of the quiver’s three compartments connects to an extradimensional space that allows the quiver to hold numerous items while never weighing more than 2 pounds. The shortest compartment can hold up to 60 Arrows, Bolts, or similar objects. The midsize compartment holds up to 18 Javelins or similar objects. The longest compartment holds up to 6 long objects, such as bows, Quarterstaffs, or Spears.",
+        "You can draw any item the quiver contains as if doing so from a regular quiver or scabbard.",
       ],
       [
         "Chacun des trois compartiments du carquois est relié à un espace extradimensionnel permettant de contenir de nombreux objets sans jamais dépasser un kilo. Le plus petit compartiment peut contenir jusqu'à 60 flèches, carreaux d'arbalète ou objets similaires. Le compartiment moyen peut contenir jusqu'à 18 javelots ou objets similaires. Le plus long peut contenir jusqu'à 6 objets longs, tels que des arcs, des bâtons ou des lances.",
@@ -1170,125 +1185,115 @@ export const UNCOMMON_ITEMS: Equipment[] = [
     ),
     name: EquipmentName.QUIVER_OF_EHLONNA,
     weight: 2,
+    isContainer: true,
+    capacity: 0,
   },
   {
     ...base(
       [
-        'Each of the quiver’s three compartments connects to an extradimensional space that allows the quiver to hold numerous items while never weighing more than 2 pounds. The shortest compartment can hold up to 60 Arrows, Bolts, or similar objects. The midsize compartment holds up to 18 Javelins or similar objects. The longest compartment holds up to 6 long objects, such as bows, Quarterstaffs, or Spears.',
-        'You can draw any item the quiver contains as if doing so from a regular quiver or scabbard.',
-      ],
-      [
-        "Chacun des trois compartiments du carquois est relié à un espace extradimensionnel permettant de contenir de nombreux objets sans jamais dépasser un kilo. Le plus petit compartiment peut contenir jusqu'à 60 flèches, carreaux d'arbalète ou objets similaires. Le compartiment moyen peut contenir jusqu'à 18 javelots ou objets similaires. Le plus long peut contenir jusqu'à 6 objets longs, tels que des arcs, des bâtons ou des lances.",
-        "Vous pouvez tirer n'importe quel objet contenu dans le carquois comme s'il s'agissait d'un carquois ou d'un fourreau ordinaire.",
-      ],
-    ),
-    name: EquipmentName.QUIVER_OF_EHLONNA,
-    weight: 2,
-  },
-  {
-    ...base(
-      [
-        'This robe has cloth patches of various shapes and colors covering it. While wearing the robe, you can use an action to detach one of the patches, causing it to become the object or creature it represents. Once the last patch is removed, the robe becomes an ordinary garment.',
-        'The robe has two of each of the following patches:',
+        "This robe has cloth patches of various shapes and colors covering it. While wearing the robe, you can use an action to detach one of the patches, causing it to become the object or creature it represents. Once the last patch is removed, the robe becomes an ordinary garment.",
+        "The robe has two of each of the following patches:",
         createUnorderedListDescription([
-          'Dagger',
-          'Bullseye lantern (filled and lit)',
-          'Steel mirror',
-          '10-foot pole',
-          'Hempen rope (50 feet, coiled)',
-          'Sack',
+          "Dagger",
+          "Bullseye lantern (filled and lit)",
+          "Steel mirror",
+          "10-foot pole",
+          "Hempen rope (50 feet, coiled)",
+          "Sack",
         ]),
-        'In addition, the robe has 4d4 other patches. The GM chooses the patches or determines them randomly.',
+        "In addition, the robe has 4d4 other patches. The GM chooses the patches or determines them randomly.",
         createDescriptionTable(
-          ['d100', 'Patch'],
+          ["d100", "Patch"],
           [
-            ['01-08', 'Bag of 100GP'],
+            ["01-08", "Bag of 100GP"],
             [
-              '09-15',
-              'Silver coffer (1 foot long, 6 inches wide and deep) worth 500GP',
+              "09-15",
+              "Silver coffer (1 foot long, 6 inches wide and deep) worth 500GP",
             ],
             [
-              '16,22',
-              'Iron door (up to 10 feet wide and 10 feet high, barred on one side of your choice), which you can place in an opening you can reach; it conforms to fit the opening, attaching and hinging itself',
+              "16,22",
+              "Iron door (up to 10 feet wide and 10 feet high, barred on one side of your choice), which you can place in an opening you can reach; it conforms to fit the opening, attaching and hinging itself",
             ],
-            ['23-30', '10 gems worth 100 gp each'],
-            ['31-44', 'Wooden ladder (24 feet long)'],
-            ['45-51', 'A riding horse with saddle bags'],
+            ["23-30", "10 gems worth 100 gp each"],
+            ["31-44", "Wooden ladder (24 feet long)"],
+            ["45-51", "A riding horse with saddle bags"],
             [
-              '52-59',
-              'Pit (a cube 10 feet on a side), which you can place on the ground within 10 feet of you',
+              "52-59",
+              "Pit (a cube 10 feet on a side), which you can place on the ground within 10 feet of you",
             ],
-            ['60-68', 'Potion of healing (4)'],
-            ['69-75', 'Rowboat (12 feet long)'],
-            ['76-83', 'Spell scroll containing one spell of 1st to 3rd level'],
-            ['84-90', 'Mastiff (2)'],
+            ["60-68", "Potion of healing (4)"],
+            ["69-75", "Rowboat (12 feet long)"],
+            ["76-83", "Spell scroll containing one spell of 1st to 3rd level"],
+            ["84-90", "Mastiff (2)"],
             [
-              '91-96',
-              'Window (2 feet by 4 feet, up to 2 feet deep), which you can place on a vertical surface you can reach',
+              "91-96",
+              "Window (2 feet by 4 feet, up to 2 feet deep), which you can place on a vertical surface you can reach",
             ],
-            ['97-00', 'Portable ram'],
+            ["97-00", "Portable ram"],
           ],
         ),
       ],
       [
         "Cette robe est ornée de pièces de tissu de formes et de couleurs variées. En la portant, vous pouvez utiliser une action pour détacher l'une de ces pièces, qui se transforme alors en l'objet ou la créature qu'elle représente. Une fois la dernière pièce retirée, la robe redevient un vêtement ordinaire.",
-        'Sur la robe sont cousus deux exemplaires de chacune des pièces suivantes:',
+        "Sur la robe sont cousus deux exemplaires de chacune des pièces suivantes:",
         createUnorderedListDescription([
-          'Dague',
+          "Dague",
           "Lanterne sourde (remplie d'huile et allumée)",
-          'Miroir en acier',
-          'Perce de 10 pieds',
-          'Corde en chanvre (50 pieds, enroulée)',
-          'Sac',
+          "Miroir en acier",
+          "Perce de 10 pieds",
+          "Corde en chanvre (50 pieds, enroulée)",
+          "Sac",
         ]),
-        '4d4 pièces de tissu supplémentaires sont cousues sur la robe. C’est au MD de les choisir ou les déterminer au hasard.',
+        "4d4 pièces de tissu supplémentaires sont cousues sur la robe. C’est au MD de les choisir ou les déterminer au hasard.",
         createDescriptionTable(
-          ['d100', 'Pièces de tissu'],
+          ["d100", "Pièces de tissu"],
           [
-            ['01-08', 'Sac de 100 po'],
+            ["01-08", "Sac de 100 po"],
             [
-              '09-15',
-              'Coffre en argent (30 cm de long, 15 cm de large et de profondeur) d’une valeur de 500 po',
+              "09-15",
+              "Coffre en argent (30 cm de long, 15 cm de large et de profondeur) d’une valeur de 500 po",
             ],
             [
-              '16,22',
+              "16,22",
               "Porte de fer (d’une largeur et d'une hauteur maximales de 10 pieds et que l’on peut barrer d'un côté) que vous pouvez encastrer dans une ouverture à votre portée ; la taille de la porte s’adapte à l’ouverture elle se fixe et se gonde d’elle-même",
             ],
-            ['23-30', '10 pierres précieuses valant 100 po chacune'],
-            ['31-44', 'Échelle de bois (de 24 pieds de long)'],
-            ['45-51', 'Cheval de selle avec des fontes.'],
+            ["23-30", "10 pierres précieuses valant 100 po chacune"],
+            ["31-44", "Échelle de bois (de 24 pieds de long)"],
+            ["45-51", "Cheval de selle avec des fontes."],
             [
-              '52-59',
-              'Fosse (un cube de 10 pieds d’arête) que vous pouvez placer sur le sol dans un rayon de 10 pieds autour de vous',
+              "52-59",
+              "Fosse (un cube de 10 pieds d’arête) que vous pouvez placer sur le sol dans un rayon de 10 pieds autour de vous",
             ],
-            ['60-68', '4 potions de soins'],
-            ['69-75', 'Barque (de 12 pieds de long)'],
+            ["60-68", "4 potions de soins"],
+            ["69-75", "Barque (de 12 pieds de long)"],
             [
-              '76-83',
-              'Parchemin magique contenant un sort de niveau 1, 2 ou 3',
+              "76-83",
+              "Parchemin magique contenant un sort de niveau 1, 2 ou 3",
             ],
-            ['84-90', '2 mastiffs'],
+            ["84-90", "2 mastiffs"],
             [
-              '91-96',
-              'Fenêtre (2 pieds par 4 pieds et jusqu’à 2 pieds de profondeur), que vous pouvez placer contre une surface verticale à votre portée',
+              "91-96",
+              "Fenêtre (2 pieds par 4 pieds et jusqu’à 2 pieds de profondeur), que vous pouvez placer contre une surface verticale à votre portée",
             ],
-            ['97-00', 'Bélier portable'],
+            ["97-00", "Bélier portable"],
           ],
         ),
       ],
     ),
     name: EquipmentName.ROBE_OF_USEFUL_ITEMS,
+    isContainer: true,
+    capacity: 0,
   },
   {
     ...base(
       [
-        'This 60-foot length of silk rope weighs 3 pounds and can hold up to 3,000 pounds. If you hold one end of the rope and use an action to speak the command word, the rope animates. As a bonus action, you can command the other end to move toward a destination you choose. That end moves 10 feet on your turn when you first command it and 10 feet on each of your turns until reaching its destination, up to its maximum length away, or until you tell it to stop. You can also tell the rope to fasten itself securely to an object or to unfasten itself, to knot or unknot itself, or to coil itself for carrying.',
-        'If you tell the rope to knot, large knots appear at 1- foot intervals along the rope. While knotted, the rope shortens to a 50-foot length and grants advantage on checks made to climb it.',
-        'The rope has AC 20 and 20 hit points. It regains 1 hit point every 5 minutes as long as it has at least 1 hit point. If the rope drops to 0 hit points, it is destroyed.',
+        "This 60-foot length of silk rope weighs 3 pounds and can hold up to 3,000 pounds. If you hold one end of the rope and use an action to speak the command word, the rope animates. As a bonus action, you can command the other end to move toward a destination you choose. That end moves 10 feet on your turn when you first command it and 10 feet on each of your turns until reaching its destination, up to its maximum length away, or until you tell it to stop. You can also tell the rope to fasten itself securely to an object or to unfasten itself, to knot or unknot itself, or to coil itself for carrying.",
+        "If you tell the rope to knot, large knots appear at 1- foot intervals along the rope. While knotted, the rope shortens to a 50-foot length and grants advantage on checks made to climb it.",
+        "The rope has AC 20 and 20 hit points. It regains 1 hit point every 5 minutes as long as it has at least 1 hit point. If the rope drops to 0 hit points, it is destroyed.",
       ],
       [
         "Cette corde de soie de 60 pieds pèse 3 livres et peut supporter jusqu'à 3000 livres. Si vous tenez une extrémité de la corde et prononcez le mot de commande, elle s'anime. Par une action bonus, vous pouvez ordonner à l'autre extrémité de se déplacer vers une destination de votre choix. Cette extrémité se déplace de 10 pieds lors de votre premier tour, puis de 10 pieds à chaque tour suivant jusqu'à atteindre sa destination, dans la limite de sa distance maximale, ou jusqu'à ce que vous lui ordonniez de s'arrêter. Vous pouvez également ordonner à la corde de s'attacher solidement à un objet ou de se détacher, de faire ou de défaire un nœud, ou de s'enrouler pour être transportée.",
-        'Si vous demandez à la corde de faire des nœuds, de gros nœuds apparaissent à intervalles de 1 pied le long de la corde. Une fois nouée, la corde se raccourcit à une longueur de 50 pieds et offre un avantage lors des vérifications effectuées pour la grimper.',
+        "Si vous demandez à la corde de faire des nœuds, de gros nœuds apparaissent à intervalles de 1 pied le long de la corde. Une fois nouée, la corde se raccourcit à une longueur de 50 pieds et offre un avantage lors des vérifications effectuées pour la grimper.",
         "La corde possède une CA de 20 et 20 points de vie. Elle récupère 1 point de vie toutes les 5 minutes tant qu'il lui en reste au moins 1. Si ses points de vie tombent à 0, elle est détruite.",
       ],
     ),
@@ -1318,12 +1323,12 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       ],
     ),
     name: EquipmentName.SENDING_STONES,
-    uses: { amount: 1, recharge: SlotRecharge.DAY, rechargeAmount: 'all' },
+    uses: { amount: 1, recharge: SlotRecharge.DAY, rechargeAmount: "all" },
   },
   {
     ...base(
       [
-        'While you wear these light shoes, you can move up, down, and across vertical surfaces and along ceilings, while leaving your hands free. You have a Climb Speed equal to your Speed. However, the slippers don’t allow you to move this way on a slippery surface, such as one covered by ice or oil.',
+        "While you wear these light shoes, you can move up, down, and across vertical surfaces and along ceilings, while leaving your hands free. You have a Climb Speed equal to your Speed. However, the slippers don’t allow you to move this way on a slippery surface, such as one covered by ice or oil.",
       ],
       [
         "Grâce à ces chaussures légères, vous pouvez vous déplacer en hauteur, sur des surfaces verticales et le long des plafonds, tout en gardant les mains libres. Votre vitesse d'ascension est égale à votre vitesse de déplacement. Cependant, ces pantoufles ne vous permettent pas de vous déplacer de cette manière sur une surface glissante, comme une surface verglacée ou huileuse.",
@@ -1335,7 +1340,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'While this polished agate is on your person, you gain a +1 bonus to ability checks and saving throws.',
+        "While this polished agate is on your person, you gain a +1 bonus to ability checks and saving throws.",
       ],
       [
         "Tant que vous portez cette agate polie, vous bénéficiez d'un bonus de +1 aux tests d'attributs et aux jets de sauvegarde.",
@@ -1352,7 +1357,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'While holding this fan, you can cast Gust of Wind (save DC 13) from it. Each subsequent time the fan is used before the next dawn, it has a cumulative 20 percent chance of not working; if the fan fails to work, it tears into useless, nonmagical tatters.',
+        "While holding this fan, you can cast Gust of Wind (save DC 13) from it. Each subsequent time the fan is used before the next dawn, it has a cumulative 20 percent chance of not working; if the fan fails to work, it tears into useless, nonmagical tatters.",
       ],
       [
         "En tenant cet éventail, vous pouvez lancer le sort Bourrasque (jet de sauvegarde DC 13). Chaque fois que l'éventail est utilisé avant l'aube suivante, il y a 20 % de chances supplémentaires qu'il ne fonctionne pas; s'il ne fonctionne pas, il se déchire en lambeaux inutilisables et non magiques.",
@@ -1364,12 +1369,12 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        'While you wear these boots, you have a flying speed equal to your walking speed. You can use the boots to fly for up to 4 hours, all at once or in several shorter flights, each one using a minimum of 1 minute from the duration. If you are flying when the duration expires, you descend at a rate of 30 feet per round until you land.',
+        "While you wear these boots, you have a flying speed equal to your walking speed. You can use the boots to fly for up to 4 hours, all at once or in several shorter flights, each one using a minimum of 1 minute from the duration. If you are flying when the duration expires, you descend at a rate of 30 feet per round until you land.",
         "The boots regain 2 hours of flying capability for every 12 hours they aren't in use.",
       ],
       [
         "Lorsque vous portez ces bottes, votre vitesse de vol est égale à votre vitesse de marche. Vous pouvez voler jusqu'à 4 heures d'affilée ou en plusieurs vols plus courts, chaque vol durant au minimum 1 minute. Si vous êtes en vol lorsque la durée maximale est atteinte, vous descendez à une vitesse de 30 pieds par tour jusqu'à l'atterrissage.",
-        'Les bottes récupèrent 2 heures de capacité de vol pour chaque période de 12 heures où elles ne sont pas utilisées.',
+        "Les bottes récupèrent 2 heures de capacité de vol pour chaque période de 12 heures où elles ne sont pas utilisées.",
       ],
     ),
     name: EquipmentName.WINGED_BOOTS,

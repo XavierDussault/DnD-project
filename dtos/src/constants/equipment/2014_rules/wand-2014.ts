@@ -9,7 +9,7 @@ import { createDescriptionTable } from '~dtos/utils/descriptionsUtils';
 import {
   meetsSpellCastingAtunementCondition,
   rechargeChargesBasedOnDiceRoll,
-} from '~dtos/utils/equipmentUtils';
+} from '~dtos/utils/equipmentBuilderUtils';
 
 const base = (
   rarity: Rarity,
@@ -18,6 +18,7 @@ const base = (
 ) => ({
   rarity,
   image:"https://www.dndbeyond.com/attachments/2/663/wand.jpg",
+  canStack: false,
   weight: 0,
   equipmentType: EquipmentType.WAND,
   isContainer: false,

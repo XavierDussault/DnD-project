@@ -12,7 +12,7 @@ import { createDescriptionTable } from '~dtos/utils/descriptionsUtils';
 import {
   meetsClassAtunementCondition,
   rechargeChargesBasedOnDiceRoll,
-} from '~dtos/utils/equipmentUtils';
+} from '~dtos/utils/equipmentBuilderUtils';
 
 const base = (
   rarity: Rarity,
@@ -26,6 +26,7 @@ const base = (
 ) => ({
   rarity,
   image:"https://www.dndbeyond.com/attachments/2/662/staff.jpg",
+  canStack: false,
   weight: 0,
   equipmentType: EquipmentType.STAFF,
   isContainer: false,

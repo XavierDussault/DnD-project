@@ -38,7 +38,7 @@ async function createNestAppInstance(
   app.useGlobalPipes(new ValidationPipe({ whitelist: true }));
   app.enableCors({
     origin: [
-      'http://localhost:5173',
+      'http://localhost:4000',
       'https://dnd-project-web.web.app',
       'https://dnd-project-web.firebaseapp.com',
     ],

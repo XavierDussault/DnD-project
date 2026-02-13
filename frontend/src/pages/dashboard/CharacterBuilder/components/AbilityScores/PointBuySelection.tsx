@@ -52,11 +52,11 @@ export default function PointBuySelection({
     const costDiff = currentCost - cost.pointCost;
 
     return `${cost.baseScore}${
-      costDiff !== 0
-        ? ` (${Intl.NumberFormat(lang, { signDisplay: "always" }).format(
+      costDiff === 0
+        ? ""
+        : ` (${Intl.NumberFormat(lang, { signDisplay: "always" }).format(
             costDiff,
           )} pts)`
-        : ""
     }`;
   }
 
@@ -78,7 +78,7 @@ export default function PointBuySelection({
   return (
     <>
       <div className="items-center flex flex-col justify-center mt-5">
-        <div className="font-roboto-condensed font-bold mr-[5px] uppercase">
+        <div className="font-roboto-condensed font-bold mr-1.25 uppercase">
           {text.pointsRemaining}
         </div>
         <div className="items-center flex text-2xl leading-[1.2] ">

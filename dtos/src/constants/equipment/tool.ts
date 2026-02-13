@@ -36,6 +36,7 @@ const descriptionFr = (category: ToolCategory, textFr?: string) => {
 const base = (category: ToolCategory, textEn?: string, textFr?: string) => ({
   category,
   image:"https://www.dndbeyond.com/content/1-1-108-0/skins/waterdeep/images/icons/equipment/tool.jpg",
+  canStack:true,
   equipmentType: EquipmentType.TOOL,
   rarity: Rarity.COMMON,
   isContainer: false,
@@ -52,10 +53,23 @@ const base = (category: ToolCategory, textEn?: string, textFr?: string) => ({
   },
 });
 export interface Tool extends Equipment {
-  name: ToolName;
   category: ToolCategory;
   cost: Money;
   weight: number;
+}
+
+export interface Vehicle extends Tool {
+  toolName: ToolName.VEHICLES_LAND | ToolName.VEHICLES_WATER | ToolName.VEHICLES_AIR;
+  cost: Money;
+  speed?: number;
+}
+
+export interface WaterVehicle extends Vehicle {
+  speed: number;
+}
+
+export interface AirVehicle extends Vehicle {
+  speed: number;
 }
 
 export const ALCHEMIST_SUPPLIES: Tool = {
@@ -365,7 +379,7 @@ export const VEHICLES_AIR: Tool = {
   weight: 0,
 };
 
-export const ALL_TOOLS: Tool[] = [
+export const TOOLS_2014: Tool[] = [
   ALCHEMIST_SUPPLIES,
   BREWER_SUPPLIES,
   CALLIGRAPHER_SUPPLIES,

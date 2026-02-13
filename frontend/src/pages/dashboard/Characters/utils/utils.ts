@@ -1,11 +1,11 @@
-import { findReferenceClass } from "~dtos/utils/classNameUtils";
 import { getAbilityScoreModifier } from "~dtos/constants/utils/classes-utils";
 import { Character } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
+import { FeatName } from "~dtos/enums/feat-name";
 import { HitPointsManagement } from "~dtos/enums/hit-points-management";
 import { SpeciesName } from "~dtos/enums/species/species-name";
-import { FeatName } from "~dtos/enums/feat-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { findReferenceClass } from "~dtos/utils/classNameUtils";
 
 export const getTextFromValue = (
   arr: {
@@ -203,8 +203,8 @@ function sumHitDice(
 ): number {
   return hitDice.reduce((total, hitDie) => {
     const [countStr, dieStr] = hitDie.split("d");
-    const count = parseInt(countStr ?? "0", 10);
-    const die = parseInt(dieStr ?? "0", 10);
+    const count = Number.parseInt(countStr ?? "0", 10);
+    const die = Number.parseInt(dieStr ?? "0", 10);
     return total + transform(count, die);
   }, 0);
 }
