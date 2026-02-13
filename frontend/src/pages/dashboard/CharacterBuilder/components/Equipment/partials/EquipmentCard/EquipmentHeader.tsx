@@ -1,4 +1,4 @@
-import Attunement from "@/assets/icons/Attunement.png";
+import Attunement from "@/assets/icons/attunement.png";
 import useScreenSize from "@/hooks/useScreenSize";
 import { clsx } from "clsx";
 import Equipment, { Armor, Weapon } from "~dtos/constants/equipment/equipment";
