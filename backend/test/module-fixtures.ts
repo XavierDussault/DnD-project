@@ -4,10 +4,11 @@ import { ExternalAuthModule } from 'src/auth/external-auth.module';
 import { GoogleOAuth2 } from 'src/auth/infrastructure/google-oauth2';
 import { CharacterRepository } from 'src/character/domain/character-repository';
 import { BaseConfig } from 'src/config/base.config';
+import { InventoryRepository } from 'src/equipment/domain/inventory-repository';
+import { FirestoreService } from 'src/firebase/firestore.service';
 import { RequestLogger } from 'src/logging';
 import { PeopleRepository } from 'src/organization/domain/people-repository';
 import { PrismaService } from 'src/prisma/prisma.service';
-import { FirestoreService } from 'src/firebase/firestore.service';
 
 export function composeMockers(...mfs: MockFactory[]): MockFactory {
   return (token) => {
@@ -61,6 +62,10 @@ export const overrideDb: ModuleFixture = (builder) => {
     findById: jest.fn(),
     deleteById: jest.fn(),
   } as jest.Mocked<CharacterRepository>);
+  builder.overrideProvider(InventoryRepository).useValue({
+    save: jest.fn(),
+    findById: jest.fn(),
+  } as jest.Mocked<InventoryRepository>);
   return (token) => {
     if (token === AccountRepository) {
       return {
@@ -77,6 +82,12 @@ export const overrideDb: ModuleFixture = (builder) => {
         findById: jest.fn(),
         deleteById: jest.fn(),
       } as jest.Mocked<CharacterRepository>;
+    }
+    if (token === InventoryRepository) {
+      return {
+        save: jest.fn(),
+        findById: jest.fn(),
+      } as jest.Mocked<InventoryRepository>;
     }
     if (token === PeopleRepository) {
       return {};
