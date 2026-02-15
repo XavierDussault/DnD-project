@@ -1,15 +1,16 @@
 import { Module } from '@nestjs/common';
 import { DatabaseModule } from 'src/database.module';
-import { CharacterAssembler } from './application/assemblers/character.assembler';
+import { InventoryModule } from 'src/equipment/inventory.module';
 import { CharacterController } from './api/character.controller';
-import { CharacterService } from './application/character.service';
+import { CharacterAssembler } from './application/assemblers/character.assembler';
 import { CharacterBackgroundService } from './application/character-background.service';
 import { CharacterSpeciesService } from './application/character-species.service';
 import { CharacterStatsService } from './application/character-stats.service';
-import { CharacterChoiceModule } from './character-choice.module';
+import { CharacterService } from './application/character.service';
 import { CharacterAbilityModule } from './character-ability.module';
-import { CharacterProficiencyModule } from './character-proficiency.module';
+import { CharacterChoiceModule } from './character-choice.module';
 import { CharacterClassModule } from './character-class.module';
+import { CharacterProficiencyModule } from './character-proficiency.module';
 import { CharacterSpellFactoryModule } from './character-spell-factory.module';
 
 @Module({
@@ -21,6 +22,7 @@ import { CharacterSpellFactoryModule } from './character-spell-factory.module';
     CharacterClassModule,
     CharacterAbilityModule,
     CharacterSpellFactoryModule,
+    InventoryModule,
   ],
   providers: [
     CharacterAssembler,

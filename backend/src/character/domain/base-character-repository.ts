@@ -74,6 +74,7 @@ export type CharacterBaseData = {
   damageImmunity: DamageType[];
   diceGroups: DiceGroup[];
   darkvision: number;
+  inventoryId: string;
 };
 
 export abstract class BaseCharacterRepository<TDbModel>
@@ -260,6 +261,7 @@ export abstract class BaseCharacterRepository<TDbModel>
       damageImmunity: character.damageImmunity,
       diceGroups: character.diceGroups,
       darkvision: character.darkvision,
+      inventoryId: character.inventoryId,
     };
   }
 }

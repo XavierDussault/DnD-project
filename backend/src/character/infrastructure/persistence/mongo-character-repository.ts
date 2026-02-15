@@ -72,6 +72,7 @@ export interface CharacterModel {
   damageResistance: string[];
   damageImmunity: string[];
   diceGroups: Array<{ id: string; rolls: Array<{ dice: number[] }> }>;
+  inventoryId: string;
 }
 import {
   BaseCharacterRepository,

@@ -34,16 +34,12 @@ export function createCharacterDtoFixture(
     diceGroups: [
       {
         id: 'diceGroup0',
-        rolls: [...Array(6)].map(() => ({
+        rolls: [...Array.from({length: 6})].map(() => ({
           dice: [],
         })),
       },
     ],
-    inventory: {
-      items: [],
-      currency: { CP: 0, SP: 0, EP: 0, GP: 0, PP: 0 },
-      possessions: '',
-    },
-    ...(override ?? {}),
+    inventoryId: character.inventoryId,
+    ...(override),
   };
 }
