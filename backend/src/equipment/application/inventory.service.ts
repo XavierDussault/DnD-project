@@ -1,0 +1,208 @@
+import { Inject, Injectable } from '@nestjs/common';
+import { randomUUID } from 'node:crypto';
+import { AccountRepository } from 'src/account/domain/account-repository';
+import { AccountNotFoundException } from 'src/account/domain/exceptions/account-not-found-exception';
+import { CharacterRepository } from 'src/character/domain/character-repository';
+import { EquipmentItem, Inventory } from '~dtos/dto/inventory';
+import { MoneyType } from '~dtos/enums/money-type';
+import { getReferenceEquipment } from '~dtos/utils/equipmentUtils';
+import { AddItemRequest } from '../api/requests/add-item-request';
+import { UpdateCurrencyRequest } from '../api/requests/update-currency-request';
+import { UpdateInventoryRequest } from '../api/requests/update-inventory-request';
+import { UpdatePossessionsRequest } from '../api/requests/update-possessions-request';
+import { CannotUpdateItemException } from '../domain/exceptions/cannot-update-item-exception';
+import { InventoryNotFoundException } from '../domain/exceptions/inventory-not-found-exception';
+import { NeedQuantityToAddException } from '../domain/exceptions/need-quantity-to-add-exception';
+import { InventoryRepository } from '../domain/inventory-repository';
+import { InventoryAssembler } from './assemblers/inventory.assembler';
+
+@Injectable()
+export class InventoryService {
+  constructor(
+    private readonly inventoryAssembler: InventoryAssembler,
+    @Inject(InventoryRepository)
+    private readonly inventoryRepository: InventoryRepository,
+    @Inject(AccountRepository)
+    private readonly accountRepository: AccountRepository,
+    @Inject(CharacterRepository)
+    private readonly characterRepository: CharacterRepository,
+  ) {}
+
+  async findInventory(uid: string, inventoryId: string) {
+    const inventory = await this.getInventory(uid, inventoryId);
+
+    return this.inventoryAssembler.toDto(inventory);
+  }
+
+  async createInventory(characterId: string): Promise<Inventory> {
+    const id = characterId;
+
+    return this.inventoryRepository.save({
+      id,
+      characterId,
+      currency: {
+        [MoneyType.COPPER]: 0,
+        [MoneyType.SILVER]: 0,
+        [MoneyType.ELECTRUM]: 0,
+        [MoneyType.GOLD]: 0,
+        [MoneyType.PLATINUM]: 0,
+      },
+      items: [],
+    });
+  }
+
+  async addItem(uid: string, inventoryId: string, request: AddItemRequest) {
+    return this.getAndUpdateInventory(uid, inventoryId, (inventory) => {
+      if (request.quantity === 0) {
+        throw new NeedQuantityToAddException();
+      }
+
+      inventory.items.push({
+        id: randomUUID(),
+        name: request.name,
+        quantity: request.quantity,
+        isEquipped: false,
+        chargeUsed: request.hasUses ? 0 : undefined,
+        buff: request.buff,
+        content: request.isContainer ? [] : undefined,
+      });
+    });
+  }
+
+  async deleteItem(uid: string, inventoryId: string, itemId: string) {
+    return this.getAndUpdateInventory(uid, inventoryId, (inventory) => {
+      const item = this.findItemInInventory(inventory, itemId);
+      const referenceItem = getReferenceEquipment(item);
+
+      if (referenceItem?.isContainer) {
+        this.removeItemFromInventory(inventory, item.id);
+      } else {
+        this.removeItemFromContainer(inventory, item);
+      }
+    });
+  }
+
+  async updateInventoryItem(
+    uid: string,
+    inventoryId: string,
+    request: UpdateInventoryRequest,
+  ) {
+    return this.getAndUpdateInventory(uid, inventoryId, (inventory) => {
+      const item = this.findItemInInventory(inventory, request.itemId);
+
+      if (!item) {
+        throw new CannotUpdateItemException();
+      }
+
+      item.quantity = request.quantity
+        ? item.quantity + request.quantity
+        : item.quantity;
+      item.isEquipped = request.isEquipped ?? item.isEquipped;
+      item.chargeUsed = request.chargeUsed ?? item.chargeUsed;
+      if (request.newParentId) {
+        if (request.newParentId === inventoryId) {
+          this.removeItemFromContainer(inventory, item);
+          inventory.items = [...inventory.items, item];
+        } else {
+          const newParent = inventory.items.find(
+            (i) => i.id === request.newParentId,
+          );
+          if (!newParent || !newParent.content) {
+            throw new CannotUpdateItemException();
+          }
+          this.removeItemFromInventory(inventory, item.id);
+          newParent.content = [...newParent.content, item];
+        }
+      }
+    });
+  }
+
+  async updateInventoryCurrencies(
+    uid: string,
+    inventoryId: string,
+    request: UpdateCurrencyRequest,
+  ) {
+    return this.getAndUpdateInventory(uid, inventoryId, (inventory) => {
+      (Object.values(MoneyType) as MoneyType[]).forEach((moneyType) => {
+        inventory.currency[moneyType] +=
+          request[moneyType] > 0
+            ? request[moneyType]
+            : Math.min(request[moneyType], 0);
+      });
+    });
+  }
+
+  async updateInventoryPossessions(
+    uid: string,
+    inventoryId: string,
+    request: UpdatePossessionsRequest,
+  ) {
+    return this.getAndUpdateInventory(uid, inventoryId, (inventory) => {
+      inventory.possessions = request.possessions;
+    });
+  }
+
+  private async getAndUpdateInventory(
+    uid: string,
+    inventoryId: string,
+    operation: (inventory: Inventory) => void | Promise<void>,
+  ) {
+    const inventory = await this.getInventory(uid, inventoryId);
+
+    await operation(inventory);
+
+    const updatedInventory = await this.inventoryRepository.save(inventory);
+
+    return this.inventoryAssembler.toDto(updatedInventory);
+  }
+
+  private async getInventory(
+    uid: string,
+    inventoryId: string,
+  ): Promise<Inventory> {
+    const account = await this.accountRepository.findByUserId(uid);
+    if (!account) {
+      throw new AccountNotFoundException();
+    }
+
+    const inventory = await this.inventoryRepository.findById(inventoryId);
+    if (!inventory) {
+      throw new InventoryNotFoundException();
+    }
+
+    const accountCharacters =
+      (await this.characterRepository.findByAccountId(account.id)) ?? [];
+
+    const accountCharacterIds = new Set(accountCharacters.map(({ id }) => id));
+
+    const hasAccess =
+      inventory.characterId && accountCharacterIds.has(inventory.characterId);
+
+    if (!hasAccess) {
+      throw new InventoryNotFoundException();
+    }
+
+    return inventory;
+  }
+
+  private findItemInInventory(inventory: Inventory, itemId: string) {
+    const flatList = inventory.items.flatMap((i) => [i, ...(i.content ?? [])]);
+
+    return flatList.find((i) => i.id === itemId);
+  }
+
+  private removeItemFromContainer(inventory: Inventory, item: EquipmentItem) {
+    const oldParent = inventory.items.find(
+      (i) => i.content?.some((contentItem) => contentItem.id === item.id),
+    );
+    if (oldParent) {
+      oldParent.content = oldParent.content?.filter(
+        (contentItem) => contentItem.id !== item.id,
+      );
+    }
+  }
+
+  private removeItemFromInventory(inventory: Inventory, itemId: string) {
+    inventory.items = inventory.items.filter((i) => i.id !== itemId);
+  }
+}
