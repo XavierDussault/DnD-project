@@ -18,7 +18,6 @@ import { HitPointsManagement } from "~dtos/enums/hit-points-management";
 import { Language } from "~dtos/enums/languages/languages";
 import { Size } from "~dtos/enums/size";
 import { SpeciesName } from "~dtos/enums/species/species-name";
-import { Inventory } from "./inventory";
 
 export interface CharacterUpdatable {
   name: string;
@@ -33,7 +32,6 @@ export interface CharacterUpdatable {
   characteristics: Characteristics;
   notes: CharacterNotes;
   diceGroups: DiceGroup[];
-  inventory: Inventory;
 }
 
 export interface Character extends CharacterUpdatable {
@@ -52,6 +50,7 @@ export interface Character extends CharacterUpdatable {
   conditionImmunity: Condition[];
   damageResistance: DamageType[];
   damageImmunity: DamageType[];
+  inventoryId: string;
 }
 
 export interface PreferenceOptions {
