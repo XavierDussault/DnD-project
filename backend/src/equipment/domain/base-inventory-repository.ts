@@ -1,0 +1,129 @@
+import { Inventory } from '~dtos/dto/inventory';
+import { BuffName } from '~dtos/enums/buff-name';
+import { MoneyType } from '~dtos/enums/money-type';
+import { InventoryNotFoundException } from './exceptions/inventory-not-found-exception';
+import { InventoryRepository } from './inventory-repository';
+
+type InventoryDbContentItem = {
+  id: string;
+  name: string;
+  buff: string | null;
+  quantity: number;
+  isEquipped: boolean;
+  chargeUsed: number | null;
+};
+
+type InventoryDbItem = {
+  id: string;
+  name: string;
+  buff: string | null;
+  quantity: number;
+  isEquipped: boolean;
+  chargeUsed: number | null;
+  content: InventoryDbContentItem[];
+};
+
+export type InventoryDbModel = {
+  id: string;
+  characterId?: string | null;
+  currency: {
+    CP: number;
+    SP: number;
+    EP: number;
+    GP: number;
+    PP: number;
+  };
+  items: InventoryDbItem[];
+  possessions: string | null;
+};
+
+export type InventoryBaseData = Omit<InventoryDbModel, 'id'>;
+
+export abstract class BaseInventoryRepository<TDbModel extends InventoryDbModel>
+  implements InventoryRepository
+{
+  abstract saveToDb(
+    inventory: Inventory,
+    baseData: InventoryBaseData,
+  ): Promise<TDbModel>;
+  abstract findOneFromDbById(id: string): Promise<TDbModel | null>;
+
+  async save(inventory: Inventory): Promise<Inventory> {
+    const baseData = this.mapInventoryToDbData(inventory);
+    const saved = await this.saveToDb(inventory, baseData);
+    return this.mapToInventory(saved);
+  }
+
+  async findById(inventoryId: string): Promise<Inventory> {
+    const result = await this.findOneFromDbById(inventoryId);
+    if (!result) {
+      throw new InventoryNotFoundException();
+    }
+
+    return this.mapToInventory(result);
+  }
+
+  protected mapInventoryToDbData(inventory: Inventory): InventoryBaseData {
+    return {
+      characterId: inventory.characterId ?? null,
+      currency: {
+        CP: inventory.currency[MoneyType.COPPER] ?? 0,
+        SP: inventory.currency[MoneyType.SILVER] ?? 0,
+        EP: inventory.currency[MoneyType.ELECTRUM] ?? 0,
+        GP: inventory.currency[MoneyType.GOLD] ?? 0,
+        PP: inventory.currency[MoneyType.PLATINUM] ?? 0,
+      },
+      possessions: inventory.possessions ?? null,
+      items: inventory.items.map((item) => ({
+        id: item.id,
+        name: item.name,
+        buff: item.buff ?? null,
+        quantity: item.quantity,
+        isEquipped: item.isEquipped,
+        chargeUsed: item.chargeUsed ?? null,
+        content: (item.content ?? []).map((contentItem) => ({
+          id: contentItem.id,
+          name: contentItem.name,
+          buff: contentItem.buff ?? null,
+          quantity: contentItem.quantity,
+          isEquipped: contentItem.isEquipped,
+          chargeUsed: contentItem.chargeUsed ?? null,
+        })),
+      })),
+    };
+  }
+
+  protected mapToInventory(result: InventoryDbModel): Inventory {
+    return {
+      id: result.id,
+      characterId: result.characterId ?? undefined,
+      currency: {
+        [MoneyType.COPPER]: result.currency.CP,
+        [MoneyType.SILVER]: result.currency.SP,
+        [MoneyType.ELECTRUM]: result.currency.EP,
+        [MoneyType.GOLD]: result.currency.GP,
+        [MoneyType.PLATINUM]: result.currency.PP,
+      },
+      items: result.items.map((item) => ({
+        id: item.id,
+        name: item.name,
+        buff: (item.buff as BuffName | null) ?? undefined,
+        quantity: item.quantity,
+        isEquipped: item.isEquipped,
+        chargeUsed: item.chargeUsed ?? undefined,
+        content:
+          item.content.length > 0
+            ? item.content.map((contentItem) => ({
+                id: contentItem.id,
+                name: contentItem.name,
+                buff: (contentItem.buff as BuffName | null) ?? undefined,
+                quantity: contentItem.quantity,
+                isEquipped: contentItem.isEquipped,
+                chargeUsed: contentItem.chargeUsed ?? undefined,
+              }))
+            : undefined,
+      })),
+      possessions: result.possessions ?? undefined,
+    };
+  }
+}
