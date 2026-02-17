@@ -15,12 +15,11 @@ import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { SpeciesName } from "~dtos/enums/species/species-name";
 import EquipmentBuff from "~dtos/types/equipment-buff";
+import { rechargeChargesBasedOnDiceRoll } from "~dtos/utils/commonUtils";
 import {
   meetsAlignmentAtunementCondition,
   meetsLawfulAlignmentAtunementCondition,
   meetsRacialAtunementCondition,
-  rechargeChargesBasedOnDiceRoll,
-  resolveBuffValue,
 } from "~dtos/utils/equipmentBuilderUtils";
 import {
   DAGGER,
@@ -56,6 +55,7 @@ import {
   VORPAL_SWORD_BUFF,
   WEAPON_OF_WARNING_BUFF,
 } from "./buffs-2014";
+import { resolveBuffValue } from "~dtos/utils/buffsUtils";
 
 const base = (
   rarity: Rarity,
@@ -70,7 +70,7 @@ const base = (
   },
 ) => ({
   rarity,
-  image:"https://www.dndbeyond.com/attachments/2/664/weapon.jpg",
+  image: "https://www.dndbeyond.com/attachments/2/664/weapon.jpg",
   canStack: false,
   equipmentType: EquipmentType.WEAPON,
   requireAttunement: {
@@ -121,7 +121,7 @@ const mapWeaponsWithBuffs = (baseWeapon: Weapon, buff: EquipmentBuff) => ({
 export const BASE_WEAPONS_2014: Weapon[] = WEAPON_GROUPS.map((weaponGroup) => ({
   ...weaponGroup,
   name: weaponGroup.name,
-  image:"https://www.dndbeyond.com/attachments/2/664/weapon.jpg",
+  image: "https://www.dndbeyond.com/attachments/2/664/weapon.jpg",
   canStack: false,
   weaponGroup,
   weight: weaponGroup.weight,

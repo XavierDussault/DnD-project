@@ -1,17 +1,18 @@
+import { THIEVES_TOOLS } from "~dtos/constants/equipment/tool";
 import {
   ALL_FIGHTING_STYLES,
   FightingStyle,
 } from "~dtos/constants/fighting-style";
+import { SKILLS } from "~dtos/constants/skills";
+import { AbilityScores, Character } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
-import { OptionGroup, Option, ClassFeature } from "../classes/character-class";
-import { SKILLS } from "~dtos/constants/skills";
-import { THIEVES_TOOLS } from "~dtos/constants/equipment/tool";
 import { Metamagic } from "~dtos/enums/metamagic";
-import { AbilityScores, Character } from "~dtos/dto/character-dto";
 import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
+import { Option, OptionGroup } from "~dtos/types/options";
 import { findReferenceClass } from "~dtos/utils/classNameUtils";
+import { ClassFeature } from "../classes/character-class";
 
 export function getAbilityScoresImprovementBaseOptions(): ClassFeature {
   return {

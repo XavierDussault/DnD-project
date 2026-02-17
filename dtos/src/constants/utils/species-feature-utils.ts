@@ -1,8 +1,8 @@
 import { CHOOSABLE_LANGUAGES, Language } from "~dtos/enums/languages/languages";
 import { SpeciesFeature } from "../species/species";
 import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
-import { OptionGroup } from "../classes/character-class";
 import { Ability } from "~dtos/enums/ability";
+import { OptionGroup } from "~dtos/types/options";
 
 export function createDarkvisionFeature(
   distance: number,

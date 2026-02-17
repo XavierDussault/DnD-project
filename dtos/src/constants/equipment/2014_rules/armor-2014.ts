@@ -19,7 +19,6 @@ import { Rarity } from "~dtos/enums/equipment/rarity";
 import { ABYSSAL, PRIMORDIAL } from "~dtos/enums/languages/languages";
 import { Source } from "~dtos/enums/source";
 import EquipmentBuff from "~dtos/types/equipment-buff";
-import { resolveBuffValue } from "~dtos/utils/equipmentBuilderUtils";
 import {
   ADAMANTINE_BUFF,
   BONUS_BUFFS,
@@ -28,6 +27,7 @@ import {
   RESISTANCE_BUFFS,
   VULNERABILITY_BUFFS,
 } from "./buffs-2014";
+import { resolveBuffValue } from "~dtos/utils/buffsUtils";
 
 const base = (
   rarity: Rarity,

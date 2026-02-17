@@ -1,9 +1,9 @@
-import { CHOOSABLE_LANGUAGES } from "~dtos/enums/languages/languages";
-import { OptionGroup } from "../classes/character-class";
 import { TOOLS_2014 } from "~dtos/constants/equipment/tool";
-import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
-import { FEATS_2014 } from "../feats-2014";
 import { Choices } from "~dtos/dto/character-dto";
+import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
+import { CHOOSABLE_LANGUAGES } from "~dtos/enums/languages/languages";
+import { OptionGroup } from "~dtos/types/options";
+import { FEATS_2014 } from "../feats-2014";
 
 export function getLanguagesChoices(
   section: keyof Choices,
@@ -45,8 +45,8 @@ export function getFeatOptions(
   level?: number,
 ): OptionGroup {
   return {
-    isInfinite: false,
     section,
+    isInfinite: false,
     type: "feats",
     options: FEATS_2014.map((feat) => ({
       text: feat.name,

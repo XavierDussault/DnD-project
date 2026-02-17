@@ -1,5 +1,4 @@
 import { Tool } from "~dtos/constants/equipment/tool";
-import { Choices } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
@@ -14,6 +13,7 @@ import { Language } from "~dtos/enums/languages/languages";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
 import { LimitedUse } from "~dtos/types/limited-use";
+import { OptionGroup } from "~dtos/types/options";
 import RuleReference from "~dtos/types/rule-reference";
 import DescriptionText, { ShortDescription } from "~dtos/utils/DescriptionText";
 import StartingEquipmentItem from "../equipment/starting-equipment";
@@ -69,27 +69,6 @@ export interface SubClass extends Class, DescriptionText {
   }[];
   proficienciesUpgrades?: Partial<ProficienciesOptions>;
 }
-
-export interface OptionGroup {
-  section: keyof Choices;
-  type: string;
-  isInfinite: boolean;
-  options: (Option | DescribedOption)[];
-  upgrades: { level?: number; times: number };
-  uses?: LimitedUse;
-}
-
-export interface Option {
-  value: string;
-  text: string;
-}
-
-export interface SectionedOptions {
-  section: string;
-  options: Option[];
-}
-
-export interface DescribedOption extends Option, DescriptionText {}
 
 export interface ClassFeature extends DescriptionText {
   name: ClassFeatureName | SubClassFeatureName;

@@ -1,18 +1,18 @@
-import Equipment from '~dtos/constants/equipment/equipment';
-import { EquipmentName } from '~dtos/enums/equipment/equipment-name';
-import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
-import { Rarity } from '~dtos/enums/equipment/rarity';
-import { MoneyType } from '~dtos/enums/money-type';
-import { Source } from '~dtos/enums/source';
-import { resolveBuffValue } from "~dtos/utils/equipmentBuilderUtils";
-import { BONUS_BUFFS } from './buffs-2014';
+import Equipment from "~dtos/constants/equipment/equipment";
+import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
+import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
+import { Rarity } from "~dtos/enums/equipment/rarity";
+import { MoneyType } from "~dtos/enums/money-type";
+import { Source } from "~dtos/enums/source";
+import { resolveBuffValue } from "~dtos/utils/buffsUtils";
+import { BONUS_BUFFS } from "./buffs-2014";
 
 const descriptionEn = (itemName: string, isFireArm: boolean) => ({
   paragraphs: [
     {
       content: [
         isFireArm
-          ? 'The ammunition of a firearm is destroyed upon use. Renaissance and modern firearms use bullets.'
+          ? "The ammunition of a firearm is destroyed upon use. Renaissance and modern firearms use bullets."
           : `${itemName} are used with a weapon that has the ammunition property to make a ranged attack. Each time you attack with the weapon, you expend one piece of ammunition. Drawing the ammunition from a quiver, case, or other container is part of the attack (you need a free hand to load a one-handed weapon). At the end of the battle, you can recover half your expended ammunition by taking a minute to search the battlefield.`,
       ],
     },
@@ -36,7 +36,8 @@ const base = (
   isFireArm = false,
 ) => ({
   equipmentType: EquipmentType.AMMUNITION,
-  image:"https://www.dndbeyond.com/content/1-1-108-0/skins/waterdeep/images/icons/equipment/ammunition.jpg",
+  image:
+    "https://www.dndbeyond.com/content/1-1-108-0/skins/waterdeep/images/icons/equipment/ammunition.jpg",
   canStack: true,
   rarity: Rarity.COMMON,
   isContainer: false,
@@ -50,13 +51,13 @@ const base = (
 
 const BASE_AMMUNITIONS: Equipment[] = [
   {
-    ...base('Arrows', 'flèches'),
+    ...base("Arrows", "flèches"),
     name: EquipmentName.ARROWS,
     weight: 1,
     cost: { value: 1, currency: MoneyType.GOLD },
   },
   {
-    ...base('Blowgun needles', 'aiguilles de sarbacane'),
+    ...base("Blowgun needles", "aiguilles de sarbacane"),
     name: EquipmentName.BLOWGUN_NEEDLES,
     weight: 1,
     cost: { value: 1, currency: MoneyType.GOLD },
@@ -73,13 +74,13 @@ const BASE_AMMUNITIONS: Equipment[] = [
     cost: { value: 3, currency: MoneyType.GOLD },
   },
   {
-    ...base('Crossbow Bolts', "carreaux d'arbalète"),
+    ...base("Crossbow Bolts", "carreaux d'arbalète"),
     name: EquipmentName.CROSSBOW_BOLTS,
     weight: 1.5,
     cost: { value: 1, currency: MoneyType.GOLD },
   },
   {
-    ...base('Sling Bullets', 'balle de fonde'),
+    ...base("Sling Bullets", "balle de fonde"),
     name: EquipmentName.SLING_BULLETS,
     weight: 1.5,
     cost: { value: 4, currency: MoneyType.COPPER },
@@ -110,9 +111,9 @@ const MAGIC_AMMUNITIONS: Equipment[] = [
       paragraphs: [
         {
           content: [
-            'An arrow of slaying is a magic weapon meant to slay a particular kind of creature. Some are more focused than others; for example, there are both arrows of dragon slaying and arrows of blue dragon slaying. If a creature belonging to the type, race, or group associated with an arrow of slaying takes damage from the arrow, the creature must make a DC 17 Constitution saving throw, taking an extra 6d10 piercing damage on a failed save, or half as much extra damage on a successful one.',
-            'Once an arrow of slaying deals its extra damage to a creature, it becomes a nonmagical arrow.',
-            'Other types of magic ammunition of this kind exist, such as bolts of slaying meant for a crossbow, though arrows are most common.',
+            "An arrow of slaying is a magic weapon meant to slay a particular kind of creature. Some are more focused than others; for example, there are both arrows of dragon slaying and arrows of blue dragon slaying. If a creature belonging to the type, race, or group associated with an arrow of slaying takes damage from the arrow, the creature must make a DC 17 Constitution saving throw, taking an extra 6d10 piercing damage on a failed save, or half as much extra damage on a successful one.",
+            "Once an arrow of slaying deals its extra damage to a creature, it becomes a nonmagical arrow.",
+            "Other types of magic ammunition of this kind exist, such as bolts of slaying meant for a crossbow, though arrows are most common.",
           ],
         },
       ],

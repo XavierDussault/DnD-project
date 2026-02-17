@@ -1,30 +1,37 @@
+import ArmorCategory from "~dtos/constants/equipment/armor-category";
 import { Character } from "~dtos/dto/character-dto";
 import Money from "~dtos/dto/money";
 import { Ability } from "~dtos/enums/ability";
 import { BuffName } from "~dtos/enums/buff-name";
 import { Condition } from "~dtos/enums/conditions";
 import { DamageType } from "~dtos/enums/damage-type";
+import { ArmorCategoryName } from "~dtos/enums/equipment/armor-category-name";
 import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
 import { ToolName } from "~dtos/enums/equipment/tools/tool-name";
-import { WeaponGroupName, WeaponProperty } from "~dtos/enums/equipment/weapon-classification";
+import {
+  WeaponGroupName,
+  WeaponProperty,
+} from "~dtos/enums/equipment/weapon-classification";
 import { Language } from "~dtos/enums/languages/languages";
-import ArmorCategory from "~dtos/constants/equipment/armor-category";
 import { LimitedUse } from "~dtos/types/limited-use";
 import RuleReference from "~dtos/types/rule-reference";
 import DescriptionText from "~dtos/utils/DescriptionText";
 import { Skill } from "../skills";
 import { SpellName } from "../spells/basic-rules-2014/spell-name";
 import { WeaponGroup } from "./weapon-group";
-import { ArmorCategoryName } from "~dtos/enums/equipment/armor-category-name";
 
-export type AllEquipmentNames = EquipmentName | ArmorCategoryName | WeaponGroupName | ToolName
+export type AllEquipmentNames =
+  | EquipmentName
+  | ArmorCategoryName
+  | WeaponGroupName
+  | ToolName;
 
 export default interface Equipment extends DescriptionText, RuleReference {
   name: AllEquipmentNames;
   equipmentType: EquipmentType;
-  image:string;
+  image: string;
   weight: number;
   cost?: Money;
   rarity: Rarity;
@@ -81,8 +88,8 @@ export interface Scroll extends Equipment {
 export interface Weapon extends Equipment {
   weaponGroup: WeaponGroup;
   properties: WeaponProperty[];
-    reach?: number;
-    range?: { min: number; max: number };
+  reach?: number;
+  range?: { min: number; max: number };
 }
 
 export interface Mount extends Equipment {
