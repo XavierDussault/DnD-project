@@ -4,3 +4,8 @@ export const CHARACTER_KEY = (characterId: string) => [
   "characters",
   characterId,
 ];
+
+export const INVENTORY_KEY = (inventoryId: string) => [
+  "inventories",
+  inventoryId,
+];
