@@ -2,6 +2,7 @@ import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/Equipmen
 import { useState } from "react";
 import Equipment from "~dtos/constants/equipment/equipment";
 import { Character } from "~dtos/dto/character-dto";
+import { Inventory } from "~dtos/dto/inventory";
 import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
 import { EquipmentSectionIds } from ".";
 import EquipmentCard from "./partials/EquipmentCard/EquipmentCard";
@@ -21,12 +22,14 @@ export type CharacterEquipmentItem = {
 
 interface Props {
   readonly character?: Character;
+  readonly inventory?: Inventory;
   readonly sectionText: BuilderEquipmentText["currentInventory"];
   readonly lang: string;
 }
 
 export default function CurrentInventorySection({
-  character,
+  character = undefined,
+  inventory = undefined,
   sectionText,
   lang,
 }: Props) {
@@ -180,7 +183,7 @@ export default function CurrentInventorySection({
       }
     };
 
-    processItems(character?.inventory.items ?? [], "ROOT", false);
+    processItems(inventory?.items ?? [], "ROOT", false);
     return result;
   })();
 
@@ -188,7 +191,7 @@ export default function CurrentInventorySection({
     <>
       <EquipmentSectionHeader
         title={`${sectionText.tabTitle} (${
-          character?.inventory.items.flat().length ?? 0
+          inventory?.items.flat().length ?? 0
         })`}
         endContent={`${sectionText.totalWeight}: ${getTotalWeight(
           mappedEquipmentItems,
@@ -197,7 +200,7 @@ export default function CurrentInventorySection({
         onOpen={setIsOpen}
       />
       <EquipmentSectionBody isOpen={isOpen}>
-        {character?.inventory.items.flat().length ? (
+        {inventory?.items.flat().length ? (
           mappedEquipmentItems.map((item, idx) => (
             <EquipmentCard
               key={`${item.equipment.name}-${idx}`}
