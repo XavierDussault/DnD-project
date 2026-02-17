@@ -40,8 +40,6 @@ function BuilderMenuItem({
   const isFirstOrLast = useMemo(() => isFirst || isLast, [isFirst, isLast]);
   const isRoute = useMemo(() => !!route.tabName, [route.tabName]);
 
-  console.log({ menuRoutes, route, routeIndex, stepNumber });
-
   return (
     isRoute && (
       <div

@@ -1,4 +1,5 @@
 import EquipmentCardText from "@/locales/interfaces/CharacterBuilder/Equipment/EquipmentCardText";
+import useInventory from "@/pages/dashboard/Equipment/hooks/useInventory";
 import { useState } from "react";
 import { Character } from "~dtos/dto/character-dto";
 import { EquipmentSectionIds } from "../..";
@@ -25,8 +26,19 @@ export default function EquipmentCard({
   sectionId,
 }: EquipmentCardProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const { addItem, removeItem, updateItem } = useInventory(
+    character?.inventoryId,
+  );
 
   const handleOnAddClicked = (amountToAdd: number) => {
+    addItem({
+      inventoryId: character?.inventoryId ?? "",
+      quantity: amountToAdd,
+      hasUses: item.equipment.uses !== undefined,
+      isContainer: item.equipment.isContainer,
+      name: item.equipment.name,
+      buff: item.equipment.buff,
+    });
     console.info(
       `Add ${amountToAdd} ${item.equipment.name} to character.inventory`,
     );
