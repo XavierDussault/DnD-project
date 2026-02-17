@@ -39,4 +39,8 @@ export class FirestoreInventoryRepository extends BaseInventoryRepository<Invent
 
     return doc.data() as InventoryDbModel;
   }
+
+  async deleteFromDbById(id: string): Promise<void> {
+    await this.collection.doc(id).delete();
+  }
 }

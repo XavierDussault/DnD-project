@@ -380,8 +380,8 @@ describe('InventoryService', () => {
         },
       );
 
-      expect(result.currency[MoneyType.GOLD]).toBe(8);
-      expect(result.currency[MoneyType.SILVER]).toBe(6);
+      expect(result.currency[MoneyType.GOLD]).toBe(3);
+      expect(result.currency[MoneyType.SILVER]).toBe(0);
     });
   });
 

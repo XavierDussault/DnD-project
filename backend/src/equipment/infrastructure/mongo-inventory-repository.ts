@@ -42,4 +42,8 @@ export class MongoInventoryRepository extends BaseInventoryRepository<InventoryD
 
     return result as InventoryDbModel | null;
   }
+
+  async deleteFromDbById(id: string): Promise<void> {
+    await this.prisma.inventory.delete({ where: { id } });
+  }
 }

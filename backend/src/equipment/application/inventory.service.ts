@@ -51,6 +51,10 @@ export class InventoryService {
     });
   }
 
+  async deleteInventory(inventoryId: string): Promise<void> {
+    return this.inventoryRepository.deleteById(inventoryId);
+  }
+
   async addItem(uid: string, inventoryId: string, request: AddItemRequest) {
     return this.getAndUpdateInventory(uid, inventoryId, (inventory) => {
       if (request.quantity === 0) {
@@ -122,12 +126,15 @@ export class InventoryService {
     inventoryId: string,
     request: UpdateCurrencyRequest,
   ) {
+
     return this.getAndUpdateInventory(uid, inventoryId, (inventory) => {
       (Object.values(MoneyType) as MoneyType[]).forEach((moneyType) => {
-        inventory.currency[moneyType] +=
-          request[moneyType] > 0
-            ? request[moneyType]
-            : Math.min(request[moneyType], 0);
+        if (request[moneyType] !== undefined) {
+          inventory.currency[moneyType] =
+            request[moneyType] > 0
+              ? request[moneyType]
+              : Math.max(request[moneyType], 0);
+        }
       });
     });
   }

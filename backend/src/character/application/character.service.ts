@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { Account } from 'src/account/domain/account';
 import { AccountRepository } from 'src/account/domain/account-repository';
 import { AccountNotFoundException } from 'src/account/domain/exceptions/account-not-found-exception';
+import { InventoryService } from 'src/equipment/application/inventory.service';
 import { MAX_CHARACTERS } from '~dtos/constants/common-constants';
 import { Ability } from '~dtos/enums/ability';
 import { AdvancementType } from '~dtos/enums/advancement-type';
@@ -34,7 +35,6 @@ import { CharacterChoiceService } from './choice/character-choices.service';
 import { CharacterClassSelectionService } from './classSelection/character-classSelection.service';
 import { UpdateSpellStrategyFactory } from './classSelection/spells/action-strategy/update-spell-strategy.factory';
 import { CharacterDto } from './dtos/character.dto';
-import { InventoryService } from 'src/equipment/application/inventory.service';
 @Injectable()
 export class CharacterService {
   private static readonly BASE_ABILITY_SCORE = { baseScore: 8, bonus: 0 };
@@ -75,14 +75,23 @@ export class CharacterService {
     }
 
     const newCharacterId = randomUUID();
-    const {id} =  await this.inventoryService.createInventory(newCharacterId);
+    const { id: inventoryId } =
+      await this.inventoryService.createInventory(newCharacterId);
 
-    const createdCharacter = await this.characterRepository.save(
-      CharacterService.createNewCharacter(account, newCharacterId, id),
-    );
+    try {
+      const createdCharacter = await this.characterRepository.save(
+        CharacterService.createNewCharacter(
+          account,
+          newCharacterId,
+          inventoryId,
+        ),
+      );
 
-
-    return this.characterAssembler.toDto(createdCharacter);
+      return this.characterAssembler.toDto(createdCharacter);
+    } catch (err) {
+      await this.inventoryService.deleteInventory(inventoryId);
+      throw new Error('Failed to create character', { cause: err });
+    }
   }
 
   async deleteCharacter(characterId: string) {
@@ -233,7 +242,11 @@ export class CharacterService {
     );
   }
 
-  private static createNewCharacter(account: Account, characterId: string, inventoryId: string): Character {
+  private static createNewCharacter(
+    account: Account,
+    characterId: string,
+    inventoryId: string,
+  ): Character {
     return {
       id: characterId,
       accountId: account.id,

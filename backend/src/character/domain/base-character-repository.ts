@@ -114,6 +114,13 @@ export abstract class BaseCharacterRepository<TDbModel>
   private mapToCharacter(character): Character {
     return {
       ...character,
+      choices: {
+        classSelection: character.choices?.classSelection ?? [],
+        background: character.choices?.background ?? [],
+        species: character.choices?.species ?? [],
+        abilityScores: character.choices?.abilityScores ?? [],
+        equipment: character.choices?.equipment ?? [],
+      },
       classes: character.classes.map((classLevel) => ({
         name: ClassName[classLevel.name.toUpperCase()],
         level: classLevel.level,

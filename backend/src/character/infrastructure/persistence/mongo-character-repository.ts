@@ -46,6 +46,7 @@ export interface CharacterModel {
     background: Array<{ id: string; value: string; level?: number }>;
     species: Array<{ id: string; value: string; level?: number }>;
     abilityScores: Array<{ id: string; value: string; level?: number }>;
+    equipment: Array<{ id: string; value: string; level?: number }>;
   };
   proficiencies: {
     armor: string[];

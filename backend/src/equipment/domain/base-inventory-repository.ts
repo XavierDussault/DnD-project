@@ -47,6 +47,7 @@ export abstract class BaseInventoryRepository<TDbModel extends InventoryDbModel>
     baseData: InventoryBaseData,
   ): Promise<TDbModel>;
   abstract findOneFromDbById(id: string): Promise<TDbModel | null>;
+  abstract deleteFromDbById(id: string): Promise<void>;
 
   async save(inventory: Inventory): Promise<Inventory> {
     const baseData = this.mapInventoryToDbData(inventory);
@@ -61,6 +62,10 @@ export abstract class BaseInventoryRepository<TDbModel extends InventoryDbModel>
     }
 
     return this.mapToInventory(result);
+  }
+
+  async deleteById(inventoryId: string): Promise<void> {
+    await this.deleteFromDbById(inventoryId);
   }
 
   protected mapInventoryToDbData(inventory: Inventory): InventoryBaseData {
