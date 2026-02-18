@@ -434,6 +434,7 @@ describe('CharacterProficiencyService', () => {
           ],
           species: [{ id: 'sp.tools', level: 0, value: THIEVES_TOOLS.name }],
           abilityScores: [],
+          equipment:[],
         },
       });
 
@@ -457,6 +458,7 @@ describe('CharacterProficiencyService', () => {
           background: [],
           species: [],
           abilityScores: [],
+          equipment:[],
         },
       });
 
@@ -480,6 +482,7 @@ describe('CharacterProficiencyService', () => {
           background: [],
           species: [],
           abilityScores: [],
+          equipment:[],
         },
         background: {
           feature: BackgroundName.GUILD_ARTISAN,
@@ -507,6 +510,7 @@ describe('CharacterProficiencyService', () => {
           background: [],
           species: [],
           abilityScores: [],
+          equipment:[],
         },
         species: { name: SpeciesName.HIGH_ELF, edition: 2014 },
       });
@@ -655,6 +659,7 @@ describe('CharacterProficiencyService', () => {
           ],
           species: [],
           abilityScores: [],
+          equipment:[],
         },
       });
 
@@ -702,6 +707,7 @@ describe('CharacterProficiencyService', () => {
             { id: 'sp.skills', level: 0, value: INSIGHT.name },
           ],
           abilityScores: [],
+          equipment:[],
         },
       });
 
@@ -743,6 +749,7 @@ describe('CharacterProficiencyService', () => {
             { id: 'sp.skills', level: 0, value: INSIGHT.name },
           ],
           abilityScores: [],
+          equipment:[],
         },
         classes: [{ name: ClassName.RANGER, level: 1, edition: 2014 }],
       });
@@ -785,6 +792,7 @@ describe('CharacterProficiencyService', () => {
             { id: 'sp.skills', level: 0, value: INSIGHT.name },
           ],
           abilityScores: [],
+          equipment:[],
         },
         background: {
           feature: BackgroundName.GUILD_ARTISAN,

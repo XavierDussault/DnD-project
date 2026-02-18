@@ -91,6 +91,7 @@ describe('SubclassChoiceHandler', () => {
           background: [],
           species: [],
           abilityScores: [],
+          equipment:[],
         },
       });
 

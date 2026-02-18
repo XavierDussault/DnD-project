@@ -60,6 +60,7 @@ describe('CharacterChoiceService', () => {
           background: [],
           species: [],
           abilityScores: [],
+          equipment:[],
         },
       });
 
@@ -89,6 +90,7 @@ describe('CharacterChoiceService', () => {
           background: [],
           species: [],
           abilityScores: [],
+          equipment:[],
         },
       });
 
@@ -118,6 +120,7 @@ describe('CharacterChoiceService', () => {
           classSelection: [],
           background: [],
           abilityScores: [],
+          equipment:[],
         },
       });
 
@@ -148,6 +151,7 @@ describe('CharacterChoiceService', () => {
           classSelection: [],
           species: [],
           abilityScores: [],
+          equipment:[],
         },
       });
 
@@ -179,6 +183,7 @@ describe('CharacterChoiceService', () => {
           background: [],
           species: [],
           abilityScores: [],
+          equipment:[],
         },
         spells: [findReferenceSpell(SpellName.FIREBALL, 2014)],
       });
@@ -209,6 +214,7 @@ describe('CharacterChoiceService', () => {
           classSelection: [{ id: 'cls', level: 0, value: 'X' }],
           species: [],
           abilityScores: [],
+          equipment:[],
         },
         spells: [findReferenceSpell(SpellName.FIREBALL, 2014)],
       });

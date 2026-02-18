@@ -25,6 +25,7 @@ describe('AbilityBaseScoreChoiceHandler', () => {
         background: [],
         classSelection: [],
         species: [],
+        equipment:[],
       },
     });
   });

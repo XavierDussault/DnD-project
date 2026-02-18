@@ -85,7 +85,7 @@ describe('BackgroundChoiceHandler', () => {
           ],
           species: [],
           abilityScores: [],
-          equipment:[]
+          equipment:[],
         },
       });
 

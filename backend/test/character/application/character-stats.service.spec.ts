@@ -64,6 +64,7 @@ describe('CharacterStatsService', () => {
         classSelection: [],
         species: [],
         abilityScores: [],
+        equipment:[],
       };
 
       const result = service.calculateAbilityScores(choices, abilityScores);
@@ -91,6 +92,7 @@ describe('CharacterStatsService', () => {
           { id: 'abilityScores.Wisdom', value: Ability.WISDOM, level: 1 },
         ],
         abilityScores: [],
+        equipment:[],
       };
 
       const result = service.calculateAbilityScores(choices, abilityScores);
@@ -123,6 +125,7 @@ describe('CharacterStatsService', () => {
         classSelection: [],
         species: [],
         abilityScores: [],
+        equipment:[],
       };
 
       const result = service.calculateAbilityScores(choices, abilityScores);
@@ -159,6 +162,7 @@ describe('CharacterStatsService', () => {
           ],
           background: [],
           abilityScores: [],
+          equipment:[],
         },
       });
 
@@ -176,6 +180,7 @@ describe('CharacterStatsService', () => {
           species: [],
           background: [],
           abilityScores: [],
+          equipment:[],
         },
       });
 

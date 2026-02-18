@@ -229,6 +229,7 @@ describe('FeatChoiceHandler', () => {
           background: [],
           species: [],
           abilityScores: [],
+          equipment:[],
         },
       });
 
@@ -273,6 +274,7 @@ describe('FeatChoiceHandler', () => {
           background: [],
           species: [],
           abilityScores: [],
+          equipment:[],
         },
       });
 

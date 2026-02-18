@@ -17,6 +17,7 @@ describe('CharacterAbilityService', () => {
         background: [],
         classSelection: [],
         species: [],
+        equipment:[],
       },
       abilityScores: {
         Charisma: {
