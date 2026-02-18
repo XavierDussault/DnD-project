@@ -6,6 +6,7 @@ import { Character } from 'src/character/domain/character';
 import { CharacterRepository } from 'src/character/domain/character-repository';
 import { EquipmentItemAssembler } from 'src/equipment/application/assemblers/equipment-item.assembler';
 import { InventoryAssembler } from 'src/equipment/application/assemblers/inventory.assembler';
+import { InventoryEquipRulesService } from 'src/equipment/application/inventory-equip-rules.service';
 import { InventoryService } from 'src/equipment/application/inventory.service';
 import { CannotUpdateItemException } from 'src/equipment/domain/exceptions/cannot-update-item-exception';
 import { InventoryNotFoundException } from 'src/equipment/domain/exceptions/inventory-not-found-exception';
@@ -13,6 +14,7 @@ import { NeedQuantityToAddException } from 'src/equipment/domain/exceptions/need
 import { InventoryRepository } from 'src/equipment/domain/inventory-repository';
 import { createAccountFixture } from 'test/account/domain/account.fixture';
 import { composeMockers, overrideDb } from 'test/module-fixtures';
+import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
 import { MoneyType } from '~dtos/enums/money-type';
 import { getReferenceEquipment } from '~dtos/utils/equipmentUtils';
 import { createInventoryFixture } from '../domain/inventory.fixture';
@@ -29,13 +31,22 @@ describe('InventoryService', () => {
   const USER_ID = 'user-id';
 
   let inventoryService: InventoryService;
+  let inventoryEquipRulesService: jest.Mocked<InventoryEquipRulesService>;
   let inventoryRepository: jest.Mocked<InventoryRepository>;
   let accountRepository: jest.Mocked<AccountRepository>;
   let characterRepository: jest.Mocked<CharacterRepository>;
 
   beforeEach(async () => {
     const moduleSetup = Test.createTestingModule({
-      providers: [InventoryService, InventoryAssembler, EquipmentItemAssembler],
+      providers: [
+        InventoryService,
+        InventoryAssembler,
+        EquipmentItemAssembler,
+        {
+          provide: InventoryEquipRulesService,
+          useValue: { normalizeEquippedItems: jest.fn() },
+        },
+      ],
     });
 
     moduleSetup.useMocker(composeMockers(overrideDb(moduleSetup)));
@@ -43,6 +54,7 @@ describe('InventoryService', () => {
     const module = await moduleSetup.compile();
 
     inventoryService = module.get<InventoryService>(InventoryService);
+    inventoryEquipRulesService = module.get(InventoryEquipRulesService);
     inventoryRepository = module.get(InventoryRepository);
     accountRepository = module.get(AccountRepository);
     characterRepository = module.get(CharacterRepository);
@@ -297,15 +309,11 @@ describe('InventoryService', () => {
       inventory.items = [item, parent];
       inventoryRepository.findById.mockResolvedValue(inventory);
 
-      await inventoryService.updateInventoryItem(
-        USER_ID,
-        inventory.id,
-        {
-          inventoryId: inventory.id,
-          itemId: 'item-id',
-          newParentId: 'new-parent-id',
-        },
-      );
+      await inventoryService.updateInventoryItem(USER_ID, inventory.id, {
+        inventoryId: inventory.id,
+        itemId: 'item-id',
+        newParentId: 'new-parent-id',
+      });
 
       expect(parent.content).toHaveLength(1);
       expect(parent.content[0].id).toBe('item-id');
@@ -398,6 +406,67 @@ describe('InventoryService', () => {
 
       expect(inventoryRepository.save).toHaveBeenCalled();
       expect(result.possessions).toBe('new possessions');
+    });
+  });
+
+  describe('reconcileEquippedItems', () => {
+    it('should throw InventoryNotFoundException when inventory does not exist', async () => {
+      inventoryRepository.findById.mockResolvedValue(null);
+
+      await expect(
+        inventoryService.reconcileEquippedItems('missing-inventory-id'),
+      ).rejects.toThrow(InventoryNotFoundException);
+    });
+
+    it('should not normalize or save when no item is equipped', async () => {
+      const inventory = createInventoryFixture();
+      inventory.items = [
+        { id: 'item-1', name: 'Rope', quantity: 1, isEquipped: false },
+      ];
+      inventoryRepository.findById.mockResolvedValue(inventory);
+
+      await inventoryService.reconcileEquippedItems(inventory.id);
+
+      expect(
+        inventoryEquipRulesService.normalizeEquippedItems,
+      ).not.toHaveBeenCalled();
+      expect(inventoryRepository.save).not.toHaveBeenCalled();
+    });
+
+    it('should normalize with equipped weapon as prioritized item and save inventory', async () => {
+      const inventory = createInventoryFixture();
+      const equippedArmor = {
+        id: 'armor-1',
+        name: 'Shield',
+        quantity: 1,
+        isEquipped: true,
+      };
+      const equippedWeapon = {
+        id: 'weapon-1',
+        name: 'Longsword',
+        quantity: 1,
+        isEquipped: true,
+      };
+      inventory.items = [equippedArmor, equippedWeapon];
+      inventoryRepository.findById.mockResolvedValue(inventory);
+
+      (getReferenceEquipment as jest.Mock).mockImplementation((item) => {
+        if (item.name === 'Longsword') {
+          return { equipmentType: EquipmentType.WEAPON };
+        }
+        if (item.name === 'Shield') {
+          return { equipmentType: EquipmentType.ARMOR };
+        }
+        return { isContainer: false };
+      });
+
+      await inventoryService.reconcileEquippedItems(inventory.id);
+
+      expect(inventoryEquipRulesService.normalizeEquippedItems).toHaveBeenCalledWith(
+        inventory,
+        equippedWeapon,
+      );
+      expect(inventoryRepository.save).toHaveBeenCalledWith(inventory);
     });
   });
 });
