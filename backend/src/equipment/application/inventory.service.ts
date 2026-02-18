@@ -4,6 +4,7 @@ import { AccountRepository } from 'src/account/domain/account-repository';
 import { AccountNotFoundException } from 'src/account/domain/exceptions/account-not-found-exception';
 import { CharacterRepository } from 'src/character/domain/character-repository';
 import { EquipmentItem, Inventory } from '~dtos/dto/inventory';
+import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
 import { MoneyType } from '~dtos/enums/money-type';
 import { getReferenceEquipment } from '~dtos/utils/equipmentUtils';
 import { AddItemRequest } from '../api/requests/add-item-request';
@@ -15,6 +16,7 @@ import { InventoryNotFoundException } from '../domain/exceptions/inventory-not-f
 import { NeedQuantityToAddException } from '../domain/exceptions/need-quantity-to-add-exception';
 import { InventoryRepository } from '../domain/inventory-repository';
 import { InventoryAssembler } from './assemblers/inventory.assembler';
+import { InventoryEquipRulesService } from './inventory-equip-rules.service';
 
 @Injectable()
 export class InventoryService {
@@ -26,6 +28,8 @@ export class InventoryService {
     private readonly accountRepository: AccountRepository,
     @Inject(CharacterRepository)
     private readonly characterRepository: CharacterRepository,
+    @Inject(InventoryEquipRulesService)
+    private readonly inventoryEquipRulesService: InventoryEquipRulesService,
   ) {}
 
   async findInventory(uid: string, inventoryId: string) {
@@ -91,7 +95,7 @@ export class InventoryService {
     inventoryId: string,
     request: UpdateInventoryRequest,
   ) {
-    return this.getAndUpdateInventory(uid, inventoryId, (inventory) => {
+    return this.getAndUpdateInventory(uid, inventoryId, async (inventory) => {
       const item = this.findItemInInventory(inventory, request.itemId);
 
       if (!item) {
@@ -99,7 +103,15 @@ export class InventoryService {
       }
 
       item.quantity = request.quantity ?? item.quantity;
-      item.isEquipped = request.isEquipped ?? item.isEquipped;
+      if (request.isEquipped !== undefined) {
+        item.isEquipped = request.isEquipped;
+        if (request.isEquipped) {
+          await this.inventoryEquipRulesService.normalizeEquippedItems(
+            inventory,
+            item,
+          );
+        }
+      }
       item.chargeUsed = request.chargeUsed ?? item.chargeUsed;
       if (request.newParentId) {
         if (request.newParentId === inventoryId) {
@@ -109,7 +121,7 @@ export class InventoryService {
           const newParent = inventory.items.find(
             (i) => i.id === request.newParentId,
           );
-          if (!newParent || !newParent.content) {
+          if (!newParent?.content) {
             throw new CannotUpdateItemException();
           }
           this.removeItemFromInventory(inventory, item.id);
@@ -144,6 +156,36 @@ export class InventoryService {
     return this.getAndUpdateInventory(uid, inventoryId, (inventory) => {
       inventory.possessions = request.possessions;
     });
+  }
+
+  async reconcileEquippedItems(inventoryId: string): Promise<void> {
+    const inventory = await this.inventoryRepository.findById(inventoryId);
+    if (!inventory) {
+      throw new InventoryNotFoundException();
+    }
+
+    const allItems = inventory.items.flatMap((item) => [
+      item,
+      ...(item.content ?? []),
+    ]);
+
+    const prioritizedItem =
+      allItems.find(
+        (item) =>
+          item.isEquipped &&
+          getReferenceEquipment(item)?.equipmentType === EquipmentType.WEAPON,
+      ) ?? allItems.find((item) => item.isEquipped);
+
+    if (!prioritizedItem) {
+      return;
+    }
+
+    await this.inventoryEquipRulesService.normalizeEquippedItems(
+      inventory,
+      prioritizedItem,
+    );
+
+    await this.inventoryRepository.save(inventory);
   }
 
   private async getAndUpdateInventory(
