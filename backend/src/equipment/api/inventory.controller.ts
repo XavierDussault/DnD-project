@@ -3,8 +3,8 @@ import { User } from 'src/auth/api/decorators/auth-user.decorator';
 import { AuthUser } from 'src/auth/domain/auth-user';
 import { InventoryService } from '../application/inventory.service';
 import { AddItemRequest } from './requests/add-item-request';
-import { UpdateInventoryRequest } from './requests/update-inventory-request';
 import { UpdateCurrencyRequest } from './requests/update-currency-request';
+import { UpdateInventoryRequest } from './requests/update-inventory-request';
 import { UpdatePossessionsRequest } from './requests/update-possessions-request';
 
 @Controller('inventory')
@@ -37,22 +37,30 @@ export class InventoryController {
     return this.inventoryService.updateInventoryItem(uid, inventoryId, request);
   }
 
-   @Patch(':inventoryId/updateCurrencies')
+  @Patch(':inventoryId/updateCurrencies')
   async updateInventoryCurrencies(
     @User() { uid }: AuthUser,
     @Param('inventoryId') inventoryId: string,
     @Body() request: UpdateCurrencyRequest,
   ) {
-    return this.inventoryService.updateInventoryCurrencies(uid, inventoryId, request);
+    return this.inventoryService.updateInventoryCurrencies(
+      uid,
+      inventoryId,
+      request,
+    );
   }
 
-     @Patch(':inventoryId/updatePossessions')
+  @Patch(':inventoryId/updatePossessions')
   async updateInventoryPossessions(
     @User() { uid }: AuthUser,
     @Param('inventoryId') inventoryId: string,
     @Body() request: UpdatePossessionsRequest,
   ) {
-    return this.inventoryService.updateInventoryPossessions(uid, inventoryId, request);
+    return this.inventoryService.updateInventoryPossessions(
+      uid,
+      inventoryId,
+      request,
+    );
   }
 
   @Patch(':inventoryId/:itemId')

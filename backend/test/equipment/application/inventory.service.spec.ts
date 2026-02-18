@@ -264,7 +264,7 @@ describe('InventoryService', () => {
         {
           inventoryId: inventory.id,
           itemId: 'item-id',
-          quantity: 3,
+          quantity: 2,
           isEquipped: true,
           chargeUsed: 1,
         },
@@ -272,7 +272,7 @@ describe('InventoryService', () => {
 
       expect(result.items[0]).toMatchObject({
         id: 'item-id',
-        quantity: 5,
+        quantity: 2,
         isEquipped: true,
         chargeUsed: 1,
       });

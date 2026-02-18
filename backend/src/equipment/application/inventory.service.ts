@@ -98,9 +98,7 @@ export class InventoryService {
         throw new CannotUpdateItemException();
       }
 
-      item.quantity = request.quantity
-        ? item.quantity + request.quantity
-        : item.quantity;
+      item.quantity = request.quantity ?? item.quantity;
       item.isEquipped = request.isEquipped ?? item.isEquipped;
       item.chargeUsed = request.chargeUsed ?? item.chargeUsed;
       if (request.newParentId) {
@@ -126,7 +124,6 @@ export class InventoryService {
     inventoryId: string,
     request: UpdateCurrencyRequest,
   ) {
-
     return this.getAndUpdateInventory(uid, inventoryId, (inventory) => {
       (Object.values(MoneyType) as MoneyType[]).forEach((moneyType) => {
         if (request[moneyType] !== undefined) {
@@ -206,6 +203,8 @@ export class InventoryService {
       oldParent.content = oldParent.content?.filter(
         (contentItem) => contentItem.id !== item.id,
       );
+    } else {
+      this.removeItemFromInventory(inventory, item.id);
     }
   }
 

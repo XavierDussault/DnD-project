@@ -55,8 +55,8 @@ function useInventory(inventoryId = "") {
     (data: UpdatePossessionsRequest) =>
       updateCharacterPossessions(inventoryId, data),
   );
-  const removeItem = useGenericMutation((data: string) =>
-    removeInventoryItem(inventoryId, data),
+  const removeItem = useGenericMutation((itemId: string) =>
+    removeInventoryItem(inventoryId, itemId),
   );
 
   const isPending = [

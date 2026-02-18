@@ -7,11 +7,11 @@ import EquipmentPropertiesSection from "./EquipmentPropertiesSection";
 import EquipmentSpellSection from "./EquipmentSpellSection";
 
 interface Props extends Omit<EquipmentCardProps, "sectionId"> {
-  readonly isAdded?: boolean;
   readonly onAddClicked: (amountToAdd: number) => void;
   readonly onRemoveClicked: () => void;
   readonly onEquipClicked: () => void;
   readonly onUnequipClicked: () => void;
+  readonly onChargeUpdated: (chargeUsed: number) => void;
 }
 
 export default function EquipmentDescription({
@@ -20,11 +20,11 @@ export default function EquipmentDescription({
   lang,
   isReadonly = true,
   text,
-  isAdded = false,
   onAddClicked,
   onRemoveClicked,
   onEquipClicked,
   onUnequipClicked,
+  onChargeUpdated,
 }: Props) {
   const DESCRIPTION_TEXT = text.description;
 
@@ -65,6 +65,7 @@ export default function EquipmentDescription({
             <EquipmentChargesSection
               item={item}
               text={DESCRIPTION_TEXT.charges}
+              onChargeUpdated={onChargeUpdated}
             />
           )}
           {!isReadonly && item.equipment.spells && (
@@ -86,7 +87,7 @@ export default function EquipmentDescription({
       <EquipmentActionsSection
         item={item}
         text={DESCRIPTION_TEXT.actions}
-        isAdded={isAdded}
+        isEquipped={item.isEquipped}
         isReadonly={isReadonly}
         onAddClicked={onAddClicked}
         onRemoveClicked={onRemoveClicked}

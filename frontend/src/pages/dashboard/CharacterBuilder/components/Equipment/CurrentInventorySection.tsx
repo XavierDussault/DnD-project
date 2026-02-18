@@ -2,7 +2,7 @@ import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/Equipmen
 import { useState } from "react";
 import Equipment from "~dtos/constants/equipment/equipment";
 import { Character } from "~dtos/dto/character-dto";
-import { Inventory } from "~dtos/dto/inventory";
+import { EquipmentItem, Inventory } from "~dtos/dto/inventory";
 import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
 import { EquipmentSectionIds } from ".";
 import EquipmentCard from "./partials/EquipmentCard/EquipmentCard";
@@ -11,6 +11,7 @@ import EquipmentSectionHeader from "./partials/EquipmentSectionHeader";
 import { getTotalWeight } from "./utils/equipmentUtils";
 
 export type CharacterEquipmentItem = {
+  itemId: string;
   equipment: Equipment;
   quantity: number;
   isEquipped: boolean;
@@ -39,6 +40,7 @@ export default function CurrentInventorySection({
     const result: CharacterEquipmentItem[] = [];
 
     const pushNonStackable = (
+      itemId: string,
       equipment: Equipment,
       quantity: number,
       isEquipped: boolean,
@@ -49,6 +51,7 @@ export default function CurrentInventorySection({
     ) => {
       for (let i = 0; i < quantity; i += 1) {
         result.push({
+          itemId,
           equipment,
           hasParentContainer,
           isEquipped,
@@ -61,13 +64,14 @@ export default function CurrentInventorySection({
     };
 
     const handleStackableItem = (
-      item: any,
+      item: EquipmentItem & { content?: EquipmentItem[] },
       equipment: Equipment,
       containerKey: string,
       hasParentContainer: boolean,
       stackMap: Map<
         string,
         {
+          itemId: string;
           equipment: Equipment;
           quantity: number;
           isEquipped: boolean;
@@ -90,6 +94,7 @@ export default function CurrentInventorySection({
         stackMap.set(key, {
           equipment,
           hasParentContainer,
+          itemId: item.id,
           quantity: addQty,
           isEquipped: item.isEquipped,
           chargeUsed: item.chargeUsed,
@@ -100,13 +105,14 @@ export default function CurrentInventorySection({
     };
 
     const handleItem = (
-      item: any,
+      item: EquipmentItem & { content?: EquipmentItem[] },
       equipment: Equipment,
       containerKey: string,
       hasParentContainer: boolean,
       stackMap: Map<
         string,
         {
+          itemId: string;
           equipment: Equipment;
           quantity: number;
           isEquipped: boolean;
@@ -132,6 +138,7 @@ export default function CurrentInventorySection({
       } else {
         const qty = item.quantity ?? 1;
         pushNonStackable(
+          item.id,
           equipment,
           qty,
           item.isEquipped,
@@ -144,13 +151,14 @@ export default function CurrentInventorySection({
     };
 
     const processItems = (
-      items: any[],
+      items: EquipmentItem[],
       containerKey: string,
       hasParentContainer: boolean,
     ) => {
       const stackMap = new Map<
         string,
         {
+          itemId: string;
           equipment: Equipment;
           quantity: number;
           isEquipped: boolean;
@@ -172,6 +180,7 @@ export default function CurrentInventorySection({
 
       for (const [, v] of stackMap) {
         result.push({
+          itemId: v.itemId,
           equipment: v.equipment,
           quantity: v.quantity,
           isEquipped: v.isEquipped,
@@ -209,6 +218,7 @@ export default function CurrentInventorySection({
               lang={lang}
               text={sectionText.equipmentCard}
               sectionId={EquipmentSectionIds.CURRENT_INVENTORY}
+              isReadonly={false}
             />
           ))
         ) : (

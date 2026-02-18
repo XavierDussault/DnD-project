@@ -70,6 +70,7 @@ export default function AddInventoryItemsSection({
           <EquipmentCard
             key={`${nameLabel}-${idx}`}
             item={{
+              itemId:"",
               equipment,
               isEquipped: false,
               quantity: 0,
@@ -81,6 +82,7 @@ export default function AddInventoryItemsSection({
             lang={lang}
             text={sectionText.equipmentCard}
             sectionId={EquipmentSectionIds.ADD_ITEMS}
+            isReadonly={true}
           />
         ))}
 

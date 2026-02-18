@@ -31,29 +31,49 @@ export default function EquipmentCard({
   );
 
   const handleOnAddClicked = (amountToAdd: number) => {
-    addItem({
-      inventoryId: character?.inventoryId ?? "",
-      quantity: amountToAdd,
-      hasUses: item.equipment.uses !== undefined,
-      isContainer: item.equipment.isContainer,
-      name: item.equipment.name,
-      buff: item.equipment.buff,
-    });
-    console.info(
-      `Add ${amountToAdd} ${item.equipment.name} to character.inventory`,
-    );
+    item.itemId
+      ? updateItem({
+          itemId: item.itemId,
+          inventoryId: character?.inventoryId ?? "",
+          quantity: amountToAdd,
+        })
+      : addItem({
+          inventoryId: character?.inventoryId ?? "",
+          quantity: amountToAdd,
+          hasUses: item.equipment.uses !== undefined,
+          isContainer: item.equipment.isContainer,
+          name: item.equipment.name,
+          buff: item.equipment.buff,
+        });
   };
 
   const handleOnRemoveClicked = () => {
+    removeItem(item.itemId);
     console.info(`Remove ${item.equipment.name} from character.inventory`);
   };
 
   const handleOnEquipClicked = () => {
-    console.info(`Equip ${item.equipment.name} to character.equipment`);
+    updateItem({
+      itemId: item.itemId,
+      inventoryId: character?.inventoryId ?? "",
+      isEquipped: true,
+    });
   };
 
   const handleOnUnequipClicked = () => {
-    console.info(`Unequip ${item.equipment.name} from character.equipment`);
+    updateItem({
+      itemId: item.itemId,
+      inventoryId: character?.inventoryId ?? "",
+      isEquipped: false,
+    });
+  };
+
+  const handleUpdateCharges = (chargeUsed: number) => {
+    updateItem({
+      itemId: item.itemId,
+      inventoryId: character?.inventoryId ?? "",
+      chargeUsed,
+    });
   };
 
   return (
@@ -81,6 +101,7 @@ export default function EquipmentCard({
           onRemoveClicked={handleOnRemoveClicked}
           onEquipClicked={handleOnEquipClicked}
           onUnequipClicked={handleOnUnequipClicked}
+          onChargeUpdated={handleUpdateCharges}
         />
       </ToggableBody>
     </div>

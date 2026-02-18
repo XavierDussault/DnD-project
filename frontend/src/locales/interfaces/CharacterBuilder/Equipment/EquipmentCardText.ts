@@ -55,8 +55,10 @@ export default interface EquipmentCardText {
       equip: string;
       unequip: string;
       addItem: string;
+      save: string;
       removeItem: string;
       amountToAdd: string;
+      totalQuantity: string;
     };
     properties: {
       yes: string;

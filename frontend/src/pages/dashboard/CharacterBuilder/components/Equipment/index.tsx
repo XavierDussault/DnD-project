@@ -71,6 +71,7 @@ function Main() {
               />
               <CurrentInventorySection
                 character={character}
+                inventory={inventory}
                 sectionText={EQUIPMENT_PAGE_TEXT.currentInventory}
                 lang={lang}
               />
