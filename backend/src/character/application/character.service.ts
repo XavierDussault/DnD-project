@@ -9,6 +9,7 @@ import { Ability } from '~dtos/enums/ability';
 import { AdvancementType } from '~dtos/enums/advancement-type';
 import { ClassName } from '~dtos/enums/class-name';
 import { EncumbraceType } from '~dtos/enums/encumbrance-type';
+import { FeatName } from '~dtos/enums/feat-name';
 import { HitPointsManagement } from '~dtos/enums/hit-points-management';
 import { DiceGroupAction } from '~dtos/enums/requests/DiceGroupAction';
 import { SpellAction } from '~dtos/enums/requests/SpellAction';
@@ -181,9 +182,29 @@ export class CharacterService {
     characterId: string,
     request: UpdateChoiceRequest,
   ) {
-    return this.getAndUpdateCharacter(characterId, (character) => {
-      this.choiceService.updateCharacterChoice(character, request);
-    });
+    const character = await this.getCharacter(characterId);
+
+    const existingChoice = character.choices[request.section].find(
+      (choice) => choice.id === request.id,
+    );
+    const hadDualWielder = existingChoice?.value === FeatName.DUAL_WIELDER;
+
+    const characterDto = await this.getAndUpdateCharacter(
+      characterId,
+      (character) => {
+        this.choiceService.updateCharacterChoice(character, request);
+      },
+    );
+
+    const isFeatChoice = request.id.includes('feats.');
+
+    if (isFeatChoice && hadDualWielder) {
+      await this.inventoryService.reconcileEquippedItems(
+        character.inventoryId,
+      );
+    }
+
+    return characterDto;
   }
 
   async updateSpells(

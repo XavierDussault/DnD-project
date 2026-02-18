@@ -4,6 +4,7 @@ import { Character } from 'src/character/domain/character';
 import { CharacterRepository } from 'src/character/domain/character-repository';
 import { EquipmentItemAssembler } from 'src/equipment/application/assemblers/equipment-item.assembler';
 import { InventoryAssembler } from 'src/equipment/application/assemblers/inventory.assembler';
+import { InventoryEquipRulesService } from 'src/equipment/application/inventory-equip-rules.service';
 import { InventoryService } from 'src/equipment/application/inventory.service';
 import { InventoryRepository } from 'src/equipment/domain/inventory-repository';
 import { InventoryModule } from 'src/equipment/inventory.module';
@@ -41,7 +42,12 @@ describe('InventoryController (e2e)', () => {
   beforeAll(async () => {
     const { app: application, get } = await setupE2ETest({
       module: InventoryModule,
-      providers: [InventoryService, InventoryAssembler, EquipmentItemAssembler],
+      providers: [
+        InventoryService,
+        InventoryAssembler,
+        EquipmentItemAssembler,
+        InventoryEquipRulesService,
+      ],
       useMockers: true,
     });
 

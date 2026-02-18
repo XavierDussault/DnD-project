@@ -35,10 +35,12 @@ describe('CharacterService', () => {
   };
   const inventoryService = {
     createInventory: jest.fn(),
+    reconcileEquippedItems: jest.fn(),
   };
   const assembler = { toDto: jest.fn(), toDtos: jest.fn() };
   let character: Character;
   beforeEach(async () => {
+    jest.clearAllMocks();
     character = createCharacterFixture();
 
     const moduleSetup = Test.createTestingModule({
@@ -223,4 +225,5 @@ describe('CharacterService', () => {
       });
     });
   });
+
 });

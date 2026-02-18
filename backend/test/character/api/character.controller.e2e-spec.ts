@@ -27,6 +27,7 @@ import { Character } from 'src/character/domain/character';
 import { CharacterRepository } from 'src/character/domain/character-repository';
 import { EquipmentItemAssembler } from 'src/equipment/application/assemblers/equipment-item.assembler';
 import { InventoryAssembler } from 'src/equipment/application/assemblers/inventory.assembler';
+import { InventoryEquipRulesService } from 'src/equipment/application/inventory-equip-rules.service';
 import { InventoryService } from 'src/equipment/application/inventory.service';
 import { InventoryRepository } from 'src/equipment/domain/inventory-repository';
 import * as request from 'supertest';
@@ -68,6 +69,7 @@ describe('CharacterController (e2e)', () => {
         CharacterSpellService,
         CharacterAbilityService,
         InventoryService,
+        InventoryEquipRulesService,
         InventoryAssembler,
         EquipmentItemAssembler,
         UpdateSpellStrategyFactory,
