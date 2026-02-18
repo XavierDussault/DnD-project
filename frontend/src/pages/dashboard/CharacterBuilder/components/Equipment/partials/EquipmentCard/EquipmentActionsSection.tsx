@@ -10,7 +10,6 @@ interface Props {
   readonly item: CharacterEquipmentItem;
   readonly isReadonly?: boolean;
   readonly text: EquipmentCardText["description"]["actions"];
-  readonly isEquipped?: boolean;
   readonly onAddClicked: (amountToAdd: number) => void;
   readonly onRemoveClicked: () => void;
   readonly onEquipClicked: () => void;
@@ -21,15 +20,16 @@ export default function EquipmentActionsSection({
   item,
   isReadonly = true,
   text,
-  isEquipped = false,
   onAddClicked,
   onRemoveClicked,
   onEquipClicked,
   onUnequipClicked,
 }: Props) {
   const { setValue, getValues, watch } = useFormContext();
-  const fieldName = item.itemId
-    ? `update-${item.equipment.name}-${item.itemId}`
+  const { id: itemId, quantity: qty, isEquipped } = item.item;
+
+  const fieldName = itemId
+    ? `update-${item.equipment.name}-${itemId}`
     : `add-${item.equipment.name}`;
 
   const getCurrentFieldValue = () => {
@@ -40,7 +40,6 @@ export default function EquipmentActionsSection({
       return Number(formValue);
     }
 
-    const qty = item.quantity;
     if (isReadonly) {
       return Number(qty && qty > 0 ? qty : 1);
     }
@@ -143,7 +142,7 @@ export default function EquipmentActionsSection({
           </div>
 
           <div>
-              <button
+            <button
               className="border-[#96bf6b] text-[10px] py-2.25 px-3.75 border rounded-[3px] inline-block uppercase transition-all duration-50 hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:hover:shadow-none disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa] bg-[#96bf6b] text-white hover:bg-[#96bf6b] hover:text-white"
               onClick={(e) => {
                 e.stopPropagation();

@@ -87,7 +87,6 @@ export default function EquipmentDescription({
       <EquipmentActionsSection
         item={item}
         text={DESCRIPTION_TEXT.actions}
-        isEquipped={item.isEquipped}
         isReadonly={isReadonly}
         onAddClicked={onAddClicked}
         onRemoveClicked={onRemoveClicked}

@@ -38,6 +38,8 @@ export default function EquipmentHeader({
       return HEADER_TEXT.add;
     }
 
+    const { isEquipped } = item.item;
+
     const useTypes = new Set([
       EquipmentType.AMMUNITION,
       EquipmentType.ROD,
@@ -72,11 +74,11 @@ export default function EquipmentHeader({
       item.equipment.canStack
     ) {
       return resolveText(item.equipment.equipmentType, true);
-    }
-
-    else if (sectionId === EquipmentSectionIds.CURRENT_INVENTORY &&
-      !item.equipment.canStack) {
-      return resolveText(item.equipment.equipmentType, item.isEquipped);
+    } else if (
+      sectionId === EquipmentSectionIds.CURRENT_INVENTORY &&
+      !item.equipment.canStack
+    ) {
+      return resolveText(item.equipment.equipmentType, isEquipped);
     }
 
     return null;
@@ -137,13 +139,13 @@ export default function EquipmentHeader({
     <button
       className={`min-w-10.75  border-[#96bf6b] text-[8px] min-h-5.5 p-1.25 border rounded-[3px] inline-block uppercase transition-all duration-50 hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:hover:shadow-none disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]
         ${
-          item.isEquipped
+          item.item.isEquipped
             ? "bg-[#96bf6b] text-white hover:bg-[#96bf6b] hover:text-white"
             : "bg-white text-[#96bf6b] hover:bg-white hover:text-[#96bf6b]"
         }`}
       onClick={(e) => {
         e.stopPropagation();
-        item.isEquipped ? onUnequipClicked() : onEquipClicked();
+        item.item.isEquipped ? onUnequipClicked() : onEquipClicked();
       }}
     >
       {buttonText}
@@ -159,7 +161,7 @@ export default function EquipmentHeader({
           <span className="block text-[10px] leading-none max-w-15.5 pr-1.25 text-right uppercase ">
             {HEADER_TEXT.quantity}
           </span>
-          <span className="text-[20px]">{item.quantity}</span>
+          <span className="text-[20px]">{item.item.quantity}</span>
         </div>
       );
     }

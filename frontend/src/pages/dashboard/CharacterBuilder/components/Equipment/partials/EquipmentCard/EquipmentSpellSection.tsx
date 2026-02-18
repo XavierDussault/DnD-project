@@ -14,9 +14,9 @@ export default function EquipmentSpellSection({ item, text }: Props) {
       return text.atWill;
     }
     if (cost === 1) {
-      return text.charge;
+      return `${cost} ${text.charge}`;
     }
-    return text.charges;
+    return `${cost} ${text.charges}`;
   };
 
   return (
@@ -50,7 +50,7 @@ export default function EquipmentSpellSection({ item, text }: Props) {
                 )}
               </span>
             </div>
-            <div>{`${spell.cost} ${getChargesText(spell.cost)}`}</div>
+            <div>{getChargesText(spell.cost)}</div>
           </div>
         );
       })}

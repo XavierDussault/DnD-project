@@ -29,11 +29,12 @@ export default function EquipmentCard({
   const { addItem, removeItem, updateItem } = useInventory(
     character?.inventoryId,
   );
+  const { id: itemId } = item.item;
 
   const handleOnAddClicked = (amountToAdd: number) => {
-    item.itemId
+    itemId
       ? updateItem({
-          itemId: item.itemId,
+          itemId,
           inventoryId: character?.inventoryId ?? "",
           quantity: amountToAdd,
         })
@@ -48,13 +49,13 @@ export default function EquipmentCard({
   };
 
   const handleOnRemoveClicked = () => {
-    removeItem(item.itemId);
+    removeItem(itemId);
     console.info(`Remove ${item.equipment.name} from character.inventory`);
   };
 
   const handleOnEquipClicked = () => {
     updateItem({
-      itemId: item.itemId,
+      itemId,
       inventoryId: character?.inventoryId ?? "",
       isEquipped: true,
     });
@@ -62,7 +63,7 @@ export default function EquipmentCard({
 
   const handleOnUnequipClicked = () => {
     updateItem({
-      itemId: item.itemId,
+      itemId,
       inventoryId: character?.inventoryId ?? "",
       isEquipped: false,
     });
@@ -70,9 +71,9 @@ export default function EquipmentCard({
 
   const handleUpdateCharges = (chargeUsed: number) => {
     updateItem({
-      itemId: item.itemId,
-      inventoryId: character?.inventoryId ?? "",
+      itemId,
       chargeUsed,
+      inventoryId: character?.inventoryId ?? "",
     });
   };
 
