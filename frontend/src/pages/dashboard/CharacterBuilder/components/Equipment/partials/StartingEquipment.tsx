@@ -83,7 +83,7 @@ export default function StartingEquipment({
     <div>
       {startingClass && (
         <div>
-          <div className="text-center font-roboto text-lg leading-[1.2] my-3.75 md:text-left">
+          <div className="my-3.75 text-center font-roboto text-lg leading-[1.2] md:text-left">
             {sectionText.classes[startingClass.type]} -{" "}
             {sectionText.startingEquipment}
           </div>
@@ -112,7 +112,7 @@ export default function StartingEquipment({
       )}
       {characterBackground && (
         <div>
-          <div className="text-center font-roboto text-lg leading-[1.2] my-3.75 md:text-left">
+          <div className="my-3.75 text-center font-roboto text-lg leading-[1.2] md:text-left">
             {sectionText.backgrounds[characterBackground.name]} -{" "}
             {sectionText.startingEquipment}
           </div>
@@ -139,9 +139,9 @@ export default function StartingEquipment({
           </div>
         </div>
       )}
-      <div className="text-center mt-3.75">
+      <div className="mt-3.75 text-center">
         <button
-          className={`inline-block mr-3.75 align-baseline m-0 font-roboto-condensed text-[10px] bg-[#c53131] border-[] text-white py-2.25 px-3.75 border rounded-[3px] uppercase transition-all duration-50 hover:bg-[#9c2727] hover:text-white hover:shadow-[inset_0_0_10px_2px_#731d1d] disabled:hover:shadow-none disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]`}
+          className={`mr-3.75 py-2.25 px-3.75 duration-50 m-0 inline-block rounded-[3px] border border-[] bg-[#c53131] align-baseline font-roboto-condensed text-[10px] uppercase text-white transition-all hover:bg-[#9c2727] hover:text-white hover:shadow-[inset_0_0_10px_2px_#731d1d] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] disabled:hover:shadow-none`}
           disabled={
             selectedClassEquipmentIndex.every((index) => index === null) &&
             selectedBackgroundEquipmentIndex.every((index) => index === null)
@@ -156,7 +156,7 @@ export default function StartingEquipment({
           <span>{sectionText.addStartingEquipment}</span>
         </button>
         <span
-          className="text-[#1c9aef] cursor-pointer no-underline"
+          className="cursor-pointer text-[#1c9aef] no-underline"
           onClick={handleClearAll}
           onKeyDown={(e) => handleKeyboardEvent(e, handleClearAll)}
           role="button"

@@ -1,6 +1,7 @@
 import SpellManagementText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellManagementText";
-import { SpellSectionIds } from "./SpellManagementTabBody";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { ALL_SPELLS } from "~dtos/constants/spells/spell";
 import {
   equalsSpell,
   filterHigherLevels,
@@ -8,13 +9,12 @@ import {
   findMaxSpellLevel,
   sortSpells,
 } from "~dtos/utils/spellsUtils";
-import { useTranslation } from "react-i18next";
-import { ALL_SPELLS } from "~dtos/constants/spells/spell";
-import SpellFilters from "./SpellFilters/SpellFilters";
-import SpellList from "./SpellList";
+import { SpellSectionIds } from "../../utils/spell-section-ids";
+import { getMaxSpellsToLearn } from "../../utils/spellUtils";
 import { useCharacterSpellContext } from "../hooks/useCharacterSpellContext";
 import { useSubClassSpells } from "../hooks/useSubClassSpells";
-import { getMaxSpellsToLearn } from "../../utils/spellUtils";
+import SpellFilters from "./SpellFilters/SpellFilters";
+import SpellList from "./SpellList";
 
 interface Props {
   readonly hasFilters: boolean;
@@ -124,7 +124,8 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
   }
 
   const sortingReference =
-    spellCastingMethod === "spellbook" && sectionId === SpellSectionIds.ADD_SPELL
+    spellCastingMethod === "spellbook" &&
+    sectionId === SpellSectionIds.ADD_SPELL
       ? [
           character?.spellbook ?? [],
           additionalCantrips,

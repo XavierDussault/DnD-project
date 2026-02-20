@@ -4,11 +4,11 @@ import Equipment from "~dtos/constants/equipment/equipment";
 import { Character } from "~dtos/dto/character-dto";
 import { EquipmentItem, Inventory } from "~dtos/dto/inventory";
 import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
-import { EquipmentSectionIds } from ".";
 import EquipmentCard from "./partials/EquipmentCard/EquipmentCard";
 import EquipmentSectionBody from "./partials/EquipmentSectionBody";
 import EquipmentSectionHeader from "./partials/EquipmentSectionHeader";
 import { getTotalWeight, mapEquipmentToSortable, sortEquipment } from "./utils/equipmentUtils";
+import { EquipmentSectionIds } from "./utils/equipment-section-ids";
 
 export type CharacterEquipmentItem = {
   item: EquipmentItem;

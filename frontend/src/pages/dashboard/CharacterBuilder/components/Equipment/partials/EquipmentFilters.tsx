@@ -148,11 +148,11 @@ export default function EquipmentFilters({
         onChange={(e) => setQueryFilter(e.target.value.trim())}
       />
 
-      <div className="my-2.5 mx-0">
+      <div className="mx-0 my-2.5">
         <div className="m-0">
-          <div className="p-0 items-center bg-transparent border-transparent cursor-pointerflex text-[13px] font-medium gap-2 list-none text-left select-none w-full">
+          <div className="flex w-full cursor-pointer select-none list-none items-center gap-2 border-transparent bg-transparent p-0 text-left text-[13px] font-medium">
             <div
-              className="items-center flex gap-0.5 flex-1"
+              className="flex flex-1 items-center gap-0.5"
               onClick={() => setTypeFilterOpen(!typeFilterOpen)}
               role="switch"
               aria-checked={typeFilterOpen}
@@ -162,7 +162,7 @@ export default function EquipmentFilters({
               tabIndex={0}
             >
               <div className="w-full">
-                <div className="text-sm bold">{text.filterByType}</div>
+                <div className="text-sm font-bold">{text.filterByType}</div>
               </div>
               <div className="ml-auto"></div>
               <Lucide
@@ -176,24 +176,24 @@ export default function EquipmentFilters({
             </div>
           </div>
           {typeFilterOpen && (
-            <div className="p-0 relative transition-[height] duration-300">
-              <div className="flex flex-wrap mt-1">
+            <div className="relative p-0 transition-[height] duration-300">
+              <div className="mt-1 flex flex-wrap">
                 {typeFilters.buttons.map((filter) => (
                   <div
-                    className="xs:flex-1/4 flex-1/3 m-0 pt-0 px-0.5 pb-1 w-15"
+                    className="xs:flex-1/4 flex-1/3 w-15 m-0 px-0.5 pb-1 pt-0"
                     key={filter.key}
                   >
                     <button
                       className={clsx([
-                        "border border-[#96bf6b] text-nowrap text-[8px] xs:text-[11px] w-full min-w-7.5 gap-1.5 py-1.25 px-3 items-center rounded-sm box-border cursor-pointer inline-flex font-roboto font-medium justify-center leading-[1.7333] no-underline uppercase transition-all duration-250 m-0 align-baseline",
+                        "min-w-7.5 py-1.25 duration-250 m-0 box-border inline-flex w-full cursor-pointer items-center justify-center gap-1.5 text-nowrap rounded-sm border border-[#96bf6b] px-3 align-baseline font-roboto text-[8px] font-medium uppercase leading-[1.7333] no-underline transition-all xs:text-[11px]",
                         filter.values.every((type) =>
                           selectedTypes.includes(type),
                         ) &&
-                          "bg-[#96bf6b] border- text-white  hover:bg-[color-mix(in_srgb,#96bf6b,#232b2f_20%)]",
+                          "border- bg-[#96bf6b] text-white  hover:bg-[color-mix(in_srgb,#96bf6b,#232b2f_20%)]",
                         !filter.values.every((type) =>
                           selectedTypes.includes(type),
                         ) &&
-                          "bg-white border text-[#96bf6b]  hover:shadow-[2px_color-mix(in_srgb,#96bf6b,#232b2f_20%)]",
+                          "border bg-white text-[#96bf6b]  hover:shadow-[2px_color-mix(in_srgb,#96bf6b,#232b2f_20%)]",
                       ])}
                       onClick={() => toggleTypeFilter(filter.values)}
                     >
@@ -202,10 +202,10 @@ export default function EquipmentFilters({
                   </div>
                 ))}
               </div>
-              <div className="flex flex-wrap mt-2.5">
+              <div className="mt-2.5 flex flex-wrap">
                 {typeFilters.checkbox.map((filter) => (
                   <div
-                    className="xs:flex-1/4 flex-1/3 items-center flex pt-0 px-0 pb-2.5"
+                    className="xs:flex-1/4 flex-1/3 flex items-center px-0 pb-2.5 pt-0"
                     key={filter.key}
                   >
                     <Checkbox

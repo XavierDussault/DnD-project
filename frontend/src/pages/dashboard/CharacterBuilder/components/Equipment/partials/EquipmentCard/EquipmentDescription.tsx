@@ -58,7 +58,7 @@ export default function EquipmentDescription({
           {DESCRIPTION_TEXT.rarity[item.equipment.rarity]}
         </div>
         {!isReadonly && (
-          <div className="font-normal pb-2.5">{getLocationText(item)}</div>
+          <div className="pb-2.5 font-normal">{getLocationText(item)}</div>
         )}
         <div>
           {!isReadonly && item.equipment.uses?.amount && (

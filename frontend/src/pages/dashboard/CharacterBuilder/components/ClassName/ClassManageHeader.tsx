@@ -66,7 +66,7 @@ function ClassManageHeader({
         </div>
         <div>
           <button
-            className="relative size-6 cursor-pointer before:relative before:left-1/2 before:top-1/2 before:-ml-2 before:block before:size-4 before:bg-charsheet-atlas-red before:bg-size-[50px_16px] before:content-[''] before:[background-position-x:-34px]"
+            className="before:bg-size-[50px_16px] relative size-6 cursor-pointer before:relative before:left-1/2 before:top-1/2 before:-ml-2 before:block before:size-4 before:bg-charsheet-atlas-red before:content-[''] before:[background-position-x:-34px]"
             aria-label="Remove Class"
             onClick={() => onRemoveClass()}
             type="button"

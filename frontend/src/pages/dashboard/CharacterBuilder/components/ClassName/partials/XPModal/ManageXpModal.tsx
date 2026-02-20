@@ -33,7 +33,7 @@ function ManageXpModal({
       onApplyChange={() => onApplyXpChange(newXpTotal)}
       onCloseAction={() => setNewXpTotal(currentXp)}
     >
-      <div className="inset-0 bottom-11.25 top-15 overflow-y-auto">
+      <div className="bottom-11.25 top-15 inset-0 overflow-y-auto">
         <div>
           <XpModalProgression currentXp={currentXp} />
           <XPModalForm

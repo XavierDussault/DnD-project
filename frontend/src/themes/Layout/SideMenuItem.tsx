@@ -28,10 +28,10 @@ export function SideMenuItem({
     <li className="w-full">
       <button
         className={clsx([
-          "group w-full flex items-center gap-3 mb-1 rounded-[0.6rem] border px-3.5 py-3 text-sm text-slate-500 transition-all ease-in duration-200 overflow-hidden",
-          "hover:bg-white/80 hover:border-slate-200 hover:shadow-[0_2px_3px_#0000000b]",
+          "group mb-1 flex w-full items-center gap-3 overflow-hidden rounded-[0.6rem] border px-3.5 py-3 text-sm text-slate-500 transition-all duration-200 ease-in",
+          "hover:border-slate-200 hover:bg-white/80 hover:shadow-[0_2px_3px_#0000000b]",
           menu.active ? "border-slate-200" : "border-transparent",
-          menu.active && "bg-white/80 shadow-[0_2px_3px_#0000000b] text-theme-1 font-medium",
+          menu.active && "bg-white/80 font-medium text-theme-1 shadow-[0_2px_3px_#0000000b]",
           menu.activeDropdown && "mb-1.5",
         ])}
         onClick={handleClick}
@@ -43,7 +43,7 @@ export function SideMenuItem({
               size={20}
               strokeWidth={2.5}
               className={clsx([
-                "stroke-current opacity-80 fill-theme-1/10 flex-none",
+                "flex-none fill-theme-1/10 stroke-current opacity-80",
                 menu.active ? "text-theme-1" : "text-theme-1/70",
               ])}
             />
@@ -51,7 +51,7 @@ export function SideMenuItem({
 
         <div
           className={clsx([
-            "ml-0 truncate transition-opacity duration-300 group-[.side-menu--collapsed]:xl:opacity-0 group-[.side-menu--collapsed.side-menu--on-hover]:xl:opacity-100",
+            "ml-0 truncate transition-opacity duration-300 group-[.side-menu--collapsed.side-menu--on-hover]:xl:opacity-100 group-[.side-menu--collapsed]:xl:opacity-0",
             menu.active ? "text-theme-1" : "text-slate-600",
           ])}
         >
@@ -59,7 +59,7 @@ export function SideMenuItem({
         </div>
 
         {menu.badge && (
-          <div className="ml-2.5 flex h-4.75 min-w-4.5 items-center justify-center rounded-full bg-theme-1/15 px-2 text-xs font-medium transition-opacity duration-300 group-[.side-menu--collapsed]:xl:opacity-0 group-[.side-menu--collapsed.side-menu--on-hover]:xl:opacity-100">
+          <div className="h-4.75 min-w-4.5 ml-2.5 flex items-center justify-center rounded-full bg-theme-1/15 px-2 text-xs font-medium transition-opacity duration-300 group-[.side-menu--collapsed.side-menu--on-hover]:xl:opacity-100 group-[.side-menu--collapsed]:xl:opacity-0">
             {menu.badge}
           </div>
         )}
@@ -67,7 +67,7 @@ export function SideMenuItem({
         {menu.subMenu && (
           <Lucide
             icon="ChevronDown"
-            className="ml-auto transition-opacity duration-300 group-[.side-menu--collapsed]:xl:opacity-0 group-[.side-menu--collapsed.side-menu--on-hover]:xl:opacity-100"
+            className="ml-auto transition-opacity duration-300 group-[.side-menu--collapsed.side-menu--on-hover]:xl:opacity-100 group-[.side-menu--collapsed]:xl:opacity-0"
           />
         )}
       </button>
@@ -81,7 +81,7 @@ export function SideMenuItem({
         >
           <ul
             className={clsx([
-              "py-1 bg-white rounded-[0.6rem] border border-slate-200 mb-2 [&_ul]:-mx-px [&_ul]:border [&_ul]:border-slate-200/80 [&_ul]:shadow-none [&_>li>button]:mb-0",
+              "mb-2 rounded-[0.6rem] border border-slate-200 bg-white py-1 [&_>li>button]:mb-0 [&_ul]:-mx-px [&_ul]:border [&_ul]:border-slate-200/80 [&_ul]:shadow-none",
               { block: menu.activeDropdown },
               { hidden: !menu.activeDropdown },
             ])}

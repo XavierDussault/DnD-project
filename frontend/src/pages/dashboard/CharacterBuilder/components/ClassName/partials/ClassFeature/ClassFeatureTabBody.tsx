@@ -99,12 +99,12 @@ function ClassFeatureTabBody() {
         })}
 
         <div className="mt-3.75 ">
-          <div className="mx-0 my-1.25 flex items-center font-bold">
+          <div className="my-1.25 mx-0 flex items-center font-bold">
             <div className="font-roboto-condensed text-base">
               {t("availableLater")} ({lockedFeatures.length})
             </div>
             <div
-              className={`bg-transparent bg-charsheet-atlas bg-cover size-4 ml-2 min-w-4 cursor-pointer ${
+              className={`ml-2 size-4 min-w-4 cursor-pointer bg-transparent bg-charsheet-atlas bg-cover ${
                 lockedFeaturesOpen
                   ? "[background-position-x:-17px]"
                   : "[background-position-x:0px]"

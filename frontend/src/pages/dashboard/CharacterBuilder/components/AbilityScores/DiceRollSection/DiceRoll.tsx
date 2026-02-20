@@ -24,18 +24,18 @@ export default function DiceRoll({
   const topSum = calculateTopThreeSum(dice);
 
   return (
-    <div className="flex flex-col mt-2.5 w-1/3 px-1.25 py-0 h-29.5 justify-end text-center md:w-1/6">
+    <div className="px-1.25 h-29.5 mt-2.5 flex w-1/3 flex-col justify-end py-0 text-center md:w-1/6">
       <div
-        className={`items-center flex text-[25px] font-bold justify-between ${
+        className={`flex items-center justify-between text-[25px] font-bold ${
           topSum === 0 ? "text-[#75838b]" : "text-black"
         }`}
       >
-        <span className="flex-1 leading-normal m-y-2.5 items-center ">
+        <span className="m-y-2.5 flex-1 items-center leading-normal ">
           {topSum === 0 ? "--" : topSum}
         </span>
       </div>
 
-      <div className="items-center flex justify-center flex-wrap text-xs font-medium mt-0 mx-auto mb-1.5 max-w-25">
+      <div className="max-w-25 mx-auto mb-1.5 mt-0 flex flex-wrap items-center justify-center text-xs font-medium">
         {dice.map((die, i) => {
           const key = `die.${i}`;
           return <Die die={die} isLast={i === dice.length - 1} key={key} />;
@@ -44,7 +44,7 @@ export default function DiceRoll({
 
       {topSum === 0 ? (
         <button
-          className="inline-block w-full rounded-[3px] border-2 border-transparent bg-[#96bf6b] px-3.75 py-2.5 font-roboto-condensed text-[10px] uppercase leading-none text-white transition-all duration-50 active:bg-[#7dac4b] active:shadow-[inset_0_0_10px_2px_#7dac4b]"
+          className="px-3.75 duration-50 inline-block w-full rounded-[3px] border-2 border-transparent bg-[#96bf6b] py-2.5 font-roboto-condensed text-[10px] uppercase leading-none text-white transition-all active:bg-[#7dac4b] active:shadow-[inset_0_0_10px_2px_#7dac4b]"
           type="button"
           onClick={onRoll}
         >

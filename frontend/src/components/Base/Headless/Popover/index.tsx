@@ -70,18 +70,18 @@ Popover.Panel = function ({
       <div
         className={clsx([
           "absolute z-30",
-          placement == "top-start" && "bottom-full left-0",
-          placement == "top" && "bottom-full left-[50%] translate-x-[-50%]",
-          placement == "top-end" && "bottom-full right-0",
-          placement == "right-start" && "left-full translate-y-[-50%]",
-          placement == "right" && "left-full top-[50%] translate-y-[-50%]",
-          placement == "right-end" && "bottom-0 left-full",
-          placement == "bottom-end" && "right-0 top-full",
-          placement == "bottom" && "left-[50%] top-full translate-x-[-50%]",
-          placement == "bottom-start" && "left-0 top-full",
-          placement == "left-start" && "right-full translate-y-[-50%]",
-          placement == "left" && "right-full top-[50%] translate-y-[-50%]",
-          placement == "left-end" && "bottom-0 right-full",
+          placement === "top-start" && "bottom-full left-0",
+          placement === "top" && "bottom-full left-1/2 -translate-x-1/2",
+          placement === "top-end" && "bottom-full right-0",
+          placement === "right-start" && "left-full -translate-y-1/2",
+          placement === "right" && "left-full top-1/2 -translate-y-1/2",
+          placement === "right-end" && "bottom-0 left-full",
+          placement === "bottom-end" && "right-0 top-full",
+          placement === "bottom" && "left-1/2 top-full -translate-x-1/2",
+          placement === "bottom-start" && "left-0 top-full",
+          placement === "left-start" && "right-full -translate-y-1/2",
+          placement === "left" && "right-full top-1/2 -translate-y-1/2",
+          placement === "left-end" && "bottom-0 right-full",
         ])}
       >
         <HeadlessPopover.Panel

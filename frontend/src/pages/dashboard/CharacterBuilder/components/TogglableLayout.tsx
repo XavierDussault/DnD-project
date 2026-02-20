@@ -26,9 +26,9 @@ function TogglableLayout({
       role="switch"
       tabIndex={0}
       className={clsx([
-        "relative z-10 flex h-16.25 cursor-pointer items-center bg-repeat-round bg-size-[100%_65px] bg-clip-border px-4 transition-[background-image] hover:bg-old-paper",
+        "h-16.25 bg-size-[100%_65px] relative z-10 flex cursor-pointer items-center bg-clip-border bg-repeat-round px-4 transition-[background-image] hover:bg-old-paper",
         isOpen ? "bg-old-paper duration-100" : "bg-paper-white duration-200",
-        isMissingValue ? "bg-paper-white-highlight before:absolute before:-left-1 before:top-0 before:z-3 before:flex before:size-5 before:items-center before:justify-center before:rounded-[50%] before:bg-[#1c9aef] before:font-bold before:text-white before:content-['!'] hover:bg-old-paper-highlight" : "",
+        isMissingValue ? "before:z-3 bg-paper-white-highlight before:absolute before:-left-1 before:top-0 before:flex before:size-5 before:items-center before:justify-center before:rounded-[50%] before:bg-[#1c9aef] before:font-bold before:text-white before:content-['!'] hover:bg-old-paper-highlight" : "",
       ])}
       onClick={() => handleEvents()}
       onKeyDown={(e) => {

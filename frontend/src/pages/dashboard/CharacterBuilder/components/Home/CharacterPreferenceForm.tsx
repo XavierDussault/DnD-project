@@ -43,7 +43,7 @@ function CharacterPreferenceForm() {
       <p className="m-0 text-2xl leading-6 tracking-[0.15px]">
         {PAGE_TEXT.title}
       </p>
-      <div className="flex flex-col gap-6.25 py-6.25 md:w-3/5">
+      <div className="gap-6.25 py-6.25 flex flex-col md:w-3/5">
         <CustomSelect
           name="preferences.advancementType"
           id="advancementType"
@@ -74,7 +74,7 @@ function CharacterPreferenceForm() {
           value={characterPreferences.encumbranceType}
           onChange={(value) => changePreferences("encumbranceType", value)}
         />
-        <FormSwitch className="flex flex-col gap-1 items-start">
+        <FormSwitch className="flex flex-col items-start gap-1">
           <FormSwitch.Label className="m-0 font-roboto-condensed text-base font-bold">
             {PAGE_TEXT.coinWeight.label}
           </FormSwitch.Label>

@@ -15,8 +15,8 @@ function EquipmentSectionHeader({
 }: Props) {
   return (
     <EquipmentSectionLayout isOpen={isOpen} onOpen={onOpen}>
-      <div className="items-center flex flex-1 min-w-0 text-[15px]">
-        <div className="flex-1 min-w-0 font-bold">
+      <div className="flex min-w-0 flex-1 items-center text-[15px]">
+        <div className="min-w-0 flex-1 font-bold">
           <div className="flex items-center">{title}</div>
         </div>
         {endContent && (

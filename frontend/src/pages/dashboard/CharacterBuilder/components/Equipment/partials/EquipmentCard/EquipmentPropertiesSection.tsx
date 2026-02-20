@@ -18,27 +18,27 @@ export default function EquipmentPropertiesSection({
   text,
 }: Props) {
   return (
-    <div className="border-t border-t-[#eaeaea] pt-2.5 mt-2.5" role="list">
+    <div className="mt-2.5 border-t border-t-[#eaeaea] pt-2.5" role="list">
       <div className="my-1.5 flex" role="listitem">
-        <p className="text-[#12181c] text-[13px] leading-[1.3] opacity-90 mr-1.25 font-bold">
+        <p className="mr-1.25 text-[13px] font-bold leading-[1.3] text-[#12181c] opacity-90">
           {text.proficient}:
         </p>
-        <p className="text-[#12181c] text-[13px] leading-[1.3] opacity-90 m-0">
+        <p className="m-0 text-[13px] leading-[1.3] text-[#12181c] opacity-90">
           {isProficientWith(equipment, character) ? text.yes : text.no}
         </p>
       </div>
       {equipment.equipmentType === EquipmentType.ARMOR && (
         <div className="my-1.5 flex " role="listitem">
-          <p className="text-[#12181c] text-[13px] leading-[1.3] opacity-90 mr-1.25 font-bold">
+          <p className="mr-1.25 text-[13px] font-bold leading-[1.3] text-[#12181c] opacity-90">
             {text.armorClass}:
           </p>
-          <p className="text-[#12181c] text-[13px] leading-[1.3] opacity-90 m-0">
-            <span className="text-[#12181c] items-center inline-flex align-top">
+          <p className="m-0 text-[13px] leading-[1.3] text-[#12181c] opacity-90">
+            <span className="inline-flex items-center align-top text-[#12181c]">
               {(equipment as Armor).armorCategory.armorType ===
               ArmorType.SHIELDS ? (
                 <>
                   <span
-                    className="text-[#75838b] mr-px text-xs"
+                    className="mr-px text-xs text-[#75838b]"
                     aria-label="plus"
                   >
                     +
@@ -60,15 +60,15 @@ export default function EquipmentPropertiesSection({
         <WeaponPropertiesSection weapon={equipment as Weapon} text={text} />
       )}
       <div className="my-1.5 flex" role="listitem">
-        <p className="text-[#12181c] text-[13px] leading-[1.3] opacity-90 mr-1.25 font-bold">
+        <p className="mr-1.25 text-[13px] font-bold leading-[1.3] text-[#12181c] opacity-90">
           {text.weight}:
         </p>
-        <p className="text-[#12181c] text-[13px] leading-[1.3] opacity-90 m-0">
+        <p className="m-0 text-[13px] leading-[1.3] text-[#12181c] opacity-90">
           <span className="text-[#12181c]">
             {equipment.weight ? (
               <>
                 <span>{equipment.weight}</span>
-                <span className="text-[#75838b] text-[10px] ml-0.75">lbs</span>
+                <span className="ml-0.75 text-[10px] text-[#75838b]">lbs</span>
               </>
             ) : (
               <span>--</span>
@@ -77,10 +77,10 @@ export default function EquipmentPropertiesSection({
         </p>
       </div>
       <div className="my-1.5 flex" role="listitem">
-        <p className="text-[#12181c] text-[13px] leading-[1.3] opacity-90 mr-1.25 font-bold">
+        <p className="mr-1.25 text-[13px] font-bold leading-[1.3] text-[#12181c] opacity-90">
           {text.cost}:
         </p>
-        <p className="text-[#12181c] text-[13px] leading-[1.3] opacity-90 m-0">
+        <p className="m-0 text-[13px] leading-[1.3] text-[#12181c] opacity-90">
           {equipment.cost
             ? `${equipment.cost.value} ${
                 text.currencies[equipment.cost.currency]
@@ -89,11 +89,11 @@ export default function EquipmentPropertiesSection({
         </p>
       </div>
       <div className="my-1.5 flex" role="listitem">
-        <p className="text-[#12181c] text-[13px] leading-[1.3] opacity-90 mr-1.25 font-bold">
+        <p className="mr-1.25 text-[13px] font-bold leading-[1.3] text-[#12181c] opacity-90">
           {text.source}:
         </p>
-        <p className="text-[#12181c] text-[13px] leading-[1.3] opacity-90 m-0">
-          <p className="inline-block m-0">
+        <p className="m-0 text-[13px] leading-[1.3] text-[#12181c] opacity-90">
+          <p className="m-0 inline-block">
             <span className="inline-block italic">{equipment.source}</span>
           </p>
         </p>

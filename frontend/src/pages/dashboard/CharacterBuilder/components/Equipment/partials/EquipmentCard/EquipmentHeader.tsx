@@ -8,9 +8,9 @@ import { formatArmor } from "../../../ClassName/utils/classUtils";
 import TogglableLayout, {
   TogglableLayoutProps,
 } from "../../../TogglableLayout";
-import { EquipmentSectionIds } from "../../index";
 import { getEquipmentName, isLegacyItem } from "../../utils/equipmentUtils";
 import { EquipmentCardProps } from "./EquipmentCard";
+import { EquipmentSectionIds } from "../../utils/equipment-section-ids";
 
 interface Props extends EquipmentCardProps, TogglableLayoutProps {
   readonly onAddClicked: () => void;
@@ -125,7 +125,7 @@ export default function EquipmentHeader({
 
   const renderAddButton = (buttonText: string | null) => (
     <button
-      className={`min-w-10.75 bg-[#96bf6b] border-[#96bf6b] text-white text-[8px] min-[22px] p-1.25 border rounded-[3px] inline-block uppercase transition-all duration-50 hover:bg-[#96bf6b] hover:text-white hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:hover:shadow-none disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]`}
+      className={`min-w-10.75 min-[22px] p-1.25 duration-50 inline-block rounded-[3px] border border-[#96bf6b] bg-[#96bf6b] text-[8px] uppercase text-white transition-all hover:bg-[#96bf6b] hover:text-white hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] disabled:hover:shadow-none`}
       onClick={(e) => {
         e.stopPropagation();
         onAddClicked();
@@ -137,7 +137,7 @@ export default function EquipmentHeader({
 
   const renderToggleEquipButton = (buttonText: string | null) => (
     <button
-      className={`min-w-10.75  border-[#96bf6b] text-[8px] min-h-5.5 p-1.25 border rounded-[3px] inline-block uppercase transition-all duration-50 hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:hover:shadow-none disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]
+      className={`min-w-10.75  min-h-5.5 p-1.25 duration-50 inline-block rounded-[3px] border border-[#96bf6b] text-[8px] uppercase transition-all hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] disabled:hover:shadow-none
         ${
           item.item.isEquipped
             ? "bg-[#96bf6b] text-white hover:bg-[#96bf6b] hover:text-white"
@@ -157,8 +157,8 @@ export default function EquipmentHeader({
 
     if (!buttonText) {
       return (
-        <div className="items-center flex">
-          <span className="block text-[10px] leading-none max-w-15.5 pr-1.25 text-right uppercase ">
+        <div className="flex items-center">
+          <span className="max-w-15.5 pr-1.25 block text-right text-[10px] uppercase leading-none ">
             {HEADER_TEXT.quantity}
           </span>
           <span className="text-[20px]">{item.item.quantity}</span>
@@ -179,18 +179,18 @@ export default function EquipmentHeader({
     <TogglableLayout onOpen={onOpen} isOpen={isOpen}>
       {isXSmallSize ? null : (
         <img
-          className="block h-auto mr-2"
+          className="mr-2 block h-auto"
           src={item.equipment.image}
           alt={`Icon for ${item.equipment.equipmentType}`}
           width="32"
         />
       )}
 
-      <div className="items-center flex gap-2 w-full leading-normal">
+      <div className="flex w-full items-center gap-2 leading-normal">
         <div>
           <span
             className={clsx([
-              "text-[13px] leading-none xs:leading-tight xs:text-[15px] font-medium align-middle",
+              "align-middle text-[13px] font-medium leading-none xs:text-[15px] xs:leading-tight",
               item.equipment.rarity === Rarity.LEGENDARY && "text-[#fea227]",
               item.equipment.rarity === Rarity.VERY_RARE && "text-[#9810e0]",
               item.equipment.rarity === Rarity.RARE && "text-[#4990e2]",
@@ -203,7 +203,7 @@ export default function EquipmentHeader({
               <div className="ml-1 inline-flex">
                 <img
                   src={Attunement}
-                  className="size-4 ml-1 relative top-1"
+                  className="relative top-1 ml-1 size-4"
                   alt="Attunement"
                 />
                 <div className="inline-flex"></div>
@@ -211,13 +211,13 @@ export default function EquipmentHeader({
             )}
           </span>
           {isLegacyItem(item.equipment) && (
-            <span className="ml-1 items-center bg-[#dcdfe1] text-[#12181c] rounded-xs inline-flex flex-row text-xs py-0 px-2 leading-none xs:leading-tight relative">
+            <span className="rounded-xs relative ml-1 inline-flex flex-row items-center bg-[#dcdfe1] px-2 py-0 text-xs leading-none text-[#12181c] xs:leading-tight">
               {HEADER_TEXT.legacy}
             </span>
           )}
 
           <div className="inline-block"></div>
-          <div className="text-[#75838b] hidden flex-wrap text-xs font-normal leading-4 overflow-hidden text-ellipsis sm:flex">
+          <div className="hidden flex-wrap overflow-hidden text-ellipsis text-xs font-normal leading-4 text-[#75838b] sm:flex">
             <div> {getSubEquipmentInfos(item.equipment).join(" • ")}</div>
           </div>
         </div>

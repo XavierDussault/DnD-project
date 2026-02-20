@@ -4,8 +4,8 @@ import { useState } from "react";
 import SpellCardText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellCardText";
 import SpellDescription from "./SpellDescription";
 import { SpellCastingMethod } from "~dtos/constants/classes/character-class";
-import { SpellSectionIds } from "../SpellManagementTabBody";
 import ToggableBody from "../../../../ToggableBody";
+import { SpellSectionIds } from "../../../utils/spell-section-ids";
 
 export interface SpellCardProps {
   readonly spell: Spell;

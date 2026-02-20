@@ -5,7 +5,7 @@ import { useLocation } from "react-router-dom";
 import SimpleBar from "simplebar-react";
 import { useTranslation } from "react-i18next";
 import Lucide from "@/components/Base/Lucide";
-import icon from "@/assets/images/favicon.svg";
+import Icon from "@/assets/images/favicon.svg?react";
 
 import useNavItems from "@/hooks/useNavItems";
 import {
@@ -135,7 +135,7 @@ function SideBar({
   return (
     <div
       className={clsx([
-        "box relative z-20 flex h-full w-68.75 flex-col overflow-hidden rounded-none bg-white transition-[width] duration-300 xl:rounded-xl group-[.side-menu--collapsed.side-menu--on-hover]:xl:w-68.75 group-[.side-menu--collapsed]:xl:w-22.75 group-[.side-menu--collapsed.side-menu--on-hover]:xl:shadow-[6px_0_12px_-4px_#0000000f]",
+        "box w-68.75 group-[.side-menu--collapsed.side-menu--on-hover]:xl:w-68.75 group-[.side-menu--collapsed]:xl:w-22.75 relative z-20 flex h-full flex-col overflow-hidden rounded-none bg-white transition-[width] duration-300 xl:rounded-xl group-[.side-menu--collapsed.side-menu--on-hover]:xl:shadow-[6px_0_12px_-4px_#0000000f]",
       ])}
       onMouseOver={(e) => handleSideBar(e, true)}
       onMouseLeave={(e) => handleSideBar(e, false)}
@@ -147,12 +147,12 @@ function SideBar({
     >
       <div
         className={clsx([
-          "relative z-10 flex h-16.25 w-68.75 flex-none items-center overflow-hidden px-5 duration-300  group-[.side-menu--collapsed.side-menu--on-hover]:xl:w-68.75 group-[.side-menu--collapsed]:xl:w-22.75 gap-3",
+          "h-16.25 w-68.75 group-[.side-menu--collapsed.side-menu--on-hover]:xl:w-68.75 group-[.side-menu--collapsed]:xl:w-22.75 relative z-10 flex flex-none items-center gap-3  overflow-hidden px-5 duration-300",
         ])}
       >
         <button className="flex items-center transition-[margin] duration-300 group-[.side-menu--collapsed.side-menu--on-hover]:xl:ml-0 group-[.side-menu--collapsed]:xl:ml-2">
-          <div className="flex size-8.5 items-center justify-center rounded-lg  ">
-            <img alt="logo" src={icon} />
+          <div className="size-8.5 flex items-center justify-center rounded-lg  ">
+            <Icon className="size-full" aria-label="logo" role="img" />
           </div>
           <div className="ml-3.5 text-xl font-medium transition-opacity group-[.side-menu--collapsed.side-menu--on-hover]:xl:opacity-100 group-[.side-menu--collapsed]:xl:opacity-0">
             D&D app
@@ -160,7 +160,7 @@ function SideBar({
         </button>
         <button
           onClick={toggleCompactMenu}
-          className="ml-auto hidden size-5 items-center justify-center rounded-full border border-slate-600/40 transition-[opacity,rotate] hover:bg-slate-600/5 group-[.side-menu--collapsed]:xl:rotate-180 group-[.side-menu--collapsed.side-menu--on-hover]:xl:opacity-100 group-[.side-menu--collapsed]:xl:opacity-0 xl:flex"
+          className="ml-auto hidden size-5 items-center justify-center rounded-full border border-slate-600/40 transition-[opacity,rotate] hover:bg-slate-600/5 xl:flex group-[.side-menu--collapsed]:xl:rotate-180 group-[.side-menu--collapsed.side-menu--on-hover]:xl:opacity-100 group-[.side-menu--collapsed]:xl:opacity-0"
         >
           <Lucide icon="ArrowLeft" className="size-3.5 stroke-[1.3]" />
         </button>
@@ -177,10 +177,10 @@ function SideBar({
               {menuGroup.title && (
                 <li
                   className={clsx([
-                    "relative mt-5 mb-3 whitespace-nowrap text-xs text-slate-500 leading-5",
+                    "relative mb-3 mt-5 whitespace-nowrap text-xs leading-5 text-slate-500",
                     "group-[.side-menu--collapsed]:xl:h-5 group-[.side-menu--collapsed]:xl:text-transparent group-[.side-menu--collapsed]:xl:transition-colors group-[.side-menu--collapsed]:xl:duration-100",
-                    "group-[.side-menu--collapsed]:xl:before:absolute group-[.side-menu--collapsed]:xl:before:left-0 group-[.side-menu--collapsed]:xl:before:right-0 group-[.side-menu--collapsed]:xl:before:text-center",
-                    "group-[.side-menu--collapsed]:xl:before:content-['...'] group-[.side-menu--collapsed]:xl:before:text-slate-500/80 group-[.side-menu--collapsed]:xl:before:transition-opacity group-[.side-menu--collapsed]:xl:before:duration-100",
+                    "group-[.side-menu--collapsed]:xl:before:absolute group-[.side-menu--collapsed]:xl:before:inset-x-0 group-[.side-menu--collapsed]:xl:before:text-center",
+                    "group-[.side-menu--collapsed]:xl:before:text-slate-500/80 group-[.side-menu--collapsed]:xl:before:transition-opacity group-[.side-menu--collapsed]:xl:before:duration-100 group-[.side-menu--collapsed]:xl:before:content-['...']",
                     "group-[.side-menu--collapsed.side-menu--on-hover]:xl:text-slate-500/80 group-[.side-menu--collapsed.side-menu--on-hover]:xl:before:opacity-0",
                   ])}
                   key={`group-menu-${menuKey as unknown as string}`}

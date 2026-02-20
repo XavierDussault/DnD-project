@@ -14,9 +14,9 @@ function SpeciesList({ speciesList, title, setSelectedSpecie }: Props) {
   const [isOpen, setIsOpen] = useState(true);
 
   return (
-    <div className="border-b border-b-[#dcdfe1] rounded-none mb-0">
+    <div className="mb-0 rounded-none border-b border-b-[#dcdfe1]">
       <div
-        className="items-center bg-transparent border-transparent cursor-pointer flex font-medium gap-2 justify-start list-none text-left select-none w-full p-4"
+        className="flex w-full cursor-pointer select-none list-none items-center justify-start gap-2 border-transparent bg-transparent p-4 text-left font-medium"
         onClick={() => {
           setIsOpen(!isOpen);
         }}
@@ -26,14 +26,14 @@ function SpeciesList({ speciesList, title, setSelectedSpecie }: Props) {
         onKeyDown={(e) => handleKeyboardEvent(e, () => setIsOpen(!isOpen))}
       >
         <div>
-          <h3 className="text-2xl m-0 font-bold">{title}</h3>
+          <h3 className="m-0 text-2xl font-bold">{title}</h3>
         </div>
         <Lucide
           icon="ChevronDown"
           strokeWidth={2}
           size={28}
           className={`m-0 cursor-pointer text-[#374045] transition-all duration-300 ${
-            !isOpen ? "rotate-180" : ""
+            isOpen ? "" : "rotate-180"
           }`}
         />
       </div>
@@ -41,7 +41,7 @@ function SpeciesList({ speciesList, title, setSelectedSpecie }: Props) {
       <div
         className={`relative px-4 transition-all duration-500 ${
           isOpen
-            ? "max-h-[2000px] pb-4 overflow-auto"
+            ? "max-h-500 overflow-auto pb-4"
             : "max-h-0 overflow-hidden pb-0"
         }`}
       >

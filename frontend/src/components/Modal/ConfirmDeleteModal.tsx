@@ -37,13 +37,13 @@ function ConfirmDeleteModal({
       initialFocus={deleteButtonRef}
     >
       <Dialog.Panel>
-        <div className="sm:mt-28 p-5 text-center">
+        <div className="p-5 text-center sm:mt-28">
           <Lucide
             icon="XCircle"
-            className="mx-auto mt-3 h-16 w-16 text-danger"
+            className="mx-auto mt-3 size-16 text-danger"
           />
           <div className="mt-3 text-2xl">{text.title}</div>
-          <div className="mt-2 text-slate-500 text-left px-8">
+          <div className="mt-2 px-8 text-left text-slate-500">
             <Paragraph
               paragraph={{
                 content: text.message,
@@ -72,7 +72,7 @@ function ConfirmDeleteModal({
           >
             {confirmButtonText ?? t("delete")}
             {deleteIsPending && (
-              <LoadingIcon icon="oval" color="white" className="ml-2 h-4 w-4" />
+              <LoadingIcon icon="oval" color="white" className="ml-2 size-4" />
             )}
           </Button>
         </div>

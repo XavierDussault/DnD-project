@@ -110,8 +110,8 @@ export default function StartingEquipmentSection({
       />
       <EquipmentSectionBody isOpen={isOpen}>
         <div className="m-5">
-          <div className="text-sm text-center">{sectionText.choose}</div>
-          <div className="itens-center flex font-roboto-condensed text-base font-bold justify-center leading-none mb-5 uppercase">
+          <div className="text-center text-sm">{sectionText.choose}</div>
+          <div className="itens-center mb-5 flex justify-center font-roboto-condensed text-base font-bold uppercase leading-none">
             <div
               className="cursor-pointer"
               onClick={() => setOpenedSection("equipment")}
@@ -123,7 +123,7 @@ export default function StartingEquipmentSection({
             >
               {sectionText.equipment}
             </div>
-            <div className="text-xs font-normal py-0 px-2.5">
+            <div className="px-2.5 py-0 text-xs font-normal">
               {sectionText.or}
             </div>
             <div

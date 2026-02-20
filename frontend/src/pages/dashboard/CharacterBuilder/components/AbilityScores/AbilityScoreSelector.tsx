@@ -31,7 +31,7 @@ export default function AbilityScoreSelector({
 
   const totalScore = getTotalAbilityScore(ability, character?.abilityScores);
   return (
-    <div className="mt-2.5 w-1/3 px-1.25 py-0 md:w-1/6">
+    <div className="px-1.25 mt-2.5 w-1/3 py-0 md:w-1/6">
       <div className="m-0">
         <span className="text-center uppercase">
           {options.length ? (
@@ -78,7 +78,7 @@ export default function AbilityScoreSelector({
           )}
         </span>
 
-        <div className="my-2.5 leading-normal font-bold text-center">
+        <div className="my-2.5 text-center font-bold leading-normal">
           Total: {totalScore > 0 ? totalScore : "--"}
         </div>
       </div>

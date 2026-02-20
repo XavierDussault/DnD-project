@@ -41,7 +41,7 @@ export function SelectField({
         ref={ref}
         value={value}
         autoComplete={autoComplete}
-        className={`block w-full rounded-l rounded-r border-0 py-1.5 text-dark shadow-xs ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-primary sm:text-sm sm:leading-6 ${
+        className={`shadow-xs block w-full rounded border-0 py-1.5 text-dark ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-primary sm:text-sm sm:leading-6 ${
           invalid ? "border-red-500" : ""
         }`}
         {...rest}

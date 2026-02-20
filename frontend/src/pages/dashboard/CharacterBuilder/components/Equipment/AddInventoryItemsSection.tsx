@@ -3,12 +3,12 @@ import { useCallback, useMemo, useState } from "react";
 import { EQUIPMENT_2014 } from "~dtos/constants/equipment/2014_rules/equipment-2014";
 import Equipment from "~dtos/constants/equipment/equipment";
 import { Character } from "~dtos/dto/character-dto";
-import { EquipmentSectionIds } from ".";
 import EquipmentCard from "./partials/EquipmentCard/EquipmentCard";
 import EquipmentFilters from "./partials/EquipmentFilters";
 import EquipmentSectionBody from "./partials/EquipmentSectionBody";
 import EquipmentSectionHeader from "./partials/EquipmentSectionHeader";
 import { mapEquipmentToSortable, sortEquipment } from "./utils/equipmentUtils";
+import { EquipmentSectionIds } from "./utils/equipment-section-ids";
 
 interface Props {
   readonly character: Character;
@@ -84,10 +84,10 @@ export default function AddInventoryItemsSection({
         ))}
 
         {visibleCount < filteredEquipment.length && (
-          <div className="text-center mt-3">
+          <div className="mt-3 text-center">
             <button
               onClick={loadMore}
-              className={`block w-full align-baseline m-0 font-roboto-condensed text-[10px] bg-[#96bf6b] border-[#96bf6b] text-white py-2.25 px-3.75 border rounded-[3px] uppercase transition-all duration-50 hover:bg-[#96bf6b] hover:text-white hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:hover:shadow-none disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]`}
+              className={`py-2.25 px-3.75 duration-50 m-0 block w-full rounded-[3px] border border-[#96bf6b] bg-[#96bf6b] align-baseline font-roboto-condensed text-[10px] uppercase text-white transition-all hover:bg-[#96bf6b] hover:text-white hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] disabled:hover:shadow-none`}
             >
               {sectionText.loadMore}
             </button>

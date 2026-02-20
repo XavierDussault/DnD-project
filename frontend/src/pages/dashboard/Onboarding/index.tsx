@@ -85,7 +85,7 @@ function Main() {
   const renderLastButton = () =>
     index === SLIDER_LENGTH ? renderRenameButton() : renderNextButton();
   return (
-    <div className="box col-span-4 mx-auto h-full max-h-164.5 max-w-3xl rounded-[0.6rem] p-1 shadow-xs md:col-span-2 xl:col-span-1">
+    <div className="box max-h-164.5 shadow-xs col-span-4 mx-auto h-full max-w-3xl rounded-[0.6rem] p-1 md:col-span-2 xl:col-span-1">
       <div className="relative mx-auto w-full overflow-hidden">
         <AnimatedDiv className="flex" style={slideProps}>
           <div className="min-w-full ">

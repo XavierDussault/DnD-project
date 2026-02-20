@@ -8,8 +8,8 @@ interface Props {
 function AbilityScoresTable({ tableText }: Props) {
   return (
     <>
-      <h5 className="text-base font-bold my-6">{tableText.title}</h5>
-      <Table className="max-w-105 text-center border-collapse border border-[#edeae8] ">
+      <h5 className="my-6 text-base font-bold">{tableText.title}</h5>
+      <Table className="max-w-105 border-collapse border border-[#edeae8] text-center ">
         <Table.Thead>
           <Table.Tr>
             <Table.Th className="border-r">

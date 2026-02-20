@@ -22,14 +22,14 @@ interface LoadingIconProps extends React.ComponentPropsWithoutRef<"span"> {
 function LoadingIcon(props: LoadingIconProps) {
   const darkMode = useAppSelector(selectDarkMode);
   const iconColor = useMemo(
-    () => (!darkMode ? props.color : "#ffffff"),
-    [darkMode],
+    () => (darkMode ? "#ffffff" : props.color),
+    [darkMode, props.color],
   );
   const { icon, color, ...computedProps } = props;
   return (
     <span {...computedProps}>
       {(() => {
-        if (icon == "audio") {
+        if (icon === "audio") {
           return (
             <svg
               width="15"
@@ -83,7 +83,7 @@ function LoadingIcon(props: LoadingIconProps) {
             </svg>
           );
         }
-        if (icon == "ball-triangle") {
+        if (icon === "ball-triangle") {
           return (
             <svg
               width="20"
@@ -158,7 +158,7 @@ function LoadingIcon(props: LoadingIconProps) {
             </svg>
           );
         }
-        if (icon == "bars") {
+        if (icon === "bars") {
           return (
             <svg
               width="20"
@@ -260,7 +260,7 @@ function LoadingIcon(props: LoadingIconProps) {
             </svg>
           );
         }
-        if (icon == "circles") {
+        if (icon === "circles") {
           return (
             <svg
               width="20"
@@ -292,7 +292,7 @@ function LoadingIcon(props: LoadingIconProps) {
             </svg>
           );
         }
-        if (icon == "grid") {
+        if (icon === "grid") {
           return (
             <svg
               width="20"
@@ -394,7 +394,7 @@ function LoadingIcon(props: LoadingIconProps) {
             </svg>
           );
         }
-        if (icon == "hearts") {
+        if (icon === "hearts") {
           return (
             <svg
               width="30"
@@ -433,7 +433,7 @@ function LoadingIcon(props: LoadingIconProps) {
             </svg>
           );
         }
-        if (icon == "oval") {
+        if (icon === "oval") {
           return (
             <svg
               width="25"
@@ -460,7 +460,7 @@ function LoadingIcon(props: LoadingIconProps) {
             </svg>
           );
         }
-        if (icon == "puff") {
+        if (icon === "puff") {
           return (
             <svg
               width="25"
@@ -518,7 +518,7 @@ function LoadingIcon(props: LoadingIconProps) {
             </svg>
           );
         }
-        if (icon == "rings") {
+        if (icon === "rings") {
           return (
             <svg
               width="30"
@@ -599,7 +599,7 @@ function LoadingIcon(props: LoadingIconProps) {
             </svg>
           );
         }
-        if (icon == "spinning-circles") {
+        if (icon === "spinning-circles") {
           return (
             <svg
               width="20"
@@ -740,7 +740,7 @@ function LoadingIcon(props: LoadingIconProps) {
             </svg>
           );
         }
-        if (icon == "tail-spin") {
+        if (icon === "tail-spin") {
           return (
             <svg
               width="20"
@@ -797,7 +797,7 @@ function LoadingIcon(props: LoadingIconProps) {
             </svg>
           );
         }
-        if (icon == "three-dots") {
+        if (icon === "three-dots") {
           return (
             <svg
               width="25"

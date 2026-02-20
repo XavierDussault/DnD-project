@@ -25,7 +25,7 @@ function BackgroundProficiencies({
     ? {
         ...referenceBackground.tools.options,
         options: referenceBackground.tools.options.options.map(
-          (toolOption: any) => ({
+          (toolOption) => ({
             ...toolOption,
             text: translateOptionText("tools", toolOption.value, "background"),
           }),
@@ -37,7 +37,7 @@ function BackgroundProficiencies({
     ? {
         ...referenceBackground.languages,
         options: referenceBackground.languages.options.map(
-          (langOption: any) => ({
+          (langOption) => ({
             ...langOption,
             text: translateOptionText(
               "languages",
@@ -54,7 +54,7 @@ function BackgroundProficiencies({
       {referenceBackground?.skills && (
         <div>
           <div>
-            <span className="font-bold mr-1.25">
+            <span className="mr-1.25 font-bold">
               {`${text.skillSection.header}:`}
             </span>
             <div className="inline">
@@ -68,7 +68,7 @@ function BackgroundProficiencies({
       {referenceBackground?.tools && (
         <div>
           <div>
-            <span className="font-bold mr-1.25">
+            <span className="mr-1.25 font-bold">
               {`${text.toolSection.header}:`}
             </span>
             <div className="inline">
@@ -96,7 +96,7 @@ function BackgroundProficiencies({
       {referenceBackground?.languages && (
         <div>
           <div>
-            <span className="font-bold mr-1.25">{`${text.language}:`}</span>
+            <span className="mr-1.25 font-bold">{`${text.language}:`}</span>
           </div>
           {languageOption &&
             Array.from({length: languageOption.upgrades.times})

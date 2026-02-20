@@ -6,9 +6,9 @@ import { Character } from "~dtos/dto/character-dto";
 import useCharacterClass from "@/pages/dashboard/Characters/hooks/useCharacterClass";
 import { filterPreciseLevelsSpells } from "~dtos/utils/spellsUtils";
 import { SpellCastingMethod } from "~dtos/constants/classes/character-class";
-import { SpellSectionIds } from "./SpellManagementTabBody";
 import { useSubClassSpells } from "../hooks/useSubClassSpells";
 import { useCharacterClassContext } from "../hooks/useCharacterClassContext";
+import { SpellSectionIds } from "../../utils/spell-section-ids";
 
 interface Props {
   readonly spells: Spell[];

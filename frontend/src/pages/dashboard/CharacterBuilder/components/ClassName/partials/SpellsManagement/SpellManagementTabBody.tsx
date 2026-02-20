@@ -4,12 +4,7 @@ import SpellSection from "./SpellSection";
 import { useState } from "react";
 import { useCharacterSpellContext } from "../hooks/useCharacterSpellContext";
 import { useSubClassSpells } from "../hooks/useSubClassSpells";
-
-export enum SpellSectionIds {
-  KNOWN_SPELLS = "knownSpells",
-  SPELLBOOK = "spellbook",
-  ADD_SPELL = "addSpell",
-}
+import { SpellSectionIds } from "../../utils/spell-section-ids";
 
 export default function SpellManagementTabBody() {
   const { t } = useTranslation("characterBuilder", {

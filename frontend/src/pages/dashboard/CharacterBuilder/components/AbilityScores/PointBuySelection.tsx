@@ -77,13 +77,13 @@ export default function PointBuySelection({
 
   return (
     <>
-      <div className="items-center flex flex-col justify-center mt-5">
-        <div className="font-roboto-condensed font-bold mr-1.25 uppercase">
+      <div className="mt-5 flex flex-col items-center justify-center">
+        <div className="mr-1.25 font-roboto-condensed font-bold uppercase">
           {text.pointsRemaining}
         </div>
-        <div className="items-center flex text-2xl leading-[1.2] ">
+        <div className="flex items-center text-2xl leading-[1.2] ">
           <span>{remainingPoints}</span>
-          <span className="text-xl text-[#aaaaaa] my-0 mx-1">/</span>
+          <span className="mx-1 my-0 text-xl text-[#aaaaaa]">/</span>
           <span>{MAX_POINTS}</span>
         </div>
       </div>

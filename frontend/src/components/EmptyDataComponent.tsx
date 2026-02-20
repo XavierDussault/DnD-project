@@ -15,7 +15,7 @@ function EmptyDataComponent({
     <div className="mt-1.5 flex flex-col items-center py-4">
       <Lucide
         icon={iconName}
-        className="h-14 w-14 fill-primary/5 stroke-[0.2] text-primary/70"
+        className="size-14 fill-primary/5 stroke-[0.2] text-primary/70"
       />
       <div className="mt-3 text-base font-medium">{title}</div>
       <div className="mt-1 px-5 text-center text-slate-500">{description}</div>

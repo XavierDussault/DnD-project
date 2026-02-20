@@ -27,7 +27,7 @@ function Main() {
           {t("pageTitle")}
         </div>
 
-        <div className="flex flex-col gap-y-3 md:h-10 sm:flex-row md:items-center">
+        <div className="flex flex-col gap-y-3 sm:flex-row md:h-10 md:items-center">
           <div className="flex flex-row gap-2 text-base font-bold group-[.mode--light]:text-white">
             <div>
               {`${t("slots")}: `}
@@ -36,13 +36,13 @@ function Main() {
               <span className="font-normal">{MAX_CHARACTERS}</span>
             </div>
           </div>
-          <div className="flex flex-col gap-x-3 gap-y-2 sm:flex-row sm:ml-auto">
+          <div className="flex flex-col gap-x-3 gap-y-2 sm:ml-auto sm:flex-row">
             <Button
               variant="primary"
               onClick={() => {
                 create();
               }}
-              className="group-[.mode--light]:!border-transparent group-[.mode--light]:!bg-white/[0.12] group-[.mode--light]:hover:!bg-black/[0.10] group-[.mode--light]:!text-slate-200"
+              className="group-[.mode--light]:border-transparent! group-[.mode--light]:bg-white/12! group-[.mode--light]:text-slate-200! group-[.mode--light]:hover:bg-black/10!"
             >
               <Lucide icon="PenLine" className="mr-2 size-4 stroke-[1.3]" />
               {t("actions.createCharacter")}

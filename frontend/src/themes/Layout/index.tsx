@@ -10,7 +10,7 @@ import useSignOut from "@/hooks/auth/useSignOut";
 import { selectCompactMenu } from "../../stores/compactMenuSlice";
 import { useAppSelector } from "@/stores/hooks";
 
-import icon from "@/assets/images/favicon.svg";
+import Icon from "@/assets/images/favicon.svg?react";
 import SideBar from "@/themes/Layout/side-bar";
 import { Account } from "~dtos/dto/account-dto";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
@@ -40,9 +40,9 @@ function Main({ myAccount = undefined }: LayoutProps) {
     <div
       data-background-hidden={topBarActive}
       className={clsx([
-        "echo background group relative min-h-screen",
-        "before:fixed before:top-0 before:block before:h-92.5 before:w-screen before:bg-linear-to-b before:from-theme-1/90 before:to-theme-2 before:transition-[opacity,height] before:duration-300 before:ease-in-out before:content-[''] data-[background-hidden=true]:before:opacity-0",
-        "after:fixed after:top-0 after:block after:h-92.5 after:w-screen after:bg-texture-white after:bg-contain after:bg-fixed after:bg-position-[center_-13rem] after:bg-no-repeat after:transition-[opacity,height] after:duration-300 after:ease-in-out after:content-[''] data-[background-hidden=true]:after:opacity-0",
+        "group relative min-h-screen",
+        "before:h-92.5 before:bg-linear-to-b before:fixed before:top-0 before:block before:w-screen before:from-theme-1/90 before:to-theme-2 before:transition-[opacity,height] before:duration-300 before:ease-in-out before:content-[''] data-[background-hidden=true]:before:opacity-0",
+        "after:h-92.5 after:bg-position-[center_-13rem] after:fixed after:top-0 after:block after:w-screen after:bg-texture-white after:bg-contain after:bg-fixed after:bg-no-repeat after:transition-[opacity,height] after:duration-300 after:ease-in-out after:content-[''] data-[background-hidden=true]:after:opacity-0",
       ])}
     >
       <div
@@ -57,7 +57,7 @@ function Main({ myAccount = undefined }: LayoutProps) {
       >
         <div
           className={clsx([
-            "fixed z-50 ml-68.75 size-10 items-center justify-center xl:hidden",
+            "ml-68.75 fixed z-50 size-10 items-center justify-center xl:hidden",
             { flex: activeMobileMenu },
             { hidden: !activeMobileMenu },
           ])}
@@ -88,18 +88,18 @@ function Main({ myAccount = undefined }: LayoutProps) {
           />
         )}
 
-        <div className="fixed inset-x-0 top-0 mt-3.5 h-16.25 transition-[margin] duration-100 xl:ml-68.75 group-[.side-menu--collapsed]:xl:ml-22.5">
+        <div className="h-16.25 xl:ml-68.75 group-[.side-menu--collapsed]:xl:ml-22.5 fixed inset-x-0 top-0 mt-3.5 transition-[margin] duration-100">
           <div
             className={clsx([
               "top-bar group absolute inset-x-0 mx-5 h-full xl:left-3.5",
-              "before:absolute before:inset-x-0 before:top-0 before:-mt-3.75 before:h-5 before:backdrop-blur-sm before:content-['']",
+              "before:-mt-3.75 before:absolute before:inset-x-0 before:top-0 before:h-5 before:backdrop-blur-sm before:content-['']",
               topBarActive && "top-bar--active",
             ])}
           >
             <div
               className="
-                box group-[.top-bar--active]:box container flex size-full items-center border-transparent bg-transparent shadow-none transition-[padding,background-color,border-color] duration-300 ease-in-out
-                group-[.top-bar--active]:bg-linear-to-r group-[.top-bar--active]:from-theme-1 group-[.top-bar--active]:to-theme-2 group-[.top-bar--active]:px-5"
+                box group-[.top-bar--active]:box group-[.top-bar--active]:bg-linear-to-r container flex size-full items-center border-transparent bg-transparent shadow-none transition-[padding,background-color,border-color] duration-300
+                ease-in-out group-[.top-bar--active]:from-theme-1 group-[.top-bar--active]:to-theme-2 group-[.top-bar--active]:px-5"
             >
               {myAccount && (
                 <div className="flex items-center gap-1 xl:hidden">
@@ -130,7 +130,7 @@ function Main({ myAccount = undefined }: LayoutProps) {
                 <div className="ml-auto flex items-center gap-1" />
                 <Menu className="ml-5">
                   <Menu.Button className="image-fit size-9 overflow-hidden rounded-full border-[3px] border-white/15 bg-white">
-                    <img alt="D&D" src={icon} />
+                    <Icon className="size-full" aria-label="D&D" role="img" />
                   </Menu.Button>
                   <Menu.Items className="mt-1 w-56">
                     <Menu.Item onClick={() => signOut()}>
@@ -146,7 +146,7 @@ function Main({ myAccount = undefined }: LayoutProps) {
       </div>
       <div
         className={clsx([
-          "mode group relative z-10 pb-16 pt-13.5 transition-[margin,width] duration-100 xl:pl-3.5",
+          "mode pt-13.5 group relative z-10 pb-16 transition-[margin,width] duration-100 xl:pl-3.5",
           { "xl:ml-68.75": !compactMenu },
           { "xl:ml-22.75": compactMenu },
           { "mode--light": !topBarActive },

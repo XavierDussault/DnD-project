@@ -89,7 +89,7 @@ function Main() {
 
   return (
     <div className="relative z-0">
-      <div className="character-builder--dice-enabled pb-13.25 pt-10 text-base md:py-0 before:md:absolute before:md:inset-x-0 before:md:top-0 before:md:block before:md:h-18.75 before:md:bg-black/85 before:md:content-['']">
+      <div className="character-builder--dice-enabled pb-13.25 before:md:h-18.75 pt-10 text-[15px] md:py-0 before:md:absolute before:md:inset-x-0 before:md:top-0 before:md:block before:md:bg-black/85 before:md:content-['']">
         <div className="relative inset-x-auto inset-y-0 mx-auto my-0">
           <BuilderMenu
             page={page}
@@ -112,14 +112,14 @@ function Main() {
             }}
           >
             <div
-              className={`absolute md:left-[calc(5%-2.5rem)] lg:left-[calc(12.5%-5rem)] top-61.25 hidden cursor-pointer items-center rounded-[3px] bg-[#1c9aef] text-white opacity-40 transition-all duration-200 hover:opacity-100 ${
+              className={`top-61.25 absolute hidden cursor-pointer items-center rounded-[3px] bg-[#1c9aef] text-white opacity-40 transition-all duration-200 hover:opacity-100 md:left-[calc(5%-2.5rem)] lg:left-[calc(12.5%-5rem)] ${
                 previousPage && canNavigate ? "" : "bg-[#eaeaea] text-[#777777]"
               } md:inline-flex`}
             >
-              <div className="flex items-center justify-center size-8.75">
+              <div className="size-8.75 flex items-center justify-center">
                 <Lucide icon="ChevronLeft" strokeWidth={4} size={30} />
               </div>
-              <div className="box-content max-w-0 overflow-hidden text-center text-xs uppercase  transition-all duration-200 hover:mr-2.5 hover:max-w-50">
+              <div className="hover:max-w-50 box-content max-w-0 overflow-hidden text-center text-xs  uppercase transition-all duration-200 hover:mr-2.5">
                 {navText.previous}
               </div>
             </div>
@@ -138,19 +138,19 @@ function Main() {
             }}
           >
             <div
-              className={`absolute md:right-[calc(5%-2.5rem)] lg:right-[calc(12.5%-5rem)]  top-61.25 hidden cursor-pointer items-center rounded-[3px] bg-[#1c9aef] text-white opacity-40 transition-all duration-200 hover:opacity-100 ${
+              className={`top-61.25 absolute hidden  cursor-pointer items-center rounded-[3px] bg-[#1c9aef] text-white opacity-40 transition-all duration-200 hover:opacity-100 md:right-[calc(5%-2.5rem)] lg:right-[calc(12.5%-5rem)] ${
                 nextPage && canNavigate ? "" : "bg-[#eaeaea] text-[#777777]"
               } md:inline-flex`}
             >
-              <div className="box-content max-w-0 overflow-hidden text-center text-xs uppercase  transition-all duration-200 hover:ml-2.5 hover:max-w-50">
+              <div className="hover:max-w-50 box-content max-w-0 overflow-hidden text-center text-xs  uppercase transition-all duration-200 hover:ml-2.5">
                 {navText.next}
               </div>
-              <div className="flex size-8.75 items-center justify-center ">
+              <div className="size-8.75 flex items-center justify-center ">
                 <Lucide icon="ChevronRight" strokeWidth={4} size={30} />
               </div>
             </div>
           </a>
-          <div className="mx-auto md:max-w-171.25">
+          <div className="md:max-w-171.25 mx-auto">
             <div className="p-3.75">
               <div className="">
                 <div className="mb-5 border-b border-b-black pb-5">

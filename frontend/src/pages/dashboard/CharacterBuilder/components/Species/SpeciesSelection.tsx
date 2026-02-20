@@ -75,17 +75,17 @@ function SpeciesSelection() {
 
   return (
     <CharacterSpeciesProvider character={character}>
-      <h2 className="text-2xl font-normal m-0">
+      <h2 className="m-0 text-2xl font-normal">
         {t(character?.species ? "changeTitle" : "chooseTitle")}
       </h2>
 
       {referenceSpecies && (
         <>
           <div className="mt-6">
-            <h3 className="font-roboto-condensed text-base font-bold my-1.5">
+            <h3 className="my-1.5 font-roboto-condensed text-base font-bold">
               Current Species
             </h3>
-            <div className="items-center flex gap-4">
+            <div className="flex items-center gap-4">
               <img
                 className="rounded-[3px]"
                 src={referenceSpecies.image}
@@ -93,11 +93,11 @@ function SpeciesSelection() {
                 width="50"
                 height="50"
               />
-              <p className="text-lg m-0 uppercase">
+              <p className="m-0 text-lg uppercase">
                 {SPECIES_NAMES[referenceSpecies.name]}
               </p>
               <button
-                className=" bg-[#1c9aef] border-none ml-auto font-roboto-condensed text-[.5rem] gap-1.5 leading-none py-1.25 px-2.5 text-white items-center rounded-sm cursor-pointer inline-flex font-medium uppercase transition-all duration-200 hover:border-none hover:bg-[color-mix(in_srgb,#1c9aef,#232b2f_20%)]"
+                className=" py-1.25 ml-auto inline-flex cursor-pointer items-center gap-1.5 rounded-sm border-none bg-[#1c9aef] px-2.5 font-roboto-condensed text-[.5rem] font-medium uppercase leading-none text-white transition-all duration-200 hover:border-none hover:bg-[color-mix(in_srgb,#1c9aef,#232b2f_20%)]"
                 onClick={handleNavigate}
               >
                 Keep Species

@@ -27,6 +27,8 @@ function SpeciesButton({
 
   const isChosen = referenceSpecies === specie;
 
+  const chevronRotation = isParentOpen ? "-rotate-90" : "rotate-90";
+
   return (
     <button
       type="button"
@@ -39,18 +41,18 @@ function SpeciesButton({
       <img
         src={specie.image}
         alt={`${specie.name} avatar`}
-        className="size-10 rounded-xs"
+        className="rounded-xs size-10"
       />
       <div>
         <header className="flex items-center">
           <h3
-            className={`text-lg font-bold uppercase text-left ${
+            className={`text-left text-lg font-bold uppercase ${
               isChosen ? "text-[#75838b] line-through" : ""
             }`}
           >
             {t(specie?.name ?? SpeciesName.HUMAN)}
             {subSpeciesCount > 1 && (
-              <span className="text-[#75838b] font-normal ml-1">{`(${subSpeciesCount})`}</span>
+              <span className="ml-1 font-normal text-[#75838b]">{`(${subSpeciesCount})`}</span>
             )}
           </h3>
         </header>
@@ -67,7 +69,7 @@ function SpeciesButton({
           size={32}
           className={`ml-auto transition-all duration-200 ${
             isParent
-              ? `text-[#a2acb2] ${isParentOpen ? "-rotate-90" : "rotate-90"}`
+              ? `text-[#a2acb2] ${chevronRotation}`
               : "text-[#4b8ed7]"
           }`}
         />

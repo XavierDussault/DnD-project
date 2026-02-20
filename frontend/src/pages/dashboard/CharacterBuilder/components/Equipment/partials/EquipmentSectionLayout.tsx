@@ -24,7 +24,7 @@ function EquipmentSectionLayout({
       role="switch"
       tabIndex={0}
       className={clsx([
-        "flex items-center bg-[#f1f1f1] cursor-pointer p-2.5 transition-all duration-200",
+        "flex cursor-pointer items-center bg-[#f1f1f1] p-2.5 transition-all duration-200",
         isOpen ? "border-l-3 border-l-[#96bf6b]" : "",
       ])}
       onClick={() => handleEvents()}

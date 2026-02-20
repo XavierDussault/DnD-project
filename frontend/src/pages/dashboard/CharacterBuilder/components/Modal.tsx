@@ -51,7 +51,7 @@ function Modal({
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >
-          <div className="fixed inset-0 bg-linear-to-b from-theme-1/50 to-black/50 backdrop-blur-xs" />
+          <div className="bg-linear-to-b backdrop-blur-xs fixed inset-0 from-theme-1/50 to-black/50" />
         </TransitionChild>
         <div className="fixed inset-0 overflow-y-auto">
           <div className="my-2 flex justify-center sm:mt-28">
@@ -64,9 +64,9 @@ function Modal({
               leaveFrom="opacity-100 scale-100"
               leaveTo="opacity-0 scale-95"
             >
-              <DialogPanel className="relative mx-auto w-[95%] transition-transform overflow-hidden rounded-md sm:w-125 lg:w-125">
+              <DialogPanel className="sm:w-125 lg:w-125 relative mx-auto w-[95%] overflow-hidden rounded-md transition-transform">
                 <ModalHeader title={title} onClose={onModalClose} />
-                <div className=" max-h-137.5 overflow-y-auto left-0 bg-white p-5">
+                <div className=" max-h-137.5 left-0 overflow-y-auto bg-white p-5">
                   {children}
                 </div>
                 <ModalButtons

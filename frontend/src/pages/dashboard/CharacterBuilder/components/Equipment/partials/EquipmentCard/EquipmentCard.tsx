@@ -2,9 +2,9 @@ import EquipmentCardText from "@/locales/interfaces/CharacterBuilder/Equipment/E
 import useInventory from "@/pages/dashboard/Equipment/hooks/useInventory";
 import { useState } from "react";
 import { Character } from "~dtos/dto/character-dto";
-import { EquipmentSectionIds } from "../..";
 import ToggableBody from "../../../ToggableBody";
 import { CharacterEquipmentItem } from "../../CurrentInventorySection";
+import { EquipmentSectionIds } from "../../utils/equipment-section-ids";
 import EquipmentDescription from "./EquipmentDescription";
 import EquipmentHeader from "./EquipmentHeader";
 

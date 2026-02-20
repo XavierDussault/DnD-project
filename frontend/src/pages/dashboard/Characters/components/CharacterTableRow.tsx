@@ -96,7 +96,7 @@ export function CharacterTableRow({
         <div className="flex items-center ">
           <div
             role="none"
-            className="flex zoom-in hover:shadow-none"
+            className="zoom-in flex hover:shadow-none"
             onClick={handleEditCharacterClick}
             onKeyDown={(e) => handleKeyboardEvent(e, handleEditCharacterClick)}
           >

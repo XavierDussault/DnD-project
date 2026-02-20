@@ -1,6 +1,6 @@
 import SpellSectionHeader from "./SpellSectionHeader";
 import SpellSectionBody from "./SpellSectionBody";
-import { SpellSectionIds } from "./SpellManagementTabBody";
+import { SpellSectionIds } from "../../utils/spell-section-ids";
 
 interface Props {
   readonly sectionId: SpellSectionIds;

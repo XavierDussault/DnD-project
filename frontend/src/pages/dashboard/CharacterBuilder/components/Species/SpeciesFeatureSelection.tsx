@@ -56,19 +56,19 @@ function SpeciesFeatureSelection() {
   return (
     <>
       <div className="mb-5 border-b border-b-black pb-5 md:flex md:items-center">
-        <div className="md:flex-1 md:pr-7.5">
+        <div className="md:pr-7.5 md:flex-1">
           <div className="mb-5 flex items-center border-b border-b-[#f1f1f1] pb-5 md:mb-0 md:flex-col md:items-start md:border-b-0 md:pb-0">
             <div>
               <div className="float-right mb-2.5 ml-2.5 box-border">
                 <div className="flex justify-center">
                   <img
-                    className="rounded-[3px] size-25"
+                    className="size-25 rounded-[3px]"
                     src={referenceSpecies?.image}
                     alt=""
                   />
                 </div>
                 <div
-                  className="text-[#1c9aef] cursor-pointer mt-2.5 text-center"
+                  className="mt-2.5 cursor-pointer text-center text-[#1c9aef]"
                   onClick={handleNavigate}
                   onKeyDown={(e) => handleKeyboardEvent(e, handleNavigate)}
                   tabIndex={0}
@@ -77,7 +77,7 @@ function SpeciesFeatureSelection() {
                   {TEXT.changeSpecies}
                 </div>
               </div>
-              <div className="mt-0  text-left text-2xl leading-[1.2] mb-4 ">
+              <div className="mb-4 mt-0 text-left text-2xl leading-[1.2] ">
                 {TEXT.species[characterSpecie?.name ?? SpeciesName.HUMAN]}
               </div>
               <div className="text-base leading-normal">
@@ -110,7 +110,7 @@ function SpeciesFeatureSelection() {
         </div>
       </div>
 
-      <div className="border-b border-b-[#f1f1f1] my-5 pb-1 relative">
+      <div className="relative my-5 border-b border-b-[#f1f1f1] pb-1">
         <CharacterSpeciesProvider character={character}>
           <SpeciesFeatureSelectionTabGroup tabsText={TEXT.tabs} />
         </CharacterSpeciesProvider>

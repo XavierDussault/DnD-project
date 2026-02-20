@@ -46,7 +46,7 @@ function CharacteristicTable({
           </Table.Th>
           <Table.Th className="border border-b-2 border-[#edeae8] bg-white px-2.5 py-5 text-center text-sm font-bold leading-[1.3] text-[#242527]">
             <button
-              className="font-normal inline-block min-h-5.5 min-w-10.75 rounded-[3px] border border-transparent bg-[#c53131] p-1.25 text-[8px] uppercase text-white transition-all duration-50  hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] "
+              className="min-h-5.5 min-w-10.75 p-1.25 duration-50 inline-block rounded-[3px] border border-transparent bg-[#c53131] text-[8px] font-normal uppercase text-white transition-all  hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] "
               type="button"
               onClick={() => {
                 const randomIndex = Math.floor(
@@ -83,7 +83,7 @@ function CharacteristicTable({
               </Table.Td>
               <Table.Td>
                 <button
-                  className="font-normal inline-block min-h-5.5 min-w-10.75 rounded-[3px] border border-transparent bg-[#c53131] p-1.25 text-[8px] uppercase text-white transition-all duration-50  hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] "
+                  className="min-h-5.5 min-w-10.75 p-1.25 duration-50 inline-block rounded-[3px] border border-transparent bg-[#c53131] text-[8px] font-normal uppercase text-white transition-all  hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] "
                   type="button"
                   onClick={() =>
                     handleUpdateCharacteristics(

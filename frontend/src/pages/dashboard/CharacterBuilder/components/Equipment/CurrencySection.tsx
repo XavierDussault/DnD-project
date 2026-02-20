@@ -1,10 +1,10 @@
-import Copper from "@/assets/icons/currency/Copper.svg";
-import Electrum from "@/assets/icons/currency/Electrum.svg";
-import Gold from "@/assets/icons/currency/Gold.svg";
-import Platinum from "@/assets/icons/currency/Platinum.svg";
-import Silver from "@/assets/icons/currency/Silver.svg";
+import Copper from "@/assets/icons/currency/Copper.svg?react";
+import Electrum from "@/assets/icons/currency/Electrum.svg?react";
+import Gold from "@/assets/icons/currency/Gold.svg?react";
+import Platinum from "@/assets/icons/currency/Platinum.svg?react";
+import Silver from "@/assets/icons/currency/Silver.svg?react";
 import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/Equipment/BuilderEquipmentText";
-import { useState } from "react";
+import { SVGProps, ComponentType, useState } from "react";
 import { Inventory } from "~dtos/dto/inventory";
 import { MoneyType } from "~dtos/enums/money-type";
 import CurrencyItem from "./partials/CurrencyItem";
@@ -28,7 +28,7 @@ export default function CurrencySection({
     moneyType: MoneyType;
     moneyTypeTranslated: string;
     conversion?: string;
-    icon: string;
+    icon: ComponentType<SVGProps<SVGSVGElement>>;
   }[] = [
     {
       moneyType: MoneyType.PLATINUM,
@@ -71,12 +71,12 @@ export default function CurrencySection({
         onOpen={setIsOpen}
       />
       <EquipmentSectionBody isOpen={isOpen}>
-        <div className="mt-2.5 mx-0 mb-3.75 text-center">
-          <div className="text-[#75838b] text-[11px]">
+        <div className="mb-3.75 mx-0 mt-2.5 text-center">
+          <div className="text-[11px] text-[#75838b]">
             {sectionText.totalInGPLong}
           </div>
-          <div className="items-center flex justify-center">
-            <img src={Gold} alt="Gold Piece Icon" className="size-5 mr-1.25" />
+          <div className="flex items-center justify-center">
+            <Gold className="mr-1.25 size-5" aria-hidden="true" />
             <div className="font-roboto text-[28px] font-bold leading-[1.1]">
               {goldTotal}
             </div>
