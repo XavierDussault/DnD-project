@@ -17,6 +17,8 @@ export type AllEquipmentNamesText = EquipmentNameText &
   ToolsText;
 
 export default interface EquipmentCardText {
+  itemsAdded: string;
+  itemUpdated: string;
   header: {
     add: string;
     wear: string;

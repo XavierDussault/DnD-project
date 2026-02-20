@@ -19,6 +19,7 @@ export const ManageHpModalTextEn: ManageHpModalText = {
       totalPossible: "Total Possible HP",
     },
   },
+  hpUpdated: "HP updated",
   explanation: {
     paragraphs: [
       {

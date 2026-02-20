@@ -8,5 +8,6 @@ export default interface ManageXpModalText {
     xpPlaceholder: string;
   };
   newTotal: (xp: number, level: number) => string;
+  xpUpdated: string;
   buttons: { cancelButton: string; confirmButton: string };
 }

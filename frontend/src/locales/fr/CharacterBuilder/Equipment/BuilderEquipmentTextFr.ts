@@ -4,8 +4,8 @@ import { CharacterClassTextFr } from "../../Character/CharacterClassTextFr";
 import { MoneyTypeTextLongFr } from "../../Character/MoneyTypeTextLongFr";
 import { MoneyTypeTextShortFr } from "../../Character/MoneyTypeTextShortFr";
 import { FormsTextFr } from "../../FormsTextFr";
-import { EquipmentCardTextFr } from "./EquipmentCardTextFr";
 import { BackgroundNameTextFr } from "../Background/BackgroundNameTextFr";
+import { EquipmentCardTextFr } from "./EquipmentCardTextFr";
 
 export const BuilderEquipmentTextFr: BuilderEquipmentText = {
   title: "Choisir l’équipement",
@@ -28,10 +28,12 @@ export const BuilderEquipmentTextFr: BuilderEquipmentText = {
     addGold: "Ajouter l'or de départ",
     goldPieces: MoneyTypeTextShortFr.GP,
     noClass: "Choisissez une classe pour voir l'or de départ.",
-    itemsAddedTo:"Le(s) items(s) seront ajoutés à la section",
+    itemsAddedTo: "Le(s) items(s) seront ajoutés à la section",
     otherPossessions: "Autres possessions",
     addStartingEquipment: "Ajouter l'équipement de départ",
     clearAll: "Tout supprimer",
+    itemsAdded: "Objets ajoutés à l'inventaire",
+    currencyUpdated: "Monnaie mise à jour",
   },
   currentInventory: {
     tabTitle: "Inventaire actuel",
@@ -52,6 +54,7 @@ export const BuilderEquipmentTextFr: BuilderEquipmentText = {
       confirmButton: ActionTextFr.save,
     },
     textAreaPlaceHolder: (value: string) => `${value} ici...`,
+    possessionsUpdated: "Possessions mises à jour",
   },
   addItems: {
     tabTitle: "Ajouter des items",
@@ -83,6 +86,7 @@ export const BuilderEquipmentTextFr: BuilderEquipmentText = {
     totalInGPLong: "Total de monnaie en PO",
     currencyShort: MoneyTypeTextShortFr,
     currencyLong: MoneyTypeTextLongFr,
+    currencyUpdated: "Monnaie mise à jour",
   },
   explanations: [
     {

@@ -32,6 +32,8 @@ export const BuilderEquipmentTextEn: BuilderEquipmentText = {
     otherPossessions: "Other Possessions",
     addStartingEquipment: "Add Starting Equipment",
     clearAll: "Clear All",
+    itemsAdded: "Items added to inventory",
+    currencyUpdated: "Currency updated",
   },
   currentInventory: {
     tabTitle: "Current Inventory",
@@ -53,6 +55,7 @@ export const BuilderEquipmentTextEn: BuilderEquipmentText = {
     },
     textAreaPlaceHolder: (value: string) =>
       `Add ${value.toLocaleLowerCase("en")} here...`,
+    possessionsUpdated: "Possessions updated",
   },
   addItems: {
     tabTitle: "Add Items",
@@ -84,6 +87,7 @@ export const BuilderEquipmentTextEn: BuilderEquipmentText = {
     totalInGPLong: "Total Currency in GP",
     currencyShort: MoneyTypeTextShortEn,
     currencyLong: MoneyTypeTextLongEn,
+    currencyUpdated: "Currency updated",
   },
   explanations: [
     {

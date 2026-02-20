@@ -1,18 +1,18 @@
+import { FormSwitch } from "@/components/Base/Form";
+import Loading from "@/components/Loading";
 import CustomSelect from "@/components/Select/CustomSelect";
 import BuilderSettingsText from "@/locales/interfaces/CharacterBuilder/BuilderHomeText";
+import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
+import useRouteData from "@/pages/dashboard/Characters/hooks/useRouteData";
+import { toastSuccess } from "@/utils/notification";
+import { useFormContext } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { CharacterUpdatable } from "~dtos/dto/character-dto";
 import {
   getAdvancementTypes,
   getEncumbranceType,
   getHitPointTypes,
 } from "./utils/constants";
-import { FormSwitch } from "@/components/Base/Form";
-import { useFormContext } from "react-hook-form";
-import { CharacterUpdatable } from "~dtos/dto/character-dto";
-import { useCallback } from "react";
-import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
-import Loading from "@/components/Loading";
-import useRouteData from "@/pages/dashboard/Characters/hooks/useRouteData";
 
 function CharacterPreferenceForm() {
   const { characterId } = useRouteData();
@@ -27,12 +27,16 @@ function CharacterPreferenceForm() {
 
   const characterPreferences = getValues().preferences;
 
-  const changePreferences = useCallback(
-    (field: string, value: string | boolean) => {
-      updatePreferences({ ...getValues().preferences, [field]: value });
-    },
-    [updatePreferences],
-  );
+  const changePreferences = (field: string, value: string | boolean) => {
+    updatePreferences(
+      { ...getValues().preferences, [field]: value },
+      {
+        onSuccess: () => {
+          toastSuccess(PAGE_TEXT.updateSuccess);
+        },
+      },
+    );
+  };
 
   if (isPending) {
     return <Loading />;

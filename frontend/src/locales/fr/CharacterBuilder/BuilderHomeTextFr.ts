@@ -29,6 +29,7 @@ export const BuilderSettingsTextFr: BuilderSettingsText = {
     description:
       "Les pièces ne comptent pas dans le poids total que vous transportez (50 pièces pèsent 1 lb.)",
   },
+  updateSuccess: "Préférences mises à jour",
   explanations: [
     {
       title: "Création d’un personnage",

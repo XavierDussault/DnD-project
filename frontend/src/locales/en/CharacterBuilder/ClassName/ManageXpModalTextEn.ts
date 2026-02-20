@@ -17,7 +17,7 @@ export const ManageXpModalTextEn: ManageXpModalText = {
     xpPlaceholder: "Type XP Value",
   },
   newTotal: (xp, level) => `New XP Total: ${xp} (Level ${level})`,
-
+  xpUpdated: "XP updated",
   buttons: {
     cancelButton: ActionTextEn.cancel,
     confirmButton: ActionTextEn.save,

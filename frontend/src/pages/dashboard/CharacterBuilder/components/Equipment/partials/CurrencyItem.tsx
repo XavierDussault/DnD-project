@@ -1,5 +1,6 @@
 import { FormInput } from "@/components/Base/Form";
 import useInventory from "@/pages/dashboard/Equipment/hooks/useInventory";
+import { toastSuccess } from "@/utils/notification";
 import { ComponentType, SVGProps } from "react";
 import { Inventory } from "~dtos/dto/inventory";
 import { MoneyType } from "~dtos/enums/money-type";
@@ -10,6 +11,7 @@ interface Props {
   readonly moneyTypeTranslated: string;
   readonly icon: ComponentType<SVGProps<SVGSVGElement>>;
   readonly conversion?: string;
+  readonly toastText: string;
 }
 
 export default function CurrencyItem({
@@ -18,6 +20,7 @@ export default function CurrencyItem({
   moneyTypeTranslated,
   icon,
   conversion,
+  toastText,
 }: Props) {
   const Icon = icon;
   const { updateCurrencies } = useInventory(inventory?.id);
@@ -25,6 +28,7 @@ export default function CurrencyItem({
   const handleCurrencyChange = (value: number) => {
     if (inventory) {
       updateCurrencies({ [moneyType]: value });
+      toastSuccess(toastText);
     }
   };
 

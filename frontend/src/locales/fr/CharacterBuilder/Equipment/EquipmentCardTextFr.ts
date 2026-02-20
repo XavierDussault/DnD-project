@@ -23,6 +23,8 @@ const levelTranslation = (level: number) => {
 const legacy = "Héritage";
 
 export const EquipmentCardTextFr: EquipmentCardText = {
+  itemsAdded: "Objets ajoutés à l'inventaire",
+  itemUpdated: "Objet mis à jour",
   header: {
     legacy,
     add: ActionTextFr.add,

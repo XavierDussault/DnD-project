@@ -1,17 +1,18 @@
-import { Source } from "~dtos/enums/source";
-import SpeciesList from "./SpeciesList";
+import Loading from "@/components/Loading";
+import SpecieModalText from "@/locales/interfaces/CharacterBuilder/Species/SpecieModalText";
+import SpeciesNameText from "@/locales/interfaces/CharacterBuilder/Species/SpeciesNameText";
+import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
+import useRouteData from "@/pages/dashboard/Characters/hooks/useRouteData";
+import { toastSuccess } from "@/utils/notification";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
-import Loading from "@/components/Loading";
+import { useNavigate } from "react-router-dom";
 import { Specie, SpecieCore, SPECIES } from "~dtos/constants/species/species";
+import { Source } from "~dtos/enums/source";
+import { findReferenceSpecie } from "~dtos/utils/speciesUtils";
 import { CharacterSpeciesProvider } from "./partials/context/CharacterSpeciesContext";
 import SpecieDetailModal from "./partials/SpecieModal/SpecieDetailModal";
-import SpeciesNameText from "@/locales/interfaces/CharacterBuilder/Species/SpeciesNameText";
-import SpecieModalText from "@/locales/interfaces/CharacterBuilder/Species/SpecieModalText";
-import useRouteData from "@/pages/dashboard/Characters/hooks/useRouteData";
-import { useNavigate } from "react-router-dom";
-import { findReferenceSpecie } from "~dtos/utils/speciesUtils";
+import SpeciesList from "./SpeciesList";
 
 function SpeciesSelection() {
   const { characterId } = useRouteData();
@@ -46,8 +47,10 @@ function SpeciesSelection() {
     (specie) => specie.source !== Source.PLAYER_HANDBOOK,
   );
 
-  const handleNavigate = () =>
+  const handleNavigate = () => {
     navigate(`/characters/builder/${characterId}/species-manage`);
+    toastSuccess(t("speciesChangeSuccess"));
+  };
 
   useEffect(() => {
     setShowChooseSpecieModal(selectedSpecie !== undefined);

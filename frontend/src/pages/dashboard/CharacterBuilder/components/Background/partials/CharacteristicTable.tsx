@@ -1,9 +1,10 @@
 import Table from "@/components/Base/Table";
-import { Trans } from "react-i18next";
-import { ShortDescription } from "~dtos/utils/DescriptionText";
-import parse from "html-react-parser";
 import useCharacterBackground from "@/pages/dashboard/Characters/hooks/useCharacterBackground";
+import { toastSuccess } from "@/utils/notification";
+import parse from "html-react-parser";
+import { Trans } from "react-i18next";
 import { Character } from "~dtos/dto/character-dto";
+import { ShortDescription } from "~dtos/utils/DescriptionText";
 
 interface Props {
   readonly title: string;
@@ -13,6 +14,7 @@ interface Props {
   readonly addText: string;
   readonly randomText: string;
   readonly lang: string;
+  readonly toastText?: string;
 }
 
 function CharacteristicTable({
@@ -23,15 +25,19 @@ function CharacteristicTable({
   characteristics,
   sectionKey,
   lang,
+  toastText = "",
 }: Props) {
   const { updateCharacteristics } = useCharacterBackground(character.id);
 
   const handleUpdateCharacteristics = (value: string) => {
-    updateCharacteristics({
-      [sectionKey]: (character.characteristics[sectionKey] ?? "").concat(
-        character.characteristics[sectionKey] ? `\n${value}` : value,
-      ),
-    });
+    updateCharacteristics(
+      {
+        [sectionKey]: (character.characteristics[sectionKey] ?? "").concat(
+          character.characteristics[sectionKey] ? `\n${value}` : value,
+        ),
+      },
+      { onSuccess: () => toastText && toastSuccess(toastText) },
+    );
   };
 
   return (

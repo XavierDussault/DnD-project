@@ -90,6 +90,7 @@ export default function CurrencySection({
             moneyTypeTranslated={currency.moneyTypeTranslated}
             conversion={currency.conversion}
             icon={currency.icon}
+            toastText={sectionText.currencyUpdated}
           />
         ))}
       </EquipmentSectionBody>

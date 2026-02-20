@@ -9,6 +9,7 @@ import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
 import useCharacterClass from "@/pages/dashboard/Characters/hooks/useCharacterClass";
 import { getMaxHitPoints } from "@/pages/dashboard/Characters/utils/utils";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
+import { toastSuccess } from "@/utils/notification";
 import clsx from "clsx";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -66,11 +67,22 @@ function ClassFeatureSelection({ characterId = "" }: Props) {
   const [selectedClassName, setSelectedClassName] = useState<ClassName>();
 
   function onApplyXpChange(xp: number) {
-    updateXp({ xp });
+    updateXp(
+      { xp },
+      {
+        onSuccess: () => {
+          toastSuccess(XP_MODAL_TEXT.xpUpdated);
+        },
+      },
+    );
   }
 
   function onApplyHpChange(healthPoints: HealthPoints) {
-    updateHp(healthPoints);
+    updateHp(healthPoints, {
+      onSuccess: () => {
+        toastSuccess(HP_MODAL_TEXT.hpUpdated);
+      },
+    });
   }
 
   const levelSum = getLevelSum(character);
@@ -269,7 +281,10 @@ function ClassFeatureSelection({ characterId = "" }: Props) {
           showDeleteModal={showRemoveClassModal}
           setConfirmDelete={() => {
             if (selectedClassName) {
-              removeClass({ className: selectedClassName });
+              removeClass(
+                { className: selectedClassName },
+                { onSuccess: () => toastSuccess(t("classRemoved")) },
+              );
               setSelectedClassName(undefined);
               setShowRemoveClassModal(false);
             }

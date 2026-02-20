@@ -20,6 +20,7 @@ export const BuilderSpeciesTextEn: BuilderSpeciesText = {
   legacy: "2014 Core Rules",
   otherSource: "Other Source",
   expendedRules: "Expended Rules",
+  speciesChangeSuccess: "New species selected",
   tabs: { speciesTraits: "Species Traits", originManager: "Origin Manager" },
   specieModal: SpecieModalTextEn,
   species: SpeciesNameTextEn,

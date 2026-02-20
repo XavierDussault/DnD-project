@@ -1,17 +1,18 @@
+import Loading from "@/components/Loading";
+import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
+import useCharacterClass from "@/pages/dashboard/Characters/hooks/useCharacterClass";
+import { toastSuccess } from "@/utils/notification";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   CharacterClass,
   CLASSES,
 } from "~dtos/constants/classes/character-class";
+import { ClassName } from "~dtos/enums/class-name";
 import { Source } from "~dtos/enums/source";
 import ClassList from "./ClassList";
-import { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
-import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
 import ClassDetailModal from "./partials/ClassModal/ClassDetailModal";
-import useCharacterClass from "@/pages/dashboard/Characters/hooks/useCharacterClass";
-import Loading from "@/components/Loading";
 import { CharacterClassProvider } from "./partials/context/CharacterClassContext";
-import { ClassName } from "~dtos/enums/class-name";
 
 interface Props {
   readonly characterId?: string;
@@ -43,10 +44,13 @@ function ClassSelection({ characterId = "" }: Props) {
 
   function onChooseClass() {
     if (selectedClass) {
-      addClass({
-        className: selectedClass?.type,
-        edition: selectedClass.edition,
-      });
+      addClass(
+        {
+          className: selectedClass?.type,
+          edition: selectedClass.edition,
+        },
+        { onSuccess: () => toastSuccess(t("classAdded")) },
+      );
     }
   }
 

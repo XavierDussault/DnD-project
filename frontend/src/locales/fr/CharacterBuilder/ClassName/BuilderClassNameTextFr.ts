@@ -41,6 +41,8 @@ export const BuilderClassNameTextFr: BuilderClassNameText = {
   tabs: { classFeatures: "Aptitudes de classe", spells: "Sorts" },
   level: "Niveau",
   availableLater: "Disponible à plus haut niveaux",
+  classAdded: "Classe ajoutée",
+  classRemoved: "Classe retirée",
   proficiencies: {
     armor: ArmorTextFr,
     weapons: WeaponsTextFr,

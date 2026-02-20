@@ -3,6 +3,7 @@ import { useFormContext } from "@/hooks/useFormContext";
 import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/Equipment/BuilderEquipmentText";
 import useInventory from "@/pages/dashboard/Equipment/hooks/useInventory";
 import Modal from "../../Modal";
+import { toastSuccess } from "@/utils/notification";
 
 interface Props {
   readonly title: string;
@@ -24,7 +25,9 @@ function PossessionsModal({
 
   const handleUpdatePossessions = () => {
     const value = getValues(`possessions`);
-    updatePossessions({ possessions: value });
+    updatePossessions({ possessions: value },{onSuccess: () => {
+      toastSuccess(text.possessionsUpdated);
+    }});
   };
 
   return (

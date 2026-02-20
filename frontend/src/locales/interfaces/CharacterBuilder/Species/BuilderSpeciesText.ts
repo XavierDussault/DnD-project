@@ -20,6 +20,7 @@ export default interface BuilderSpeciesText {
   legacy: string;
   otherSource: string;
   expendedRules: string;
+  speciesChangeSuccess: string;
   tabs: { speciesTraits: string; originManager: string };
   specieModal: SpecieModalText;
   abilityScores: AbilityText;

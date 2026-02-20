@@ -1,16 +1,16 @@
 import BuilderSpeciesText from "@/locales/interfaces/CharacterBuilder/Species/BuilderSpeciesText";
-import { SpecieModalTextFr } from "./SpecieModalTextFr";
-import { SpeciesNameTextFr } from "./SpeciesNameTextFr";
-import { SpeciesFeatureNameTextFr } from "./SpeciesFeatureNameTextFr";
-import { SkillsTextFr } from "../../Character/SkillsTextFr";
-import { ToolsTextFr } from "../Equipment/ToolsTextFr";
-import { LanguageTextFr } from "../../Character/LanguageTextFr";
-import { DragonColorTextFr } from "./DragonColorTextFr";
 import { AbilityTextFr } from "../../Character/AbilityTextFr";
-import { FeatTextFr } from "../../Character/FeatTextFr";
 import { DamageTypeTextFr } from "../../Character/DamageTypeTextFr";
-import { SpellTextFr } from "../../Character/SpellTextFr";
+import { FeatTextFr } from "../../Character/FeatTextFr";
+import { LanguageTextFr } from "../../Character/LanguageTextFr";
 import { ManeuverTextFr } from "../../Character/ManeuverTextFr";
+import { SkillsTextFr } from "../../Character/SkillsTextFr";
+import { SpellTextFr } from "../../Character/SpellTextFr";
+import { ToolsTextFr } from "../Equipment/ToolsTextFr";
+import { DragonColorTextFr } from "./DragonColorTextFr";
+import { SpecieModalTextFr } from "./SpecieModalTextFr";
+import { SpeciesFeatureNameTextFr } from "./SpeciesFeatureNameTextFr";
+import { SpeciesNameTextFr } from "./SpeciesNameTextFr";
 
 export const BuilderSpeciesTextFr: BuilderSpeciesText = {
   chooseTitle: "Choisir l'origine: Espèce",
@@ -19,6 +19,7 @@ export const BuilderSpeciesTextFr: BuilderSpeciesText = {
   coreRules: "Règles de base",
   legacy: "Règles de base 2014",
   otherSource: "Autre source",
+  speciesChangeSuccess: "Nouvelle espèce sélectionnée",
   expendedRules: "Règles étendues",
   tabs: {
     speciesTraits: "Traits d'espèce",

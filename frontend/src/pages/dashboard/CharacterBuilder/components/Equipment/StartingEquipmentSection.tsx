@@ -1,6 +1,7 @@
 import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/Equipment/BuilderEquipmentText";
 import useInventory from "@/pages/dashboard/Equipment/hooks/useInventory";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
+import { toastSuccess } from "@/utils/notification";
 import { useState } from "react";
 import { Character } from "~dtos/dto/character-dto";
 import { Inventory } from "~dtos/dto/inventory";
@@ -62,6 +63,7 @@ export default function StartingEquipmentSection({
     addStartingEquipment(payload, {
       onSuccess: () => {
         setOpenedSection(null);
+        toastSuccess(sectionText.itemsAdded);
       },
     });
   };
@@ -73,6 +75,7 @@ export default function StartingEquipmentSection({
       {
         onSuccess: () => {
           setOpenedSection(null);
+          toastSuccess(sectionText.currencyUpdated);
         },
       },
     );
