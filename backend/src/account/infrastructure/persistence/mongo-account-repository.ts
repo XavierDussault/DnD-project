@@ -21,9 +21,9 @@ export class MongoAccountRepository implements AccountRepository {
           createdAt: account.createdAt,
         },
       });
-    } catch (cause) {
-      throw Error('Failed to save account in database', {
-        cause,
+    } catch (error) {
+      throw new Error('Failed to save account in database', {
+        cause: error,
       });
     }
   }

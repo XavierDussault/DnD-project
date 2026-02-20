@@ -1,14 +1,15 @@
-import { useState } from "react";
-import Paragraph from "../Paragraph";
 import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
-import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
-import { ClassName } from "~dtos/enums/class-name";
-import { Feature, OptionGroup } from "~dtos/constants/classes/character-class";
-import ClassFeatureHeader from "./partials/ClassFeature/ClassFeatureHeader";
-import OptionSelect from "../OptionSelect";
 import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
-import { useCharacterClassContext } from "./partials/hooks/useCharacterClassContext";
+import { useState } from "react";
+import { Feature } from "~dtos/constants/classes/character-class";
+import { ClassName } from "~dtos/enums/class-name";
+import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
+import { OptionGroup } from "~dtos/types/options";
+import OptionSelect from "../OptionSelect";
+import Paragraph from "../Paragraph";
 import ToggableBody from "../ToggableBody";
+import ClassFeatureHeader from "./partials/ClassFeature/ClassFeatureHeader";
+import { useCharacterClassContext } from "./partials/hooks/useCharacterClassContext";
 
 interface Props {
   readonly feature: Feature;
@@ -41,14 +42,13 @@ function ClassFeature({
     const upgradeLevel = optionGroup.upgrades.level ?? 0;
     return (
       upgradeLevel <= (classLevel?.level ?? 0) &&
-      Array.from({length: optionGroup.upgrades.times})
-        .some((_, i) => {
-          const id = `${optionGroup.type}.${characterClassName}.${feature.name}.lv${upgradeLevel}.${index}.${i}`;
-          const selectedChoice = character?.choices.classSelection.find(
-            (choice) => choice.id === id,
-          );
-          return !selectedChoice?.value;
-        })
+      Array.from({ length: optionGroup.upgrades.times }).some((_, i) => {
+        const id = `${optionGroup.type}.${characterClassName}.${feature.name}.lv${upgradeLevel}.${index}.${i}`;
+        const selectedChoice = character?.choices.classSelection.find(
+          (choice) => choice.id === id,
+        );
+        return !selectedChoice?.value;
+      })
     );
   });
 
@@ -82,8 +82,8 @@ function ClassFeature({
                 <div
                   key={`${optionGroup.section}-${optionGroup.type}.lv${upgradeLevel}.${index}`}
                 >
-                  {Array.from({length: optionGroup.upgrades.times})
-                    .map((_, i) => (
+                  {Array.from({ length: optionGroup.upgrades.times }).map(
+                    (_, i) => (
                       <OptionSelect
                         id={`${optionGroup?.type}.${characterClassName}.${feature.name}.lv${upgradeLevel}.${index}.${i}`}
                         key={`${optionGroup.section}-${optionGroup.type}.lv${upgradeLevel}[${i}]`}
@@ -93,7 +93,8 @@ function ClassFeature({
                         character={character}
                         onSelectionChange={(value) => handleSelectChange(value)}
                       />
-                    ))}
+                    ),
+                  )}
                 </div>
               )
             );

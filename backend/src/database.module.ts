@@ -7,6 +7,9 @@ import { MongoCharacterRepository } from './character/infrastructure/persistence
 import { FirestoreModule } from './firebase/firestore.module';
 import { FirestoreAccountRepository } from './account/infrastructure/persistence/firestore-account-repository';
 import { FirestoreCharacterRepository } from './character/infrastructure/persistence/firestore-character-repository';
+import { InventoryRepository } from './equipment/domain/inventory-repository';
+import { MongoInventoryRepository } from './equipment/infrastructure/mongo-inventory-repository';
+import { FirestoreInventoryRepository } from './equipment/infrastructure/firestore-inventory-repository';
 
 const isProd = !!process.env.FUNCTION_NAME || !!process.env.FIREBASE_CONFIG;
 @Module({})
@@ -24,11 +27,18 @@ export class DatabaseModule {
         : MongoCharacterRepository,
     };
 
+    const inventoryProvider = {
+      provide: InventoryRepository,
+      useClass: isProd
+        ? FirestoreInventoryRepository
+        : MongoInventoryRepository,
+    };
+
     return {
       module: DatabaseModule,
       imports: isProd ? [FirestoreModule] : [PrismaModule],
-      providers: [accountProvider, characterProvider],
-      exports: [accountProvider, characterProvider],
+      providers: [accountProvider, characterProvider, inventoryProvider],
+      exports: [accountProvider, characterProvider, inventoryProvider],
     };
   }
 }

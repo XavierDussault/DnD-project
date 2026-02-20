@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { CHARACTER_KEY } from "@/utils/query-keys";
+import { CHARACTER_KEY, INVENTORY_KEY } from "@/utils/query-keys";
 import {
   getCharacter,
   updateCharacterName,
@@ -59,8 +59,17 @@ function useCharacter(characterId = "") {
   const updateHp = useGenericMutation((data: UpdateHpRequest) =>
     updateCharacterHp(characterId, data),
   );
-  const updateChoice = useGenericMutation((data: UpdateChoiceRequest) =>
-    updateCharacterChoice(characterId, data),
+  const updateChoice = useGenericMutation(
+    (data: UpdateChoiceRequest) => updateCharacterChoice(characterId, data),
+    {
+      onSuccess: (updatedCharacter) => {
+        if (updatedCharacter.inventoryId) {
+          queryClient.invalidateQueries({
+            queryKey: INVENTORY_KEY(updatedCharacter.inventoryId),
+          });
+        }
+      },
+    },
   );
   const changeSpecies = useGenericMutation((data: ChangeSpeciesRequest) =>
     updateCharacterSpecies(characterId, data),

@@ -8,7 +8,6 @@ import BuilderClassNameText from "@/locales/interfaces/CharacterBuilder/ClassNam
 import { getAverageHitDieValue } from "@/pages/dashboard/Characters/utils/utils";
 import {
   CharacterClass,
-  OptionGroup,
   ClassFeature,
   Feature,
 } from "~dtos/constants/classes/character-class";
@@ -24,6 +23,7 @@ import {
 } from "~dtos/enums/equipment/weapon-classification";
 import { translateOptionText } from "../../../builder.utils";
 import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
+import { OptionGroup } from "~dtos/types/options";
 
 export function getCurrentLevel(currentXp: number) {
   return XP_TABLE.reduce(
@@ -158,7 +158,9 @@ function allSameOrFullCategories(tools: Tool[]) {
   const completeCategories: ToolCategory[] = [];
 
   for (const [category, selectedTools] of Object.entries(toolsByCategory)) {
-    const allToolsInCategory = TOOLS_2014.filter((t) => t.category === category);
+    const allToolsInCategory = TOOLS_2014.filter(
+      (t) => t.category === category,
+    );
     if (selectedTools.length === allToolsInCategory.length) {
       completeCategories.push(category as ToolCategory);
     }
@@ -185,9 +187,9 @@ function formatItem<T extends ArmorText | WeaponsText>(
 }
 
 export function formatArmor(text: ArmorText, lang: string, armor: ArmorType[]) {
-  if(armor.length === 1 && armor.includes(ArmorType.SHIELDS)){
-  return text[ArmorType.SHIELDS];
-}
+  if (armor.length === 1 && armor.includes(ArmorType.SHIELDS)) {
+    return text[ArmorType.SHIELDS];
+  }
   const armors = armor.filter((armorType) => armorType !== ArmorType.SHIELDS);
   const armorString = formatItem(text, lang, armors, " armor", "Armure ");
 
@@ -259,9 +261,7 @@ function formatSkills(
   lang: string,
   skills: { types: Skill[]; maxOptions: number },
 ) {
-  const skillNames = skills.types
-    .map((skill) => text[skill.name])
-    .join(", ");
+  const skillNames = skills.types.map((skill) => text[skill.name]).join(", ");
 
   if (skills.types.length === SKILLS.length) {
     return lang === "en"

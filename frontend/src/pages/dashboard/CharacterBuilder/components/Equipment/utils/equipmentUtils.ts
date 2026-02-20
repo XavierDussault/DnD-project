@@ -16,12 +16,12 @@ import EquipmentTypeText from "@/locales/interfaces/CharacterBuilder/Equipment/E
 import Equipment, { Armor, Weapon } from "~dtos/constants/equipment/equipment";
 import { Vehicle } from "~dtos/constants/equipment/tool";
 import { Character } from "~dtos/dto/character-dto";
+import { EquipmentItem } from "~dtos/dto/inventory";
 import { DamageType } from "~dtos/enums/damage-type";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
 import { MoneyType } from "~dtos/enums/money-type";
 import { getReferenceBuff } from "~dtos/utils/buffsUtils";
-
 
 const RARITY_ORDER: Record<Rarity, number> = {
   [Rarity.COMMON]: 0,
@@ -47,10 +47,9 @@ export const DAMAGE_TYPE_ICONS: Record<DamageType, string> = {
   [DamageType.SLASHING]: Slashing,
   [DamageType.THUNDER]: Thunder,
   [DamageType.NONE]: "",
-}
+};
 
 export function isLegacyItem(equipment: Equipment): boolean {
-
   return equipment.edition === 2014;
 }
 
@@ -69,10 +68,19 @@ export function getTotalInGoldPieces(currency?: Record<MoneyType, number>) {
 }
 
 export function getTotalWeight(
-  items: { equipment: Equipment; quantity: number }[],
+  items: {
+    equipment: Equipment;
+    item: EquipmentItem;
+    isContainer: boolean;
+    hasParentContainer: boolean;
+  }[],
 ) {
   return items.reduce(
-    (totalWeight, item) => totalWeight + item.equipment.weight * item.quantity,
+    (totalWeight, item) =>
+      totalWeight +
+      (item.item.isEquipped || (!item.hasParentContainer && !item.isContainer)
+        ? item.equipment.weight * item.item.quantity
+        : 0),
     0,
   );
 }
@@ -109,7 +117,8 @@ export const mapEquipmentToSortable = (
   const nameLabel =
     getEquipmentName(equipment, lang, equipmentNames) ?? equipment.name;
 
-  const rarityRank = RARITY_ORDER[equipment.rarity ?? ""] ?? Number.MAX_SAFE_INTEGER;
+  const rarityRank =
+    RARITY_ORDER[equipment.rarity ?? ""] ?? Number.MAX_SAFE_INTEGER;
 
   return { equipment, typeLabel, nameLabel, rarityRank };
 };

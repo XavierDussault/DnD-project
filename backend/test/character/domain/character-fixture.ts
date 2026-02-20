@@ -28,6 +28,7 @@ export function createCharacterFixture(
       classSelection: [],
       species: [],
       abilityScores: [],
+      equipment:[],
     },
     proficiencies: {
       armor: [],
@@ -55,11 +56,12 @@ export function createCharacterFixture(
     diceGroups: [
       {
         id: 'diceGroup0',
-        rolls: [...Array(6)].map(() => ({
+        rolls: [...Array.from({length: 6})].map(() => ({
           dice: [],
         })),
       },
     ],
+      inventoryId: 'inventory-id',
     ...character,
   };
 }

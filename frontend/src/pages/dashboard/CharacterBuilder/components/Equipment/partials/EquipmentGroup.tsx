@@ -8,6 +8,7 @@ interface Props extends StartingEquipmentItemProps {
   readonly groupIndex: number;
   readonly onChange: (itemIndex: number) => void;
   readonly selectedIndexes: (number | null)[];
+  readonly itemKeyPrefix: string;
 }
 
 export default function EquipmentGroup({
@@ -17,11 +18,12 @@ export default function EquipmentGroup({
   text,
   groupIndex,
   selectedIndexes,
+  itemKeyPrefix,
 }: Props) {
   return (
     <div className="bg-white border border-[#eaeaea] rounded-[3px]">
       {group.map((item, itemIndex) => {
-        const key = `class-starting-equipment-group-${groupIndex}-item-${itemIndex}`;
+        const key = `${itemKeyPrefix}-${groupIndex}-item-${itemIndex}`;
         return (
           <StartingEquipmentItem
             key={key}

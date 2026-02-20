@@ -1,12 +1,12 @@
-import { BackgroundName } from "~dtos/enums/background/background-name";
-import DescriptionText, { ShortDescription } from "~dtos/utils/DescriptionText";
 import { BackgroundFeatureName } from "~dtos/enums/background/background-feature-name";
+import { BackgroundName } from "~dtos/enums/background/background-name";
 import { Source } from "~dtos/enums/source";
-import { OptionGroup } from "../classes/character-class";
-import { PLAYER_HANDBOOK__2014_BACKGROUNDS } from "./player-handbook-2014-background";
-import { ProficienciesSelection } from "../proficienciesSelection";
+import { OptionGroup } from "~dtos/types/options";
 import RuleReference from "~dtos/types/rule-reference";
+import DescriptionText, { ShortDescription } from "~dtos/utils/DescriptionText";
 import StartingEquipmentItem from "../equipment/starting-equipment";
+import { ProficienciesSelection } from "../proficienciesSelection";
+import { PLAYER_HANDBOOK__2014_BACKGROUNDS } from "./player-handbook-2014-background";
 
 type ProficiencyAlternative = {
   tools?: ProficienciesSelection;
@@ -25,7 +25,7 @@ export interface Background extends DescriptionText, RuleReference {
   feature: BackgroundFeature;
   characteristics: BackgroundCharacteristics;
   featureVariant: BackgroundFeature[];
-  startingEquipment: {groups:StartingEquipmentItem[][]};
+  startingEquipment: { groups: StartingEquipmentItem[][] };
 }
 
 export interface BackgroundVariants {

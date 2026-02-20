@@ -3,6 +3,10 @@ import { handleKeyboardEvent } from "@/utils/eventHelper";
 import { useState } from "react";
 import { Background } from "~dtos/constants/background/background";
 import { CharacterClass } from "~dtos/constants/classes/character-class";
+import {
+  BACKGROUND_GROUP_PREFIX,
+  CLASS_GROUP_PREFIX,
+} from "../utils/startingEquipmentKeys";
 import EquipmentGroup from "./EquipmentGroup";
 
 interface Props {
@@ -92,6 +96,7 @@ export default function StartingEquipment({
                     key={key}
                     group={group}
                     groupIndex={index}
+                    itemKeyPrefix={CLASS_GROUP_PREFIX}
                     selectedIndexes={selectedClassEquipmentIndex}
                     onChange={(itemIndex: number) =>
                       onClassEquipmentChange(index, itemIndex)
@@ -120,6 +125,7 @@ export default function StartingEquipment({
                     key={key}
                     group={group}
                     groupIndex={index}
+                    itemKeyPrefix={BACKGROUND_GROUP_PREFIX}
                     selectedIndexes={selectedBackgroundEquipmentIndex}
                     onChange={(itemIndex: number) =>
                       onBackgroundEquipmentChange(index, itemIndex)

@@ -1,25 +1,26 @@
-import { CharacterService } from 'src/character/application/character.service';
-import { createCharacterFixture } from '../domain/character-fixture';
-import { CharacterRepository } from 'src/character/domain/character-repository';
-import { AccountRepository } from 'src/account/domain/account-repository';
-import { CharacterAssembler } from 'src/character/application/assemblers/character.assembler';
 import { Test } from '@nestjs/testing';
-import { CharacterClassSelectionService } from 'src/character/application/classSelection/character-classSelection.service';
+import { AccountRepository } from 'src/account/domain/account-repository';
+import { AccountNotFoundException } from 'src/account/domain/exceptions/account-not-found-exception';
+import { UpdatePreferencesRequest } from 'src/character/api/requests/update-preferences-request';
+import { UpdateDiceGroupStrategyFactory } from 'src/character/application/abilityScores/action-strategy/update-dice-group-strategy.factory';
+import { CharacterAbilityService } from 'src/character/application/abilityScores/character-ability.service';
+import { CharacterAssembler } from 'src/character/application/assemblers/character.assembler';
 import { CharacterBackgroundService } from 'src/character/application/character-background.service';
 import { CharacterSpeciesService } from 'src/character/application/character-species.service';
+import { CharacterService } from 'src/character/application/character.service';
 import { CharacterChoiceService } from 'src/character/application/choice/character-choices.service';
-import { AccountNotFoundException } from 'src/account/domain/exceptions/account-not-found-exception';
+import { CharacterClassSelectionService } from 'src/character/application/classSelection/character-classSelection.service';
+import { UpdateSpellStrategyFactory } from 'src/character/application/classSelection/spells/action-strategy/update-spell-strategy.factory';
+import { Character } from 'src/character/domain/character';
+import { CharacterRepository } from 'src/character/domain/character-repository';
 import { CharacterNotFoundException } from 'src/character/domain/exceptions/character-not-found-exception';
 import { TooMuchCharacterException } from 'src/character/domain/exceptions/too-much-character-exception';
-import { Character } from 'src/character/domain/character';
-import { UpdatePreferencesRequest } from 'src/character/api/requests/update-preferences-request';
-import { AdvancementType } from '~dtos/enums/advancement-type';
-import { HitPointsManagement } from '~dtos/enums/hit-points-management';
-import { EncumbraceType } from '~dtos/enums/encumbrance-type';
-import { CharacterAbilityService } from 'src/character/application/abilityScores/character-ability.service';
-import { UpdateDiceGroupStrategyFactory } from 'src/character/application/abilityScores/action-strategy/update-dice-group-strategy.factory';
-import { UpdateSpellStrategyFactory } from 'src/character/application/classSelection/spells/action-strategy/update-spell-strategy.factory';
+import { InventoryService } from 'src/equipment/application/inventory.service';
 import { MAX_CHARACTERS } from '~dtos/constants/common-constants';
+import { AdvancementType } from '~dtos/enums/advancement-type';
+import { EncumbraceType } from '~dtos/enums/encumbrance-type';
+import { HitPointsManagement } from '~dtos/enums/hit-points-management';
+import { createCharacterFixture } from '../domain/character-fixture';
 
 describe('CharacterService', () => {
   let service: CharacterService;
@@ -32,15 +33,21 @@ describe('CharacterService', () => {
   const accountRepository = {
     findByUserId: jest.fn(),
   };
+  const inventoryService = {
+    createInventory: jest.fn(),
+    reconcileEquippedItems: jest.fn(),
+  };
   const assembler = { toDto: jest.fn(), toDtos: jest.fn() };
   let character: Character;
   beforeEach(async () => {
+    jest.clearAllMocks();
     character = createCharacterFixture();
 
     const moduleSetup = Test.createTestingModule({
       providers: [
         CharacterService,
         { provide: CharacterAssembler, useValue: assembler },
+        { provide: InventoryService, useValue: inventoryService },
         {
           provide: CharacterClassSelectionService,
           useValue: {},
@@ -67,6 +74,7 @@ describe('CharacterService', () => {
       const account = { id: userId, userName: 'John' };
       const savedCharacter = { ...character };
 
+      inventoryService.createInventory.mockResolvedValue({ id: character.id });
       accountRepository.findByUserId.mockResolvedValue(account);
       characterRepository.findByAccountId.mockResolvedValue([character]);
       characterRepository.save.mockResolvedValue(savedCharacter);
@@ -217,4 +225,5 @@ describe('CharacterService', () => {
       });
     });
   });
+
 });

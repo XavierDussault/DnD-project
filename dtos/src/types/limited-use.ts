@@ -1,4 +1,4 @@
-import { Character } from "~dtos/dto/character-dto";
+import type { Character } from "~dtos/dto/character-dto";
 import { DiceRoll } from "./dice-roll";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 

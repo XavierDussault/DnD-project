@@ -1,4 +1,5 @@
 import EquipmentCardText from "@/locales/interfaces/CharacterBuilder/Equipment/EquipmentCardText";
+import useInventory from "@/pages/dashboard/Equipment/hooks/useInventory";
 import { useState } from "react";
 import { Character } from "~dtos/dto/character-dto";
 import { EquipmentSectionIds } from "../..";
@@ -25,23 +26,55 @@ export default function EquipmentCard({
   sectionId,
 }: EquipmentCardProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const { addItem, removeItem, updateItem } = useInventory(
+    character?.inventoryId,
+  );
+  const { id: itemId } = item.item;
 
   const handleOnAddClicked = (amountToAdd: number) => {
-    console.info(
-      `Add ${amountToAdd} ${item.equipment.name} to character.inventory`,
-    );
+    itemId
+      ? updateItem({
+          itemId,
+          inventoryId: character?.inventoryId ?? "",
+          quantity: amountToAdd,
+        })
+      : addItem({
+          inventoryId: character?.inventoryId ?? "",
+          quantity: amountToAdd,
+          hasUses: item.equipment.uses !== undefined,
+          isContainer: item.equipment.isContainer,
+          name: item.equipment.name,
+          buff: item.equipment.buff,
+        });
   };
 
   const handleOnRemoveClicked = () => {
+    removeItem(itemId);
     console.info(`Remove ${item.equipment.name} from character.inventory`);
   };
 
   const handleOnEquipClicked = () => {
-    console.info(`Equip ${item.equipment.name} to character.equipment`);
+    updateItem({
+      itemId,
+      inventoryId: character?.inventoryId ?? "",
+      isEquipped: true,
+    });
   };
 
   const handleOnUnequipClicked = () => {
-    console.info(`Unequip ${item.equipment.name} from character.equipment`);
+    updateItem({
+      itemId,
+      inventoryId: character?.inventoryId ?? "",
+      isEquipped: false,
+    });
+  };
+
+  const handleUpdateCharges = (chargeUsed: number) => {
+    updateItem({
+      itemId,
+      chargeUsed,
+      inventoryId: character?.inventoryId ?? "",
+    });
   };
 
   return (
@@ -69,6 +102,7 @@ export default function EquipmentCard({
           onRemoveClicked={handleOnRemoveClicked}
           onEquipClicked={handleOnEquipClicked}
           onUnequipClicked={handleOnUnequipClicked}
+          onChargeUpdated={handleUpdateCharges}
         />
       </ToggableBody>
     </div>

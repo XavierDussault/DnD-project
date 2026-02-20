@@ -8,11 +8,14 @@ import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import EquipmentBuff from "~dtos/types/equipment-buff";
-import {
-  meetsClassAtunementCondition,
-  rechargeChargesBasedOnDiceRoll,
-} from "~dtos/utils/equipmentBuilderUtils";
+import { rechargeChargesBasedOnDiceRoll } from "~dtos/utils/commonUtils";
 import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
+import type { Character } from "~dtos/dto/character-dto";
+
+const meetsClassAtunementCondition = (
+  character: Character,
+  classNames: ClassName[],
+) => character.classes.some((classLevel) => classNames.includes(classLevel.name));
 
 const damageTypes: {
   key: DamageType;

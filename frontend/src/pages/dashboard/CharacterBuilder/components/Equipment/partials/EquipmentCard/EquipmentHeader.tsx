@@ -24,7 +24,6 @@ export default function EquipmentHeader({
   lang,
   isOpen,
   onOpen,
-  isReadonly: isAdded = false,
   onAddClicked,
   onEquipClicked,
   onUnequipClicked,
@@ -39,7 +38,10 @@ export default function EquipmentHeader({
       return HEADER_TEXT.add;
     }
 
+    const { isEquipped } = item.item;
+
     const useTypes = new Set([
+      EquipmentType.AMMUNITION,
       EquipmentType.ROD,
       EquipmentType.STAFF,
       EquipmentType.WAND,
@@ -53,30 +55,30 @@ export default function EquipmentHeader({
 
     const resolveText = (
       type: EquipmentType,
-      added: boolean,
+      equipped: boolean,
     ): string | null => {
       if (type === EquipmentType.ARMOR) {
-        return added ? HEADER_TEXT.wearing : HEADER_TEXT.wear;
+        return equipped ? HEADER_TEXT.wearing : HEADER_TEXT.wear;
       }
       if (type === EquipmentType.WEAPON) {
-        return added ? HEADER_TEXT.wielding : HEADER_TEXT.wield;
+        return equipped ? HEADER_TEXT.wielding : HEADER_TEXT.wield;
       }
       if (useTypes.has(type)) {
-        return added ? HEADER_TEXT.inUse : HEADER_TEXT.use;
+        return equipped ? HEADER_TEXT.inUse : HEADER_TEXT.use;
       }
       return null;
     };
 
     if (
       sectionId === EquipmentSectionIds.CURRENT_INVENTORY &&
-      item.equipment.canStack &&
-      !isAdded
+      item.equipment.canStack
     ) {
-      return resolveText(item.equipment.equipmentType, false);
-    }
-
-    if (isAdded) {
       return resolveText(item.equipment.equipmentType, true);
+    } else if (
+      sectionId === EquipmentSectionIds.CURRENT_INVENTORY &&
+      !item.equipment.canStack
+    ) {
+      return resolveText(item.equipment.equipmentType, isEquipped);
     }
 
     return null;
@@ -101,7 +103,9 @@ export default function EquipmentHeader({
     if (equipment.equipmentType === EquipmentType.ARMOR) {
       return [
         HEADER_TEXT.armorCategories[(equipment as Armor).armorCategory.name],
-        formatArmor(HEADER_TEXT.armorTypes, lang, [(equipment as Armor).armorCategory.armorType]),
+        formatArmor(HEADER_TEXT.armorTypes, lang, [
+          (equipment as Armor).armorCategory.armorType,
+        ]),
       ];
     }
 
@@ -135,13 +139,13 @@ export default function EquipmentHeader({
     <button
       className={`min-w-10.75  border-[#96bf6b] text-[8px] min-h-5.5 p-1.25 border rounded-[3px] inline-block uppercase transition-all duration-50 hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:hover:shadow-none disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]
         ${
-          isAdded
+          item.item.isEquipped
             ? "bg-[#96bf6b] text-white hover:bg-[#96bf6b] hover:text-white"
             : "bg-white text-[#96bf6b] hover:bg-white hover:text-[#96bf6b]"
         }`}
       onClick={(e) => {
         e.stopPropagation();
-        isAdded ? onUnequipClicked() : onEquipClicked();
+        item.item.isEquipped ? onUnequipClicked() : onEquipClicked();
       }}
     >
       {buttonText}
@@ -157,7 +161,7 @@ export default function EquipmentHeader({
           <span className="block text-[10px] leading-none max-w-15.5 pr-1.25 text-right uppercase ">
             {HEADER_TEXT.quantity}
           </span>
-          <span className="text-[20px]">{item.quantity}</span>
+          <span className="text-[20px]">{item.item.quantity}</span>
         </div>
       );
     }

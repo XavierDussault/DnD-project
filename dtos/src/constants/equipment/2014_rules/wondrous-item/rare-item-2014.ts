@@ -12,14 +12,12 @@ import { Rarity } from "~dtos/enums/equipment/rarity";
 import { DWARVISH } from "~dtos/enums/languages/languages";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import { rechargeChargesBasedOnDiceRoll } from "~dtos/utils/commonUtils";
 import {
   createDescriptionTable,
   createUnorderedListDescription,
 } from "~dtos/utils/descriptionsUtils";
-import {
-  meetsClassAtunementCondition,
-  rechargeChargesBasedOnDiceRoll,
-} from "~dtos/utils/equipmentBuilderUtils";
+import { meetsClassAtunementCondition } from "~dtos/utils/equipmentBuilderUtils";
 
 const base = (
   descriptionEn: string[],

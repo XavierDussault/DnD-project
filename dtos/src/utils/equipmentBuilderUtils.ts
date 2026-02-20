@@ -1,10 +1,8 @@
-import Equipment from "~dtos/constants/equipment/equipment";
 import { Character } from "~dtos/dto/character-dto";
 import { Alignment } from "~dtos/enums/alignment";
 import { BuffName } from "~dtos/enums/buff-name";
 import { ClassName } from "~dtos/enums/class-name";
 import { SpeciesName } from "~dtos/enums/species/species-name";
-import { DiceRoll } from "~dtos/types/dice-roll";
 import EquipmentBuff from "~dtos/types/equipment-buff";
 import { findGlobalSpecies } from "./speciesUtils";
 
@@ -59,30 +57,8 @@ export const meetsRacialAtunementCondition = (
   return parentSpecies?.name === species || referenceSpecies?.name === species;
 };
 
-export const rechargeChargesBasedOnDiceRoll = (
-  dice: DiceRoll,
-  modifier = 0,
-  diceAmount = 1,
-): number => {
-  let total = 0;
-
-  for (let i = 0; i < diceAmount; i++) {
-    total += Math.floor(Math.random() * dice) + 1;
-  }
-
-  return total + modifier;
-};
-
 export const isArmorBuff = (buff: EquipmentBuff): boolean =>
   buff.name === BuffName.RESISTANCE ||
   buff.name === BuffName.VULNERABILITY ||
   buff.name === BuffName.ADAMANTINE ||
   buff.name === BuffName.MITHRAL;
-
-export const resolveBuffValue = <T>(
-  value: T | ((equipment?: Equipment) => T),
-  equipment?: Equipment,
-): T =>
-  typeof value === "function"
-    ? (value as (e?: Equipment) => T)(equipment)
-    : value;

@@ -25,14 +25,21 @@ import { CharacterModule } from 'src/character/character.module';
 import { CHOICE_HANDLERS } from 'src/character/choice-handler.token';
 import { Character } from 'src/character/domain/character';
 import { CharacterRepository } from 'src/character/domain/character-repository';
+import { EquipmentItemAssembler } from 'src/equipment/application/assemblers/equipment-item.assembler';
+import { InventoryAssembler } from 'src/equipment/application/assemblers/inventory.assembler';
+import { InventoryEquipRulesService } from 'src/equipment/application/inventory-equip-rules.service';
+import { InventoryService } from 'src/equipment/application/inventory.service';
+import { InventoryRepository } from 'src/equipment/domain/inventory-repository';
 import * as request from 'supertest';
 import { createAccountFixture } from 'test/account/domain/account.fixture';
+import { createInventoryFixture } from 'test/equipment/domain/inventory.fixture';
 import { setupE2ETest } from 'test/setup-e2e';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
 import { AdvancementType } from '~dtos/enums/advancement-type';
 import { ClassName } from '~dtos/enums/class-name';
 import { EncumbraceType } from '~dtos/enums/encumbrance-type';
 import { HitPointsManagement } from '~dtos/enums/hit-points-management';
+import { MoneyType } from '~dtos/enums/money-type';
 import { SpeciesName } from '~dtos/enums/species/species-name';
 import { SubClassName } from '~dtos/enums/subclass-name';
 import { findReferenceSpell } from '~dtos/utils/spellsUtils';
@@ -43,6 +50,7 @@ describe('CharacterController (e2e)', () => {
   let app: INestApplication;
   let characterRepository: jest.Mocked<CharacterRepository>;
   let accountRepository: jest.Mocked<AccountRepository>;
+  let inventoryRepository: jest.Mocked<InventoryRepository>;
   let character: Character;
   const account = createAccountFixture();
 
@@ -60,6 +68,10 @@ describe('CharacterController (e2e)', () => {
         CharacterChoiceService,
         CharacterSpellService,
         CharacterAbilityService,
+        InventoryService,
+        InventoryEquipRulesService,
+        InventoryAssembler,
+        EquipmentItemAssembler,
         UpdateSpellStrategyFactory,
         UpdateDiceGroupStrategyFactory,
         ChoiceValidationService,
@@ -90,6 +102,13 @@ describe('CharacterController (e2e)', () => {
             deleteById: jest.fn(),
           },
         },
+        {
+          provide: InventoryRepository,
+          useValue: {
+            save: jest.fn(),
+            findById: jest.fn(),
+          },
+        },
       ],
       useMockers: true,
     });
@@ -97,10 +116,12 @@ describe('CharacterController (e2e)', () => {
     app = application;
     characterRepository = get(CharacterRepository);
     accountRepository = get(AccountRepository);
+    inventoryRepository = get(InventoryRepository);
   });
 
   beforeEach(() => {
     character = createCharacterFixture();
+    inventoryRepository.findById.mockResolvedValue(createInventoryFixture());
   });
 
   describe('POST /characters', () => {
@@ -108,6 +129,18 @@ describe('CharacterController (e2e)', () => {
       accountRepository.findByUserId.mockResolvedValue(account);
       characterRepository.findByAccountId.mockResolvedValue([character]);
       characterRepository.save.mockResolvedValue(character);
+      inventoryRepository.save.mockResolvedValue({
+        id: 'inventory-id',
+        characterId: character.id,
+        currency: {
+          [MoneyType.COPPER]: 0,
+          [MoneyType.SILVER]: 0,
+          [MoneyType.ELECTRUM]: 0,
+          [MoneyType.GOLD]: 0,
+          [MoneyType.PLATINUM]: 0,
+        },
+        items: [],
+      });
 
       const res = await request(app.getHttpServer())
         .post('/characters')

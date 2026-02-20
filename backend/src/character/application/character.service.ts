@@ -1,39 +1,41 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { CharacterAssembler } from './assemblers/character.assembler';
-import { AccountRepository } from 'src/account/domain/account-repository';
-import { CharacterRepository } from '../domain/character-repository';
-import { Character } from '../domain/character';
-import { randomUUID } from 'crypto';
-import { AdvancementType } from '~dtos/enums/advancement-type';
-import { HitPointsManagement } from '~dtos/enums/hit-points-management';
-import { EncumbraceType } from '~dtos/enums/encumbrance-type';
-import { UpdatePreferencesRequest } from '../api/requests/update-preferences-request';
-import { ClassName } from '~dtos/enums/class-name';
-import { UpdateHpRequest } from '../api/requests/update-hp-request';
-import { UpdateChoiceRequest } from '../api/requests/update-choice-request';
+import { randomUUID } from 'node:crypto';
 import { Account } from 'src/account/domain/account';
-import { CharacterChoiceService } from './choice/character-choices.service';
-import { SpellRequest } from '../api/requests/spell-request';
-import { Ability } from '~dtos/enums/ability';
-import { UpdateCharacteristicsRequest } from '../api/requests/update-characteristics-request';
-import { UpdateNotesRequest } from '../api/requests/update-notes-request';
-import { SpeciesName } from '~dtos/enums/species/species-name';
-import { CharacterBackgroundService } from './character-background.service';
-import { CharacterClassSelectionService } from './classSelection/character-classSelection.service';
-import { CharacterSpeciesService } from './character-species.service';
-import { CharacterDto } from './dtos/character.dto';
-import { CharacterNotFoundException } from '../domain/exceptions/character-not-found-exception';
+import { AccountRepository } from 'src/account/domain/account-repository';
 import { AccountNotFoundException } from 'src/account/domain/exceptions/account-not-found-exception';
-import { TooMuchCharacterException } from '../domain/exceptions/too-much-character-exception';
-import { CharacterAbilityService } from './abilityScores/character-ability.service';
-import { UpdateAbilityScoresRequest } from '../api/requests/update-ability-scores-request';
-import { RollDiceRequest } from '../api/requests/roll-dice-request';
-import { UpdateDiceGroupRequest } from '../api/requests/update-dice-group-request';
-import { DiceGroupAction } from '~dtos/enums/requests/DiceGroupAction';
-import { UpdateDiceGroupStrategyFactory } from './abilityScores/action-strategy/update-dice-group-strategy.factory';
-import { SpellAction } from '~dtos/enums/requests/SpellAction';
-import { UpdateSpellStrategyFactory } from './classSelection/spells/action-strategy/update-spell-strategy.factory';
+import { InventoryService } from 'src/equipment/application/inventory.service';
 import { MAX_CHARACTERS } from '~dtos/constants/common-constants';
+import { Ability } from '~dtos/enums/ability';
+import { AdvancementType } from '~dtos/enums/advancement-type';
+import { ClassName } from '~dtos/enums/class-name';
+import { EncumbraceType } from '~dtos/enums/encumbrance-type';
+import { FeatName } from '~dtos/enums/feat-name';
+import { HitPointsManagement } from '~dtos/enums/hit-points-management';
+import { DiceGroupAction } from '~dtos/enums/requests/DiceGroupAction';
+import { SpellAction } from '~dtos/enums/requests/SpellAction';
+import { SpeciesName } from '~dtos/enums/species/species-name';
+import { RollDiceRequest } from '../api/requests/roll-dice-request';
+import { SpellRequest } from '../api/requests/spell-request';
+import { UpdateAbilityScoresRequest } from '../api/requests/update-ability-scores-request';
+import { UpdateCharacteristicsRequest } from '../api/requests/update-characteristics-request';
+import { UpdateChoiceRequest } from '../api/requests/update-choice-request';
+import { UpdateDiceGroupRequest } from '../api/requests/update-dice-group-request';
+import { UpdateHpRequest } from '../api/requests/update-hp-request';
+import { UpdateNotesRequest } from '../api/requests/update-notes-request';
+import { UpdatePreferencesRequest } from '../api/requests/update-preferences-request';
+import { Character } from '../domain/character';
+import { CharacterRepository } from '../domain/character-repository';
+import { CharacterNotFoundException } from '../domain/exceptions/character-not-found-exception';
+import { TooMuchCharacterException } from '../domain/exceptions/too-much-character-exception';
+import { UpdateDiceGroupStrategyFactory } from './abilityScores/action-strategy/update-dice-group-strategy.factory';
+import { CharacterAbilityService } from './abilityScores/character-ability.service';
+import { CharacterAssembler } from './assemblers/character.assembler';
+import { CharacterBackgroundService } from './character-background.service';
+import { CharacterSpeciesService } from './character-species.service';
+import { CharacterChoiceService } from './choice/character-choices.service';
+import { CharacterClassSelectionService } from './classSelection/character-classSelection.service';
+import { UpdateSpellStrategyFactory } from './classSelection/spells/action-strategy/update-spell-strategy.factory';
+import { CharacterDto } from './dtos/character.dto';
 @Injectable()
 export class CharacterService {
   private static readonly BASE_ABILITY_SCORE = { baseScore: 8, bonus: 0 };
@@ -58,6 +60,8 @@ export class CharacterService {
     private readonly updateSpellStrategyFactory: UpdateSpellStrategyFactory,
     @Inject(UpdateDiceGroupStrategyFactory)
     private readonly updateDiceGroupStrategyFactory: UpdateDiceGroupStrategyFactory,
+    @Inject(InventoryService)
+    private readonly inventoryService: InventoryService,
   ) {}
 
   async createCharacter(userId: string) {
@@ -71,10 +75,24 @@ export class CharacterService {
       throw new TooMuchCharacterException();
     }
 
-    const createdCharacter = await this.characterRepository.save(
-      CharacterService.createNewCharacter(account),
-    );
-    return this.characterAssembler.toDto(createdCharacter);
+    const newCharacterId = randomUUID();
+    const { id: inventoryId } =
+      await this.inventoryService.createInventory(newCharacterId);
+
+    try {
+      const createdCharacter = await this.characterRepository.save(
+        CharacterService.createNewCharacter(
+          account,
+          newCharacterId,
+          inventoryId,
+        ),
+      );
+
+      return this.characterAssembler.toDto(createdCharacter);
+    } catch (err) {
+      await this.inventoryService.deleteInventory(inventoryId);
+      throw new Error('Failed to create character', { cause: err });
+    }
   }
 
   async deleteCharacter(characterId: string) {
@@ -102,7 +120,7 @@ export class CharacterService {
 
     return this.getAndUpdateCharacter(characterId, (character) => {
       character.name =
-        name.trim().length !== 0 ? name : `${account.userName}'s character`;
+        name.trim().length === 0 ? `${account.userName}'s character` : name;
     });
   }
 
@@ -164,9 +182,29 @@ export class CharacterService {
     characterId: string,
     request: UpdateChoiceRequest,
   ) {
-    return this.getAndUpdateCharacter(characterId, (character) => {
-      this.choiceService.updateCharacterChoice(character, request);
-    });
+    const character = await this.getCharacter(characterId);
+
+    const existingChoice = character.choices[request.section].find(
+      (choice) => choice.id === request.id,
+    );
+    const hadDualWielder = existingChoice?.value === FeatName.DUAL_WIELDER;
+
+    const characterDto = await this.getAndUpdateCharacter(
+      characterId,
+      (character) => {
+        this.choiceService.updateCharacterChoice(character, request);
+      },
+    );
+
+    const isFeatChoice = request.id.includes('feats.');
+
+    if (isFeatChoice && hadDualWielder) {
+      await this.inventoryService.reconcileEquippedItems(
+        character.inventoryId,
+      );
+    }
+
+    return characterDto;
   }
 
   async updateSpells(
@@ -225,9 +263,13 @@ export class CharacterService {
     );
   }
 
-  private static createNewCharacter(account: Account): Character {
+  private static createNewCharacter(
+    account: Account,
+    characterId: string,
+    inventoryId: string,
+  ): Character {
     return {
-      id: randomUUID(),
+      id: characterId,
       accountId: account.id,
       name: `${account.userName}'s character`,
       maxLevel: 1,
@@ -286,7 +328,7 @@ export class CharacterService {
       diceGroups: [
         {
           id: randomUUID(),
-          rolls: [...Array(6)].map(() => ({
+          rolls: Array.from({ length: 6 }, () => ({
             dice: [],
           })),
         },
@@ -295,6 +337,7 @@ export class CharacterService {
       abilityGenerationMethod: null,
       size: null,
       speed: null,
+      inventoryId,
     };
   }
 

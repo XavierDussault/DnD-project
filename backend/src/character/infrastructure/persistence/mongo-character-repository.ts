@@ -46,6 +46,7 @@ export interface CharacterModel {
     background: Array<{ id: string; value: string; level?: number }>;
     species: Array<{ id: string; value: string; level?: number }>;
     abilityScores: Array<{ id: string; value: string; level?: number }>;
+    equipment: Array<{ id: string; value: string; level?: number }>;
   };
   proficiencies: {
     armor: string[];
@@ -72,6 +73,7 @@ export interface CharacterModel {
   damageResistance: string[];
   damageImmunity: string[];
   diceGroups: Array<{ id: string; rolls: Array<{ dice: number[] }> }>;
+  inventoryId: string;
 }
 import {
   BaseCharacterRepository,

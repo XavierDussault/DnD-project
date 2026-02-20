@@ -1,4 +1,4 @@
-import { OptionGroup } from "../classes/character-class";
+import { OptionGroup } from "~dtos/types/options";
 import { AllEquipmentNames } from "./equipment";
 
 interface StartingEquipmentBundleItem {

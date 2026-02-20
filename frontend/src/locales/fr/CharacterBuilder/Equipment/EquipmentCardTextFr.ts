@@ -66,8 +66,10 @@ export const EquipmentCardTextFr: EquipmentCardText = {
       equip: "Équiper",
       unequip: "Déséquiper",
       addItem: "Ajouter un objet",
+      save: ActionTextFr.save,
       removeItem: "Retirer un objet",
       amountToAdd: "Quantité à ajouter",
+      totalQuantity: "Quantité totale",
     },
     properties: {
       yes: "Oui",

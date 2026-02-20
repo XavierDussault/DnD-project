@@ -1,17 +1,17 @@
-import { useState } from "react";
-import Paragraph from "../Paragraph";
-import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
-import { SpeciesFeature as Feature } from "~dtos/constants/species/species";
-import OptionSelect from "../OptionSelect";
-import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
-import { OptionGroup } from "~dtos/constants/classes/character-class";
-import SpecieFeatureHeader from "./partials/SpecieFeature/SpecieFeatureHeader";
-import { useCharacterSpeciesContext } from "./partials/hooks/useCharacterSpeciesContext";
-import { SpeciesName } from "~dtos/enums/species/species-name";
-import { translateOptionText } from "../../builder.utils";
 import SpecieModalText from "@/locales/interfaces/CharacterBuilder/Species/SpecieModalText";
 import SpeciesNameText from "@/locales/interfaces/CharacterBuilder/Species/SpeciesNameText";
+import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
+import { useState } from "react";
+import { SpeciesFeature as Feature } from "~dtos/constants/species/species";
+import { SpeciesName } from "~dtos/enums/species/species-name";
+import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
+import { OptionGroup } from "~dtos/types/options";
+import { translateOptionText } from "../../builder.utils";
+import OptionSelect from "../OptionSelect";
+import Paragraph from "../Paragraph";
 import ToggableBody from "../ToggableBody";
+import SpecieFeatureHeader from "./partials/SpecieFeature/SpecieFeatureHeader";
+import { useCharacterSpeciesContext } from "./partials/hooks/useCharacterSpeciesContext";
 
 interface Props {
   readonly feature: Feature;
@@ -46,7 +46,7 @@ function SpeciesFeature({
     lang === "en" ? feature.descriptionEn : feature.descriptionFr;
 
   const isMissingValue = optionsGroup.some((optionGroup, index) => {
-    return Array(optionGroup.upgrades.times)
+    return Array.from({length: optionGroup.upgrades.times})
       .fill(null)
       .some((_, i) => {
         const id = `${optionGroup?.type}.${characterSpecies}.${feature.name}.${index}.${i}`;
@@ -84,7 +84,7 @@ function SpeciesFeature({
           </div>
           {optionsGroup.map((optionGroup, index) => (
             <div key={`${optionGroup.section}-${optionGroup.type}.${index}`}>
-              {Array(optionGroup.upgrades.times)
+              {Array.from({length: optionGroup.upgrades.times})
                 .fill(null)
                 .map((_, i) => (
                   <OptionSelect

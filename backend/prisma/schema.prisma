@@ -52,6 +52,17 @@ model Character {
   damageResistance        String[]
   damageImmunity          String[]
   diceGroups              DiceGroup[]
+  inventoryId             String?
+  inventory               Inventory?          @relation(fields: [inventoryId], references: [id])
+}
+
+model Inventory {
+  id          String            @id @map("_id")
+  characterId String?
+  currency    InventoryCurrency
+  items       InventoryItem[]
+  possessions String?
+  characters  Character[]
 }
 
 type CharacterSpecie {
@@ -83,6 +94,7 @@ type Choices {
   background     Choice[]
   species        Choice[]
   abilityScores  Choice[]
+  equipment      Choice[]
 }
 
 type Choice {
@@ -158,4 +170,31 @@ type DiceGroup {
 
 type Dice {
   dice Int[]
+}
+
+type InventoryCurrency {
+  CP Int
+  SP Int
+  EP Int
+  GP Int
+  PP Int
+}
+
+type InventoryItem {
+  id         String
+  name       String
+  buff       String?
+  quantity   Int
+  isEquipped Boolean
+  chargeUsed Int?
+  content    InventoryContentItem[]
+}
+
+type InventoryContentItem {
+  id         String
+  name       String
+  buff       String?
+  quantity   Int
+  isEquipped Boolean
+  chargeUsed Int?
 }

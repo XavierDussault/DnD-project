@@ -1,12 +1,12 @@
-import { Ability } from "~dtos/enums/ability";
-import OptionSelect from "../OptionSelect";
-import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
-import { Character } from "~dtos/dto/character-dto";
-import { Option } from "~dtos/constants/classes/character-class";
-import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/AbiltyScores/BuilderAbilityScoresText";
-import { getTotalAbilityScore } from "~dtos/constants/utils/classes-utils";
 import { InputField } from "@/components/Base/Form/InputField";
+import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/AbiltyScores/BuilderAbilityScoresText";
 import useCharacterAbility from "@/pages/dashboard/Characters/hooks/useCharacterAbility";
+import { getTotalAbilityScore } from "~dtos/constants/utils/classes-utils";
+import { Character } from "~dtos/dto/character-dto";
+import { Ability } from "~dtos/enums/ability";
+import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
+import { Option } from "~dtos/types/options";
+import OptionSelect from "../OptionSelect";
 
 interface Props {
   readonly ability: Ability;
@@ -60,7 +60,9 @@ export default function AbilityScoreSelector({
               max={18}
               onBlur={(e) => {
                 const { value } = e.currentTarget;
-                const numericValue = value ? Number.parseInt(value, 10) : undefined;
+                const numericValue = value
+                  ? Number.parseInt(value, 10)
+                  : undefined;
                 if (
                   character.abilityScores[ability].baseScore !==
                   (numericValue ?? null)

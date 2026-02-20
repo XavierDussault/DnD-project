@@ -1,5 +1,5 @@
-import { Option } from "~dtos/constants/classes/character-class";
 import { MANEUVERS } from "~dtos/enums/maneuver/maneuver";
+import { Option } from "~dtos/types/options";
 
 export function mapManeuver(): Option[] {
   return MANEUVERS.map((maneuver) => ({

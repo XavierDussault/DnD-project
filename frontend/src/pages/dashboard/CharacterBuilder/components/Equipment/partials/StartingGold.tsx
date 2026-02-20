@@ -72,7 +72,7 @@ export default function StartingGold({
           }))}
           placeholder={`${diceAmount}d4`}
           allowEmpty
-          className="max-w-30 px-2.5"
+          className="max-w-30 mx-2.5"
           value={startingGold}
           hasRequiredValue={false}
         />

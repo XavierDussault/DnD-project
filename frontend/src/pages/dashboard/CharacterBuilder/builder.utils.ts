@@ -5,7 +5,7 @@ import {
   Option,
   SectionedOptions,
   DescribedOption,
-} from "~dtos/constants/classes/character-class";
+} from "~dtos/types/options";
 import { ALL_FIGHTING_STYLES } from "~dtos/constants/fighting-style";
 import { Skill } from "~dtos/constants/skills";
 import { Character } from "~dtos/dto/character-dto";

@@ -11,7 +11,7 @@ import EquipmentSectionHeader from "./partials/EquipmentSectionHeader";
 import { mapEquipmentToSortable, sortEquipment } from "./utils/equipmentUtils";
 
 interface Props {
-  readonly character?: Character;
+  readonly character: Character;
   readonly sectionText: BuilderEquipmentText["addItems"];
   readonly lang: string;
 }
@@ -71,9 +71,7 @@ export default function AddInventoryItemsSection({
             key={`${nameLabel}-${idx}`}
             item={{
               equipment,
-              isEquipped: false,
-              quantity: 0,
-              chargeUsed: 0,
+              item: { id: "", isEquipped: false, quantity: 0, name: "" },
               isContainer: false,
               hasParentContainer: false,
             }}
@@ -81,6 +79,7 @@ export default function AddInventoryItemsSection({
             lang={lang}
             text={sectionText.equipmentCard}
             sectionId={EquipmentSectionIds.ADD_ITEMS}
+            isReadonly={true}
           />
         ))}
 

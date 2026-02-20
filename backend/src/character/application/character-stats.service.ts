@@ -1,4 +1,15 @@
 import { Injectable } from '@nestjs/common';
+import { Class, CLASSES } from '~dtos/constants/classes/character-class';
+import { AbilityScore } from '~dtos/dto/character-dto';
+import { Ability } from '~dtos/enums/ability';
+import { Condition } from '~dtos/enums/conditions';
+import { DamageType } from '~dtos/enums/damage-type';
+import { FeatName } from '~dtos/enums/feat-name';
+import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
+import {
+  findGlobalSpecies,
+  mergeSpeciesFeatures,
+} from '~dtos/utils/speciesUtils';
 import {
   AbilityScores,
   Character,
@@ -6,18 +17,7 @@ import {
   Choices,
   ClassLevel,
 } from '../domain/character';
-import { Ability } from '~dtos/enums/ability';
-import { Class, CLASSES } from '~dtos/constants/classes/character-class';
-import {
-  findGlobalSpecies,
-  mergeSpeciesFeatures,
-} from '~dtos/utils/speciesUtils';
-import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
-import { FeatName } from '~dtos/enums/feat-name';
-import { DamageType } from '~dtos/enums/damage-type';
-import { Condition } from '~dtos/enums/conditions';
 import { getClassesAndSubclasses } from './character.utils';
-import { AbilityScore } from '~dtos/dto/character-dto';
 
 @Injectable()
 export class CharacterStatsService {
@@ -98,7 +98,7 @@ export class CharacterStatsService {
           ),
         ]
           .flat()
-          .filter((type) => Boolean(type)),
+          .filter(Boolean),
       ),
     ) as Condition[];
   }
@@ -119,7 +119,7 @@ export class CharacterStatsService {
           this.mapClassesToResistancesAndImmunities(subClasses, attribute),
         ]
           .flat()
-          .filter((type) => Boolean(type)),
+          .filter(Boolean),
       ),
     ) as DamageType[];
   }
@@ -144,14 +144,12 @@ export class CharacterStatsService {
     characterClasses: { characterClass: Class; level: number }[],
     attribute: 'conditionImmunity' | 'damageResistance' | 'damageImmunity',
   ): (DamageType | Condition)[] {
-    return characterClasses
-      .map(
-        (characterClass) =>
-          characterClass.characterClass[attribute]
-            ?.filter((r) => r.level <= characterClass.level)
-            .map((r) => r.types)
-            .flat(),
-      )
-      .flat();
+    return characterClasses.flatMap(
+      (characterClass) =>
+        characterClass.characterClass[attribute]
+          ?.filter((r) => r.level <= characterClass.level)
+          .map((r) => r.types)
+          .flat(),
+    );
   }
 }

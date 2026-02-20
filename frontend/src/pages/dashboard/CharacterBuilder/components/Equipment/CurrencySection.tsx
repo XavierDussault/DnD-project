@@ -4,25 +4,25 @@ import Gold from "@/assets/icons/currency/Gold.svg";
 import Platinum from "@/assets/icons/currency/Platinum.svg";
 import Silver from "@/assets/icons/currency/Silver.svg";
 import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/Equipment/BuilderEquipmentText";
-import { getTotalInGoldPieces } from "./utils/equipmentUtils";
 import { useState } from "react";
-import { Character } from "~dtos/dto/character-dto";
+import { Inventory } from "~dtos/dto/inventory";
 import { MoneyType } from "~dtos/enums/money-type";
 import CurrencyItem from "./partials/CurrencyItem";
 import EquipmentSectionBody from "./partials/EquipmentSectionBody";
 import EquipmentSectionHeader from "./partials/EquipmentSectionHeader";
+import { getTotalInGoldPieces } from "./utils/equipmentUtils";
 interface Props {
-  readonly character?: Character;
+  readonly inventory?: Inventory;
   readonly sectionText: BuilderEquipmentText["currency"];
 }
 
 export default function CurrencySection({
-  character = undefined,
+  inventory = undefined,
   sectionText,
 }: Props) {
   const [isOpen, setIsOpen] = useState(false);
 
-  const goldTotal = getTotalInGoldPieces(character?.inventory.currency);
+  const goldTotal = getTotalInGoldPieces(inventory?.currency);
 
   const currencies: {
     moneyType: MoneyType;
@@ -72,14 +72,19 @@ export default function CurrencySection({
       />
       <EquipmentSectionBody isOpen={isOpen}>
         <div className="mt-2.5 mx-0 mb-3.75 text-center">
-          <div className="text-[#75838b] text-[11px]">{sectionText.totalInGPLong}</div>
+          <div className="text-[#75838b] text-[11px]">
+            {sectionText.totalInGPLong}
+          </div>
           <div className="items-center flex justify-center">
-             <img src={Gold} alt="Gold Piece Icon" className="size-5 mr-1.25" />
-            <div className="font-roboto text-[28px] font-bold leading-[1.1]">{goldTotal}</div>
+            <img src={Gold} alt="Gold Piece Icon" className="size-5 mr-1.25" />
+            <div className="font-roboto text-[28px] font-bold leading-[1.1]">
+              {goldTotal}
+            </div>
           </div>
         </div>
         {currencies.map((currency) => (
           <CurrencyItem
+            inventory={inventory}
             key={currency.moneyType}
             moneyType={currency.moneyType}
             moneyTypeTranslated={currency.moneyTypeTranslated}

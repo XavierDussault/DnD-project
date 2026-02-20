@@ -1,32 +1,33 @@
 import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/Equipment/BuilderEquipmentText";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Equipment from "~dtos/constants/equipment/equipment";
 import { Character } from "~dtos/dto/character-dto";
+import { EquipmentItem, Inventory } from "~dtos/dto/inventory";
 import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
 import { EquipmentSectionIds } from ".";
 import EquipmentCard from "./partials/EquipmentCard/EquipmentCard";
 import EquipmentSectionBody from "./partials/EquipmentSectionBody";
 import EquipmentSectionHeader from "./partials/EquipmentSectionHeader";
-import { getTotalWeight } from "./utils/equipmentUtils";
+import { getTotalWeight, mapEquipmentToSortable, sortEquipment } from "./utils/equipmentUtils";
 
 export type CharacterEquipmentItem = {
+  item: EquipmentItem;
   equipment: Equipment;
-  quantity: number;
-  isEquipped: boolean;
-  chargeUsed: number | undefined;
   hasParentContainer: boolean;
   isContainer: boolean;
   parentName?: string;
 };
 
 interface Props {
-  readonly character?: Character;
+  readonly character: Character;
+  readonly inventory?: Inventory;
   readonly sectionText: BuilderEquipmentText["currentInventory"];
   readonly lang: string;
 }
 
 export default function CurrentInventorySection({
   character,
+  inventory = undefined,
   sectionText,
   lang,
 }: Props) {
@@ -36,39 +37,33 @@ export default function CurrentInventorySection({
     const result: CharacterEquipmentItem[] = [];
 
     const pushNonStackable = (
+      item: EquipmentItem,
       equipment: Equipment,
-      quantity: number,
-      isEquipped: boolean,
-      chargeUsed: number | undefined,
       hasParentContainer: boolean,
       isContainer: boolean,
       parentName?: string,
     ) => {
-      for (let i = 0; i < quantity; i += 1) {
+      for (let i = 0; i < (item.quantity ?? 1); i += 1) {
         result.push({
+          item,
           equipment,
           hasParentContainer,
-          isEquipped,
-          chargeUsed,
           isContainer,
           parentName,
-          quantity: 1,
         });
       }
     };
 
     const handleStackableItem = (
-      item: any,
+      item: EquipmentItem & { content?: EquipmentItem[] },
       equipment: Equipment,
       containerKey: string,
       hasParentContainer: boolean,
       stackMap: Map<
         string,
         {
+          item: EquipmentItem & { content?: EquipmentItem[] };
           equipment: Equipment;
-          quantity: number;
-          isEquipped: boolean;
-          chargeUsed?: number;
           hasParentContainer: boolean;
           isContainer: boolean;
           parentName?: string;
@@ -79,17 +74,15 @@ export default function CurrentInventorySection({
       const existing = stackMap.get(key);
       const addQty = item.quantity ?? 1;
       if (existing) {
-        existing.quantity += addQty;
-        existing.isEquipped = existing.isEquipped || item.isEquipped;
+        existing.item.quantity += addQty;
+        existing.item.isEquipped = existing.item.isEquipped || item.isEquipped;
         existing.hasParentContainer =
           existing.hasParentContainer || hasParentContainer;
       } else {
         stackMap.set(key, {
+          item,
           equipment,
           hasParentContainer,
-          quantity: addQty,
-          isEquipped: item.isEquipped,
-          chargeUsed: item.chargeUsed,
           isContainer: !!item.content?.length,
           parentName: hasParentContainer ? containerKey : undefined,
         });
@@ -97,17 +90,15 @@ export default function CurrentInventorySection({
     };
 
     const handleItem = (
-      item: any,
+      item: EquipmentItem & { content?: EquipmentItem[] },
       equipment: Equipment,
       containerKey: string,
       hasParentContainer: boolean,
       stackMap: Map<
         string,
         {
+          item: EquipmentItem;
           equipment: Equipment;
-          quantity: number;
-          isEquipped: boolean;
-          chargeUsed?: number;
           hasParentContainer: boolean;
           isContainer: boolean;
           parentName?: string;
@@ -127,12 +118,9 @@ export default function CurrentInventorySection({
           stackMap,
         );
       } else {
-        const qty = item.quantity ?? 1;
         pushNonStackable(
+          item,
           equipment,
-          qty,
-          item.isEquipped,
-          item.chargeUsed,
           hasParentContainer,
           !!item.content?.length,
           hasParentContainer ? containerKey : undefined,
@@ -141,17 +129,15 @@ export default function CurrentInventorySection({
     };
 
     const processItems = (
-      items: any[],
+      items: EquipmentItem[],
       containerKey: string,
       hasParentContainer: boolean,
     ) => {
       const stackMap = new Map<
         string,
         {
+          item: EquipmentItem;
           equipment: Equipment;
-          quantity: number;
-          isEquipped: boolean;
-          chargeUsed?: number;
           hasParentContainer: boolean;
           isContainer: boolean;
           parentName?: string;
@@ -169,10 +155,8 @@ export default function CurrentInventorySection({
 
       for (const [, v] of stackMap) {
         result.push({
+          item: v.item,
           equipment: v.equipment,
-          quantity: v.quantity,
-          isEquipped: v.isEquipped,
-          chargeUsed: v.chargeUsed,
           hasParentContainer: v.hasParentContainer,
           isContainer: v.isContainer,
           parentName: v.parentName,
@@ -180,15 +164,30 @@ export default function CurrentInventorySection({
       }
     };
 
-    processItems(character?.inventory.items ?? [], "ROOT", false);
+    processItems(inventory?.items ?? [], "ROOT", false);
     return result;
   })();
+
+  const sortedEquipment = useMemo(() => {
+    return mappedEquipmentItems
+      .map((mappedItem) => ({
+        mappedItem,
+        sortable: mapEquipmentToSortable(
+          mappedItem.equipment,
+          lang,
+          sectionText.equipmentCard.header.equipmentTypes,
+          sectionText.equipmentCard.header.names,
+        ),
+      }))
+      .sort((a, b) => sortEquipment(a.sortable, b.sortable, lang))
+      .map(({ mappedItem }) => mappedItem);
+  }, [mappedEquipmentItems, lang, sectionText]);
 
   return (
     <>
       <EquipmentSectionHeader
         title={`${sectionText.tabTitle} (${
-          character?.inventory.items.flat().length ?? 0
+          inventory?.items.flat().length ?? 0
         })`}
         endContent={`${sectionText.totalWeight}: ${getTotalWeight(
           mappedEquipmentItems,
@@ -197,15 +196,16 @@ export default function CurrentInventorySection({
         onOpen={setIsOpen}
       />
       <EquipmentSectionBody isOpen={isOpen}>
-        {character?.inventory.items.flat().length ? (
-          mappedEquipmentItems.map((item, idx) => (
+        {inventory?.items.flat().length ? (
+          sortedEquipment.map((item) => (
             <EquipmentCard
-              key={`${item.equipment.name}-${idx}`}
+              key={`${item.item.id}`}
               character={character}
               item={item}
               lang={lang}
               text={sectionText.equipmentCard}
               sectionId={EquipmentSectionIds.CURRENT_INVENTORY}
+              isReadonly={false}
             />
           ))
         ) : (

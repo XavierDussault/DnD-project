@@ -1,4 +1,3 @@
-import { OptionGroup } from "~dtos/constants/classes/character-class";
 import TogglableLayout, {
   TogglableLayoutProps,
 } from "../../../TogglableLayout";
@@ -6,6 +5,7 @@ import { SpeciesFeature } from "~dtos/constants/species/species";
 import SpecieModalText from "@/locales/interfaces/CharacterBuilder/Species/SpecieModalText";
 import { SpeciesName } from "~dtos/enums/species/species-name";
 import SpeciesNameText from "@/locales/interfaces/CharacterBuilder/Species/SpeciesNameText";
+import { OptionGroup } from "~dtos/types/options";
 
 interface Props extends TogglableLayoutProps {
   readonly feature: SpeciesFeature;

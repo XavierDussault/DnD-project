@@ -1,32 +1,32 @@
 import { Injectable } from '@nestjs/common';
+import { Background } from '~dtos/constants/background/background';
 import {
   CharacterClass,
   ProficienciesOptions,
   SubClass,
 } from '~dtos/constants/classes/character-class';
+import { Tool, TOOLS_2014 } from '~dtos/constants/equipment/tool';
+import { FEATS_2014 } from '~dtos/constants/feats-2014';
 import { Skill, SKILLS } from '~dtos/constants/skills';
+import { Specie, SpecieCore } from '~dtos/constants/species/species';
 import { Ability } from '~dtos/enums/ability';
 import { ArmorType } from '~dtos/enums/armor-type';
-import { ALL_LANGUAGES, Language } from '~dtos/enums/languages/languages';
-import { TOOLS_2014, Tool } from '~dtos/constants/equipment/tool';
 import {
   WeaponCategory,
   WeaponGroupName,
 } from '~dtos/enums/equipment/weapon-classification';
-import { Character, Choices, Proficiencies } from '../domain/character';
-import { Specie, SpecieCore } from '~dtos/constants/species/species';
-import {
-  findGlobalSpecies,
-  mergeSpeciesFeatures,
-} from '~dtos/utils/speciesUtils';
+import { ALL_LANGUAGES, Language } from '~dtos/enums/languages/languages';
+import { SubClassName } from '~dtos/enums/subclass-name';
 import { findReferenceBackground } from '~dtos/utils/backgroundUtils';
 import {
   findReferenceClass,
   findReferenceSubClass,
 } from '~dtos/utils/classNameUtils';
-import { Background } from '~dtos/constants/background/background';
-import { SubClassName } from '~dtos/enums/subclass-name';
-import { FEATS_2014 } from '~dtos/constants/feats-2014';
+import {
+  findGlobalSpecies,
+  mergeSpeciesFeatures,
+} from '~dtos/utils/speciesUtils';
+import { Character, Choices, Proficiencies } from '../domain/character';
 
 type ProficiencyKey = keyof Proficiencies;
 type ProficiencyTypes =
@@ -50,7 +50,10 @@ export class CharacterProficiencyService {
 
   private readonly PROFICIENCY_SOURCES = {
     armor: Object.values(ArmorType),
-    weapons: [...Object.values(WeaponCategory), ...Object.values(WeaponGroupName)],
+    weapons: [
+      ...Object.values(WeaponCategory),
+      ...Object.values(WeaponGroupName),
+    ],
     tools: TOOLS_2014,
     languages: ALL_LANGUAGES,
     savingThrows: Object.values(Ability),
