@@ -6,6 +6,7 @@ import { AddItemRequest } from './requests/add-item-request';
 import { UpdateCurrencyRequest } from './requests/update-currency-request';
 import { UpdateInventoryRequest } from './requests/update-inventory-request';
 import { UpdatePossessionsRequest } from './requests/update-possessions-request';
+import { AddStartingEquipmentRequest } from './requests/add-starting-equipment-request';
 
 @Controller('inventory')
 export class InventoryController {
@@ -26,6 +27,15 @@ export class InventoryController {
     @Body() request: AddItemRequest,
   ) {
     return this.inventoryService.addItem(uid, inventoryId, request);
+  }
+
+  @Patch(':inventoryId/addStartingEquipment')
+  async addStartingEquipment(
+    @User() { uid }: AuthUser,
+    @Param('inventoryId') inventoryId: string,
+    @Body() request: AddStartingEquipmentRequest,
+  ) {
+    return this.inventoryService.addStartingEquipment(uid, inventoryId, request);
   }
 
   @Patch(':inventoryId/updateItem')

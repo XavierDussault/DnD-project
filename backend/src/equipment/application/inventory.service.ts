@@ -17,6 +17,7 @@ import { NeedQuantityToAddException } from '../domain/exceptions/need-quantity-t
 import { InventoryRepository } from '../domain/inventory-repository';
 import { InventoryAssembler } from './assemblers/inventory.assembler';
 import { InventoryEquipRulesService } from './inventory-equip-rules.service';
+import { AddStartingEquipmentRequest } from '../api/requests/add-starting-equipment-request';
 
 @Injectable()
 export class InventoryService {
@@ -61,19 +62,7 @@ export class InventoryService {
 
   async addItem(uid: string, inventoryId: string, request: AddItemRequest) {
     return this.getAndUpdateInventory(uid, inventoryId, (inventory) => {
-      if (request.quantity === 0) {
-        throw new NeedQuantityToAddException();
-      }
-
-      inventory.items.push({
-        id: randomUUID(),
-        name: request.name,
-        quantity: request.quantity,
-        isEquipped: false,
-        chargeUsed: request.hasUses ? 0 : undefined,
-        buff: request.buff,
-        content: request.isContainer ? [] : undefined,
-      });
+      this.applyAddItem(inventory, request);
     });
   }
 
@@ -137,14 +126,7 @@ export class InventoryService {
     request: UpdateCurrencyRequest,
   ) {
     return this.getAndUpdateInventory(uid, inventoryId, (inventory) => {
-      (Object.values(MoneyType) as MoneyType[]).forEach((moneyType) => {
-        if (request[moneyType] !== undefined) {
-          inventory.currency[moneyType] =
-            request[moneyType] > 0
-              ? request[moneyType]
-              : Math.max(request[moneyType], 0);
-        }
-      });
+      this.applyCurrencyUpdate(inventory, request);
     });
   }
 
@@ -154,7 +136,21 @@ export class InventoryService {
     request: UpdatePossessionsRequest,
   ) {
     return this.getAndUpdateInventory(uid, inventoryId, (inventory) => {
-      inventory.possessions = request.possessions;
+      this.applyPossessionsUpdate(inventory, request);
+    });
+  }
+
+  async addStartingEquipment(
+    uid: string,
+    inventoryId: string,
+    request: AddStartingEquipmentRequest,
+  ) {
+    return this.getAndUpdateInventory(uid, inventoryId, (inventory) => {
+      this.applyCurrencyUpdate(inventory, request.gold);
+      this.applyPossessionsUpdate(inventory, request.possessions);
+      request.items.forEach((item) => {
+        this.applyAddItem(inventory, item);
+      });
     });
   }
 
@@ -252,5 +248,42 @@ export class InventoryService {
 
   private removeItemFromInventory(inventory: Inventory, itemId: string) {
     inventory.items = inventory.items.filter((i) => i.id !== itemId);
+  }
+
+  private applyAddItem(inventory: Inventory, request: AddItemRequest) {
+    if (request.quantity === 0) {
+      throw new NeedQuantityToAddException();
+    }
+
+    inventory.items.push({
+      id: randomUUID(),
+      name: request.name,
+      quantity: request.quantity,
+      isEquipped: false,
+      chargeUsed: request.hasUses ? 0 : undefined,
+      buff: request.buff,
+      content: request.isContainer ? [] : undefined,
+    });
+  }
+
+  private applyCurrencyUpdate(
+    inventory: Inventory,
+    request: UpdateCurrencyRequest,
+  ) {
+    (Object.values(MoneyType) as MoneyType[]).forEach((moneyType) => {
+      if (request[moneyType] !== undefined) {
+        inventory.currency[moneyType] =
+          request[moneyType] > 0
+            ? request[moneyType]
+            : Math.max(request[moneyType], 0);
+      }
+    });
+  }
+
+  private applyPossessionsUpdate(
+    inventory: Inventory,
+    request: UpdatePossessionsRequest,
+  ) {
+    inventory.possessions = request.possessions;
   }
 }

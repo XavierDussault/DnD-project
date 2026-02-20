@@ -409,6 +409,43 @@ describe('InventoryService', () => {
     });
   });
 
+  describe('addStartingEquipment', () => {
+    it('should update currency and possessions, add all items and save once', async () => {
+      const inventory = createInventoryFixture();
+      inventoryRepository.findById.mockResolvedValue(inventory);
+
+      const result = await inventoryService.addStartingEquipment(
+        USER_ID,
+        inventory.id,
+        {
+          gold: { [MoneyType.GOLD]: 12 },
+          possessions: { possessions: 'holy symbol\nprayer book' },
+          items: [
+            {
+              inventoryId: inventory.id,
+              name: 'Mace',
+              quantity: 1,
+              hasUses: false,
+              isContainer: false,
+            },
+            {
+              inventoryId: inventory.id,
+              name: 'Shield',
+              quantity: 1,
+              hasUses: false,
+              isContainer: false,
+            },
+          ],
+        },
+      );
+
+      expect(inventoryRepository.save).toHaveBeenCalledTimes(1);
+      expect(result.currency[MoneyType.GOLD]).toBe(12);
+      expect(result.possessions).toBe('holy symbol\nprayer book');
+      expect(result.items).toHaveLength(2);
+    });
+  });
+
   describe('reconcileEquippedItems', () => {
     it('should throw InventoryNotFoundException when inventory does not exist', async () => {
       inventoryRepository.findById.mockResolvedValue(null);
