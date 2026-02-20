@@ -14,6 +14,19 @@ interface FormInputProps extends React.ComponentPropsWithoutRef<"input"> {
   type?: string;
 }
 
+const toIntegerOrUndefined = (value: unknown) => {
+  if (value === "" || value === null || value === undefined) {
+    return undefined;
+  }
+
+  const parsed =
+    typeof value === "number"
+      ? value
+      : Number.parseInt(String(value).trim(), 10);
+
+  return Number.isNaN(parsed) ? undefined : parsed;
+};
+
 const FormInput = forwardRef((props: FormInputProps, _ref) => {
   const formInline = useContext(formInlineContext);
   const inputGroup = useContext(inputGroupContext);
@@ -35,9 +48,7 @@ const FormInput = forwardRef((props: FormInputProps, _ref) => {
   const registration = register(props.name, {
     ...props.rules,
     setValueAs:
-      type === "number"
-        ? (v) => (v === "" ? undefined : Number.parseInt(v, 10))
-        : undefined,
+      type === "number" ? (v) => toIntegerOrUndefined(v) : undefined,
   });
 
   const getMinMaxValues = () => {
@@ -63,9 +74,8 @@ const FormInput = forwardRef((props: FormInputProps, _ref) => {
       return;
     }
 
-    const raw = e.currentTarget.value;
-    const parsed = raw === "" ? undefined : Number.parseInt(raw, 10);
-    if (parsed === undefined || Number.isNaN(parsed)) {
+    const parsed = toIntegerOrUndefined(e.currentTarget.value);
+    if (parsed === undefined) {
       return;
     }
 

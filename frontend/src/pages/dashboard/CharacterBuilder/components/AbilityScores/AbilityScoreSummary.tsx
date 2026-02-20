@@ -133,7 +133,12 @@ export default function AbilityScoreSummary({
               max={10}
               onBlur={(e) => {
                 const { value } = e.currentTarget;
-                const numericValue = value ? Number.parseInt(value, 10) : undefined;
+                const parsedValue = value
+                  ? Number.parseInt(value, 10)
+                  : undefined;
+                const numericValue = Number.isNaN(parsedValue)
+                  ? undefined
+                  : parsedValue;
                 if (
                   character.abilityScores[ability].scoreModifier !==
                   (numericValue ?? null)
@@ -160,7 +165,12 @@ export default function AbilityScoreSummary({
               max={30}
               onBlur={(e) => {
                 const { value } = e.currentTarget;
-                const numericValue = value ? Number.parseInt(value, 10) : undefined;
+                const parsedValue = value
+                  ? Number.parseInt(value, 10)
+                  : undefined;
+                const numericValue = Number.isNaN(parsedValue)
+                  ? undefined
+                  : parsedValue;
                 if (
                   character.abilityScores[ability].overrideScore !==
                   (numericValue ?? null)
