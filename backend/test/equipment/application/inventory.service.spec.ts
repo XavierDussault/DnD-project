@@ -16,7 +16,10 @@ import { createAccountFixture } from 'test/account/domain/account.fixture';
 import { composeMockers, overrideDb } from 'test/module-fixtures';
 import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
 import { MoneyType } from '~dtos/enums/money-type';
-import { getReferenceEquipment } from '~dtos/utils/equipmentUtils';
+import {
+  findReferenceEquipment,
+  getReferenceEquipment,
+} from '~dtos/utils/equipmentUtils';
 import { createInventoryFixture } from '../domain/inventory.fixture';
 
 jest.mock('node:crypto', () => ({
@@ -24,6 +27,7 @@ jest.mock('node:crypto', () => ({
 }));
 
 jest.mock('~dtos/utils/equipmentUtils', () => ({
+  findReferenceEquipment: jest.fn(),
   getReferenceEquipment: jest.fn(),
 }));
 
@@ -66,6 +70,7 @@ describe('InventoryService', () => {
     inventoryRepository.save.mockImplementation(async (inventory) => inventory);
 
     (randomUUID as jest.Mock).mockReturnValue('generated-item-id');
+    (findReferenceEquipment as jest.Mock).mockReturnValue(null);
     (getReferenceEquipment as jest.Mock).mockReturnValue({ isContainer: true });
   });
 
@@ -168,6 +173,69 @@ describe('InventoryService', () => {
       ).rejects.toThrow(NeedQuantityToAddException);
 
       expect(inventoryRepository.save).not.toHaveBeenCalled();
+    });
+
+    it('should add pack content items instead of adding the pack itself', async () => {
+      const inventory = createInventoryFixture();
+      inventoryRepository.findById.mockResolvedValue(inventory);
+
+      (findReferenceEquipment as jest.Mock).mockImplementation((name) => {
+        if (name === "Explorer's Pack") {
+          return {
+            equipmentType: EquipmentType.EQUIPMENT_PACK,
+            items: [
+              { equipmentName: 'Torch', quantity: 10 },
+              { equipmentName: 'Rope', quantity: 1 },
+            ],
+          };
+        }
+
+        if (name === 'Torch') {
+          return {
+            uses: null,
+            isContainer: false,
+            buff: null,
+          };
+        }
+
+        if (name === 'Rope') {
+          return {
+            uses: null,
+            isContainer: false,
+            buff: null,
+          };
+        }
+
+        return null;
+      });
+
+      const result = await inventoryService.addItem(USER_ID, inventory.id, {
+        inventoryId: inventory.id,
+        name: "Explorer's Pack",
+        hasUses: false,
+        isContainer: false,
+        quantity: 1,
+      });
+
+      expect(inventoryRepository.save).toHaveBeenCalled();
+      expect(result.items).toHaveLength(2);
+      expect(result.items).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({
+            name: 'Torch',
+            quantity: 10,
+            isEquipped: false,
+          }),
+          expect.objectContaining({
+            name: 'Rope',
+            quantity: 1,
+            isEquipped: false,
+          }),
+        ]),
+      );
+      expect(
+        result.items.some((item) => item.name === "Explorer's Pack"),
+      ).toBe(false);
     });
   });
 
