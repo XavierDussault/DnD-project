@@ -19,14 +19,14 @@ export type CharacterEquipmentItem = {
 };
 
 interface Props {
-  readonly character?: Character;
+  readonly character: Character;
   readonly inventory?: Inventory;
   readonly sectionText: BuilderEquipmentText["currentInventory"];
   readonly lang: string;
 }
 
 export default function CurrentInventorySection({
-  character = undefined,
+  character,
   inventory = undefined,
   sectionText,
   lang,

@@ -1,16 +1,19 @@
-import { ControllerRenderProps } from "react-hook-form";
-import {
-  Option,
-  SectionedOptions,
-} from "~dtos/constants/classes/character-class";
 import SectionText from "@/locales/interfaces/SourceCategoryText";
-import SelectOption from "./SelectOption";
-import { CSSProperties, RefObject, useEffect, useLayoutEffect, useState } from "react";
+import {
+  CSSProperties,
+  RefObject,
+  useEffect,
+  useLayoutEffect,
+  useState,
+} from "react";
 import { createPortal } from "react-dom";
+import { ControllerRenderProps } from "react-hook-form";
+import { Option, SectionedOptions } from "~dtos/types/options";
+import SelectOption from "./SelectOption";
 
 interface DropdownProps {
   readonly dropdownRef?: RefObject<HTMLDivElement | null>;
-    readonly anchorRef?: RefObject<HTMLElement | null>;
+  readonly anchorRef?: RefObject<HTMLElement | null>;
   readonly field: ControllerRenderProps<any, string>;
   readonly emptyOption: Option;
   readonly options: Option[] | SectionedOptions[];
@@ -37,7 +40,7 @@ export default function Dropdown({
   setIsOpen,
   onChange = undefined,
 }: DropdownProps) {
- const [style, setStyle] = useState<CSSProperties>({});
+  const [style, setStyle] = useState<CSSProperties>({});
 
   useLayoutEffect(() => {
     if (!isOpen || !anchorRef?.current) {
@@ -60,7 +63,7 @@ export default function Dropdown({
     setStyle(next);
   }, [isOpen, openDirection, anchorRef]);
 
-   useEffect(() => {
+  useEffect(() => {
     if (!isOpen) {
       return () => {};
     }
@@ -68,7 +71,11 @@ export default function Dropdown({
     const handleScroll = (event: Event) => {
       const target = event.target as Node | null;
 
-      if (dropdownRef?.current && target && dropdownRef.current.contains(target)) {
+      if (
+        dropdownRef?.current &&
+        target &&
+        dropdownRef.current.contains(target)
+      ) {
         return;
       }
 

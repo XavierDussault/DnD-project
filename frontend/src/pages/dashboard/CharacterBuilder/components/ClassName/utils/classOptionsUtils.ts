@@ -1,34 +1,34 @@
-import { OptionGroup } from "~dtos/constants/classes/character-class";
-import { ALL_SPELLS } from "~dtos/constants/spells/spell";
-import { Character, ClassLevel } from "~dtos/dto/character-dto";
-import { ClassFeatureName } from "~dtos/enums/class-feature-name";
-import { ClassName } from "~dtos/enums/class-name";
-import { ELDRITCH_INVOCATIONS } from "~dtos/enums/eldritch-invocation/eldritch-invocation";
-import { HumanoidRace } from "~dtos/enums/enemies/humanoid-race";
-import {
-  findMaxSpellLevel,
-  filterHigherLevels,
-  filterPreciseLevelsSpells,
-  filterSpellClass,
-} from "~dtos/utils/spellsUtils";
-import {
-  getSelectedChoices,
-  translateOptionText,
-} from "../../../builder.utils";
-import { findReferenceClass } from "~dtos/utils/classNameUtils";
-import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
-import { ELEMENT_DISCIPLINES } from "~dtos/enums/four-elements-disciplines/four-elements-disciplines";
-import { FourElementsDisciplineName } from "~dtos/enums/four-elements-disciplines/four-elements-disciplines-name";
-import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import {
   ACROBATICS,
   ATHLETICS,
   STEALTH,
   SURVIVAL,
 } from "~dtos/constants/skills";
-import { Ability } from "~dtos/enums/ability";
-import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
+import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
+import { ALL_SPELLS } from "~dtos/constants/spells/spell";
 import { getFeatOptions } from "~dtos/constants/utils/common-choice-utils";
+import { Character, ClassLevel } from "~dtos/dto/character-dto";
+import { Ability } from "~dtos/enums/ability";
+import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { ClassName } from "~dtos/enums/class-name";
+import { ELDRITCH_INVOCATIONS } from "~dtos/enums/eldritch-invocation/eldritch-invocation";
+import { HumanoidRace } from "~dtos/enums/enemies/humanoid-race";
+import { ELEMENT_DISCIPLINES } from "~dtos/enums/four-elements-disciplines/four-elements-disciplines";
+import { FourElementsDisciplineName } from "~dtos/enums/four-elements-disciplines/four-elements-disciplines-name";
+import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
+import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
+import { OptionGroup } from "~dtos/types/options";
+import { findReferenceClass } from "~dtos/utils/classNameUtils";
+import {
+  filterHigherLevels,
+  filterPreciseLevelsSpells,
+  filterSpellClass,
+  findMaxSpellLevel,
+} from "~dtos/utils/spellsUtils";
+import {
+  getSelectedChoices,
+  translateOptionText,
+} from "../../../builder.utils";
 import { recalculateFeatOptions } from "../../Species/utils/speciesOptionsUtils";
 
 function recalculateFavoredEnemyOptions(

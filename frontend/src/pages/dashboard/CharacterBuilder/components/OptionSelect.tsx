@@ -1,11 +1,11 @@
 import CustomSelect from "@/components/Select/CustomSelect";
+import FormsText from "@/locales/interfaces/FormsText";
 import { useFormContext } from "react-hook-form";
-import { OptionGroup } from "~dtos/constants/classes/character-class";
 import { Character } from "~dtos/dto/character-dto";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
+import { OptionGroup } from "~dtos/types/options";
 import { getAvailableOptions } from "../builder.utils";
 import OptionDescription from "./ClassName/partials/ClassFeature/OptionDescription";
-import FormsText from "@/locales/interfaces/FormsText";
 
 interface Props {
   readonly id: string;
@@ -76,44 +76,39 @@ export default function OptionSelect({
       ? optionGroup.type
       : "defaultOption";
 
-  return (
-    character ? (
-      <div>
-        <CustomSelect
-          label={label}
-          control={control}
-          placeholder={
-            compactDisplay
-              ? "--"
-              : text.placeholder(
-                  text.placeholdersValues[
-                    placeholdersValues as keyof FormsText["placeholdersValues"]
-                  ],
-                )
-          }
-          name={id}
-          id={id}
-          options={getAvailableOptions(
-            optionGroup,
-            character,
-            id,
-            currentValue,
-          )}
-          className="mt-2.5"
-          allowEmpty
-          value={currentValue}
-          onChange={(newValue) =>
-            handleSelectChange(newValue, optionGroup.section, optionGroup.type)
-          }
+  return character ? (
+    <div>
+      <CustomSelect
+        label={label}
+        control={control}
+        placeholder={
+          compactDisplay
+            ? "--"
+            : text.placeholder(
+                text.placeholdersValues[
+                  placeholdersValues as keyof FormsText["placeholdersValues"]
+                ],
+              )
+        }
+        name={id}
+        id={id}
+        options={getAvailableOptions(optionGroup, character, id, currentValue)}
+        className="mt-2.5"
+        allowEmpty
+        value={currentValue}
+        onChange={(newValue) =>
+          handleSelectChange(newValue, optionGroup.section, optionGroup.type)
+        }
+      />
+      {optionDescription && (
+        <OptionDescription
+          lang={lang}
+          description={optionDescription}
+          detailText={text.details}
         />
-        {optionDescription && (
-          <OptionDescription
-            lang={lang}
-            description={optionDescription}
-            detailText={text.details}
-          />
-        )}
-      </div>
-    ):<></>
+      )}
+    </div>
+  ) : (
+    <></>
   );
 }

@@ -66,6 +66,7 @@ function Main() {
             <div className="flex flex-col gap-2">
               <StartingEquipmentSection
                 character={character}
+                inventory={inventory}
                 sectionText={EQUIPMENT_PAGE_TEXT.startingEquipment}
                 lang={lang}
               />

@@ -1,9 +1,10 @@
 import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
-import { Feature, OptionGroup } from "~dtos/constants/classes/character-class";
+import { Feature } from "~dtos/constants/classes/character-class";
 import { ClassLevel } from "~dtos/dto/character-dto";
 import TogglableLayout, {
   TogglableLayoutProps,
 } from "../../../TogglableLayout";
+import { OptionGroup } from "~dtos/types/options";
 
 interface Props extends TogglableLayoutProps {
   readonly feature: Feature;

@@ -36,6 +36,14 @@ export default function StartingEquipmentItem({
 }: Props) {
   const { watch } = useFormContext();
 
+  const getPlaceholderKey = (type?: string) => {
+    if (type && type in text.formsText.placeholdersValues) {
+      return type as keyof BuilderEquipmentText["startingEquipment"]["formsText"]["placeholdersValues"];
+    }
+
+    return "defaultOption" as keyof BuilderEquipmentText["startingEquipment"]["formsText"]["placeholdersValues"];
+  };
+
   const referenceEquipment = item.name
     ? findReferenceEquipment(item.name)
     : null;
@@ -54,13 +62,8 @@ export default function StartingEquipmentItem({
       ? referenceEquipment.descriptionEn
       : referenceEquipment.descriptionFr);
 
-  const placeholdersValues = (
-    item.choices && item.choices.type in text.formsText.placeholdersValues
-      ? item.choices?.type
-      : "defaultOption"
-  ) as keyof BuilderEquipmentText["startingEquipment"]["formsText"]["placeholdersValues"];
-
-  const value = watch(itemKey);
+  const mainSelectName = `${itemKey}.choice`;
+  const value = watch(mainSelectName);
 
   return (
     <div
@@ -106,10 +109,12 @@ export default function StartingEquipmentItem({
         {checked && item.choices !== undefined && (
           <div className="mt-1.25">
             <CustomSelect
-              id={itemKey}
-              name={itemKey}
+              id={mainSelectName}
+              name={mainSelectName}
               placeholder={text.formsText.placeholder(
-                text.formsText.placeholdersValues[placeholdersValues],
+                text.formsText.placeholdersValues[
+                  getPlaceholderKey(item.choices?.type)
+                ],
               )}
               options={item.choices.options}
               allowEmpty
@@ -118,6 +123,29 @@ export default function StartingEquipmentItem({
             />
           </div>
         )}
+        {checked &&
+          item.bundleItems?.map((bundleItem, index) => {
+            const key = `${itemKey}.bundle-${index}`;
+            const bundleValue = watch(key);
+            return "choices" in bundleItem && bundleItem.choices ?(
+
+              <div className="mt-1.25">
+                <CustomSelect
+                  id={key}
+                  name={key}
+                  placeholder={text.formsText.placeholder(
+                    text.formsText.placeholdersValues[
+                      getPlaceholderKey(bundleItem.choices?.type)
+                    ],
+                  )}
+                  options={bundleItem.choices.options}
+                  allowEmpty
+                  value={bundleValue}
+                  hasRequiredValue={false}
+                />
+              </div>
+            ):<></>;
+          })}
         {checked && isPossession && (
           <div>
             <div className="border-t border-t-[#f2f2f2] leading-[1.3] mt-2.5 pt-2.5 text-xs">

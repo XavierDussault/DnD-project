@@ -11,7 +11,7 @@ import EquipmentSectionHeader from "./partials/EquipmentSectionHeader";
 import { mapEquipmentToSortable, sortEquipment } from "./utils/equipmentUtils";
 
 interface Props {
-  readonly character?: Character;
+  readonly character: Character;
   readonly sectionText: BuilderEquipmentText["addItems"];
   readonly lang: string;
 }

@@ -1,9 +1,12 @@
 import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/Equipment/BuilderEquipmentText";
+import useInventory from "@/pages/dashboard/Equipment/hooks/useInventory";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
 import { useState } from "react";
 import { Character } from "~dtos/dto/character-dto";
+import { Inventory } from "~dtos/dto/inventory";
 import { findReferenceBackground } from "~dtos/utils/backgroundUtils";
 import { findReferenceClass } from "~dtos/utils/classNameUtils";
+import { useStartingEquipmentPayload } from "./hooks/useStartingEquipmentPayload";
 import EquipmentSectionBody from "./partials/EquipmentSectionBody";
 import EquipmentSectionHeader from "./partials/EquipmentSectionHeader";
 import StartingEquipment from "./partials/StartingEquipment";
@@ -11,12 +14,14 @@ import StartingGold from "./partials/StartingGold";
 
 interface Props {
   readonly character: Character;
+  readonly inventory?: Inventory;
   readonly sectionText: BuilderEquipmentText["startingEquipment"];
   readonly lang: string;
 }
 
 export default function StartingEquipmentSection({
   character,
+  inventory = undefined,
   sectionText,
   lang,
 }: Props) {
@@ -24,6 +29,9 @@ export default function StartingEquipmentSection({
   const [openedSection, setOpenedSection] = useState<
     "equipment" | "gold" | null
   >(null);
+  const { addStartingEquipment, updateCurrencies } = useInventory(
+    character.inventoryId,
+  );
 
   const baseClass = character.classes[0];
   const referenceClass = baseClass
@@ -34,17 +42,44 @@ export default function StartingEquipmentSection({
     ? findReferenceBackground(character.background.feature)
     : undefined;
 
-  const onAddEquipmentClicked = () => {
-    console.info("Adding equipment");
+  const { buildStartingEquipmentPayload } = useStartingEquipmentPayload({
+    character,
+    inventory,
+    lang,
+    referenceClass,
+    referenceBackground,
+  });
+
+  const onAddEquipmentClicked = (
+    selectedClassIndexes: (number | null)[],
+    selectedBackgroundIndexes: (number | null)[],
+  ) => {
+    const payload = buildStartingEquipmentPayload(
+      selectedClassIndexes,
+      selectedBackgroundIndexes,
+    );
+
+    addStartingEquipment(payload, {
+      onSuccess: () => {
+        setOpenedSection(null);
+      },
+    });
   };
 
   const onAddGoldClicked = (amountToAdd: number) => {
     console.info("Adding gold: ", amountToAdd);
+    updateCurrencies(
+      { GP: (inventory?.currency.GP ?? 0) + amountToAdd },
+      {
+        onSuccess: () => {
+          setOpenedSection(null);
+        },
+      },
+    );
   };
 
   const renderOpnenedSection = () => {
     if (openedSection === "equipment") {
-
       return (
         <StartingEquipment
           startingClass={referenceClass}

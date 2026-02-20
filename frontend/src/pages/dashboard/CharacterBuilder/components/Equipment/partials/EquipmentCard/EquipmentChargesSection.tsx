@@ -23,6 +23,8 @@ export default function EquipmentChargesSection({
   const [useDiff, setUseDiff] = useState(0);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
+  const { chargeUsed } = item.item;
+
   return (
     <div className="items-center border-t border-[#edeae8] flex mt-2.5 pt-2.5">
       <div className="font-roboto font-bold mr-1.25">{text.charges}</div>
@@ -38,9 +40,7 @@ export default function EquipmentChargesSection({
                     "before:bg-plus-minus-white before:bg-no-repeat before:block before:bg-size-[auto_12px] before:size-3 before:bg-position-[-13px_0]",
                   ])}
                   onClick={() => setUseDiff(useDiff - 1)}
-                  disabled={
-                    usesAmountNumber - (item.chargeUsed ?? 0) + useDiff <= 0
-                  }
+                  disabled={usesAmountNumber - (chargeUsed ?? 0) + useDiff <= 0}
                 >
                   <span></span>
                 </button>
@@ -52,7 +52,7 @@ export default function EquipmentChargesSection({
                   useDiff < 0 && "text-[#d24040]",
                 ])}
               >
-                {usesAmountNumber - (item.chargeUsed ?? 0) + useDiff}
+                {usesAmountNumber - (chargeUsed ?? 0) + useDiff}
               </div>
               <div>
                 <button
@@ -63,7 +63,7 @@ export default function EquipmentChargesSection({
                   ])}
                   onClick={() => setUseDiff(useDiff + 1)}
                   disabled={
-                    usesAmountNumber - (item.chargeUsed ?? 0) + useDiff >=
+                    usesAmountNumber - (chargeUsed ?? 0) + useDiff >=
                     usesAmountNumber
                   }
                 >
@@ -88,10 +88,7 @@ export default function EquipmentChargesSection({
                   <button
                     className="text-[8px] min-h-5.5 p-1.25 bg-[#c53131] focus:shadow-[0_0_0.3125rem_rgba(0,0,0,0.2)] text-white cursor-pointer border border-transparent rounded-[3px] font-roboto inline-block uppercase transition-all duration-50 hover:bg-[#9c2727] hover:shadow-[inset_0_0_10px_2px_#731d1d]"
                     onClick={() => {
-
-                      onChargeUpdated(
-                        (item.chargeUsed ?? 0) - useDiff,
-                      );
+                      onChargeUpdated((chargeUsed ?? 0) - useDiff);
                       setUseDiff(0);
                     }}
                   >
@@ -110,8 +107,8 @@ export default function EquipmentChargesSection({
         ) : (
           <div className="flex flex-wrap">
             {Array.from({ length: usesAmountNumber }).map((_, index) => {
-              const checked = index < (item.chargeUsed ?? 0);
-              const lastCheckedIndex = (item.chargeUsed ?? 0) - 1;
+              const checked = index < (chargeUsed ?? 0);
+              const lastCheckedIndex = (chargeUsed ?? 0) - 1;
               let inHoverRange = false;
               if (hoveredIndex !== null && lastCheckedIndex !== 0) {
                 if (hoveredIndex > lastCheckedIndex) {
@@ -131,18 +128,14 @@ export default function EquipmentChargesSection({
                   aria-label="use"
                   onClick={() =>
                     onChargeUpdated(
-                      item.chargeUsed === index + 1
-                        ? item.chargeUsed - 1
-                        : index + 1,
+                      chargeUsed === index + 1 ? chargeUsed - 1 : index + 1,
                     )
                   }
                   tabIndex={0}
                   onKeyDown={(e) =>
                     handleKeyboardEvent(e, () =>
                       onChargeUpdated(
-                        item.chargeUsed === index + 1
-                          ? item.chargeUsed - 1
-                          : index + 1,
+                        chargeUsed === index + 1 ? chargeUsed - 1 : index + 1,
                       ),
                     )
                   }
