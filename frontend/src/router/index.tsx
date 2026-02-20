@@ -21,7 +21,7 @@ function Router() {
   const helpRoutes = BUILDER_ROUTES.map((route) => ({
     path: `${route}-help`,
     element: <HelpPage />,
-  }));
+  })).filter((route) => route.path !== "next-help");
 
   const routes = [
     {
@@ -81,6 +81,10 @@ function Router() {
                   element: <WhatsNext />,
                 },
                 ...helpRoutes,
+                {
+                  path: "next-help",
+                  element: <WhatsNext />,
+                },
               ],
             },
           ],
