@@ -5,6 +5,7 @@ import BuilderEquipmentText from "./Equipment/BuilderEquipmentText";
 import BuilderSettingsText from "./BuilderHomeText";
 import BuilderMenuText from "./BuilderMenuText";
 import BuilderSpeciesText from "./Species/BuilderSpeciesText";
+import BuilderWhatsNextText from "./BuilderWhatsNextText";
 
 export default interface BuilderText {
   characterName: { label: string; default: string };
@@ -17,4 +18,5 @@ export default interface BuilderText {
   species: BuilderSpeciesText;
   abilityScores: BuilderAbilityScoresText;
   equipment: BuilderEquipmentText;
+  whatsNext: BuilderWhatsNextText;
 }

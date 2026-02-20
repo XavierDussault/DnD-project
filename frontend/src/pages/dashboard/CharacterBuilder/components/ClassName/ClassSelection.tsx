@@ -60,7 +60,7 @@ function ClassSelection({ characterId = "" }: Props) {
 
   return (
     <>
-      <h2 className="text-2xl font-normal m-0">{t("title")}</h2>
+      <h2 className="m-0 text-2xl font-normal">{t("title")}</h2>
       {actualClasses.length > 0 && (
         <ClassList
           classList={actualClasses}

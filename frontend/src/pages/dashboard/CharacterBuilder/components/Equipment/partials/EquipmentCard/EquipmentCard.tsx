@@ -58,7 +58,7 @@ export default function EquipmentCard({
             onSuccess: () => {
               toastSuccess(text.itemsAdded);
             },
-          },);
+          });
   };
 
   const handleOnRemoveClicked = () => {

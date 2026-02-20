@@ -1,12 +1,17 @@
 import SheetIcon from "@/assets/icons/sheet.svg?react";
+import BuilderWhatsNextText from "@/locales/interfaces/CharacterBuilder/BuilderWhatsNextText";
 import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
 import useRouteData from "@/pages/dashboard/Characters/hooks/useRouteData";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
 function Main() {
   const { characterId } = useRouteData();
   const { character, error } = useCharacter(characterId);
   const navigate = useNavigate();
+const {t} = useTranslation("characterBuilder");
+
+  const TEXT: BuilderWhatsNextText = t("whatsNext",{returnObjects:true}) as BuilderWhatsNextText;
 
   if (error) {
     throw error;
@@ -22,8 +27,7 @@ function Main() {
   return (
     <div>
       <p className="pb-3.75">
-        Once you have completed creating your character, you can view your
-        statistics on the digital character sheet or export it for printing.
+        {TEXT.explanations}
       </p>
       <div className="mt-6 flex flex-col gap-4 md:flex-row">
         <button
@@ -36,9 +40,9 @@ function Main() {
         >
           <SheetIcon className="size-8 fill-white" aria-hidden="true" />
           <span className="block">
-            View Character Sheet{}
+             {TEXT.viewSheet}{}
           <span className="block text-xs">
-            Unavailable - Character Incomplete
+             {TEXT.unavailable}
           </span>
           </span>
         </button>
@@ -49,7 +53,7 @@ function Main() {
         >
                     <PdfFileIcon className="size-8 fill-white" aria-hidden="true" />
 
-          Export to PDF
+           {TEXT.exportToPDF}
         </button> */}
       </div>
 
@@ -58,26 +62,20 @@ function Main() {
           className="flex w-fit flex-1 items-center gap-4 self-center rounded-sm border-0 bg-transparent px-3.5 py-2 font-roboto-condensed text-base text-[#1c9aef] no-underline underline-offset-4 hover:bg-[color-mix(in_srgb,#1c9aef,transparent_80%)]"
           href="/characters"
         >
-          View all my characters
+          {TEXT.viewAllCharacters}
         </a>
-        {/* <h2 className="mx-0 my-2 text-2xl font-normal">Come Together</h2>
+        {/* <h2 className="mx-0 my-2 text-2xl font-normal">{TEXT.comeTogether}</h2>
         <p className="mb-3.75">
-          Most D&amp;D characters don't work alone. Each character plays a role
-          within a party, a group of adventurers working together for a common
-          purpose. Talk to your fellow players and your DM to decide whether
-          your characters know one another, how they met, and what sorts of
-          quests the group might undertake.
+          {TEXT.campaignFirstParagraph}
         </p>
         <p className="mb-3.75">
-          A campaign is a series of adventures undertaken by your group's
-          characters. If your DM has a campaign, you can join it by visiting the
-          invite link for the campaign. You can also start your own.
+          {TEXT.campaignSecondParagraph}
         </p>
         <a
-          className="Button_button__B9Kr5 ButtonVariants_primary__TMQ5y ButtonSizes_medium__uHe8x styles_builder-text__RlIXo styles_button__qhAIh"
+          className="flex w-fit flex-1 items-center gap-4 self-center rounded-sm border-0 bg-transparent px-3.5 py-2 font-roboto-condensed text-base text-[#1c9aef] no-underline underline-offset-4 hover:bg-[color-mix(in_srgb,#1c9aef,transparent_80%)]"
           href="/campaigns/create"
         >
-          Start a new campaign
+          {TEXT.createCampaign}
         </a> */}
       </div>
     </div>
