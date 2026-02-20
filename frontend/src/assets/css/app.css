@@ -32,7 +32,7 @@
     --bg-help: url('https://www.dndbeyond.com/Content/Skins/Waterdeep/images/character-sheet/help-active.svg');
     --bg-help-disabled: url('https://www.dndbeyond.com/Content/Skins/Waterdeep/images/character-sheet/help-inactive.svg');
     --bg-settings: url('https://www.dndbeyond.com/Content/Skins/Waterdeep/images/icons/cog.svg');
-    --bg-sheet: url('https://www.dndbeyond.com/Content/Skins/Waterdeep/images/character-sheet/sheet-active.svg');
+    --sheet: url("../icons/sheet.svg");
     --bg-paper-white: url('https://www.dndbeyond.com/Content/Skins/Waterdeep/images/character-sheet/collapsible-480.png');
     --bg-old-paper: url('https://www.dndbeyond.com/Content/Skins/Waterdeep/images/character-sheet/collapsible-480-hover.png');
     --bg-paper-bottom: url('https://www.dndbeyond.com/Content/Skins/Waterdeep/images/character-sheet/collapsible-480-bottom.png');
@@ -219,7 +219,7 @@
   .bg-help { background-image: var(--bg-help); }
   .bg-help-disabled { background-image: var(--bg-help-disabled); }
   .bg-settings { background-image: var(--bg-settings); }
-  .bg-sheet { background-image: var(--bg-sheet); }
+  .bg-sheet { background-image: var(--sheet); }
   .bg-paper-white { background-image: var(--bg-paper-white); }
   .bg-old-paper { background-image: var(--bg-old-paper); }
   .bg-paper-bottom { background-image: var(--bg-paper-bottom); }
