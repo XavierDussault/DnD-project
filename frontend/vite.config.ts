@@ -2,6 +2,7 @@ import react from "@vitejs/plugin-react-swc";
 import { fileURLToPath, URL } from "node:url";
 import { defineConfig } from "vite";
 import tailwindcss from "@tailwindcss/vite";
+import svgr from "vite-plugin-svgr";
 
 
 // https://vitejs.dev/config/
@@ -14,7 +15,7 @@ export default defineConfig({
   optimizeDeps: {
     include: ["tailwind-config"],
   },
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), svgr(), tailwindcss()],
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),
