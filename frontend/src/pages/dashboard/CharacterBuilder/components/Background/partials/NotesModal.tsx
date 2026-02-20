@@ -1,8 +1,9 @@
 import { TextArea } from "@/components/Base/Form/TextArea";
-import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
-import { Character, CharacterUpdatable } from "~dtos/dto/character-dto";
-import useCharacterBackground from "@/pages/dashboard/Characters/hooks/useCharacterBackground";
 import { useFormContext } from "@/hooks/useFormContext";
+import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
+import useCharacterBackground from "@/pages/dashboard/Characters/hooks/useCharacterBackground";
+import { toastSuccess } from "@/utils/notification";
+import { Character, CharacterUpdatable } from "~dtos/dto/character-dto";
 import Modal from "../../Modal";
 
 interface Props {
@@ -31,9 +32,12 @@ function NotesModal({
   const { getValues } = useFormContext<CharacterUpdatable>();
 
   const handleUpdateNotes = () => {
-    updateNotes({
-      [sectionKey]: getValues().notes?.[sectionKey]?.trim(),
-    });
+    updateNotes(
+      {
+        [sectionKey]: getValues().notes?.[sectionKey]?.trim(),
+      },
+      { onSuccess: () => toastSuccess(text.notesUpdated) },
+    );
   };
 
   return (

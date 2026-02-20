@@ -1,8 +1,8 @@
-import Lucide from "@/components/Base/Lucide";
-import SpellFilterButton from "./SpellFilterButton";
-import { useState } from "react";
-import { handleKeyboardEvent } from "@/utils/eventHelper";
 import FormLabel from "@/components/Base/Form/FormLabel";
+import Lucide from "@/components/Base/Lucide";
+import { handleKeyboardEvent } from "@/utils/eventHelper";
+import { useState } from "react";
+import SpellFilterButton from "./SpellFilterButton";
 
 interface Props {
   readonly labelText: string;
@@ -19,17 +19,17 @@ export default function FilterButtonLine({
   const handleEvents = () => setIsOpen(!isOpen);
 
   return (
-    <div className="my-2.5 mx-0">
-      <div className="bg-none border-none shadow-none m-0 rounded-xs overflow-hidden transition-[height] duration-300">
+    <div className="mx-0 my-2.5">
+      <div className="rounded-xs m-0 overflow-hidden border-none bg-none shadow-none transition-[height] duration-300">
         <summary
           tabIndex={0}
           role="switch"
           aria-checked={isOpen}
-          className="xs:text-[15px] items-center bg-transparent border-transparent cursor-pointer flex text-[13px] font-medium gap-2 list-none text-left select-none w-full"
+          className="flex w-full cursor-pointer select-none list-none items-center gap-2 border-transparent bg-transparent text-left text-[13px] font-medium xs:text-[15px]"
           onClick={handleEvents}
           onKeyDown={(e) => handleKeyboardEvent(e, handleEvents)}
         >
-          <div className="items-center flex gap-2 w-full">
+          <div className="flex w-full items-center gap-2">
             <div>
               <FormLabel> {labelText}</FormLabel>
             </div>
@@ -44,11 +44,11 @@ export default function FilterButtonLine({
           </div>
         </summary>
         <div
-          className={`p-0 relative transition-all duration-500 ${
+          className={`relative p-0 transition-all duration-500 ${
             isOpen ? "max-h-75" : "max-h-0"
           }`}
         >
-          <div className="flex flex-wrap mt-1">
+          <div className="mt-1 flex flex-wrap">
             {buttonTexts.map((text) => (
               <SpellFilterButton
                 key={text}

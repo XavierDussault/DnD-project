@@ -66,7 +66,7 @@ export default function EquipmentActionsSection({
 
   const renderToggleEquipButton = () => (
     <button
-      className={`min-w-10.75 border-[#96bf6b] text-[8px] min-h-5.5 p-1.25 border rounded-[3px] inline-block uppercase transition-all duration-50 hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:hover:shadow-none disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]
+      className={`min-w-10.75 min-h-5.5 p-1.25 duration-50 inline-block rounded-[3px] border border-[#96bf6b] text-[8px] uppercase transition-all hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] disabled:hover:shadow-none
         ${
           isEquipped
             ? "bg-[#96bf6b] text-white hover:bg-[#96bf6b] hover:text-white"
@@ -82,20 +82,20 @@ export default function EquipmentActionsSection({
   );
 
   return (
-    <div className="items-center border-t border-t-[#f1f1f1] flex flex-wrap pt-2.5 mt-2.5 justify-center">
+    <div className="mt-2.5 flex flex-wrap items-center justify-center border-t border-t-[#f1f1f1] pt-2.5">
       {((!isReadonly && item.equipment.canStack) || isReadonly) && (
-        <div className="min-w-75 items-center flex flex-col xs:flex-row justify-center mb-2.5 w-full">
-          <div className="items-center flex flex-col xs:flex-row justify-center w-full max-w-62.5">
-            <div className="font-bold mr-1.25">
+        <div className="min-w-75 mb-2.5 flex w-full flex-col items-center justify-center xs:flex-row">
+          <div className="max-w-62.5 flex w-full flex-col items-center justify-center xs:flex-row">
+            <div className="mr-1.25 font-bold">
               {isReadonly ? text.amountToAdd : text.totalQuantity}
             </div>
-            <div className="items-center flex">
+            <div className="flex items-center">
               <div>
                 <button
                   className={clsx([
-                    "py-1.5 px-2 bg-[#96bf6b] border border-transparent rounded-[3px] text-white inline-block font-roboto-condensed text-[10px] uppercase transition-all duration-50 m-0 align-baseline ",
-                    "disabled:bg-[#eaeaea] disabled:text-[#777] opacity-100",
-                    "before:bg-plus-minus-white before:bg-position-[-17px_0] before:bg-no-repeat before:bg-cover before:block before:size-4",
+                    "duration-50 m-0 inline-block rounded-[3px] border border-transparent bg-[#96bf6b] px-2 py-1.5 align-baseline font-roboto-condensed text-[10px] uppercase text-white transition-all ",
+                    "opacity-100 disabled:bg-[#eaeaea] disabled:text-[#777]",
+                    "before:bg-position-[-17px_0] before:block before:size-4 before:bg-plus-minus-white before:bg-cover before:bg-no-repeat",
                   ])}
                   disabled={getCurrentFieldValue() <= 1}
                   onClick={(e) => {
@@ -125,9 +125,9 @@ export default function EquipmentActionsSection({
               <div>
                 <button
                   className={clsx([
-                    "py-1.5 px-2 bg-[#96bf6b] border border-transparent rounded-[3px] text-white inline-block font-roboto-condensed text-[10px] uppercase transition-all duration-50 m-0 align-baseline ",
-                    "disabled:bg-[#eaeaea] disabled:text-[#777] opacity-100",
-                    "before:bg-plus-minus-white before:bg-position-[0_0] before:bg-no-repeat before:bg-cover before:block before:size-4",
+                    "duration-50 m-0 inline-block rounded-[3px] border border-transparent bg-[#96bf6b] px-2 py-1.5 align-baseline font-roboto-condensed text-[10px] uppercase text-white transition-all ",
+                    "opacity-100 disabled:bg-[#eaeaea] disabled:text-[#777]",
+                    "before:bg-position-[0_0] before:block before:size-4 before:bg-plus-minus-white before:bg-cover before:bg-no-repeat",
                   ])}
                   disabled={getCurrentFieldValue() >= maxValue}
                   onClick={(e) => {
@@ -143,7 +143,7 @@ export default function EquipmentActionsSection({
 
           <div>
             <button
-              className="border-[#96bf6b] text-[10px] py-2.25 px-3.75 border rounded-[3px] inline-block uppercase transition-all duration-50 hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:hover:shadow-none disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa] bg-[#96bf6b] text-white hover:bg-[#96bf6b] hover:text-white"
+              className="py-2.25 px-3.75 duration-50 inline-block rounded-[3px] border border-[#96bf6b] bg-[#96bf6b] text-[10px] uppercase text-white transition-all hover:bg-[#96bf6b] hover:text-white hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] disabled:hover:shadow-none"
               onClick={(e) => {
                 e.stopPropagation();
                 const amount = getCurrentFieldValue();
@@ -161,13 +161,13 @@ export default function EquipmentActionsSection({
           {equipableItemTypes.has(item.equipment.equipmentType) &&
             renderToggleEquipButton()}
           <div
-            className="items-center cursor-pointer flex text-xs"
+            className="flex cursor-pointer items-center text-xs"
             onClick={onRemoveClicked}
             onKeyDown={(e) => handleKeyboardEvent(e, () => onRemoveClicked())}
             tabIndex={0}
             role="button"
           >
-            <span className="size-6 relative before:bg-charsheet-atlas-red before:bg-no-repeat before:bg-position-[-26px_0] before:block before:bg-size-[38px_12px] before:size-3 before:absolute before:-mt-1.5 before:-ml-1.5 before:top-[50%] before:left-[50%] "></span>
+            <span className="before:bg-position-[-26px_0] before:bg-size-[38px_12px] relative size-6 before:absolute before:left-1/2 before:top-1/2 before:-ml-1.5 before:-mt-1.5 before:block before:size-3 before:bg-charsheet-atlas-red before:bg-no-repeat "></span>
             {text.removeItem}
           </div>
         </>

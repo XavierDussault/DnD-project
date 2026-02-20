@@ -76,7 +76,7 @@ export default function SpellFilters({
 
   return (
     <div>
-      <div className="text-sm my-2.5 mx-0">
+      <div className="mx-0 my-2.5 text-sm">
         {maxCantrips > 0 && (
           <div>{`${text.cantripsKnown}: ${knownCantrips}/${maxCantrips}`}</div>
         )}
@@ -90,7 +90,7 @@ export default function SpellFilters({
           </div>
         )}
       </div>
-      <div className="my-2.5 mx-0">
+      <div className="mx-0 my-2.5">
         <InputField
           name="spellFilter"
           label={text.searchLabel}

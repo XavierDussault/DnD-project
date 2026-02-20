@@ -41,13 +41,13 @@ function ManageHpModal({
         onApplyHpChange(characterValues?.healthPoints ?? { rolledHp: 1 });
       }}
     >
-      <div className="inset-0 bottom-11.25 top-15 overflow-y-auto">
+      <div className="bottom-11.25 top-15 inset-0 overflow-y-auto">
         <div>
           <div className="mb-3.75 text-center">
-            <div className="text-[#aaa] text-[10px] uppercase">
+            <div className="text-[10px] uppercase text-[#aaa]">
               {text.maxHitPoints}
             </div>
-            <div className="text-4xl leading-none font-bold">
+            <div className="text-4xl font-bold leading-none">
               {getMaxHitPoints(characterValues)}
             </div>
           </div>

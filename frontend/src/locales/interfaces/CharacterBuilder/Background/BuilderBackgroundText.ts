@@ -44,5 +44,7 @@ export default interface BuilderBackgroundText extends ModalPreviewText {
   };
   notesDescriptions: NoteText;
   suggestions: string;
+  characteristicsUpdated: string;
+  notesUpdated: string;
   explanations: ExplanationSectionText[];
 }

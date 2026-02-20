@@ -11,12 +11,13 @@ export const ManageXpModalTextFr: ManageXpModalText = {
     setLevel: "Fixer le niveau",
     setXp: "Fixer l'XP",
     tabs: {
-      addXp: "AJouter l'XP",
+      addXp: "Ajouter l'XP",
       removeXp: "Retirer l'XP",
     },
     xpPlaceholder: "Inscrire la valeur d'XP",
   },
   newTotal: (xp, level) => `Nouveau XP total: ${xp} (niveau ${level})`,
+  xpUpdated: "XP mis à jour",
   buttons: {
     cancelButton: ActionTextFr.cancel,
     confirmButton: ActionTextFr.save,

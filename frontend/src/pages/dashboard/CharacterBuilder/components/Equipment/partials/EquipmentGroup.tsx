@@ -21,7 +21,7 @@ export default function EquipmentGroup({
   itemKeyPrefix,
 }: Props) {
   return (
-    <div className="bg-white border border-[#eaeaea] rounded-[3px]">
+    <div className="rounded-[3px] border border-[#eaeaea] bg-white">
       {group.map((item, itemIndex) => {
         const key = `${itemKeyPrefix}-${groupIndex}-item-${itemIndex}`;
         return (

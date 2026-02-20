@@ -32,7 +32,7 @@ export default function DiceRollSectionHeader({
           </div>
         </div>
       </div>
-      <div className="ml-2.5 flex size-4.5 cursor-pointer items-center justify-center">
+      <div className="size-4.5 ml-2.5 flex cursor-pointer items-center justify-center">
         <Lucide
           icon="ChevronUp"
           strokeWidth={2}

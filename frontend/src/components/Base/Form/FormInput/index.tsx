@@ -14,6 +14,19 @@ interface FormInputProps extends React.ComponentPropsWithoutRef<"input"> {
   type?: string;
 }
 
+const toIntegerOrUndefined = (value: unknown) => {
+  if (value === "" || value === null || value === undefined) {
+    return undefined;
+  }
+
+  const parsed =
+    typeof value === "number"
+      ? value
+      : Number.parseInt(String(value).trim(), 10);
+
+  return Number.isNaN(parsed) ? undefined : parsed;
+};
+
 const FormInput = forwardRef((props: FormInputProps, _ref) => {
   const formInline = useContext(formInlineContext);
   const inputGroup = useContext(inputGroupContext);
@@ -35,9 +48,7 @@ const FormInput = forwardRef((props: FormInputProps, _ref) => {
   const registration = register(props.name, {
     ...props.rules,
     setValueAs:
-      type === "number"
-        ? (v) => (v === "" ? undefined : Number.parseInt(v, 10))
-        : undefined,
+      type === "number" ? (v) => toIntegerOrUndefined(v) : undefined,
   });
 
   const getMinMaxValues = () => {
@@ -50,11 +61,11 @@ const FormInput = forwardRef((props: FormInputProps, _ref) => {
   };
 
   const callFinalBlur = (ev: React.FocusEvent<HTMLInputElement>) => {
-    if (registration && typeof (registration as any).onBlur === "function") {
-      (registration as any).onBlur(ev);
+    if (registration && typeof (registration).onBlur === "function") {
+      (registration).onBlur(ev);
     }
     if (onBlur) {
-      onBlur(ev as any);
+      onBlur(ev);
     }
   };
 
@@ -63,9 +74,8 @@ const FormInput = forwardRef((props: FormInputProps, _ref) => {
       return;
     }
 
-    const raw = e.currentTarget.value;
-    const parsed = raw === "" ? undefined : Number.parseInt(raw, 10);
-    if (parsed === undefined || Number.isNaN(parsed)) {
+    const parsed = toIntegerOrUndefined(e.currentTarget.value);
+    if (parsed === undefined) {
       return;
     }
 
@@ -99,11 +109,11 @@ const FormInput = forwardRef((props: FormInputProps, _ref) => {
   };
 
   const callFinalChange = (ev: React.ChangeEvent<HTMLInputElement>) => {
-    if (registration && typeof (registration as any).onChange === "function") {
-      (registration as any).onChange(ev);
+    if (registration && typeof (registration).onChange === "function") {
+      (registration).onChange(ev);
     }
     if (onChange) {
-      onChange(ev as any);
+      onChange(ev);
     }
   };
 
@@ -126,7 +136,7 @@ const FormInput = forwardRef((props: FormInputProps, _ref) => {
     <input
       {...registration}
       id={props.name}
-      aria-invalid={(errors as any)[props.name] ? "true" : "false"}
+      aria-invalid={(errors)[props.name] ? "true" : "false"}
       className={twMerge([
         "disabled:bg-slate-100 disabled:cursor-not-allowed dark:disabled:bg-darkmode-800/50 dark:disabled:border-transparent",
         "[[readonly]]:bg-slate-100 [[readonly]]:cursor-not-allowed [[readonly]]:dark:bg-darkmode-800/50 [[readonly]]:dark:border-transparent",

@@ -6,6 +6,7 @@ import { BuilderClassNameTextFr } from "./ClassName/BuilderClassNameTextFr";
 import { BuilderSpeciesTextFr } from "./Species/BuilderSpeciesTextFr";
 import { BuilderEquipmentTextFr } from "./Equipment/BuilderEquipmentTextFr";
 import { BuilderAbilityScoresTextFr } from "./AbilityScores/BuilderAbilityScoresTextFr";
+import { BuilderWhatsNextTextFr } from "./BuilderWhatsNextTextFr";
 
 export const BuilderTextFr: BuilderText = {
   characterName: {
@@ -21,4 +22,5 @@ export const BuilderTextFr: BuilderText = {
   species: BuilderSpeciesTextFr,
   abilityScores: BuilderAbilityScoresTextFr,
   equipment: BuilderEquipmentTextFr,
+  whatsNext: BuilderWhatsNextTextFr,
 };

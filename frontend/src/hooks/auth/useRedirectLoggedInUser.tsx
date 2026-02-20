@@ -9,7 +9,7 @@ function useRedirectLoggedInUser(
   signingError?: Error | AuthError,
   redirectPath = "/",
 ) {
-  const [user, isLoading] = useAuthState(auth as any);
+  const [user, isLoading] = useAuthState(auth);
   const navigate = useNavigate();
 
   useEffect(() => {

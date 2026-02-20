@@ -13,11 +13,6 @@ import CurrentInventorySection from "./CurrentInventorySection";
 import OtherPossessionsSection from "./OtherPossessionsSection";
 import StartingEquipmentSection from "./StartingEquipmentSection";
 
-export enum EquipmentSectionIds {
-  CURRENT_INVENTORY = "currentInventory",
-  ADD_ITEMS = "addItems",
-}
-
 function Main() {
   const { characterId } = useRouteData();
   const { t, i18n } = useTranslation("characterBuilder");

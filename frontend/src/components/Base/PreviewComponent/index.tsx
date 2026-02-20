@@ -8,7 +8,6 @@ import {
   useEffect,
   useState,
 } from "react";
-import jsBeautify from "js-beautify";
 import hljs from "highlight.js";
 import _ from "lodash";
 import { twMerge } from "tailwind-merge";
@@ -81,9 +80,6 @@ function Highlight(props: HighlightProps) {
       source = _.replace(source, /&lt;/g, "<");
       source = _.replace(source, /&gt;/g, ">");
 
-      // Beautify code
-      source = jsBeautify.html(source);
-
       // Save for copy code function
       setCopySource(source);
 
@@ -131,7 +127,7 @@ function Highlight(props: HighlightProps) {
             className={clsx([
               "text-xs leading-relaxed [&.hljs]:bg-slate-50 [&.hljs]:px-5 [&.hljs]:py-4",
               "[&.hljs]:dark:bg-darkmode-700 [&.hljs]:dark:text-slate-200 [&.hljs_.hljs-attr]:dark:text-sky-500 [&.hljs_.hljs-name]:dark:text-emerald-500 [&.hljs_.hljs-string]:dark:text-slate-200 [&.hljs_.hljs-tag]:dark:text-slate-200",
-              "before:font-roboto before:absolute before:right-0 before:top-0 before:block before:rounded-bl before:bg-slate-200/70 before:px-4 before:py-2 before:font-medium before:content-['HTML'] before:dark:bg-darkmode-400",
+              "before:absolute before:right-0 before:top-0 before:block before:rounded-bl before:bg-slate-200/70 before:px-4 before:py-2 before:font-roboto before:font-medium before:content-['HTML'] before:dark:bg-darkmode-400",
               "data-[language=javascript]:before:content-['JS']",
               props.type,
             ])}

@@ -27,7 +27,7 @@ function XPModalForm({ text, currentXp, setNewXpTotal }: Props) {
   const { setValue } = useFormContext();
 
   return (
-    <div className="mx-auto my-0 flex max-w-87.5 flex-wrap">
+    <div className="max-w-87.5 mx-auto my-0 flex flex-wrap">
       <div className="mb-2.5 flex w-1/2 items-center">
         <div className="font-roboto-condensed text-sm font-bold">
           <SelectField
@@ -72,7 +72,7 @@ function XPModalForm({ text, currentXp, setNewXpTotal }: Props) {
               key={tab}
               className={clsx(
                 [
-                  "border-b-2 text-[#aab0b7] border-b-transparent cursor-pointer font-roboto-condensed text-xs mr-5 py-0.75 px-0 uppercase whitespace-nowrap  xp-manager-change-type-active",
+                  "py-0.75 xp-manager-change-type-active mr-5 cursor-pointer whitespace-nowrap border-b-2 border-b-transparent px-0 font-roboto-condensed text-xs uppercase  text-[#aab0b7]",
                   "text-black",
                   tab === selectedTab ? "border-b-[#96bf6b]" : "",
                 ],

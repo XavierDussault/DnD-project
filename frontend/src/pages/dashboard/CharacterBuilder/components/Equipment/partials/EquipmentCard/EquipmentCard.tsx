@@ -1,10 +1,11 @@
 import EquipmentCardText from "@/locales/interfaces/CharacterBuilder/Equipment/EquipmentCardText";
 import useInventory from "@/pages/dashboard/Equipment/hooks/useInventory";
+import { toastSuccess } from "@/utils/notification";
 import { useState } from "react";
 import { Character } from "~dtos/dto/character-dto";
-import { EquipmentSectionIds } from "../..";
 import ToggableBody from "../../../ToggableBody";
 import { CharacterEquipmentItem } from "../../CurrentInventorySection";
+import { EquipmentSectionIds } from "../../utils/equipment-section-ids";
 import EquipmentDescription from "./EquipmentDescription";
 import EquipmentHeader from "./EquipmentHeader";
 
@@ -33,11 +34,18 @@ export default function EquipmentCard({
 
   const handleOnAddClicked = (amountToAdd: number) => {
     itemId
-      ? updateItem({
-          itemId,
-          inventoryId: character?.inventoryId ?? "",
-          quantity: amountToAdd,
-        })
+      ? updateItem(
+          {
+            itemId,
+            inventoryId: character?.inventoryId ?? "",
+            quantity: amountToAdd,
+          },
+          {
+            onSuccess: () => {
+              toastSuccess(text.itemUpdated);
+            },
+          },
+        )
       : addItem({
           inventoryId: character?.inventoryId ?? "",
           quantity: amountToAdd,
@@ -45,7 +53,12 @@ export default function EquipmentCard({
           isContainer: item.equipment.isContainer,
           name: item.equipment.name,
           buff: item.equipment.buff,
-        });
+        },
+          {
+            onSuccess: () => {
+              toastSuccess(text.itemsAdded);
+            },
+          });
   };
 
   const handleOnRemoveClicked = () => {

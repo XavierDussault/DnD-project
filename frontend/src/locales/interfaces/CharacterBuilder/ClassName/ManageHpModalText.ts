@@ -18,6 +18,7 @@ export default interface ManageHpModalText {
       totalPossible: string;
     };
   };
+  hpUpdated: string;
   explanation: ExplanationSectionText;
   buttons: { cancelButton: string; confirmButton: string };
 }

@@ -68,9 +68,9 @@ export default function StartingEquipmentItem({
   return (
     <div
       className={clsx([
-        "cursor-pointer flex p-2.5 relative",
+        "relative flex cursor-pointer p-2.5",
         !isFirstInGroup &&
-          `border-t border-dotted border-t-[#f2f2f2] before:bg-transparent before:text-[#979a9e] before:text-[11px] before:left-8.25 before:leading-none before:p-1.25 before:absolute before:uppercase before:-top-2.75 ${
+          `before:left-8.25 before:p-1.25 before:-top-2.75 border-t border-dotted border-t-[#f2f2f2] before:absolute before:bg-transparent before:text-[11px] before:uppercase before:leading-none before:text-[#979a9e] ${
             lang === "en" ? "before:content-['or']" : "before:content-['ou']"
           }`,
         item.requireProficiency && !isProficient && "cursor-default",
@@ -78,7 +78,7 @@ export default function StartingEquipmentItem({
           "bg-[#f2f2f2] text-[#aaa]",
       ])}
     >
-      <div className="font-bold leading-none min-w-6.75 pr-1.75 relative">
+      <div className="min-w-6.75 pr-1.75 relative font-bold leading-none">
         <div>
           <Checkbox checked={checked} onChange={onClick} />
         </div>
@@ -102,7 +102,7 @@ export default function StartingEquipmentItem({
           </span>
         </div>
         {item.requireProficiency && !isProficient && (
-          <div className="text-[#ff0000] text-xs">
+          <div className="text-xs text-[#ff0000]">
             {text.missingRequiredProficiency}
           </div>
         )}
@@ -148,7 +148,7 @@ export default function StartingEquipmentItem({
           })}
         {checked && isPossession && (
           <div>
-            <div className="border-t border-t-[#f2f2f2] leading-[1.3] mt-2.5 pt-2.5 text-xs">
+            <div className="mt-2.5 border-t border-t-[#f2f2f2] pt-2.5 text-xs leading-[1.3]">
               {text.itemsAddedTo} <strong>{text.otherPossessions}</strong>
             </div>
           </div>
@@ -157,7 +157,7 @@ export default function StartingEquipmentItem({
           referenceEquipment?.equipmentType ===
             EquipmentType.EQUIPMENT_PACK && (
             <div>
-              <div className="border-t border-t-[#f2f2f2] leading-[1.3] mt-2.5 pt-2.5 text-xs">
+              <div className="mt-2.5 border-t border-t-[#f2f2f2] pt-2.5 text-xs leading-[1.3]">
                 {description?.paragraphs.map((paragraph, index) => {
                   const key = `pack-paragraph-${lang}${index}`;
                   return <Paragraph key={key} paragraph={paragraph} />;

@@ -48,13 +48,13 @@ export default function StartingGold({
 
   return startingClass ? (
     <div className="text-center">
-      <div className="font-bold my-3.75 mx-0">
+      <div className="my-3.75 mx-0 font-bold">
         {sectionText.classes[startingClass?.type]} - {sectionText.startingGold}:
       </div>
-      <div className="items-center flex justify-center my-5 mx-0">
+      <div className="mx-0 my-5 flex items-center justify-center">
         <div className="select-none">
           <div
-            className="text-[#1c9aef] cursor-pointer no-underline"
+            className="cursor-pointer text-[#1c9aef] no-underline"
             onClick={randomizeGold}
             onKeyDown={(e) => handleKeyboardEvent(e, randomizeGold)}
             tabIndex={0}
@@ -83,7 +83,7 @@ export default function StartingGold({
       </div>
       <div>
         <button
-          className="border-[#96bf6b] text-[10px] py-2.25 px-3.75 border rounded-[3px] inline-block uppercase transition-all duration-50 hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:hover:shadow-none disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa] bg-[#96bf6b] text-white hover:bg-[#96bf6b] hover:text-white"
+          className="py-2.25 px-3.75 duration-50 inline-block rounded-[3px] border border-[#96bf6b] bg-[#96bf6b] text-[10px] uppercase text-white transition-all hover:bg-[#96bf6b] hover:text-white hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] disabled:hover:shadow-none"
           onClick={() => onAddClicked(goldToAdd)}
           disabled={goldToAdd === 0}
         >

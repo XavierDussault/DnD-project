@@ -1,4 +1,4 @@
-import Concentration from "@/assets/icons/Concentration.svg";
+import Concentration from "@/assets/icons/Concentration.svg?react";
 import Tippy from "@/components/Base/Tippy";
 import EquipmentCardText from "@/locales/interfaces/CharacterBuilder/Equipment/EquipmentCardText";
 import { findReferenceSpell } from "~dtos/utils/spellsUtils";
@@ -20,29 +20,25 @@ export default function EquipmentSpellSection({ item, text }: Props) {
   };
 
   return (
-    <div className="border-t border-t-[#edeae8] pt-2.5 mt-2.5">
+    <div className="mt-2.5 border-t border-t-[#edeae8] pt-2.5">
       {item.equipment.spells?.map((spell) => {
         const referenceSpell = findReferenceSpell(spell.name);
         return (
           <div
-            className="flex my-1.25 mx-0"
+            className="my-1.25 mx-0 flex"
             key={`${item.equipment.name}-${spell.name}`}
           >
             <div className="flex-1">
-              <span className="text-[#12181c] italic">
+              <span className="italic text-[#12181c]">
                 {text.spellNames[spell.name]}
                 {referenceSpell?.concentration && (
                   <div className="ml-0.75 inline-block">
                     <Tippy content={text.concentration}>
-                      <img
-                        src={Concentration}
-                        className="size-3 mr-0"
-                        alt={text.concentration}
-                      />
+                      <Concentration className="mr-0 size-3" aria-hidden="true" />
                     </Tippy>
                   </div>
                 )}
-                <span className="text-[#75838b] font-normal ml-0.75">{`(${text.level(
+                <span className="ml-0.75 font-normal text-[#75838b]">{`(${text.level(
                   referenceSpell?.level ?? 0,
                 )})`}</span>
                 {referenceSpell?.edition === 2014 && (

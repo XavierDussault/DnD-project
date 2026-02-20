@@ -19,7 +19,7 @@ function HpModalForm({ text, character = undefined, onValueChanged }: Props) {
   const characterValues = getValues();
   return (
     <div className="mx-auto mb-5 mt-0 flex">
-      <div className="w-1/3 px-1.25 py-0 pl-0">
+      <div className="px-1.25 w-1/3 py-0 pl-0">
         {character?.preferences.hitPointType === HitPointsManagement.FIXED ? (
           <div>
             <div className=" mb-2 text-center font-bold leading-normal">
@@ -58,7 +58,7 @@ function HpModalForm({ text, character = undefined, onValueChanged }: Props) {
         )}
       </div>
 
-      <div className="w-1/3 px-1.25 py-0 pl-0">
+      <div className="px-1.25 w-1/3 py-0 pl-0">
         <div className="m-0">
           <InputField
             name="healthPoints.hpModifier"
@@ -78,7 +78,7 @@ function HpModalForm({ text, character = undefined, onValueChanged }: Props) {
           />
         </div>
       </div>
-      <div className="w-1/3 px-1.25 py-0 pl-0">
+      <div className="px-1.25 w-1/3 py-0 pl-0">
         <div className="m-0">
           <InputField
             name="healthPoints.overrideHp"

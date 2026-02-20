@@ -1,10 +1,11 @@
 import { TextArea } from "@/components/Base/Form/TextArea";
-import Modal from "../../Modal";
+import { useFormContext } from "@/hooks/useFormContext";
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
+import useCharacterBackground from "@/pages/dashboard/Characters/hooks/useCharacterBackground";
+import { toastSuccess } from "@/utils/notification";
 import { Character, CharacterUpdatable } from "~dtos/dto/character-dto";
 import { ShortDescription } from "~dtos/utils/DescriptionText";
-import useCharacterBackground from "@/pages/dashboard/Characters/hooks/useCharacterBackground";
-import { useFormContext } from "@/hooks/useFormContext";
+import Modal from "../../Modal";
 import CharacteristicTable from "./CharacteristicTable";
 
 interface Props {
@@ -32,9 +33,12 @@ function CharacteristicsModal({
   const { getValues } = useFormContext<CharacterUpdatable>();
 
   const handleUpdateCharacteristics = () => {
-    updateCharacteristics({
-      [sectionKey]: getValues().characteristics?.[sectionKey]?.trim(),
-    });
+    updateCharacteristics(
+      {
+        [sectionKey]: getValues().characteristics?.[sectionKey]?.trim(),
+      },
+      { onSuccess: () => toastSuccess(text.characteristicsUpdated) },
+    );
   };
 
   return (

@@ -42,6 +42,8 @@ export default interface BuilderClassNameText {
   tabs: { classFeatures: string; spells: string };
   level: string;
   availableLater: string;
+  classAdded: string;
+  classRemoved: string;
   proficiencies: {
     armor: ArmorText;
     weapons: WeaponsText;

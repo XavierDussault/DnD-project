@@ -14,9 +14,9 @@ function ClassList({ classList, title, setSelectedClass }: Props) {
   const [isOpen, setIsOpen] = useState(true);
 
   return (
-    <div className="border-b border-b-[#dcdfe1] rounded-none mb-0">
+    <div className="mb-0 rounded-none border-b border-b-[#dcdfe1]">
       <div
-        className="items-center bg-transparent border-transparent cursor-pointer flex font-medium gap-2 justify-start list-none text-left select-none w-full p-4"
+        className="flex w-full cursor-pointer select-none list-none items-center justify-start gap-2 border-transparent bg-transparent p-4 text-left font-medium"
         onClick={() => {
           setIsOpen(!isOpen);
         }}
@@ -26,7 +26,7 @@ function ClassList({ classList, title, setSelectedClass }: Props) {
         onKeyDown={(e) => handleKeyboardEvent(e, () => setIsOpen(!isOpen))}
       >
         <div>
-          <h3 className="text-2xl m-0 font-bold">{title}</h3>
+          <h3 className="m-0 text-2xl font-bold">{title}</h3>
         </div>
         <Lucide
           icon="ChevronDown"

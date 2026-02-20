@@ -31,6 +31,7 @@ export const BuilderSettingsTextEn: BuilderSettingsText = {
     description:
       "Coins do not count against your total weight carried (50 coins weigh 1 lb.)",
   },
+  updateSuccess: "Settings updated",
   explanations: [
     {
       title: "Creating a Character",

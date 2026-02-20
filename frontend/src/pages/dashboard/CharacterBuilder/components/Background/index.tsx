@@ -89,7 +89,7 @@ function Main() {
     <div>
       {character && (
         <>
-          <div className="mb-5 border-b border-[#eaeaea] pb-5 gap-2 flex flex-col">
+          <div className="mb-5 flex flex-col gap-2 border-b border-[#eaeaea] pb-5">
             <div className="mb-2.5 text-center text-2xl md:text-left">
               {BACKGROUND_TEXT.title}
             </div>

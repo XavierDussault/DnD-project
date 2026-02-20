@@ -3,11 +3,13 @@ import { randomUUID } from 'node:crypto';
 import { AccountRepository } from 'src/account/domain/account-repository';
 import { AccountNotFoundException } from 'src/account/domain/exceptions/account-not-found-exception';
 import { CharacterRepository } from 'src/character/domain/character-repository';
+import { AllEquipmentNames, EquipmentPack } from '~dtos/constants/equipment/equipment';
 import { EquipmentItem, Inventory } from '~dtos/dto/inventory';
 import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
 import { MoneyType } from '~dtos/enums/money-type';
-import { getReferenceEquipment } from '~dtos/utils/equipmentUtils';
+import { findReferenceEquipment, getReferenceEquipment } from '~dtos/utils/equipmentUtils';
 import { AddItemRequest } from '../api/requests/add-item-request';
+import { AddStartingEquipmentRequest } from '../api/requests/add-starting-equipment-request';
 import { UpdateCurrencyRequest } from '../api/requests/update-currency-request';
 import { UpdateInventoryRequest } from '../api/requests/update-inventory-request';
 import { UpdatePossessionsRequest } from '../api/requests/update-possessions-request';
@@ -17,7 +19,6 @@ import { NeedQuantityToAddException } from '../domain/exceptions/need-quantity-t
 import { InventoryRepository } from '../domain/inventory-repository';
 import { InventoryAssembler } from './assemblers/inventory.assembler';
 import { InventoryEquipRulesService } from './inventory-equip-rules.service';
-import { AddStartingEquipmentRequest } from '../api/requests/add-starting-equipment-request';
 
 @Injectable()
 export class InventoryService {
@@ -255,7 +256,27 @@ export class InventoryService {
       throw new NeedQuantityToAddException();
     }
 
-    inventory.items.push({
+    const referenceEquipment = findReferenceEquipment(
+      request.name as AllEquipmentNames,
+    );
+    if (
+      referenceEquipment?.equipmentType === EquipmentType.EQUIPMENT_PACK &&
+      'items' in referenceEquipment
+    ) {
+      (referenceEquipment as EquipmentPack).items.forEach((packItem) => {
+        const packContentEquipment = findReferenceEquipment(packItem.equipmentName);
+
+        this.applyAddItem(inventory, {
+          ...request,
+          name: packItem.equipmentName,
+          quantity: packItem.quantity * request.quantity,
+          hasUses: !!packContentEquipment?.uses,
+          isContainer: !!packContentEquipment?.isContainer,
+          buff: packContentEquipment?.buff,
+        });
+      });
+    }
+    else{  inventory.items.push({
       id: randomUUID(),
       name: request.name,
       quantity: request.quantity,
@@ -263,7 +284,9 @@ export class InventoryService {
       chargeUsed: request.hasUses ? 0 : undefined,
       buff: request.buff,
       content: request.isContainer ? [] : undefined,
-    });
+    });}
+
+
   }
 
   private applyCurrencyUpdate(

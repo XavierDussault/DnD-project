@@ -37,6 +37,8 @@ export const BuilderBackgroundTextEn: BuilderBackgroundText = {
   languages: LanguageTextEn,
   alignment: AlignmentTextEn,
   lifestyle: LifestyleTextEn,
+  characteristicsUpdated: "Characteristics updated",
+  notesUpdated: "Notes updated",
   buttons: {
     cancelButton: ActionTextEn.cancel,
     confirmButton: ActionTextEn.save,

@@ -9,6 +9,6 @@ export default function EquipmentSectionBody({
   children = null,
 }: Props) {
   return (
-    <div className="text-[15px]">{isOpen && <div className="m-2.5 relative">{children}</div>}</div>
+    <div className="text-[15px]">{isOpen && <div className="relative m-2.5">{children}</div>}</div>
   );
 }

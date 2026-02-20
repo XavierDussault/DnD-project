@@ -9,6 +9,7 @@ import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
 import useCharacterClass from "@/pages/dashboard/Characters/hooks/useCharacterClass";
 import { getMaxHitPoints } from "@/pages/dashboard/Characters/utils/utils";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
+import { toastSuccess } from "@/utils/notification";
 import clsx from "clsx";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -66,11 +67,22 @@ function ClassFeatureSelection({ characterId = "" }: Props) {
   const [selectedClassName, setSelectedClassName] = useState<ClassName>();
 
   function onApplyXpChange(xp: number) {
-    updateXp({ xp });
+    updateXp(
+      { xp },
+      {
+        onSuccess: () => {
+          toastSuccess(XP_MODAL_TEXT.xpUpdated);
+        },
+      },
+    );
   }
 
   function onApplyHpChange(healthPoints: HealthPoints) {
-    updateHp(healthPoints);
+    updateHp(healthPoints, {
+      onSuccess: () => {
+        toastSuccess(HP_MODAL_TEXT.hpUpdated);
+      },
+    });
   }
 
   const levelSum = getLevelSum(character);
@@ -90,23 +102,23 @@ function ClassFeatureSelection({ characterId = "" }: Props) {
     character && (
       <>
         <div className="mb-5 border-b border-b-black pb-5 md:flex md:items-center">
-          <div className="md:flex-1 md:pr-7.5">
+          <div className="md:pr-7.5 md:flex-1">
             <div className="mb-5 flex  items-center border-b border-b-[#f1f1f1] pb-5 md:mb-0 md:flex-col md:items-start md:border-b-0 md:pb-0">
-              <div className="flex-1 text-[15px] leading-6 font-bold inline-flex">
+              <div className="inline-flex flex-1 text-[15px] font-bold leading-6">
                 <div className="font-roboto-condensed text-xl">
                   {t("characterLevel")}: {levelSum}
                 </div>
                 {levelDiff !== 0 && (
                   <span
                     className={clsx([
-                      "inline-block text-sm ml-0.75 -mt-1.25 align-top",
+                      "ml-0.75 -mt-1.25 inline-block align-top text-sm",
                       hasMoreLevels ? "text-[#d24040]" : "",
                       hasLessLevels ? "text-[#40d250]" : "",
                     ])}
                   >
                     <span
                       className={clsx([
-                        "bg-transparent bg-no-repeat bg-cover inline-block size-4.5 align-middle mr-0.5",
+                        "size-4.5 mr-0.5 inline-block bg-transparent bg-cover bg-no-repeat align-middle",
                         hasMoreLevels ? "bg-downgrade-icon" : "",
                         hasLessLevels ? "bg-upgrade-icon" : "",
                       ])}
@@ -154,7 +166,7 @@ function ClassFeatureSelection({ characterId = "" }: Props) {
               </div>
               <div>
                 <button
-                  className="m-0 inline-block cursor-pointer rounded-[3px] border border-transparent bg-[#1c9aef] px-3.75 py-2.25  align-baseline font-roboto-condensed text-[10px] uppercase leading-normal text-white transition-all duration-50"
+                  className="px-3.75 py-2.25 duration-50 m-0 inline-block cursor-pointer rounded-[3px] border border-transparent  bg-[#1c9aef] align-baseline font-roboto-condensed text-[10px] uppercase leading-normal text-white transition-all"
                   type="button"
                   onClick={() => setShowManageHpModal(true)}
                 >
@@ -202,7 +214,7 @@ function ClassFeatureSelection({ characterId = "" }: Props) {
           return (
             <div
               key={classLevel.name}
-              className="border-b border-b-[#f1f1f1] my-5 pb-1 relative"
+              className="relative my-5 border-b border-b-[#f1f1f1] pb-1"
             >
               <ClassManageHeader
                 classNames={CLASSNAMES}
@@ -269,7 +281,10 @@ function ClassFeatureSelection({ characterId = "" }: Props) {
           showDeleteModal={showRemoveClassModal}
           setConfirmDelete={() => {
             if (selectedClassName) {
-              removeClass({ className: selectedClassName });
+              removeClass(
+                { className: selectedClassName },
+                { onSuccess: () => toastSuccess(t("classRemoved")) },
+              );
               setSelectedClassName(undefined);
               setShowRemoveClassModal(false);
             }

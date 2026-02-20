@@ -2,12 +2,13 @@ import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/Abil
 import { Character } from "~dtos/dto/character-dto";
 import AbilityScoreSummary from "./AbilityScoreSummary";
 import { Ability } from "~dtos/enums/ability";
-import Bull from "@/assets/icons/Bull.svg";
-import Lynx from "@/assets/icons/Lynx.svg";
-import Bear from "@/assets/icons/Bear.svg";
-import Fox from "@/assets/icons/Fox.svg";
-import Owl from "@/assets/icons/Owl.svg";
-import Eagle from "@/assets/icons/Eagle.svg";
+import { ComponentType, SVGProps } from "react";
+import Bull from "@/assets/icons/Bull.svg?react";
+import Lynx from "@/assets/icons/Lynx.svg?react";
+import Bear from "@/assets/icons/Bear.svg?react";
+import Fox from "@/assets/icons/Fox.svg?react";
+import Owl from "@/assets/icons/Owl.svg?react";
+import Eagle from "@/assets/icons/Eagle.svg?react";
 
 interface Props {
   readonly character: Character;
@@ -15,7 +16,7 @@ interface Props {
 }
 
 export default function ScoreCalculation({ character, text }: Props) {
-  const abilityIcons: Record<Ability, string> = {
+  const abilityIcons: Record<Ability, ComponentType<SVGProps<SVGSVGElement>>> = {
     [Ability.STRENGTH]: Bull,
     [Ability.DEXTERITY]: Lynx,
     [Ability.CONSTITUTION]: Bear,
@@ -29,7 +30,7 @@ export default function ScoreCalculation({ character, text }: Props) {
       <div className="my-2.5 text-center text-2xl md:text-left">
         {text.subtitle}
       </div>
-      <p className="m-0 mb-3.75">{text.calculationParagraph}</p>
+      <p className="mb-3.75 m-0">{text.calculationParagraph}</p>
       <div className="flex flex-col gap-2 md:grid md:grid-cols-[1fr_1fr_1fr] md:gap-3">
         {Object.values(Ability).map((ability) => (
           <AbilityScoreSummary

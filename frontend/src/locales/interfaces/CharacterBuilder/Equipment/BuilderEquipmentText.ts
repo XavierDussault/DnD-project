@@ -30,6 +30,8 @@ export default interface BuilderEquipmentText {
     otherPossessions: string;
     addStartingEquipment: string;
     clearAll: string;
+    itemsAdded: string;
+    currencyUpdated: string;
   };
   currentInventory: {
     tabTitle: string;
@@ -42,6 +44,7 @@ export default interface BuilderEquipmentText {
     personalPossessions: { sectionTitle: string } & ModalPreviewText;
     buttons: { cancelButton: string; confirmButton: string };
     textAreaPlaceHolder: (value: string) => string;
+    possessionsUpdated: string;
   };
   addItems: {
     tabTitle: string;
@@ -73,6 +76,7 @@ export default interface BuilderEquipmentText {
     totalInGPLong: string;
     currencyShort: MoneyTypeText;
     currencyLong: MoneyTypeText;
+    currencyUpdated: string;
   };
   explanations: ExplanationSectionText[];
 }

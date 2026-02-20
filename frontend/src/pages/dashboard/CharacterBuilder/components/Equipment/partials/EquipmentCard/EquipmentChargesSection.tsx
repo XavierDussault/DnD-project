@@ -26,18 +26,18 @@ export default function EquipmentChargesSection({
   const { chargeUsed } = item.item;
 
   return (
-    <div className="items-center border-t border-[#edeae8] flex mt-2.5 pt-2.5">
-      <div className="font-roboto font-bold mr-1.25">{text.charges}</div>
+    <div className="mt-2.5 flex items-center border-t border-[#edeae8] pt-2.5">
+      <div className="mr-1.25 font-roboto font-bold">{text.charges}</div>
       <div>
         {usesAmountNumber >= 10 ? (
-          <div className="items-center inline-flex relative">
-            <div className="items-center flex">
+          <div className="relative inline-flex items-center">
+            <div className="flex items-center">
               <div className="text-black">
                 <button
                   className={clsx([
-                    "button-action-decrease p-1 bg-[#c53131] text-white cursor-pointer border rounded-[3px] inline-block font-roboto uppercase transition-all duration-50 ddbc-button border-transparent text-[8px] min-h-5.5",
-                    "disabled:bg-[#eaeaea] disabled:text-[#777] opacity-100",
-                    "before:bg-plus-minus-white before:bg-no-repeat before:block before:bg-size-[auto_12px] before:size-3 before:bg-position-[-13px_0]",
+                    "duration-50 ddbc-button min-h-5.5 inline-block cursor-pointer rounded-[3px] border border-transparent bg-[#c53131] p-1 font-roboto text-[8px] uppercase text-white transition-all",
+                    "opacity-100 disabled:bg-[#eaeaea] disabled:text-[#777]",
+                    "before:bg-size-[auto_12px] before:bg-position-[-13px_0] before:block before:size-3 before:bg-plus-minus-white before:bg-no-repeat",
                   ])}
                   onClick={() => setUseDiff(useDiff - 1)}
                   disabled={usesAmountNumber - (chargeUsed ?? 0) + useDiff <= 0}
@@ -47,7 +47,7 @@ export default function EquipmentChargesSection({
               </div>
               <div
                 className={clsx([
-                  "font-bold leading-none my-0 mx-0.75 min-w-7 relative text-center",
+                  "mx-0.75 relative my-0 min-w-7 text-center font-bold leading-none",
                   useDiff > 0 && "text-[#40d250]",
                   useDiff < 0 && "text-[#d24040]",
                 ])}
@@ -57,9 +57,9 @@ export default function EquipmentChargesSection({
               <div>
                 <button
                   className={clsx([
-                    "button-action-decrease p-1 bg-[#c53131] text-white cursor-pointer border rounded-[3px] inline-block font-roboto uppercase transition-all duration-50 ddbc-button border-transparent text-[8px] min-h-5.5",
-                    "disabled:bg-[#eaeaea] disabled:text-[#777] opacity-100",
-                    "before:bg-plus-minus-white before:bg-no-repeat before:block before:bg-size-[auto_12px] before:size-3 before:bg-position-[0_0]",
+                    "duration-50 ddbc-button min-h-5.5 inline-block cursor-pointer rounded-[3px] border border-transparent bg-[#c53131] p-1 font-roboto text-[8px] uppercase text-white transition-all",
+                    "opacity-100 disabled:bg-[#eaeaea] disabled:text-[#777]",
+                    "before:bg-size-[auto_12px] before:bg-position-[0_0] before:block before:size-3 before:bg-plus-minus-white before:bg-no-repeat",
                   ])}
                   onClick={() => setUseDiff(useDiff + 1)}
                   disabled={
@@ -72,11 +72,11 @@ export default function EquipmentChargesSection({
               </div>
             </div>
             {useDiff !== 0 && (
-              <div className="items-center flex relative ml-2.5">
+              <div className="relative ml-2.5 flex items-center">
                 <div>
-                  <span className="text-[#12181c] items-center inline-flex align-top">
+                  <span className="inline-flex items-center align-top text-[#12181c]">
                     <span
-                      className="text-[#75838b] text-xs mr-px"
+                      className="mr-px text-xs text-[#75838b]"
                       aria-label="plus"
                     >
                       {useDiff > 0 ? "+" : "-"}
@@ -86,7 +86,7 @@ export default function EquipmentChargesSection({
                 </div>
                 <div className="ml-2.5">
                   <button
-                    className="text-[8px] min-h-5.5 p-1.25 bg-[#c53131] focus:shadow-[0_0_0.3125rem_rgba(0,0,0,0.2)] text-white cursor-pointer border border-transparent rounded-[3px] font-roboto inline-block uppercase transition-all duration-50 hover:bg-[#9c2727] hover:shadow-[inset_0_0_10px_2px_#731d1d]"
+                    className="min-h-5.5 p-1.25 duration-50 inline-block cursor-pointer rounded-[3px] border border-transparent bg-[#c53131] font-roboto text-[8px] uppercase text-white transition-all hover:bg-[#9c2727] hover:shadow-[inset_0_0_10px_2px_#731d1d] focus:shadow-[0_0_0.3125rem_rgba(0,0,0,0.2)]"
                     onClick={() => {
                       onChargeUpdated((chargeUsed ?? 0) - useDiff);
                       setUseDiff(0);
@@ -95,7 +95,7 @@ export default function EquipmentChargesSection({
                     <span>{text.confirm}</span>
                   </button>
                   <button
-                    className="text-[8px] border-[#c53131] rounded-[3px] font-roboto inline-block uppercase transition-all duration-50 min-h-5.5 p-1.25 ml-1.25 hover:bg-white hover:shadow-[0_0_2px_#e6e6e6] text-[#c53131] cursor-pointer"
+                    className="duration-50 min-h-5.5 p-1.25 ml-1.25 inline-block cursor-pointer rounded-[3px] border-[#c53131] font-roboto text-[8px] uppercase text-[#c53131] transition-all hover:bg-white hover:shadow-[0_0_2px_#e6e6e6]"
                     onClick={() => setUseDiff(0)}
                   >
                     <span>{text.clear}</span>
@@ -142,11 +142,11 @@ export default function EquipmentChargesSection({
                   onMouseEnter={() => setHoveredIndex(index)}
                   onMouseLeave={() => setHoveredIndex(null)}
                   className={clsx([
-                    "size-5 min-w-5 m-0.5 cursor-pointer bg-white border border-[#d8d8d8]",
+                    "m-0.5 size-5 min-w-5 cursor-pointer border border-[#d8d8d8] bg-white",
                     inHoverRange &&
-                      "before:block before:bg-[#c5313167] before:mt-0.75 before:mx-auto before:mb-0 before:size-3",
+                      "before:mt-0.75 before:mx-auto before:mb-0 before:block before:size-3 before:bg-[#c5313167]",
                     checked &&
-                      "before:block before:bg-[#c53131] before:mt-0.75 before:mx-auto before:mb-0 before:size-3",
+                      "before:mt-0.75 before:mx-auto before:mb-0 before:block before:size-3 before:bg-[#c53131]",
                   ])}
                 ></div>
               );

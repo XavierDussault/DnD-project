@@ -1,13 +1,13 @@
-import { SpellCardProps } from "./SpellCard";
+import Concentration from "@/assets/icons/Concentration.svg?react";
+import Ritual from "@/assets/icons/Ritual.svg?react";
+import useScreenSize from "@/hooks/useScreenSize";
 import SpellCardText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellCardText";
-import { SpellSectionIds } from "../SpellManagementTabBody";
+import { handleKeyboardEvent } from "@/utils/eventHelper";
 import TogglableLayout, {
   TogglableLayoutProps,
 } from "../../../../TogglableLayout";
-import { handleKeyboardEvent } from "@/utils/eventHelper";
-import Concentration from "@/assets/icons/Concentration.svg";
-import Ritual from "@/assets/icons/Ritual.svg";
-import useScreenSize from "@/hooks/useScreenSize";
+import { SpellSectionIds } from "../../../utils/spell-section-ids";
+import { SpellCardProps } from "./SpellCard";
 
 interface Props extends SpellCardProps, TogglableLayoutProps {
   readonly text: SpellCardText;
@@ -53,7 +53,7 @@ export default function SpellHeader({
 
   const renderDeleteButton = () => (
     <span
-      className="relative size-6 cursor-pointer before:absolute before:-ml-5 before:block before:size-3.5 before:bg-charsheet-atlas-red before:bg-size-[50px_14px] before:content-[''] before:[background-position-x:-34px]"
+      className="before:bg-size-[50px_14px] relative size-6 cursor-pointer before:absolute before:-ml-5 before:block before:size-3.5 before:bg-charsheet-atlas-red before:content-[''] before:[background-position-x:-34px]"
       onClick={(e) => {
         e.stopPropagation();
         onDeleteClicked(spell);
@@ -73,7 +73,7 @@ export default function SpellHeader({
 
   const renderLearnButton = (buttonText: string | null) => (
     <button
-      className={`min-w-10.75 bg-white border-[#96bf6b] text-[#96bf6b] text-[8px] min-[22px] p-1.25 border rounded-[3px] inline-block uppercase transition-all duration-50 hover:bg-white hover:text-[#96bf6b] hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:hover:shadow-none disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]`}
+      className={`min-w-10.75 min-[22px] p-1.25 duration-50 inline-block rounded-[3px] border border-[#96bf6b] bg-white text-[8px] uppercase text-[#96bf6b] transition-all hover:bg-white hover:text-[#96bf6b] hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] disabled:hover:shadow-none`}
       onClick={(e) => {
         e.stopPropagation();
         onLearnClicked(spell);
@@ -86,7 +86,7 @@ export default function SpellHeader({
 
   const renderTogglePrepareButton = (buttonText: string | null) => (
     <button
-      className={`min-w-10.75  border-[#96bf6b] text-[8px] min-h-5.5 p-1.25 border rounded-[3px] inline-block uppercase transition-all duration-50 hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:hover:shadow-none disabled:bg-[#f9f9f9] disabled:border-[#eaeaea] disabled:text-[#aaaaaa]
+      className={`min-w-10.75 min-h-5.5 p-1.25 duration-50 inline-block rounded-[3px] border border-[#96bf6b] text-[8px] uppercase transition-all hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] disabled:hover:shadow-none
         ${
           isAdded
             ? "bg-[#96bf6b] text-white hover:bg-[#96bf6b] hover:text-white"
@@ -105,7 +105,10 @@ export default function SpellHeader({
   const renderSpellActionButton = () => {
     const buttonText = getButtonText();
 
-    if ((!buttonText && sectionId !== SpellSectionIds.ADD_SPELL) || alwaysReady) {
+    if (
+      (!buttonText && sectionId !== SpellSectionIds.ADD_SPELL) ||
+      alwaysReady
+    ) {
       return null;
     }
 
@@ -121,47 +124,43 @@ export default function SpellHeader({
 
   return (
     <TogglableLayout onOpen={onOpen} isOpen={isOpen}>
-      {isXSmallSize ? null :  (
+      {isXSmallSize ? null : (
         <img
-          className="block h-auto mr-2"
+          className="mr-2 block h-auto"
           src={spell.school.imageUrl}
           alt={`Icon for the ${spell.school.name} school of magic`}
           width="32"
         />
       )}
 
-      <div className="items-center flex gap-2 w-full leading-normal">
+      <div className="flex w-full items-center gap-2 leading-normal">
         <div>
-          <span className="text-[#12181c] text-[13px] leading-none xs:leading-tight xs:text-[15px]">
+          <span className="text-[13px] leading-none text-[#12181c] xs:text-[15px] xs:leading-tight">
             {HEADER_TEXT.names[spell.name]}
             {spell.concentration && (
               <div className="ml-1 inline-flex">
-                <img
-                  src={Concentration}
-                  className="size-4 ml-1"
-                  alt="Concentration"
-                />
+                <Concentration className="ml-1 size-4" aria-hidden="true" />
                 <div className="inline-flex"></div>
               </div>
             )}
             {spell.ritual && (
               <div className="ml-1 inline-flex">
-                <img src={Ritual} className="size-4 ml-1" alt="ritual" />
+                <Ritual className="ml-1 size-4" aria-hidden="true" />
                 <div className="inline-flex"></div>
               </div>
             )}
           </span>
           {spell.edition === 2014 && (
-            <span className="ml-1 items-center bg-[#dcdfe1] text-[#12181c] rounded-xs inline-flex flex-row text-xs py-0 px-2 leading-none xs:leading-tight relative">
+            <span className="rounded-xs relative ml-1 inline-flex flex-row items-center bg-[#dcdfe1] px-2 py-0 text-xs leading-none text-[#12181c] xs:leading-tight">
               {HEADER_TEXT.legacy}
             </span>
           )}
 
           <div className="inline-block"></div>
-          <div className="text-[#75838b] hidden flex-wrap text-xs font-normal leading-4 overflow-hidden text-ellipsis sm:flex">
+          <div className="hidden flex-wrap overflow-hidden text-ellipsis text-xs font-normal leading-4 text-[#75838b] sm:flex">
             <div> {HEADER_TEXT.level(spell.level)}</div>
             {spell.concentration && (
-              <div className="before:content-['•'] before:p-1.5">
+              <div className="before:p-1.5 before:content-['•']">
                 {HEADER_TEXT.concentration}
               </div>
             )}

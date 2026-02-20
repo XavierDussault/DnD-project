@@ -4,11 +4,11 @@ import Equipment from "~dtos/constants/equipment/equipment";
 import { Character } from "~dtos/dto/character-dto";
 import { EquipmentItem, Inventory } from "~dtos/dto/inventory";
 import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
-import { EquipmentSectionIds } from ".";
 import EquipmentCard from "./partials/EquipmentCard/EquipmentCard";
 import EquipmentSectionBody from "./partials/EquipmentSectionBody";
 import EquipmentSectionHeader from "./partials/EquipmentSectionHeader";
 import { getTotalWeight, mapEquipmentToSortable, sortEquipment } from "./utils/equipmentUtils";
+import { EquipmentSectionIds } from "./utils/equipment-section-ids";
 
 export type CharacterEquipmentItem = {
   item: EquipmentItem;
@@ -54,69 +54,24 @@ export default function CurrentInventorySection({
       }
     };
 
-    const handleStackableItem = (
-      item: EquipmentItem & { content?: EquipmentItem[] },
-      equipment: Equipment,
-      containerKey: string,
-      hasParentContainer: boolean,
-      stackMap: Map<
-        string,
-        {
-          item: EquipmentItem & { content?: EquipmentItem[] };
-          equipment: Equipment;
-          hasParentContainer: boolean;
-          isContainer: boolean;
-          parentName?: string;
-        }
-      >,
-    ) => {
-      const key = `${containerKey}::${String(item.name)}`;
-      const existing = stackMap.get(key);
-      const addQty = item.quantity ?? 1;
-      if (existing) {
-        existing.item.quantity += addQty;
-        existing.item.isEquipped = existing.item.isEquipped || item.isEquipped;
-        existing.hasParentContainer =
-          existing.hasParentContainer || hasParentContainer;
-      } else {
-        stackMap.set(key, {
-          item,
-          equipment,
-          hasParentContainer,
-          isContainer: !!item.content?.length,
-          parentName: hasParentContainer ? containerKey : undefined,
-        });
-      }
-    };
-
     const handleItem = (
       item: EquipmentItem & { content?: EquipmentItem[] },
       equipment: Equipment,
       containerKey: string,
       hasParentContainer: boolean,
-      stackMap: Map<
-        string,
-        {
-          item: EquipmentItem;
-          equipment: Equipment;
-          hasParentContainer: boolean;
-          isContainer: boolean;
-          parentName?: string;
-        }
-      >,
     ) => {
       if (item.content?.length) {
         processItems(item.content, String(item.name), true);
       }
 
       if (equipment.canStack) {
-        handleStackableItem(
+        result.push({
           item,
           equipment,
-          containerKey,
           hasParentContainer,
-          stackMap,
-        );
+          isContainer: !!item.content?.length,
+          parentName: hasParentContainer ? containerKey : undefined,
+        });
       } else {
         pushNonStackable(
           item,
@@ -133,35 +88,14 @@ export default function CurrentInventorySection({
       containerKey: string,
       hasParentContainer: boolean,
     ) => {
-      const stackMap = new Map<
-        string,
-        {
-          item: EquipmentItem;
-          equipment: Equipment;
-          hasParentContainer: boolean;
-          isContainer: boolean;
-          parentName?: string;
-        }
-      >();
-
       items.forEach((item) => {
         const equipment = getReferenceEquipment(item);
         if (!equipment) {
           return;
         }
 
-        handleItem(item, equipment, containerKey, hasParentContainer, stackMap);
+        handleItem(item, equipment, containerKey, hasParentContainer);
       });
-
-      for (const [, v] of stackMap) {
-        result.push({
-          item: v.item,
-          equipment: v.equipment,
-          hasParentContainer: v.hasParentContainer,
-          isContainer: v.isContainer,
-          parentName: v.parentName,
-        });
-      }
     };
 
     processItems(inventory?.items ?? [], "ROOT", false);

@@ -23,7 +23,7 @@ function ClassButton({ characterClass, setSelectedClass }: Props) {
       <img
         src={characterClass.imageUrl}
         alt={`${characterClass.type} avatar`}
-        className="size-10 rounded-xs"
+        className="rounded-xs size-10"
       />
       <div>
         <header className="flex items-center">

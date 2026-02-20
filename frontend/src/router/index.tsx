@@ -15,12 +15,13 @@ import SpeciesSelection from "@/pages/dashboard/CharacterBuilder/components/Spec
 import Species from "@/pages/dashboard/CharacterBuilder/components/Species";
 import AbiltyScores from "@/pages/dashboard/CharacterBuilder/components/AbilityScores";
 import Equipment from "@/pages/dashboard/CharacterBuilder/components/Equipment";
+import WhatsNext from "@/pages/dashboard/CharacterBuilder/components/WhatsNext";
 
 function Router() {
   const helpRoutes = BUILDER_ROUTES.map((route) => ({
     path: `${route}-help`,
     element: <HelpPage />,
-  }));
+  })).filter((route) => route.path !== "next-help");
 
   const routes = [
     {
@@ -75,7 +76,15 @@ function Router() {
                   path: "equipment-manage",
                   element: <Equipment />,
                 },
+                {
+                  path: "next-manage",
+                  element: <WhatsNext />,
+                },
                 ...helpRoutes,
+                {
+                  path: "next-help",
+                  element: <WhatsNext />,
+                },
               ],
             },
           ],
