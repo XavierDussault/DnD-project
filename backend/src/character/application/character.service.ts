@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { Account } from 'src/account/domain/account';
 import { AccountRepository } from 'src/account/domain/account-repository';
 import { AccountNotFoundException } from 'src/account/domain/exceptions/account-not-found-exception';
+import { CharacterSheetService } from 'src/characterSheet/application/characterSheet.service';
 import { InventoryService } from 'src/equipment/application/inventory.service';
 import { MAX_CHARACTERS } from '~dtos/constants/common-constants';
 import { Ability } from '~dtos/enums/ability';
@@ -62,6 +63,8 @@ export class CharacterService {
     private readonly updateDiceGroupStrategyFactory: UpdateDiceGroupStrategyFactory,
     @Inject(InventoryService)
     private readonly inventoryService: InventoryService,
+    @Inject(CharacterSheetService)
+    private readonly characterSheetService: CharacterSheetService,
   ) {}
 
   async createCharacter(userId: string) {
@@ -79,12 +82,16 @@ export class CharacterService {
     const { id: inventoryId } =
       await this.inventoryService.createInventory(newCharacterId);
 
+    const { id: characterSheetId } =
+      this.characterSheetService.createCharacterSheet(newCharacterId);
+
     try {
       const createdCharacter = await this.characterRepository.save(
         CharacterService.createNewCharacter(
           account,
           newCharacterId,
           inventoryId,
+          characterSheetId,
         ),
       );
 
@@ -191,17 +198,15 @@ export class CharacterService {
 
     const characterDto = await this.getAndUpdateCharacter(
       characterId,
-      (character) => {
-        this.choiceService.updateCharacterChoice(character, request);
+      (char) => {
+        this.choiceService.updateCharacterChoice(char, request);
       },
     );
 
     const isFeatChoice = request.id.includes('feats.');
 
     if (isFeatChoice && hadDualWielder) {
-      await this.inventoryService.reconcileEquippedItems(
-        character.inventoryId,
-      );
+      await this.inventoryService.reconcileEquippedItems(character.inventoryId);
     }
 
     return characterDto;
@@ -267,6 +272,7 @@ export class CharacterService {
     account: Account,
     characterId: string,
     inventoryId: string,
+    characterSheetId: string,
   ): Character {
     return {
       id: characterId,
@@ -338,6 +344,7 @@ export class CharacterService {
       size: null,
       speed: null,
       inventoryId,
+      characterSheetId,
     };
   }
 

@@ -75,6 +75,7 @@ export type CharacterBaseData = {
   diceGroups: DiceGroup[];
   darkvision: number;
   inventoryId: string;
+  characterSheetId: string;
 };
 
 export abstract class BaseCharacterRepository<TDbModel>
@@ -269,6 +270,7 @@ export abstract class BaseCharacterRepository<TDbModel>
       diceGroups: character.diceGroups,
       darkvision: character.darkvision,
       inventoryId: character.inventoryId,
+      characterSheetId: character.characterSheetId,
     };
   }
 }

@@ -43,6 +43,7 @@ export class CharacterDto implements Character {
     public damageImmunity: DamageType[],
     public diceGroups: DiceGroup[],
     public inventoryId: string,
+    public characterSheetId: string,
     public abilityGenerationMethod?: AbilityGenerationMethod,
     public species?: CharacterSpecie,
     public speed?: number,

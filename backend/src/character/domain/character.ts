@@ -49,6 +49,7 @@ export interface Character {
   damageImmunity: DamageType[];
   diceGroups: DiceGroup[];
   inventoryId: string;
+  characterSheetId: string;
 }
 
 export interface PreferencesOptions {

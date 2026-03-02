@@ -54,6 +54,7 @@ model Character {
   diceGroups              DiceGroup[]
   inventoryId             String?
   inventory               Inventory?          @relation(fields: [inventoryId], references: [id])
+  characterSheetId        String
 }
 
 model Inventory {

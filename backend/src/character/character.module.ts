@@ -12,6 +12,7 @@ import { CharacterChoiceModule } from './character-choice.module';
 import { CharacterClassModule } from './character-class.module';
 import { CharacterProficiencyModule } from './character-proficiency.module';
 import { CharacterSpellFactoryModule } from './character-spell-factory.module';
+import { CharacterSheetModule } from 'src/characterSheet/inventory.module';
 
 @Module({
   controllers: [CharacterController],
@@ -23,6 +24,7 @@ import { CharacterSpellFactoryModule } from './character-spell-factory.module';
     CharacterAbilityModule,
     CharacterSpellFactoryModule,
     InventoryModule,
+    CharacterSheetModule,
   ],
   providers: [
     CharacterAssembler,

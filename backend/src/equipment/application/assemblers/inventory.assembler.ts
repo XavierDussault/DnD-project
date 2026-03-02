@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { Inventory } from '~dtos/dto/inventory';
 import { InventoryDto } from '../dtos/inventory-dtos';
 import { EquipmentItemAssembler } from './equipment-item.assembler';
+import { Inventory } from 'src/equipment/domain/inventory';
 
 @Injectable()
 export class InventoryAssembler {

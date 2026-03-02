@@ -54,6 +54,7 @@ export class CharacterAssembler {
       ),
       character.diceGroups,
       character.inventoryId,
+      character.characterSheetId,
       character.abilityGenerationMethod,
       character.species,
       this.characterStatsService.calculateSpeed(character),
