@@ -2,8 +2,8 @@ import Money from "~dtos/dto/money";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { ArmorCategoryName } from "~dtos/enums/equipment/armor-category-name";
 import { MoneyType } from "~dtos/enums/money-type";
+import { SkillName } from "~dtos/enums/skill-name";
 import DescriptionText from "~dtos/utils/DescriptionText";
-import { Skill, STEALTH } from "../skills";
 
 export default interface ArmorCategory extends DescriptionText {
   name: ArmorCategoryName;
@@ -12,7 +12,7 @@ export default interface ArmorCategory extends DescriptionText {
   weight: number;
   cost: Money;
   strengthRequirement?: number;
-  skillDisadvantage: Skill[];
+  skillDisadvantage: SkillName[];
 }
 
 export const BREASTPLATE: ArmorCategory = {
@@ -49,7 +49,7 @@ export const CHAIN_MAIL: ArmorCategory = {
   weight: 55,
   cost: { value: 75, currency: MoneyType.GOLD },
   strengthRequirement: 13,
-  skillDisadvantage: [STEALTH],
+  skillDisadvantage: [SkillName.STEALTH],
   descriptionEn: {
     paragraphs: [
       {
@@ -101,7 +101,7 @@ export const HALF_PLATE: ArmorCategory = {
   armorClass: 15,
   weight: 40,
   cost: { value: 750, currency: MoneyType.GOLD },
-  skillDisadvantage: [STEALTH],
+  skillDisadvantage: [SkillName.STEALTH],
   descriptionEn: {
     paragraphs: [
       {
@@ -175,7 +175,7 @@ export const PADDED: ArmorCategory = {
   armorClass: 11,
   weight: 8,
   cost: { value: 5, currency: MoneyType.GOLD },
-  skillDisadvantage: [STEALTH],
+  skillDisadvantage: [SkillName.STEALTH],
   descriptionEn: {
     paragraphs: [
       {
@@ -202,7 +202,7 @@ export const PLATE: ArmorCategory = {
   weight: 65,
   cost: { value: 1500, currency: MoneyType.GOLD },
   strengthRequirement: 15,
-  skillDisadvantage: [STEALTH],
+  skillDisadvantage: [SkillName.STEALTH],
   descriptionEn: {
     paragraphs: [
       {
@@ -228,7 +228,7 @@ export const RING_MAIL: ArmorCategory = {
   armorClass: 14,
   weight: 40,
   cost: { value: 30, currency: MoneyType.GOLD },
-  skillDisadvantage: [STEALTH],
+  skillDisadvantage: [SkillName.STEALTH],
   descriptionEn: {
     paragraphs: [
       {
@@ -254,7 +254,7 @@ export const SCALE_MAIL: ArmorCategory = {
   armorClass: 14,
   weight: 45,
   cost: { value: 50, currency: MoneyType.GOLD },
-  skillDisadvantage: [STEALTH],
+  skillDisadvantage: [SkillName.STEALTH],
   descriptionEn: {
     paragraphs: [
       {
@@ -307,7 +307,7 @@ export const SPLINT: ArmorCategory = {
   weight: 60,
   cost: { value: 200, currency: MoneyType.GOLD },
   strengthRequirement: 15,
-  skillDisadvantage: [STEALTH],
+  skillDisadvantage: [SkillName.STEALTH],
   descriptionEn: {
     paragraphs: [
       {

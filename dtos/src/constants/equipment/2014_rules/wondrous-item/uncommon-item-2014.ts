@@ -1,5 +1,4 @@
 import Equipment from "~dtos/constants/equipment/equipment";
-import { STEALTH } from "~dtos/constants/skills";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import { Character } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
@@ -9,6 +8,7 @@ import { DamageType } from "~dtos/enums/damage-type";
 import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
+import { SkillName } from "~dtos/enums/skill-name";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { rechargeChargesBasedOnDiceRoll } from "~dtos/utils/commonUtils";
@@ -354,7 +354,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       true,
     ),
     name: EquipmentName.CLOAK_OF_ELVENKIND,
-    skillAdvantage: [STEALTH],
+    skillAdvantage: [SkillName.STEALTH],
   },
   {
     ...base(
@@ -380,7 +380,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       ],
     ),
     name: EquipmentName.CLOAK_OF_THE_MANTA_RAY,
-    skillAdvantage: [STEALTH],
+    skillAdvantage: [SkillName.STEALTH],
   },
   {
     ...base(

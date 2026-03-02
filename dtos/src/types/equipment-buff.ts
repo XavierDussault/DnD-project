@@ -1,5 +1,4 @@
 import Equipment from "~dtos/constants/equipment/equipment";
-import { Skill } from "~dtos/constants/skills";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import { Character } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
@@ -8,6 +7,7 @@ import { Condition } from "~dtos/enums/conditions";
 import { DamageType } from "~dtos/enums/damage-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
 import { Language } from "~dtos/enums/languages/languages";
+import { SkillName } from "~dtos/enums/skill-name";
 import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
 import { LimitedUse } from "./limited-use";
 
@@ -39,8 +39,8 @@ export default interface EquipmentBuff {
       maxLevel?: number;
       targetLevel?: number;
     }[];
-    skillAdvantage?: Skill[];
-    skillDisadvantage?: Skill[];
+    skillAdvantage?: SkillName[];
+    skillDisadvantage?: SkillName[];
     spellSavingThrowAdvantage?: boolean;
     damageResistance?: DamageType[];
     damageImmunity?: DamageType[];

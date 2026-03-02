@@ -1,11 +1,11 @@
 import Equipment from "~dtos/constants/equipment/equipment";
-import { PERCEPTION } from "~dtos/constants/skills";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import { Character } from "~dtos/dto/character-dto";
 import { ClassName } from "~dtos/enums/class-name";
 import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
+import { SkillName } from "~dtos/enums/skill-name";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { meetsClassAtunementCondition } from "~dtos/utils/equipmentBuilderUtils";
@@ -100,7 +100,7 @@ export const RODS_2014: Equipment[] = [
       { name: SpellName.SEE_INVISIBILITY, cost: 0 },
     ],
     initiativeAdvantage: true,
-    skillAdvantage: [PERCEPTION],
+    skillAdvantage: [SkillName.PERCEPTION],
     requireAttunement: { needsAttunement: true },
   },
   {

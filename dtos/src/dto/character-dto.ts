@@ -51,6 +51,7 @@ export interface Character extends CharacterUpdatable {
   damageResistance: DamageType[];
   damageImmunity: DamageType[];
   inventoryId: string;
+  characterSheetId: string;
 }
 
 export interface PreferenceOptions {
