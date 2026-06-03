@@ -31,7 +31,7 @@
     "@nestjs/core": "^11.1.9",
     "@nestjs/jwt": "^11.0.2",
     "@nestjs/passport": "^11.0.5",
-    "@nestjs/platform-express": "^11.1.9",
+    "@nestjs/platform-express": "^11.1.24",
     "@nestjs/terminus": "^11.0.0",
     "@prisma/client": "^6.19.1",
     "@types/jsdom": "^21.1.7",
