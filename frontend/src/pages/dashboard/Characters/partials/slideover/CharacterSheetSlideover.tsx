@@ -132,7 +132,7 @@ export function CharacterSheetSlideoverProvider({ children }: Props) {
         open={Boolean(activeSlider)}
         onClose={closeSlider}
         size={activeSlider?.size ?? "md"}
-        className="xs:min-w-85 flex min-w-80"
+        className="xs:w-85 flex w-80"
       >
         <Slideover.Panel
           className="relative flex min-h-0 flex-1 flex-col"
@@ -148,7 +148,7 @@ export function CharacterSheetSlideoverProvider({ children }: Props) {
         >
           <div className="h-8 border-x-2 border-x-theme-1 bg-[#fefefe]"></div>
           <div
-            className="xs:min-w-85 h-full min-w-80 overflow-auto border-x-2 border-x-theme-1 bg-[#fefefe] px-2.5 pb-4 pt-0 text-[#12181c]"
+            className="xs:w-85 h-full w-80 overflow-auto border-x-2 border-x-theme-1 bg-[#fefefe] px-2.5 pb-4 pt-0 text-[#12181c]"
             data-scrollable-container="true"
           >
             <div className="h-full">

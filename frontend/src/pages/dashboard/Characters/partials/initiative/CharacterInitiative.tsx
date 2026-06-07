@@ -1,0 +1,171 @@
+import InitiativeFrame from "@/assets/frame/InitiativeFrame.svg?react";
+import useScreenSize from "@/hooks/useScreenSize";
+import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
+import { Armor } from "~dtos/constants/equipment/equipment";
+import { getAbilityScoreModifier } from "~dtos/constants/utils/classes-utils";
+import { Character } from "~dtos/dto/character-dto";
+import { Inventory } from "~dtos/dto/inventory";
+import { Ability } from "~dtos/enums/ability";
+import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
+import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
+import useCharacterClasses from "../../hooks/useCharacterClasses";
+import RollModifier from "../skillStatus/RollModifier";
+import { useCharacterSheetSlideover } from "../slideover/useCharacterSheetSlideover";
+import InitiativeSlideoverContent from "./InitiativeSlideoverContent";
+
+interface Props {
+  readonly character: Character;
+  readonly text: CharacterSheetText["initiative"];
+  readonly equippedItems: Inventory["items"];
+}
+
+function computeAdvantageDisadvantage(
+  character: Character,
+  equippedItems: Inventory["items"],
+  characterClasses: ReturnType<typeof useCharacterClasses>,
+): { hasAdvantage: boolean; hasDisadvantage: boolean } {
+  const hasAdvantage =
+    equippedItems.some((item) => {
+      const equipment = getReferenceEquipment(item);
+      return equipment?.initiativeAdvantage;
+    }) ||
+    characterClasses.some(
+      (characterClass) =>
+        characterClass.unlockedFeatures?.some(
+          (feature) => feature.initiativeAdvantage,
+        ),
+    );
+
+  const hasDisadvantage = equippedItems.some((item) => {
+    const equipment = getReferenceEquipment(item);
+    let disadvantage = false;
+    if (equipment?.equipmentType === EquipmentType.ARMOR) {
+      disadvantage = !character.proficiencies.armor.includes(
+        (equipment as Armor).armorCategory.armorType,
+      );
+    }
+    return disadvantage;
+  });
+
+  return { hasAdvantage, hasDisadvantage };
+}
+
+export default function CharacterInitiative({
+  character,
+  text,
+  equippedItems,
+}: Props) {
+  const { isSmallSize } = useScreenSize();
+  const characterClasses = useCharacterClasses(character);
+  const dexterityModifier = getAbilityScoreModifier(
+    Ability.DEXTERITY,
+    character.abilityScores,
+  );
+  const modifierSign = dexterityModifier >= 0 ? "+" : "-";
+
+  const { openSlider } = useCharacterSheetSlideover();
+
+  const openInitiativeDetails = () => {
+    openSlider({
+      title: (
+        <>
+          <RollModifier
+            hasAdvantage={hasAdvantage}
+            hasDisadvantage={hasDisadvantage}
+            className="mr-1.25"
+          />
+          {text.label}
+          <span className="ml-1.25 inline-flex align-middle font-roboto text-sm font-normal">
+            {"("}
+            <span className="itens-center inline-flex align-middle">
+              <span className="mr-px text-xs text-[color-mix(in_srgb,#12181c_60%,transparent)]">
+                {modifierSign}
+              </span>
+              <span>{dexterityModifier}</span>
+            </span>
+            {")"}
+          </span>
+        </>
+      ),
+      content: (
+        <InitiativeSlideoverContent
+          text={text}
+          dexterityModifier={dexterityModifier}
+          hasAdvantage={hasAdvantage}
+          hasDisadvantage={hasDisadvantage}
+        />
+      ),
+    });
+  };
+
+  const { hasAdvantage, hasDisadvantage } = computeAdvantageDisadvantage(
+    character,
+    equippedItems,
+    characterClasses,
+  );
+
+  const renderInitiativeButton = () => {
+    return (
+      <button
+        aria-haspopup="menu"
+        className="md:h-8.5 box-border inline-flex cursor-pointer items-center justify-center rounded-sm border border-[#bfccd6] bg-transparent px-1.5 py-px text-white md:relative md:w-12 md:text-[#394b59]"
+      >
+        <span className="relative inline-flex items-center align-top md:text-[color-mix(in_srgb,#12181c_60%,transparent)]">
+          <span className="mr-px text-[1.25rem] text-[#75838b]">
+            {modifierSign}
+          </span>
+          <span>{Math.abs(dexterityModifier)}</span>
+        </span>
+      </button>
+    );
+  };
+
+  return isSmallSize ? (
+    <section
+      className="relative mr-2.5 cursor-pointer text-center"
+      onClick={openInitiativeDetails}
+      role="button"
+      tabIndex={0}
+      onKeyDown={openInitiativeDetails}
+    >
+      <div className="leading-6.75 text-[26px] font-medium">
+        {renderInitiativeButton()}
+      </div>
+      <div className="absolute left-[102%] top-[-21%] -translate-x-1/2">
+        <RollModifier
+          hasAdvantage={hasAdvantage}
+          hasDisadvantage={hasDisadvantage}
+        />
+      </div>
+      <div className="font-roboto-condensed text-[11px] font-bold uppercase">
+        {text.label}
+      </div>
+    </section>
+  ) : (
+    <div className="md:mr-3.75 lg:w-21.25 pt-2 lg:m-0">
+      <section
+        className="w-17.5 relative mx-auto my-0 cursor-pointer"
+        onClick={openInitiativeDetails}
+        role="button"
+        tabIndex={0}
+        onKeyDown={openInitiativeDetails}
+      >
+        <div className="mb-0.75 text-shadow-[0.0625rem_0.0625rem_0_#ecedee,-0.0625rem_-0.0625rem_0_#ecedee,-0.0625rem_0.0625rem_0_#ecedee,0.0625rem_-0.0625rem_0_#ecedee] text-center font-roboto-condensed text-[13px] font-bold uppercase text-black">
+          {text.label}
+        </div>
+        <div className="h-11.25 w-17.5 relative flex items-center justify-center text-center text-[1.625rem] uppercase tracking-[-1px]">
+          <div className="absolute inset-0 overflow-hidden">
+            <InitiativeFrame />
+          </div>
+          {renderInitiativeButton()}
+        </div>
+        <div className="absolute bottom-0 left-1.5">
+          <RollModifier
+            hasAdvantage={hasAdvantage}
+            hasDisadvantage={hasDisadvantage}
+          />
+        </div>
+      </section>
+    </div>
+  );
+}

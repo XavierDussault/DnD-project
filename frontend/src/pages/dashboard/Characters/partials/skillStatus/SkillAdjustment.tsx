@@ -1,6 +1,4 @@
-import Advantage from "./Advantage";
-import AdvantageDisadvantage from "./AdvantageDisadvantage";
-import Disadvantage from "./Disadvantage";
+import RollModifier from "./RollModifier";
 
 interface AdjustmentsProps {
   readonly hasAdvantage: boolean;
@@ -17,9 +15,10 @@ export default function SkillAdjustment({
 
   return (
     <div className="py-1.25 self-end border-b border-[#c5313166] px-0">
-      {hasDisadvantage && hasAdvantage && <AdvantageDisadvantage />}
-      {!hasDisadvantage && hasAdvantage && <Advantage />}
-      {hasDisadvantage && !hasAdvantage && <Disadvantage />}
+      <RollModifier
+        hasAdvantage={hasAdvantage}
+        hasDisadvantage={hasDisadvantage}
+      />
     </div>
   );
 }
