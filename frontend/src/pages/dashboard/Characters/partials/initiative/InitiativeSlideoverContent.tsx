@@ -16,8 +16,6 @@ export default function InitiativeSlideoverContent({
 }: Props) {
   const initiativeScore = 10 + dexterityModifier;
   const hasModifier = hasAdvantage !== hasDisadvantage;
-  console.log( hasModifier, hasAdvantage, hasDisadvantage);
-
 
   return (
     <>
@@ -29,7 +27,9 @@ export default function InitiativeSlideoverContent({
           <span className="text-[#75838b]">
             {text.slideover.initiativeScore}:{" "}
           </span>
-          <span className="font-roboto text-sm font-bold text-[#12181c]">{initiativeScore}</span>
+          <span className="font-roboto text-sm font-bold text-[#12181c]">
+            {initiativeScore}
+          </span>
         </div>
         <div
           className={
@@ -39,11 +39,13 @@ export default function InitiativeSlideoverContent({
           }
         >
           <span>{`${text.slideover.withAdvantage} (+5): `}</span>
-          <span className={ `font-roboto text-sm font-bold text-[#12181c]
-            ${hasModifier && hasAdvantage
-              ? "border-b-2 border-theme-1"
-              : ""}
-          `}>{initiativeScore + 5}</span>
+          <span
+            className={`font-roboto text-sm font-bold text-[#12181c]
+            ${hasModifier && hasAdvantage ? "border-b-2 border-theme-1" : ""}
+          `}
+          >
+            {initiativeScore + 5}
+          </span>
         </div>
         <div
           className={
@@ -53,11 +55,13 @@ export default function InitiativeSlideoverContent({
           }
         >
           <span>{`${text.slideover.withDisadvantage} (-5): `}</span>
-          <span className={ `font-roboto text-sm font-bold text-[#12181c]
-            ${hasModifier && hasDisadvantage
-              ? "border-b-2 border-theme-1"
-              : ""}
-          `}>{initiativeScore - 5}</span>
+          <span
+            className={`font-roboto text-sm font-bold text-[#12181c]
+            ${hasModifier && hasDisadvantage ? "border-b-2 border-theme-1" : ""}
+          `}
+          >
+            {initiativeScore - 5}
+          </span>
         </div>
       </div>
       <div>

@@ -33,7 +33,7 @@ export default function CharacterProficiencyBonus({ bonus, text }: Props) {
         <div className="md:pt-2.25 font-roboto-condensed text-[11px] font-bold uppercase text-white md:relative md:pb-px md:text-xs md:text-black">
           {text.topLine}
         </div>
-        <div className="leading-6.75 text-[26px] font-medium text-white md:mt-1.5 md:text-[#242528] lg:m-0 lg:text-[22px]">
+        <div className="leading-6.75 text-[26px] font-medium text-white md:mt-1.5 md:leading-[1.4] md:text-[#242528] lg:m-0 lg:text-[22px]">
           <span className="relative inline-flex items-center align-top text-white md:text-[#12181c]">
             <span
               className="mr-px font-[1.25rem] text-[#75838b] md:text-[color-mix(in_srgb,#12181c_60%,transparent)]"
@@ -44,7 +44,7 @@ export default function CharacterProficiencyBonus({ bonus, text }: Props) {
             <span>{bonus}</span>
           </span>
         </div>
-        <div className="font-roboto-condensed text-[11px] font-bold uppercase text-white md:relative md:inset-0 md:mt-1.5 md:text-[13px] md:text-[#242528] lg:m-0">
+        <div className="font-roboto-condensed text-[11px] font-bold uppercase text-white md:relative md:inset-0 md:text-[13px] md:text-[#242528] lg:m-0">
           {text.bottomLine}
         </div>
       </section>

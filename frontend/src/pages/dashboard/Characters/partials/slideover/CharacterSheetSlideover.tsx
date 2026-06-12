@@ -1,5 +1,6 @@
 import Slideover from "@/components/Base/Headless/Slideover";
 import {
+  type MouseEvent as ReactMouseEvent,
   type ReactNode,
   type PointerEvent as ReactPointerEvent,
   useCallback,
@@ -16,25 +17,39 @@ type Props = {
   readonly children: ReactNode;
 };
 
+const DRAG_START_THRESHOLD = 10;
+const CLOSE_THRESHOLD = 120;
+
 export function CharacterSheetSlideoverProvider({ children }: Props) {
   const [activeSlider, setActiveSlider] =
     useState<CharacterSheetSlideoverState | null>(null);
+
   const [panelOffset, setPanelOffset] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
-  const dragStartRef = useRef<{ x: number; y: number } | null>(null);
-  const panelOffsetRef = useRef(0);
-  const dragLockedRef = useRef(false);
-  const pointerIdRef = useRef<number | null>(null);
 
-  const closeThreshold = 120;
+  const dragStartRef = useRef<{ x: number; y: number } | null>(null);
+  const pointerIdRef = useRef<number | null>(null);
+  const panelOffsetRef = useRef(0);
+
+  const dragLockedRef = useRef(false);
+  const didDragRef = useRef(false);
+  // highlight-start
+  const scrollableRef = useRef<HTMLDivElement | null>(null);
+  // highlight-end
 
   const resetDragState = () => {
     setPanelOffset(0);
     panelOffsetRef.current = 0;
     setIsDragging(false);
     dragStartRef.current = null;
-    dragLockedRef.current = false;
     pointerIdRef.current = null;
+    dragLockedRef.current = false;
+    didDragRef.current = false;
+    // highlight-start
+    if (scrollableRef.current) {
+      scrollableRef.current.style.touchAction = "pan-y";
+    }
+    // highlight-end
   };
 
   const openSlider = useCallback((state: CharacterSheetSlideoverState) => {
@@ -48,23 +63,13 @@ export function CharacterSheetSlideoverProvider({ children }: Props) {
   }, []);
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === "mouse" && event.button !== 0) {
-      return;
-    }
+    if (event.pointerType === "mouse" && event.button !== 0) return;
 
     pointerIdRef.current = event.pointerId;
-    dragStartRef.current = {
-      x: event.clientX,
-      y: event.clientY,
-    };
+    dragStartRef.current = { x: event.clientX, y: event.clientY };
     dragLockedRef.current = false;
+    didDragRef.current = false;
     setIsDragging(false);
-
-    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-      event.currentTarget.releasePointerCapture(event.pointerId);
-    }
-
-    event.currentTarget.setPointerCapture(event.pointerId);
   };
 
   const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -76,25 +81,47 @@ export function CharacterSheetSlideoverProvider({ children }: Props) {
     const deltaY = event.clientY - dragStartRef.current.y;
 
     if (!dragLockedRef.current) {
-      if (Math.abs(deltaX) < 10 && Math.abs(deltaY) < 10) {
+      if (
+        Math.abs(deltaX) < DRAG_START_THRESHOLD &&
+        Math.abs(deltaY) < DRAG_START_THRESHOLD
+      ) {
         return;
       }
 
-      dragLockedRef.current = Math.abs(deltaX) > Math.abs(deltaY);
-      setIsDragging(dragLockedRef.current);
+      const isHorizontalDrag = Math.abs(deltaX) > Math.abs(deltaY);
+      dragLockedRef.current = isHorizontalDrag;
+
+      if (!isHorizontalDrag) {
+        // highlight-start
+        // Geste vertical confirmé → le conteneur scroll normalement
+        if (scrollableRef.current) {
+          scrollableRef.current.style.touchAction = "pan-y";
+        }
+        // highlight-end
+        return;
+      }
+
+      // highlight-start
+      // Geste horizontal confirmé → bloquer le scroll natif pour
+      // que les pointermove continuent d'arriver
+      if (scrollableRef.current) {
+        scrollableRef.current.style.touchAction = "none";
+      }
+      // highlight-end
+      setIsDragging(true);
     }
 
-    if (!dragLockedRef.current) {
-      return;
-    }
+    if (!dragLockedRef.current) return;
 
     const nextOffset = Math.max(0, deltaX);
     panelOffsetRef.current = nextOffset;
     setPanelOffset(nextOffset);
 
-    if (nextOffset > 0) {
-      event.preventDefault();
+    if (nextOffset > DRAG_START_THRESHOLD) {
+      didDragRef.current = true;
     }
+
+    event.preventDefault();
   };
 
   const finishDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -102,18 +129,36 @@ export function CharacterSheetSlideoverProvider({ children }: Props) {
       return;
     }
 
-    const shouldClose = panelOffsetRef.current >= closeThreshold;
-
-    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-      event.currentTarget.releasePointerCapture(event.pointerId);
+    // highlight-start
+    // Restaurer le scroll vertical dans tous les cas
+    if (scrollableRef.current) {
+      scrollableRef.current.style.touchAction = "pan-y";
     }
+    // highlight-end
+
+    const shouldClose = panelOffsetRef.current >= CLOSE_THRESHOLD;
 
     if (shouldClose) {
       closeSlider();
       return;
     }
 
-    resetDragState();
+    setPanelOffset(0);
+    panelOffsetRef.current = 0;
+    setIsDragging(false);
+    dragStartRef.current = null;
+    pointerIdRef.current = null;
+    dragLockedRef.current = false;
+
+    setTimeout(() => {
+      didDragRef.current = false;
+    }, 0);
+  };
+
+  const handleClickCapture = (event: ReactMouseEvent<HTMLDivElement>) => {
+    if (!didDragRef.current) return;
+    event.preventDefault();
+    didDragRef.current = false;
   };
 
   const value = useMemo(
@@ -128,10 +173,11 @@ export function CharacterSheetSlideoverProvider({ children }: Props) {
   return (
     <CharacterSheetSlideoverContext.Provider value={value}>
       {children}
+
       <Slideover
         open={Boolean(activeSlider)}
         onClose={closeSlider}
-        size={activeSlider?.size ?? "md"}
+        size="md"
         className="xs:w-85 flex w-80"
       >
         <Slideover.Panel
@@ -140,33 +186,43 @@ export function CharacterSheetSlideoverProvider({ children }: Props) {
           onPointerMove={handlePointerMove}
           onPointerUp={finishDrag}
           onPointerCancel={finishDrag}
+          onClickCapture={handleClickCapture}
           style={{
             transform: `translateX(${panelOffset}px)`,
             transition: isDragging ? "none" : "transform 220ms ease-out",
-            touchAction: "pan-y",
+            // highlight-start
+            // Plus de touchAction ici — géré dynamiquement sur le conteneur interne
+            // highlight-end
           }}
         >
-          <div className="h-8 border-x-2 border-x-theme-1 bg-[#fefefe]"></div>
+          {/* highlight-start */}
           <div
+            ref={scrollableRef}
             className="xs:w-85 h-full w-80 overflow-auto border-x-2 border-x-theme-1 bg-[#fefefe] px-2.5 pb-4 pt-0 text-[#12181c]"
             data-scrollable-container="true"
+            style={{ touchAction: "pan-y" }}
           >
+            {/* highlight-end */}
             <div className="h-full">
               <div>
                 {activeSlider?.title && (
                   <Slideover.Title>
-                      <div className="flex items-center">
-                        <h1 className="m-0 flex-1 font-roboto-condensed text-lg font-bold leading-[1.2]">
-                          {activeSlider.title}
-                        </h1>
-                      </div>
+                    <div className="flex items-center">
+                      <h1 className="m-0 flex-1 font-roboto-condensed text-lg font-bold leading-[1.2]">
+                        {activeSlider.title}
+                      </h1>
+                    </div>
                   </Slideover.Title>
                 )}
+
                 <Slideover.Description>
                   {activeSlider?.content}
                 </Slideover.Description>
+
                 {activeSlider?.footer && (
-                  <Slideover.Footer>{activeSlider.footer}</Slideover.Footer>
+                  <Slideover.Footer>
+                    {activeSlider.footer}
+                  </Slideover.Footer>
                 )}
               </div>
             </div>
