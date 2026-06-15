@@ -7,50 +7,62 @@ import { SpeedType } from "~dtos/enums/speed-type";
 export interface CharacterSheet {
   id: string;
   characterId: string;
-  heroicInspiration:boolean;
+  heroicInspiration: boolean;
   hitPoints: {
     currentHP: number;
     temporaryHP?: number;
     maxHpModifier?: number;
-  }
-  speeds: Record<SpeedType, { speed?: number; notes?: string }> & {
+  };
+  speeds: Record<SpeedType, OverrideSpeed> & {
     display: SpeedType;
   };
   initiative: { modifier?: number; abilityModifier?: Ability; notes?: string };
   armorClass: {
-    currentAC: { score?: number; notes?: string };
-    baseAC: { score?: number; notes?: string };
-    magicBonuses: { score?: number; notes?: string };
-    additionalBonus: { score?: number; notes?: string };
+    currentAC: OverrideScore;
+    baseAC: OverrideScore;
+    magicBonuses: OverrideScore;
+    additionalBonus: OverrideScore;
   };
   // TODO defenses
   conditions: Record<Condition, boolean> & { exhaustionLevel?: number };
-  savingThrows: Record<
-    Ability,
-    {
-      overrideScore: { score?: number; notes?: string };
-      magicBonus: { score?: number; notes?: string };
-      additionalBonus: { score?: number; notes?: string };
-      proficiencyLevel?: ProficiencyLevel;
-    }
-  >;
+  savingThrows: Record<Ability, OverrideSavingThrow>;
   senses: {
-    passivePerception: { score?: number; notes?: string };
-    passiveInvestigation: { score?: number; notes?: string };
-    passiveInsight: { score?: number; notes?: string };
-    blindsight: { range?: number; notes?: string };
-    darkvision: { range?: number; notes?: string };
-    tremorsense: { range?: number; notes?: string };
-    truesight: { range?: number; notes?: string };
+    passivePerception: OverrideScore;
+    passiveInvestigation: OverrideScore;
+    passiveInsight: OverrideScore;
+    blindsight: OverrideRange;
+    darkvision: OverrideRange;
+    tremorsense: OverrideRange;
+    truesight: OverrideRange;
   };
-  skills: Record<
-    SkillName,
-    {
-      overrideScore: { score?: number; notes?: string };
-      magicBonus: { score?: number; notes?: string };
-      additionalBonus: { score?: number; notes?: string };
-      proficiencyLevel?: ProficiencyLevel;
-      statOverride: { ability?: Ability; notes?: string };
-    }
-  >;
+  skills: Record<SkillName, OverrideSkill>;
 }
+
+export interface OverrideScore {
+  score?: number;
+  notes?: string;
+}
+export interface OverrideRange {
+  range?: number;
+  notes?: string;
+}
+export interface OverrideSpeed {
+  speed?: number;
+  notes?: string;
+}
+export interface OverrideProficiencyLevel {
+  level?: ProficiencyLevel;
+  notes?: string;
+}
+
+interface OverrideAbility {
+  overrideScore: OverrideScore;
+  magicBonus: OverrideScore;
+  additionalBonus: OverrideScore;
+  proficiencyLevel: OverrideProficiencyLevel;
+}
+export interface OverrideSkill extends OverrideAbility {
+  statOverride: { ability?: Ability; notes?: string };
+}
+
+export interface OverrideSavingThrow extends OverrideAbility {}
