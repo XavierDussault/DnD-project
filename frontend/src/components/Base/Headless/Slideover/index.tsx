@@ -1,6 +1,6 @@
-import { twMerge } from "tailwind-merge";
 import { Dialog as HeadlessDialog, Transition, TransitionChild } from "@headlessui/react";
-import {  createContext, Fragment, useContext, useRef, useState } from "react";
+import { createContext, Fragment, useContext, useRef, useState } from "react";
+import { twMerge } from "tailwind-merge";
 
 type Size = "sm" | "md" | "lg" | "xl";
 
@@ -96,8 +96,8 @@ Slideover.Panel = function ({
         <HeadlessDialog.Panel
           as={as}
           className={twMerge([
-            "w-[90%] ml-auto h-screen flex flex-col bg-white relative shadow-md transition-transform dark:bg-darkmode-600",
-            slideover.size === "md" && "sm:w-115",
+            "h-screen flex flex-col bg-white relative shadow-md transition-transform dark:bg-darkmode-600",
+            slideover.size === "md" && "xs:w-85 w-80",
             slideover.size === "sm" && "sm:w-75",
             slideover.size === "lg" && "sm:w-150",
             slideover.size === "xl" && "sm:w-150 lg:w-225",
@@ -116,14 +116,13 @@ Slideover.Panel = function ({
 Slideover.Title = function ({
   children,
   className,
-  as = "div",
+  as = "header",
   ...props
 }: ExtractProps<typeof HeadlessDialog.Title>) {
   return (
     <HeadlessDialog.Title
       as={as}
       className={twMerge([
-        "flex items-center px-5 py-3 border-b border-slate-200/60 dark:border-darkmode-400",
         className,
       ])}
       {...props}
@@ -142,7 +141,7 @@ Slideover.Description = function ({
   return (
     <HeadlessDialog.Description
       as={as}
-      className={twMerge(["p-5 overflow-y-auto flex-1", className])}
+      className={twMerge(["overflow-y-auto flex-1", className])}
       {...props}
     >
       {children}
