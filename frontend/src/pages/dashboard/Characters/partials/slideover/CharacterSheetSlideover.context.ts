@@ -8,8 +8,12 @@ export type CharacterSheetSlideoverState = {
 
 export type CharacterSheetSlideoverContextValue = {
   readonly openSlider: (state: CharacterSheetSlideoverState) => void;
+  readonly updateSlider: (
+    config: Partial<CharacterSheetSlideoverState>,
+  ) => void;
   readonly closeSlider: () => void;
   readonly isOpen: boolean;
 };
 
-export const CharacterSheetSlideoverContext = createContext<CharacterSheetSlideoverContextValue | null>(null);
+export const CharacterSheetSlideoverContext =
+  createContext<CharacterSheetSlideoverContextValue | null>(null);

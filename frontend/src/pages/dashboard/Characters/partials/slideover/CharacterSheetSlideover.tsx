@@ -6,7 +6,7 @@ import {
   useCallback,
   useMemo,
   useRef,
-  useState,
+  useState
 } from "react";
 import {
   CharacterSheetSlideoverContext,
@@ -57,71 +57,77 @@ export function CharacterSheetSlideoverProvider({ children }: Props) {
     resetDragState();
   }, []);
 
+    const updateSlider = useCallback((updates: Partial<CharacterSheetSlideoverState>) => {
+    setActiveSlider((prev) => prev ? { ...prev, ...updates } : null);
+  }, []);
+
   const closeSlider = useCallback(() => {
     setActiveSlider(null);
     resetDragState();
   }, []);
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === "mouse" && event.button !== 0) return;
-
-    pointerIdRef.current = event.pointerId;
-    dragStartRef.current = { x: event.clientX, y: event.clientY };
-    dragLockedRef.current = false;
-    didDragRef.current = false;
-    setIsDragging(false);
+    if (event.pointerType !== "mouse" || event.button === 0) {
+      pointerIdRef.current = event.pointerId;
+      dragStartRef.current = { x: event.clientX, y: event.clientY };
+      dragLockedRef.current = false;
+      didDragRef.current = false;
+      setIsDragging(false);
+    }
   };
 
   const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (!dragStartRef.current || pointerIdRef.current !== event.pointerId) {
-      return;
-    }
+    if (dragStartRef.current && pointerIdRef.current === event.pointerId) {
 
-    const deltaX = event.clientX - dragStartRef.current.x;
-    const deltaY = event.clientY - dragStartRef.current.y;
 
-    if (!dragLockedRef.current) {
-      if (
-        Math.abs(deltaX) < DRAG_START_THRESHOLD &&
-        Math.abs(deltaY) < DRAG_START_THRESHOLD
-      ) {
-        return;
-      }
+      const deltaX = event.clientX - dragStartRef.current.x;
+      const deltaY = event.clientY - dragStartRef.current.y;
 
-      const isHorizontalDrag = Math.abs(deltaX) > Math.abs(deltaY);
-      dragLockedRef.current = isHorizontalDrag;
+      if (!dragLockedRef.current) {
+        if (
+          Math.abs(deltaX) < DRAG_START_THRESHOLD &&
+          Math.abs(deltaY) < DRAG_START_THRESHOLD
+        ) {
+          return;
+        }
 
-      if (!isHorizontalDrag) {
+        const isHorizontalDrag = Math.abs(deltaX) > Math.abs(deltaY);
+        dragLockedRef.current = isHorizontalDrag;
+
+        if (!isHorizontalDrag) {
+          // highlight-start
+          // Geste vertical confirmé → le conteneur scroll normalement
+          if (scrollableRef.current) {
+            scrollableRef.current.style.touchAction = "pan-y";
+          }
+          // highlight-end
+          return;
+        }
+
         // highlight-start
-        // Geste vertical confirmé → le conteneur scroll normalement
+        // Geste horizontal confirmé → bloquer le scroll natif pour
+        // que les pointermove continuent d'arriver
         if (scrollableRef.current) {
-          scrollableRef.current.style.touchAction = "pan-y";
+          scrollableRef.current.style.touchAction = "none";
         }
         // highlight-end
+        setIsDragging(true);
+      }
+
+      if (!dragLockedRef.current) {
         return;
       }
 
-      // highlight-start
-      // Geste horizontal confirmé → bloquer le scroll natif pour
-      // que les pointermove continuent d'arriver
-      if (scrollableRef.current) {
-        scrollableRef.current.style.touchAction = "none";
+      const nextOffset = Math.max(0, deltaX);
+      panelOffsetRef.current = nextOffset;
+      setPanelOffset(nextOffset);
+
+      if (nextOffset > DRAG_START_THRESHOLD) {
+        didDragRef.current = true;
       }
-      // highlight-end
-      setIsDragging(true);
+
+      event.preventDefault();
     }
-
-    if (!dragLockedRef.current) return;
-
-    const nextOffset = Math.max(0, deltaX);
-    panelOffsetRef.current = nextOffset;
-    setPanelOffset(nextOffset);
-
-    if (nextOffset > DRAG_START_THRESHOLD) {
-      didDragRef.current = true;
-    }
-
-    event.preventDefault();
   };
 
   const finishDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -156,18 +162,20 @@ export function CharacterSheetSlideoverProvider({ children }: Props) {
   };
 
   const handleClickCapture = (event: ReactMouseEvent<HTMLDivElement>) => {
-    if (!didDragRef.current) return;
-    event.preventDefault();
-    didDragRef.current = false;
+    if (didDragRef.current) {
+      event.preventDefault();
+      didDragRef.current = false;
+    }
   };
 
   const value = useMemo(
     () => ({
       openSlider,
       closeSlider,
+      updateSlider,
       isOpen: Boolean(activeSlider),
     }),
-    [activeSlider, closeSlider, openSlider],
+    [activeSlider, closeSlider, openSlider, updateSlider],
   );
 
   return (
@@ -196,6 +204,8 @@ export function CharacterSheetSlideoverProvider({ children }: Props) {
           }}
         >
           {/* highlight-start */}
+          <div className="h-6 border-x-2 border-x-theme-1 bg-[#fefefe]"
+          ></div>
           <div
             ref={scrollableRef}
             className="xs:w-85 h-full w-80 overflow-auto border-x-2 border-x-theme-1 bg-[#fefefe] px-2.5 pb-4 pt-0 text-[#12181c]"
