@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { CharacterSheet } from 'src/characterSheet/domain/character-sheet';
+import { CharacterSheet } from 'src/characterSheet/domain/characterSheet';
 import { CharacterSheetDto } from '../dtos/characterSheet.dto';
 
 @Injectable()

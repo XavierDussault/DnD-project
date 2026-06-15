@@ -199,3 +199,143 @@ type InventoryContentItem {
   isEquipped Boolean
   chargeUsed Int?
 }
+
+model CharacterSheet {
+  id                String                @id @map("_id")
+  characterId       String?
+  heroicInspiration Boolean
+  hitPoints         CharacterHitPoints
+  speeds            CharacterSpeed
+  initiative        CharacterInitiative
+  armorClass        CharacterArmorClass
+  conditions        CharacterConditions
+  savingThrows      CharacterSavingThrows
+  senses            CharacterSenses
+  skills            CharacterSkills
+}
+
+type CharacterHitPoints {
+  currentHP     Int
+  temporaryHP   Int?
+  maxHpModifier Int?
+}
+
+type CharacterSpeed {
+  Burrowing SpeedOverride
+  Climbing  SpeedOverride
+  Flying    SpeedOverride
+  Swimming  SpeedOverride
+  Walking   SpeedOverride
+  display   String
+}
+
+type CharacterInitiative {
+  modifier        Int?
+  abilityModifier String?
+  notes           String?
+}
+
+type CharacterArmorClass {
+  currentAC       ScoreOverride
+  baseAC          ScoreOverride
+  magicBonuses    ScoreOverride
+  additionalBonus ScoreOverride
+}
+
+type CharacterConditions {
+  Blinded         Boolean
+  Charmed         Boolean
+  Deafened        Boolean
+  Frightened      Boolean
+  Grappled        Boolean
+  Incapacitated   Boolean
+  Invisible       Boolean
+  Paralyzed       Boolean
+  Petrified       Boolean
+  Poisoned        Boolean
+  Prone           Boolean
+  Restrained      Boolean
+  Stunned         Boolean
+  Unconscious     Boolean
+  exhaustionLevel Int?
+}
+
+type CharacterSavingThrows {
+  Strength     SavingThrowOverride
+  Dexterity    SavingThrowOverride
+  Constitution SavingThrowOverride
+  Intelligence SavingThrowOverride
+  Wisdom       SavingThrowOverride
+  Charisma     SavingThrowOverride
+}
+
+type SavingThrowOverride {
+  overrideScore    ScoreOverride
+  magicBonus       ScoreOverride
+  additionalBonus  ScoreOverride
+  proficiencyLevel ProficiencyLevelOverride
+}
+
+type CharacterSenses {
+  passivePerception    ScoreOverride
+  passiveInvestigation ScoreOverride
+  passiveInsight       ScoreOverride
+  blindsight           RangeOverride
+  darkvision           RangeOverride
+  tremorsense          RangeOverride
+  truesight            RangeOverride
+}
+
+type CharacterSkills {
+  Acrobatics     SkillOverride
+  AnimalHandling SkillOverride
+  Arcana         SkillOverride
+  Athletics      SkillOverride
+  Deception      SkillOverride
+  History        SkillOverride
+  Insight        SkillOverride
+  Intimidation   SkillOverride
+  Investigation  SkillOverride
+  Medicine       SkillOverride
+  Nature         SkillOverride
+  Perception     SkillOverride
+  Performance    SkillOverride
+  Persuasion     SkillOverride
+  Religion       SkillOverride
+  SleightOfHand  SkillOverride
+  Stealth        SkillOverride
+  Survival       SkillOverride
+}
+
+type SkillOverride {
+  overrideScore    ScoreOverride
+  magicBonus       ScoreOverride
+  additionalBonus  ScoreOverride
+  proficiencyLevel ProficiencyLevelOverride
+  statOverride     AbilityOverride
+}
+
+type SpeedOverride {
+  speed Int?
+  notes String?
+}
+
+type ScoreOverride {
+  score Int?
+  notes String?
+}
+
+type ProficiencyLevelOverride {
+  level String?
+  notes String?
+}
+
+type RangeOverride {
+  range Int?
+  notes String?
+}
+
+type AbilityOverride {
+  ability String?
+  notes   String?
+}

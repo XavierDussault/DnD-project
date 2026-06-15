@@ -1,10 +1,15 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
+import { randomUUID } from 'node:crypto';
 import { Ability } from '~dtos/enums/ability';
-import { ProficiencyLevel } from '~dtos/enums/Proficiency-level';
 import { SkillName } from '~dtos/enums/skill-name';
 import { SpeedType } from '~dtos/enums/speed-type';
-import { CharacterSheet } from '../domain/character-sheet';
-import { CharacterSheetNotFoundException } from '../domain/exceptions/character-not-found-exception';
+import { UpdateCharacterSheetRequest } from '../api/requests/update-characterSheet-request';
+import {
+  CharacterSheet,
+  OverrideSavingThrow,
+  OverrideSkill,
+} from '../domain/characterSheet';
+import { CharacterSheetRepository } from '../domain/characterSheet.repository';
 import { CharacterSheetAssembler } from './assemblers/characterSheet.assembler';
 
 const createScoreAndNotes = () => ({ score: null, notes: null });
@@ -13,50 +18,21 @@ const createAbilityModifier = () => ({
   additionalBonus: createScoreAndNotes(),
   magicBonus: createScoreAndNotes(),
   overrideScore: createScoreAndNotes(),
-  proficiencyLevel: null,
+  proficiencyLevel: { level: null, notes: null },
 });
 const createSkillEntry = () => ({
   additionalBonus: createScoreAndNotes(),
   magicBonus: createScoreAndNotes(),
   overrideScore: createScoreAndNotes(),
-  proficiencyLevel: null,
+  proficiencyLevel: { level: null, notes: null },
   statOverride: { ability: null, notes: null },
 });
-const createRangeSense = () => ({ range: null, notes: null });
+const createRangeSense = () => ({ range: 0, notes: null });
 
-const ABILITIES = [
-  'Strength',
-  'Dexterity',
-  'Charisma',
-  'Constitution',
-  'Intelligence',
-  'Wisdom',
-] as const;
-const SKILLS = [
-  'Acrobatics',
-  'Animal Handling',
-  'Arcana',
-  'Athletics',
-  'Deception',
-  'History',
-  'Insight',
-  'Intimidation',
-  'Investigation',
-  'Medicine',
-  'Nature',
-  'Perception',
-  'Performance',
-  'Persuasion',
-  'Religion',
-  'Sleight of Hand',
-  'Stealth',
-  'Survival',
-] as const;
 const CONDITIONS = {
   Blinded: false,
   Charmed: false,
   Deafened: false,
-  exhaustionLevel: 0,
   Frightened: false,
   Grappled: false,
   Incapacitated: false,
@@ -68,17 +44,20 @@ const CONDITIONS = {
   Restrained: false,
   Stunned: false,
   Unconscious: false,
+  exhaustionLevel: 0,
 };
 
 @Injectable()
 export class CharacterSheetService {
   constructor(
     private readonly characterSheetAssembler: CharacterSheetAssembler,
+    @Inject(CharacterSheetRepository)
+    private readonly characterSheetRepository: CharacterSheetRepository,
   ) {}
 
   createCharacterSheet(newCharacterId: string): CharacterSheet {
-    return {
-      id: 'characterSheetId',
+    const newCharacterSheet = {
+      id: randomUUID(),
       characterId: newCharacterId,
       heroicInspiration: false,
       hitPoints: {
@@ -111,15 +90,7 @@ export class CharacterSheetService {
           ability,
           createAbilityModifier(),
         ]),
-      ) as Record<
-        Ability,
-        {
-          overrideScore: { score?: number; notes?: string };
-          magicBonus: { score?: number; notes?: string };
-          additionalBonus: { score?: number; notes?: string };
-          proficiencyLevel?: ProficiencyLevel;
-        }
-      >,
+      ) as Record<Ability, OverrideSavingThrow>,
       senses: {
         passivePerception: createScoreAndNotes(),
         passiveInvestigation: createScoreAndNotes(),
@@ -131,96 +102,50 @@ export class CharacterSheetService {
       },
       skills: Object.fromEntries(
         Object.values(SkillName).map((skill) => [skill, createSkillEntry()]),
-      ) as Record<
-        SkillName,
-        {
-          additionalBonus: { score?: number; notes?: string };
-          magicBonus: { score?: number; notes?: string };
-          overrideScore: { score?: number; notes?: string };
-          proficiencyLevel?: ProficiencyLevel;
-          statOverride: { ability: Ability | null; notes: string | null };
-        }
-      >,
+      ) as Record<SkillName, OverrideSkill>,
     };
+    this.characterSheetRepository.save(newCharacterSheet);
+    return this.characterSheetAssembler.toDto(newCharacterSheet);
   }
 
-  async findCharacterSheetById(characterId: string) {
-    const character = this.getCharacterSheet(characterId);
+  async findCharacterSheetById(characterSheetId: string) {
+    const characterSheet =
+      await this.characterSheetRepository.findById(characterSheetId);
 
-    return this.characterSheetAssembler.toDto(character);
+    return this.characterSheetAssembler.toDto(characterSheet);
   }
 
-  private getCharacterSheet(characterSheetId: string): CharacterSheet {
-    const characterSheet: CharacterSheet = {
-      id: characterSheetId,
-      characterId: 'characterId',
-      heroicInspiration:false,
-      hitPoints: {
-        currentHP: 3,
-        temporaryHP: null,
-        maxHpModifier: null,
-      },
-      speeds: {
-        ...Object.fromEntries(
-          Object.values(SpeedType).map((speed) => [speed, createSpeedEntry()]),
-        ),
-        display: SpeedType.WALKING,
-      } as Record<SpeedType, { speed?: number; notes?: string }> & {
-        display: SpeedType;
-      },
-      initiative: {
-        modifier: null,
-        abilityModifier: null,
-        notes: null,
-      },
-      armorClass: {
-        currentAC: createScoreAndNotes(),
-        baseAC: createScoreAndNotes(),
-        magicBonuses: createScoreAndNotes(),
-        additionalBonus: createScoreAndNotes(),
-      },
-      conditions: { ...CONDITIONS },
-      savingThrows: Object.fromEntries(
-        Object.values(Ability).map((ability) => [
-          ability,
-          createAbilityModifier(),
-        ]),
-      ) as Record<
-        Ability,
-        {
-          overrideScore: { score?: number; notes?: string };
-          magicBonus: { score?: number; notes?: string };
-          additionalBonus: { score?: number; notes?: string };
-          proficiencyLevel?: ProficiencyLevel;
-        }
-      >,
-      senses: {
-        passivePerception: createScoreAndNotes(),
-        passiveInvestigation: createScoreAndNotes(),
-        passiveInsight: createScoreAndNotes(),
-        blindsight: createRangeSense(),
-        darkvision: createRangeSense(),
-        tremorsense: createRangeSense(),
-        truesight: createRangeSense(),
-      },
-      skills: Object.fromEntries(
-        Object.values(SkillName).map((skill) => [skill, createSkillEntry()]),
-      ) as Record<
-        SkillName,
-        {
-          additionalBonus: { score?: number; notes?: string };
-          magicBonus: { score?: number; notes?: string };
-          overrideScore: { score?: number; notes?: string };
-          proficiencyLevel?: ProficiencyLevel;
-          statOverride: { ability: Ability | null; notes: string | null };
-        }
-      >,
-    };
+  async updateCharacterSheet(
+    characterSheetId: string,
+    updateData: UpdateCharacterSheetRequest,
+  ) {
+    const characterSheet =
+      await this.characterSheetRepository.findById(characterSheetId);
+    const merged = this.deepMerge(characterSheet, updateData);
+    this.characterSheetRepository.save(merged);
+    return this.characterSheetAssembler.toDto(merged);
+  }
 
-    if (!characterSheet) {
-      throw new CharacterSheetNotFoundException();
+  private deepMerge(
+    target: CharacterSheet,
+    source: UpdateCharacterSheetRequest,
+  ): CharacterSheet {
+    const output = { ...target };
+
+    for (const key in source) {
+      if (source[key] !== undefined) {
+        if (this.isObject(source[key]) && !Array.isArray(source[key])) {
+          output[key] = this.deepMerge(output[key] || {}, source[key]);
+        } else {
+          output[key] = source[key];
+        }
+      }
     }
 
-    return characterSheet;
+    return output;
+  }
+
+  private isObject(item): boolean {
+    return item && typeof item === 'object' && !Array.isArray(item);
   }
 }

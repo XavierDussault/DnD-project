@@ -84,6 +84,9 @@ export interface Feature extends DescriptionText {
   level: number;
   options?: OptionGroup[];
   isSubclassFeature: boolean;
+  darkvision?: number;
+  uses?: LimitedUse;
+  initiativeAdvantage?: boolean;
 }
 
 export interface ClassTableColumn {

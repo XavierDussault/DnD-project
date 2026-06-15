@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { CharacterSheetModule } from 'src/characterSheet/characterSheet.module';
 import { DatabaseModule } from 'src/database.module';
 import { InventoryModule } from 'src/equipment/inventory.module';
 import { CharacterController } from './api/character.controller';
@@ -12,7 +13,6 @@ import { CharacterChoiceModule } from './character-choice.module';
 import { CharacterClassModule } from './character-class.module';
 import { CharacterProficiencyModule } from './character-proficiency.module';
 import { CharacterSpellFactoryModule } from './character-spell-factory.module';
-import { CharacterSheetModule } from 'src/characterSheet/inventory.module';
 
 @Module({
   controllers: [CharacterController],

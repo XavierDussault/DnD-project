@@ -11,31 +11,31 @@ import {
 } from 'src/character/domain/character';
 import { CharacterRepository } from 'src/character/domain/character-repository';
 import { CharacterNotFoundException } from 'src/character/domain/exceptions/character-not-found-exception';
-import Spell, { ALL_SPELLS } from '~dtos/constants/spells/spell';
-import { SKILLS } from '~dtos/constants/skills';
 import { TOOLS_2014 } from '~dtos/constants/equipment/tool';
-import { ALL_LANGUAGES } from '~dtos/enums/languages/languages';
-import { ClassName } from '~dtos/enums/class-name';
-import { Size } from '~dtos/enums/size';
-import { SpeciesName } from '~dtos/enums/species/species-name';
+import { SKILLS } from '~dtos/constants/skills';
+import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
+import Spell, { ALL_SPELLS } from '~dtos/constants/spells/spell';
+import { Characteristics, CharacterNotes } from '~dtos/dto/character-dto';
+import { Ability } from '~dtos/enums/ability';
+import { AbilityGenerationMethod } from '~dtos/enums/ability-generation-method';
 import { AdvancementType } from '~dtos/enums/advancement-type';
-import { HitPointsManagement } from '~dtos/enums/hit-points-management';
-import { EncumbraceType } from '~dtos/enums/encumbrance-type';
 import { ArmorType } from '~dtos/enums/armor-type';
+import { BackgroundName } from '~dtos/enums/background/background-name';
+import { ClassName } from '~dtos/enums/class-name';
+import { Condition } from '~dtos/enums/conditions';
+import { DamageType } from '~dtos/enums/damage-type';
+import { EncumbraceType } from '~dtos/enums/encumbrance-type';
+import { ToolName } from '~dtos/enums/equipment/tools/tool-name';
 import {
   WeaponCategory,
   WeaponGroupName,
 } from '~dtos/enums/equipment/weapon-classification';
-import { Condition } from '~dtos/enums/conditions';
-import { BackgroundName } from '~dtos/enums/background/background-name';
-import { DamageType } from '~dtos/enums/damage-type';
-import { Ability } from '~dtos/enums/ability';
-import { AbilityGenerationMethod } from '~dtos/enums/ability-generation-method';
-import { Characteristics, CharacterNotes } from '~dtos/dto/character-dto';
-import { ToolName } from '~dtos/enums/equipment/tools/tool-name';
-import { SkillName } from '~dtos/enums/skill-name';
+import { HitPointsManagement } from '~dtos/enums/hit-points-management';
 import { LanguageName } from '~dtos/enums/languages/language-name';
-import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
+import { ALL_LANGUAGES } from '~dtos/enums/languages/languages';
+import { Size } from '~dtos/enums/size';
+import { SkillName } from '~dtos/enums/skill-name';
+import { SpeciesName } from '~dtos/enums/species/species-name';
 
 type DBSpell = {
   name: SpellName;
@@ -225,7 +225,9 @@ export abstract class BaseCharacterRepository<TDbModel>
       ...character.proficiencies,
       tools: character.proficiencies.tools
         .map((tool) => tool?.name)
-        .filter((name) => Object.values(ToolName).includes(name as ToolName)) as ToolName[],
+        .filter((name) =>
+          Object.values(ToolName).includes(name as ToolName),
+        ) as ToolName[],
       skills: character.proficiencies.skills.map((skill) => skill?.name),
       languages: character.proficiencies.languages.map((l) => l?.name),
     };
