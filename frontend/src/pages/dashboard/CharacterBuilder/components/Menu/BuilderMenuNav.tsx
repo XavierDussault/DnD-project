@@ -1,18 +1,18 @@
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import SheetIcon from "@/assets/icons/sheet.svg?react";
+import useScreenSize from "@/hooks/useScreenSize";
+import { handleKeyboardEvent } from "@/utils/eventHelper";
 import clsx from "clsx";
-import { useTranslation } from "react-i18next";
-import { useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Character } from "~dtos/dto/character-dto";
+import BottomNav from "./BottomNav";
+import BuilderMenuItem from "./BuilderMenuItem";
 import {
   BuilderPageRoutes,
   getBuilderMenuRoutes,
 } from "./utils/builder-menu-routes";
-import { handleKeyboardEvent } from "@/utils/eventHelper";
-import { Character } from "~dtos/dto/character-dto";
-import BuilderMenuItem from "./BuilderMenuItem";
-import BottomNav from "./BottomNav";
-import useScreenSize from "@/hooks/useScreenSize";
-import SheetIcon from "@/assets/icons/sheet.svg?react";
 
 interface Props {
   readonly page?: string;
@@ -52,6 +52,7 @@ function BuilderMenuNav({
   const canNavigateToSheet =
     character?.classes.length &&
     character?.species &&
+    character?.choices.abilityScores.length &&
     Object.values(character?.abilityScores).every(
       (abilityScore) => abilityScore.baseScore,
     );

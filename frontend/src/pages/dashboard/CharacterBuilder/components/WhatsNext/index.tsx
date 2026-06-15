@@ -9,9 +9,9 @@ function Main() {
   const { characterId } = useRouteData();
   const { character, error } = useCharacter(characterId);
   const navigate = useNavigate();
-const {t} = useTranslation("characterBuilder");
+  const { t } = useTranslation("characterBuilder");
 
-  const TEXT: BuilderWhatsNextText = t("whatsNext",{returnObjects:true}) as BuilderWhatsNextText;
+  const TEXT: BuilderWhatsNextText = t("whatsNext", { returnObjects: true }) as BuilderWhatsNextText;
 
   if (error) {
     throw error;
@@ -20,6 +20,7 @@ const {t} = useTranslation("characterBuilder");
   const canNavigateToSheet =
     character?.classes.length &&
     character?.species &&
+    character?.choices.abilityScores.length &&
     Object.values(character?.abilityScores).every(
       (abilityScore) => abilityScore.baseScore,
     );
@@ -40,10 +41,10 @@ const {t} = useTranslation("characterBuilder");
         >
           <SheetIcon className="size-8 fill-white" aria-hidden="true" />
           <span className="block">
-             {TEXT.viewSheet}{}
-          <span className="block text-xs">
-             {TEXT.unavailable}
-          </span>
+            {TEXT.viewSheet}{ }
+            <span className="block text-xs">
+              {TEXT.unavailable}
+            </span>
           </span>
         </button>
         {/* <button

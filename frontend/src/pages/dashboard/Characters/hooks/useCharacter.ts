@@ -1,23 +1,23 @@
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useErrorBoundary } from "@/hooks/useErrorBoundary";
 import { CHARACTER_KEY, INVENTORY_KEY } from "@/utils/query-keys";
-import {
-  getCharacter,
-  updateCharacterName,
-  updateCharacterPreferences,
-  updateCharacterXp,
-  updateCharacterHp,
-  updateCharacterChoice,
-  updateCharacterSpecies,
-} from "../services/character-service";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
+import { ChangeSpeciesRequest } from "~dtos/requests/character/change-species-request";
+import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
+import { UpdateHpRequest } from "~dtos/requests/character/update-hp-request";
 import { UpdateNameRequest } from "~dtos/requests/character/update-name-request";
 import { UpdatePreferencesRequest } from "~dtos/requests/character/update-preferences-request";
 import { UpdateXpRequest } from "~dtos/requests/character/update-xp-request";
-import { UpdateHpRequest } from "~dtos/requests/character/update-hp-request";
-import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
-import { ChangeSpeciesRequest } from "~dtos/requests/character/change-species-request";
+import {
+  getCharacter,
+  updateCharacterChoice,
+  updateCharacterHp,
+  updateCharacterName,
+  updateCharacterPreferences,
+  updateCharacterSpecies,
+  updateCharacterXp,
+} from "../services/character-service";
 import { useCharacterMutationFactory } from "./useCharacterMutationFactory";
-import { useErrorBoundary } from "@/hooks/useErrorBoundary";
 
 function useCharacter(characterId = "") {
   const { useGenericMutation } = useCharacterMutationFactory(characterId);
@@ -49,16 +49,18 @@ function useCharacter(characterId = "") {
   );
 
   const updatePreferences = useGenericMutation(
-    (data: UpdatePreferencesRequest) => {
-      return updateCharacterPreferences(characterId, data);
-    },
+    (data: UpdatePreferencesRequest) =>
+      updateCharacterPreferences(characterId, data),
   );
+
   const updateXp = useGenericMutation((data: UpdateXpRequest) =>
     updateCharacterXp(characterId, data),
   );
+
   const updateHp = useGenericMutation((data: UpdateHpRequest) =>
     updateCharacterHp(characterId, data),
   );
+
   const updateChoice = useGenericMutation(
     (data: UpdateChoiceRequest) => updateCharacterChoice(characterId, data),
     {
@@ -71,6 +73,7 @@ function useCharacter(characterId = "") {
       },
     },
   );
+
   const changeSpecies = useGenericMutation((data: ChangeSpeciesRequest) =>
     updateCharacterSpecies(characterId, data),
   );
