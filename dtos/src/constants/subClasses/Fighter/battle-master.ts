@@ -126,7 +126,7 @@ export const BATTLE_MASTER: SubClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 7, si vous passez au moins 1 minute à observer ou à interagir avec une autre créature hors combat, vous pouvez en apprendre davantage sur ses capacités par rapport aux vôtres. Le MD vous indique si la créature est égale, supérieure ou inférieure à vous sur deux des caractéristiques suivantes, au choix :",
+              "À partir du niveau 7, si vous passez au moins 1 minute à observer ou à interagir avec une autre créature hors combat, vous pouvez en apprendre davantage sur ses capacités par rapport aux vôtres. Le DM vous indique si la créature est égale, supérieure ou inférieure à vous sur deux des caractéristiques suivantes, au choix :",
               createUnorderedListDescription([
                 "Valeur de Force",
                 "Valeur de Dextérité",

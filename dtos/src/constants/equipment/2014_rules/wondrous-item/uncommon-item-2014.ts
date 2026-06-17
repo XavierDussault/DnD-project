@@ -249,6 +249,9 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       ],
     ),
     name: EquipmentName.BOOTS_OF_ELVENKIND,
+    skillAdvantage: [
+      { name: SkillName.STEALTH, en: "sound only", fr: "uniquement le son" },
+    ],
   },
   {
     ...base(
@@ -354,7 +357,13 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       true,
     ),
     name: EquipmentName.CLOAK_OF_ELVENKIND,
-    skillAdvantage: [SkillName.STEALTH],
+    skillAdvantage: [
+      {
+        name: SkillName.STEALTH,
+        en: "while the hood is up, checks made to Hide",
+        fr: "tant que la capuche est relevée, les jets de Discrétion pour se cacher",
+      },
+    ],
   },
   {
     ...base(
@@ -380,7 +389,6 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       ],
     ),
     name: EquipmentName.CLOAK_OF_THE_MANTA_RAY,
-    skillAdvantage: [SkillName.STEALTH],
   },
   {
     ...base(
@@ -635,6 +643,13 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       ],
     ),
     name: EquipmentName.EYES_OF_MINUTE_SEEING,
+    skillAdvantage: [
+      {
+        name: SkillName.INVESTIGATION,
+        en: "while searching an area or studying an object within range",
+        fr: "lorsque vous explorez une zone ou examinez un objet dans cette zone",
+      },
+    ],
   },
   {
     ...base(
@@ -647,6 +662,13 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       true,
     ),
     name: EquipmentName.EYES_OF_THE_EAGLE,
+    skillAdvantage: [
+      {
+        name: SkillName.PERCEPTION,
+        en: "checks that rely on sight",
+        fr: "jets basés sur la vue",
+      },
+    ],
   },
   ...[
     {
@@ -1160,7 +1182,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       ],
       [
         "Vous devez maîtriser les instruments à vent pour utiliser ces tuyaux. Tant que vous êtes en harmonie avec les tuyaux, les rats ordinaires et les rats géants vous restent indifférents et ne vous attaqueront pas à moins que vous ne les menaciez ou ne leur fassiez du mal.",
-        "Les flûtes possèdent 3 charges. Si vous jouez des cornemuses en tant qu'action, vous pouvez utiliser une action bonus pour dépenser 1 à 3 charges, appelant un essaim de rats à chaque charge dépensée, à condition qu'il y ait suffisamment de rats à moins d'un demi-mile de vous pour être appelés de cette manière (selon l'appréciation du MJ). S'il n'y a pas assez de rats pour former un essaim, la charge est perdue. Les essaims invoqués se dirigent vers la musique par le chemin le plus court, mais vous n'avez aucun contrôle sur eux. Les flûtes récupèrent 1d3 charges dépensées chaque jour à l'aube.",
+        "Les flûtes possèdent 3 charges. Si vous jouez des cornemuses en tant qu'action, vous pouvez utiliser une action bonus pour dépenser 1 à 3 charges, appelant un essaim de rats à chaque charge dépensée, à condition qu'il y ait suffisamment de rats à moins d'un demi-mile de vous pour être appelés de cette manière (selon l'appréciation du DM). S'il n'y a pas assez de rats pour former un essaim, la charge est perdue. Les essaims invoqués se dirigent vers la musique par le chemin le plus court, mais vous n'avez aucun contrôle sur eux. Les flûtes récupèrent 1d3 charges dépensées chaque jour à l'aube.",
         "Lorsqu'un essaim de rats non contrôlé par une autre créature s'approche à moins de 30 pieds de vous pendant que vous jouez de la flûte, vous pouvez effectuer un jet de Charisme opposé à un jet de Sagesse de l'essaim. Si vous perdez le jet, l'essaim se comporte normalement et reste insensible à la musique de la flûte pendant 24 heures. Si vous gagnez le jet, l'essaim est influencé par la musique et devient amical envers vous et vos compagnons tant que vous continuez à jouer de la flûte à chaque round (action). Un essaim amical obéit à vos ordres. Si vous ne donnez aucun ordre à un essaim amical, il se défend mais n'entreprend aucune autre action. Si un essaim amical commence son tour et n'entend pas la musique de la flûte, vous perdez le contrôle sur lui et il se comporte normalement, restant insensible à la musique de la flûte pendant 24 heures.",
       ],
       true,
@@ -1299,6 +1321,13 @@ export const UNCOMMON_ITEMS: Equipment[] = [
     ),
     name: EquipmentName.ROPE_OF_CLIMBING,
     weight: 3,
+    skillAdvantage: [
+      {
+        name: SkillName.ATHLETICS,
+        en: "while climbing",
+        fr: "lors de l'escalade",
+      },
+    ],
   },
   {
     ...base(

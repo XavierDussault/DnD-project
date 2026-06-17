@@ -15,6 +15,7 @@ import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { SpeciesName } from "~dtos/enums/species/species-name";
 import EquipmentBuff from "~dtos/types/equipment-buff";
+import { resolveBuffValue } from "~dtos/utils/buffsUtils";
 import { rechargeChargesBasedOnDiceRoll } from "~dtos/utils/commonUtils";
 import {
   meetsAlignmentAtunementCondition,
@@ -55,7 +56,6 @@ import {
   VORPAL_SWORD_BUFF,
   WEAPON_OF_WARNING_BUFF,
 } from "./buffs-2014";
-import { resolveBuffValue } from "~dtos/utils/buffsUtils";
 
 const base = (
   rarity: Rarity,

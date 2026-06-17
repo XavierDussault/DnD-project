@@ -100,7 +100,7 @@ export const RODS_2014: Equipment[] = [
       { name: SpellName.SEE_INVISIBILITY, cost: 0 },
     ],
     initiativeAdvantage: true,
-    skillAdvantage: [SkillName.PERCEPTION],
+    skillAdvantage: [{ name: SkillName.PERCEPTION }],
     requireAttunement: { needsAttunement: true },
   },
   {

@@ -15,12 +15,12 @@ import {
   WeaponProperty,
 } from "~dtos/enums/equipment/weapon-classification";
 import { Language } from "~dtos/enums/languages/languages";
+import { SkillName } from "~dtos/enums/skill-name";
 import { LimitedUse } from "~dtos/types/limited-use";
 import RuleReference from "~dtos/types/rule-reference";
 import DescriptionText from "~dtos/utils/DescriptionText";
 import { SpellName } from "../spells/basic-rules-2014/spell-name";
 import { WeaponGroup } from "./weapon-group";
-import { SkillName } from "~dtos/enums/skill-name";
 
 export type AllEquipmentNames =
   | EquipmentName
@@ -50,8 +50,8 @@ export default interface Equipment extends DescriptionText, RuleReference {
     maxLevel?: number;
     targetLevel?: number;
   }[];
-  skillAdvantage?: SkillName[];
-  skillDisadvantage?: SkillName[];
+  skillAdvantage?: { name: SkillName; fr?: string; en?: string }[];
+  skillDisadvantage?: { name: SkillName; fr?: string; en?: string }[];
   spellSavingThrowAdvantage?: boolean;
   damageResistance?: DamageType[];
   damageImmunity?: DamageType[];

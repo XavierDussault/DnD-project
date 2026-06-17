@@ -129,7 +129,7 @@ export const RARE_ITEMS: Equipment[] = [
       [
         "Ce sac en tissu épais contient 3d4 haricots secs. Le sac pèse 1/2 livre, plus 1/4 de livre par grain de haricot qu'il contient.",
         "Si vous videz le contenu du sac au sol, les gerbes explosent dans un rayon de 10 pieds. Chaque créature dans la zone, vous y compris, doit réussir un jet de sauvegarde de Dextérité DC 15. En cas d'échec, elle subit 5d4 dégâts de feu; en cas de réussite, elle n'en subit que la moitié. Le feu enflamme les objets inflammables présents dans la zone qui ne sont ni portés ni transportés.",
-        "Si vous retirez un haricot du sachet, le plantez dans de la terre ou du sable, puis l'arrosez, le haricot produira un effet une minute plus tard, à l'endroit où il a été planté. Le MJ peut choisir un effet dans le tableau suivant, le déterminer aléatoirement ou en créer un.",
+        "Si vous retirez un haricot du sachet, le plantez dans de la terre ou du sable, puis l'arrosez, le haricot produira un effet une minute plus tard, à l'endroit où il a été planté. Le DM peut choisir un effet dans le tableau suivant, le déterminer aléatoirement ou en créer un.",
         createDescriptionTable(
           ["d100", "Effet"],
           [
@@ -139,7 +139,7 @@ export const RARE_ITEMS: Equipment[] = [
             ],
             [
               "02-10",
-              "Un geyser entre en éruption et projette de l'eau, de la bière, du jus de baies, du thé, du vinaigre, du vin ou de l'huile (au choix du MJ) à 30 pieds de hauteur pendant 1d12 rounds.",
+              "Un geyser entre en éruption et projette de l'eau, de la bière, du jus de baies, du thé, du vinaigre, du vin ou de l'huile (au choix du DM) à 30 pieds de hauteur pendant 1d12 rounds.",
             ],
             [
               "11-20",
@@ -156,12 +156,12 @@ export const RARE_ITEMS: Equipment[] = [
             ["41-50", "1d6 + 6 criards poussent"],
             [
               "51-60",
-              "1d4 + 8 crapauds rose vif rampent surgir. Lorsqu'un crapaud est touché, il se transforme en un monstre de taille Grande ou inférieure, au choix du MJ. Le monstre reste en place pendant 1 minute, puis disparaît dans un nuage de fumée rose vif.",
+              "1d4 + 8 crapauds rose vif rampent surgir. Lorsqu'un crapaud est touché, il se transforme en un monstre de taille Grande ou inférieure, au choix du DM. Le monstre reste en place pendant 1 minute, puis disparaît dans un nuage de fumée rose vif.",
             ],
             ["61-70", "Une bulette affamée s'enfouit et attaque."],
             [
               "71-80",
-              "Un arbre fruitier pousse. Il porte 1d10 + 20 fruits, dont 1d8 agissent comme des potions magiques aléatoires, tandis qu'un fruit, choisi par le MJ, est un poison. L'arbre disparaît au bout d'une heure. Les fruits cueillis restent sur place et conservent leurs propriétés magiques pendant 30 jours.",
+              "Un arbre fruitier pousse. Il porte 1d10 + 20 fruits, dont 1d8 agissent comme des potions magiques aléatoires, tandis qu'un fruit, choisi par le DM, est un poison. L'arbre disparaît au bout d'une heure. Les fruits cueillis restent sur place et conservent leurs propriétés magiques pendant 30 jours.",
             ],
             [
               "81-90",
@@ -173,7 +173,7 @@ export const RARE_ITEMS: Equipment[] = [
             ],
             [
               "00",
-              "Un haricot géant jaillit et pousse jusqu'à une hauteur choisie par le MJ. Son sommet mène là où le MJ le souhaite : un panorama exceptionnel, le château d'un géant des nuages ​ou un autre plan d'existence.",
+              "Un haricot géant jaillit et pousse jusqu'à une hauteur choisie par le DM. Son sommet mène là où le DM le souhaite : un panorama exceptionnel, le château d'un géant des nuages ​ou un autre plan d'existence.",
             ],
           ],
         ),
@@ -227,6 +227,13 @@ export const RARE_ITEMS: Equipment[] = [
     darkvision: 60,
     abilitiesBonus: [{ ability: Ability.CONSTITUTION, bonus: 2 }],
     spellSavingThrowAdvantage: true,
+    skillAdvantage: [
+      {
+        name: SkillName.PERSUASION,
+        en: "to interact with dwarves and duergar",
+        fr: "pour interagir avec les nains et les duergars",
+      },
+    ],
   },
   ...[
     {
@@ -281,7 +288,7 @@ export const RARE_ITEMS: Equipment[] = [
       ],
       true,
     ),
-    name: EquipmentName.BOOTS_OF_ELVENKIND,
+    name: EquipmentName.BOOTS_OF_LEVITATION,
     spells: [{ name: SpellName.LEVITATE, cost: 0 }],
   },
   {
@@ -413,7 +420,7 @@ export const RARE_ITEMS: Equipment[] = [
       true,
     ),
     name: EquipmentName.CLOAK_OF_THE_BAT,
-    skillAdvantage: [SkillName.STEALTH],
+    skillAdvantage: [{ name: SkillName.STEALTH }],
   },
   {
     ...base(
@@ -792,7 +799,7 @@ export const RARE_ITEMS: Equipment[] = [
         "While this stone orbits your head, you can cast any spell stored in it. The spell uses the slot level, spell save DC, spell attack bonus, and spellcasting ability of the original caster, but is otherwise treated as if you cast the spell. The spell cast from the stone is no longer stored in it, freeing up space.",
       ],
       descriptionFr: [
-        "Ce prisme d'un violet éclatant emmagasine les sorts qui y sont lancés, les conservant jusqu'à leur utilisation. La pierre peut contenir jusqu'à 3 niveaux de sorts à la fois. Lorsqu'elle est découverte, elle renferme 1d4−1 niveaux de sorts choisis par le MJ.",
+        "Ce prisme d'un violet éclatant emmagasine les sorts qui y sont lancés, les conservant jusqu'à leur utilisation. La pierre peut contenir jusqu'à 3 niveaux de sorts à la fois. Lorsqu'elle est découverte, elle renferme 1d4−1 niveaux de sorts choisis par le DM.",
         "Toute créature peut lancer un sort de niveau 1 à 3 dans la pierre en la touchant au moment de l'incantation. Le sort n'a aucun effet, si ce n'est d'être stocké dans la pierre. Si la pierre ne peut pas contenir le sort, celui-ci est consommé sans effet. Le niveau de l'emplacement de sort utilisé détermine l'espace qu'il occupe.",
         "Tant que cette pierre orbite autour de votre tête, vous pouvez lancer n'importe quel sort qui y est stocké. Le sort utilise le niveau d'emplacement, le DC du jet de sauvegarde, le bonus d'attaque et la caractéristique d'incantation du lanceur d'origine, mais est par ailleurs traité comme si vous le lanciez vous-même. Le sort lancé depuis la pierre n'y est plus stocké, libérant ainsi de l'espace.",
       ],
@@ -923,7 +930,7 @@ export const RARE_ITEMS: Equipment[] = [
       ],
       [
         "Ce collier comporte 1d4 + 2 perles magiques en aigue-marine, perle noire ou topaze. Il est également orné de nombreuses perles non magiques en pierres telles que l'ambre, l'héliotrope, la citrine, le corail, le jade, la perle ou le quartz. Toute perle magique retirée du collier perd ses pouvoirs.",
-        "Il existe six types de perles magiques. Le MJ choisit le type de chaque perle du collier ou le détermine aléatoirement. Un collier peut comporter plusieurs perles du même type. Pour utiliser une perle, il faut porter le collier. Chaque perle renferme un sort que vous pouvez lancer par une action bonus (en utilisant votre DC de sauvegarde si nécessaire). Une fois le sort d'une perle magique lancé, celle-ci ne peut être réutilisée qu'à l'aube suivante.",
+        "Il existe six types de perles magiques. Le DM choisit le type de chaque perle du collier ou le détermine aléatoirement. Un collier peut comporter plusieurs perles du même type. Pour utiliser une perle, il faut porter le collier. Chaque perle renferme un sort que vous pouvez lancer par une action bonus (en utilisant votre DC de sauvegarde si nécessaire). Une fois le sort d'une perle magique lancé, celle-ci ne peut être réutilisée qu'à l'aube suivante.",
         createDescriptionTable(
           ["d20", "Perle de...", "Sort"],
           [
@@ -1054,7 +1061,7 @@ export const RARE_ITEMS: Equipment[] = [
         ...featherToken.descriptionEn,
       ],
       [
-        "Ce petit objet ressemble à une plume. Il existe différents types de jetons de plume, chacun ayant un effet unique. Le MJ choisit le type de jeton ou le détermine aléatoirement.",
+        "Ce petit objet ressemble à une plume. Il existe différents types de jetons de plume, chacun ayant un effet unique. Le DM choisit le type de jeton ou le détermine aléatoirement.",
         ...featherToken.descriptionFr,
       ],
       false,
@@ -1087,6 +1094,13 @@ export const RARE_ITEMS: Equipment[] = [
     ),
     name: EquipmentName.ROBE_OF_EYES,
     darkvision: 120,
+    skillAdvantage: [
+      {
+        name: SkillName.PERCEPTION,
+        en: "checks that rely on sight",
+        fr: "jets basés sur la vue",
+      },
+    ],
   },
   {
     ...base(

@@ -108,7 +108,7 @@ export const VERY_RARE_ITEMS: Equipment[] = [
         "Alternatively, when you light the candle for the first time, you can cast the Gate spell with it. Doing so destroys the candle.",
       ],
       [
-        "Cette bougie effilée est dédiée à une divinité et partage son alignement. L'alignement de la bougie peut être détecté grâce au sort de détection du bien et du mal. Le MJ choisit la divinité et son alignement, ou détermine l'alignement aléatoirement.",
+        "Cette bougie effilée est dédiée à une divinité et partage son alignement. L'alignement de la bougie peut être détecté grâce au sort de détection du bien et du mal. Le DM choisit la divinité et son alignement, ou détermine l'alignement aléatoirement.",
         createDescriptionTable(
           ["d20", "Alignmnt"],
           [

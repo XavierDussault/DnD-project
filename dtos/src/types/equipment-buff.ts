@@ -39,8 +39,8 @@ export default interface EquipmentBuff {
       maxLevel?: number;
       targetLevel?: number;
     }[];
-    skillAdvantage?: SkillName[];
-    skillDisadvantage?: SkillName[];
+    skillAdvantage?: { name: SkillName; fr?: string; en?: string }[];
+    skillDisadvantage?: { name: SkillName; fr?: string; en?: string }[];
     spellSavingThrowAdvantage?: boolean;
     damageResistance?: DamageType[];
     damageImmunity?: DamageType[];

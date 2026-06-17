@@ -1,5 +1,6 @@
 import Equipment, { Armor } from "~dtos/constants/equipment/equipment";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
+import type { Character } from "~dtos/dto/character-dto";
 import { BuffName } from "~dtos/enums/buff-name";
 import { ClassName } from "~dtos/enums/class-name";
 import { DamageType } from "~dtos/enums/damage-type";
@@ -10,7 +11,6 @@ import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import EquipmentBuff from "~dtos/types/equipment-buff";
 import { rechargeChargesBasedOnDiceRoll } from "~dtos/utils/commonUtils";
 import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
-import type { Character } from "~dtos/dto/character-dto";
 
 const meetsClassAtunementCondition = (
   character: Character,
@@ -101,7 +101,7 @@ export const BONUS_BUFFS: EquipmentBuff[] = [
   const rarityFn = (equipment?: Equipment): Rarity => {
     if (
       equipment?.equipmentType === EquipmentType.ARMOR &&
-      (equipment as Armor).armorCategory.name === ArmorCategoryName.SHIELD
+      (equipment as Armor).armorCategory.name !== ArmorCategoryName.SHIELD
     ) {
       const rarities = Object.values(Rarity) as Rarity[];
       const index = rarities.indexOf(bonus.rarity);
@@ -755,7 +755,7 @@ export const SWORD_OF_SHARPNESS_BUFF: EquipmentBuff = {
         {
           content: [
             "Lorsque vous attaquez un objet avec cette épée magique et que vous le touchez, vous maximisez les dés de dégâts de votre arme contre la cible.",
-            "Lorsque vous attaquez une créature avec cette arme et que vous obtenez un 20 naturel sur le jet d'attaque, cette cible subit 14 points de dégâts tranchants supplémentaires. Lancez ensuite un autre d20. Si vous obtenez un 20, vous tranchez l'un des membres de la cible, l'effet de cette perte étant déterminé par le MJ. Si la créature n'a pas de membre à sectionner, vous coupez une partie de son corps à la place.",
+            "Lorsque vous attaquez une créature avec cette arme et que vous obtenez un 20 naturel sur le jet d'attaque, cette cible subit 14 points de dégâts tranchants supplémentaires. Lancez ensuite un autre d20. Si vous obtenez un 20, vous tranchez l'un des membres de la cible, l'effet de cette perte étant déterminé par le DM. Si la créature n'a pas de membre à sectionner, vous coupez une partie de son corps à la place.",
             "De plus, vous pouvez prononcer le mot de commande de l'épée pour faire émettre à la lame une lumière vive dans un rayon de 10 pieds et une lumière tamisée sur 10 pieds supplémentaires. Prononcer à nouveau le mot de commande ou fourrer l'épée éteint la lumière.",
           ],
         },
@@ -890,7 +890,7 @@ export const VORPAL_SWORD_BUFF: EquipmentBuff = {
         {
           content: [
             "Vous bénéficiez d'un bonus de +3 aux jets d'attaque et de dégâts effectués avec cette arme magique. De plus, l'arme ignore la résistance aux dégâts tranchants.",
-            "Lorsque vous attaquez une créature qui a au moins une tête avec cette arme et que vous obtenez un 20 naturel sur le jet d'attaque, vous lui tranchez l'une de ses têtes. La créature meurt si elle ne peut pas survivre sans la tête perdue. Une créature est immunisée contre cet effet si elle est immunisée aux dégâts tranchants, n'a pas ou n'a pas besoin d'une tête, possède des actions légendaires, ou si le MJ décide que la créature est trop grande pour que sa tête puisse être tranchée avec cette arme. Une telle créature subit à la place 6d8 dégâts tranchants supplémentaires à cause du coup.",
+            "Lorsque vous attaquez une créature qui a au moins une tête avec cette arme et que vous obtenez un 20 naturel sur le jet d'attaque, vous lui tranchez l'une de ses têtes. La créature meurt si elle ne peut pas survivre sans la tête perdue. Une créature est immunisée contre cet effet si elle est immunisée aux dégâts tranchants, n'a pas ou n'a pas besoin d'une tête, possède des actions légendaires, ou si le DM décide que la créature est trop grande pour que sa tête puisse être tranchée avec cette arme. Une telle créature subit à la place 6d8 dégâts tranchants supplémentaires à cause du coup.",
           ],
         },
       ],

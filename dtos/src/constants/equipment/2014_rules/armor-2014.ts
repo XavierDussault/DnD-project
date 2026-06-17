@@ -388,7 +388,7 @@ export const ARMORS_2014: Armor[] = [
       SHIELD,
     ),
     name: EquipmentName.SENTINEL_SHIELD,
-    skillAdvantage: [SkillName.PERCEPTION],
+    skillAdvantage: [{ name: SkillName.PERCEPTION }],
     initiativeAdvantage: true,
   },
   {
