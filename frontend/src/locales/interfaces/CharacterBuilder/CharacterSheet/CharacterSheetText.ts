@@ -1,4 +1,9 @@
+import { SkillName } from "~dtos/enums/skill-name";
+import AbilityText from "../../Character/AbilityText";
+import SkillsText from "../../Character/SkillsText";
+import FormsText from "../../FormsText";
 import { AllEquipmentNamesText } from "../Equipment/EquipmentCardText";
+import ProficiencyLevelText from "./ProficiencyLevelText";
 
 export default interface CharacterSheetText {
   proficiencyBonus: {
@@ -60,5 +65,32 @@ export default interface CharacterSheetText {
         sourcePlaceholder: string;
       };
     };
+  };
+  skills: {
+    proficiencyAbbreviation: string;
+    modifierAbbreviation: string;
+    skillHeader: string;
+    bonusHeader: string;
+    manageSkills: string;
+    skills: SkillsText;
+    abilities: AbilityText;
+    proficiencyLevels: ProficiencyLevelText;
+    slideover: {
+      customizationTitle: string;
+      equipmentNames: AllEquipmentNamesText;
+      description: { [key in SkillName]: string };
+      selectOptions: FormsText;
+      form: {
+        overrideScore: string;
+        magicBonus: string;
+        additionalBonus: string;
+        proficiencyLevel: string;
+        statOverride: string;
+        sourcePlaceholder: string;
+      };
+    };
+  };
+  savingThrows: {
+    proficiencyLevels: ProficiencyLevelText;
   };
 }

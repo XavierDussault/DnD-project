@@ -1,9 +1,23 @@
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
+import { SkillName } from "~dtos/enums/skill-name";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
+import { AbilityTextFr } from "../../Character/AbilityTextFr";
+import { SkillsTextFr } from "../../Character/SkillsTextFr";
+import { FormsTextFr } from "../../FormsTextFr";
 import { ArmorCategoryTextFr } from "../Equipment/ArmorCategoryTextFr";
 import { EquipmentNameTextFr } from "../Equipment/EquipmentNameTextFr";
 import { ToolsTextFr } from "../Equipment/ToolsTextFr";
 import { WeaponsTextFr } from "../Equipment/WeaponsTextFr";
+import { ProficiencyLevelTextFr } from "./ProficiencyLevelTextFr";
+
+const customizationTitle = "Personnaliser";
+const equipmentNames = {
+  ...EquipmentNameTextFr,
+  ...ArmorCategoryTextFr,
+  ...WeaponsTextFr,
+  ...ToolsTextFr,
+};
+const sourcePlaceholder = "Notes de la source...";
 
 export const CharacterSheetTextFr: CharacterSheetText = {
   proficiencyBonus: {
@@ -55,19 +69,14 @@ export const CharacterSheetTextFr: CharacterSheetText = {
     },
   },
   armorClass: {
+    equipmentNames,
     topLine: "Classe",
     bottomLine: "d'armure",
-    equipmentNames: {
-      ...EquipmentNameTextFr,
-      ...ArmorCategoryTextFr,
-      ...WeaponsTextFr,
-      ...ToolsTextFr,
-    },
     slideover: {
+      customizationTitle,
       armorClass: "Classe d'armure",
       description:
         "Votre Classe d'armure (CA) représente la qualité de votre personnage pour éviter d'être blessé en combat. Les éléments qui contribuent à votre CA incluent l'armure que vous portez, le bouclier que vous portez, et votre modificateur de Dextérité. Tous les personnages ne portent pas d'armure ou de bouclier, cependant. Sans armure ni bouclier, la CA de votre personnage équivaut à 10 + son modificateur de Dextérité. Si votre personnage porte une armure, un bouclier, ou les deux, calculez sa CA en utilisant les règles de la section Équipement. Notez votre CA sur votre fiche de personnage.",
-      customizationTitle: "Personnaliser",
       override: "Remplacé",
       factorLabels: {
         baseArmor: "Armure de base",
@@ -84,12 +93,76 @@ export const CharacterSheetTextFr: CharacterSheetText = {
         unarmoredDefense: "Défense sans armure",
       },
       form: {
+        sourcePlaceholder,
         currentAC: "Remplacer CA",
         baseAC: "Remplacer armure de Base + DEX",
         magicBonuses: "Bonus magique additionnel",
         additionalBonus: "Autres bonus",
-        sourcePlaceholder: "Notes de la source...",
       },
     },
+  },
+  skills: {
+    proficiencyAbbreviation: "Maîtr",
+    modifierAbbreviation: "Mod",
+    skillHeader: "Habiteté",
+    bonusHeader: "Bonus",
+    manageSkills: "Habiletés",
+    skills: SkillsTextFr,
+    abilities: AbilityTextFr,
+    proficiencyLevels: ProficiencyLevelTextFr,
+    slideover: {
+      customizationTitle,
+      equipmentNames,
+      description: {
+        [SkillName.ACROBATICS]:
+          "Acrobaties vous permet de faire des acrobaties, de vous équilibrer sur une surface étroite, de grimper sans équipement, ou de sauter.",
+        [SkillName.ANIMAL_HANDLING]:
+          "Dressage vous permet de calmer ou d'entraîner un animal, ou de faire en sorte qu'un animal se comporte d'une certaine manière.",
+        [SkillName.ARCANA]:
+          "Arcanes vous permet de rappeler des connaissances sur les sorts, les objets magiques, et les plans d'existence.",
+        [SkillName.ATHLETICS]:
+          "Athlétisme vous permet de sauter plus loin que normalement, de rester à flot dans l'eau agitée, ou de casser quelque chose.",
+        [SkillName.DECEPTION]:
+          "Tromperie vous permet de dire un mensonge convaincant, ou de porter un déguisement de manière convaincante.",
+        [SkillName.HISTORY]:
+          "Histoire vous permet de rappeler des connaissances sur les événements historiques, les personnes, les nations, et les cultures.",
+        [SkillName.INSIGHT]:
+          "Intuition vous permet de discerner l'humeur et les intentions d'une personne.",
+        [SkillName.INTIMIDATION]:
+          "Intimidation vous permet de redouter ou d'effrayer quelqu'un pour qu'il fasse ce que vous voulez.",
+        [SkillName.INVESTIGATION]:
+          "Investigation vous permet de trouver des informations obscures dans les livres, ou de déduire comment quelque chose fonctionne.",
+        [SkillName.MEDECINE]:
+          "Médecine vous permet de diagnostiquer une maladie, ou de déterminer ce qui a tué les récemment tués.",
+        [SkillName.NATURE]:
+          "Nature vous permet de rappeler des connaissances sur le terrain, les plantes, les animaux, et le temps.",
+        [SkillName.PERCEPTION]:
+          "Perception vous permet d'utiliser une combinaison de sens pour remarquer quelque chose qui est facile à rater.",
+        [SkillName.PERFORMANCE]:
+          "Performance vous permet de jouer un rôle, raconter une histoire, interpréter de la musique, ou danser.",
+        [SkillName.PERSUASION]:
+          "Persuasion vous permet de convaincre quelqu'un de manière honnête et gracieuse.",
+        [SkillName.RELIGION]:
+          "Religion vous permet de rappeler des connaissances sur les dieux, les rituels religieux, et les symboles sacrés.",
+        [SkillName.SLEIGHT_OF_HAND]:
+          "Escamotage vous permet de pick un sac, de cacher un objet portable, ou de faire du legerdemain.",
+        [SkillName.STEALTH]:
+          "Discrétion vous permet de vous échapper à l'attention en bougeant en douceur et en vous cachant derrière des choses.",
+        [SkillName.SURVIVAL]:
+          "Survie vous permet de suivre des traces, de forer, de trouver un sentier, ou d'éviter les dangers naturels.",
+      },
+      selectOptions: FormsTextFr,
+      form: {
+        sourcePlaceholder,
+        overrideScore: "Remplacer l'habilité",
+        magicBonus: "Bonus magique d'habilité",
+        additionalBonus: "Autres bonus d'habilité",
+        proficiencyLevel: "Niveau de maîtrise",
+        statOverride: "Remplacer l'attribut de l'habilité",
+      },
+    },
+  },
+  savingThrows: {
+    proficiencyLevels: ProficiencyLevelTextFr,
   },
 };

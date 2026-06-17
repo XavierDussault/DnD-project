@@ -1,9 +1,23 @@
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
+import { SkillName } from "~dtos/enums/skill-name";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
+import { AbilityTextEn } from "../../Character/AbilityTextEn";
+import { SkillsTextEn } from "../../Character/SkillsTextEn";
+import { FormsTextEn } from "../../FormsTextEn";
 import { ArmorCategoryTextEn } from "../Equipment/ArmorCategoryTextEn";
 import { EquipmentNameTextEn } from "../Equipment/EquipmentNameTextEn";
 import { ToolsTextEn } from "../Equipment/ToolsTextEn";
 import { WeaponsTextEn } from "../Equipment/WeaponsTextEn";
+import { ProficiencyLevelTextEn } from "./ProficiencyLevelTextEn";
+
+const customizationTitle = "Customize";
+const equipmentNames = {
+  ...EquipmentNameTextEn,
+  ...ArmorCategoryTextEn,
+  ...WeaponsTextEn,
+  ...ToolsTextEn,
+};
+const sourcePlaceholder = "Enter Source Notes...";
 
 export const CharacterSheetTextEn: CharacterSheetText = {
   proficiencyBonus: {
@@ -55,19 +69,14 @@ export const CharacterSheetTextEn: CharacterSheetText = {
     },
   },
   armorClass: {
+    equipmentNames,
     topLine: "Armor",
     bottomLine: "Class",
-    equipmentNames: {
-      ...EquipmentNameTextEn,
-      ...ArmorCategoryTextEn,
-      ...WeaponsTextEn,
-      ...ToolsTextEn,
-    },
     slideover: {
+      customizationTitle,
       armorClass: "Armor Class",
       description:
         "Your Armor Class (AC) represents how well your character avoids being wounded in battle. Things that contribute to your AC include the armor you wear, the shield you carry, and your Dexterity modifier. Not all characters wear armor or carry shields, however. Without armor or a shield, your character’s AC equals 10 + his or her Dexterity modifier. If your character wears armor, carries a shield, or both, calculate your AC using the rules in the Equipment section. Record your AC on your character sheet.",
-      customizationTitle: "Customize",
       override: "Override",
       factorLabels: {
         baseArmor: "Base Armor",
@@ -84,12 +93,76 @@ export const CharacterSheetTextEn: CharacterSheetText = {
         unarmoredDefense: "Unarmored Defense",
       },
       form: {
+        sourcePlaceholder,
         currentAC: "Override AC",
         baseAC: "Override Base Armor + DEX",
         magicBonuses: "Additional Magic Bonus",
         additionalBonus: "Additional Bonuses",
-        sourcePlaceholder: "Enter Source Notes...",
       },
     },
+  },
+  skills: {
+    proficiencyAbbreviation: "Prof",
+    modifierAbbreviation: "Mod",
+    skillHeader: "Skill",
+    bonusHeader: "Bonus",
+    manageSkills: "Skills",
+    skills: SkillsTextEn,
+    abilities: AbilityTextEn,
+    proficiencyLevels: ProficiencyLevelTextEn,
+    slideover: {
+      customizationTitle,
+      equipmentNames,
+      description: {
+        [SkillName.ACROBATICS]:
+          "Acrobatics allows you to stay on your feet in a tricky situation, or perform an acrobatic stunt.",
+        [SkillName.ANIMAL_HANDLING]:
+          "Animal Handling allows you to calm or train an animal, or get an animal to behave in a certain way.",
+        [SkillName.ARCANA]:
+          "Arcana allows you to recall lore about spells, magic items, and the planes of existence.",
+        [SkillName.ATHLETICS]:
+          "Athletics allows you to jump farther than normal, stay afloat in rough water, or break something.",
+        [SkillName.DECEPTION]:
+          "Deception allows you to tell a convincing lie, or wear a disguise convincingly.",
+        [SkillName.HISTORY]:
+          "History allows you to recall lore about historical events, people, nations, and cultures.",
+        [SkillName.INSIGHT]:
+          "Insight allows you to discern a person’s mood and intentions.",
+        [SkillName.INTIMIDATION]:
+          "Intimidation allows you to awe or threaten someone into doing what you want.",
+        [SkillName.INVESTIGATION]:
+          "Investigation allows you to find obscure information in books, or deduce how something works.",
+        [SkillName.MEDECINE]:
+          "Medicine allows you to diagnose an illness, or determine what killed the recently slain.",
+        [SkillName.NATURE]:
+          "Nature allows you to recall lore about terrain, plants, animals, and weather.",
+        [SkillName.PERCEPTION]:
+          "Perception allows you to use a combination of senses to notice something that’s easy to miss.",
+        [SkillName.PERFORMANCE]:
+          "Performance allows you to act, tell a story, perform music, or dance.",
+        [SkillName.PERSUASION]:
+          "Persuasion allows you to honestly and graciously convince someone of something.",
+        [SkillName.RELIGION]:
+          "Religion allows you to recall lore about gods, religious rituals, and holy symbols.",
+        [SkillName.SLEIGHT_OF_HAND]:
+          "Sleight of Hand allows you to pick a pocket, conceal a handheld object, or perform legerdemain.",
+        [SkillName.STEALTH]:
+          "Stealth allows you to escape notice by moving quietly and hiding behind things.",
+        [SkillName.SURVIVAL]:
+          "Survival allows you to follow tracks, forage, find a trail, or avoid natural hazards.",
+      },
+      selectOptions: FormsTextEn,
+      form: {
+        sourcePlaceholder,
+        overrideScore: "Skill Override",
+        magicBonus: "Skill Magic Bonus",
+        additionalBonus: "Skill Misc Bonus",
+        proficiencyLevel: "Skill Proficiency Level",
+        statOverride: "Skill Stat Override",
+      },
+    },
+  },
+  savingThrows: {
+    proficiencyLevels: ProficiencyLevelTextEn,
   },
 };
