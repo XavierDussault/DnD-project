@@ -10,7 +10,10 @@ interface SlideoverConfig {
   deps: React.DependencyList;
 }
 
-export function useSlideoverManager(config: SlideoverConfig) {
+export function useSlideoverManager(
+  config: SlideoverConfig,
+  activeKey: string,
+) {
   const { openSlider } = useCharacterSheetSlideover();
 
   useSlideoverContent(
@@ -18,7 +21,9 @@ export function useSlideoverManager(config: SlideoverConfig) {
       title: config.title,
       content: config.content,
       footer: config.footer,
+      activeKey,
     },
+    activeKey,
     config.deps,
   );
 
@@ -27,6 +32,7 @@ export function useSlideoverManager(config: SlideoverConfig) {
       title: config.title,
       content: config.content,
       footer: config.footer,
+      activeKey,
     });
-  }, [openSlider, config.title, config.content, config.footer]);
+  }, [openSlider, config.title, config.content, config.footer, activeKey]);
 }

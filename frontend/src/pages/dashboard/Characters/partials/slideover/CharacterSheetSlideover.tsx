@@ -21,8 +21,9 @@ const DRAG_START_THRESHOLD = 10;
 const CLOSE_THRESHOLD = 120;
 
 export function CharacterSheetSlideoverProvider({ children }: Props) {
-  const [activeSlider, setActiveSlider] =
-    useState<CharacterSheetSlideoverState | null>(null);
+  const [activeSlider, setActiveSlider] = useState<CharacterSheetSlideoverState | null>(null);
+  const [activeKey, setActiveKey] = useState<string | null>(null);
+
 
   const [panelOffset, setPanelOffset] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
@@ -54,15 +55,17 @@ export function CharacterSheetSlideoverProvider({ children }: Props) {
 
   const openSlider = useCallback((state: CharacterSheetSlideoverState) => {
     setActiveSlider(state);
+    setActiveKey(state.activeKey ?? null);
     resetDragState();
   }, []);
 
-    const updateSlider = useCallback((updates: Partial<CharacterSheetSlideoverState>) => {
+  const updateSlider = useCallback((updates: Partial<CharacterSheetSlideoverState>) => {
     setActiveSlider((prev) => prev ? { ...prev, ...updates } : null);
   }, []);
 
   const closeSlider = useCallback(() => {
     setActiveSlider(null);
+    setActiveKey(null);
     resetDragState();
   }, []);
 
@@ -174,8 +177,9 @@ export function CharacterSheetSlideoverProvider({ children }: Props) {
       closeSlider,
       updateSlider,
       isOpen: Boolean(activeSlider),
+      activeKey,
     }),
-    [activeSlider, closeSlider, openSlider, updateSlider],
+    [activeSlider, closeSlider, openSlider, updateSlider, activeKey],
   );
 
   return (
