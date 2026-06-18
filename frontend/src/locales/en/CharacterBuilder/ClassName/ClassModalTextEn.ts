@@ -1,11 +1,11 @@
 import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
-import { AbilityTextEn } from "../../Character/AbilityTextEn";
-import { CharacterFeatureTextEn } from "../../Character/CharacterFeatureTextEn";
-import { FormsTextEn } from "../../FormsTextEn";
 import { ActionTextEn } from "../../ActionTextEn";
-import { ArmorTextEn } from "../Equipment/ArmorTextEn";
+import { AbilityTextEn } from "../../Character/AbilityTextEn";
 import { CharacterClassTextEn } from "../../Character/CharacterClassTextEn";
+import { ClassFeatureTextEn } from "../../Character/CharacterFeatureTextEn";
 import { SkillsTextEn } from "../../Character/SkillsTextEn";
+import { FormsTextEn } from "../../FormsTextEn";
+import { ArmorTextEn } from "../Equipment/ArmorTextEn";
 import { ToolsTextEn } from "../Equipment/ToolsTextEn";
 import { WeaponsTextEn } from "../Equipment/WeaponsTextEn";
 
@@ -19,7 +19,7 @@ export const ClassModalTextEn: ClassModalText = {
   },
   features: {
     level: "Level",
-    feats: CharacterFeatureTextEn,
+    feats: ClassFeatureTextEn,
     choices: "Choices",
     select: FormsTextEn,
   },

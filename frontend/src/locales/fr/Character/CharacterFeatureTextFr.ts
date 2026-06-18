@@ -1,8 +1,8 @@
-import CharacterFeatureText from "@/locales/interfaces/Character/CharacterFeatureText";
+import ClassFeatureText from "@/locales/interfaces/Character/ClassFeatureText";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 
-export const CharacterFeatureTextFr: CharacterFeatureText = {
+export const ClassFeatureTextFr: ClassFeatureText = {
   // General Features
   [ClassFeatureName.HIT_POINTS]: "Points de vie",
   [ClassFeatureName.PROFICIENCIES]: "Compétences",

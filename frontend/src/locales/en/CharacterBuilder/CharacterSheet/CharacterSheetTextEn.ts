@@ -2,6 +2,8 @@ import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterS
 import { SkillName } from "~dtos/enums/skill-name";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 import { AbilityTextEn } from "../../Character/AbilityTextEn";
+import { ClassFeatureTextEn } from "../../Character/CharacterFeatureTextEn";
+import { FeatTextEn } from "../../Character/FeatTextEn";
 import { SkillsTextEn } from "../../Character/SkillsTextEn";
 import { FormsTextEn } from "../../FormsTextEn";
 import { ArmorCategoryTextEn } from "../Equipment/ArmorCategoryTextEn";
@@ -113,6 +115,9 @@ export const CharacterSheetTextEn: CharacterSheetText = {
     slideover: {
       customizationTitle,
       equipmentNames,
+      classFeaturesNames: ClassFeatureTextEn,
+      featNames: FeatTextEn,
+      equipmentDisadvantage:"when not proficient with armor worn",
       description: {
         [SkillName.ACROBATICS]:
           "Acrobatics allows you to stay on your feet in a tricky situation, or perform an acrobatic stunt.",

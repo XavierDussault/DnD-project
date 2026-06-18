@@ -1,5 +1,7 @@
 import { SkillName } from "~dtos/enums/skill-name";
 import AbilityText from "../../Character/AbilityText";
+import ClassFeatureText from "../../Character/ClassFeatureText";
+import FeatText from "../../Character/FeatText";
 import SkillsText from "../../Character/SkillsText";
 import FormsText from "../../FormsText";
 import { AllEquipmentNamesText } from "../Equipment/EquipmentCardText";
@@ -78,6 +80,9 @@ export default interface CharacterSheetText {
     slideover: {
       customizationTitle: string;
       equipmentNames: AllEquipmentNamesText;
+      classFeaturesNames: ClassFeatureText;
+      featNames: FeatText;
+      equipmentDisadvantage: string;
       description: { [key in SkillName]: string };
       selectOptions: FormsText;
       form: {

@@ -2,6 +2,8 @@ import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterS
 import { SkillName } from "~dtos/enums/skill-name";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 import { AbilityTextFr } from "../../Character/AbilityTextFr";
+import { ClassFeatureTextFr } from "../../Character/CharacterFeatureTextFr";
+import { FeatTextFr } from "../../Character/FeatTextFr";
 import { SkillsTextFr } from "../../Character/SkillsTextFr";
 import { FormsTextFr } from "../../FormsTextFr";
 import { ArmorCategoryTextFr } from "../Equipment/ArmorCategoryTextFr";
@@ -113,6 +115,9 @@ export const CharacterSheetTextFr: CharacterSheetText = {
     slideover: {
       customizationTitle,
       equipmentNames,
+      classFeaturesNames: ClassFeatureTextFr,
+      featNames: FeatTextFr,
+      equipmentDisadvantage:"ne maîtrise pas l'armure portée",
       description: {
         [SkillName.ACROBATICS]:
           "Acrobaties vous permet de faire des acrobaties, de vous équilibrer sur une surface étroite, de grimper sans équipement, ou de sauter.",
