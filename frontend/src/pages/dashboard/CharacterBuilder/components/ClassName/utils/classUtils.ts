@@ -1,29 +1,29 @@
 import AbilityText from "@/locales/interfaces/Character/AbilityText";
-import ArmorText from "@/locales/interfaces/CharacterBuilder/Equipment/ArmorText";
 import CharacterClassText from "@/locales/interfaces/Character/CharacterClassText";
 import SkillsText from "@/locales/interfaces/Character/SkillsText";
+import BuilderClassNameText from "@/locales/interfaces/CharacterBuilder/ClassName/BuilderClassNameText";
+import ArmorText from "@/locales/interfaces/CharacterBuilder/Equipment/ArmorText";
 import ToolsText from "@/locales/interfaces/CharacterBuilder/Equipment/ToolsText";
 import WeaponsText from "@/locales/interfaces/CharacterBuilder/Equipment/WeaponsText";
-import BuilderClassNameText from "@/locales/interfaces/CharacterBuilder/ClassName/BuilderClassNameText";
 import { getAverageHitDieValue } from "@/pages/dashboard/Characters/utils/utils";
 import {
   CharacterClass,
   ClassFeature,
   Feature,
 } from "~dtos/constants/classes/character-class";
+import { Tool, TOOLS_2014 } from "~dtos/constants/equipment/tool";
 import { Skill, SKILLS } from "~dtos/constants/skills";
 import { XP_TABLE } from "~dtos/constants/xp-table";
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
-import { TOOLS_2014, Tool } from "~dtos/constants/equipment/tool";
+import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
 import {
   WeaponCategory,
   WeaponGroupName,
 } from "~dtos/enums/equipment/weapon-classification";
-import { translateOptionText } from "../../../builder.utils";
-import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
 import { OptionGroup } from "~dtos/types/options";
+import { translateOptionText } from "../../../builder.utils";
 
 export function getCurrentLevel(currentXp: number) {
   return XP_TABLE.reduce(
@@ -59,6 +59,7 @@ function mapClassFeatures(
   return allFeatures
     ? allFeatures.flatMap((cf) =>
         cf.levels.map((level) => ({
+          ...cf,
           level,
           name: cf.name,
           descriptionFr: cf.descriptionFr,
@@ -198,7 +199,7 @@ export function formatArmor(text: ArmorText, lang: string, armor: ArmorType[]) {
     : armorString;
 }
 
-function formatWeapons(
+export function formatWeapons(
   text: WeaponsText,
   lang: string,
   weapons: (WeaponCategory | WeaponGroupName)[],
@@ -220,7 +221,7 @@ function formatWeapons(
   return [categoryString, groupsString].filter(Boolean).join(", ");
 }
 
-function formatTools(
+export function formatTools(
   text: ToolsText,
   lang: string,
   tools: Tool[] | { types: Tool[]; maxOptions: number },
@@ -273,6 +274,9 @@ function formatSkills(
   } ${skillNames}`;
 }
 
+export const formatOrNone = (formattedText: string, notProficient: string) =>
+  formattedText.length ? formattedText : notProficient;
+
 export function buildProficiencyFeature(
   proficienciesText: BuilderClassNameText["proficiencies"],
   lang: string,
@@ -302,9 +306,6 @@ export function buildProficiencyFeature(
     toolsOptions = [choice];
   }
 
-  const formatOrNone = (formattedText: string) =>
-    formattedText.length ? formattedText : notProficient;
-
   const feature: Feature = {
     name: ClassFeatureName.PROFICIENCIES,
     level: 1,
@@ -318,6 +319,7 @@ export function buildProficiencyFeature(
                 lang,
                 characterClass.proficiencies.armor,
               ),
+              notProficient,
             )}`,
             `<strong>Weapons:</strong> ${formatOrNone(
               formatWeapons(
@@ -325,6 +327,7 @@ export function buildProficiencyFeature(
                 lang,
                 characterClass.proficiencies.weapons,
               ),
+              notProficient,
             )}`,
             `<strong>Tools:</strong> ${formatOrNone(
               formatTools(
@@ -332,6 +335,7 @@ export function buildProficiencyFeature(
                 lang,
                 characterClass.proficiencies.tools,
               ),
+              notProficient,
             )}`,
             `<strong>Saving Throws:</strong> ${formatSavingThrows(
               proficienciesText.ability,
@@ -356,6 +360,7 @@ export function buildProficiencyFeature(
                 lang,
                 characterClass.proficiencies.armor,
               ),
+              notProficient,
             )}`,
             `<strong>Armes:</strong> ${formatOrNone(
               formatWeapons(
@@ -363,6 +368,7 @@ export function buildProficiencyFeature(
                 lang,
                 characterClass.proficiencies.weapons,
               ),
+              notProficient,
             )}`,
             `<strong>Outils:</strong> ${formatOrNone(
               formatTools(
@@ -370,6 +376,7 @@ export function buildProficiencyFeature(
                 lang,
                 characterClass.proficiencies.tools,
               ),
+              notProficient,
             )}`,
             `<strong>Jets de sauvegarde:</strong> ${formatSavingThrows(
               proficienciesText.ability,

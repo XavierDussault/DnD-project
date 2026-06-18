@@ -1,3 +1,8 @@
+import AbilityText from "@/locales/interfaces/Character/AbilityText";
+import ProficiencyLevelText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/ProficiencyLevelText";
+import { Ability } from "~dtos/enums/ability";
+import { ProficiencyLevel } from "~dtos/enums/Proficiency-level";
+
 export const getLanguages = () => [
   {
     value: "en",
@@ -8,3 +13,17 @@ export const getLanguages = () => [
     text: "Français",
   },
 ];
+
+export const getProficiencyLevelsOptions = (text: ProficiencyLevelText) => {
+  return Object.values(ProficiencyLevel).map((value) => ({
+    value,
+    text: text[value],
+  }));
+}
+
+export const getAbilitiesOption = (text: AbilityText) => {
+  return Object.values(Ability).map((value) => ({
+    value,
+    text: text[value].substring(0, 3).toUpperCase(),
+  }));
+}
