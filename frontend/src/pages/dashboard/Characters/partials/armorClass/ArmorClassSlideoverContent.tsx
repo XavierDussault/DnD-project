@@ -1,11 +1,11 @@
 import AttunementIcon from "@/assets/icons/Attunement.svg?react";
 import { InputField } from "@/components/Base/Form/InputField";
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
+import { getRarityClassName } from "@/pages/dashboard/Equipment/utils/equipment-utils";
 import clsx from "clsx";
 import { Character } from "~dtos/dto/character-dto";
 import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { Inventory } from "~dtos/dto/inventory";
-import { Rarity } from "~dtos/enums/equipment/rarity";
 import useCharacterSheet from "../../hooks/useCharacterSheet";
 import { ArmorClassFactor, getArmorClassBreakdown } from "../../utils/armorClassUtils";
 import CustomizableSection from "../slideover/CustomizableSection";
@@ -40,23 +40,6 @@ export default function ArmorClassSlideoverContent({
     sourceKey: keyof CharacterSheetText["armorClass"]["slideover"]["sourceLabels"],
   ) => text.slideover.sourceLabels[sourceKey];
 
-  const rarityClassName = (rarity: Rarity): string => {
-    if (rarity === Rarity.LEGENDARY) {
-      return "text-[#fea227]";
-    }
-    if (rarity === Rarity.VERY_RARE) {
-      return "text-[#9810e0]";
-    }
-    if (rarity === Rarity.RARE) {
-      return "text-[#4990e2]";
-    }
-    if (rarity === Rarity.UNCOMMON) {
-      return "text-[#1fc219]";
-    }
-
-    return "text-[#75838b]";
-  };
-
   const updateCharacterSheet = (section: keyof typeof characterSheet.armorClass, field: "score" | "notes", value: string) => {
     const numericValue = Number.parseInt(value, 10);
     let parsedValue: string | number | null;
@@ -86,7 +69,7 @@ export default function ArmorClassSlideoverContent({
           <span
             className={clsx([
               "inline-flex items-center",
-              rarityClassName(source.rarity),
+              getRarityClassName(source.rarity),
             ])}
             key={`${source.name}-${sourceIndex}`}
           >
@@ -155,7 +138,7 @@ export default function ArmorClassSlideoverContent({
                       updateCharacterSheet(key as keyof typeof characterSheet.armorClass, "score", e.currentTarget.value)
                     }
                     min={0}
-                    max={200}
+                    max={50}
                     step={1}
                   />
                 </div>

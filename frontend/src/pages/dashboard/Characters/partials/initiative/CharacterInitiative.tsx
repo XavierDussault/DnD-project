@@ -1,6 +1,7 @@
 import InitiativeFrame from "@/assets/frame/InitiativeFrame.svg?react";
 import useScreenSize from "@/hooks/useScreenSize";
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
+import { useMemo } from "react";
 import { Armor } from "~dtos/constants/equipment/equipment";
 import { getAbilityScoreModifier } from "~dtos/constants/utils/classes-utils";
 import { Character } from "~dtos/dto/character-dto";
@@ -10,7 +11,7 @@ import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
 import useCharacterClasses from "../../hooks/useCharacterClasses";
 import RollModifier from "../skillStatus/RollModifier";
-import { useCharacterSheetSlideover } from "../slideover/useCharacterSheetSlideover";
+import { useSlideoverManager } from "../slideover/useSlideoverManager";
 import InitiativeSlideoverContent from "./InitiativeSlideoverContent";
 
 interface Props {
@@ -63,12 +64,14 @@ export default function CharacterInitiative({
   );
   const modifierSign = dexterityModifier >= 0 ? "+" : "-";
 
-  const { openSlider } = useCharacterSheetSlideover();
+  const { hasAdvantage, hasDisadvantage } = computeAdvantageDisadvantage(
+    character,
+    equippedItems,
+    characterClasses,
+  );
 
-  const openInitiativeDetails = () => {
-    openSlider({
-      title: (
-        <>
+  const sliderTitle = useMemo(() => {
+    return ( <>
           <RollModifier
             hasAdvantage={hasAdvantage}
             hasDisadvantage={hasDisadvantage}
@@ -85,24 +88,24 @@ export default function CharacterInitiative({
             </span>
             {")"}
           </span>
-        </>
-      ),
-      content: (
-        <InitiativeSlideoverContent
+        </>)
+  }, [dexterityModifier, hasAdvantage, hasDisadvantage, modifierSign, text.label])
+
+  const sliderContent = useMemo(() => {
+    return (  <InitiativeSlideoverContent
           text={text}
           dexterityModifier={dexterityModifier}
           hasAdvantage={hasAdvantage}
           hasDisadvantage={hasDisadvantage}
-        />
-      ),
-    });
-  };
+        />)
+  }, [dexterityModifier, hasAdvantage, hasDisadvantage, text])
 
-  const { hasAdvantage, hasDisadvantage } = computeAdvantageDisadvantage(
-    character,
-    equippedItems,
-    characterClasses,
-  );
+  const openInitiativeDetails = useSlideoverManager({
+    title: sliderTitle,
+    content: sliderContent,
+    deps: [sliderTitle, sliderContent],
+  }, "initiative");
+
 
   const renderInitiativeButton = () => {
     return (

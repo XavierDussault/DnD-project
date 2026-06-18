@@ -58,7 +58,7 @@ export default function CharacterArmorClass({
     title: sliderTitle,
     content: sliderContent,
     deps: [sliderTitle, sliderContent],
-  });
+  }, "armorClass");
 
   return isSmallSize ? (
     <div className="relative mr-2.5 cursor-pointer text-center" onClick={openArmorClassDetails} role="button" tabIndex={0} onKeyDown={(e) => { handleKeyboardEvent(e, openArmorClassDetails); }}>
