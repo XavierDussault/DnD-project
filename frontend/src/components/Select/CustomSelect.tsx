@@ -139,7 +139,7 @@ function CustomSelect({
               }`}
               onClick={toggleDropdown}
             >
-              <span className="overflow-hidden text-nowrap leading-6">
+              <span className="overflow-hidden text-ellipsis text-nowrap leading-6">
                 {options
                   .flatMap((opt) => ("options" in opt ? opt.options : [opt]))
                   .find((option: Option) => option.value === value)?.text ??

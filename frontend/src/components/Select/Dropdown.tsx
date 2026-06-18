@@ -143,7 +143,7 @@ export default function Dropdown({
   const dropdown = (
     <div
       style={style}
-      className={`overflow-hidden rounded-md bg-white shadow-lg transition-all duration-200 ${
+      className={`z-100! overflow-hidden rounded-md bg-white shadow-lg transition-all duration-200 ${
         isOpen ? "max-h-50 border" : "max-h-0"
       }`}
     >
