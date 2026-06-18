@@ -109,6 +109,7 @@ export const SCHOOL_OF_ABJURATION: SubClass = {
     {
       name: SubClassFeatureName.SPELL_RESISTANCE,
       levels: [14],
+      spellSavingThrowAdvantage: true,
       descriptionEn: {
         paragraphs: [
           {

@@ -409,6 +409,7 @@ export const STAFFS_2014: Equipment[] = [
     attackBonus: 2,
     damageBonus: 2,
     spellAttackBonus: 2,
+    spellSavingThrowAdvantage:true,
     uses: {
       amount: 50,
       recharge: SlotRecharge.DAY,
@@ -468,7 +469,6 @@ export const STAFFS_2014: Equipment[] = [
       [
         "This staff can be wielded as a magic quarterstaff that grants a +2 bonus to attack and damage rolls made with it. While holding it, you have a +2 bonus to spell attack rolls.",
         "The staff has 10 charges for the following properties. It regains 1d6 + 4 expended charges daily at dawn. If you expend the last charge, roll a d20. On a 1, the staff loses its properties and becomes a nonmagical quarterstaff.",
-        "<strong>Spell Absorption.</strong> While holding the staff, you have advantage on saving throws against spells. In addition, you can use your reaction when another creature casts a spell that targets only you. If you do, the staff absorbs the magic of the spell, canceling its effect and gaining a number of charges equal to the absorbed spell's level. However, if doing so brings the staff's total number of charges above 50, the staff explodes as if you activated its retributive strike (see below).",
         "<strong>Spells.</strong> You can use an action to expend 1 or more of the staff's charges to cast one of the following spells from it, using your spell save DC: Animal Friendship (2 charges), Awaken (5 charges), Barkskin (2 charges), Locate Animals or Plants (2 charges), Speak With Animals (1 charges), Speak With Plants (1 charges), or Wall of Thorns (6 charges).",
         "You can also use an action to cast the pass without trace spell from the staff without using any charges.",
         "<strong>Tree Form.</strong> You can use an action to plant one end of the staff in fertile earth and expend 1 charge to transform the staff into a healthy tree. The tree is 60 feet tall and has a 5-foot-diameter trunk, and its branches at the top spread out in a 20-foot radius. The tree appears ordinary but radiates a faint aura of transmutation magic if targeted by detect magic. While touching the tree and using another action to speak its command word, you return the staff to its normal form. Any creature in the tree falls when it reverts to a staff.",
@@ -476,7 +476,6 @@ export const STAFFS_2014: Equipment[] = [
       [
         "Ce bâton peut être utilisé comme un bâton magique qui confère un bonus de +2 aux jets d'attaque et de dégâts effectués avec lui. Lorsque vous le tenez, vous bénéficiez d'un bonus de +2 aux jets d'attaque de sorts.",
         "Le bâton possède 10 charges pour les propriétés suivantes. Il récupère 1d6 + 4 charges dépensées chaque jour à l'aube. Si vous dépensez la dernière charge, lancez un d20. Sur un 1, le bâton perd ses propriétés et devient un bâton non magique.",
-        "<strong>Absorption de sorts.</strong> Lorsque vous tenez le bâton, vous avez un avantage aux jets de sauvegarde contre les sorts. De plus, vous pouvez utiliser votre réaction lorsqu'une autre créature lance un sort qui vous cible uniquement. Dans ce cas, le bâton absorbe la magie du sort, annulant son effet et gagnant un nombre de charges égal au niveau du sort absorbé. Cependant, si cela porte le nombre total de charges du bâton à plus de 50, le bâton explose comme si vous aviez activé sa frappe punitive (voir ci-dessous).",
         "<strong>Sorts.</strong> Vous pouvez utiliser une action pour dépenser 1 ou plusieurs charges du bâton afin de lancer l'un des sorts suivants, en utilisant votre DC de sauvegarde de sort: Amitié avec les animaux (2 charges), Éveil (5 charges), Peau d'écorce (2 charges), Localiser des animaux ou des plantes (2 charges), Parler aux animaux (1 charge), Parler aux plantes (1 charge) ou Mur d'épines (6 charges).",
         "Vous pouvez également utiliser Une action pour lancer le sort Passage sans trace à partir du bâton sans utiliser de charges.",
         "<strong>Forme d'arbre.</strong> Vous pouvez utiliser une action pour planter une extrémité du bâton dans une terre fertile et dépenser 1 charge pour transformer le bâton en un arbre vigoureux. L'arbre mesure 60 pieds de haut et son tronc a un diamètre de 5 pieds. Ses branches supérieures s'étendent sur un rayon de 20 pieds. L'arbre paraît ordinaire, mais il dégage une faible aura de magie de transmutation s'il est ciblé par Détection de la magie. En touchant l'arbre et en utilisant une autre action pour prononcer son mot de commande, vous reprenez la forme normale du bâton. Toute créature se trouvant dans l'arbre tombe lorsqu'il reprend sa forme de bâton.",

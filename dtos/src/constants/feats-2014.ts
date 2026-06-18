@@ -7,8 +7,10 @@ import { ClassName } from "~dtos/enums/class-name";
 import { DamageType } from "~dtos/enums/damage-type";
 import { FeatName } from "~dtos/enums/feat-name";
 import { CHOOSABLE_LANGUAGES } from "~dtos/enums/languages/languages";
+import { SkillName } from "~dtos/enums/skill-name";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import { Feat } from "~dtos/types/feats";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 import {
   filterPreciseLevelsSpells,
@@ -18,7 +20,6 @@ import { SKILLS } from "./skills";
 import { ALL_SPELLS } from "./spells/spell";
 import { mapManeuver } from "./subClasses/Fighter/fighterHelper";
 import { getTotalAbilityScore } from "./utils/classes-utils";
-import { Feat } from "~dtos/types/feats";
 
 const meetAbilityScoreMinimum = (character: Character, ability: Ability) =>
   getTotalAbilityScore(ability, character.abilityScores) >= 13;
@@ -38,6 +39,18 @@ const ACTOR: Feat = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   abilityIncrease: [{ abilities: [Ability.CHARISMA], score: 1 }],
+  skillAdvantage: [
+    {
+      name: SkillName.DECEPTION,
+      en: "when trying to pass yourself off as a different person",
+      fr: "lorsque vous tentez de vous faire passer pour quelqu'un d'autre",
+    },
+    {
+      name: SkillName.PERFORMANCE,
+      en: "when trying to pass yourself off as a different person",
+      fr: "lorsque vous tentez de vous faire passer pour quelqu'un d'autre",
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -277,6 +290,18 @@ const DUNGEON_DELVER: Feat = {
   name: FeatName.DUNGEON_DELVER,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  skillAdvantage: [
+    {
+      name: SkillName.PERCEPTION,
+      en: "checks made to detect the presence of secret doors",
+      fr: "pour détecter la présence de portes secrètes",
+    },
+    {
+      name: SkillName.INVESTIGATION,
+      en: "checks made to detect the presence of secret doors",
+      fr: "pour détecter la présence de portes secrètes",
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {

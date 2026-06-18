@@ -8,6 +8,7 @@ import {
   WeaponCategory,
   WeaponGroupName,
 } from "~dtos/enums/equipment/weapon-classification";
+import { SkillName } from "~dtos/enums/skill-name";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { Terrain } from "~dtos/enums/terrains";
@@ -162,7 +163,6 @@ export const RANGER_2014: CharacterClass = {
     ],
     spellsSlotsColumns: HALFCASTER_SPELL_SLOTS,
   },
-
   features: [
     {
       name: ClassFeatureName.FAVORED_ENEMY,
@@ -181,7 +181,38 @@ export const RANGER_2014: CharacterClass = {
         },
         getLanguagesChoices("classSelection", 1),
       ],
-
+      skillAdvantage: [
+        {
+          name: SkillName.SURVIVAL,
+          en: "checks to track your favored enemies",
+          fr: "pour suivre vos ennemis préférés",
+        },
+        {
+          name: SkillName.ARCANA,
+          en: "checks to recall information about your favored enemies",
+          fr: "pour se rappeler des informations à propos de vos ennemis préférés",
+        },
+        {
+          name: SkillName.HISTORY,
+          en: "checks to recall information about your favored enemies",
+          fr: "pour se rappeler des informations à propos de vos ennemis préférés",
+        },
+        {
+          name: SkillName.INVESTIGATION,
+          en: "checks to recall information about your favored enemies",
+          fr: "pour se rappeler des informations à propos de vos ennemis préférés",
+        },
+        {
+          name: SkillName.NATURE,
+          en: "checks to recall information about your favored enemies",
+          fr: "pour se rappeler des informations à propos de vos ennemis préférés",
+        },
+        {
+          name: SkillName.RELIGION,
+          en: "checks to recall information about your favored enemies",
+          fr: "pour se rappeler des informations à propos de vos ennemis préférés",
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {

@@ -6,6 +6,7 @@ import DescriptionText, { ShortDescription } from "~dtos/utils/DescriptionText";
 import { LimitedUse } from "./limited-use";
 import { OptionGroup } from "./options";
 import RuleReference from "./rule-reference";
+import SkillAdvantage from "./skill-advantage";
 
 export interface Feat extends DescriptionText, RuleReference {
   name: FeatName;
@@ -19,4 +20,7 @@ export interface Feat extends DescriptionText, RuleReference {
     score: number;
   }[];
   uses?: LimitedUse;
+  skillAdvantage?: SkillAdvantage[];
+  initiativeAdvantage?: boolean;
+  spellSavingThrowAdvantage?: boolean;
 }

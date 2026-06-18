@@ -15,6 +15,7 @@ import { SubClassName } from "~dtos/enums/subclass-name";
 import { LimitedUse } from "~dtos/types/limited-use";
 import { OptionGroup } from "~dtos/types/options";
 import RuleReference from "~dtos/types/rule-reference";
+import SkillAdvantage from "~dtos/types/skill-advantage";
 import DescriptionText, { ShortDescription } from "~dtos/utils/DescriptionText";
 import StartingEquipmentItem from "../equipment/starting-equipment";
 import { Skill } from "../skills";
@@ -76,7 +77,9 @@ export interface ClassFeature extends DescriptionText {
   darkvision?: number;
   options?: OptionGroup[];
   uses?: LimitedUse;
+  spellSavingThrowAdvantage?: boolean;
   initiativeAdvantage?: boolean;
+  skillAdvantage?: SkillAdvantage[];
 }
 
 export interface Feature extends DescriptionText {
@@ -86,8 +89,9 @@ export interface Feature extends DescriptionText {
   isSubclassFeature: boolean;
   darkvision?: number;
   uses?: LimitedUse;
+  spellSavingThrowAdvantage?: boolean;
   initiativeAdvantage?: boolean;
-}
+  skillAdvantage?: SkillAdvantage[];}
 
 export interface ClassTableColumn {
   key: string;

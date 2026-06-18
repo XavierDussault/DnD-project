@@ -7,9 +7,9 @@ import { Condition } from "~dtos/enums/conditions";
 import { DamageType } from "~dtos/enums/damage-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
 import { Language } from "~dtos/enums/languages/languages";
-import { SkillName } from "~dtos/enums/skill-name";
 import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
 import { LimitedUse } from "./limited-use";
+import SkillAdvantage from "./skill-advantage";
 
 export default interface EquipmentBuff {
   name: BuffName;
@@ -30,8 +30,8 @@ export default interface EquipmentBuff {
       | ExplanationSectionText
       | ((equipment?: Equipment) => ExplanationSectionText);
     stackingBonus?: { ability: Ability; score: number };
-    setScore?: { ability: Ability; score: number };
     initiativeAdvantage?: boolean;
+    setScore?: { ability: Ability; score: number };
     uses?: LimitedUse;
     spells?: {
       name: SpellName;
@@ -39,8 +39,8 @@ export default interface EquipmentBuff {
       maxLevel?: number;
       targetLevel?: number;
     }[];
-    skillAdvantage?: { name: SkillName; fr?: string; en?: string }[];
-    skillDisadvantage?: { name: SkillName; fr?: string; en?: string }[];
+    skillAdvantage?: SkillAdvantage[];
+    skillDisadvantage?: SkillAdvantage[];
     spellSavingThrowAdvantage?: boolean;
     damageResistance?: DamageType[];
     damageImmunity?: DamageType[];

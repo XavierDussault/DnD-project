@@ -1,8 +1,9 @@
 import { SubClass } from "~dtos/constants/classes/character-class";
+import { DISGUISE_KIT, POISONER_KIT } from "~dtos/constants/equipment/tool";
+import { SkillName } from "~dtos/enums/skill-name";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
-import { DISGUISE_KIT, POISONER_KIT } from "~dtos/constants/equipment/tool";
 
 export const ASSASSIN: SubClass = {
   name: SubClassName.ASSASSIN,
@@ -81,6 +82,13 @@ export const ASSASSIN: SubClass = {
     {
       name: SubClassFeatureName.IMPOSTER,
       levels: [13],
+      skillAdvantage: [
+        {
+          name: SkillName.DECEPTION,
+          en: "to avoid detection",
+          fr: "pour éviter d'être repéré",
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {

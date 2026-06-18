@@ -1,4 +1,5 @@
 import { SubClass } from "~dtos/constants/classes/character-class";
+import { SkillName } from "~dtos/enums/skill-name";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
@@ -57,6 +58,13 @@ export const THIEF: SubClass = {
     {
       name: SubClassFeatureName.SUPREME_SNEAK,
       levels: [9],
+      skillAdvantage: [
+        {
+          name: SkillName.STEALTH,
+          en: "if you move no more than half your speed on the same turn",
+          fr: "si vous ne vous déplacez pas de plus de la moitié de votre vitesse au cours du même tour",
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
