@@ -1,8 +1,9 @@
-import { RegisterOptions } from "react-hook-form";
-import type { ReactNode } from "react";
-import FormLabel from "../FormLabel";
 import { useFormContext } from "@/hooks/useFormContext";
+import type { ReactNode } from "react";
+import { RegisterOptions } from "react-hook-form";
+import { twMerge } from "tailwind-merge";
 import FormInput from "../FormInput";
+import FormLabel from "../FormLabel";
 import InputGroup from "../InputGroup";
 
 interface Props {
@@ -17,6 +18,8 @@ interface Props {
   readonly max?: number;
   readonly startContent?: string | ReactNode;
   readonly endContent?: string | ReactNode;
+  readonly className?: string;
+  readonly containerClassName?: string;
   readonly onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   readonly onBlur?: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
@@ -30,13 +33,15 @@ export function InputField({
   type = "text",
   startContent = undefined,
   endContent = undefined,
+  className = undefined,
+  containerClassName = undefined,
   ...rest
 }: Props) {
   const { getFieldState } = useFormContext<Record<typeof name, unknown>>();
   const { invalid, error } = getFieldState(name);
 
   return (
-    <div className="mt-2.5">
+    <div className={twMerge("mt-2.5", containerClassName)}>
       {label && (
         <FormLabel htmlFor={name} className="text-sm">
           {label}
@@ -50,6 +55,7 @@ export function InputField({
           readOnly={isReadonly}
           placeholder={placeholder}
           type={type}
+          className={className}
           {...rest}
         />
         {endContent && <InputGroup.Text>{endContent}</InputGroup.Text>}

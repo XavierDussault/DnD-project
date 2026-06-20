@@ -38,7 +38,7 @@ const FormInput = forwardRef((props: FormInputProps, _ref) => {
   const {
     formInputSize,
     rounded,
-    type,
+    type="text",
     className,
     onBlur,
     onChange,
@@ -118,18 +118,7 @@ const FormInput = forwardRef((props: FormInputProps, _ref) => {
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (type !== "number") {
       callFinalChange(e);
-      return;
-    }
-
-    try{
-      handleNumberInputLimits(e)
-    }
-    finally{
-          callFinalChange(e);
-
-    }
   };
 
   return (
@@ -152,6 +141,7 @@ const FormInput = forwardRef((props: FormInputProps, _ref) => {
       ])}
       onBlur={handleBlur}
       onChange={handleChange}
+      type={type}
       {...computedProps}
     />
   );
