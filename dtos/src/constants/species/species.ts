@@ -1,9 +1,9 @@
 import { Ability } from "~dtos/enums/ability";
-import { Condition } from "~dtos/enums/conditions";
 import { DamageType } from "~dtos/enums/damage-type";
 import { Size } from "~dtos/enums/size";
 import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
 import { SpeciesName } from "~dtos/enums/species/species-name";
+import ConditionAdvantage from "~dtos/types/condition-advantage";
 import { LimitedUse } from "~dtos/types/limited-use";
 import { OptionGroup } from "~dtos/types/options";
 import RuleReference from "~dtos/types/rule-reference";
@@ -36,7 +36,7 @@ export interface SpeciesFeature extends DescriptionText {
   darkvision?: number;
   speed?: number;
   damageResistance?: DamageType[];
-  conditionAdvantage?: Condition[];
+  conditionAdvantage?: ConditionAdvantage[];
   abilityIncrease?: {
     abilities: Ability[];
     score: number;
@@ -47,6 +47,7 @@ export interface SpeciesFeature extends DescriptionText {
     | OptionGroup;
   uses?: LimitedUse;
   initiativeAdvantage?: boolean;
+  magicalSleepImmunity?: boolean;
 }
 
 export const SPECIES = [PLAYER_HANDBOOK_2014_SPECIES].flat();

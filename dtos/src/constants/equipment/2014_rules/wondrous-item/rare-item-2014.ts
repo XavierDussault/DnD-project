@@ -223,10 +223,9 @@ export const RARE_ITEMS: Equipment[] = [
     name: EquipmentName.BELT_OF_DWARVENKIND,
     languages: [DWARVISH],
     damageResistance: [DamageType.POISON],
-    conditionAdvantage: [Condition.POISONED],
+    conditionAdvantage: [{name: Condition.POISONED, en: "against being poisoned", fr: "contre le poison"}],
     darkvision: 60,
     abilitiesBonus: [{ ability: Ability.CONSTITUTION, bonus: 2 }],
-    spellSavingThrowAdvantage: true,
     skillAdvantage: [
       {
         name: SkillName.PERSUASION,
@@ -410,7 +409,7 @@ export const RARE_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        "While wearing this cloak, you have Advantage on Dexterity (Stealth) checks. In an area of Dim Light or Darkness, you can grip the edges of the cloak and use it to gain a Fly Speed of 40 feet. If you ever fail to grip the cloak’s edges while flying in this way, or if you are no longer in Dim Light or Darkness, you lose this Fly Speed.",
+        "While wearing this cloak, you have advantage on Dexterity (Stealth) checks. In an area of Dim Light or Darkness, you can grip the edges of the cloak and use it to gain a Fly Speed of 40 feet. If you ever fail to grip the cloak’s edges while flying in this way, or if you are no longer in Dim Light or Darkness, you lose this Fly Speed.",
         "While wearing the cloak in an area of Dim Light or Darkness, you can cast Polymorph on yourself, shape-shifting into a Bat. While in that form, you retain your Intelligence, Wisdom, and Charisma scores. The cloak can’t be used this way again until the next dawn.",
       ],
       [

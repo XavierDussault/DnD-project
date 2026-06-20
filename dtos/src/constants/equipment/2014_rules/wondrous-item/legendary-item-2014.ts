@@ -491,7 +491,7 @@ export const LEGENDARY_ITEMS: Equipment[] = [
       },
     ),
     name: EquipmentName.ROBE_OF_THE_ARCHMAGI,
-    spellSavingThrowAdvantage: true,
+    spellAndMagicAdvantage: true,
     spellAttackBonus: 2,
     unarmoredArmorClass: 15,
     spellSaveDCBonus: 2,

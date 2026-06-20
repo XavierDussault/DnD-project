@@ -242,7 +242,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        "While you wear these boots, your steps make no sound, regardless of the surface you are moving across. You also have Advantage on Dexterity (Stealth) checks.",
+        "While you wear these boots, your steps make no sound, regardless of the surface you are moving across. You also have advantage on Dexterity (Stealth) checks.",
       ],
       [
         "Lorsque vous portez ces bottes, vos pas sont silencieux, quelle que soit la surface sur laquelle vous vous déplacez. Vous bénéficiez également d'un avantage aux jets de Dextérité (Discrétion).",
@@ -1111,7 +1111,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       true,
     ),
     name: EquipmentName.NECKLACE_OF_ADAPTATION,
-    conditionAdvantage: [Condition.POISONED],
+    conditionAdvantage: [{name: Condition.POISONED, en: "against being poisoned", fr: "contre le poison"}],
   },
   {
     ...base(

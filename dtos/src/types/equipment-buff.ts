@@ -8,6 +8,7 @@ import { DamageType } from "~dtos/enums/damage-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
 import { Language } from "~dtos/enums/languages/languages";
 import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
+import ConditionAdvantage from "./condition-advantage";
 import { LimitedUse } from "./limited-use";
 import SkillAdvantage from "./skill-advantage";
 
@@ -45,7 +46,7 @@ export default interface EquipmentBuff {
     damageResistance?: DamageType[];
     damageImmunity?: DamageType[];
     damageVulnerability?: DamageType[];
-    conditionAdvantage?: Condition[];
+    conditionAdvantage?: ConditionAdvantage[];
     conditionImmunity?: Condition[];
     attackBonus?: number | ((equipment?: Equipment) => number);
     damageBonus?: number | ((equipment?: Equipment) => number);

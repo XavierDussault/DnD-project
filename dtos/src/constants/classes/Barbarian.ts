@@ -262,6 +262,13 @@ export const BARBARIAN_2014: CharacterClass = {
     {
       name: ClassFeatureName.DANGER_SENSE,
       levels: [2],
+      savingThrowAdvantage: [
+        {
+          name: Ability.DEXTERITY,
+          en: "on DEX saves against effects you can see",
+          fr: " sur les saves de DEX contre les effets que vous pouvez voir",
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {

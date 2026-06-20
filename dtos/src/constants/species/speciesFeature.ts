@@ -1,34 +1,34 @@
-import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
-import { SpeciesFeature } from "./species";
-import { Condition } from "~dtos/enums/conditions";
-import { DamageType } from "~dtos/enums/damage-type";
-import { WeaponGroupName } from "~dtos/enums/equipment/weapon-classification";
 import {
   BREWER_SUPPLIES,
   MASON_TOOLS,
   SMITH_TOOLS,
 } from "~dtos/constants/equipment/tool";
 import { ArmorType } from "~dtos/enums/armor-type";
-import { PERCEPTION, SKILLS as ALL_SKILLS, INTIMIDATION } from "../skills";
-import { SpellName } from "../spells/basic-rules-2014/spell-name";
-import { ALL_SPELLS } from "../spells/spell";
-import {
-  filterPreciseLevelsSpells,
-  filterSpellClass,
-} from "~dtos/utils/spellsUtils";
 import { ClassName } from "~dtos/enums/class-name";
+import { Condition } from "~dtos/enums/conditions";
+import { DamageType } from "~dtos/enums/damage-type";
+import { DRACONIC_ANCESTRIES } from "~dtos/enums/draconic-ancestry/draconicAncestry";
+import { WeaponGroupName } from "~dtos/enums/equipment/weapon-classification";
 import { CHOOSABLE_LANGUAGES } from "~dtos/enums/languages/languages";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
+import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
 import {
   createDescriptionTable,
   createUnorderedListDescription,
 } from "~dtos/utils/descriptionsUtils";
-import { DRACONIC_ANCESTRIES } from "~dtos/enums/draconic-ancestry/draconicAncestry";
+import {
+  filterPreciseLevelsSpells,
+  filterSpellClass,
+} from "~dtos/utils/spellsUtils";
+import { SKILLS as ALL_SKILLS, INTIMIDATION, PERCEPTION } from "../skills";
+import { SpellName } from "../spells/basic-rules-2014/spell-name";
+import { ALL_SPELLS } from "../spells/spell";
 import { getFeatOptions } from "../utils/common-choice-utils";
-import { SlotRecharge } from "~dtos/enums/slot-recharge";
+import { SpeciesFeature } from "./species";
 
 export const DWARVEN_RESILIENCE: SpeciesFeature = {
   name: SpeciesFeatureName.DWARVEN_RESILIENCE,
-  conditionAdvantage: [Condition.POISONED],
+  conditionAdvantage: [{name: Condition.POISONED, en: "against being poisoned", fr: "contre le poison"}],
   damageResistance: [DamageType.POISON],
   descriptionEn: {
     paragraphs: [
@@ -180,7 +180,7 @@ export const DWARVEN_ARMOR_TRAINING: SpeciesFeature = {
 
 export const FEY_ANCESTRY: SpeciesFeature = {
   name: SpeciesFeatureName.FEY_ANCESTRY,
-  conditionAdvantage: [Condition.CHARMED],
+  conditionAdvantage: [ {name: Condition.CHARMED, en:"against being charmed", fr: "contre le charme"}],
   descriptionEn: {
     paragraphs: [
       {
@@ -504,7 +504,7 @@ export const LUCKY: SpeciesFeature = {
 
 export const BRAVE: SpeciesFeature = {
   name: SpeciesFeatureName.BRAVE,
-  conditionAdvantage: [Condition.FRIGHTENED],
+  conditionAdvantage: [{name: Condition.FRIGHTENED, en: "against being frightened", fr: "contre la peur"}],
   descriptionEn: {
     paragraphs: [
       {
@@ -571,7 +571,7 @@ export const NATURALLY_STEALTHY: SpeciesFeature = {
 
 export const STOUT_RESILIENCE: SpeciesFeature = {
   name: SpeciesFeatureName.STOUT_RESILIENCE,
-  conditionAdvantage: [Condition.POISONED],
+  conditionAdvantage: [{name: Condition.POISONED, en: "against being poisoned", fr: "contre le poison"}],
   damageResistance: [DamageType.POISON],
   descriptionEn: {
     paragraphs: [

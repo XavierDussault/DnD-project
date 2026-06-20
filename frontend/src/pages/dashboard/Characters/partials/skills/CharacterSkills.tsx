@@ -1,5 +1,4 @@
 import LongFrame from "@/assets/frame/LongFrame.svg?react";
-import Tippy from "@/components/Base/Tippy";
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
 import { SKILLS } from "~dtos/constants/skills";
 import { Character } from "~dtos/dto/character-dto";
@@ -73,12 +72,12 @@ export default function CharacterSkills({ character, characterSheet, equippedIte
           </div>
         </div>
         <div className="md:bottom-1.25 mt-auto text-center font-roboto-condensed text-sm font-bold uppercase md:absolute md:inset-x-0 md:flex md:justify-center md:bg-none md:p-0 md:text-[13px]">
-          <Tippy content="Manage" className="inline-flex items-center">
+          {/* <Tippy content="Manage" className="inline-flex items-center"> */}
             <span className="relative inline-flex cursor-pointer align-middle">
               {text.manageSkills}
             </span>
-            <span className="ml-0.75 bg-gear bg-size-[16px_16px] inline-block size-4 align-top"></span>
-          </Tippy>
+            {/* <span className="ml-0.75 bg-gear bg-size-[16px_16px] inline-block size-4 align-top"></span> */}
+          {/* </Tippy> */}
         </div>
       </section>
     </div>

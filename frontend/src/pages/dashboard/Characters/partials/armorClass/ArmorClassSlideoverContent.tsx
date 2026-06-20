@@ -75,11 +75,11 @@ export default function ArmorClassSlideoverContent({
           >
             {sourceIndex > 0 ? ", " : null}
             <span>{source.name}</span>
-            {source.requiresAttunement ? (
+            {source.requiresAttunement && (
               <span className="ml-0.75 inline-flex align-middle">
                 <AttunementIcon className="size-4" />
               </span>
-            ) : null}
+            )}
           </span>
         ))}
         {")"}

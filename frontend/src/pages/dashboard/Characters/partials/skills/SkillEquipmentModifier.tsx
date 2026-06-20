@@ -5,7 +5,7 @@ import Equipment from "~dtos/constants/equipment/equipment";
 import { Skill } from "~dtos/constants/skills";
 import { Character } from "~dtos/dto/character-dto";
 import { getSkillModifierText } from "../../utils/skillsUtils";
-import SkillModifierRow from "./SkillModifierRow";
+import SkillModifierRow from "../skillStatus/SkillModifierRow";
 
 interface Props {
     readonly character: Character;
@@ -15,9 +15,12 @@ interface Props {
     readonly equipmentNames: AllEquipmentNamesText;
     readonly equipmentDisadvantage: string
     readonly lang: string;
+    readonly iconSize?: "sm" | "md" | "lg";
+    readonly displaySource?: boolean;
+    readonly bonus?: number;
 }
 
-export default function SkillEquipmentModifier({ character, equipments, skill, advantage, lang, equipmentNames, equipmentDisadvantage }: Props) {
+export default function SkillEquipmentModifier({ character, equipments, skill, advantage, lang, equipmentNames, equipmentDisadvantage, iconSize = "md", displaySource = true, bonus }: Props) {
 
 
     return (equipments.length > 0 && equipments.map((item) => {
@@ -31,12 +34,19 @@ export default function SkillEquipmentModifier({ character, equipments, skill, a
                     label={skillModifierText}
                     source={getEquipmentName(item, lang, equipmentNames) ?? item.name}
                     sourceClassName={getRarityClassName(item.rarity)}
+                    iconSize={iconSize}
+                    displaySource={displaySource}
+                    bonus={bonus}
+
                 />
                 {hasDisadvantageOnEquipment ? <SkillModifierRow
                     hasAdvantage={advantage}
                     label={equipmentDisadvantage}
                     source={getEquipmentName(item, lang, equipmentNames) ?? item.name}
                     sourceClassName={getRarityClassName(item.rarity)}
+                    iconSize={iconSize}
+                    displaySource={displaySource}
+                    bonus={bonus}
                 /> : null}
             </>
         )

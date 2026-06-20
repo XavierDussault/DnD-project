@@ -77,6 +77,8 @@ export default function SkillSlideoverContent({
     }
   }
 
+  const hasModifierSection = advantageClassFeatures.length > 0 || advantageFeats.length > 0 || advantageItems.length > 0 || disadvantageItems.length > 0
+
   return (
     <>
       <CustomizableSection title={text.slideover.customizationTitle}>
@@ -129,6 +131,7 @@ export default function SkillSlideoverContent({
                   ])}
                   allowEmpty
                   hasRequiredValue={false}
+                  sortOptions={false}
                 />
               </div>
               <div className="flex-2 pl-1.25">
@@ -161,6 +164,7 @@ export default function SkillSlideoverContent({
                   ])}
                   allowEmpty
                   hasRequiredValue={false}
+                  sortOptions={false}
                 />
               </div>
               <div className="flex-2 pl-1.25">
@@ -178,13 +182,15 @@ export default function SkillSlideoverContent({
           </div>
         </div>
       </CustomizableSection >
-      <div>
-        <SkillClassFeatureModifier classFeatures={advantageClassFeatures} skill={skill} lang={lang} classFeatureNames={text.slideover.classFeaturesNames} />
-        <SkillFeatModifier feats={advantageFeats} skill={skill} lang={lang} featNames={text.slideover.featNames}  />
-        <SkillEquipmentModifier character={character} equipments={advantageItems} skill={skill} advantage={true} lang={lang} equipmentNames={text.slideover.equipmentNames} equipmentDisadvantage={text.slideover.equipmentDisadvantage} />
-        <SkillEquipmentModifier character={character} equipments={disadvantageItems} skill={skill} advantage={false} lang={lang} equipmentNames={text.slideover.equipmentNames} equipmentDisadvantage={text.slideover.equipmentDisadvantage} />
-      </div>
-      <div className="mt-2.5 border-t border-theme-1/60 pt-2.5">
+      {hasModifierSection && (
+        <div className="gap-y-1.25 my-2.5 flex flex-col border-b border-theme-1/60 pb-2.5">
+          <SkillClassFeatureModifier classFeatures={advantageClassFeatures} skill={skill} lang={lang} classFeatureNames={text.slideover.classFeaturesNames} />
+          <SkillFeatModifier feats={advantageFeats} skill={skill} lang={lang} featNames={text.slideover.featNames} />
+          <SkillEquipmentModifier character={character} equipments={advantageItems} skill={skill} advantage={true} lang={lang} equipmentNames={text.slideover.equipmentNames} equipmentDisadvantage={text.slideover.equipmentDisadvantage} />
+          <SkillEquipmentModifier character={character} equipments={disadvantageItems} skill={skill} advantage={false} lang={lang} equipmentNames={text.slideover.equipmentNames} equipmentDisadvantage={text.slideover.equipmentDisadvantage} />
+        </div>
+      )}
+      <div className="mt-2.5">
         {text.slideover.description[skillName]}
       </div>
     </>

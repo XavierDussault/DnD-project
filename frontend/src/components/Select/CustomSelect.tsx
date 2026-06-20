@@ -21,6 +21,7 @@ interface Props {
   readonly onChange?: (value: string) => void;
   readonly allowEmpty?: boolean;
   readonly hasRequiredValue?: boolean;
+  readonly sortOptions?: boolean;
 }
 
 function CustomSelect({
@@ -36,6 +37,7 @@ function CustomSelect({
   onChange = undefined,
   allowEmpty = false,
   hasRequiredValue = true,
+  sortOptions = true,
 }: Props) {
   const [isOpen, setIsOpen] = useState(false);
   const [openDirection, setOpenDirection] = useState("down");
@@ -165,6 +167,7 @@ function CustomSelect({
               isOpen={isOpen}
               openDirection={openDirection}
               value={value}
+              sortOptions={sortOptions}
               setIsOpen={setIsOpen}
               onChange={onChange}
             />

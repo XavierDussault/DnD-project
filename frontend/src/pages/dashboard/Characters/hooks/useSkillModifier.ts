@@ -3,13 +3,17 @@ import { Skill } from "~dtos/constants/skills";
 import { getAbilityScoreModifier } from "~dtos/constants/utils/classes-utils";
 import { Character } from "~dtos/dto/character-dto";
 import { CharacterSheet } from "~dtos/dto/character-sheet";
+import { Inventory } from "~dtos/dto/inventory";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ProficiencyLevel } from "~dtos/enums/Proficiency-level";
+import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
 import useCharacterClasses from "./useCharacterClasses";
+import useProficiencyLevelModifier from "./useProficiencyLevelModifier";
 
 export default function useSkillModifier(
   character: Character,
   characterSheet: CharacterSheet,
+  equippedItems: Inventory["items"],
   skill: Skill,
 ) {
   const characterClasses = useCharacterClasses(character);
@@ -61,6 +65,18 @@ export default function useSkillModifier(
     return ProficiencyLevel.NOT_PROFICIENT;
   }, [hasExpertise, isHalfProficient, isProficient, sheetProficiencyLevel]);
 
+ const proficiencyBonus = useProficiencyLevelModifier(
+    proficiencyLevel,
+    character,
+  );
+
+  const equipmentItemsBonus = useMemo(() => {
+    return equippedItems.reduce((totalBonus, item) => {
+      const equipment = getReferenceEquipment(item);
+      const skillBonus = equipment?.abilitiesBonus?.find((bonus) => bonus.ability === skillAbility)?.bonus;
+      return totalBonus + (skillBonus ?? 0);
+    }, 0)}, [equippedItems, skillAbility]);
+
   const overrided = Boolean(magicBonus.score || additionalBonus.score);
   const proficiencyLevelOverrided = Boolean(sheetProficiencyLevel?.level);
   const abilityOverride = Boolean(statOverride.ability);
@@ -76,15 +92,6 @@ export default function useSkillModifier(
     };
   }
 
-  let proficiencyBonus = 0;
-  if (proficiencyLevel === ProficiencyLevel.EXPERTISE) {
-    proficiencyBonus = character.proficiencyBonus * 2;
-  } else if (proficiencyLevel === ProficiencyLevel.PROFICIENT) {
-    proficiencyBonus = character.proficiencyBonus;
-  } else if (proficiencyLevel === ProficiencyLevel.HALF_PROFICIENT) {
-    proficiencyBonus = Math.floor(character.proficiencyBonus / 2);
-  }
-
   return {
     skillAbility,
     proficiencyLevel,
@@ -94,6 +101,7 @@ export default function useSkillModifier(
     modifier:
       abilityModifier +
       proficiencyBonus +
+      equipmentItemsBonus +
       (magicBonus.score ?? 0) +
       (additionalBonus.score ?? 0),
   };

@@ -37,7 +37,8 @@ export default function CharacterSkill({
     abilityOverride,
     overrided,
     skillAbility,
-  } = useSkillModifier(character, characterSheet, skill);
+  } = useSkillModifier(character, characterSheet,equippedItems, skill);
+
   const { hasAdvantage,
     hasDisadvantage,
     advantageItems,

@@ -2558,6 +2558,7 @@ const WAR_CASTER: Feat = {
   prerequesite: canCastSpellPrerequiite,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  savingThrowAdvantage: [{name: Ability.CONSTITUTION, en:"to maintain concentration", fr:"pour maintenir sa concentration"}],
   descriptionEn: {
     paragraphs: [
       {

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import type { CharacterSheetSlideoverState } from "./CharacterSheetSlideover.context";
 import { useCharacterSheetSlideover } from "./useCharacterSheetSlideover";
 
@@ -7,12 +7,18 @@ export function useSlideoverContent(
   activeKey: string,
   dependencies: React.DependencyList,
 ) {
-  const { updateSlider, isOpen, activeKey: currentActiveKey } = useCharacterSheetSlideover();
+  const {
+    updateSlider,
+    isOpen,
+    activeKey: currentActiveKey,
+  } = useCharacterSheetSlideover();
+
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const stableConfig = useMemo(() => config, dependencies);
 
   useEffect(() => {
     if (isOpen && currentActiveKey === activeKey) {
-      updateSlider(config);
+      updateSlider(stableConfig);
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isOpen, currentActiveKey, activeKey, ...dependencies]);
+  }, [isOpen, currentActiveKey, activeKey, stableConfig, updateSlider]);
 }

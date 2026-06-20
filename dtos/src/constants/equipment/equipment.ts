@@ -15,6 +15,7 @@ import {
   WeaponProperty,
 } from "~dtos/enums/equipment/weapon-classification";
 import { Language } from "~dtos/enums/languages/languages";
+import ConditionAdvantage from "~dtos/types/condition-advantage";
 import { LimitedUse } from "~dtos/types/limited-use";
 import RuleReference from "~dtos/types/rule-reference";
 import SkillAdvantage from "~dtos/types/skill-advantage";
@@ -53,10 +54,11 @@ export default interface Equipment extends DescriptionText, RuleReference {
   skillAdvantage?: SkillAdvantage[];
   skillDisadvantage?: SkillAdvantage[];
   spellSavingThrowAdvantage?: boolean;
+  spellAndMagicAdvantage?: boolean;
   damageResistance?: DamageType[];
   damageImmunity?: DamageType[];
   damageVulnerability?: DamageType[];
-  conditionAdvantage?: Condition[];
+  conditionAdvantage?: ConditionAdvantage[];
   conditionImmunity?: Condition[];
   attackBonus?: number;
   damageBonus?: number;

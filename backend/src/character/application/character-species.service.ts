@@ -1,13 +1,13 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { Character } from '../domain/character';
-import { CharacterChoiceService } from './choice/character-choices.service';
-import { CharacterProficiencyService } from './character-proficiencies.service';
+import { Specie, SpecieCore } from '~dtos/constants/species/species';
 import { SpeciesName } from '~dtos/enums/species/species-name';
 import {
   findGlobalSpecies,
   mergeSpeciesFeatures,
 } from '~dtos/utils/speciesUtils';
-import { Specie, SpecieCore } from '~dtos/constants/species/species';
+import { Character } from '../domain/character';
+import { CharacterProficiencyService } from './character-proficiencies.service';
+import { CharacterChoiceService } from './choice/character-choices.service';
 @Injectable()
 export class CharacterSpeciesService {
   constructor(
@@ -62,7 +62,7 @@ export class CharacterSpeciesService {
     character.size = parentSpecies.size;
 
     character.conditionAdvantage = newSpeciesFeatures.flatMap(
-      (feat) => feat.conditionAdvantage ?? [],
+      (feat) => feat.conditionAdvantage?.map((adv) => adv.name) ?? [],
     );
     character.damageResistance = newSpeciesFeatures.flatMap(
       (feat) => feat.damageResistance ?? [],

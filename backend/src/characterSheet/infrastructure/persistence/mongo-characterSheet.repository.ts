@@ -73,7 +73,7 @@ export class MongoCharacterSheetRepository extends BaseCharacterSheetRepository<
     data: CharacterSheetBaseData,
   ): Promise<CharacterSheetBaseData> {
     try {
-      return this.prisma.characterSheet.upsert({
+      return await this.prisma.characterSheet.upsert({
         where: { id: data.id },
         update: {
           characterId: data.characterId,

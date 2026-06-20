@@ -12,6 +12,7 @@ import {
 import { Language } from "~dtos/enums/languages/languages";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import AbilityAdvantage from "~dtos/types/ability-advantage";
 import { LimitedUse } from "~dtos/types/limited-use";
 import { OptionGroup } from "~dtos/types/options";
 import RuleReference from "~dtos/types/rule-reference";
@@ -56,7 +57,10 @@ export interface CharacterClass extends Class {
     upgrades: Partial<ProficienciesOptions>;
   }[];
   spellCastingMethod?: SpellCastingMethod;
-  startingEquipment:{equipment:{groups:StartingEquipmentItem[][]}, gold:{diceAmount: number, multiplied:boolean}}
+  startingEquipment: {
+    equipment: { groups: StartingEquipmentItem[][] };
+    gold: { diceAmount: number; multiplied: boolean };
+  };
   subclasses: SubClass[];
   multiclassRequirements: Ability | Ability[] | { or: Ability[] };
 }
@@ -80,6 +84,7 @@ export interface ClassFeature extends DescriptionText {
   spellSavingThrowAdvantage?: boolean;
   initiativeAdvantage?: boolean;
   skillAdvantage?: SkillAdvantage[];
+  savingThrowAdvantage?: AbilityAdvantage[];
 }
 
 export interface Feature extends DescriptionText {
@@ -91,7 +96,9 @@ export interface Feature extends DescriptionText {
   uses?: LimitedUse;
   spellSavingThrowAdvantage?: boolean;
   initiativeAdvantage?: boolean;
-  skillAdvantage?: SkillAdvantage[];}
+  skillAdvantage?: SkillAdvantage[];
+  savingThrowAdvantage?: AbilityAdvantage[];
+}
 
 export interface ClassTableColumn {
   key: string;

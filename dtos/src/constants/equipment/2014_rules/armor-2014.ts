@@ -420,6 +420,6 @@ export const ARMORS_2014: Armor[] = [
       true,
     ),
     name: EquipmentName.SPELLGUARD_SHIELD,
-    spellSavingThrowAdvantage: true,
+    spellAndMagicAdvantage: true,
   },
 ];

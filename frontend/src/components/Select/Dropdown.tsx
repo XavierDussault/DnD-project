@@ -22,6 +22,7 @@ interface DropdownProps {
   readonly value?: string | null;
   readonly isOpen: boolean;
   readonly openDirection: string;
+  readonly sortOptions: boolean;
   readonly setIsOpen: (isOpen: boolean) => void;
   readonly onChange?: (value: string) => void;
 }
@@ -37,6 +38,7 @@ export default function Dropdown({
   value = undefined,
   isOpen,
   openDirection,
+  sortOptions,
   setIsOpen,
   onChange = undefined,
 }: DropdownProps) {
@@ -65,7 +67,7 @@ export default function Dropdown({
 
   useEffect(() => {
     if (!isOpen) {
-      return () => {};
+      return () => { };
     }
 
     const handleScroll = (event: Event) => {
@@ -88,7 +90,7 @@ export default function Dropdown({
     };
   }, [isOpen, dropdownRef, setIsOpen]);
 
-  const sortOptions = (a: Option, b: Option) =>
+  const optionsSort = (a: Option, b: Option) =>
     !Number.isNaN(Number(a.value)) && !Number.isNaN(Number(b.value))
       ? Number(a.value) - Number(b.value)
       : a.text.localeCompare(b.text);
@@ -111,22 +113,19 @@ export default function Dropdown({
               <option className="px-3 py-1 font-bold">
                 {sectionsText[section.section as keyof SectionText]}
               </option>
-              {section.options
-                .sort(sortOptions)
-                .map((option, index) =>
-                  renderOption(
-                    option,
-                    `${sectionKey}_${index}_${option.value}`,
-                  ),
-                )}
+              {(sortOptions ? [...section.options].sort(optionsSort) : section.options).map((option, index) =>
+                renderOption(
+                  option,
+                  `${sectionKey}_${index}_${option.value}`,
+                ),
+              )}
             </div>
           )
         );
       });
     }
-    return (options as Option[])
-      .sort(sortOptions)
-      .map((option, index) => renderOption(option, `${index}_${option.value}`));
+    const optionsList: Option[] = sortOptions ? [...(options as Option[])].sort(optionsSort) : (options as Option[]);
+    return optionsList.map((option, index) => renderOption(option, `${index}_${option.value}`));
   };
 
   const renderOption = (option: Option, key: string) => {
@@ -143,9 +142,8 @@ export default function Dropdown({
   const dropdown = (
     <div
       style={style}
-      className={`z-100! overflow-hidden rounded-md bg-white shadow-lg transition-all duration-200 ${
-        isOpen ? "max-h-50 border" : "max-h-0"
-      }`}
+      className={`z-100! overflow-hidden rounded-md bg-white shadow-lg transition-all duration-200 ${isOpen ? "max-h-50 border" : "max-h-0"
+        }`}
     >
       <div ref={dropdownRef} className="overflow-hidden">
         <div
