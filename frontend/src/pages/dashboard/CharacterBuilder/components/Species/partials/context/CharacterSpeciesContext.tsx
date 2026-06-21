@@ -1,7 +1,7 @@
+import useCharacterSpecies from "@/pages/dashboard/Characters/hooks/useCharacterSpecies";
 import { useMemo } from "react";
 import { Character } from "~dtos/dto/character-dto";
 import { CharacterSpecieContext } from "../hooks/useCharacterSpeciesContext";
-import { findGlobalSpecies } from "~dtos/utils/speciesUtils";
 
 interface ProviderProps extends React.PropsWithChildren {
   readonly character?: Character;
@@ -10,10 +10,8 @@ interface ProviderProps extends React.PropsWithChildren {
 export function CharacterSpeciesProvider({
   character = undefined,
   children,
-}: ProviderProps) {
-  const { referenceSpecies, parentSpecies } = character?.species
-    ? findGlobalSpecies(character.species)
-    : { referenceSpecies: null, parentSpecies: null };
+}: Readonly<ProviderProps>) {
+  const { referenceSpecies, parentSpecies } = useCharacterSpecies(character)
 
   const contextValue = useMemo(
     () => ({ character, referenceSpecies, parentSpecies }),

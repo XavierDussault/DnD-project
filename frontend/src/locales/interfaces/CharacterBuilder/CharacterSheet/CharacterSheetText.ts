@@ -24,6 +24,13 @@ export default interface CharacterSheetText {
       generalRules: string;
     };
   };
+  heroicInspiration: {
+    heroicInspiration: string;
+    description: string;
+    onlyOne: string;
+    gainInspiration: string;
+    otherRules: string;
+  };
   initiative: {
     label: string;
     slideover: {
@@ -112,7 +119,7 @@ export default interface CharacterSheetText {
     speciesFeaturesNames: SpeciesFeatureNameText;
     featNames: FeatText;
     slideover: {
-      savingThrowModifiers:string;
+      savingThrowModifiers: string;
       customizationTitle: string;
       description: string;
       howToRoll: string;

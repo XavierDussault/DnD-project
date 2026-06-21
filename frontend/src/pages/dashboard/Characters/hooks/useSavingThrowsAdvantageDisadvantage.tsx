@@ -1,3 +1,4 @@
+import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
 import { useMemo } from "react";
 import { Character } from "~dtos/dto/character-dto";
 import { EquipmentItem, Inventory } from "~dtos/dto/inventory";
@@ -5,32 +6,40 @@ import { Ability } from "~dtos/enums/ability";
 import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
 import { getReferenceFeat } from "~dtos/utils/speciesUtils";
 import { isAbilityWithEquipmentDisadvantage } from "../../Equipment/utils/equipment-utils";
+import { groupSavingThrowModifiers } from "../utils/skillsUtils";
 import useCharacterClasses from "./useCharacterClasses";
+import useCharacterSpecies from "./useCharacterSpecies";
 
 export default function useSavingThrowsAdvantageDisadvantage(
     character: Character,
     equippedItems: Inventory["items"],
+    text: CharacterSheetText["savingThrows"],
+    lang: string,
 ) {
     const characterClasses = useCharacterClasses(character);
+    const { speciesFeatures } = useCharacterSpecies(character);
 
     return useMemo(() => {
         const hasItemAdvantage = (item: EquipmentItem) => {
             const equipment = getReferenceEquipment(item);
             return (
-                equipment?.spellSavingThrowAdvantage || equipment?.spellAndMagicAdvantage
+                equipment?.spellSavingThrowAdvantage ||
+                equipment?.spellAndMagicAdvantage ||
+                equipment?.conditionAdvantage?.length
             );
         };
 
         const hasItemBonus = (item: EquipmentItem) => {
             const equipment = getReferenceEquipment(item);
-            return (
-                equipment?.savingThrowBonus
-            );
+            return equipment?.savingThrowBonus;
         };
 
         const hasItemDisadvantage = (item: EquipmentItem) => {
             const equipment = getReferenceEquipment(item);
-            return isAbilityWithEquipmentDisadvantage(character, Ability.DEXTERITY, equipment) || isAbilityWithEquipmentDisadvantage(character, Ability.STRENGTH, equipment);
+            return (
+                isAbilityWithEquipmentDisadvantage(character, Ability.DEXTERITY, equipment) ||
+                isAbilityWithEquipmentDisadvantage(character, Ability.STRENGTH, equipment)
+            );
         };
 
         const advantageItems = equippedItems
@@ -54,6 +63,10 @@ export default function useSavingThrowsAdvantageDisadvantage(
             (feature) => feature.savingThrowAdvantage?.length,
         );
 
+        const advantageSpeciesFeatures = speciesFeatures.filter(
+            (feature) => feature.conditionAdvantage?.length,
+        );
+
         const featChoices = [
             character.choices.classSelection,
             character.choices.species,
@@ -69,18 +82,26 @@ export default function useSavingThrowsAdvantageDisadvantage(
             (feat) => feat.savingThrowAdvantage?.length,
         );
 
-        return {
+        const modifierEntries = groupSavingThrowModifiers(
             advantageItems,
             disadvantageItems,
-            advantageClassFeatures,
-            advantageFeats,
             bonusItems,
+            advantageClassFeatures,
+            advantageSpeciesFeatures,
+            advantageFeats,
+            text,
+            lang,
+        );
+
+        return {
+            modifierEntries,
             hasAdvantage:
                 advantageItems.length > 0 ||
                 advantageClassFeatures.length > 0 ||
+                advantageSpeciesFeatures.length > 0 ||
                 advantageFeats.length > 0,
             hasDisadvantage: disadvantageItems.length > 0,
-            hasItemBonus: bonusItems.length > 0,
+            hasBonus: bonusItems.length > 0,
         };
-    }, [equippedItems, characterClasses, character]);
+    }, [equippedItems, characterClasses, speciesFeatures, character, text, lang]);
 }
