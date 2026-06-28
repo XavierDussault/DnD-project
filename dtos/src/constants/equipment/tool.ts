@@ -1,11 +1,10 @@
-import Money from "~dtos/dto/money";
-import { ToolCategory } from "../../enums/equipment/tools/tool-category";
-import { MoneyType } from "../../enums/money-type";
-import { ToolName } from "../../enums/equipment/tools/tool-name";
-import Equipment from "./equipment";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
-import { Source } from "~dtos/enums/source";
 import { Rarity } from "~dtos/enums/equipment/rarity";
+import { Source } from "~dtos/enums/source";
+import { Tool } from "~dtos/types/tool.type";
+import { ToolCategory } from "../../enums/equipment/tools/tool-category";
+import { ToolName } from "../../enums/equipment/tools/tool-name";
+import { MoneyType } from "../../enums/money-type";
 
 const descriptionEn = (category: ToolCategory, textEn?: string) => {
   switch (category) {
@@ -52,25 +51,6 @@ const base = (category: ToolCategory, textEn?: string, textFr?: string) => ({
     paragraphs: [{ content: [descriptionFr(category, textFr)] }],
   },
 });
-export interface Tool extends Equipment {
-  category: ToolCategory;
-  cost: Money;
-  weight: number;
-}
-
-export interface Vehicle extends Tool {
-  toolName: ToolName.VEHICLES_LAND | ToolName.VEHICLES_WATER | ToolName.VEHICLES_AIR;
-  cost: Money;
-  speed?: number;
-}
-
-export interface WaterVehicle extends Vehicle {
-  speed: number;
-}
-
-export interface AirVehicle extends Vehicle {
-  speed: number;
-}
 
 export const ALCHEMIST_SUPPLIES: Tool = {
   ...base(ToolCategory.ARTISAN),

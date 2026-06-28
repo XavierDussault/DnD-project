@@ -5,11 +5,11 @@ import { toastSuccess } from "@/utils/notification";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
-  CharacterClass,
   CLASSES,
 } from "~dtos/constants/classes/character-class";
 import { ClassName } from "~dtos/enums/class-name";
 import { Source } from "~dtos/enums/source";
+import { CharacterClass } from "~dtos/types/character-class.type";
 import ClassList from "./ClassList";
 import ClassDetailModal from "./partials/ClassModal/ClassDetailModal";
 import { CharacterClassProvider } from "./partials/context/CharacterClassContext";

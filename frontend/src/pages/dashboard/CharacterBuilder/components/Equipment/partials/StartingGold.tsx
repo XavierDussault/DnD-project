@@ -3,7 +3,7 @@ import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/Equipmen
 import { handleKeyboardEvent } from "@/utils/eventHelper";
 import { useMemo } from "react";
 import { useFormContext } from "react-hook-form";
-import { CharacterClass } from "~dtos/constants/classes/character-class";
+import { CharacterClass } from "~dtos/types/character-class.type";
 
 interface Props {
   readonly sectionText: BuilderEquipmentText["startingEquipment"];

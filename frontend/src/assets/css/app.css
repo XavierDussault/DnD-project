@@ -46,7 +46,7 @@
     --bg-chevron-black: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2300000095' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
     --bg-upgrade-icon: url('https://www.dndbeyond.com/Content/Skins/Waterdeep/images/icons/menu_items/levelup.svg');
     --bg-downgrade-icon: url('https://www.dndbeyond.com/Content/Skins/Waterdeep/images/icons/menu_items/leveldown.svg');
-    --bg-gear: url('	https://www.dndbeyond.com/Content/Skins/Waterdeep/images/icons/gear-grey.svg');
+    --bg-gear: url('https://www.dndbeyond.com/Content/Skins/Waterdeep/images/icons/gear-grey.svg');
 
   }
 
@@ -234,7 +234,7 @@
   .bg-chevron-black { background-image: var(--bg-chevron-black); }
   .bg-upgrade-icon { background-image: var(--bg-upgrade-icon); }
   .bg-downgrade-icon { background-image: var(--bg-downgrade-icon); }
-  .bg-gear { background: 50% transparent var(--bg-gear); }
+  .bg-gear { background-image: var(--bg-gear); }
 
   .font-roboto { font-family: var(--font-roboto); }
   .font-roboto-condensed { font-family: var(--font-roboto-condensed); }

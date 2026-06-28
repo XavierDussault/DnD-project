@@ -1,11 +1,12 @@
 import { Injectable } from '@nestjs/common';
-import { Class, CLASSES } from '~dtos/constants/classes/character-class';
+import { CLASSES } from '~dtos/constants/classes/character-class';
 import { AbilityScore } from '~dtos/dto/character-dto';
 import { Ability } from '~dtos/enums/ability';
 import { Condition } from '~dtos/enums/conditions';
 import { DamageType } from '~dtos/enums/damage-type';
 import { FeatName } from '~dtos/enums/feat-name';
 import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
+import { Class } from '~dtos/types/character-class.type';
 import {
   findGlobalSpecies,
   mergeSpeciesFeatures,

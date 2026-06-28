@@ -1,14 +1,7 @@
 import { Injectable } from '@nestjs/common';
-import { Background } from '~dtos/constants/background/background';
-import {
-  CharacterClass,
-  ProficienciesOptions,
-  SubClass,
-} from '~dtos/constants/classes/character-class';
-import { Tool, TOOLS_2014 } from '~dtos/constants/equipment/tool';
+import { TOOLS_2014 } from '~dtos/constants/equipment/tool';
 import { FEATS_2014 } from '~dtos/constants/feats-2014';
 import { Skill, SKILLS } from '~dtos/constants/skills';
-import { Specie, SpecieCore } from '~dtos/constants/species/species';
 import { Ability } from '~dtos/enums/ability';
 import { ArmorType } from '~dtos/enums/armor-type';
 import {
@@ -17,6 +10,14 @@ import {
 } from '~dtos/enums/equipment/weapon-classification';
 import { ALL_LANGUAGES, Language } from '~dtos/enums/languages/languages';
 import { SubClassName } from '~dtos/enums/subclass-name';
+import { Background } from '~dtos/types/background.type';
+import {
+  CharacterClass,
+  ProficienciesOptions,
+  SubClass,
+} from "~dtos/types/character-class.type";
+import { Specie, SpecieCore } from "~dtos/types/species.type";
+import { Tool } from '~dtos/types/tool.type';
 import { findReferenceBackground } from '~dtos/utils/backgroundUtils';
 import {
   findReferenceClass,
@@ -300,7 +301,7 @@ export class CharacterProficiencyService {
       if (value && !preserved.has(value)) {
         character.proficiencies[key] = this.getProficiencyMap(character)[
           key
-        ].filter((prof) => this.getProficiencyValue(prof) !== value) as never[];
+        ].filter((prof) => this.getProficiencyValue(prof) !== value);
       }
     });
   }

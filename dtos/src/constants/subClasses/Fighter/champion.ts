@@ -1,9 +1,9 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
+import { getFightingStyleOptionGroups } from "~dtos/constants/utils/classes-utils";
+import { ClassName } from "~dtos/enums/class-name";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
-import { ClassName } from "~dtos/enums/class-name";
-import { getFightingStyleOptionGroups } from "~dtos/constants/utils/classes-utils";
+import { SubClass } from "~dtos/types/character-class.type";
 
 export const CHAMPION: SubClass = {
   name: SubClassName.CHAMPION,

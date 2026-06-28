@@ -1,14 +1,14 @@
 import EmptyDataComponent from "@/components/EmptyDataComponent";
-import Spell from "~dtos/constants/spells/spell";
-import SpellCard from "./SpellCard/SpellCard";
 import SpellCardText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellCardText";
-import { Character } from "~dtos/dto/character-dto";
 import useCharacterClass from "@/pages/dashboard/Characters/hooks/useCharacterClass";
+import { Character } from "~dtos/dto/character-dto";
+import { SpellCastingMethod } from "~dtos/types/character-class.type";
+import Spell from "~dtos/types/spell.type";
 import { filterPreciseLevelsSpells } from "~dtos/utils/spellsUtils";
-import { SpellCastingMethod } from "~dtos/constants/classes/character-class";
-import { useSubClassSpells } from "../hooks/useSubClassSpells";
-import { useCharacterClassContext } from "../hooks/useCharacterClassContext";
 import { SpellSectionIds } from "../../utils/spell-section-ids";
+import { useCharacterClassContext } from "../hooks/useCharacterClassContext";
+import { useSubClassSpells } from "../hooks/useSubClassSpells";
+import SpellCard from "./SpellCard/SpellCard";
 
 interface Props {
   readonly spells: Spell[];

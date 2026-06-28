@@ -1,11 +1,11 @@
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
-import { Feature } from "~dtos/constants/classes/character-class";
 import Equipment from "~dtos/constants/equipment/equipment";
-import { SpeciesFeature } from "~dtos/constants/species/species";
 import { Ability } from "~dtos/enums/ability";
-import AbilityAdvantage from "~dtos/types/ability-advantage";
-import { Feat } from "~dtos/types/feats";
-import SkillAdvantage from "~dtos/types/skill-advantage";
+import AbilityAdvantage from "~dtos/types/ability-advantage.type";
+import { Feature } from "~dtos/types/character-class.type";
+import { Feat } from "~dtos/types/feats.type";
+import SkillAdvantage from "~dtos/types/skill-advantage.type";
+import { SpeciesFeature } from "~dtos/types/species.type";
 import { getEquipmentName } from "../../CharacterBuilder/components/Equipment/utils/equipmentUtils";
 import { getRarityClassName } from "../../Equipment/utils/equipment-utils";
 

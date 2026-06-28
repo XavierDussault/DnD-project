@@ -10,6 +10,7 @@ import {
 } from "~dtos/enums/equipment/weapon-classification";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import { CharacterClass } from "~dtos/types/character-class.type";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
 import {
@@ -25,7 +26,7 @@ import {
   getAbilityScoresImprovementBaseOptions,
   getRageCharges,
 } from "../utils/classes-utils";
-import { CharacterClass } from "./character-class";
+
 
 export const BARBARIAN_2014: CharacterClass = {
   type: ClassName.BARBARIAN,
@@ -475,6 +476,12 @@ export const BARBARIAN_2014: CharacterClass = {
     {
       name: ClassFeatureName.PRIMAL_CHAMPION,
       levels: [20],
+      abilityIncrease: [
+        {
+          abilities: [Ability.STRENGTH, Ability.CONSTITUTION],
+          score: 4,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {

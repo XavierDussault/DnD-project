@@ -3,11 +3,11 @@ import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { FeatName } from "~dtos/enums/feat-name";
 import DescriptionText, { ShortDescription } from "~dtos/utils/DescriptionText";
-import AbilityAdvantage from "./ability-advantage";
-import { LimitedUse } from "./limited-use";
-import { OptionGroup } from "./options";
-import RuleReference from "./rule-reference";
-import SkillAdvantage from "./skill-advantage";
+import AbilityAdvantage from "./ability-advantage.type";
+import { LimitedUse } from "./limited-use.type";
+import { OptionGroup } from "./options.type";
+import RuleReference from "./rule-reference.type";
+import SkillAdvantage from "./skill-advantage.type";
 
 export interface Feat extends DescriptionText, RuleReference {
   name: FeatName;

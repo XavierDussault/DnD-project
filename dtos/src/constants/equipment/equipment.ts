@@ -1,4 +1,3 @@
-import ArmorCategory from "~dtos/constants/equipment/armor-category";
 import { Character } from "~dtos/dto/character-dto";
 import Money from "~dtos/dto/money";
 import { Ability } from "~dtos/enums/ability";
@@ -15,13 +14,14 @@ import {
   WeaponProperty,
 } from "~dtos/enums/equipment/weapon-classification";
 import { Language } from "~dtos/enums/languages/languages";
-import ConditionAdvantage from "~dtos/types/condition-advantage";
-import { LimitedUse } from "~dtos/types/limited-use";
-import RuleReference from "~dtos/types/rule-reference";
-import SkillAdvantage from "~dtos/types/skill-advantage";
+import ArmorCategory from "~dtos/types/armor-category.type";
+import ConditionAdvantage from "~dtos/types/condition-advantage.type";
+import { LimitedUse } from "~dtos/types/limited-use.type";
+import RuleReference from "~dtos/types/rule-reference.type";
+import SkillAdvantage from "~dtos/types/skill-advantage.type";
+import { WeaponGroup } from "~dtos/types/weapon-group.type";
 import DescriptionText from "~dtos/utils/DescriptionText";
 import { SpellName } from "../spells/basic-rules-2014/spell-name";
-import { WeaponGroup } from "./weapon-group";
 
 export type AllEquipmentNames =
   | EquipmentName
@@ -106,3 +106,10 @@ export interface EquipmentPackItem {
   equipmentName: EquipmentName | ToolName | WeaponGroupName;
   quantity: number;
 }
+
+export const meetsSpellCastingAtunementCondition = {
+  en: "requires attunement by a Spellcaster",
+  fr: "harmonisation requise avec un lanceur de sorts",
+  condition: (character: Character) => character.spells.length > 0,
+};
+

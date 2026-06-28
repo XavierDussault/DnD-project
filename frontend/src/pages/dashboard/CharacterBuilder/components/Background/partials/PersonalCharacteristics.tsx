@@ -1,11 +1,11 @@
-import { useState } from "react";
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
-import { BackgroundCharacteristics } from "~dtos/constants/background/background";
-import ToggableHeader from "../../ToggableHeader";
+import { useState } from "react";
 import { Character } from "~dtos/dto/character-dto";
-import PersonalCharacteristicsSection from "./PersonalCharacteristicsSection";
+import { BackgroundCharacteristics } from "~dtos/types/background.type";
 import { ShortDescription } from "~dtos/utils/DescriptionText";
 import ToggableBody from "../../ToggableBody";
+import ToggableHeader from "../../ToggableHeader";
+import PersonalCharacteristicsSection from "./PersonalCharacteristicsSection";
 
 interface Props {
   readonly text: BuilderBackgroundText;

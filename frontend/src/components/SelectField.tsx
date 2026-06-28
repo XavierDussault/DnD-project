@@ -1,5 +1,5 @@
 import { useController } from "react-hook-form";
-import { Option } from "~dtos/types/options";
+import { Option } from "~dtos/types/options.type";
 import { FormLabel } from "./Base/Form";
 
 interface Props {

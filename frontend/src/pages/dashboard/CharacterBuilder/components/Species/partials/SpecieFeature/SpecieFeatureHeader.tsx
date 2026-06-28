@@ -1,11 +1,11 @@
+import SpecieModalText from "@/locales/interfaces/CharacterBuilder/Species/SpecieModalText";
+import SpeciesNameText from "@/locales/interfaces/CharacterBuilder/Species/SpeciesNameText";
+import { SpeciesName } from "~dtos/enums/species/species-name";
+import { OptionGroup } from "~dtos/types/options.type";
+import { SpeciesFeature } from "~dtos/types/species.type";
 import TogglableLayout, {
   TogglableLayoutProps,
 } from "../../../TogglableLayout";
-import { SpeciesFeature } from "~dtos/constants/species/species";
-import SpecieModalText from "@/locales/interfaces/CharacterBuilder/Species/SpecieModalText";
-import { SpeciesName } from "~dtos/enums/species/species-name";
-import SpeciesNameText from "@/locales/interfaces/CharacterBuilder/Species/SpeciesNameText";
-import { OptionGroup } from "~dtos/types/options";
 
 interface Props extends TogglableLayoutProps {
   readonly feature: SpeciesFeature;

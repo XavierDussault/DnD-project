@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Control, Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { twMerge } from "tailwind-merge";
-import { Option, SectionedOptions } from "~dtos/types/options";
+import { Option, SectionedOptions } from "~dtos/types/options.type";
 import FormLabel from "../Base/Form/FormLabel";
 import Lucide from "../Base/Lucide";
 import Dropdown from "./Dropdown";

@@ -1,9 +1,9 @@
 import { createContext, useContext } from "react";
+import { Character, ClassLevel } from "~dtos/dto/character-dto";
 import {
   CharacterClass,
   SubClass,
-} from "~dtos/constants/classes/character-class";
-import { Character, ClassLevel } from "~dtos/dto/character-dto";
+} from "~dtos/types/character-class.type";
 
 export interface CharacterClassContextProps {
   readonly character?: Character;

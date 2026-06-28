@@ -1,6 +1,12 @@
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
-import Spell from "../spell";
+import { Ability } from "~dtos/enums/ability";
+import { ClassName } from "~dtos/enums/class-name";
+import { Source } from "~dtos/enums/source";
+import { SpellComponent } from "~dtos/enums/spells/spellComponents";
 import { TimeUnit } from "~dtos/enums/time-unit";
+import Spell from "~dtos/types/spell.type";
+import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
+import { CUBE, SPHERE } from "../area-shape";
 import {
   ABJURATION,
   CONJURATION,
@@ -11,12 +17,6 @@ import {
   NECROMANCY,
   TRANSMUTATION,
 } from "../school-of-magic";
-import { Source } from "~dtos/enums/source";
-import { ClassName } from "~dtos/enums/class-name";
-import { Ability } from "~dtos/enums/ability";
-import { CUBE, SPHERE } from "../area-shape";
-import { SpellComponent } from "~dtos/enums/spells/spellComponents";
-import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 
 export const ACID_SPLASH: Spell = {
   name: SpellName.ACID_SPLASH,

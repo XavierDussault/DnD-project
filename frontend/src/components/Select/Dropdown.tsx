@@ -1,14 +1,14 @@
 import SectionText from "@/locales/interfaces/SourceCategoryText";
 import {
-  CSSProperties,
-  RefObject,
-  useEffect,
-  useLayoutEffect,
-  useState,
+    CSSProperties,
+    RefObject,
+    useEffect,
+    useLayoutEffect,
+    useState,
 } from "react";
 import { createPortal } from "react-dom";
 import { ControllerRenderProps } from "react-hook-form";
-import { Option, SectionedOptions } from "~dtos/types/options";
+import { Option, SectionedOptions } from "~dtos/types/options.type";
 import SelectOption from "./SelectOption";
 
 interface DropdownProps {

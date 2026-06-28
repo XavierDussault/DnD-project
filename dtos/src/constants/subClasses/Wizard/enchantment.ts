@@ -1,8 +1,8 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { SubClass } from "~dtos/types/character-class.type";
 
 export const SCHOOL_OF_ENCHANTMENT: SubClass = {
   name: SubClassName.SCHOOL_OF_ENCHANTMENT,

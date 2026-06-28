@@ -1,6 +1,6 @@
 import { AllEquipmentNamesText } from "@/locales/interfaces/CharacterBuilder/Equipment/EquipmentCardText";
 import Equipment, { Armor } from "~dtos/constants/equipment/equipment";
-import { getAbilityScoreModifier } from "~dtos/constants/utils/classes-utils";
+import { getAbilityScoreModifier } from "~dtos/constants/utils/abilities-utils";
 import { Character } from "~dtos/dto/character-dto";
 import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { Inventory } from "~dtos/dto/inventory";
@@ -81,10 +81,12 @@ export function getArmorClassBreakdown(
   const constitutionModifier = getAbilityScoreModifier(
     Ability.CONSTITUTION,
     character.abilityScores,
+    equippedItems,
   );
   const wisdomModifier = getAbilityScoreModifier(
     Ability.WISDOM,
     character.abilityScores,
+    equippedItems,
   );
 
   const armorItems = getEquippedArmorItems(equippedItems).filter(

@@ -1,29 +1,31 @@
 import i18next from "i18next";
 import { BACKGROUNDS } from "~dtos/constants/background/background";
-import {
-  OptionGroup,
-  Option,
-  SectionedOptions,
-  DescribedOption,
-} from "~dtos/types/options";
+import { THIEVES_TOOLS } from "~dtos/constants/equipment/tool";
 import { ALL_FIGHTING_STYLES } from "~dtos/constants/fighting-style";
 import { Skill } from "~dtos/constants/skills";
+import { getTotalAbilityScore } from "~dtos/constants/utils/abilities-utils";
 import { Character } from "~dtos/dto/character-dto";
+import { Inventory } from "~dtos/dto/inventory";
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { BackgroundName } from "~dtos/enums/background/background-name";
-import { FightingStyleName } from "~dtos/enums/fighting-style-name";
-import { LanguageName } from "~dtos/enums/languages/language-name";
-import { CHOOSABLE_LANGUAGES, Language } from "~dtos/enums/languages/languages";
-import { SourceCategory } from "~dtos/enums/source-category";
-import { THIEVES_TOOLS, Tool } from "~dtos/constants/equipment/tool";
 import {
   WeaponCategory,
   WeaponGroupName,
 } from "~dtos/enums/equipment/weapon-classification";
+import { FightingStyleName } from "~dtos/enums/fighting-style-name";
+import { LanguageName } from "~dtos/enums/languages/language-name";
+import { CHOOSABLE_LANGUAGES, Language } from "~dtos/enums/languages/languages";
+import { SourceCategory } from "~dtos/enums/source-category";
+import {
+  DescribedOption,
+  Option,
+  OptionGroup,
+  SectionedOptions,
+} from "~dtos/types/options.type";
+import { Tool } from "~dtos/types/tool.type";
 import { equalsSpell } from "~dtos/utils/spellsUtils";
 import { mapSourceToSourceCategory } from "./components/Background/utils/backgroundUtils";
-import { getTotalAbilityScore } from "~dtos/constants/utils/classes-utils";
 
 export function getSelectedChoices(character: Character): Set<string> {
   const selectedOptions = character.choices;
@@ -91,11 +93,12 @@ function getAvailableAbilityScores(
   character: Character,
   optionGroup: OptionGroup,
   currentValue: string,
+  equippedItems: Inventory["items"],
 ) {
   return optionGroup.options.filter(
     (option) =>
       keepCurrent(option, currentValue) ||
-      getTotalAbilityScore(option.value as Ability, character?.abilityScores) <
+      getTotalAbilityScore(option.value as Ability, equippedItems, character?.abilityScores) <
         20,
   );
 }
@@ -281,10 +284,11 @@ export function getAvailableOptions(
   optionGroup: OptionGroup,
   character: Character,
   fieldId: string,
+  equippedItems: Inventory["items"],
   currentValue = "",
 ) {
   if (optionGroup.type === "abilityScores") {
-    return getAvailableAbilityScores(character, optionGroup, currentValue);
+    return getAvailableAbilityScores(character, optionGroup, currentValue, equippedItems);
   }
 
   if (optionGroup.isInfinite) {

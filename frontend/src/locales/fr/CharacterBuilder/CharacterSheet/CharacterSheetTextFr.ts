@@ -6,6 +6,7 @@ import { ClassFeatureTextFr } from "../../Character/CharacterFeatureTextFr";
 import { FeatTextFr } from "../../Character/FeatTextFr";
 import { SkillsTextFr } from "../../Character/SkillsTextFr";
 import { FormsTextFr } from "../../FormsTextFr";
+import { AbilityScoreSummaryTextFr } from "../AbilityScores/AbilityScoreSummaryTextFr";
 import { ArmorCategoryTextFr } from "../Equipment/ArmorCategoryTextFr";
 import { EquipmentNameTextFr } from "../Equipment/EquipmentNameTextFr";
 import { ToolsTextFr } from "../Equipment/ToolsTextFr";
@@ -189,7 +190,7 @@ export const CharacterSheetTextFr: CharacterSheetText = {
     speciesFeaturesNames: SpeciesFeatureNameTextFr,
     featNames: FeatTextFr,
     spellSavingThrowAdvantage: "contre les sorts",
-    spellAndMagicAdvantage: "contre les sorts et les effets magiques",
+    spellAndMagicAdvantage: "contre les sorts et effets magiques",
     equipmentDisadvantage: (abilityAdvantage) =>
       `sur les saves de ${AbilityTextFr[abilityAdvantage.name]
         .substring(0, 3)
@@ -222,6 +223,205 @@ export const CharacterSheetTextFr: CharacterSheetText = {
         additionalBonus: "Autres bonus du jet de sauvegarde",
         proficiencyLevel: "Niveau de maîtrise du jet de sauvegarde",
       },
+    },
+  },
+  abilities: {
+    abilityNames: AbilityTextFr,
+    skills: SkillsTextFr,
+    abilityScoreSummary: AbilityScoreSummaryTextFr,
+    Strength: {
+      description:
+        "La Force mesure la puissance corporelle, l'entraînement athlétique et l'ampleur de vos capacités à exercer une force physique brute.",
+      strengthChecks: "Tests de Force",
+      strengthChecksDescription:
+        "Un test de Force peut modéliser toute tentative de soulever, pousser, tirer ou casser quelque chose, de forcer votre corps à travers un espace, ou d'appliquer autrement une force brute à une situation. Le skill Athlétisme reflète l'aptitude dans certains types de tests de Force.",
+      athletics:
+        "Votre test de Force (Athlétisme) couvre les situations difficiles que vous rencontrez lors d'escalade, de saut ou de natation. Les exemples incluent les activités suivantes :",
+      climbing:
+        "Vous tentez d'escalader un rocher raide ou glissant, évitez les dangers en grimpant sur un mur, ou vous accrochez à une surface tandis qu'une autre créature tente de vous faire tomber.",
+      jumping:
+        "Vous essayez de faire un saut sur une distance inhabituellement longue ou vous effectuez un stunt en plein saut.",
+      swimming:
+        "Vous luttez pour nager ou rester à flotter dans des courants dangereux, des vagues déchaînées ou des zones de varech épais. Ou une autre créature essaie de vous pousser ou tirer sous l'eau ou d'interférer avec votre nage.",
+      otherStrengthChecks: "Autres tests de Force",
+      tasks:
+        "Votre DM peut vous demander de faire un test de Force lorsque vous essayez d'accomplir une tâche qui nécessite de la force physique brute, comme forcer une porte ou briser des chaînes. Par exemple, si vous essayez de forcer une porte fermée, votre DM peut vous demander de faire un test de Force (Athlétisme).",
+      openDoors: "Forcer une porte bloquée, verrouillée ou barricadée",
+      breakObjects: "Se libérer de liens",
+      passSmallPassages: "Pousser à travers un tunnel qui est trop petit",
+      hangTough: "S'accrocher à un chariot pendant qu'on vous traîne derrière",
+      tipStatue: "Renverser une statue",
+      stopBoulder: "Empêcher un rocher de rouler",
+      attackRollsandDamage: "Jets d'attaque et dégâts",
+      addModifier:
+        "Vous ajoutez votre modificateur de Force à votre jet d'attaque et à votre jet de dégâts lorsque vous attaquez avec une arme de mêlée telle qu'une masse, une hache de combat ou une javeline. Vous utilisez les armes de mêlée pour effectuer des attaques de mêlée en combat à mains nues, et certaines d'entre elles peuvent être lancées pour effectuer une attaque à distance.",
+      liftingandCarrying: "Porter et transporter",
+      liftingLimit:
+        "Votre score de Force détermine la quantité de poids que vous pouvez porter. Les termes suivants définissent ce que vous pouvez soulever ou transporter.",
+      carryingLimit:
+        "<strong>Capacité de transport.</strong> Votre capacité de transport est votre score de Force multiplié par 15. Il s'agit du poids (en livres) que vous pouvez transporter, ce qui est suffisant pour que la plupart des personnages n'aient généralement pas à s'en soucier.",
+      pushingDragLift:
+        "<strong>Pousser, tirer ou soulever.</strong> Vous pouvez pousser, tirer ou soulever un poids en livres jusqu'à deux fois votre capacité de transport (ou 30 fois votre score de Force). Lorsque vous poussez ou tirez un poids dépassant votre capacité de transport, votre vitesse diminue à 5 pieds.",
+      sizeStrength:
+        "<strong>Taille et Force.</strong> Les créatures plus grandes peuvent porter plus de poids, tandis que les créatures Tiny peuvent transporter moins de poids. Pour chaque catégorie de taille au-dessus du Moyen, doublez la capacité de transport de la créature et la quantité qu'elle peut pousser, tirer ou soulever. Pour une créature Tiny, divisez par deux ces poids.",
+      variantEncumbrance: "Variante: Encombrement",
+      simpleRules:
+        "Les règles pour soulever et transporter sont délibérément simples. Voici une variante si vous cherchez des règles plus détaillées pour déterminer comment un personnage est entravé par le poids de son équipement.",
+      emcumbranceRules:
+        "Si vous transportez un poids supérieur à 5 fois votre score de Force, vous êtes <strong>accablé</strong>, ce qui signifie que votre vitesse diminue de 10 pieds.",
+      overEncumbered:
+        "Si vous transportez un poids supérieur à 10 fois votre score de Force, jusqu'à votre capacité de transport maximale, vous êtes plutôt <strong>lourdement accablé</strong>, ce qui signifie que votre vitesse diminue de 20 pieds et que vous avez un désavantage sur les tests d'aptitude, les jets d'attaque et les jets de sauvegarde qui utilisent la Force, la Dextérité ou la Constitution.",
+    },
+    Dexterity: {
+      description:
+        "La Dextérité mesure l'agilité, les réflexes et l'équilibre.",
+      dexterityChecks: "Tests de Dextérité",
+      dexterityChecksDescription:
+        "Un test de Dextérité peut modéliser toute tentative de se déplacer habilement, rapidement ou silencieusement, ou pour éviter de tomber sur un terrain difficile. Les compétences d'Acrobatie, d'Escamotage et de Furtivité reflètent l'aptitude dans certains types de tests de Dextérité.",
+      acrobatics:
+        "Votre test de Dextérité (Acrobatie) couvre votre tentative de rester debout dans une situation délicate, comme lorsque vous essayez de courir sur une feuille de glace, de rester en équilibre sur une corde raide, ou de rester debout sur le pont d'un navire qui tangue. Le DM peut également demander un test de Dextérité (Acrobatie) pour voir si vous pouvez effectuer des acrobaties, y compris des plongeons, des roulades, des entrechats et des sauts.",
+      sleightOfHand:
+        "Lorsque vous tentez un acte de prestidigitation ou de tromperie manuelle, comme planter quelque chose sur quelqu'un d'autre ou dissimuler un objet sur vous, effectuez un test de Dextérité (Escamotage). Le DM peut également demander un test de Dextérité (Escamotage) pour déterminer si vous pouvez subtiliser une bourse à une autre personne ou glisser quelque chose hors de la poche d'une autre personne.",
+      stealth:
+        "Faites un test de Dextérité (Furtivité) lorsque vous tentez de vous cacher des ennemis, de passer inaperçu devant les gardes, de vous échapper sans être remarqué ou de vous approcher discrètement d'une personne sans être vue ni entendue.",
+      otherDexterityChecks: "Autres tests de Dextérité",
+      tasks:
+        "Le DM peut demander un test de Dextérité lorsque vous essayez d'accomplir des tâches comme les suivantes :",
+      controlLaden:
+        "Contrôler un chariot lourdement chargé sur une descente raide",
+      steer: "Diriger un char autour d'un virage serré",
+      pickLock: "Crocheter une serrure",
+      disableTrap: "Désactiver une piège",
+      tieUp: "Lier un prisonnier",
+      untieBonds: "Se libérer des liens",
+      playInstrument: "Jouer d'un instrument à cordes",
+      craftObject: "Créer un objet petit ou détaillé",
+      attackRollsandDamage: "Jets d'attaque et dégâts",
+      addModifier:
+        "Vous ajoutez votre modificateur de Dextérité à votre jet d'attaque et à votre jet de dégâts lorsque vous attaquez avec une arme à distance, telle qu'une fronde ou un arc long. Vous pouvez également ajouter votre modificateur de Dextérité à votre jet d'attaque et à votre jet de dégâts lorsque vous attaquez avec une arme de mêlée qui a la propriété finesse, telle qu'un poignard ou une rapière.",
+      armorClass: "Classe d'armure",
+      armorClassDescription:
+        "Selon l'armure que vous portez, vous pouvez ajouter une partie ou la totalité de votre modificateur de Dextérité à votre Classe d'armure.",
+      initiative: "Initiative",
+      initiativeDescription:
+        "Au début de chaque combat, vous lancez l'initiative en faisant un test de Dextérité. L'initiative détermine l'ordre des tours des créatures en combat.",
+      hiding: "Cacher",
+      whenToHide:
+        "Le DM décide quand les circonstances sont appropriées pour se cacher. Lorsque vous tentez de vous cacher, effectuez un test de Dextérité (Furtivité). Tant que vous n'êtes pas découvert ou que vous ne cessez de vous cacher, ce test est contesté par le test de Sagesse (Perception) de toute créature qui recherche activement des signes de votre présence.",
+      cannotHide:
+        "Vous ne pouvez pas vous cacher d'une créature qui peut vous voir clairement, et vous révélez votre position si vous faites du bruit, comme crier un avertissement ou renverser un vase. Une créature invisible peut toujours essayer de se cacher. Des signes de son passage peuvent encore être remarqués, et elle doit rester silencieuse.",
+      combatHide:
+        "En combat, la plupart des créatures restent vigilantes face aux signes de danger tout autour, donc si vous sortez de votre cachette et approchez d'une créature, elle vous voit généralement. Cependant, dans certaines circonstances, le DM peut vous permettre de rester caché pendant que vous vous approchez d'une créature distrait, ce qui vous permet d'obtenir un avantage sur un jet d'attaque avant d'être vu.",
+      passivePerception:
+        "<strong>Perception passive.</strong> Lorsque vous êtes caché, il y a une chance qu'une créature vous remarque même si elle ne cherche pas activement. Pour déterminer si une telle créature vous remarque, le DM compare votre test de Dextérité (Furtivité) avec le score de perception passive de cette créature, qui équivaut à 10 + le modificateur de Sagesse de la créature, ainsi que tout autre bonus ou pénalité. Si la créature a un avantage, ajoutez 5. Pour un désavantage, soustrayez 5.",
+      perceptionExample:
+        "Par exemple, si un personnage de 1er niveau (avec un bonus de compétence de +2) a une Sagesse de 15 (un modificateur de +2) et est compétent en Perception, il ou elle a une perception passive de 14.",
+      whatYouCanSee:
+        "<strong>Que pouvez-vous voir ?</strong> Un des principaux facteurs dans la détermination si vous pouvez trouver une créature ou un objet caché est la qualité de votre vision dans une zone, qui peut être <strong>légèrement</strong> ou <strong>fortement obscurcie&nbsp;</strong>.",
+    },
+    Constitution: {
+      description:
+        "La Constitution mesure la santé, l'endurance et la force vitale.",
+      constitutionChecks: "Tests de Constitution",
+      constitutionChecksDescription:
+        "Les tests de Constitution sont rares, et aucune compétence ne s'applique aux tests de Constitution, car l'endurance que cette capacité représente est principalement passive plutôt que d'impliquer un effort spécifique de la part d'un personnage ou d'un monstre. Un test de Constitution peut modéliser votre tentative de dépasser les limites normales, cependant.",
+      tasks:
+        "Le DM peut demander un test de Constitution lorsque vous tentez d'accomplir des tâches comme les suivantes :",
+      holdBreath: "Retenir votre souffle",
+      marchForHours:
+        "Marcher ou travailler pendant plusieurs heures sans repos",
+      notSleep: "Ne pas dormir",
+      surviveWithoutFoodOrWater: "Survivre sans nourriture ni eau",
+      drinkALot: "Boire une bouteille entière de bière d'un coup",
+      hitPoints: "Points de vie",
+      modifier:
+        "Votre modificateur de Constitution contribue à vos points de vie. En général, vous ajoutez votre modificateur de Constitution à chaque D6 que vous lancez pour vos points de vie.",
+      modifierModification:
+        "Si votre modificateur de Constitution change, votre maximum de points de vie change également, comme si vous aviez le nouveau modificateur depuis le niveau 1. Par exemple, si vous augmentez votre score de Constitution lorsque vous atteignez le niveau 4 et que votre modificateur de Constitution passe de +1 à +2, vous ajustez votre maximum de points de vie comme si le modificateur avait toujours été +2. Ainsi, vous ajoutez 3 points de vie pour vos trois premiers niveaux, puis vous lancez vos points de vie pour le niveau 4 en utilisant votre nouveau modificateur. Ou si vous êtes au niveau 7 et qu'un effet diminue votre score de Constitution pour réduire votre modificateur de Constitution de 1, votre maximum de points de vie est réduit de 7.",
+    },
+    Intelligence: {
+      description:
+        "L'Intelligence mesure l'acuité mentale, la précision du rappel et la capacité de raisonnement.",
+      intelligenceChecks: "Tests d'Intelligence",
+      intelligenceChecksDescription:
+        "Un test d'Intelligence peut modéliser toute tentative de s'appuyer sur ses connaissances, de rappeler des faits ou de résoudre des problèmes. Les compétences d'Arcana, d'Histoire, d'Investigation, de Nature et de Religion reflètent l'aptitude dans certains types de tests d'Intelligence.",
+      arcana:
+        "Votre test d'Intelligence (Arcane) mesure votre capacité à rappeler des connaissances sur les sorts, les objets magiques, les symboles surnaturels, les traditions magiques, les plans d'existence et les habitants de ces plans.",
+      history:
+        "Votre test d'Intelligence (Histoire) mesure votre capacité à rappeler des connaissances sur les événements historiques, les personnes légendaires, les royaumes anciens, les conflits passés, les guerres récentes et les civilisations perdues.",
+      investigation:
+        "Lorsque vous cherchez des indices et faites des déductions basées sur ces indices, vous effectuez un test d'Intelligence (Investigation). Vous pourriez déduire l'emplacement d'un objet caché, discerner à partir de l'apparence d'une blessure quel type d'arme l'a infligée, ou déterminer le point le plus faible dans un tunnel qui pourrait provoquer son effondrement. Parcourir des parchemins anciens à la recherche d'un fragment de connaissance caché peut également nécessiter un test d'Intelligence (Investigation).",
+      nature:
+        "Votre test d'Intelligence (Nature) mesure votre capacité à rappeler des connaissances sur le terrain, les plantes et les animaux, le temps et les cycles naturels.",
+      religion:
+        "Votre test d'Intelligence (Religion) mesure votre capacité à rappeler des connaissances sur les divinités, les rites et les prières, les hiérarchies religieuses, les symboles sacrés et les pratiques des cultes secrets.",
+      otherIntelligenceChecks: "Autres Tests d'Intelligence",
+      tasks:
+        "Le DM peut demander un test d'Intelligence lorsque vous tentez d'accomplir les tâches suivantes :",
+      communicate: "Communiquer avec une créature sans utiliser de mots",
+      estimateValue: "Estimer la valeur d'un objet précieux",
+      createDisguise: "Créer un déguisement pour passer pour un garde de ville",
+      forgeDocument: "Forge un document",
+      recallLore: "Rappeler des connaissances sur une art ou un métier",
+      winGameOfSkills: "Gagner un jeu de compétence",
+      spellCastingAbility: "Attribut de lancement de sorts",
+      spellCasters:
+        "Les Artificiers, certains Chasseurs de sang et les Magiciens utilisent l'Intelligence comme capacité de lancement de sorts, ce qui aide à déterminer la DC des jets de sauvegarde des sorts qu'ils lancent.",
+    },
+    Wisdom: {
+      description:
+        "La Sagesse reflète votre degré d'harmonie avec le monde qui vous entoure et représente la perception et l'intuition.",
+      wisdomChecks: "Tests de Sagesse",
+      wisdomChecksDescription:
+        "Un test de Sagesse peut refléter un effort pour lire le langage corporel, comprendre les sentiments d'une personne, remarquer des choses sur l'environnement, ou s'occuper d'une personne blessée. Les compétences Entraînement aux animaux, Perspicacité, Médecine, Perception et Survie reflètent l'aptitude dans certains types de tests de Sagesse.",
+      animalHandling:
+        "Lorsqu'il y a une question de savoir si vous pouvez calmer un animal domestiqué, empêcher une monture d'être effrayée ou deviner les intentions d'un animal, le DM peut demander un test de Sagesse (Dressage). Vous effectuez également un test de Sagesse (Dressage) pour contrôler votre monture lorsque vous tentez une manœuvre risquée.",
+      insight:
+        "Votre test de Sagesse (Intuition) détermine si vous pouvez déterminer les véritables intentions d'une créature, par exemple lorsque vous cherchez à déceler un mensonge ou à prédire le prochain mouvement de quelqu'un. Cela implique de recueillir des indices à partir du langage corporel, des habitudes de parole et des changements de manières.",
+      medicine:
+        "Un test de Sagesse (Médecine) vous permet d'essayer de stabiliser un compagnon mourant ou de diagnostiquer une maladie.",
+      perception:
+        "Votre test de Sagesse (Perception) vous permet de repérer, d'entendre ou de détecter autrement la présence de quelque chose. Il mesure votre conscience générale de votre environnement et la finesse de vos sens.",
+      findingHiddenObject: "Trouver un objet caché",
+      lookForObject:
+        "Quand votre personnage cherche un objet caché tel qu'une porte secrète ou un piège, le DM vous demande généralement de faire un test de Sagesse (Perception). Un tel test peut être utilisé pour trouver des détails cachés ou d'autres informations et indices que vous pourriez autrement négliger.",
+      describeObject:
+        "Dans la plupart des cas, vous devez décrire où vous regardez afin que le DM puisse déterminer vos chances de succès. Par exemple, une clé est cachée sous un ensemble de vêtements pliés dans le tiroir supérieur d'une commode. Si vous dites au DM que vous faites les cent pas dans la pièce, en regardant les murs et les meubles à la recherche d'indices, vous n'avez aucune chance de trouver la clé, quel que soit le résultat de votre test de Sagesse (Perception). Vous devrez préciser que vous ouvriez les tiroirs ou que vous fouilliez la commode pour avoir une chance de réussir.",
+      survival:
+        "Le DM peut vous demander de faire un test de Sagesse (Survie) lorsque vous essayez de suivre des traces, de chasser du gibier sauvage, de guider votre groupe à travers des terres gelées, d'identifier des signes que des ours-hiboux vivent à proximité, de prédire le temps ou d'éviter les sables mouvants et autres dangers naturels.",
+      otherWisdomChecks: "Autres tests de Sagesse",
+      tasks:
+        "Le DM peut demander un test de Sagesse lorsque vous essayez d'accomplir des tâches comme les suivantes :",
+      gutFeeling: "Avoir un pressentiment sur la marche à suivre",
+      discernElement: "Discerner si un élément est naturel ou magique",
+      spellCastingAbility: "Attribut de lancement de sorts",
+      spellCasters:
+        "Les Clercs, Druides, Rôdeurs et certains Chasseurs de sang utilisent la Sagesse comme capacité de lancement de sorts, ce qui aide à déterminer la DC des jets de sauvegarde des sorts qu'ils lancent.",
+    },
+    Charisma: {
+      description:
+        "Le Charisme mesure votre capacité à interagir efficacement avec les autres. Il comprend des facteurs tels que la confiance et l'éloquence, et peut représenter une personnalité charmante ou autoritaire.",
+      charismaChecks: "Tests de Charisme",
+      charismaChecksDescription:
+        "Un test de Charisme peut être requis lorsque vous tentez d'influencer ou de divertir les autres, lorsque vous essayez de faire une impression ou de raconter un mensonge convaincant, ou lorsque vous naviguez dans une situation sociale délicate. Les compétences de Tromperie, d'Intimidation, de Performance et de Persuasion reflètent l'aptitude dans certains types de tests de Charisme.",
+      deception:
+        "Votre test de Charisme (Tromperie) détermine si vous pouvez cacher efficacement la vérité, soit verbalement, soit par vos actions. Cette tromperie peut encompass tout, depuis induire les autres en erreur par l'ambiguïté jusqu'à raconter des mensonges ouvertement. Les situations typiques incluent essayer de convaincre un garde, duper un commerçant, gagner de l'argent par le jeu, passer pour quelqu'un d'autre en masque, atténuer les soupçons d'autrui avec des assurances fausses, ou garder un visage neutre tout en racontant un mensonge évident.",
+      intimidation:
+        "Lorsque vous tentez d'influencer quelqu'un par des menaces ouvertes, des actions hostiles et la violence physique, le DM peut vous demander de faire un test de Charisme (Intimidation). Les exemples incluent essayer de soutirer des informations à un prisonnier, convaincre des voyous de rue de se retirer d'une confrontation, ou utiliser le bord d'une bouteille cassée pour convaincre un vizir moqueur de reconsidérer une décision.",
+      performance:
+        "Votre test de Charisme (Performance) détermine combien vous pouvez plaire à une audience avec de la musique, de la danse, de l'acting, du récit ou une autre forme d'entertainment.",
+      persuasion:
+        "Lorsque vous tentez d'influencer quelqu'un ou un groupe de personnes avec tact, des manières sociales ou une nature bienveillante, le DM peut vous demander de faire un test de Charisme (Persuasion). En général, vous utilisez la persuasion lorsque vous agissez dans la bonne foi, pour favoriser les amitiés, formuler des demandes cordiales ou exposer une bonne éthique. Les exemples de persuasion incluent convaincre un chambrier de laisser votre groupe voir le roi, négocier la paix entre des tribus en guerre ou inspirer une foule de habitants.",
+      otherCharismaChecks: "Autres tests de Charisme",
+      tasks:
+        "Le DM peut demander un test de Charisme lorsque vous essayez d'accomplir des tâches comme les suivantes :",
+      talkToPeople:
+        "Parler à des gens pour obtenir des informations, des rumeurs et des potins",
+      blendInCrowd:
+        "Mélanger à une foule pour comprendre les sujets principaux de la conversation",
+      spellCastingAbility: "Attribut de lancement de sorts",
+      spellCasters:
+        "Les Barde, Paladin, Sorcier et Démonistes utilisent le Charisme comme capacité de lancement de sorts, ce qui aide à déterminer la DC des jets de sauvegarde des sorts qu'ils lancent.",
     },
   },
 };

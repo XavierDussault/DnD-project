@@ -1,15 +1,15 @@
 import { useFormContext } from "@/hooks/useFormContext";
-import { Background } from "~dtos/constants/background/background";
-import { CharacterClass } from "~dtos/constants/classes/character-class";
 import StartingEquipmentItem from "~dtos/constants/equipment/starting-equipment";
 import { Character } from "~dtos/dto/character-dto";
 import { Inventory } from "~dtos/dto/inventory";
 import { AddItemRequest } from "~dtos/requests/equipment/add-item-request";
 import { AddStartingEquipmentRequest } from "~dtos/requests/equipment/add-starting-equipment-request";
+import { Background } from "~dtos/types/background.type";
+import { CharacterClass } from "~dtos/types/character-class.type";
 import { findReferenceEquipment } from "~dtos/utils/equipmentUtils";
 import {
-  buildBackgroundStartingEquipmentItemKey,
-  buildClassStartingEquipmentItemKey,
+    buildBackgroundStartingEquipmentItemKey,
+    buildClassStartingEquipmentItemKey,
 } from "../utils/startingEquipmentKeys";
 
 interface Params {

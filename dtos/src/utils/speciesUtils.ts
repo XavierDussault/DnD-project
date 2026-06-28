@@ -1,12 +1,9 @@
 import { FEATS_2014 } from "~dtos/constants/feats-2014";
-import {
-  Specie,
-  SPECIES,
-  SpeciesFeature,
-} from "~dtos/constants/species/species";
+import { SPECIES } from "~dtos/constants/species/species";
 import { CharacterSpecie } from "~dtos/dto/character-dto";
 import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
 import { SpeciesName } from "~dtos/enums/species/species-name";
+import { Specie, SpeciesFeature } from "~dtos/types/species.type";
 
 export function findReferenceSpecie(species?: CharacterSpecie) {
   const parent = findParentSpecie(species);

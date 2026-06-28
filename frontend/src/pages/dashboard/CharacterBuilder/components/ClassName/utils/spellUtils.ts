@@ -1,18 +1,19 @@
+import { getAbilityScoreModifier } from "~dtos/constants/utils/abilities-utils";
+import { AbilityScores, ClassLevel } from "~dtos/dto/character-dto";
+import { Inventory } from "~dtos/dto/inventory";
+import { Ability } from "~dtos/enums/ability";
+import { ClassName } from "~dtos/enums/class-name";
 import {
   CharacterClass,
   SubClass,
-} from "~dtos/constants/classes/character-class";
+} from "~dtos/types/character-class.type";
 import { findReferenceClass } from "~dtos/utils/classNameUtils";
-import { getAbilityScoreModifier } from "~dtos/constants/utils/classes-utils";
-import { AbilityScores, ClassLevel } from "~dtos/dto/character-dto";
-import { Ability } from "~dtos/enums/ability";
-import { ClassName } from "~dtos/enums/class-name";
 
-const SPELLCASTING_ABILITIES = [
+const SPELLCASTING_ABILITIES = new Set([
   Ability.CHARISMA,
   Ability.INTELLIGENCE,
   Ability.WISDOM,
-];
+]);
 
 function getMaxCantrips(
   level: number,
@@ -31,6 +32,7 @@ function getMaxCantrips(
 function getMaxSpellsKnown(
   { name, level }: ClassLevel,
   abilityScores: AbilityScores,
+  equippedItems: Inventory["items"],
   characterClass?: CharacterClass | SubClass,
   isSubclassCaster = false,
 ) {
@@ -54,14 +56,14 @@ function getMaxSpellsKnown(
   ) {
     const spellCasingAbility = Array.isArray(characterClass?.primaryAbility)
       ? characterClass?.primaryAbility.find((ability) =>
-          SPELLCASTING_ABILITIES.includes(ability),
+          SPELLCASTING_ABILITIES.has(ability),
         )
       : (characterClass?.primaryAbility as Ability);
 
     const spellcastingMod = spellCasingAbility
-      ? getAbilityScoreModifier(Ability.CHARISMA, abilityScores)
+      ? getAbilityScoreModifier(Ability.CHARISMA, abilityScores, equippedItems)
       : 0;
-    const modifierSpellCount = spellcastingMod >= 0 ? spellcastingMod : 0;
+    const modifierSpellCount = Math.max(spellcastingMod, 0);
 
     return modifierSpellCount + level;
   }
@@ -70,9 +72,9 @@ function getMaxSpellsKnown(
     const paladinSpellcastingMod = getAbilityScoreModifier(
       Ability.CHARISMA,
       abilityScores,
+      equippedItems,
     );
-    const modifierSpellCount =
-      paladinSpellcastingMod >= 0 ? paladinSpellcastingMod : 0;
+    const modifierSpellCount = Math.max(paladinSpellcastingMod, 0);
     const spellCount = modifierSpellCount + Math.floor(level / 2);
     return spellCount > 0 ? spellCount : 1;
   }
@@ -82,6 +84,7 @@ function getMaxSpellsKnown(
 export function getMaxSpellsToLearn(
   classLevel: ClassLevel,
   abilityScores: AbilityScores,
+  equippedItems: Inventory["items"],
   subclass?: SubClass,
 ) {
   const referenceClass = findReferenceClass(
@@ -93,8 +96,8 @@ export function getMaxSpellsToLearn(
     getMaxCantrips(classLevel.level, subclass, true),
   );
   const maxSpells = Math.max(
-    getMaxSpellsKnown(classLevel, abilityScores, referenceClass),
-    getMaxSpellsKnown(classLevel, abilityScores, subclass, true),
+    getMaxSpellsKnown(classLevel, abilityScores, equippedItems, referenceClass),
+    getMaxSpellsKnown(classLevel, abilityScores, equippedItems, subclass, true),
   );
 
   return { maxCantrips, maxSpells };

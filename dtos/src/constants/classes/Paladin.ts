@@ -11,6 +11,7 @@ import {
 } from "~dtos/enums/equipment/weapon-classification";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import { CharacterClass } from "~dtos/types/character-class.type";
 import { HOLY_SYMBOLS_2014 } from "../equipment/2014_rules/holy-symbol-2014";
 import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
 import {
@@ -28,7 +29,6 @@ import {
   getFightingStyleInformations,
   getLayOnHandPool,
 } from "../utils/classes-utils";
-import { CharacterClass } from "./character-class";
 import { HALFCASTER_SPELL_SLOTS } from "./spellSlots";
 
 export const PALADIN_2014: CharacterClass = {
@@ -183,8 +183,8 @@ export const PALADIN_2014: CharacterClass = {
       name: ClassFeatureName.DIVINE_SENSE,
       levels: [1],
       uses: {
-        amount: (character) =>
-          getChargesFromModifier(character, Ability.CHARISMA, 1),
+        amount: (character, equippedItems) =>
+          getChargesFromModifier(character, Ability.CHARISMA, equippedItems, 1),
         recharge: SlotRecharge.LONG_REST,
         rechargeAmount: "all",
       },
@@ -497,8 +497,8 @@ export const PALADIN_2014: CharacterClass = {
       name: ClassFeatureName.CLEANSING_TOUCH,
       levels: [14],
       uses: {
-        amount: (character) =>
-          getChargesFromModifier(character, Ability.CHARISMA),
+        amount: (character, equippedItems) =>
+          getChargesFromModifier(character, Ability.CHARISMA, equippedItems),
         recharge: SlotRecharge.LONG_REST,
         rechargeAmount: "all",
       },

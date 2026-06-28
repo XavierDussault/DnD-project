@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { Skill } from "~dtos/constants/skills";
-import { getAbilityScoreModifier } from "~dtos/constants/utils/classes-utils";
+import { getAbilityScoreModifier } from "~dtos/constants/utils/abilities-utils";
 import { Character } from "~dtos/dto/character-dto";
 import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { Inventory } from "~dtos/dto/inventory";
@@ -30,6 +30,7 @@ export default function useSkillModifier(
   const abilityModifier = getAbilityScoreModifier(
     skillAbility,
     character.abilityScores,
+    equippedItems,
   );
 
   const isProficient = useMemo(

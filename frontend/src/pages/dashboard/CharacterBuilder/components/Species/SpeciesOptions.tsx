@@ -1,7 +1,7 @@
 import { useState } from "react";
+import { Specie, SpecieCore } from "~dtos/types/species.type";
 import SpeciesButton from "./SpeciesButton";
 import SpeciesButtons from "./SpeciesButtons";
-import { Specie, SpecieCore } from "~dtos/constants/species/species";
 
 interface Props {
   readonly specie: Specie;

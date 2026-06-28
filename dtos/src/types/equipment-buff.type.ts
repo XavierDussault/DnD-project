@@ -8,9 +8,9 @@ import { DamageType } from "~dtos/enums/damage-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
 import { Language } from "~dtos/enums/languages/languages";
 import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
-import ConditionAdvantage from "./condition-advantage";
-import { LimitedUse } from "./limited-use";
-import SkillAdvantage from "./skill-advantage";
+import ConditionAdvantage from "./condition-advantage.type";
+import { LimitedUse } from "./limited-use.type";
+import SkillAdvantage from "./skill-advantage.type";
 
 export default interface EquipmentBuff {
   name: BuffName;

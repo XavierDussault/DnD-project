@@ -1,7 +1,7 @@
-import { useTranslation } from "react-i18next";
 import Lucide from "@/components/Base/Lucide";
-import { SpecieCore } from "~dtos/constants/species/species";
+import { useTranslation } from "react-i18next";
 import { SpeciesName } from "~dtos/enums/species/species-name";
+import { SpecieCore } from "~dtos/types/species.type";
 import { useCharacterSpeciesContext } from "./partials/hooks/useCharacterSpeciesContext";
 
 interface Props {

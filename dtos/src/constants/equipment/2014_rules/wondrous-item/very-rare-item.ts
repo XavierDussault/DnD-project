@@ -10,8 +10,8 @@ import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { rechargeChargesBasedOnDiceRoll } from "~dtos/utils/commonUtils";
 import {
-  createDescriptionTable,
-  createUnorderedListDescription,
+    createDescriptionTable,
+    createUnorderedListDescription,
 } from "~dtos/utils/descriptionsUtils";
 const base = (
   descriptionEn: string[],
@@ -88,7 +88,7 @@ export const VERY_RARE_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        "This slender taper is dedicated to a deity and shares that deity's alignment. The candle's alignment can be detected with the detect evil and good spell. The GM chooses the god and associated alignment or determines the alignment randomly.",
+        "This slender taper is dedicated to a deity and shares that deity's alignment. The candle's alignment can be detected with the detect evil and good spell. The DM chooses the god and associated alignment or determines the alignment randomly.",
         createDescriptionTable(
           ["d20", "Alignmnt"],
           [

@@ -14,8 +14,8 @@ import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { rechargeChargesBasedOnDiceRoll } from "~dtos/utils/commonUtils";
 import {
-  createDescriptionTable,
-  createUnorderedListDescription,
+    createDescriptionTable,
+    createUnorderedListDescription,
 } from "~dtos/utils/descriptionsUtils";
 import { meetsClassAtunementCondition } from "~dtos/utils/equipmentBuilderUtils";
 
@@ -77,7 +77,7 @@ export const RARE_ITEMS: Equipment[] = [
       [
         "Inside this heavy cloth bag are 3d4 dry beans. The bag weighs 1/2 pound plus 1/4 pound for each bean it contains.",
         "If you dump the bag's contents out on the ground, they explode in a 10-foot radius, extending from the beans. Each creature in the area, including you, must make a DC 15 Dexterity saving throw, taking 5d4 fire damage on a failed save, or half as much damage on a successful one. The fire ignites flammable objects in the area that aren't being worn or carried.",
-        "If you remove a bean from the bag, plant it in dirt or sand, and then water it, the bean produces an effect 1 minute later from the ground where it was planted. The GM can choose an effect from the following table, determine it randomly, or create an effect.",
+        "If you remove a bean from the bag, plant it in dirt or sand, and then water it, the bean produces an effect 1 minute later from the ground where it was planted. The DM can choose an effect from the following table, determine it randomly, or create an effect.",
         createDescriptionTable(
           ["d100", "Effect"],
           [
@@ -87,7 +87,7 @@ export const RARE_ITEMS: Equipment[] = [
             ],
             [
               "02-10",
-              "A geyser erupts and spouts water, beer, berry juice, tea, vinegar, wine, or oil (GM's choice) 30 feet into the air for 1d12 rounds.",
+              "A geyser erupts and spouts water, beer, berry juice, tea, vinegar, wine, or oil (DM's choice) 30 feet into the air for 1d12 rounds.",
             ],
             [
               "11-20",
@@ -104,12 +104,12 @@ export const RARE_ITEMS: Equipment[] = [
             ["41-50", "1d6 + 6 shriekers sprout"],
             [
               "51-60",
-              "1d4 + 8 bright pink toads crawl forth. Whenever a toad is touched, it transforms into a Large or smaller monster of the GM's choice. The monster remains for 1 minute, then disappears in a puff of bright pink smoke.",
+              "1d4 + 8 bright pink toads crawl forth. Whenever a toad is touched, it transforms into a Large or smaller monster of the DM's choice. The monster remains for 1 minute, then disappears in a puff of bright pink smoke.",
             ],
             ["61-70", "A hungry bulette burrows up and attacks."],
             [
               "71-80",
-              "A fruit tree grows. It has 1d10 + 20 fruit, 1d8 of which act as randomly determined magic potions, while one acts as an ingested poison of the GM's choice. The tree vanishes after 1 hour. Picked fruit remains, retaining any magic for 30 days.",
+              "A fruit tree grows. It has 1d10 + 20 fruit, 1d8 of which act as randomly determined magic potions, while one acts as an ingested poison of the DM's choice. The tree vanishes after 1 hour. Picked fruit remains, retaining any magic for 30 days.",
             ],
             [
               "81-90",
@@ -117,11 +117,11 @@ export const RARE_ITEMS: Equipment[] = [
             ],
             [
               "91-99",
-              "A pyramid with a 60-foot‐square base bursts upward. Inside is a sarcophagus containing a mummy lord. The pyramid is treated as the mummy lord's lair, and its sarcophagus contains treasure of the GM's choice.",
+              "A pyramid with a 60-foot‐square base bursts upward. Inside is a sarcophagus containing a mummy lord. The pyramid is treated as the mummy lord's lair, and its sarcophagus contains treasure of the DM's choice.",
             ],
             [
               "00",
-              "A giant beanstalk sprouts, growing to a height of the GM's choice. The top leads where the GM chooses, such as to a great view, a cloud giant's castle, or a different plane of existence.",
+              "A giant beanstalk sprouts, growing to a height of the DM's choice. The top leads where the DM chooses, such as to a great view, a cloud giant's castle, or a different plane of existence.",
             ],
           ],
         ),
@@ -277,7 +277,7 @@ export const RARE_ITEMS: Equipment[] = [
     ),
     name: giantBelt.name,
     rarity: giantBelt.rarity,
-    setScore: { ability: Ability.CONSTITUTION, score: giantBelt.strength },
+    setScore: { ability: Ability.STRENGTH, score: giantBelt.strength },
   })),
   {
     ...base(
@@ -793,7 +793,7 @@ export const RARE_ITEMS: Equipment[] = [
       name: EquipmentName.IOUN_STONE_OF_RESERVE,
       rarity: Rarity.RARE,
       descriptionEn: [
-        "This vibrant purple prism stores spells cast into it, holding them until you use them. The stone can store up to 3 levels worth of spells at a time. When found, it contains 1d4−1 levels of stored spells chosen by the GM.",
+        "This vibrant purple prism stores spells cast into it, holding them until you use them. The stone can store up to 3 levels worth of spells at a time. When found, it contains 1d4−1 levels of stored spells chosen by the DM.",
         "Any creature can cast a spell of 1st through 3rd level into the stone by touching it as the spell is cast. The spell has no effect, other than to be stored in the stone. If the stone can't hold the spell, the spell is expended without effect. The level of the slot used to cast the spell determines how much space it uses.",
         "While this stone orbits your head, you can cast any spell stored in it. The spell uses the slot level, spell save DC, spell attack bonus, and spellcasting ability of the original caster, but is otherwise treated as if you cast the spell. The spell cast from the stone is no longer stored in it, freeing up space.",
       ],
@@ -914,7 +914,7 @@ export const RARE_ITEMS: Equipment[] = [
     ...base(
       [
         "This necklace has 1d4 + 2 magic beads made from aquamarine, black pearl, or topaz. It also has many nonmagical beads made from stones such as amber, bloodstone, citrine, coral, jade, pearl, or quartz. If a magic bead is removed from the necklace, that bead loses its magic.",
-        "Six types of magic beads exist. The GM decides the type of each bead on the necklace or determines it randomly. A necklace can have more than one bead of the same type. To use one, you must be wearing the necklace. Each bead contains a spell that you can cast from it as a bonus action (using your spell save DC if a save is necessary). Once a magic bead's spell is cast, that bead can't be used again until the next dawn.",
+        "Six types of magic beads exist. The DM decides the type of each bead on the necklace or determines it randomly. A necklace can have more than one bead of the same type. To use one, you must be wearing the necklace. Each bead contains a spell that you can cast from it as a bonus action (using your spell save DC if a save is necessary). Once a magic bead's spell is cast, that bead can't be used again until the next dawn.",
         createDescriptionTable(
           ["d20", "Bead of...", "Spell"],
           [

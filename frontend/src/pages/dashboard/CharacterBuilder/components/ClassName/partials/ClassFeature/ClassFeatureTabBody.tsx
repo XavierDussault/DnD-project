@@ -1,16 +1,16 @@
-import { useTranslation } from "react-i18next";
-import { useState } from "react";
-import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
-import { Feature } from "~dtos/constants/classes/character-class";
-import { recalculateClassOptions } from "../../utils/classOptionsUtils";
-import BuilderClassNameText from "@/locales/interfaces/CharacterBuilder/ClassName/BuilderClassNameText";
 import CharacterClassText from "@/locales/interfaces/Character/CharacterClassText";
+import BuilderClassNameText from "@/locales/interfaces/CharacterBuilder/ClassName/BuilderClassNameText";
+import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Feature } from "~dtos/types/character-class.type";
+import ClassFeature from "../../ClassFeature";
+import { recalculateClassOptions } from "../../utils/classOptionsUtils";
 import {
   buildHpFeature,
   buildProficiencyFeature,
   mapAndSortClassFeatures,
 } from "../../utils/classUtils";
-import ClassFeature from "../../ClassFeature";
 import { useCharacterClassContext } from "../hooks/useCharacterClassContext";
 
 function ClassFeatureTabBody() {

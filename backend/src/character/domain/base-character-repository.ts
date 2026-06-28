@@ -14,7 +14,7 @@ import { CharacterNotFoundException } from 'src/character/domain/exceptions/char
 import { TOOLS_2014 } from '~dtos/constants/equipment/tool';
 import { SKILLS } from '~dtos/constants/skills';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
-import Spell, { ALL_SPELLS } from '~dtos/constants/spells/spell';
+import { ALL_SPELLS } from '~dtos/constants/spells/spell';
 import { Characteristics, CharacterNotes } from '~dtos/dto/character-dto';
 import { Ability } from '~dtos/enums/ability';
 import { AbilityGenerationMethod } from '~dtos/enums/ability-generation-method';
@@ -36,6 +36,7 @@ import { ALL_LANGUAGES } from '~dtos/enums/languages/languages';
 import { Size } from '~dtos/enums/size';
 import { SkillName } from '~dtos/enums/skill-name';
 import { SpeciesName } from '~dtos/enums/species/species-name';
+import Spell from '~dtos/types/spell.type';
 
 type DBSpell = {
   name: SpellName;

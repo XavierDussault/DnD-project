@@ -1,7 +1,7 @@
-import { useState } from "react";
 import Lucide from "@/components/Base/Lucide";
-import { Specie, SpecieCore } from "~dtos/constants/species/species";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
+import { useState } from "react";
+import { Specie, SpecieCore } from "~dtos/types/species.type";
 import SpeciesOptions from "./SpeciesOptions";
 
 interface Props {

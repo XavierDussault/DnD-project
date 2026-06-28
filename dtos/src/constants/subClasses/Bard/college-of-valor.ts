@@ -1,10 +1,10 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { WeaponCategory } from "~dtos/enums/equipment/weapon-classification";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
-import { WeaponCategory } from "~dtos/enums/equipment/weapon-classification";
+import { SubClass } from "~dtos/types/character-class.type";
 
 export const VALOR: SubClass = {
   name: SubClassName.COLLEGE_OF_VALOR,

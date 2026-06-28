@@ -1,14 +1,14 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
+import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { SubClass } from "~dtos/types/character-class.type";
 import {
   createDescriptionTable,
   createUnorderedListDescription,
 } from "~dtos/utils/descriptionsUtils";
-import { ClassFeatureName } from "~dtos/enums/class-feature-name";
-import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export const OATH_OF_VENGEANCE: SubClass = {
   name: SubClassName.OATH_OF_VENGEANCE,

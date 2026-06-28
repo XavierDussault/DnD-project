@@ -1,6 +1,6 @@
 import FeatText from "@/locales/interfaces/Character/FeatText";
 import { Skill } from "~dtos/constants/skills";
-import { Feat } from "~dtos/types/feats";
+import { Feat } from "~dtos/types/feats.type";
 import { getSkillModifierText } from "../../utils/skillsUtils";
 import SkillModifierRow from "../skillStatus/SkillModifierRow";
 

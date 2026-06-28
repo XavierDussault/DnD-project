@@ -1,8 +1,8 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
 import { SKILLS } from "~dtos/constants/skills";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { SubClass } from "~dtos/types/character-class.type";
 
 export const LORE: SubClass = {
   name: SubClassName.COLLEGE_OF_LORE,

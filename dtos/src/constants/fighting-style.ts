@@ -1,8 +1,8 @@
 import { ClassName } from "~dtos/enums/class-name";
 import { FightingStyleName } from "~dtos/enums/fighting-style-name";
-import { Source } from "~dtos/enums/source";
-import { LimitedUse } from "~dtos/types/limited-use";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
+import { Source } from "~dtos/enums/source";
+import { LimitedUse } from "~dtos/types/limited-use.type";
 
 export interface FightingStyle {
   name: FightingStyleName;

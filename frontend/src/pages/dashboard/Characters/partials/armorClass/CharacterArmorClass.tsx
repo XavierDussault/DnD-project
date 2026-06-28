@@ -4,7 +4,7 @@ import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterS
 import { handleKeyboardEvent } from "@/utils/eventHelper";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { getAbilityScoreModifier } from "~dtos/constants/utils/classes-utils";
+import { getAbilityScoreModifier } from "~dtos/constants/utils/abilities-utils";
 import { Character } from "~dtos/dto/character-dto";
 import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { Inventory } from "~dtos/dto/inventory";
@@ -29,7 +29,7 @@ export default function CharacterArmorClass({
   const { i18n } = useTranslation();
   const lang = i18n.language;
   const { isSmallSize } = useScreenSize();
-  const dexterityModifier = getAbilityScoreModifier(Ability.DEXTERITY, character.abilityScores);
+  const dexterityModifier = getAbilityScoreModifier(Ability.DEXTERITY, character.abilityScores, equippedItems);
   const armorClassBreakdown = useMemo(
     () => getArmorClassBreakdown(character, equippedItems, dexterityModifier, characterSheet, lang, text.equipmentNames),
     [character, equippedItems, dexterityModifier, characterSheet, lang, text.equipmentNames],

@@ -12,6 +12,7 @@ import { SkillName } from "~dtos/enums/skill-name";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { Terrain } from "~dtos/enums/terrains";
+import { CharacterClass } from "~dtos/types/character-class.type";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 import { ENEMY_CATEGORIES } from "../../enums/enemies/enemy-category";
 import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
@@ -31,7 +32,6 @@ import {
   getFightingStyleInformations,
 } from "../utils/classes-utils";
 import { getLanguagesChoices } from "../utils/common-choice-utils";
-import { CharacterClass } from "./character-class";
 import { HALFCASTER_SPELL_SLOTS } from "./spellSlots";
 
 export const RANGER_2014: CharacterClass = {

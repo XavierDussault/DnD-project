@@ -5,6 +5,7 @@ import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
 import { WeaponGroupName } from "~dtos/enums/equipment/weapon-classification";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import { CharacterClass } from "~dtos/types/character-class.type";
 import { ARCANE_FOCUSES_2014 } from "../equipment/2014_rules/arcane-focus-2014";
 import {
   ARCANA,
@@ -16,7 +17,6 @@ import {
 } from "../skills";
 import { WIZARD_SUBCLASSES } from "../subClasses/Wizard/wizard-subclasses";
 import { getAbilityScoresImprovementBaseOptions } from "../utils/classes-utils";
-import { CharacterClass } from "./character-class";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
 
 export const WIZARD_2014: CharacterClass = {

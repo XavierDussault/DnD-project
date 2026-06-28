@@ -13,6 +13,7 @@ import {
 import { THIEVES_CANT } from "~dtos/enums/languages/languages";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import { CharacterClass } from "~dtos/types/character-class.type";
 import {
   ACROBATICS,
   ATHLETICS,
@@ -31,7 +32,6 @@ import {
   getAbilityScoresImprovementBaseOptions,
   getExpertiseChoices,
 } from "../utils/classes-utils";
-import { CharacterClass } from "./character-class";
 
 export const ROGUE_2014: CharacterClass = {
   type: ClassName.ROGUE,

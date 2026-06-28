@@ -3,7 +3,7 @@ import useScreenSize from "@/hooks/useScreenSize";
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
 import { useMemo } from "react";
 import { Armor } from "~dtos/constants/equipment/equipment";
-import { getAbilityScoreModifier } from "~dtos/constants/utils/classes-utils";
+import { getAbilityScoreModifier } from "~dtos/constants/utils/abilities-utils";
 import { Character } from "~dtos/dto/character-dto";
 import { Inventory } from "~dtos/dto/inventory";
 import { Ability } from "~dtos/enums/ability";
@@ -61,6 +61,7 @@ export default function CharacterInitiative({
   const dexterityModifier = getAbilityScoreModifier(
     Ability.DEXTERITY,
     character.abilityScores,
+    equippedItems,
   );
   const modifierSign = dexterityModifier >= 0 ? "+" : "-";
 

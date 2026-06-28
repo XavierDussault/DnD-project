@@ -1,7 +1,7 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { SubClass } from "~dtos/types/character-class.type";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 
 export const WAY_OF_THE_FOUR_ELEMENTS: SubClass = {

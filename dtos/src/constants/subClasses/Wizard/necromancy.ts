@@ -1,8 +1,8 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
 import { DamageType } from "~dtos/enums/damage-type";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { SubClass } from "~dtos/types/character-class.type";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 
 export const SCHOOL_OF_NECROMANCY: SubClass = {

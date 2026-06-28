@@ -1,11 +1,11 @@
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
-import { Background } from "~dtos/constants/background/background";
-import OptionSelect from "../../OptionSelect";
 import { Skill } from "~dtos/constants/skills";
-import { Tool } from "~dtos/constants/equipment/tool";
-import { translateOptionText } from "../../../builder.utils";
 import { Character } from "~dtos/dto/character-dto";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
+import { Background } from "~dtos/types/background.type";
+import { Tool } from "~dtos/types/tool.type";
+import { translateOptionText } from "../../../builder.utils";
+import OptionSelect from "../../OptionSelect";
 
 interface Props {
   readonly character: Character;

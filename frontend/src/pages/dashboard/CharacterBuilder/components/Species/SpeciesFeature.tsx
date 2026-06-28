@@ -2,10 +2,10 @@ import SpecieModalText from "@/locales/interfaces/CharacterBuilder/Species/Speci
 import SpeciesNameText from "@/locales/interfaces/CharacterBuilder/Species/SpeciesNameText";
 import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
 import { useState } from "react";
-import { SpeciesFeature as Feature } from "~dtos/constants/species/species";
 import { SpeciesName } from "~dtos/enums/species/species-name";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
-import { OptionGroup } from "~dtos/types/options";
+import { OptionGroup } from "~dtos/types/options.type";
+import { SpeciesFeature as Feature } from "~dtos/types/species.type";
 import { translateOptionText } from "../../builder.utils";
 import OptionSelect from "../OptionSelect";
 import Paragraph from "../Paragraph";

@@ -1,13 +1,13 @@
 import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
-import { CharacterClass } from "~dtos/constants/classes/character-class";
-import ClassModalDescription from "./ClassModalDescription";
-import ClassFeaturesList from "../../ClassFeaturesList";
+import { CharacterClass } from "~dtos/types/character-class.type";
 import Modal from "../../../Modal";
+import ClassFeaturesList from "../../ClassFeaturesList";
 import {
-  buildHpFeature,
-  buildProficiencyFeature,
-  mapAndSortClassFeatures,
+    buildHpFeature,
+    buildProficiencyFeature,
+    mapAndSortClassFeatures,
 } from "../../utils/classUtils";
+import ClassModalDescription from "./ClassModalDescription";
 
 interface Props {
   readonly characterClass?: CharacterClass;

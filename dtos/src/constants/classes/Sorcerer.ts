@@ -8,6 +8,7 @@ import {
 } from "~dtos/enums/equipment/weapon-classification";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import { CharacterClass } from "~dtos/types/character-class.type";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 import { ARCANE_FOCUSES_2014 } from "../equipment/2014_rules/arcane-focus-2014";
 import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
@@ -24,7 +25,6 @@ import {
   getAbilityScoresImprovementBaseOptions,
   mapMetamagic,
 } from "../utils/classes-utils";
-import { CharacterClass } from "./character-class";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
 
 export const SORCERER_2014: CharacterClass = {

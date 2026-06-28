@@ -2,7 +2,7 @@ import { TOOLS_2014 } from "~dtos/constants/equipment/tool";
 import { Choices } from "~dtos/dto/character-dto";
 import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
 import { CHOOSABLE_LANGUAGES } from "~dtos/enums/languages/languages";
-import { OptionGroup } from "~dtos/types/options";
+import { OptionGroup } from "~dtos/types/options.type";
 import { FEATS_2014 } from "../feats-2014";
 
 export function getLanguagesChoices(

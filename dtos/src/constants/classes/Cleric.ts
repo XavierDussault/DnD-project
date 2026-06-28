@@ -10,6 +10,7 @@ import {
 } from "~dtos/enums/equipment/weapon-classification";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import { CharacterClass } from "~dtos/types/character-class.type";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 import { HOLY_SYMBOLS_2014 } from "../equipment/2014_rules/holy-symbol-2014";
 import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
@@ -19,8 +20,8 @@ import {
   getAbilityScoresImprovementBaseOptions,
   getChannelDivinityCharges,
 } from "../utils/classes-utils";
-import { CharacterClass } from "./character-class";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
+;
 
 export const CLERIC_2014: CharacterClass = {
   type: ClassName.CLERIC,

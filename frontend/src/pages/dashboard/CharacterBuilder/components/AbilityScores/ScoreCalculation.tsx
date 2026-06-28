@@ -1,14 +1,14 @@
-import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/AbiltyScores/BuilderAbilityScoresText";
-import { Character } from "~dtos/dto/character-dto";
-import AbilityScoreSummary from "./AbilityScoreSummary";
-import { Ability } from "~dtos/enums/ability";
-import { ComponentType, SVGProps } from "react";
-import Bull from "@/assets/icons/Bull.svg?react";
-import Lynx from "@/assets/icons/Lynx.svg?react";
 import Bear from "@/assets/icons/Bear.svg?react";
-import Fox from "@/assets/icons/Fox.svg?react";
-import Owl from "@/assets/icons/Owl.svg?react";
+import Bull from "@/assets/icons/Bull.svg?react";
 import Eagle from "@/assets/icons/Eagle.svg?react";
+import Fox from "@/assets/icons/Fox.svg?react";
+import Lynx from "@/assets/icons/Lynx.svg?react";
+import Owl from "@/assets/icons/Owl.svg?react";
+import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/AbiltyScores/BuilderAbilityScoresText";
+import { ComponentType, SVGProps } from "react";
+import { Character } from "~dtos/dto/character-dto";
+import { Ability } from "~dtos/enums/ability";
+import AbilityScoreSummary from "./AbilityScoreSummary";
 
 interface Props {
   readonly character: Character;

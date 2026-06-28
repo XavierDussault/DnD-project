@@ -1,6 +1,14 @@
+import { Ability } from "~dtos/enums/ability";
 import { ClassName } from "~dtos/enums/class-name";
 import { Source } from "~dtos/enums/source";
+import { SpellComponent } from "~dtos/enums/spells/spellComponents";
 import { TimeUnit } from "~dtos/enums/time-unit";
+import Spell from "~dtos/types/spell.type";
+import {
+  createDescriptionTable,
+  createUnorderedListDescription,
+} from "~dtos/utils/descriptionsUtils";
+import { CUBE, LINE, SPHERE, SQUARE } from "../area-shape";
 import {
   ABJURATION,
   CONJURATION,
@@ -11,15 +19,7 @@ import {
   NECROMANCY,
   TRANSMUTATION,
 } from "../school-of-magic";
-import Spell from "../spell";
 import { SpellName } from "./spell-name";
-import { Ability } from "~dtos/enums/ability";
-import { CUBE, LINE, SPHERE, SQUARE } from "../area-shape";
-import { SpellComponent } from "~dtos/enums/spells/spellComponents";
-import {
-  createDescriptionTable,
-  createUnorderedListDescription,
-} from "~dtos/utils/descriptionsUtils";
 
 export const ARCANE_GATE: Spell = {
   name: SpellName.ARCANE_GATE,

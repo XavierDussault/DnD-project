@@ -1,13 +1,14 @@
-import FilterButtonLine from "./FilterButtonLine";
-import {
-  filterPreciseLevelsSpells} from "~dtos/utils/spellsUtils";
-import Spell from "~dtos/constants/spells/spell";
-import { useState, useEffect } from "react";
 import { InputField } from "@/components/Base/Form/InputField";
 import Lucide from "@/components/Base/Lucide";
 import SpellManagementText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellManagementText";
-import { SpellCastingMethod } from "~dtos/constants/classes/character-class";
 import { filterWithLanguageQueryText } from "@/pages/dashboard/CharacterBuilder/builder.utils";
+import { useEffect, useState } from "react";
+import { SpellCastingMethod } from "~dtos/types/character-class.type";
+import Spell from "~dtos/types/spell.type";
+import {
+  filterPreciseLevelsSpells
+} from "~dtos/utils/spellsUtils";
+import FilterButtonLine from "./FilterButtonLine";
 
 interface Props {
   readonly spells: Spell[];

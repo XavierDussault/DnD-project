@@ -1,137 +1,101 @@
-export default function CharacterProficiencies(){
-    return <div className=" ct-subsection ct-subsection--proficiency-groups">
-              <section className="ct-proficiency-groups-box">
-                <div className="absolute inset-0 overflow-hidden">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 228 338"
-                    className="ddbc-svg "
-                  >
-                    <polygon
-                      fill="#FEFEFE"
-                      points="8 336 221 336 221 2 8 2 8 336"
-                    ></polygon>
-                    <path
-                      fill="#C53131"
-                      d="M228,6.39V4.47h-6.14V0h-2.68s-1.06,1.54-3.91,1.54H12.73C9.88,1.54,8.82,0,8.82,0H6.14V4.47H0V6.39c2.53,0,2.67,4.14,2.67,4.14V324.91S2.53,329,0,329v2H6.14v7H8.82V3.31H219.18V334.69H8.82V338s1.06-1.54,3.91-1.54H215.27c2.84,0,3.9,1.52,3.91,1.54h2.68v-7H228v-2c-2.53,0-2.67-4.13-2.67-4.13V10.53S225.47,6.39,228,6.39ZM6.27,324.91H4.14V12.12H6.27Zm217.79.48h-2.12V12.61h2.12Z"
-                    ></path>
-                  </svg>
-                </div>
-                <div className="ct-proficiency-groups">
-                  <div className="ct-proficiency-groups__group">
-                    <div className="ct-proficiency-groups__group-label ">
-                      Armor
-                    </div>
-                    <div className="ct-proficiency-groups__group-items ">
-                      <span
-                        className="ddbc-tooltip "
-                        data-tippy=""
-                        data-original-title="Paladin"
-                      >
-                        <span className="ct-proficiency-groups__group-item ">
-                          Heavy Armor,{" "}
-                        </span>
-                      </span>
-                      <span
-                        className="ddbc-tooltip "
-                        data-tippy=""
-                        data-original-title="Paladin"
-                      >
-                        <span className="ct-proficiency-groups__group-item ">
-                          Light Armor,{" "}
-                        </span>
-                      </span>
-                      <span
-                        className="ddbc-tooltip "
-                        data-tippy=""
-                        data-original-title="Paladin"
-                      >
-                        <span className="ct-proficiency-groups__group-item ">
-                          Medium Armor,{" "}
-                        </span>
-                      </span>
-                      <span
-                        className="ddbc-tooltip "
-                        data-tippy=""
-                        data-original-title="Paladin"
-                      >
-                        <span className="ct-proficiency-groups__group-item ">
-                          Shields
-                        </span>
-                      </span>
-                    </div>
-                  </div>
-                  <div className="ct-proficiency-groups__group">
-                    <div className="ct-proficiency-groups__group-label ">
-                      Weapons
-                    </div>
-                    <div className="ct-proficiency-groups__group-items ">
-                      <span
-                        className="ddbc-tooltip "
-                        data-tippy=""
-                        data-original-title="Paladin"
-                      >
-                        <span className="ct-proficiency-groups__group-item ">
-                          Martial Weapons,{" "}
-                        </span>
-                      </span>
-                      <span
-                        className="ddbc-tooltip "
-                        data-tippy=""
-                        data-original-title="Paladin"
-                      >
-                        <span className="ct-proficiency-groups__group-item ">
-                          Simple Weapons
-                        </span>
-                      </span>
-                    </div>
-                  </div>
-                  <div className="ct-proficiency-groups__group">
-                    <div className="ct-proficiency-groups__group-label ">
-                      Tools
-                    </div>
-                    <div className="ct-proficiency-groups__group-items ">
-                      None
-                    </div>
-                  </div>
-                  <div className="ct-proficiency-groups__group">
-                    <div className="ct-proficiency-groups__group-label ">
-                      Languages
-                    </div>
-                    <div className="ct-proficiency-groups__group-items ">
-                      <span
-                        className="ddbc-tooltip "
-                        data-tippy=""
-                        data-original-title="Lightfoot Halfling"
-                      >
-                        <span className="ct-proficiency-groups__group-item ">
-                          Common,{" "}
-                        </span>
-                      </span>
-                      <span
-                        className="ddbc-tooltip "
-                        data-tippy=""
-                        data-original-title="Lightfoot Halfling"
-                      >
-                        <span className="ct-proficiency-groups__group-item ">
-                          Halfling
-                        </span>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </section>
-              <div className="ct-subsection__footer">
-                <span
-                  className="ddbc-tooltip  ddbc-manage-icon ddbc-manage-icon--edge-icon ddbc-manage-icon--interactive ddbc-tooltip--is-interactive"
-                  data-tippy=""
-                  data-original-title="Manage"
-                >
-                  <span className="ddbc-manage-icon__content">
-                    Proficiencies &amp; Training
-                  </span>
-                  <span className="ddbc-manage-icon__icon "></span>
-                </span>
-              </div>
+import RectangleFrame from "@/assets/frame/RectangleFrame.svg?react";
+import Tippy from "@/components/Base/Tippy";
+import { ArmorTextEn } from "@/locales/en/CharacterBuilder/Equipment/ArmorTextEn";
+import { ToolsTextEn } from "@/locales/en/CharacterBuilder/Equipment/ToolsTextEn";
+import { WeaponsTextEn } from "@/locales/en/CharacterBuilder/Equipment/WeaponsTextEn";
+import { Character } from "~dtos/dto/character-dto";
+import { Inventory } from "~dtos/dto/inventory";
+import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
+import {
+  formatArmor,
+  formatOrNone,
+  formatTools,
+  formatWeapons,
+} from "../../CharacterBuilder/components/ClassName/utils/classUtils";
+
+interface Prop {
+  readonly character: Character;
+  readonly equippedItems: Inventory["items"];
+  readonly lang: string;
+}
+
+export default function CharacterProficiencies({
+  character,
+  equippedItems,
+  lang,
+}: Prop) {
+  const equipmentLanguages = equippedItems.flatMap((item) => {
+    const equipment = getReferenceEquipment(item);
+    return equipment?.languages || [];
+  });
+
+  return (
+    <div className="pb-17.5 lg:top-104.25 mx-0 pt-2.5 md:relative md:mt-3.5 md:py-0 lg:absolute lg:left-0">
+      <section className="md:w-69.5 lg:w-57 md:h-84.5 lg:h-82.5 mx-2.5 mt-0 flex flex-col px-2.5 pb-2.5 pt-0 md:relative md:m-0 md:p-5 md:pt-2.5 lg:py-1.5" >
+        <div className="absolute inset-0 overflow-hidden">
+          <RectangleFrame className="h-87.5 md:h-84.5 lg:h-82.5 w-full"/>
+        </div>
+        <div className="h-75 cursor-pointer md:relative md:overflow-y-auto">
+          <div className="font-roboto-condensed">
+            <div className="text-sm font-bold uppercase text-[#75838b]">
+              Armor
             </div>
+            <div>
+              {formatOrNone(
+                formatArmor(ArmorTextEn, lang, character.proficiencies.armor),
+                "None",
+              )}
+            </div>
+          </div>
+          <div className="mt-2.5 border-t border-[#d8d8d8] pt-2.5 font-roboto-condensed">
+            <div className="text-sm font-bold uppercase text-[#75838b]">
+              Weapons
+            </div>
+            <div>
+              {formatOrNone(
+                formatWeapons(
+                  WeaponsTextEn,
+                  lang,
+                  character.proficiencies.weapons,
+                ),
+                "None",
+              )}
+            </div>
+          </div>
+          <div className="mt-2.5 border-t border-[#d8d8d8] pt-2.5 font-roboto-condensed">
+            <div className="text-sm font-bold uppercase text-[#75838b]">
+              Tools
+            </div>
+            <div>
+              {formatOrNone(
+                formatTools(ToolsTextEn, lang, character.proficiencies.tools),
+                "None",
+              )}
+            </div>
+          </div>
+          <div className="mt-2.5 border-t border-[#d8d8d8] pt-2.5 font-roboto-condensed">
+            <div className="text-sm font-bold uppercase text-[#75838b]">
+              Languages
+            </div>
+            <div>
+              {formatOrNone(
+                [character.proficiencies.languages, equipmentLanguages].flat()
+                  .map((language) => language.name)
+                  .join(", "),
+                "None",
+              )}
+            </div>
+          </div>
+        </div>
+     <div className="md:bottom-1.25 mt-auto text-center font-roboto-condensed text-sm font-bold uppercase md:absolute md:inset-x-0 md:flex md:justify-center md:bg-none md:p-0 md:text-[13px]">
+          <Tippy content="Manage" className="inline-flex items-center">
+            <span className="align-middlen relative inline-flex cursor-pointer">
+              Proficiencies & Training
+            </span>
+            <span className="ml-0.75 bg-gear bg-size-[16px_16px] inline-block size-4 align-top"></span>
+          </Tippy>
+        </div>
+      </section>
+    </div>
+  );
 }

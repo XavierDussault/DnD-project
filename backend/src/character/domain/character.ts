@@ -1,5 +1,4 @@
 import { Skill } from '~dtos/constants/skills';
-import Spell from '~dtos/constants/spells/spell';
 import { Characteristics, CharacterNotes } from '~dtos/dto/character-dto';
 import { Ability } from '~dtos/enums/ability';
 import { AdvancementType } from '~dtos/enums/advancement-type';
@@ -9,15 +8,16 @@ import { ClassName } from '~dtos/enums/class-name';
 import { Condition } from '~dtos/enums/conditions';
 import { DamageType } from '~dtos/enums/damage-type';
 import { EncumbraceType } from '~dtos/enums/encumbrance-type';
-import { HitPointsManagement } from '~dtos/enums/hit-points-management';
-import { Language } from '~dtos/enums/languages/languages';
-import { Size } from '~dtos/enums/size';
-import { SpeciesName } from '~dtos/enums/species/species-name';
-import { Tool } from '~dtos/constants/equipment//tool';
 import {
   WeaponCategory,
   WeaponGroupName,
 } from '~dtos/enums/equipment/weapon-classification';
+import { HitPointsManagement } from '~dtos/enums/hit-points-management';
+import { Language } from '~dtos/enums/languages/languages';
+import { Size } from '~dtos/enums/size';
+import { SpeciesName } from '~dtos/enums/species/species-name';
+import Spell from '~dtos/types/spell.type';
+import { Tool } from '~dtos/types/tool.type';
 import { AbilityGenerationMethod } from '../../../../dtos/src/enums/ability-generation-method';
 
 export interface Character {

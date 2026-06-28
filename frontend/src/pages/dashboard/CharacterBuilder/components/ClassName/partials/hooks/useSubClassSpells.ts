@@ -1,10 +1,11 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
-import Spell, { ALL_SPELLS } from "~dtos/constants/spells/spell";
+import { ALL_SPELLS } from "~dtos/constants/spells/spell";
 import { Character, ClassLevel } from "~dtos/dto/character-dto";
 import { ClassName } from "~dtos/enums/class-name";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { SubClass } from "~dtos/types/character-class.type";
+import Spell from "~dtos/types/spell.type";
 import {
   equalsSpell,
   filterHigherLevels,

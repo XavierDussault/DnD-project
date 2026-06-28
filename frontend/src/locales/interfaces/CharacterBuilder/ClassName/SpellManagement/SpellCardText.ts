@@ -1,8 +1,8 @@
 import AbilityText from "@/locales/interfaces/Character/AbilityText";
 import MagicSchoolText from "@/locales/interfaces/Character/MagicSchoolText";
 import SpellText from "@/locales/interfaces/Character/SpellText";
-import { SpellDuration } from "~dtos/constants/spells/spell";
 import { Source } from "~dtos/enums/source";
+import { SpellDuration } from "~dtos/types/spell.type";
 
 export default interface SpellCardText {
   header: {

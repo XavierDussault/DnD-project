@@ -1,12 +1,12 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
-import { Source } from "~dtos/enums/source";
-import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
-import { SubClassName } from "~dtos/enums/subclass-name";
-import { mapManeuver } from "./fighterHelper";
-import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 import { getToolsChoices } from "~dtos/constants/utils/common-choice-utils";
 import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
+import { Source } from "~dtos/enums/source";
+import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
+import { SubClassName } from "~dtos/enums/subclass-name";
+import { SubClass } from "~dtos/types/character-class.type";
+import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
+import { mapManeuver } from "./fighterHelper";
 
 export const BATTLE_MASTER: SubClass = {
   name: SubClassName.BATTLE_MASTER,

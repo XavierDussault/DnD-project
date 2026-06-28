@@ -1,6 +1,6 @@
-import DescriptionText from "~dtos/utils/DescriptionText";
-import { LimitedUse } from "./limited-use";
 import type { Choices } from "~dtos/dto/character-dto";
+import DescriptionText from "~dtos/utils/DescriptionText";
+import { LimitedUse } from "./limited-use.type";
 
 export interface OptionGroup {
   section: keyof Choices;

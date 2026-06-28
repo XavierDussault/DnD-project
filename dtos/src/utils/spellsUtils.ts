@@ -1,7 +1,8 @@
-import { Class } from "~dtos/constants/classes/character-class";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
-import Spell, { ALL_SPELLS } from "~dtos/constants/spells/spell";
+import { ALL_SPELLS } from "~dtos/constants/spells/spell";
 import { ClassName } from "~dtos/enums/class-name";
+import { Class } from "~dtos/types/character-class.type";
+import Spell from "~dtos/types/spell.type";
 
 export function findMaxSpellLevel(
   characterClass: Class,

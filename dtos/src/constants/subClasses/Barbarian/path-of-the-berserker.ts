@@ -1,7 +1,7 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { SubClass } from "~dtos/types/character-class.type";
 
 export const PATH_OF_THE_BERSERKER: SubClass = {
   name: SubClassName.PATH_OF_THE_BERSERKER,

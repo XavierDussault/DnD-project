@@ -4,15 +4,17 @@ import {
   FightingStyle,
 } from "~dtos/constants/fighting-style";
 import { SKILLS } from "~dtos/constants/skills";
-import { AbilityScores, Character } from "~dtos/dto/character-dto";
+import { Character } from "~dtos/dto/character-dto";
+import { Inventory } from "~dtos/dto/inventory";
 import { Ability } from "~dtos/enums/ability";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
 import { Metamagic } from "~dtos/enums/metamagic";
 import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
-import { Option, OptionGroup } from "~dtos/types/options";
+import { ClassFeature } from "~dtos/types/character-class.type";
+import { Option, OptionGroup } from "~dtos/types/options.type";
 import { findReferenceClass } from "~dtos/utils/classNameUtils";
-import { ClassFeature } from "../classes/character-class";
+import { getAbilityScoreModifier } from "./abilities-utils";
 
 export function getAbilityScoresImprovementBaseOptions(): ClassFeature {
   return {
@@ -149,36 +151,6 @@ export function mapMetamagic() {
   }));
 }
 
-export function getTotalAbilityScore(
-  ability: Ability,
-  abilityScores?: AbilityScores,
-) {
-  if (!abilityScores) {
-    return 0;
-  }
-
-  const { baseScore, bonus, overrideScore, scoreModifier } =
-    abilityScores[ability];
-
-  if (overrideScore) {
-    return Math.min(overrideScore + bonus, 30);
-  }
-
-  return Math.min(
-    baseScore ? Math.max(baseScore + bonus + (scoreModifier ?? 0), 1) : 0,
-    30,
-  );
-}
-
-export function getAbilityScoreModifier(
-  ability: Ability,
-  abilityScores: AbilityScores,
-) {
-  const totalScore = getTotalAbilityScore(ability, abilityScores);
-
-  return Math.floor((totalScore - 10) / 2);
-}
-
 const getClassLevel = (character: Character, className: ClassName): number =>
   character.classes.find((c) => c.name === className)?.level ?? 0;
 
@@ -197,9 +169,14 @@ const getChargesByLevel = (
 export const getChargesFromModifier = (
   character: Character,
   ability: Ability,
+  equippedItems: Inventory["items"],
   base = 0,
 ): number => {
-  const modifier = getAbilityScoreModifier(ability, character.abilityScores);
+  const modifier = getAbilityScoreModifier(
+    ability,
+    character.abilityScores,
+    equippedItems,
+  );
   return Math.max(1, modifier + base);
 };
 

@@ -1,11 +1,11 @@
-import Spell from "~dtos/constants/spells/spell";
-import SpellHeader from "./SpellHeader";
-import { useState } from "react";
 import SpellCardText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellCardText";
-import SpellDescription from "./SpellDescription";
-import { SpellCastingMethod } from "~dtos/constants/classes/character-class";
+import { useState } from "react";
+import { SpellCastingMethod } from "~dtos/types/character-class.type";
+import Spell from "~dtos/types/spell.type";
 import ToggableBody from "../../../../ToggableBody";
 import { SpellSectionIds } from "../../../utils/spell-section-ids";
+import SpellDescription from "./SpellDescription";
+import SpellHeader from "./SpellHeader";
 
 export interface SpellCardProps {
   readonly spell: Spell;

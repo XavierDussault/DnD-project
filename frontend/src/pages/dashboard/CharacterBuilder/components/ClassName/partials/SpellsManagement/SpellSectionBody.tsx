@@ -1,4 +1,5 @@
 import SpellManagementText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellManagementText";
+import useCharacterEquippedItems from "@/pages/dashboard/Characters/hooks/useCharacterEquippedItems";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ALL_SPELLS } from "~dtos/constants/spells/spell";
@@ -31,6 +32,8 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
     isPreparedCaster,
     isSpellbookUser,
   } = useCharacterSpellContext();
+
+  const {equippedItems} = useCharacterEquippedItems(character)
 
   const { t, i18n } = useTranslation("characterBuilder", {
     keyPrefix: "className",
@@ -107,7 +110,7 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
   const [filteredSpells, setFilteredSpells] = useState(spellList);
 
   const { maxCantrips, maxSpells } = character?.abilityScores
-    ? getMaxSpellsToLearn(classLevel, character.abilityScores, subClass)
+    ? getMaxSpellsToLearn(classLevel, character.abilityScores, equippedItems, subClass)
     : { maxCantrips: 0, maxSpells: 0 };
   function getEmptyDataText() {
     if (sectionId === SpellSectionIds.SPELLBOOK) {

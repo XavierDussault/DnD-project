@@ -1,11 +1,11 @@
-import { Tool } from "~dtos/constants/equipment/tool";
 import { ArmorType } from "~dtos/enums/armor-type";
 import {
   WeaponCategory,
   WeaponGroupName,
 } from "~dtos/enums/equipment/weapon-classification";
 import { Language } from "~dtos/enums/languages/languages";
-import { OptionGroup } from "~dtos/types/options";
+import { OptionGroup } from "~dtos/types/options.type";
+import { Tool } from "~dtos/types/tool.type";
 import { Skill } from "./skills";
 
 export interface ProficienciesSelection {

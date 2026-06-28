@@ -1,6 +1,3 @@
-import { SpeciesName } from "~dtos/enums/species/species-name";
-import { Specie, SpecieCore } from "./species";
-import { Source } from "~dtos/enums/source";
 import {
   createAbilityScoreIncreaseFeature,
   createDarkvisionFeature,
@@ -8,6 +5,20 @@ import {
   createSuperiorDarkvisionFeature,
 } from "~dtos/constants/utils/species-feature-utils";
 import { Ability } from "~dtos/enums/ability";
+import {
+  COMMON,
+  DRACONIC,
+  DWARVISH,
+  ELVISH,
+  GNOMISH,
+  HALFLING as HALFLING_LANGUAGE,
+  INFERNAL,
+  ORC,
+} from "~dtos/enums/languages/languages";
+import { Size } from "~dtos/enums/size";
+import { Source } from "~dtos/enums/source";
+import { SpeciesName } from "~dtos/enums/species/species-name";
+import { Specie, SpecieCore } from "~dtos/types/species.type";
 import {
   ARTIFICERS_LORE,
   BRAVE,
@@ -47,17 +58,6 @@ import {
   TOOL_PROFICIENCY,
   TRANCE,
 } from "./speciesFeature";
-import { Size } from "~dtos/enums/size";
-import {
-  COMMON,
-  DRACONIC,
-  DWARVISH,
-  ELVISH,
-  GNOMISH,
-  HALFLING as HALFLING_LANGUAGE,
-  INFERNAL,
-  ORC,
-} from "~dtos/enums/languages/languages";
 
 const HILL_DWARF: SpecieCore = {
   name: SpeciesName.HILL_DWARF,

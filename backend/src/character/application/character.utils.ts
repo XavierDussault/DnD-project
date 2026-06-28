@@ -1,11 +1,12 @@
 import { ClassName } from '~dtos/enums/class-name';
-import { Character, ClassLevel } from '../domain/character';
-import { CharacterClass, Class } from '~dtos/constants/classes/character-class';
+import { SubClassName } from '~dtos/enums/subclass-name';
+import { CharacterClass, Class } from "~dtos/types/character-class.type";
 import {
   findReferenceClass,
   findReferenceSubClass,
 } from '~dtos/utils/classNameUtils';
-import { SubClassName } from '~dtos/enums/subclass-name';
+import { Character, ClassLevel } from '../domain/character';
+;
 
 export function addOrUpdateItem<T>(
   array: T[],

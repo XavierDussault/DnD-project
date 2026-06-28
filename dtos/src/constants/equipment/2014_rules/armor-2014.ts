@@ -1,4 +1,4 @@
-import ArmorCategory, {
+import {
   ARMOR_CATEGORIES,
   CHAIN_MAIL,
   CHAIN_SHIRT,
@@ -18,7 +18,8 @@ import { Rarity } from "~dtos/enums/equipment/rarity";
 import { ABYSSAL, PRIMORDIAL } from "~dtos/enums/languages/languages";
 import { SkillName } from "~dtos/enums/skill-name";
 import { Source } from "~dtos/enums/source";
-import EquipmentBuff from "~dtos/types/equipment-buff";
+import ArmorCategory from "~dtos/types/armor-category.type";
+import EquipmentBuff from "~dtos/types/equipment-buff.type";
 import { resolveBuffValue } from "~dtos/utils/buffsUtils";
 import {
   ADAMANTINE_BUFF,

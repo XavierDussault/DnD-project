@@ -1,4 +1,4 @@
-import { SubClass } from "../classes/character-class";
+import { SubClass } from "~dtos/types/character-class.type";
 import { BARBARIAN_SUBCLASSES } from "./Barbarian/barbarian-subclasses";
 import { BARD_SUBCLASSES } from "./Bard/bard-subclasses";
 import { CLERIC_SUBLASSES } from "./Cleric/cleric-subclasses";

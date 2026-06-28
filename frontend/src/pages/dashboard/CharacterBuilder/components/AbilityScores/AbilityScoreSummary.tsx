@@ -2,13 +2,14 @@ import FormInput from "@/components/Base/Form/FormInput";
 import AbilityText from "@/locales/interfaces/Character/AbilityText";
 import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/AbiltyScores/BuilderAbilityScoresText";
 import useCharacterAbility from "@/pages/dashboard/Characters/hooks/useCharacterAbility";
+import useCharacterAbilityScore from "@/pages/dashboard/Characters/hooks/useCharacterAbilityScore";
 import { ComponentType, SVGProps } from "react";
-import {
-  getAbilityScoreModifier,
-  getTotalAbilityScore,
-} from "~dtos/constants/utils/classes-utils";
+import { useTranslation } from "react-i18next";
 import { Character } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
+import AbilityBonusSection from "./AbilityBonusSection";
+import { AbilityIncreaseRows } from "./AbilityIncreaseRows";
+
 
 interface Props {
   readonly ability: Ability;
@@ -27,15 +28,20 @@ export default function AbilityScoreSummary({
 }: Props) {
   const Icon = icon;
 
-  // TODO set score and stacking bonus from magic items
+  const { i18n } = useTranslation()
+  const lang = i18n.language;
 
   const { updateAbilityScore } = useCharacterAbility(character?.id);
 
-  const totalScore = getTotalAbilityScore(ability, character.abilityScores);
+  const { totalScore, modifier, setScore, stackingBonus, setItems, stackingItems, classIncreases, speciesIncreases } = useCharacterAbilityScore(character, ability);
 
-  const modifier = getAbilityScoreModifier(ability, character.abilityScores);
   const modifierSign = modifier >= 0 ? "+" : "-";
   const modifierValue = Math.abs(modifier);
+
+  const increaseRows = [
+    ...classIncreases.map((inc) => ({ score: inc.score, label: text.classesNames[inc.source] })),
+    ...speciesIncreases.map((inc) => ({ score: inc.score, label: text.speciesNames[inc.source] })),
+  ];
 
   return (
     <div>
@@ -95,30 +101,26 @@ export default function AbilityScoreSummary({
             </span>
           </div>
         </div>
-        <div className="table-row-group border-b border-[#edeae8]" />
-        <div className="table-row font-medium">
-          <div className="py-1.25 table-cell border border-[#edeae8] px-2.5 align-middle leading-none">
-            <div>{text.setScrore}</div>
-          </div>
-          <div className="w-17.5 p-1.25 table-cell border-b border-l-2 bg-[#fefefe] text-center">
-            0
-          </div>
+        <div className="table-row-group border-b border-[#edeae8]">
+          <AbilityIncreaseRows increases={increaseRows} ability={ability} />
         </div>
-        <div className="table-row-group border-b border-[#edeae8]" />
-        <div className="table-row font-medium">
-          <div className="py-1.25 table-cell border border-[#edeae8] px-2.5 align-middle leading-none">
-            <div>{text.stackingBonus}</div>
-          </div>
-          <div className="w-17.5 p-1.25 table-cell border-b border-l-2 bg-[#fefefe] text-center">
-            <span className="inline-flex items-center align-top text-[#12181c]">
-              <span className="text-[#75838b]" aria-label="plus">
-                +
-              </span>
-              <span>0</span>
-            </span>
-          </div>
-        </div>
-        <div className="table-row-group border-b border-[#edeae8]" />
+        <AbilityBonusSection
+          label={text.setScore}
+          total={setScore}
+          items={setItems}
+          getScore={(item) => item.setScore?.score ?? 0}
+          lang={lang}
+          text={text}
+        />
+        <AbilityBonusSection
+          label={text.stackingBonus}
+          total={stackingBonus}
+          showPlus
+          items={stackingItems}
+          getScore={(item) => item.stackingBonus?.score ?? 0}
+          lang={lang}
+          text={text}
+        />
       </div>
       <div className="my-1.25 table w-full">
         <div className="table-row">

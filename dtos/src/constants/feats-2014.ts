@@ -1,6 +1,6 @@
 import { TOOLS_2014 } from "~dtos/constants/equipment/tool";
 import { WEAPON_GROUPS } from "~dtos/constants/equipment/weapon-group";
-import { Character } from "~dtos/dto/character-dto";
+import { AbilityScores, Character } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassName } from "~dtos/enums/class-name";
@@ -10,7 +10,7 @@ import { CHOOSABLE_LANGUAGES } from "~dtos/enums/languages/languages";
 import { SkillName } from "~dtos/enums/skill-name";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
-import { Feat } from "~dtos/types/feats";
+import { Feat } from "~dtos/types/feats.type";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 import {
   filterPreciseLevelsSpells,
@@ -19,10 +19,27 @@ import {
 import { SKILLS } from "./skills";
 import { ALL_SPELLS } from "./spells/spell";
 import { mapManeuver } from "./subClasses/Fighter/fighterHelper";
-import { getTotalAbilityScore } from "./utils/classes-utils";
+
+ function getBaseAbilityScore(
+  ability: Ability,
+  abilityScores?: AbilityScores,
+): number {
+  if (!abilityScores) {
+    return 0;
+  }
+  const { baseScore, bonus, overrideScore, scoreModifier } =
+    abilityScores[ability];
+  if (overrideScore) {
+    return Math.min(overrideScore + bonus, 30);
+  }
+  return Math.min(
+    baseScore ? Math.max(baseScore + bonus + (scoreModifier ?? 0), 1) : 0,
+    30,
+  );
+}
 
 const meetAbilityScoreMinimum = (character: Character, ability: Ability) =>
-  getTotalAbilityScore(ability, character.abilityScores) >= 13;
+  getBaseAbilityScore(ability, character.abilityScores) >= 13;
 
 const meetRitualCasterMinimum = (character: Character) =>
   meetAbilityScoreMinimum(character, Ability.INTELLIGENCE) ||

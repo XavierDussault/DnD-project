@@ -1,11 +1,11 @@
-import DescriptionText from "~dtos/utils/DescriptionText";
-import { EldritchInvocationName } from "./eldritch-invocation-name";
-import { PactBoon } from "../pact-boon";
-import { Character } from "~dtos/dto/character-dto";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
+import { Character } from "~dtos/dto/character-dto";
+import { LimitedUse } from "~dtos/types/limited-use.type";
+import DescriptionText from "~dtos/utils/DescriptionText";
 import { ClassName } from "../class-name";
-import { LimitedUse } from "~dtos/types/limited-use";
+import { PactBoon } from "../pact-boon";
 import { SlotRecharge } from "../slot-recharge";
+import { EldritchInvocationName } from "./eldritch-invocation-name";
 
 export interface EldritchInvocation extends DescriptionText {
   name: EldritchInvocationName;

@@ -1,11 +1,12 @@
 import { InputField } from "@/components/Base/Form/InputField";
 import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/AbiltyScores/BuilderAbilityScoresText";
 import useCharacterAbility from "@/pages/dashboard/Characters/hooks/useCharacterAbility";
-import { getTotalAbilityScore } from "~dtos/constants/utils/classes-utils";
+import useCharacterEquippedItems from "@/pages/dashboard/Characters/hooks/useCharacterEquippedItems";
+import { getTotalAbilityScore } from "~dtos/constants/utils/abilities-utils";
 import { Character } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
-import { Option } from "~dtos/types/options";
+import { Option } from "~dtos/types/options.type";
 import OptionSelect from "../OptionSelect";
 
 interface Props {
@@ -29,7 +30,9 @@ export default function AbilityScoreSelector({
 }: Props) {
   const { updateAbilityScore } = useCharacterAbility(character?.id);
 
-  const totalScore = getTotalAbilityScore(ability, character?.abilityScores);
+  const { equippedItems } = useCharacterEquippedItems(character);
+
+  const totalScore = getTotalAbilityScore(ability, equippedItems, character?.abilityScores);
   return (
     <div className="px-1.25 mt-2.5 w-1/3 py-0 md:w-1/6">
       <div className="m-0">

@@ -14,6 +14,7 @@ import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
 import { ToolName } from "~dtos/enums/equipment/tools/tool-name";
 import { WeaponGroupName } from "~dtos/enums/equipment/weapon-classification";
 import { Source } from "~dtos/enums/source";
+import { Background } from "~dtos/types/background.type";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 import { HOLY_SYMBOLS_2014 } from "../equipment/2014_rules/holy-symbol-2014";
 import { NET, TRIDENT } from "../equipment/weapon-group";
@@ -54,7 +55,6 @@ import {
   SOLDIER_CHARACTERISTICS,
   URCHIN_CHARACTERISTICS,
 } from "./backgroud-characteristics";
-import { Background } from "./background";
 import {
   BAD_REPUTATION,
   BY_POPULAR_DEMAND,

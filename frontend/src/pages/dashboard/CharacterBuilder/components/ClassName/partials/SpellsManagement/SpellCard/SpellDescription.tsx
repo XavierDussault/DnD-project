@@ -1,6 +1,6 @@
-import Spell from "~dtos/constants/spells/spell";
-import Paragraph from "../../../../Paragraph";
 import SpellCardText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellCardText";
+import Spell from "~dtos/types/spell.type";
+import Paragraph from "../../../../Paragraph";
 
 interface Props {
   readonly spell: Spell;

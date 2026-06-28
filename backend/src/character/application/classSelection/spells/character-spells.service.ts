@@ -1,7 +1,7 @@
-import { equalsSpell, findReferenceSpell } from '~dtos/utils/spellsUtils';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
+import Spell from '~dtos/types/spell.type';
+import { equalsSpell, findReferenceSpell } from '~dtos/utils/spellsUtils';
 import { addOrUpdateItem, removeItem } from '../../character.utils';
-import Spell from '~dtos/constants/spells/spell';
 
 export class CharacterSpellService {
   addSpell(spellList: Spell[], spellName: SpellName) {

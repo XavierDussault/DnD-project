@@ -1,15 +1,15 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
+import { getChargesFromModifier } from "~dtos/constants/utils/classes-utils";
+import { Ability } from "~dtos/enums/ability";
+import { ArmorType } from "~dtos/enums/armor-type";
+import { WeaponCategory } from "~dtos/enums/equipment/weapon-classification";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { SubClass } from "~dtos/types/character-class.type";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 import { getDivineStrikeFeature } from "./clericHelper";
-import { ArmorType } from "~dtos/enums/armor-type";
-import { WeaponCategory } from "~dtos/enums/equipment/weapon-classification";
-import { getChargesFromModifier } from "~dtos/constants/utils/classes-utils";
-import { Ability } from "~dtos/enums/ability";
-import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export const TEMPEST_DOMAIN: SubClass = {
   name: SubClassName.TEMPEST_DOMAIN,
@@ -73,8 +73,8 @@ export const TEMPEST_DOMAIN: SubClass = {
       name: SubClassFeatureName.WRATH_OF_THE_STORM,
       levels: [1],
       uses: {
-        amount: (character) =>
-          getChargesFromModifier(character, Ability.WISDOM),
+        amount: (character, equippedItems) =>
+          getChargesFromModifier(character, Ability.WISDOM, equippedItems),
         recharge: SlotRecharge.LONG_REST,
         rechargeAmount: "all",
       },

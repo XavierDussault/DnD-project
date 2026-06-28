@@ -20,7 +20,7 @@ function AccordionComponent({ items }: AccordionComponentProps) {
         <div key={item.title} className="mb-2">
           <NavLink
             to="#"
-            className="bg-primary flex cursor-pointer items-center justify-between border-gray-200 p-2 px-4 py-5 sm:px-6"
+            className="flex cursor-pointer items-center justify-between border-gray-200 bg-primary p-2 px-4 py-5 sm:px-6"
             onClick={() => toggleAccordion(index)}
           >
             <h3 className="text-base font-semibold leading-6 text-white">

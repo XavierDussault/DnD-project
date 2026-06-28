@@ -1,3 +1,4 @@
+import useCharacterEquippedItems from "@/pages/dashboard/Characters/hooks/useCharacterEquippedItems";
 import {
   getLevelSum,
   getMaxHitPoints,
@@ -30,6 +31,7 @@ export default function CharacterGlobalInformations({
 
   const levelDiff =
     (character && Math.abs(levelSum - character?.maxLevel)) ?? 0;
+  const { equippedItems } = useCharacterEquippedItems(character);
 
   return (
     <div className="mb-5 border-b border-b-black pb-5 md:flex md:items-center">
@@ -86,7 +88,7 @@ export default function CharacterGlobalInformations({
               <span className="mr-1.75 font-roboto-condensed font-bold">
                 {t("maxHitPoints")}:
               </span>
-              <span>{getMaxHitPoints(character)}</span>
+              <span>{getMaxHitPoints(character,equippedItems)}</span>
             </div>
             <div>
               <span className="mr-1.75 font-roboto-condensed font-bold">

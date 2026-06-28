@@ -1,4 +1,4 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
+import { SubClass } from "~dtos/types/character-class.type";
 import { PATH_OF_THE_BERSERKER } from "./path-of-the-berserker";
 import { PATH_OF_THE_TOTEM_WARRIOR } from "./path-of-the-totem-warrior";
 

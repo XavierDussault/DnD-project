@@ -12,6 +12,7 @@ import { WeaponGroupName } from "~dtos/enums/equipment/weapon-classification";
 import { CHOOSABLE_LANGUAGES } from "~dtos/enums/languages/languages";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
+import { SpeciesFeature } from "~dtos/types/species.type";
 import {
   createDescriptionTable,
   createUnorderedListDescription,
@@ -24,7 +25,6 @@ import { SKILLS as ALL_SKILLS, INTIMIDATION, PERCEPTION } from "../skills";
 import { SpellName } from "../spells/basic-rules-2014/spell-name";
 import { ALL_SPELLS } from "../spells/spell";
 import { getFeatOptions } from "../utils/common-choice-utils";
-import { SpeciesFeature } from "./species";
 
 export const DWARVEN_RESILIENCE: SpeciesFeature = {
   name: SpeciesFeatureName.DWARVEN_RESILIENCE,

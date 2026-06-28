@@ -13,6 +13,7 @@ import {
 import { DRUIDIC } from "~dtos/enums/languages/languages";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import { CharacterClass } from "~dtos/types/character-class.type";
 import {
   createDescriptionTable,
   createUnorderedListDescription,
@@ -31,7 +32,6 @@ import {
 } from "../skills";
 import { DRUID_SUBCLASSES } from "../subClasses/Druid/druid-subclasses";
 import { getAbilityScoresImprovementBaseOptions } from "../utils/classes-utils";
-import { CharacterClass } from "./character-class";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
 
 export const DRUID_2014: CharacterClass = {

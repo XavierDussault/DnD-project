@@ -1,4 +1,4 @@
-import { DiceRoll } from "~dtos/types/dice-roll";
+import { DiceRoll } from "~dtos/types/dice-roll.type";
 
 export const rechargeChargesBasedOnDiceRoll = (
   dice: DiceRoll,

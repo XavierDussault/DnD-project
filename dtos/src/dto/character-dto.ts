@@ -1,6 +1,4 @@
-import { Tool } from "~dtos/constants/equipment/tool";
 import { Skill } from "~dtos/constants/skills";
-import Spell from "~dtos/constants/spells/spell";
 import { Ability } from "~dtos/enums/ability";
 import { AbilityGenerationMethod } from "~dtos/enums/ability-generation-method";
 import { AdvancementType } from "~dtos/enums/advancement-type";
@@ -18,6 +16,8 @@ import { HitPointsManagement } from "~dtos/enums/hit-points-management";
 import { Language } from "~dtos/enums/languages/languages";
 import { Size } from "~dtos/enums/size";
 import { SpeciesName } from "~dtos/enums/species/species-name";
+import Spell from "~dtos/types/spell.type";
+import { Tool } from "~dtos/types/tool.type";
 
 export interface CharacterUpdatable {
   name: string;

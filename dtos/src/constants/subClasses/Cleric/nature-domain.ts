@@ -1,17 +1,17 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
+import { ANIMAL_HANDLING, NATURE, SURVIVAL } from "~dtos/constants/skills";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
+import { ALL_SPELLS } from "~dtos/constants/spells/spell";
+import { ClassName } from "~dtos/enums/class-name";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { SubClass } from "~dtos/types/character-class.type";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
-import { getDivineStrikeFeature } from "./clericHelper";
-import { ANIMAL_HANDLING, NATURE, SURVIVAL } from "~dtos/constants/skills";
-import { ALL_SPELLS } from "~dtos/constants/spells/spell";
 import {
-  filterPreciseLevelsSpells,
-  filterSpellClass,
+    filterPreciseLevelsSpells,
+    filterSpellClass,
 } from "~dtos/utils/spellsUtils";
-import { ClassName } from "~dtos/enums/class-name";
+import { getDivineStrikeFeature } from "./clericHelper";
 
 export const NATURE_DOMAIN: SubClass = {
   name: SubClassName.NATURE_DOMAIN,

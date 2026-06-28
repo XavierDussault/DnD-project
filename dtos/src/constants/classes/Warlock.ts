@@ -11,6 +11,7 @@ import {
 import { PactBoon } from "~dtos/enums/pact-boon";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import { CharacterClass } from "~dtos/types/character-class.type";
 import {
   filterPreciseLevelsSpells,
   filterSpellClass,
@@ -29,7 +30,6 @@ import {
 import { ALL_SPELLS } from "../spells/spell";
 import { WARLOCK_SUBCLASSES } from "../subClasses/Warlock/warlock-subclasses";
 import { getAbilityScoresImprovementBaseOptions } from "../utils/classes-utils";
-import { CharacterClass } from "./character-class";
 
 export const WARLOCK_2014: CharacterClass = {
   type: ClassName.WARLOCK,

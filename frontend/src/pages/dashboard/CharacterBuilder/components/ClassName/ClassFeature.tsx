@@ -1,10 +1,10 @@
 import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
 import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
 import { useState } from "react";
-import { Feature } from "~dtos/constants/classes/character-class";
 import { ClassName } from "~dtos/enums/class-name";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
-import { OptionGroup } from "~dtos/types/options";
+import { Feature } from "~dtos/types/character-class.type";
+import { OptionGroup } from "~dtos/types/options.type";
 import OptionSelect from "../OptionSelect";
 import Paragraph from "../Paragraph";
 import ToggableBody from "../ToggableBody";

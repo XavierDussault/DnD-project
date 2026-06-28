@@ -14,13 +14,13 @@ import Thunder from "@/assets/icons/damageTypes/Thunder.svg";
 import { AllEquipmentNamesText } from "@/locales/interfaces/CharacterBuilder/Equipment/EquipmentCardText";
 import EquipmentTypeText from "@/locales/interfaces/CharacterBuilder/Equipment/EquipmentTypeText";
 import Equipment, { Armor, Weapon } from "~dtos/constants/equipment/equipment";
-import { Vehicle } from "~dtos/constants/equipment/tool";
 import { Character } from "~dtos/dto/character-dto";
 import { EquipmentItem } from "~dtos/dto/inventory";
 import { DamageType } from "~dtos/enums/damage-type";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
 import { MoneyType } from "~dtos/enums/money-type";
+import { Vehicle } from "~dtos/types/tool.type";
 import { getReferenceBuff } from "~dtos/utils/buffsUtils";
 
 const RARITY_ORDER: Record<Rarity, number> = {

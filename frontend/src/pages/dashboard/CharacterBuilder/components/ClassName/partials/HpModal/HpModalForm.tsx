@@ -1,6 +1,7 @@
 import { InputField } from "@/components/Base/Form/InputField";
 import { useFormContext } from "@/hooks/useFormContext";
 import ManageHpModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ManageHpModalText";
+import useCharacterEquippedItems from "@/pages/dashboard/Characters/hooks/useCharacterEquippedItems";
 import {
   getFixedHp,
   getTotalPossibleRolledHp,
@@ -10,13 +11,15 @@ import { HitPointsManagement } from "~dtos/enums/hit-points-management";
 
 interface Props {
   readonly text: ManageHpModalText["form"];
-  readonly character?: Character;
+  readonly character: Character;
   readonly onValueChanged: (character: Character) => void;
 }
 
-function HpModalForm({ text, character = undefined, onValueChanged }: Props) {
+function HpModalForm({ text, character, onValueChanged }: Props) {
   const { getValues, setValue } = useFormContext<Character>();
   const characterValues = getValues();
+  const { equippedItems } = useCharacterEquippedItems(character);
+
   return (
     <div className="mx-auto mb-5 mt-0 flex">
       <div className="px-1.25 w-1/3 py-0 pl-0">
@@ -26,7 +29,7 @@ function HpModalForm({ text, character = undefined, onValueChanged }: Props) {
               {text.fixedHp}
             </div>
             <div className="text-center text-[20px] leading-10">
-              {getFixedHp(character)}
+              {getFixedHp(character, equippedItems)}
             </div>
           </div>
         ) : (

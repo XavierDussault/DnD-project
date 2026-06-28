@@ -10,6 +10,7 @@ import {
 } from "~dtos/enums/equipment/weapon-classification";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import { CharacterClass } from "~dtos/types/character-class.type";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
 import {
@@ -25,7 +26,6 @@ import {
   getAbilityScoresImprovementBaseOptions,
   getKiPointsCharges,
 } from "../utils/classes-utils";
-import { CharacterClass } from "./character-class";
 
 export const MONK_2014: CharacterClass = {
   type: ClassName.MONK,

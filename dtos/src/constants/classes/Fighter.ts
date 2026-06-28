@@ -10,6 +10,7 @@ import {
 } from "~dtos/enums/equipment/weapon-classification";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import { CharacterClass } from "~dtos/types/character-class.type";
 import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
 import {
   ACROBATICS,
@@ -27,7 +28,6 @@ import {
   getFightingStyleInformations,
   getIndomitaleCharges,
 } from "../utils/classes-utils";
-import { CharacterClass } from "./character-class";
 
 export const FIGHTER_2014: CharacterClass = {
   type: ClassName.FIGHTER,

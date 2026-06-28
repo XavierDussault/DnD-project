@@ -1,8 +1,8 @@
 import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/Equipment/BuilderEquipmentText";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
 import { useState } from "react";
-import { Background } from "~dtos/constants/background/background";
-import { CharacterClass } from "~dtos/constants/classes/character-class";
+import { Background } from "~dtos/types/background.type";
+import { CharacterClass } from "~dtos/types/character-class.type";
 import {
   BACKGROUND_GROUP_PREFIX,
   CLASS_GROUP_PREFIX,

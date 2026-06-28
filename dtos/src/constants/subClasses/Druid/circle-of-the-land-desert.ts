@@ -1,7 +1,7 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
-import { createCircleOfTheLandSubclass } from "./druidHelper";
-import { SubClassName } from "~dtos/enums/subclass-name";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
+import { SubClassName } from "~dtos/enums/subclass-name";
+import { SubClass } from "~dtos/types/character-class.type";
+import { createCircleOfTheLandSubclass } from "./druidHelper";
 
 export const CIRCLE_OF_THE_LAND_DESERT: SubClass =
   createCircleOfTheLandSubclass(SubClassName.CIRCLE_OF_THE_LAND_DESERT, [

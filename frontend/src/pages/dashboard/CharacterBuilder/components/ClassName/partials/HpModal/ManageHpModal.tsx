@@ -1,12 +1,13 @@
-import ManageHpModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ManageHpModalText";
-import { Character, HealthPoints } from "~dtos/dto/character-dto";
-import { getMaxHitPoints } from "@/pages/dashboard/Characters/utils/utils";
-import HpModalForm from "./HpModalForm";
 import CharacterClassText from "@/locales/interfaces/Character/CharacterClassText";
-import HpModalDescription from "./HpModalDescription";
-import Paragraph from "../../../Paragraph";
+import ManageHpModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ManageHpModalText";
+import useCharacterEquippedItems from "@/pages/dashboard/Characters/hooks/useCharacterEquippedItems";
+import { getMaxHitPoints } from "@/pages/dashboard/Characters/utils/utils";
 import { useState } from "react";
+import { Character, HealthPoints } from "~dtos/dto/character-dto";
 import Modal from "../../../Modal";
+import Paragraph from "../../../Paragraph";
+import HpModalDescription from "./HpModalDescription";
+import HpModalForm from "./HpModalForm";
 
 interface Props {
   readonly character: Character;
@@ -31,6 +32,8 @@ function ManageHpModal({
     setCharacterValues(newCharacterValues);
   }
 
+  const { equippedItems } = useCharacterEquippedItems(character);
+
   return (
     <Modal
       title={text.title}
@@ -48,7 +51,7 @@ function ManageHpModal({
               {text.maxHitPoints}
             </div>
             <div className="text-4xl font-bold leading-none">
-              {getMaxHitPoints(characterValues)}
+              {getMaxHitPoints(characterValues, equippedItems)}
             </div>
           </div>
           <HpModalForm

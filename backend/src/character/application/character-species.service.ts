@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { Specie, SpecieCore } from '~dtos/constants/species/species';
 import { SpeciesName } from '~dtos/enums/species/species-name';
+import { Specie, SpecieCore } from "~dtos/types/species.type";
 import {
   findGlobalSpecies,
   mergeSpeciesFeatures,
@@ -80,8 +80,7 @@ export class CharacterSpeciesService {
       .flatMap((feat) => feat.abilityIncrease ?? [])
       .forEach((inc) => {
         inc.abilities.forEach((ability) => {
-          character.abilityScores[ability].bonus =
-            character.abilityScores[ability].bonus - inc.score;
+          character.abilityScores[ability].bonus -= inc.score;
         });
       });
 
@@ -89,8 +88,7 @@ export class CharacterSpeciesService {
       .flatMap((feat) => feat.abilityIncrease ?? [])
       .forEach((inc) => {
         inc.abilities.forEach((ability) => {
-          character.abilityScores[ability].bonus =
-            character.abilityScores[ability].bonus + inc.score;
+          character.abilityScores[ability].bonus += inc.score;
         });
       });
   }

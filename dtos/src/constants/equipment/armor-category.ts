@@ -1,21 +1,10 @@
-import Money from "~dtos/dto/money";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { ArmorCategoryName } from "~dtos/enums/equipment/armor-category-name";
 import { MoneyType } from "~dtos/enums/money-type";
 import { SkillName } from "~dtos/enums/skill-name";
-import DescriptionText from "~dtos/utils/DescriptionText";
+import ArmorCategory from "~dtos/types/armor-category.type";
 
 const STEALTH_DISADVANTAGE = { name: SkillName.STEALTH, en:"with armor worn", fr:"avec l'armure portée" };
-
-export default interface ArmorCategory extends DescriptionText {
-  name: ArmorCategoryName;
-  armorType: ArmorType;
-  armorClass: number;
-  weight: number;
-  cost: Money;
-  strengthRequirement?: number;
-  skillDisadvantage: {name: SkillName, en?: string, fr?: string}[];
-}
 
 export const BREASTPLATE: ArmorCategory = {
   name: ArmorCategoryName.BREASTPLATE,

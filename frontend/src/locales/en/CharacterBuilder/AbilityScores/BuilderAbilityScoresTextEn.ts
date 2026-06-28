@@ -1,7 +1,8 @@
 import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/AbiltyScores/BuilderAbilityScoresText";
+import { AbilityTextEn } from "../../Character/AbilityTextEn";
 import { FormsTextEn } from "../../FormsTextEn";
 import { AbilityGenersationMethodTextEn } from "./AbilityGenerationMethodTextEn";
-import { AbilityTextEn } from "../../Character/AbilityTextEn";
+import { AbilityScoreSummaryTextEn } from "./AbilityScoreSummaryTextEn";
 
 export const BuilderAbilityScoresTextEn: BuilderAbilityScoresText = {
   title: "Ability Scores",
@@ -26,16 +27,7 @@ export const BuilderAbilityScoresTextEn: BuilderAbilityScoresText = {
     form: FormsTextEn,
     abilities: AbilityTextEn,
   },
-  summary: {
-    totalScore: "Total Score",
-    modifier: "Modifier",
-    baseScore: "Base Score",
-    bonus: "Bonus",
-    setScrore: "Set Score",
-    stackingBonus: "Stacking Bonus",
-    otherModifier: "Other Modifier",
-    overrideScore: "Override Score",
-  },
+  summary: AbilityScoreSummaryTextEn,
   explanations: [
     {
       title: "Determine Ability Scores",

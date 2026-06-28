@@ -1,7 +1,7 @@
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
 import { useState } from "react";
-import { BackgroundCharacteristics } from "~dtos/constants/background/background";
 import { Character } from "~dtos/dto/character-dto";
+import { BackgroundCharacteristics } from "~dtos/types/background.type";
 import Paragraph from "../../Paragraph";
 import ToggableBody from "../../ToggableBody";
 import ToggableHeader from "../../ToggableHeader";

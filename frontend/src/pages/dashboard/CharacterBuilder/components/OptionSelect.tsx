@@ -3,7 +3,8 @@ import FormsText from "@/locales/interfaces/FormsText";
 import { useFormContext } from "react-hook-form";
 import { Character } from "~dtos/dto/character-dto";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
-import { OptionGroup } from "~dtos/types/options";
+import { OptionGroup } from "~dtos/types/options.type";
+import useCharacterEquippedItems from "../../Characters/hooks/useCharacterEquippedItems";
 import { getAvailableOptions } from "../builder.utils";
 import OptionDescription from "./ClassName/partials/ClassFeature/OptionDescription";
 
@@ -30,6 +31,7 @@ export default function OptionSelect({
   onSelectionChange = undefined,
   compactDisplay = false,
 }: Props) {
+  const {equippedItems} = useCharacterEquippedItems(character);
   const { getValues, control } = useFormContext<Character>();
   const values = [
     getValues().choices.classSelection,
@@ -92,7 +94,7 @@ export default function OptionSelect({
         }
         name={id}
         id={id}
-        options={getAvailableOptions(optionGroup, character, id, currentValue)}
+        options={getAvailableOptions(optionGroup, character, id, equippedItems, currentValue)}
         className="mt-2.5"
         allowEmpty
         value={currentValue}

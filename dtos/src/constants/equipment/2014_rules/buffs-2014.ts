@@ -8,7 +8,7 @@ import { ArmorCategoryName } from "~dtos/enums/equipment/armor-category-name";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
-import EquipmentBuff from "~dtos/types/equipment-buff";
+import EquipmentBuff from "~dtos/types/equipment-buff.type";
 import { rechargeChargesBasedOnDiceRoll } from "~dtos/utils/commonUtils";
 import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
 
@@ -744,7 +744,7 @@ export const SWORD_OF_SHARPNESS_BUFF: EquipmentBuff = {
         {
           content: [
             "When you attack an object with this magic sword and hit, maximize your weapon damage dice against the target.",
-            "When you attack a creature with this weapon and roll a 20 on the attack roll, that target takes an extra 14 slashing damage. Then roll another d20. If you roll a 20, you lop off one of the target's limbs, with the effect of such loss determined by the GM. If the creature has no limb to sever, you lop off a portion of its body instead.",
+            "When you attack a creature with this weapon and roll a 20 on the attack roll, that target takes an extra 14 slashing damage. Then roll another d20. If you roll a 20, you lop off one of the target's limbs, with the effect of such loss determined by the DM. If the creature has no limb to sever, you lop off a portion of its body instead.",
             "In addition, you can speak the sword's command word to cause the blade to shed bright light in a 10-foot radius and dim light for an additional 10 feet. Speaking the command word again or sheathing the sword puts out the light.",
           ],
         },
@@ -880,7 +880,7 @@ export const VORPAL_SWORD_BUFF: EquipmentBuff = {
         {
           content: [
             "You gain a +3 bonus to attack and damage rolls made with this magic weapon. In addition, the weapon ignores resistance to Slashing damage.",
-            "When you attack a creature that has at least one head with this weapon and roll a 20 on the attack roll, you cut off one of the creature's heads. The creature dies if it can't survive without the lost head. A creature is immune to this effect if it is immune to slashing damage, doesn't have or need a head, has legendary actions, or the GM decides that the creature is too big for its head to be cut off with this weapon. Such a creature instead takes an extra 6d8 slashing damage from the hit.",
+            "When you attack a creature that has at least one head with this weapon and roll a 20 on the attack roll, you cut off one of the creature's heads. The creature dies if it can't survive without the lost head. A creature is immune to this effect if it is immune to slashing damage, doesn't have or need a head, has legendary actions, or the DM decides that the creature is too big for its head to be cut off with this weapon. Such a creature instead takes an extra 6d8 slashing damage from the hit.",
           ],
         },
       ],

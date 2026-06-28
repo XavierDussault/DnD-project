@@ -17,7 +17,7 @@ import { ELEMENT_DISCIPLINES } from "~dtos/enums/four-elements-disciplines/four-
 import { FourElementsDisciplineName } from "~dtos/enums/four-elements-disciplines/four-elements-disciplines-name";
 import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
-import { OptionGroup } from "~dtos/types/options";
+import { OptionGroup } from "~dtos/types/options.type";
 import { findReferenceClass } from "~dtos/utils/classNameUtils";
 import {
   filterHigherLevels,

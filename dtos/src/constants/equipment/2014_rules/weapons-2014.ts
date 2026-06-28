@@ -1,6 +1,7 @@
 import { Weapon } from "~dtos/constants/equipment/equipment";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import { Character } from "~dtos/dto/character-dto";
+import { Ability } from "~dtos/enums/ability";
 import { Alignment } from "~dtos/enums/alignment";
 import { DamageType } from "~dtos/enums/damage-type";
 import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
@@ -14,12 +15,12 @@ import {
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { SpeciesName } from "~dtos/enums/species/species-name";
-import EquipmentBuff from "~dtos/types/equipment-buff";
+import EquipmentBuff from "~dtos/types/equipment-buff.type";
+import { WeaponGroup } from "~dtos/types/weapon-group.type";
+import { meetsAlignmentAtunementCondition, meetsLawfulAlignmentAtunementCondition } from "~dtos/utils/alignment-utils";
 import { resolveBuffValue } from "~dtos/utils/buffsUtils";
 import { rechargeChargesBasedOnDiceRoll } from "~dtos/utils/commonUtils";
 import {
-  meetsAlignmentAtunementCondition,
-  meetsLawfulAlignmentAtunementCondition,
   meetsRacialAtunementCondition,
 } from "~dtos/utils/equipmentBuilderUtils";
 import {
@@ -34,7 +35,6 @@ import {
   TRIDENT,
   WARHAMMER,
   WEAPON_GROUPS,
-  WeaponGroup,
 } from "../weapon-group";
 import {
   BERSERKER_AXE_BUFF,
@@ -297,6 +297,7 @@ export const WEAPONS_2014: Weapon[] = [
     name: EquipmentName.HAMMER_OF_THUNDERBOLTS,
     attackBonus: 1,
     damageBonus: 1,
+    stackingBonus:{ability:Ability.STRENGTH, score:4},
     uses: {
       amount: 5,
       recharge: SlotRecharge.DAY,

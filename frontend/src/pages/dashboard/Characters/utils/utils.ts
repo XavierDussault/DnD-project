@@ -1,5 +1,6 @@
-import { getAbilityScoreModifier } from "~dtos/constants/utils/classes-utils";
+import { getAbilityScoreModifier } from "~dtos/constants/utils/abilities-utils";
 import { Character } from "~dtos/dto/character-dto";
+import { Inventory } from "~dtos/dto/inventory";
 import { Ability } from "~dtos/enums/ability";
 import { FeatName } from "~dtos/enums/feat-name";
 import { HitPointsManagement } from "~dtos/enums/hit-points-management";
@@ -30,10 +31,14 @@ export function getLevelSum(character?: Character) {
   );
 }
 
-function getCommonHpValues(character: Character) {
+function getCommonHpValues(
+  character: Character,
+  equippedItems: Inventory["items"],
+) {
   const constitutionModifier = getAbilityScoreModifier(
     Ability.CONSTITUTION,
     character.abilityScores,
+    equippedItems,
   );
   const baseClass = character.classes[0];
   let firstLevelHp = 0;
@@ -79,12 +84,15 @@ function getCommonHpValues(character: Character) {
   };
 }
 
-export function getFixedHp(character?: Character) {
+export function getFixedHp(
+  character: Character,
+  equippedItems: Inventory["items"],
+) {
   if (!character?.classes) {
     return 0;
   }
   const { baseClass, constitutionModifier, firstLevelHp, optionnalModifiers } =
-    getCommonHpValues(character);
+    getCommonHpValues(character, equippedItems);
 
   const matchingBaseClass = baseClass
     ? findReferenceClass(baseClass.name, baseClass.edition)
@@ -120,7 +128,10 @@ export function getFixedHp(character?: Character) {
   );
 }
 
-export function getRolledHp(character: Character): number {
+export function getRolledHp(
+  character: Character,
+  equippedItems: Inventory["items"],
+): number {
   if (!character?.classes) {
     return 0;
   }
@@ -129,7 +140,7 @@ export function getRolledHp(character: Character): number {
     0,
   );
   const { baseClass, constitutionModifier, firstLevelHp, optionnalModifiers } =
-    getCommonHpValues(character);
+    getCommonHpValues(character, equippedItems);
   if (baseClass) {
     return (
       (baseClass.level > 1
@@ -140,7 +151,10 @@ export function getRolledHp(character: Character): number {
   return firstLevelHp + optionnalModifiers;
 }
 
-export function getMaxHitPoints(character: Character): number {
+export function getMaxHitPoints(
+  character: Character,
+  equippedItems: Inventory["items"],
+): number {
   if (character?.healthPoints.overrideHp) {
     return character?.healthPoints.overrideHp;
   }
@@ -148,17 +162,17 @@ export function getMaxHitPoints(character: Character): number {
 
   const maxValue =
     (character?.preferences.hitPointType === HitPointsManagement.MANUAL
-      ? getRolledHp(character)
-      : getFixedHp(character)) + hpModifierValue;
+      ? getRolledHp(character, equippedItems)
+      : getFixedHp(character, equippedItems)) + hpModifierValue;
   return maxValue > 0 ? maxValue : 1;
 }
 
-export function getTotalAverageHp(character?: Character) {
-  if (!character) {
-    return 0;
-  }
+export function getTotalAverageHp(
+  character: Character,
+  equippedItems: Inventory["items"],
+) {
   const { baseClass, constitutionModifier, firstLevelHp, optionnalModifiers } =
-    getCommonHpValues(character);
+    getCommonHpValues(character, equippedItems);
 
   const matchingBaseClass = baseClass
     ? findReferenceClass(baseClass.name, baseClass.edition)
@@ -213,9 +227,14 @@ export function getTotalPossibleRolledHp(hitDice: string[]) {
   return sumHitDice(hitDice, (count, die) => count * die);
 }
 
-export function getTotalPossibleHp(character: Character) {
-  const { constitutionModifier, optionnalModifiers } =
-    getCommonHpValues(character);
+export function getTotalPossibleHp(
+  character: Character,
+  equippedItems: Inventory["items"],
+) {
+  const { constitutionModifier, optionnalModifiers } = getCommonHpValues(
+    character,
+    equippedItems,
+  );
 
   return (
     sumHitDice(

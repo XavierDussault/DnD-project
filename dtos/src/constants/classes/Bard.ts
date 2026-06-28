@@ -13,6 +13,7 @@ import {
 } from "~dtos/enums/equipment/weapon-classification";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import { CharacterClass } from "~dtos/types/character-class.type";
 import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
 import { SKILLS } from "../skills";
 import { BARD_SUBCLASSES } from "../subClasses/Bard/bard-subclasses";
@@ -21,8 +22,8 @@ import {
   getChargesFromModifier,
   getExpertiseChoices,
 } from "../utils/classes-utils";
-import { CharacterClass } from "./character-class";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
+;
 
 export const BARD_2014: CharacterClass = {
   type: ClassName.BARD,
@@ -294,8 +295,8 @@ export const BARD_2014: CharacterClass = {
       name: ClassFeatureName.BARDIC_INSPIRATION,
       levels: [1, 5, 10, 12, 15],
       uses: {
-        amount: (character) =>
-          getChargesFromModifier(character, Ability.CHARISMA),
+        amount: (character, equippedItems) =>
+          getChargesFromModifier(character, Ability.CHARISMA, equippedItems),
         recharge: SlotRecharge.LONG_REST,
         rechargeAmount: "all",
       },

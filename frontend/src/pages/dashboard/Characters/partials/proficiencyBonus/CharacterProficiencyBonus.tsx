@@ -1,6 +1,6 @@
 import SquareFrame from "@/assets/frame/SquareFrame.svg?react";
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
-import { useCharacterSheetSlideover } from "../slideover/useCharacterSheetSlideover";
+import { useSlideoverManager } from "../slideover/useSlideoverManager";
 import ProficiencyBonusSlideoverContent from "./ProficiencyBonusSlideoverContent";
 
 interface Props {
@@ -9,14 +9,12 @@ interface Props {
 }
 
 export default function CharacterProficiencyBonus({ bonus, text }: Props) {
-  const { openSlider } = useCharacterSheetSlideover();
 
-  const openProficiencyDetails = () => {
-    openSlider({
-      title: text.slideover.title,
-      content: <ProficiencyBonusSlideoverContent text={text} />,
-    });
-  };
+  const openProficiencyDetails = useSlideoverManager({
+    title: text.slideover.title,
+    content: <ProficiencyBonusSlideoverContent text={text} />,
+    deps: [text],
+  }, `proficiency-bonus`);
 
   return (
     <div

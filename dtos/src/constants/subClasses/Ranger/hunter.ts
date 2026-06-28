@@ -1,4 +1,3 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
 import { DEFENSE_TACTICS } from "~dtos/enums/defensive-tactics";
 import { HUNTERS_PREY } from "~dtos/enums/hunters-prey";
 import { MULTIATTACKS } from "~dtos/enums/multiattack";
@@ -6,6 +5,7 @@ import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
 import { SUPERIOR_HUNTER_DEFENSES } from "~dtos/enums/superior-hunter-defense";
+import { SubClass } from "~dtos/types/character-class.type";
 
 export const HUNTER: SubClass = {
   name: SubClassName.HUNTER,

@@ -1,6 +1,11 @@
+import { Ability } from "~dtos/enums/ability";
 import { ClassName } from "~dtos/enums/class-name";
 import { Source } from "~dtos/enums/source";
+import { SpellComponent } from "~dtos/enums/spells/spellComponents";
 import { TimeUnit } from "~dtos/enums/time-unit";
+import Spell from "~dtos/types/spell.type";
+import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
+import { CUBE, SPHERE } from "../area-shape";
 import {
   ABJURATION,
   CONJURATION,
@@ -9,12 +14,7 @@ import {
   NECROMANCY,
   TRANSMUTATION,
 } from "../school-of-magic";
-import Spell from "../spell";
 import { SpellName } from "./spell-name";
-import { CUBE, SPHERE } from "../area-shape";
-import { Ability } from "~dtos/enums/ability";
-import { SpellComponent } from "~dtos/enums/spells/spellComponents";
-import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 
 export const ANIMAL_SHAPES: Spell = {
   name: SpellName.ANIMAL_SHAPES,

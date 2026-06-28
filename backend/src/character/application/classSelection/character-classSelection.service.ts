@@ -1,14 +1,16 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { Character } from '../../domain/character';
-import { ClassName } from '~dtos/enums/class-name';
-import { UpdateHpRequest } from '../../api/requests/update-hp-request';
-import { CharacterProficiencyService } from '../character-proficiencies.service';
-import { SpellRequest } from '../../api/requests/spell-request';
-import { findReferenceSpell } from '~dtos/utils/spellsUtils';
-import { CharacterSpellService } from './spells/character-spells.service';
-import { CharacterChoiceService } from '../choice/character-choices.service';
 import { XP_TABLE } from '~dtos/constants/xp-table';
+import { ClassName } from '~dtos/enums/class-name';
+import { CharacterClass } from "~dtos/types/character-class.type";
+import { findReferenceSpell } from '~dtos/utils/spellsUtils';
+import { SpellRequest } from '../../api/requests/spell-request';
+import { UpdateHpRequest } from '../../api/requests/update-hp-request';
+import { Character } from '../../domain/character';
+import { CharacterProficiencyService } from '../character-proficiencies.service';
 import { getReferenceClass } from '../character.utils';
+import { CharacterChoiceService } from '../choice/character-choices.service';
+import { CharacterSpellService } from './spells/character-spells.service';
+;
 @Injectable()
 export class CharacterClassSelectionService {
   constructor(
@@ -81,12 +83,14 @@ export class CharacterClassSelectionService {
         referenceClass,
         newLevel,
       );
+      this.removeHigherLevelAbilityScoreIncreases(character, referenceClass, newLevel);
     } else {
       this.proficiencyService.addClassLevelProficiencies(
         character,
         referenceClass,
         newLevel,
       );
+      this.addHigherLevelAbilityScoreIncreases(character, referenceClass, newLevel);
     }
 
     const totalClassLevel = character.classes.reduce(
@@ -98,6 +102,36 @@ export class CharacterClassSelectionService {
       this.updateCharacterXp(character, XP_TABLE[totalClassLevel - 1]);
     }
   }
+
+  addHigherLevelAbilityScoreIncreases(
+  character: Character,
+  referenceClass: CharacterClass,
+  newLevel: number,
+) {
+  referenceClass.features
+    .filter((feat) => feat.levels.some((lvl) => lvl <= newLevel))
+    .flatMap((feat) => feat.abilityIncrease ?? [])
+    .forEach((inc) => {
+      inc.abilities.forEach((ability) => {
+        character.abilityScores[ability].bonus += inc.score;
+      });
+    });
+}
+
+removeHigherLevelAbilityScoreIncreases(
+  character: Character,
+  referenceClass: CharacterClass,
+  newLevel: number,
+) {
+  referenceClass.features
+    .filter((feat) => feat.levels.some((lvl) => lvl > newLevel))
+    .flatMap((feat) => feat.abilityIncrease ?? [])
+    .forEach((inc) => {
+      inc.abilities.forEach((ability) => {
+        character.abilityScores[ability].bonus -= inc.score;
+      });
+    });
+}
 
   async removeCharacterClass(character: Character, className: ClassName) {
     const { referenceClass } = getReferenceClass(character, className);
@@ -112,6 +146,7 @@ export class CharacterClassSelectionService {
       referenceClass,
       0,
     );
+    this.removeHigherLevelAbilityScoreIncreases(character, referenceClass, 0);
 
     this.choiceService.clearAllSectionChoices(character, 'classSelection');
 

@@ -3,8 +3,8 @@ import { MagicSchoolTextFr } from "@/locales/fr/Character/MagicSchoolTextFr";
 import { SpellTextFr } from "@/locales/fr/Character/SpellTextFr";
 import { TimeUnitTextFr } from "@/locales/fr/Character/TimeUnitTextFr";
 import SpellCardText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellCardText";
-import { SpellDuration } from "~dtos/constants/spells/spell";
 import { Source } from "~dtos/enums/source";
+import { SpellDuration } from "~dtos/types/spell.type";
 
 const legacyText = "Héritage";
 const feetText = "pieds";

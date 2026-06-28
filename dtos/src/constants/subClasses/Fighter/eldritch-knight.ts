@@ -1,10 +1,10 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
-import { Source } from "~dtos/enums/source";
-import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
-import { SubClassName } from "~dtos/enums/subclass-name";
 import { SUBCLASSCASTER_SPELL_SLOTS } from "~dtos/constants/classes/spellSlots";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
+import { Source } from "~dtos/enums/source";
+import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
+import { SubClassName } from "~dtos/enums/subclass-name";
+import { SubClass } from "~dtos/types/character-class.type";
 
 export const ELDRITCH_KNIGHT: SubClass = {
   name: SubClassName.ELDRITCH_KNIGHT,

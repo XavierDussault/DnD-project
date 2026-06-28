@@ -6,12 +6,7 @@ import ArmorText from "@/locales/interfaces/CharacterBuilder/Equipment/ArmorText
 import ToolsText from "@/locales/interfaces/CharacterBuilder/Equipment/ToolsText";
 import WeaponsText from "@/locales/interfaces/CharacterBuilder/Equipment/WeaponsText";
 import { getAverageHitDieValue } from "@/pages/dashboard/Characters/utils/utils";
-import {
-  CharacterClass,
-  ClassFeature,
-  Feature,
-} from "~dtos/constants/classes/character-class";
-import { Tool, TOOLS_2014 } from "~dtos/constants/equipment/tool";
+import { TOOLS_2014 } from "~dtos/constants/equipment/tool";
 import { Skill, SKILLS } from "~dtos/constants/skills";
 import { XP_TABLE } from "~dtos/constants/xp-table";
 import { Ability } from "~dtos/enums/ability";
@@ -22,7 +17,9 @@ import {
   WeaponCategory,
   WeaponGroupName,
 } from "~dtos/enums/equipment/weapon-classification";
-import { OptionGroup } from "~dtos/types/options";
+import { CharacterClass, ClassFeature, Feature } from "~dtos/types/character-class.type";
+import { OptionGroup } from "~dtos/types/options.type";
+import { Tool } from "~dtos/types/tool.type";
 import { translateOptionText } from "../../../builder.utils";
 
 export function getCurrentLevel(currentXp: number) {

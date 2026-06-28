@@ -1,9 +1,9 @@
-import { SpecieCore, SpeciesFeature } from "~dtos/constants/species/species";
-import SpeciesNameText from "@/locales/interfaces/CharacterBuilder/Species/SpeciesNameText";
-import Paragraph from "../../../Paragraph";
-import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
-import { SpeciesName } from "~dtos/enums/species/species-name";
 import SpeciesFeatureNameText from "@/locales/interfaces/CharacterBuilder/Species/SpeciesFeatureNameText";
+import SpeciesNameText from "@/locales/interfaces/CharacterBuilder/Species/SpeciesNameText";
+import { SpeciesName } from "~dtos/enums/species/species-name";
+import { SpecieCore, SpeciesFeature } from "~dtos/types/species.type";
+import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
+import Paragraph from "../../../Paragraph";
 
 interface Props {
   readonly characterSpecie?: SpecieCore;
