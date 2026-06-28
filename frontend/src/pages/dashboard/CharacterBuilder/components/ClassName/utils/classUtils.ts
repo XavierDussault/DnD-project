@@ -395,7 +395,7 @@ export function buildProficiencyFeature(
         type: "skills",
         isInfinite: false,
         options: characterClass.proficiencies.skills.types.map((option) => ({
-          text: proficienciesText.skills[option.name as keyof SkillsText],
+          text: proficienciesText.skills[option.name],
           value: option.name,
         })),
         upgrades: {

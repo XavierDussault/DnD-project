@@ -131,14 +131,14 @@ export function groupSavingThrowModifiers(
     upsert(
       text.equipmentDisadvantage({
         name: Ability.STRENGTH,
-      } as AbilityAdvantage),
+      }),
       "disadvantage",
       source,
     );
     upsert(
       text.equipmentDisadvantage({
         name: Ability.DEXTERITY,
-      } as AbilityAdvantage),
+      }),
       "disadvantage",
       source,
     );

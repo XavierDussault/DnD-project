@@ -21,7 +21,6 @@ import {
   getChannelDivinityCharges,
 } from "../utils/classes-utils";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
-;
 
 export const CLERIC_2014: CharacterClass = {
   type: ClassName.CLERIC,

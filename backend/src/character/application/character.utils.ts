@@ -6,7 +6,6 @@ import {
   findReferenceSubClass,
 } from '~dtos/utils/classNameUtils';
 import { Character, ClassLevel } from '../domain/character';
-;
 
 export function addOrUpdateItem<T>(
   array: T[],

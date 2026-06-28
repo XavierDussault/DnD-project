@@ -6,7 +6,7 @@ import {
   useCallback,
   useMemo,
   useRef,
-  useState
+  useState,
 } from "react";
 import {
   CharacterSheetSlideoverContext,
@@ -176,8 +176,8 @@ export function CharacterSheetSlideoverProvider({ children }: Props) {
       openSlider,
       closeSlider,
       updateSlider,
-      isOpen: Boolean(activeSlider),
       activeKey,
+      isOpen: Boolean(activeSlider),
     }),
     [activeSlider, closeSlider, openSlider, updateSlider, activeKey],
   );
