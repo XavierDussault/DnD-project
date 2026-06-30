@@ -3,7 +3,11 @@ import { Condition } from '~dtos/enums/conditions';
 import { ProficiencyLevel } from '~dtos/enums/Proficiency-level';
 import { SkillName } from '~dtos/enums/skill-name';
 import { SpeedType } from '~dtos/enums/speed-type';
-import { OverrideSavingThrow, OverrideScore, OverrideSkill } from '../domain/characterSheet';
+import {
+  OverrideSavingThrow,
+  OverrideScore,
+  OverrideSkill,
+} from '../domain/characterSheet';
 
 // ===== SKILL NAME MAPPING =====
 const skillNameToPrismaKey = (skillName: SkillName): string => {
@@ -67,15 +71,15 @@ export const transformSkillsToPrisma = (
 
 export const transformSkillsFromPrisma = (
   skills: Record<
-      string,
-      {
-        overrideScore: OverrideScore;
-        magicBonus: OverrideScore;
-        additionalBonus: OverrideScore;
-        proficiencyLevel: { level?: string; notes?: string };
-        statOverride: { ability?: string; notes?: string };
-      }
-    >,
+    string,
+    {
+      overrideScore: OverrideScore;
+      magicBonus: OverrideScore;
+      additionalBonus: OverrideScore;
+      proficiencyLevel: { level?: string; notes?: string };
+      statOverride: { ability?: string; notes?: string };
+    }
+  >,
 ): Record<SkillName, OverrideSkill> => {
   const transformed: Record<SkillName, OverrideSkill> = {} as Record<
     SkillName,
@@ -97,9 +101,9 @@ export const transformSkillsFromPrisma = (
       },
       statOverride: {
         ability: skillData.statOverride?.ability
-          ? (Object.values(Ability).find(
+          ? Object.values(Ability).find(
               (ab) => ab === skillData.statOverride.ability,
-            ) as Ability)
+            )
           : undefined,
         notes: skillData.statOverride?.notes,
       },
@@ -110,16 +114,19 @@ export const transformSkillsFromPrisma = (
 
 // ===== ABILITY MAPPING =====
 const prismaKeyToAbility = (prismaKey: string): Ability => {
-  return Object.values(Ability).find((ab) => ab === prismaKey) as Ability;
+  return Object.values(Ability).find((ab) => ab === prismaKey);
 };
 
 export const transformSavingThrowsFromPrisma = (
-  savingThrows: Record<string, {
+  savingThrows: Record<
+    string,
+    {
       overrideScore: OverrideScore;
       magicBonus: OverrideScore;
       additionalBonus: OverrideScore;
       proficiencyLevel: { level?: string; notes?: string };
-    }>,
+    }
+  >,
 ): Record<Ability, OverrideSavingThrow> => {
   const transformed: Record<Ability, OverrideSavingThrow> = {} as Record<
     Ability,
@@ -133,9 +140,9 @@ export const transformSavingThrowsFromPrisma = (
       additionalBonus: throwData.additionalBonus,
       proficiencyLevel: {
         level: throwData.proficiencyLevel?.level
-          ? (Object.values(ProficiencyLevel).find(
+          ? Object.values(ProficiencyLevel).find(
               (pf) => pf === throwData.proficiencyLevel.level,
-            ) as ProficiencyLevel)
+            )
           : undefined,
         notes: throwData.proficiencyLevel?.notes,
       },
@@ -146,19 +153,17 @@ export const transformSavingThrowsFromPrisma = (
 
 // ===== CONDITIONS MAPPING =====
 export const transformConditionsFromPrisma = (
-  conditions: Record<string, number|boolean>,
-): Record<Condition, boolean> & { exhaustionLevel?: number } => {
+  conditions: Record<string, number | boolean>,
+): Record<Condition, boolean> & { exhaustionLevel: number } => {
   const transformed: Record<Condition, boolean> & {
-    exhaustionLevel?: number;
-  } = {} as Record<Condition, boolean> & { exhaustionLevel?: number };
+    exhaustionLevel: number;
+  } = {} as Record<Condition, boolean> & { exhaustionLevel: number };
 
   for (const [key, value] of Object.entries(conditions)) {
     if (key === 'exhaustionLevel') {
       transformed.exhaustionLevel = value as number;
     } else {
-      const condition = Object.values(Condition).find(
-        (c) => c === key,
-      ) as Condition;
+      const condition = Object.values(Condition).find((c) => c === key);
       if (condition) {
         transformed[condition] = value as boolean;
       }
@@ -183,16 +188,13 @@ export const transformSpeedsFromPrisma = (
   };
 
   for (const [key, value] of Object.entries(speeds)) {
-    const speedType = Object.values(SpeedType).find(
-      (st) => st === key,
-    ) as SpeedType;
+    const speedType = Object.values(SpeedType).find((st) => st === key);
     if (speedType && typeof value === 'object') {
       transformed[speedType] = value;
-    }
-    else if (key === 'display' && typeof value === 'string') {
+    } else if (key === 'display' && typeof value === 'string') {
       const displaySpeedType = Object.values(SpeedType).find(
         (st) => st === value,
-      ) as SpeedType;
+      );
       transformed.display = displaySpeedType;
     }
   }

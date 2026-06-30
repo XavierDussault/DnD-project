@@ -15,14 +15,21 @@ import { useSlideoverManager } from "../slideover/useSlideoverManager";
 interface Props {
   readonly character: Character;
   readonly ability: Ability;
-  readonly icon: ComponentType<SVGProps<SVGSVGElement>>
+  readonly icon: ComponentType<SVGProps<SVGSVGElement>>;
   readonly abilitySlideover: ReactNode;
   readonly text: CharacterSheetText["abilities"];
   readonly equippedItems: Inventory["items"];
 }
 
-export default function CharacterAbility({ character, ability, icon, abilitySlideover, text, equippedItems }: Props) {
-  const { isMediumSize } = useScreenSize()
+export default function CharacterAbility({
+  character,
+  ability,
+  icon,
+  abilitySlideover,
+  text,
+  equippedItems,
+}: Props) {
+  const { isMediumSize } = useScreenSize();
   const modifier = getAbilityScoreModifier(
     ability,
     character.abilityScores,
@@ -35,27 +42,35 @@ export default function CharacterAbility({ character, ability, icon, abilitySlid
   );
   const Icon = icon;
 
-  const openAbilityDetails = useSlideoverManager({
-    title: <div className="mb-2.5 flex items-center">
-      <div className="min-w-0 self-start">
-        <Icon className="inline-flex size-8 invert" />
-      </div>
-      <h1 className="ml-1.25 mr-0 mt-1 flex-1 font-roboto-condensed text-[18px] font-bold leading-[1.2]">{`${text.abilityNames[ability]} ${totalScore}`}
-        <span className="ml-1.25 inline-flex align-middle font-roboto text-base font-normal">{"("}
-          <span className="inline-flex items-center align-middle text-[#12181c]">
-            <span className="mr-px text-sm text-[color-mix(in_srgb,#12181c_60%,transparent)]">
-              {modifier >= 0 ? "+" : "-"}
+  const openAbilityDetails = useSlideoverManager(
+    {
+      title: (
+        <div className="mb-2.5 flex items-center">
+          <div className="min-w-0 self-start">
+            <Icon className="inline-flex size-8 invert" />
+          </div>
+          <h1 className="ml-1.25 mr-0 mt-1 flex-1 font-roboto-condensed text-[18px] font-bold leading-[1.2]">
+            {`${text.abilityNames[ability]} ${totalScore}`}
+            <span className="ml-1.25 inline-flex align-middle font-roboto text-base font-normal">
+              {"("}
+              <span className="inline-flex items-center align-middle text-[#12181c]">
+                <span className="mr-px text-sm text-[color-mix(in_srgb,#12181c_60%,transparent)]">
+                  {modifier >= 0 ? "+" : "-"}
+                </span>
+                <span>{Math.abs(modifier)}</span>
+              </span>
+              {")"}
             </span>
-            <span>{Math.abs(modifier)}</span>
-          </span>{")"}
-        </span></h1>
-    </div>,
-    content: abilitySlideover,
-    deps: [character],
-  }, `character-ability-${ability}`);
+          </h1>
+        </div>
+      ),
+      content: abilitySlideover,
+      deps: [character],
+    },
+    `character-ability-${ability}`,
+  );
 
   return (
-
     <div
       className="flex w-1/3 justify-center p-2.5 md:w-auto lg:block lg:cursor-pointer lg:justify-normal lg:p-0"
       onClick={openAbilityDetails}

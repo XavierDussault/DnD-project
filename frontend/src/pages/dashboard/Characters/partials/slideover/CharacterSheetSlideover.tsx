@@ -21,9 +21,9 @@ const DRAG_START_THRESHOLD = 10;
 const CLOSE_THRESHOLD = 120;
 
 export function CharacterSheetSlideoverProvider({ children }: Props) {
-  const [activeSlider, setActiveSlider] = useState<CharacterSheetSlideoverState | null>(null);
+  const [activeSlider, setActiveSlider] =
+    useState<CharacterSheetSlideoverState | null>(null);
   const [activeKey, setActiveKey] = useState<string | null>(null);
-
 
   const [panelOffset, setPanelOffset] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
@@ -59,9 +59,12 @@ export function CharacterSheetSlideoverProvider({ children }: Props) {
     resetDragState();
   }, []);
 
-  const updateSlider = useCallback((updates: Partial<CharacterSheetSlideoverState>) => {
-    setActiveSlider((prev) => prev ? { ...prev, ...updates } : null);
-  }, []);
+  const updateSlider = useCallback(
+    (updates: Partial<CharacterSheetSlideoverState>) => {
+      setActiveSlider((prev) => (prev ? { ...prev, ...updates } : null));
+    },
+    [],
+  );
 
   const closeSlider = useCallback(() => {
     setActiveSlider(null);
@@ -81,8 +84,6 @@ export function CharacterSheetSlideoverProvider({ children }: Props) {
 
   const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (dragStartRef.current && pointerIdRef.current === event.pointerId) {
-
-
       const deltaX = event.clientX - dragStartRef.current.x;
       const deltaY = event.clientY - dragStartRef.current.y;
 
@@ -208,8 +209,7 @@ export function CharacterSheetSlideoverProvider({ children }: Props) {
           }}
         >
           {/* highlight-start */}
-          <div className="h-6 border-x-2 border-x-theme-1 bg-[#fefefe]"
-          ></div>
+          <div className="h-6 border-x-2 border-x-theme-1 bg-[#fefefe]"></div>
           <div
             ref={scrollableRef}
             className="xs:w-85 h-full w-80 overflow-auto border-x-2 border-x-theme-1 bg-[#fefefe] px-2.5 pb-4 pt-0 text-[#12181c]"
@@ -234,9 +234,7 @@ export function CharacterSheetSlideoverProvider({ children }: Props) {
                 </Slideover.Description>
 
                 {activeSlider?.footer && (
-                  <Slideover.Footer>
-                    {activeSlider.footer}
-                  </Slideover.Footer>
+                  <Slideover.Footer>{activeSlider.footer}</Slideover.Footer>
                 )}
               </div>
             </div>

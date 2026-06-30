@@ -25,7 +25,10 @@ interface Props {
 export default function CharacterAbilities({ character, text }: Props) {
   const { equippedItems } = useCharacterEquippedItems(character);
 
-  const abilityIcons: Record<Ability, ComponentType<SVGProps<SVGSVGElement>>> = {
+  const abilityIcons: Record<
+    Ability,
+    ComponentType<SVGProps<SVGSVGElement>>
+  > = {
     [Ability.STRENGTH]: Bull,
     [Ability.DEXTERITY]: Lynx,
     [Ability.CONSTITUTION]: Bear,
@@ -35,27 +38,56 @@ export default function CharacterAbilities({ character, text }: Props) {
   };
 
   const abilitySlideovers: Record<Ability, ReactNode> = {
-    [Ability.STRENGTH]: <StrengthSlideoverContent character={character} icon={Bull} text={text} />,
-    [Ability.DEXTERITY]: <DexteritySlideoverContent character={character} icon={Lynx} text={text} />,
-    [Ability.CONSTITUTION]: <ConstitutionSlideoverContent character={character} icon={Bear} text={text} />,
-    [Ability.INTELLIGENCE]: <IntelligenceSlideoverContent character={character} icon={Fox} text={text} />,
-    [Ability.WISDOM]: <WisdomSlideoverContent character={character} icon={Owl} text={text} />,
-    [Ability.CHARISMA]: <CharismaSlideoverContent character={character} icon={Eagle} text={text} />,
+    [Ability.STRENGTH]: (
+      <StrengthSlideoverContent character={character} icon={Bull} text={text} />
+    ),
+    [Ability.DEXTERITY]: (
+      <DexteritySlideoverContent
+        character={character}
+        icon={Lynx}
+        text={text}
+      />
+    ),
+    [Ability.CONSTITUTION]: (
+      <ConstitutionSlideoverContent
+        character={character}
+        icon={Bear}
+        text={text}
+      />
+    ),
+    [Ability.INTELLIGENCE]: (
+      <IntelligenceSlideoverContent
+        character={character}
+        icon={Fox}
+        text={text}
+      />
+    ),
+    [Ability.WISDOM]: (
+      <WisdomSlideoverContent character={character} icon={Owl} text={text} />
+    ),
+    [Ability.CHARISMA]: (
+      <CharismaSlideoverContent
+        character={character}
+        icon={Eagle}
+        text={text}
+      />
+    ),
   };
-
 
   return (
     <section className="lg:w-115.75 flex flex-wrap justify-center md:justify-between">
-      {Object.entries(character.abilityScores).map(([abilityName, _abilityScore]) =>
-        <CharacterAbility
-          key={`${abilityName}-score`}
-          ability={abilityName as Ability}
-          character={character}
-          icon={abilityIcons[abilityName as Ability]}
-          abilitySlideover={abilitySlideovers[abilityName as Ability]}
-          text={text}
-          equippedItems={equippedItems}
-        />,
+      {Object.entries(character.abilityScores).map(
+        ([abilityName, _abilityScore]) => (
+          <CharacterAbility
+            key={`${abilityName}-score`}
+            ability={abilityName as Ability}
+            character={character}
+            icon={abilityIcons[abilityName as Ability]}
+            abilitySlideover={abilitySlideovers[abilityName as Ability]}
+            text={text}
+            equippedItems={equippedItems}
+          />
+        ),
       )}
     </section>
   );

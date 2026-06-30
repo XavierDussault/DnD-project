@@ -22,7 +22,10 @@ function createTableHeadData(data: string | number) {
 function createTableBody(rows: (string | number)[][]) {
   return `<tbody>${rows
     .map(
-      (row) => `<tr className='h-11.25'>${row.map((data) => createTableData(data)).join("")}</tr>`,
+      (row) =>
+        `<tr className='h-11.25'>${row
+          .map((data) => createTableData(data))
+          .join("")}</tr>`,
     )
     .join("")}</tbody>`;
 }
@@ -32,7 +35,7 @@ function createTableData(data: string | number) {
 }
 
 export function createUnorderedListDescription(items: string[]) {
-  return `<ul className='list-disc  my-2.5 ml-5'>${items
+  return `<ul className='list-disc my-2.5 ml-5'>${items
     .map((item) => `<li>${item}</li>`)
     .join("")}</ul>`;
 }

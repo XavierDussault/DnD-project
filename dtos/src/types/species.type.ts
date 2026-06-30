@@ -10,6 +10,7 @@ import ConditionAdvantage from "./condition-advantage.type";
 import { LimitedUse } from "./limited-use.type";
 import { OptionGroup } from "./options.type";
 import RuleReference from "./rule-reference.type";
+import { Speeds } from "./speeds.type";
 
 export interface SpecieCore extends DescriptionText, RuleReference {
   name: SpeciesName;
@@ -20,7 +21,7 @@ export interface SpecieCore extends DescriptionText, RuleReference {
 export interface Specie extends SpecieCore {
   subSpecies: SpecieCore[];
   size: Size;
-  speed: number;
+  speed: Speeds;
   languages: ProficienciesSelection;
 }
 
@@ -33,7 +34,7 @@ export interface SpeciesFeature extends DescriptionText {
   weapons?: ProficienciesSelection;
   armor?: ProficienciesSelection;
   darkvision?: number;
-  speed?: number;
+  speed?: Speeds;
   damageResistance?: DamageType[];
   conditionAdvantage?: ConditionAdvantage[];
   abilityIncrease?: {

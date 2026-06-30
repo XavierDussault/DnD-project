@@ -22,20 +22,23 @@ export default function HeroicInspiration({ characterSheet, text }: Props) {
     updateSheet({
       heroicInspiration: !isInspirationActive,
     });
+  };
 
-  }
-
-  const openInspirationDetails = useSlideoverManager({
-    title: text.heroicInspiration,
-    content: <HeroicInspirationSlideoverContent text={text} />,
-    deps: [text],
-  }, `proficiency-bonus`);
+  const openInspirationDetails = useSlideoverManager(
+    {
+      title: text.heroicInspiration,
+      content: <HeroicInspirationSlideoverContent text={text} />,
+      deps: [text],
+    },
+    `proficiency-bonus`,
+  );
 
   return isMediumSize ? (
     <div className="mt-0.75">
       <div
-        className={`rounded-xs px-1.25 cursor-pointer border border-theme-1 py-0.5 text-center text-[8px] uppercase text-white ${isInspirationActive ? "bg-theme-1" : ""
-          }`}
+        className={`rounded-xs px-1.25 cursor-pointer border border-theme-1 py-0.5 text-center text-[8px] uppercase text-white ${
+          isInspirationActive ? "bg-theme-1" : ""
+        }`}
         role="checkbox"
         aria-checked={isInspirationActive}
         onClick={updateInspiration}
@@ -63,11 +66,14 @@ export default function HeroicInspiration({ characterSheet, text }: Props) {
             {isInspirationActive && <HeroicInspirationIcon />}
           </div>
         </div>
-        <div className="w-17.5 text-shadow-[0.0625rem_0.0625rem_0_#ecedee,-0.0625rem_-0.0625rem_0_#ecedee,-0.0625rem_0.0625rem_0_#ecedee,0.0625rem_-0.0625rem_0_#ecedee] cursor-pointer pt-3 font-roboto-condensed text-[13px] font-bold uppercase leading-none"
+        <div
+          className="w-17.5 text-shadow-[0.0625rem_0.0625rem_0_#ecedee,-0.0625rem_-0.0625rem_0_#ecedee,-0.0625rem_0.0625rem_0_#ecedee,0.0625rem_-0.0625rem_0_#ecedee] cursor-pointer pt-3 font-roboto-condensed text-[13px] font-bold uppercase leading-none"
           onClick={openInspirationDetails}
           role="button"
           tabIndex={0}
-          onKeyDown={(e) => { handleKeyboardEvent(e, openInspirationDetails); }}
+          onKeyDown={(e) => {
+            handleKeyboardEvent(e, openInspirationDetails);
+          }}
         >
           {text.heroicInspiration}
         </div>

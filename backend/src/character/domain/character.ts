@@ -16,6 +16,7 @@ import { HitPointsManagement } from '~dtos/enums/hit-points-management';
 import { Language } from '~dtos/enums/languages/languages';
 import { Size } from '~dtos/enums/size';
 import { SpeciesName } from '~dtos/enums/species/species-name';
+import { Speeds } from '~dtos/types/speeds.type';
 import Spell from '~dtos/types/spell.type';
 import { Tool } from '~dtos/types/tool.type';
 import { AbilityGenerationMethod } from '../../../../dtos/src/enums/ability-generation-method';
@@ -41,7 +42,7 @@ export interface Character {
   abilityGenerationMethod?: AbilityGenerationMethod;
   abilityScores: AbilityScores;
   darkvision: number;
-  speed?: number;
+  speed: Speeds;
   size?: Size;
   conditionAdvantage: Condition[];
   conditionImmunity: Condition[];

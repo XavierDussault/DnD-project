@@ -10,7 +10,10 @@ import { CharacterSheet, OverrideSkill } from "~dtos/dto/character-sheet";
 import { Feature } from "~dtos/types/character-class.type";
 import { Feat } from "~dtos/types/feats.type";
 import useCharacterSheet from "../../hooks/useCharacterSheet";
-import { getAbilitiesOption, getProficiencyLevelsOptions } from "../../utils/constants";
+import {
+  getAbilitiesOption,
+  getProficiencyLevelsOptions,
+} from "../../utils/constants";
 import CustomizableSection from "../slideover/CustomizableSection";
 import SkillClassFeatureModifier from "./SkillClassFeatureModifier";
 import SkillEquipmentModifier from "./SkillEquipmentModifier";
@@ -47,24 +50,31 @@ export default function SkillSlideoverContent({
   skill,
   lang,
 }: Props) {
-
-  const { control, getValues } = useFormContext()
+  const { control, getValues } = useFormContext();
 
   const { updateSheet } = useCharacterSheet(characterSheet.id);
 
-  const skillName = skill.name
+  const skillName = skill.name;
 
-  const updateCharacterSheet = <T extends keyof OverrideSkill>(section: T, field: UpdateFieldMap[T], value: string) => {
+  const updateCharacterSheet = <T extends keyof OverrideSkill>(
+    section: T,
+    field: UpdateFieldMap[T],
+    value: string,
+  ) => {
     const numericValue = Number.parseInt(value, 10);
     let parsedValue: string | number | null;
     if (field === "score") {
       parsedValue = Number.isNaN(numericValue) ? null : numericValue;
-    }
-    else {
+    } else {
       parsedValue = value.trim() === "" ? null : value.trim();
     }
 
-    if (parsedValue !== characterSheet.skills[skillName][section][field as keyof (typeof characterSheet.skills[typeof skill.name][T])]) {
+    if (
+      parsedValue !==
+      characterSheet.skills[skillName][section][
+        field as keyof (typeof characterSheet.skills)[typeof skill.name][T]
+      ]
+    ) {
       updateSheet({
         skills: {
           [skill.name]: {
@@ -75,56 +85,85 @@ export default function SkillSlideoverContent({
         },
       });
     }
-  }
+  };
 
-  const hasModifierSection = advantageClassFeatures.length > 0 || advantageFeats.length > 0 || advantageItems.length > 0 || disadvantageItems.length > 0
+  const hasModifierSection =
+    advantageClassFeatures.length > 0 ||
+    advantageFeats.length > 0 ||
+    advantageItems.length > 0 ||
+    disadvantageItems.length > 0;
 
   return (
     <>
       <CustomizableSection title={text.slideover.customizationTitle}>
         <div className="mt-1.25 mb-2.5 border border-[#eaeaea] bg-[#f9f9f9] p-2.5">
           <div className="flex flex-col gap-2">
-            {(['overrideScore', 'magicBonus', 'additionalBonus'] as const).map((key) => (
-              <div className="flex flex-wrap" key={key}>
-                <div className="mb-0.5 w-full text-[11px]">{text.slideover.form[key]}</div>
-                <div className="flex-1">
-                  <InputField
-                    name={`skills.${skillName}.${key}.score`}
-                    type="number"
-                    className="px-2.5 py-1.5"
-                    containerClassName="m-0"
-                    onBlur={(e) =>
-                      updateCharacterSheet(key, "score", e.currentTarget.value)
-                    }
-                    min={0}
-                    max={50}
-                    step={1}
-                  />
+            {(["overrideScore", "magicBonus", "additionalBonus"] as const).map(
+              (key) => (
+                <div className="flex flex-wrap" key={key}>
+                  <div className="mb-0.5 w-full text-[11px] font-bold">
+                    {text.slideover.form[key]}
+                  </div>
+                  <div className="flex-1">
+                    <InputField
+                      name={`skills.${skillName}.${key}.score`}
+                      type="number"
+                      className="px-2.5 py-1.5"
+                      containerClassName="m-0"
+                      onBlur={(e) =>
+                        updateCharacterSheet(
+                          key,
+                          "score",
+                          e.currentTarget.value,
+                        )
+                      }
+                      min={0}
+                      max={50}
+                      step={1}
+                    />
+                  </div>
+                  <div className="flex-2 pl-1.25">
+                    <InputField
+                      name={`skills.${skillName}.${key}.notes`}
+                      placeholder={text.slideover.form.sourcePlaceholder}
+                      className="py-1.5"
+                      containerClassName="m-0"
+                      onBlur={(e) =>
+                        updateCharacterSheet(
+                          key,
+                          "notes",
+                          e.currentTarget.value,
+                        )
+                      }
+                    />
+                  </div>
                 </div>
-                <div className="flex-2 pl-1.25">
-                  <InputField
-                    name={`skills.${skillName}.${key}.notes`}
-                    placeholder={text.slideover.form.sourcePlaceholder}
-                    className="py-1.5"
-                    containerClassName="m-0"
-                    onBlur={(e) =>
-                      updateCharacterSheet(key, "notes", e.currentTarget.value)
-                    }
-                  />
-                </div>
-              </div>))}
+              ),
+            )}
             <div className="flex flex-wrap">
-              <div className="mb-0.5 w-full text-[11px]">{text.slideover.form["proficiencyLevel"]}</div>
+              <div className="mb-0.5 w-full text-[11px] font-bold">
+                {text.slideover.form["proficiencyLevel"]}
+              </div>
               <div className="flex-1">
                 <CustomSelect
                   id={`skills.${skillName}.proficiencyLevel.level`}
                   options={getProficiencyLevelsOptions(text.proficiencyLevels)}
                   name={`skills.${skillName}.proficiencyLevel.level`}
                   control={control}
-                  value={getValues(`skills.${skillName}.proficiencyLevel.level`)}
-                  onChange={(proficiencyLevel) => updateCharacterSheet("proficiencyLevel", "level", proficiencyLevel)}
+                  value={getValues(
+                    `skills.${skillName}.proficiencyLevel.level`,
+                  )}
+                  onChange={(proficiencyLevel) =>
+                    updateCharacterSheet(
+                      "proficiencyLevel",
+                      "level",
+                      proficiencyLevel,
+                    )
+                  }
                   placeholder={text.slideover.selectOptions.placeholder(
-                    text.slideover.selectOptions.placeholdersValues["defaultOption"],
+                    text.slideover.selectOptions.placeholdersValues[
+                      "defaultOption"
+                    ],
                   )}
                   className={clsx([
                     "w-30 p-0 [&>div>button]:px-0.5 [&>div>button]:py-1",
@@ -141,13 +180,19 @@ export default function SkillSlideoverContent({
                   className="py-1.5"
                   containerClassName="m-0"
                   onBlur={(e) =>
-                    updateCharacterSheet("proficiencyLevel", "notes", e.currentTarget.value)
+                    updateCharacterSheet(
+                      "proficiencyLevel",
+                      "notes",
+                      e.currentTarget.value,
+                    )
                   }
                 />
               </div>
             </div>
             <div className="flex flex-wrap">
-              <div className="mb-0.5 w-full text-[11px]">{text.slideover.form["statOverride"]}</div>
+              <div className="mb-0.5 w-full text-[11px] font-bold">
+                {text.slideover.form["statOverride"]}
+              </div>
               <div className="flex-1">
                 <CustomSelect
                   id={`skills.${skillName}.statOverride.ability`}
@@ -155,7 +200,9 @@ export default function SkillSlideoverContent({
                   name={`skills.${skillName}.statOverride.ability`}
                   control={control}
                   value={getValues(`skills.${skillName}.statOverride.ability`)}
-                  onChange={(ability) => updateCharacterSheet("statOverride", "ability", ability)}
+                  onChange={(ability) =>
+                    updateCharacterSheet("statOverride", "ability", ability)
+                  }
                   placeholder={text.slideover.selectOptions.placeholder(
                     text.slideover.selectOptions.placeholdersValues["skills"],
                   )}
@@ -174,26 +221,53 @@ export default function SkillSlideoverContent({
                   className="py-1.5"
                   containerClassName="m-0"
                   onBlur={(e) =>
-                    updateCharacterSheet("statOverride", "notes", e.currentTarget.value)
+                    updateCharacterSheet(
+                      "statOverride",
+                      "notes",
+                      e.currentTarget.value,
+                    )
                   }
                 />
               </div>
             </div>
           </div>
         </div>
-      </CustomizableSection >
+      </CustomizableSection>
       {hasModifierSection && (
         <div className="gap-y-1.25 my-2.5 flex flex-col border-b border-theme-1/60 pb-2.5">
-          <SkillClassFeatureModifier classFeatures={advantageClassFeatures} skill={skill} lang={lang} classFeatureNames={text.slideover.classFeaturesNames} />
-          <SkillFeatModifier feats={advantageFeats} skill={skill} lang={lang} featNames={text.slideover.featNames} />
-          <SkillEquipmentModifier character={character} equipments={advantageItems} skill={skill} advantage={true} lang={lang} equipmentNames={text.slideover.equipmentNames} equipmentDisadvantage={text.slideover.equipmentDisadvantage} />
-          <SkillEquipmentModifier character={character} equipments={disadvantageItems} skill={skill} advantage={false} lang={lang} equipmentNames={text.slideover.equipmentNames} equipmentDisadvantage={text.slideover.equipmentDisadvantage} />
+          <SkillClassFeatureModifier
+            classFeatures={advantageClassFeatures}
+            skill={skill}
+            lang={lang}
+            classFeatureNames={text.slideover.classFeaturesNames}
+          />
+          <SkillFeatModifier
+            feats={advantageFeats}
+            skill={skill}
+            lang={lang}
+            featNames={text.slideover.featNames}
+          />
+          <SkillEquipmentModifier
+            character={character}
+            equipments={advantageItems}
+            skill={skill}
+            advantage={true}
+            lang={lang}
+            equipmentNames={text.slideover.equipmentNames}
+            equipmentDisadvantage={text.slideover.equipmentDisadvantage}
+          />
+          <SkillEquipmentModifier
+            character={character}
+            equipments={disadvantageItems}
+            skill={skill}
+            advantage={false}
+            lang={lang}
+            equipmentNames={text.slideover.equipmentNames}
+            equipmentDisadvantage={text.slideover.equipmentDisadvantage}
+          />
         </div>
       )}
-      <div className="mt-2.5">
-        {text.slideover.description[skillName]}
-      </div>
+      <div className="mt-2.5">{text.slideover.description[skillName]}</div>
     </>
   );
 }
-

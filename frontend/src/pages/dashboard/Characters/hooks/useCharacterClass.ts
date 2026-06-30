@@ -1,14 +1,14 @@
-import { UpdateClassLevelRequest } from "~dtos/requests/character/update-class-level-request";
-import { SpellRequest } from "~dtos/requests/character/spell-request";
-import { ChangeClassRequest } from "~dtos/requests/character/change-class-request";
-import { useCharacterMutationFactory } from "./useCharacterMutationFactory";
 import { SpellAction } from "~dtos/enums/requests/SpellAction";
+import { ChangeClassRequest } from "~dtos/requests/character/change-class-request";
+import { SpellRequest } from "~dtos/requests/character/spell-request";
+import { UpdateClassLevelRequest } from "~dtos/requests/character/update-class-level-request";
 import {
-  updateCharacterClassLevel,
-  updateSpell,
   addClassToCharacter,
   removeCharacterClass,
+  updateCharacterClassLevel,
+  updateSpell,
 } from "../services/character-class-service";
+import { useCharacterMutationFactory } from "./useCharacterMutationFactory";
 
 function useCharacterClass(characterId = "") {
   const { useGenericMutation } = useCharacterMutationFactory(characterId);

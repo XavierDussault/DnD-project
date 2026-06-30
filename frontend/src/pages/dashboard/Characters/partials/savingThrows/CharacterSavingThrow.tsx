@@ -26,37 +26,42 @@ export default function CharacterSavingThrow({
   order,
   text,
 }: Props) {
-
-  const {
-    modifier,
-    proficiencyLevel,
-    proficiencyLevelOverrided,
-    overrided,
-  } = useSavingThrowModifier(character, characterSheet, ability);
+  const { modifier, proficiencyLevel, proficiencyLevelOverrided, overrided } =
+    useSavingThrowModifier(character, characterSheet, ability);
 
   const modifierSign = modifier >= 0 ? "+" : "-";
 
-
   const sliderTitle = useMemo(() => {
-    return (<div className="flex items-center">
-      <div className="mb-0.5">
-        <ProficiencyLevelIndicator
-          proficiencyLevel={proficiencyLevel}
-          overrided={proficiencyLevelOverrided}
-          text={text.proficiencyLevels}
-        />
-      </div>
-      <div className="ml-2.5 text-[#12181c]">{text.savingThrow(text.abilities[ability])}</div>
-      <div className="ml-1.25">
-        <span className="inline-flex items-center align-top text-[#12181c]">
-          <span className="mr-px text-sm text-[color-mix(in_srgb,#12181c_60%,transparent)]">
-            {modifierSign}
+    return (
+      <div className="flex items-center">
+        <div className="mb-0.5">
+          <ProficiencyLevelIndicator
+            proficiencyLevel={proficiencyLevel}
+            overrided={proficiencyLevelOverrided}
+            text={text.proficiencyLevels}
+          />
+        </div>
+        <div className="ml-2.5 text-[#12181c]">
+          {text.savingThrow(text.abilities[ability])}
+        </div>
+        <div className="ml-1.25">
+          <span className="inline-flex items-center align-top text-[#12181c]">
+            <span className="mr-px text-sm text-[color-mix(in_srgb,#12181c_60%,transparent)]">
+              {modifierSign}
+            </span>
+            <span>{Math.abs(modifier)}</span>
           </span>
-          <span>{Math.abs(modifier)}</span>
-        </span>
+        </div>
       </div>
-    </div>)
-  }, [ability, modifier, modifierSign, proficiencyLevel, proficiencyLevelOverrided, text]);
+    );
+  }, [
+    ability,
+    modifier,
+    modifierSign,
+    proficiencyLevel,
+    proficiencyLevelOverrided,
+    text,
+  ]);
 
   const sliderContent = useMemo(() => {
     return (
@@ -64,22 +69,29 @@ export default function CharacterSavingThrow({
         characterSheet={characterSheet}
         text={text}
         ability={ability}
-      />)
+      />
+    );
   }, [characterSheet, text, ability]);
 
-  const openSkillDetails = useSlideoverManager({
-    title: sliderTitle,
-    content: sliderContent,
-    deps: [sliderTitle, sliderContent],
-  }, `saving-throws-${ability}`);
+  const openSkillDetails = useSlideoverManager(
+    {
+      title: sliderTitle,
+      content: sliderContent,
+      deps: [sliderTitle, sliderContent],
+    },
+    `saving-throws-${ability}`,
+  );
 
   return (
     <div
       className="h-8.5 mb-1.25 w-26.75 lg:h-7.75 lg:w-22 relative flex cursor-pointer items-center"
-      style={{ order }} role="button"
+      style={{ order }}
+      role="button"
       tabIndex={0}
       onClick={openSkillDetails}
-      onKeyDown={(e) => { handleKeyboardEvent(e, openSkillDetails); }}
+      onKeyDown={(e) => {
+        handleKeyboardEvent(e, openSkillDetails);
+      }}
     >
       <div className="absolute inset-0 overflow-hidden">
         <SavingThrowFrame className="size-full" />
@@ -102,7 +114,11 @@ export default function CharacterSavingThrow({
           aria-haspopup="menu"
           className="w-10.5 lg:size-7.5 box-border inline-flex h-9 items-center justify-center rounded-sm border-0 bg-transparent text-[#394b59] lg:px-1.5"
         >
-          <span className={`inline-flex items-center align-top ${overrided ? "text-[#4b8ed7]" : "text-[#12181c]"}`}>
+          <span
+            className={`inline-flex items-center align-top ${
+              overrided ? "text-[#4b8ed7]" : "text-[#12181c]"
+            }`}
+          >
             <span className="mr-px text-xs text-[color-mix(in_srgb,#12181c_60%,transparent)]">
               {modifierSign}
             </span>

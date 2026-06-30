@@ -36,7 +36,7 @@ export class CharacterSheetDto implements CharacterSheet {
       additionalBonus: OverrideScore;
     },
     public conditions: Record<Condition, boolean> & {
-      exhaustionLevel?: number;
+      exhaustionLevel: number;
     },
     public savingThrows: Record<Ability, OverrideSavingThrow>,
     public senses: {

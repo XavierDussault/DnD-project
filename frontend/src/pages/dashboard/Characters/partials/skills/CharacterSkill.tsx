@@ -29,7 +29,6 @@ export default function CharacterSkill({
   text,
   lang,
 }: Props) {
-
   const {
     modifier,
     proficiencyLevel,
@@ -37,40 +36,54 @@ export default function CharacterSkill({
     abilityOverride,
     overrided,
     skillAbility,
-  } = useSkillModifier(character, characterSheet,equippedItems, skill);
+  } = useSkillModifier(character, characterSheet, equippedItems, skill);
 
-  const { hasAdvantage,
+  const {
+    hasAdvantage,
     hasDisadvantage,
     advantageItems,
     disadvantageItems,
     advantageClassFeatures,
-    advantageFeats } = useSkillAdvantageDisadvantage(character, equippedItems, skill);
+    advantageFeats,
+  } = useSkillAdvantageDisadvantage(character, equippedItems, skill);
 
   const skillName = text.skills[skill.name] || skill.name;
-  const modifierAbbreviation = text.abilities[skillAbility].substring(0, 3).toUpperCase();
+  const modifierAbbreviation = text.abilities[skillAbility]
+    .substring(0, 3)
+    .toUpperCase();
   const modifierSign = modifier >= 0 ? "+" : "-";
 
   const sliderTitle = useMemo(() => {
-    return (<div className="flex items-center">
-      <div className="mb-0.5">
-        <ProficiencyLevelIndicator
-          proficiencyLevel={proficiencyLevel}
-          overrided={proficiencyLevelOverrided}
-          text={text.proficiencyLevels}
-        />
-      </div>
-      <div className="ml-2.5 text-[#75838b]">{modifierAbbreviation}</div>
-      <div className="ml-2.5">{skillName}</div>
-      <div className="ml-1.25">
-        <span className="inline-flex items-center align-top text-[#12181c]">
-          <span className="mr-px text-sm text-[color-mix(in_srgb,#12181c_60%,transparent)]">
-            {modifierSign}
+    return (
+      <div className="flex items-center">
+        <div className="mb-0.5">
+          <ProficiencyLevelIndicator
+            proficiencyLevel={proficiencyLevel}
+            overrided={proficiencyLevelOverrided}
+            text={text.proficiencyLevels}
+          />
+        </div>
+        <div className="ml-2.5 text-[#75838b]">{modifierAbbreviation}</div>
+        <div className="ml-2.5">{skillName}</div>
+        <div className="ml-1.25">
+          <span className="inline-flex items-center align-top text-[#12181c]">
+            <span className="mr-px text-sm text-[color-mix(in_srgb,#12181c_60%,transparent)]">
+              {modifierSign}
+            </span>
+            <span>{Math.abs(modifier)}</span>
           </span>
-          <span>{Math.abs(modifier)}</span>
-        </span>
+        </div>
       </div>
-    </div>)
-  }, [modifier, modifierAbbreviation, modifierSign, proficiencyLevel, proficiencyLevelOverrided, skillName, text]);
+    );
+  }, [
+    modifier,
+    modifierAbbreviation,
+    modifierSign,
+    proficiencyLevel,
+    proficiencyLevelOverrided,
+    skillName,
+    text,
+  ]);
 
   const sliderContent = useMemo(() => {
     return (
@@ -83,20 +96,40 @@ export default function CharacterSkill({
         advantageFeats={advantageFeats}
         text={text}
         skill={skill}
-        lang={lang} />)
-  }, [character, characterSheet, advantageItems, disadvantageItems, advantageClassFeatures, advantageFeats, text, skill, lang]);
+        lang={lang}
+      />
+    );
+  }, [
+    character,
+    characterSheet,
+    advantageItems,
+    disadvantageItems,
+    advantageClassFeatures,
+    advantageFeats,
+    text,
+    skill,
+    lang,
+  ]);
 
-  const openSkillDetails = useSlideoverManager({
-    title: sliderTitle,
-    content: sliderContent,
-    deps: [sliderTitle, sliderContent],
-  }, `skill-${skill.name}`);
+  const openSkillDetails = useSlideoverManager(
+    {
+      title: sliderTitle,
+      content: sliderContent,
+      deps: [sliderTitle, sliderContent],
+    },
+    `skill-${skill.name}`,
+  );
 
   return (
-    <div className="mb-1.25 flex cursor-pointer items-center" role="row"
+    <div
+      className="mb-1.25 flex cursor-pointer items-center"
+      role="row"
       onClick={openSkillDetails}
-      onKeyDown={(e) => { handleKeyboardEvent(e, openSkillDetails); }}
-      tabIndex={0}>
+      onKeyDown={(e) => {
+        handleKeyboardEvent(e, openSkillDetails);
+      }}
+      tabIndex={0}
+    >
       <div className="pl-0.75 w-7.5 flex items-center" role="cell">
         <ProficiencyLevelIndicator
           proficiencyLevel={proficiencyLevel}
@@ -105,8 +138,9 @@ export default function CharacterSkill({
         />
       </div>
       <div
-        className={`px-1.25s w-10 py-0 text-xs font-bold uppercase ${abilityOverride ? "text-[#1c9aef]" : "text-[#75838b] "
-          }`}
+        className={`px-1.25s w-10 py-0 text-xs font-bold uppercase ${
+          abilityOverride ? "text-[#1c9aef]" : "text-[#75838b] "
+        }`}
         role="cell"
       >
         {modifierAbbreviation}
@@ -135,8 +169,9 @@ export default function CharacterSkill({
           className="box-border inline-flex size-10 cursor-pointer items-center justify-center rounded-sm border border-[#bfccd6] bg-transparent text-[20px] text-[#394b59] lg:h-6"
         >
           <span
-            className={`inline-flex items-center align-top ${overrided ? "text-[#4b8ed7]" : "text-[#12181c]"
-              }`}
+            className={`inline-flex items-center align-top ${
+              overrided ? "text-[#4b8ed7]" : "text-[#12181c]"
+            }`}
           >
             <span className="mr-px text-sm text-[color-mix(in_srgb,#12181c_60%,transparent)]">
               {modifierSign}

@@ -441,7 +441,7 @@ export const EXTRA_LANGUAGE: SpeciesFeature = {
 
 export const FLEET_OF_FOOT: SpeciesFeature = {
   name: SpeciesFeatureName.FLEET_OF_FOOT,
-  speed: 35,
+  speed: { Walking: 35, Climbing: 0, Swimming: 0, Flying: 0, Burrowing: 0 },
   descriptionEn: {
     paragraphs: [
       {

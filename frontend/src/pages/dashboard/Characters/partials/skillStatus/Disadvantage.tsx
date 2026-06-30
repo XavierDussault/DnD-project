@@ -8,7 +8,10 @@ interface Props {
 
 export default function Disadvantage({ className }: Props) {
   return (
-    <Tippy content="Disadvantage" className={clsx("size-4.25 inline-block align-top", className)}>
+    <Tippy
+      content="Disadvantage"
+      className={clsx("size-4.25 inline-block align-top", className)}
+    >
       <DisadvantageIcon className="size-full" />
     </Tippy>
   );

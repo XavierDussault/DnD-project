@@ -24,7 +24,7 @@ export interface CharacterSheet {
     additionalBonus: OverrideScore;
   };
   // TODO defenses
-  conditions: Record<Condition, boolean> & { exhaustionLevel?: number };
+  conditions: Record<Condition, boolean> & { exhaustionLevel: number };
   savingThrows: Record<Ability, OverrideSavingThrow>;
   senses: {
     passivePerception: OverrideScore;

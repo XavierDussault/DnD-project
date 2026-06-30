@@ -78,7 +78,13 @@ export class CharacterStatsService {
       .some((choice) => choice.value.includes(FeatName.MOBILE));
 
     if (hasMobileFeat) {
-      baseSpeed += 10;
+      baseSpeed = {
+        Walking: baseSpeed.Walking + 10,
+        Climbing: baseSpeed.Climbing + 10,
+        Swimming: baseSpeed.Swimming + 10,
+        Flying: baseSpeed.Flying + 10,
+        Burrowing: baseSpeed.Burrowing + 10,
+      };
     }
     return baseSpeed;
   }

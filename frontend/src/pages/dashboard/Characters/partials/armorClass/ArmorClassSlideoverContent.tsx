@@ -7,9 +7,11 @@ import { Character } from "~dtos/dto/character-dto";
 import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { Inventory } from "~dtos/dto/inventory";
 import useCharacterSheet from "../../hooks/useCharacterSheet";
-import { ArmorClassFactor, getArmorClassBreakdown } from "../../utils/armorClassUtils";
+import {
+  ArmorClassFactor,
+  getArmorClassBreakdown,
+} from "../../utils/armorClassUtils";
 import CustomizableSection from "../slideover/CustomizableSection";
-
 
 interface Props {
   readonly character: Character;
@@ -28,25 +30,35 @@ export default function ArmorClassSlideoverContent({
   text,
   lang,
 }: Props) {
-
   const { updateSheet } = useCharacterSheet(characterSheet.id);
 
-  const armorClassBreakdown = getArmorClassBreakdown(character, equippedItems, dexterityModifier, characterSheet, lang, text.equipmentNames);
+  const armorClassBreakdown = getArmorClassBreakdown(
+    character,
+    equippedItems,
+    dexterityModifier,
+    characterSheet,
+    lang,
+    text.equipmentNames,
+  );
 
-  const getFactorLabel = (factorKey: keyof CharacterSheetText["armorClass"]["slideover"]["factorLabels"]) =>
-    text.slideover.factorLabels[factorKey];
+  const getFactorLabel = (
+    factorKey: keyof CharacterSheetText["armorClass"]["slideover"]["factorLabels"],
+  ) => text.slideover.factorLabels[factorKey];
 
   const getSourceLabel = (
     sourceKey: keyof CharacterSheetText["armorClass"]["slideover"]["sourceLabels"],
   ) => text.slideover.sourceLabels[sourceKey];
 
-  const updateCharacterSheet = (section: keyof typeof characterSheet.armorClass, field: "score" | "notes", value: string) => {
+  const updateCharacterSheet = (
+    section: keyof typeof characterSheet.armorClass,
+    field: "score" | "notes",
+    value: string,
+  ) => {
     const numericValue = Number.parseInt(value, 10);
     let parsedValue: string | number | null;
     if (field === "score") {
       parsedValue = Number.isNaN(numericValue) ? null : numericValue;
-    }
-    else {
+    } else {
       parsedValue = value.trim() === "" ? null : value.trim();
     }
 
@@ -59,7 +71,7 @@ export default function ArmorClassSlideoverContent({
         },
       });
     }
-  }
+  };
 
   function renderMultipleSources(factor: ArmorClassFactor) {
     return factor.sources?.length ? (
@@ -89,7 +101,13 @@ export default function ArmorClassSlideoverContent({
 
   return (
     <>
-      <div className={`mt-2.5 border-t border-theme-1/60 pt-2.5 ${characterSheet.armorClass.currentAC.score === null ? "opacity-100" : "opacity-40"}`}>
+      <div
+        className={`mt-2.5 border-t border-theme-1/60 pt-2.5 ${
+          characterSheet.armorClass.currentAC.score === null
+            ? "opacity-100"
+            : "opacity-40"
+        }`}
+      >
         {armorClassBreakdown.factors
           .filter((factor) => factor.value !== 0)
           .map((factor) => (
@@ -117,7 +135,9 @@ export default function ArmorClassSlideoverContent({
                     <span>{getSourceLabel(factor.sourceKey)}</span>
                     {")"}
                   </span>
-                ) : renderMultipleSources(factor)}
+                ) : (
+                  renderMultipleSources(factor)
+                )}
               </div>
             </div>
           ))}
@@ -127,7 +147,9 @@ export default function ArmorClassSlideoverContent({
           <div className="flex flex-col gap-2">
             {Object.entries(characterSheet.armorClass).map(([key, _value]) => (
               <div className="flex flex-wrap" key={key}>
-                <div className="mb-0.5 w-full text-[11px]">{text.slideover.form[key as keyof typeof text.slideover.form]}</div>
+                <div className="mb-0.5 w-full text-[11px] font-bold">
+                  {text.slideover.form[key as keyof typeof text.slideover.form]}
+                </div>
                 <div className="flex-1">
                   <InputField
                     name={`armorClass.${key}.score`}
@@ -135,7 +157,11 @@ export default function ArmorClassSlideoverContent({
                     className="px-2.5 py-1.5"
                     containerClassName="m-0"
                     onBlur={(e) =>
-                      updateCharacterSheet(key as keyof typeof characterSheet.armorClass, "score", e.currentTarget.value)
+                      updateCharacterSheet(
+                        key as keyof typeof characterSheet.armorClass,
+                        "score",
+                        e.currentTarget.value,
+                      )
                     }
                     min={0}
                     max={50}
@@ -149,7 +175,11 @@ export default function ArmorClassSlideoverContent({
                     className="py-1.5"
                     containerClassName="m-0"
                     onBlur={(e) =>
-                      updateCharacterSheet(key as keyof typeof characterSheet.armorClass, "notes", e.currentTarget.value)
+                      updateCharacterSheet(
+                        key as keyof typeof characterSheet.armorClass,
+                        "notes",
+                        e.currentTarget.value,
+                      )
                     }
                   />
                 </div>
@@ -158,10 +188,7 @@ export default function ArmorClassSlideoverContent({
           </div>
         </div>
       </CustomizableSection>
-      <div>
-        {text.slideover.description}
-      </div>
+      <div>{text.slideover.description}</div>
     </>
   );
 }
-

@@ -14,6 +14,7 @@ import { AbilityGenerationMethod } from '~dtos/enums/ability-generation-method';
 import { Condition } from '~dtos/enums/conditions';
 import { DamageType } from '~dtos/enums/damage-type';
 import { Size } from '~dtos/enums/size';
+import { Speeds } from '~dtos/types/speeds.type';
 import Spell from '~dtos/types/spell.type';
 import { AbilityScores } from '../../../../../dtos/src/dto/character-dto';
 
@@ -41,12 +42,12 @@ export class CharacterDto implements Character {
     public conditionImmunity: Condition[],
     public damageResistance: DamageType[],
     public damageImmunity: DamageType[],
+    public speed: Speeds,
     public diceGroups: DiceGroup[],
     public inventoryId: string,
     public characterSheetId: string,
     public abilityGenerationMethod?: AbilityGenerationMethod,
     public species?: CharacterSpecie,
-    public speed?: number,
     public size?: Size,
   ) {}
 }

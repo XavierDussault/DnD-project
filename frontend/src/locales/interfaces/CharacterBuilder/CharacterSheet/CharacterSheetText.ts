@@ -8,7 +8,10 @@ import FormsText from "../../FormsText";
 import AbilityScoreSummaryText from "../AbiltyScores/AbilityScoreSummaryText";
 import { AllEquipmentNamesText } from "../Equipment/EquipmentCardText";
 import SpeciesFeatureNameText from "../Species/SpeciesFeatureNameText";
+import ConditionEntries from "./ConditionEntries";
+import ConditionText from "./ConditionText";
 import ProficiencyLevelText from "./ProficiencyLevelText";
+import SpeedTypeText from "./SpeedTypeText";
 
 export default interface CharacterSheetText {
   proficiencyBonus: {
@@ -46,6 +49,54 @@ export default interface CharacterSheetText {
       replacementRule: string;
     };
   };
+  speeds: {
+    speed: string;
+    speedTypes: SpeedTypeText;
+    feet: string;
+    slideover: {
+      customizationTitle: string;
+      selectOptions: FormsText;
+      overrideSpeeds: string;
+      setMovementDisplay: string;
+      description: string;
+      otherSpeedDescription: string;
+      usingStrength: string;
+      longJump: string;
+      jumpingRule: string;
+      jumpLanding: string;
+      highJump: string;
+      reach: string;
+      speedDistance: string;
+      sourcePlaceholder: string;
+    };
+  };
+  conditions: {
+    conditions: string;
+    noConditions: string;
+    conditionNames: ConditionText;
+    exhaustion: string;
+    level: string;
+    conditionDescription: (condition: string) => string;
+    exhaustionDescription: {
+      cause: string;
+      additionalEffects: string;
+      stackingEffects: string;
+      recovery: string;
+      longRest: string;
+      removeAllExhaustion: string;
+      table: {
+        applied: string;
+        level: string;
+        effect: string;
+        1: string;
+        2: string;
+        3: string;
+        4: string;
+        5: string;
+        6: string;
+      };
+    };
+  } & ConditionEntries;
   armorClass: {
     topLine: string;
     bottomLine: string;

@@ -84,7 +84,7 @@ export class CharacterSheetService {
         magicBonuses: createScoreAndNotes(),
         additionalBonus: createScoreAndNotes(),
       },
-      conditions: { ...CONDITIONS },
+      conditions: { ...CONDITIONS, exhaustionLevel: 0 },
       savingThrows: Object.fromEntries(
         Object.values(Ability).map((ability) => [
           ability,

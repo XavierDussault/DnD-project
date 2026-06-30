@@ -4,7 +4,7 @@ export type CharacterSheetSlideoverState = {
   readonly title?: ReactNode;
   readonly content: ReactNode;
   readonly footer?: ReactNode;
-   readonly activeKey?: string | null;
+  readonly activeKey?: string | null;
 };
 
 export type CharacterSheetSlideoverContextValue = {

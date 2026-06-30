@@ -3,7 +3,10 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { useErrorBoundary } from "react-error-boundary";
 import { UpdateCharacterSheetRequest } from "~dtos/requests/characterSheet/update-characterSheet-request";
-import { getCharacterSheet, updateCharacterSheet } from "../services/character-sheet-service";
+import {
+  getCharacterSheet,
+  updateCharacterSheet,
+} from "../services/character-sheet-service";
 import { useCharacterSheetMutationFactory } from "./useCharacterSheetMutationFactory";
 
 function useCharacterSheet(characterSheetId = "") {
@@ -29,14 +32,16 @@ function useCharacterSheet(characterSheetId = "") {
   });
 
   const updateSheet = useGenericMutation((data: UpdateCharacterSheetRequest) =>
-      updateCharacterSheet(characterSheetId, data),
-    );
+    updateCharacterSheet(characterSheetId, data),
+  );
 
   if (fetchCharacterError && fetchCharacterError.response?.status !== 403) {
     showBoundary(fetchCharacterError);
   }
 
-  const isPending = [fetchCharacterPending, updateSheet.isPending].some(Boolean);
+  const isPending = [fetchCharacterPending, updateSheet.isPending].some(
+    Boolean,
+  );
 
   const error = [fetchCharacterError, updateSheet.error].find(
     (err) => err !== null && err !== undefined,

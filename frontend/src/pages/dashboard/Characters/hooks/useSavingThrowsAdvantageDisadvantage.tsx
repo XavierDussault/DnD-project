@@ -11,97 +11,105 @@ import useCharacterClasses from "./useCharacterClasses";
 import useCharacterSpecies from "./useCharacterSpecies";
 
 export default function useSavingThrowsAdvantageDisadvantage(
-    character: Character,
-    equippedItems: Inventory["items"],
-    text: CharacterSheetText["savingThrows"],
-    lang: string,
+  character: Character,
+  equippedItems: Inventory["items"],
+  text: CharacterSheetText["savingThrows"],
+  lang: string,
 ) {
-    const characterClasses = useCharacterClasses(character);
-    const { speciesFeatures } = useCharacterSpecies(character);
+  const characterClasses = useCharacterClasses(character);
+  const { speciesFeatures } = useCharacterSpecies(character);
 
-    return useMemo(() => {
-        const hasItemAdvantage = (item: EquipmentItem) => {
-            const equipment = getReferenceEquipment(item);
-            return (
-                equipment?.spellSavingThrowAdvantage ||
-                equipment?.spellAndMagicAdvantage ||
-                equipment?.conditionAdvantage?.length
-            );
-        };
+  return useMemo(() => {
+    const hasItemAdvantage = (item: EquipmentItem) => {
+      const equipment = getReferenceEquipment(item);
+      return (
+        equipment?.spellSavingThrowAdvantage ||
+        equipment?.spellAndMagicAdvantage ||
+        equipment?.conditionAdvantage?.length
+      );
+    };
 
-        const hasItemBonus = (item: EquipmentItem) => {
-            const equipment = getReferenceEquipment(item);
-            return equipment?.savingThrowBonus;
-        };
+    const hasItemBonus = (item: EquipmentItem) => {
+      const equipment = getReferenceEquipment(item);
+      return equipment?.savingThrowBonus;
+    };
 
-        const hasItemDisadvantage = (item: EquipmentItem) => {
-            const equipment = getReferenceEquipment(item);
-            return (
-                isAbilityWithEquipmentDisadvantage(character, Ability.DEXTERITY, equipment) ||
-                isAbilityWithEquipmentDisadvantage(character, Ability.STRENGTH, equipment)
-            );
-        };
+    const hasItemDisadvantage = (item: EquipmentItem) => {
+      const equipment = getReferenceEquipment(item);
+      return (
+        isAbilityWithEquipmentDisadvantage(
+          character,
+          Ability.DEXTERITY,
+          equipment,
+        ) ||
+        isAbilityWithEquipmentDisadvantage(
+          character,
+          Ability.STRENGTH,
+          equipment,
+        )
+      );
+    };
 
-        const advantageItems = equippedItems
-            .filter(hasItemAdvantage)
-            .map(getReferenceEquipment)
-            .filter((e) => e !== null);
+    const advantageItems = equippedItems
+      .filter(hasItemAdvantage)
+      .map(getReferenceEquipment)
+      .filter((e) => e !== null);
 
-        const disadvantageItems = equippedItems
-            .filter(hasItemDisadvantage)
-            .map(getReferenceEquipment)
-            .filter((e) => e !== null);
+    const disadvantageItems = equippedItems
+      .filter(hasItemDisadvantage)
+      .map(getReferenceEquipment)
+      .filter((e) => e !== null);
 
-        const bonusItems = equippedItems
-            .filter(hasItemBonus)
-            .map(getReferenceEquipment)
-            .filter((e) => e !== null);
+    const bonusItems = equippedItems
+      .filter(hasItemBonus)
+      .map(getReferenceEquipment)
+      .filter((e) => e !== null);
 
-        const classFeatures = characterClasses.flatMap((c) => c.unlockedFeatures);
+    const classFeatures = characterClasses.flatMap((c) => c.unlockedFeatures);
 
-        const advantageClassFeatures = classFeatures.filter(
-            (feature) => feature.savingThrowAdvantage?.length,
-        );
+    const advantageClassFeatures = classFeatures.filter(
+      (feature) => feature.savingThrowAdvantage?.length,
+    );
 
-        const advantageSpeciesFeatures = speciesFeatures.filter(
-            (feature) => feature.conditionAdvantage?.length,
-        );
+    const advantageSpeciesFeatures = speciesFeatures.filter(
+      (feature) => feature.conditionAdvantage?.length,
+    );
 
-        const featChoices = [
-            character.choices.classSelection,
-            character.choices.species,
-        ]
-            .flat()
-            .filter((choice) => choice.id.includes("feats."));
+    const featChoices = [
+      character.choices.classSelection,
+      character.choices.species,
+    ]
+      .flat()
+      .filter((choice) => choice.id.includes("feats."));
 
-        const resolvedFeats = featChoices
-            .map((choice) => getReferenceFeat(choice.value))
-            .filter((feat) => feat !== undefined);
+    const resolvedFeats = featChoices
+      .map((choice) => getReferenceFeat(choice.value))
+      .filter((feat) => feat !== undefined);
 
-        const advantageFeats = resolvedFeats.filter(
-            (feat) => feat.savingThrowAdvantage?.length,
-        );
+    const advantageFeats = resolvedFeats.filter(
+      (feat) => feat.savingThrowAdvantage?.length,
+    );
 
-        const modifierEntries = groupSavingThrowModifiers(
-            advantageItems,
-            disadvantageItems,
-            bonusItems,
-            advantageClassFeatures,
-            advantageSpeciesFeatures,
-            advantageFeats,
-            text,
-            lang,
-        );
+    const modifierEntries = groupSavingThrowModifiers(
+      advantageItems,
+      disadvantageItems,
+      bonusItems,
+      advantageClassFeatures,
+      advantageSpeciesFeatures,
+      advantageFeats,
+      text,
+      lang,
+    );
 
-        return {
-            modifierEntries,
-            hasAdvantage:
-                advantageItems.length > 0 ||
-                advantageClassFeatures.length > 0 ||
-                advantageSpeciesFeatures.length > 0 ||
-                advantageFeats.length > 0,
-            hasDisadvantage: disadvantageItems.length > 0,
-            hasBonus: bonusItems.length > 0,
-        };
-    }, [equippedItems, characterClasses, speciesFeatures, character, text, lang]);
+    return {
+      modifierEntries,
+      hasAdvantage:
+        advantageItems.length > 0 ||
+        advantageClassFeatures.length > 0 ||
+        advantageSpeciesFeatures.length > 0 ||
+        advantageFeats.length > 0,
+      hasDisadvantage: disadvantageItems.length > 0,
+      hasBonus: bonusItems.length > 0,
+    };
+  }, [equippedItems, characterClasses, speciesFeatures, character, text, lang]);
 }

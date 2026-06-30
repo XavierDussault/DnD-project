@@ -1,6 +1,9 @@
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
 import { SkillName } from "~dtos/enums/skill-name";
-import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
+import {
+  createDescriptionTable,
+  createUnorderedListDescription,
+} from "~dtos/utils/descriptionsUtils";
 import { AbilityTextFr } from "../../Character/AbilityTextFr";
 import { ClassFeatureTextFr } from "../../Character/CharacterFeatureTextFr";
 import { FeatTextFr } from "../../Character/FeatTextFr";
@@ -12,7 +15,9 @@ import { EquipmentNameTextFr } from "../Equipment/EquipmentNameTextFr";
 import { ToolsTextFr } from "../Equipment/ToolsTextFr";
 import { WeaponsTextFr } from "../Equipment/WeaponsTextFr";
 import { SpeciesFeatureNameTextFr } from "../Species/SpeciesFeatureNameTextFr";
+import { ConditionTextFr } from "./ConditionTextFr";
 import { ProficiencyLevelTextFr } from "./ProficiencyLevelTextFr";
+import { SpeedTypeTextFr } from "./SpeedTypeTextFr";
 
 const customizationTitle = "Personnaliser";
 const equipmentNames = {
@@ -81,6 +86,160 @@ export const CharacterSheetTextFr: CharacterSheetText = {
       ties: "<strong><em>Égalités.</em></strong> Si une égalité se produit, le DM décide de l'ordre parmi les monstres à égalité, et les joueurs décident de l'ordre parmi les personnages à égalité. Le DM décide de l'ordre si l'égalité est entre un monstre et un personnage joueur.",
       replacementRule:
         "Parfois, un DM peut faire utiliser les scores d'initiative de ses combattants au lieu de lancer l'initiative. Votre score d'initiative équivaut à 10 plus votre modificateur de Dextérité. Si vous avez l'Avantage sur les jets d'initiative, augmentez votre score d'initiative de 5. Si vous avez le Désavantage sur ces jets, diminuez ce score de 5.",
+    },
+  },
+  speeds: {
+    speed: "Vitesse",
+    speedTypes: SpeedTypeTextFr,
+    feet: "pi.",
+    slideover: {
+      customizationTitle,
+      sourcePlaceholder,
+      selectOptions: FormsTextFr,
+      overrideSpeeds: "Remplacer les vitesses",
+      setMovementDisplay: "Affichage du mouvement",
+      description:
+        "Chaque personnage a une vitesse, qui est la distance en pieds que le personnage peut parcourir en 1 round. Ce nombre suppose de courtes rafales de mouvement énergique au milieu d'une situation mettant la vie en danger.",
+      otherSpeedDescription:
+        "Lorsque vous grimpez ou nagez, chaque pied de mouvement coûte 1 pied supplémentaire (2 pieds supplémentaires dans un terrain difficile), à moins qu'une créature n'ait une vitesse d'escalade ou de nage. À la discrétion du DM, grimper sur une surface verticale glissante ou avec peu de prises nécessite un test de Force (Athlétisme) réussi. De même, gagner de la distance dans une eau agitée peut nécessiter un test de Force (Athlétisme) réussi.",
+      usingStrength: "Votre Force détermine la distance que vous pouvez sauter",
+      longJump:
+        "<strong>Long saut.</strong> Lorsque vous effectuez un long saut, vous parcourez un nombre de pieds égal à votre score de Force si vous vous déplacez d'au moins 10 pieds à pied immédiatement avant le saut. Lorsque vous effectuez un long saut sur place, vous ne pouvez sauter que la moitié de cette distance. Dans les deux cas, chaque pied que vous franchissez lors du saut coûte un pied de mouvement.",
+      jumpingRule:
+        "Cette règle suppose que la hauteur de votre saut n'a pas d'importance, comme un saut à travers un ruisseau ou un gouffre. À la discrétion de votre DM, vous devez réussir un test de Force (Athlétisme) DC 10 pour franchir un obstacle bas (pas plus haut qu'un quart de la distance du saut), comme une haie ou un mur bas. Sinon, vous le heurtez.",
+      jumpLanding:
+        "Lorsque vous atterrissez dans un terrain difficile, vous devez réussir un test de Dextérité (Acrobatie) DC 10 pour atterrir sur vos pieds. Sinon, vous atterrissez à terre.",
+      highJump:
+        "<strong>Saut en hauteur.</strong> Lorsque vous effectuez un saut en hauteur, vous sautez dans les airs d'un nombre de pieds égal à 3 + votre modificateur de Force (minimum de 0 pied) si vous vous déplacez d'au moins 10 pieds à pied immédiatement avant le saut. Lorsque vous effectuez un saut en hauteur sur place, vous ne pouvez sauter que la moitié de cette distance. Dans les deux cas, chaque pied que vous franchissez lors du saut coûte un pied de mouvement. Dans certaines circonstances, votre DM peut vous permettre de réussir un test de Force (Athlétisme) pour sauter plus haut que ce que vous pouvez normalement.",
+      reach:
+        "Vous pouvez étendre vos bras de la moitié de votre taille au-dessus de vous pendant le saut. Ainsi, vous pouvez atteindre au-dessus de vous une distance égale à la hauteur du saut plus 1 1/2 fois votre taille.",
+      speedDistance: "Vitesse (pi.)",
+    },
+  },
+  conditions: {
+    conditions: "Conditions",
+    noConditions: "Aucune condition active",
+    conditionNames: ConditionTextFr,
+    exhaustion: "Épuisement",
+    level: "Niveau",
+    conditionDescription: (condition: string) =>
+      `Tant que vous avez la condition ${condition}, vous ressentez les effets suivants:`,
+    exhaustionDescription: {
+      cause:
+        "Certaines capacités spéciales et dangers environnementaux, tels que la faim et les effets à long terme des températures gelées ou brûlantes, peuvent entraîner une condition spéciale appelée épuisement. L'épuisement est mesuré en six niveaux. Un effet peut donner à une créature un ou plusieurs niveaux d'épuisement, comme précisé dans la description de l'effet.",
+      additionalEffects:
+        "Si une créature déjà épuisée subit un autre effet qui cause l'épuisement, son niveau actuel d'épuisement augmente du montant spécifié dans la description de l'effet.",
+      stackingEffects:
+        "Une créature subit l'effet de son niveau actuel d'épuisement ainsi que de tous les niveaux inférieurs. Par exemple, une créature souffrant d'un épuisement de niveau 2 a sa vitesse divisée par deux et a un désavantage sur les tests d'aptitude.",
+      recovery:
+        "Un effet qui supprime l'épuisement réduit son niveau comme précisé dans la description de l'effet, avec tous les effets d'épuisement se terminant si le niveau d'épuisement d'une créature est réduit en dessous de 1.",
+      longRest:
+        "Terminer un repos long réduit le niveau d'épuisement d'une créature de 1, à condition que la créature ait également consommé de la nourriture et de la boisson. De plus, être ressuscité réduit le niveau d'épuisement d'une créature de 1.",
+      removeAllExhaustion: "Retirer tout l'épuisement",
+      table: {
+        applied: "Appliqué",
+        level: "Niveau",
+        effect: "Effet",
+        1: "Désavantage sur les tests d'aptitude",
+        2: "Vitesse divisée par deux",
+        3: "Désavantage sur les jets d'attaque et les jets de sauvegarde",
+        4: "Points de vies maximum divisé par deux",
+        5: "Vitesse réduite à 0",
+        6: "Vous mourrez",
+      },
+    },
+    Blinded: {
+      conditionEffects: createUnorderedListDescription([
+        "Une créature aveuglée ne peut pas voir et échoue automatiquement à tout test d'aptitude qui nécessite la vue.",
+        "Les jets d'attaque contre la créature ont un avantage, et les jets d'attaque de la créature ont un désavantage.",
+      ]),
+    },
+    Charmed: {
+      conditionEffects: createUnorderedListDescription([
+        "Une créature charmée ne peut pas attaquer le charmeur ni le cibler avec des capacités nuisibles ou des effets magiques.",
+        "Le charmeur a un avantage sur tout test d'aptitude pour interagir socialement avec la créature.",
+      ]),
+    },
+    Deafened: {
+      conditionEffects: createUnorderedListDescription([
+        "Une créature sourde ne peut pas entendre et échoue automatiquement à tout test d'aptitude qui nécessite l'ouïe.",
+      ]),
+    },
+    Frightened: {
+      conditionEffects: createUnorderedListDescription([
+        "Une créature terrorisée a un désavantage sur les tests d'aptitude et les jets d'attaque tant que la source de sa peur est dans son champ de vision.",
+        "La créature ne peut pas se déplacer volontairement plus près de la source de sa peur.",
+      ]),
+    },
+    Grappled: {
+      conditionEffects: createUnorderedListDescription([
+        "Une créature agrippée a sa vitesse qui devient 0, et elle ne peut pas bénéficier de aucun bonus à sa vitesse.",
+        "La condition se termine si l'agrippeur est neutralisé (voir la condition).",
+        "La condition se termine également si un effet retire la créature agrippée de la portée de l'agrippeur ou de l'effet d'agression, comme lorsque une créature est jetée loin par le sort Vague tonnante.",
+      ]),
+    },
+    Incapacitated: {
+      conditionEffects: createUnorderedListDescription([
+        "Une créature neutralisée ne peut pas prendre d'actions ou de réactions.",
+      ]),
+    },
+    Invisible: {
+      conditionEffects: createUnorderedListDescription([
+        "Une créature invisible est impossible à voir sans l'aide d'une magie ou d'un sens spécial. Pour l'objectif de se cacher, la créature est fortement obscurcie. La localisation de la créature peut être détectée par tout bruit qu'elle fait ou par toute trace qu'elle laisse.",
+        "Les jets d'attaque contre la créature ont un désavantage, et les jets d'attaque de la créature ont un avantage.",
+      ]),
+    },
+    Paralyzed: {
+      conditionEffects: createUnorderedListDescription([
+        "Une créature paralysée est neutralisée (voir la condition) et ne peut pas bouger ni parler.",
+        "La créature échoue automatiquement aux jets de sauvegarde de Force et de Dextérité. Les jets d'attaque contre la créature ont un avantage.",
+        "Toute attaque qui touche la créature est un coup critique si l'attaquant se trouve à moins de 5 pieds de la créature.",
+      ]),
+    },
+    Petrified: {
+      conditionEffects: createUnorderedListDescription([
+        "Une créature pétrifiée est transformée, ainsi que tout objet non magique qu'elle porte ou transporte, en une substance inanimée solide (généralement de la pierre). Son poids augmente d'un facteur de dix, et elle cesse de vieillir.",
+        "La créature est neutralisée (voir la condition), ne peut pas bouger ni parler, et est consciente de ses environs.",
+        "Les jets d'attaque contre la créature ont un avantage.",
+        "La créature échoue automatiquement aux jets de sauvegarde de Force et de Dextérité.",
+        "La créature a une résistance à tous les dégâts.",
+        "La créature est immunisée contre le poison et les maladies, bien que le poison ou la maladie déjà présent dans son système soit suspendu, et non neutaliser.",
+      ]),
+    },
+    Poisoned: {
+      conditionEffects: createUnorderedListDescription([
+        "Une créature empoisonnée a un désavantage sur les jets d'attaque et les tests d'aptitude.",
+      ]),
+    },
+    Prone: {
+      conditionEffects: createUnorderedListDescription([
+        "Une créature à terre ne peut se déplacer qu'en rampant, à moins qu'elle ne se lève et termine ainsi la condition.",
+        "La créature a un désavantage sur les jets d'attaque.",
+        "Un jet d'attaque contre la créature a un avantage si l'attaquant est à moins de 5 pieds de la créature. Sinon, le jet d'attaque a un désavantage.",
+      ]),
+    },
+    Restrained: {
+      conditionEffects: createUnorderedListDescription([
+        "Une créature restreinte a une vitesse de 0, et ne peut pas bénéficier de aucun bonus à sa vitesse.",
+        "Les jets d'attaque contre la créature ont un avantage, et les jets d'attaque de la créature ont un désavantage.",
+        "La créature a un désavantage sur les jets de sauvegarde de Dextérité.",
+      ]),
+    },
+    Stunned: {
+      conditionEffects: createUnorderedListDescription([
+        "Une créature étourdie est neutralisée (voir la condition), ne peut pas bouger, et ne peut parler que balbutiant.",
+        "La créature échoue automatiquement aux jets de sauvegarde de Force et de Dextérité.",
+        "Les jets d'attaque contre la créature ont un avantage.",
+      ]),
+    },
+    Unconscious: {
+      conditionEffects: createUnorderedListDescription([
+        "Une créature inconsciente est neutralisée (voir la condition), ne peut pas bouger ni parler, et est consciente de ses environs.",
+        "La créature lâche tout ce qu'elle porte et tombe à terre.",
+        "La créature échoue automatiquement aux jets de sauvegarde de Force et de Dextérité.",
+        "Les jets d'attaque contre la créature ont un avantage.",
+        "Toute attaque qui touche la créature est un coup critique si l'attaquant se trouve à moins de 5 pieds de la créature.",
+      ]),
     },
   },
   armorClass: {

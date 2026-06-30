@@ -66,7 +66,7 @@ export default function useSkillModifier(
     return ProficiencyLevel.NOT_PROFICIENT;
   }, [hasExpertise, isHalfProficient, isProficient, sheetProficiencyLevel]);
 
- const proficiencyBonus = useProficiencyLevelModifier(
+  const proficiencyBonus = useProficiencyLevelModifier(
     proficiencyLevel,
     character,
   );
@@ -74,9 +74,12 @@ export default function useSkillModifier(
   const equipmentItemsBonus = useMemo(() => {
     return equippedItems.reduce((totalBonus, item) => {
       const equipment = getReferenceEquipment(item);
-      const skillBonus = equipment?.abilitiesBonus?.find((bonus) => bonus.ability === skillAbility)?.bonus;
+      const skillBonus = equipment?.abilitiesBonus?.find(
+        (bonus) => bonus.ability === skillAbility,
+      )?.bonus;
       return totalBonus + (skillBonus ?? 0);
-    }, 0)}, [equippedItems, skillAbility]);
+    }, 0);
+  }, [equippedItems, skillAbility]);
 
   const overrided = Boolean(magicBonus.score || additionalBonus.score);
   const proficiencyLevelOverrided = Boolean(sheetProficiencyLevel?.level);

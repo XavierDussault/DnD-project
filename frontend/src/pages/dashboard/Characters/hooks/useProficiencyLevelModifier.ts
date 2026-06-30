@@ -5,8 +5,6 @@ export default function useProficiencyLevelModifier(
   proficiencyLevel: ProficiencyLevel,
   character: Character,
 ) {
-
-
   let proficiencyBonus = 0;
   if (proficiencyLevel === ProficiencyLevel.EXPERTISE) {
     proficiencyBonus = character.proficiencyBonus * 2;

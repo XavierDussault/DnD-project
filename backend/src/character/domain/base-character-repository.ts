@@ -36,6 +36,7 @@ import { ALL_LANGUAGES } from '~dtos/enums/languages/languages';
 import { Size } from '~dtos/enums/size';
 import { SkillName } from '~dtos/enums/skill-name';
 import { SpeciesName } from '~dtos/enums/species/species-name';
+import { Speeds } from '~dtos/types/speeds.type';
 import Spell from '~dtos/types/spell.type';
 
 type DBSpell = {
@@ -67,7 +68,7 @@ export type CharacterBaseData = {
   spellbook: DBSpell[];
   abilityGenerationMethod: AbilityGenerationMethod;
   abilityScores: AbilityScores;
-  speed: number;
+  speed: Speeds;
   size: Size;
   conditionAdvantage: Condition[];
   conditionImmunity: Condition[];

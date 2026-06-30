@@ -1,14 +1,14 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { Character, Choices, Choice } from 'src/character/domain/character';
-import { ClassName } from '~dtos/enums/class-name';
+import { Character, Choice, Choices } from 'src/character/domain/character';
 import { ClassFeatureName } from '~dtos/enums/class-feature-name';
+import { ClassName } from '~dtos/enums/class-name';
 import { ELDRITCH_INVOCATIONS } from '~dtos/enums/eldritch-invocation/eldritch-invocation';
-import { SubClassFeatureName } from '~dtos/enums/subclass-feature-name';
 import { ELEMENT_DISCIPLINES } from '~dtos/enums/four-elements-disciplines/four-elements-disciplines';
-import { FeatChoiceHandler } from './choice-handlers/feats-choice.handler';
-import { getReferenceClass } from '../character.utils';
-import { CharacterStatsService } from '../character-stats.service';
+import { SubClassFeatureName } from '~dtos/enums/subclass-feature-name';
 import { getReferenceFeat } from '~dtos/utils/speciesUtils';
+import { CharacterStatsService } from '../character-stats.service';
+import { getReferenceClass } from '../character.utils';
+import { FeatChoiceHandler } from './choice-handlers/feats-choice.handler';
 
 @Injectable()
 export class ChoiceValidationService {

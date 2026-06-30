@@ -14,15 +14,23 @@ interface Props {
   readonly lang: string;
 }
 
-export default function CharacterSkills({ character, characterSheet, equippedItems, text, lang }: Props) {
-
+export default function CharacterSkills({
+  character,
+  characterSheet,
+  equippedItems,
+  text,
+  lang,
+}: Props) {
   return (
     <div className="lg:left-59 py-2.5 md:relative md:py-0 lg:absolute lg:-top-px">
       <section className="md:-mr-1.25 md:w-90.25 md:h-191.25 md:py-3.25 lg:w-70 flex flex-col md:px-5 lg:py-0">
         <div className="absolute inset-0 overflow-hidden">
           <LongFrame className="size-full" />
         </div>
-        <div className="relative z-10 mx-4 py-2.5 md:relative md:m-0 md:p-0" role="table">
+        <div
+          className="relative z-10 mx-4 py-2.5 md:relative md:m-0 md:p-0"
+          role="table"
+        >
           <div className="mb-1.25 flex" role="row">
             <div className="w-7.5" role="columnheader">
               <abbr
@@ -58,7 +66,9 @@ export default function CharacterSkills({ character, characterSheet, equippedIte
             role="rowgroup"
             data-scrollable-container="true"
           >
-            {SKILLS.sort((a, b) => text.skills[a.name].localeCompare(text.skills[b.name], lang)).map((skill) => (
+            {SKILLS.sort((a, b) =>
+              text.skills[a.name].localeCompare(text.skills[b.name], lang),
+            ).map((skill) => (
               <CharacterSkill
                 key={skill.name}
                 skill={skill}
@@ -73,10 +83,10 @@ export default function CharacterSkills({ character, characterSheet, equippedIte
         </div>
         <div className="md:bottom-1.25 mt-auto text-center font-roboto-condensed text-sm font-bold uppercase md:absolute md:inset-x-0 md:flex md:justify-center md:bg-none md:p-0 md:text-[13px]">
           {/* <Tippy content="Manage" className="inline-flex items-center"> */}
-            <span className="relative inline-flex cursor-pointer align-middle">
-              {text.manageSkills}
-            </span>
-            {/* <span className="ml-0.75 bg-gear bg-size-[16px_16px] inline-block size-4 align-top"></span> */}
+          <span className="relative inline-flex cursor-pointer align-middle">
+            {text.manageSkills}
+          </span>
+          {/* <span className="ml-0.75 bg-gear bg-size-[16px_16px] inline-block size-4 align-top"></span> */}
           {/* </Tippy> */}
         </div>
       </section>

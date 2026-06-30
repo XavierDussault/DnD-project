@@ -72,41 +72,53 @@ export default function CharacterInitiative({
   );
 
   const sliderTitle = useMemo(() => {
-    return ( <>
-          <RollModifier
-            hasAdvantage={hasAdvantage}
-            hasDisadvantage={hasDisadvantage}
-            className="mr-1.25"
-          />
-          {text.label}
-          <span className="ml-1.25 inline-flex align-middle font-roboto text-sm font-normal">
-            {"("}
-            <span className="itens-center inline-flex align-middle">
-              <span className="mr-px text-xs text-[color-mix(in_srgb,#12181c_60%,transparent)]">
-                {modifierSign}
-              </span>
-              <span>{dexterityModifier}</span>
-            </span>
-            {")"}
-          </span>
-        </>)
-  }, [dexterityModifier, hasAdvantage, hasDisadvantage, modifierSign, text.label])
-
-  const sliderContent = useMemo(() => {
-    return (  <InitiativeSlideoverContent
-          text={text}
-          dexterityModifier={dexterityModifier}
+    return (
+      <>
+        <RollModifier
           hasAdvantage={hasAdvantage}
           hasDisadvantage={hasDisadvantage}
-        />)
-  }, [dexterityModifier, hasAdvantage, hasDisadvantage, text])
+          className="mr-1.25"
+        />
+        {text.label}
+        <span className="ml-1.25 inline-flex align-middle font-roboto text-sm font-normal">
+          {"("}
+          <span className="itens-center inline-flex align-middle">
+            <span className="mr-px text-xs text-[color-mix(in_srgb,#12181c_60%,transparent)]">
+              {modifierSign}
+            </span>
+            <span>{dexterityModifier}</span>
+          </span>
+          {")"}
+        </span>
+      </>
+    );
+  }, [
+    dexterityModifier,
+    hasAdvantage,
+    hasDisadvantage,
+    modifierSign,
+    text.label,
+  ]);
 
-  const openInitiativeDetails = useSlideoverManager({
-    title: sliderTitle,
-    content: sliderContent,
-    deps: [sliderTitle, sliderContent],
-  }, "initiative");
+  const sliderContent = useMemo(() => {
+    return (
+      <InitiativeSlideoverContent
+        text={text}
+        dexterityModifier={dexterityModifier}
+        hasAdvantage={hasAdvantage}
+        hasDisadvantage={hasDisadvantage}
+      />
+    );
+  }, [dexterityModifier, hasAdvantage, hasDisadvantage, text]);
 
+  const openInitiativeDetails = useSlideoverManager(
+    {
+      title: sliderTitle,
+      content: sliderContent,
+      deps: [sliderTitle, sliderContent],
+    },
+    "initiative",
+  );
 
   const renderInitiativeButton = () => {
     return (
@@ -146,7 +158,7 @@ export default function CharacterInitiative({
       </div>
     </section>
   ) : (
-    <div className="md:mr-3.75 lg:w-21.25 pt-2 lg:m-0">
+    <div className="md:mr-3.75 lg:w-26.25 pt-2 lg:m-0">
       <section
         className="w-17.5 relative mx-auto my-0 cursor-pointer"
         onClick={openInitiativeDetails}

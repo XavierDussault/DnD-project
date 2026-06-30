@@ -342,7 +342,7 @@ export class CharacterService {
       species: null,
       abilityGenerationMethod: null,
       size: null,
-      speed: null,
+      speed: { Walking: 0, Climbing: 0, Swimming: 0, Flying: 0, Burrowing: 0 },
       inventoryId,
       characterSheetId,
     };

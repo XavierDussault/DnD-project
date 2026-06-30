@@ -45,7 +45,7 @@ model Character {
   abilityGenerationMethod String?
   abilityScores           AbilityScores
   darkvision              Int
-  speed                   Int?
+  speed                   Speeds
   size                    String?
   conditionAdvantage      String[]
   conditionImmunity       String[]
@@ -162,6 +162,14 @@ type Notes {
   enemies       String?
   backstory     String?
   other         String?
+}
+
+type Speeds {
+  Burrowing Int?
+  Climbing  Int?
+  Flying    Int?
+  Swimming  Int?
+  Walking   Int?
 }
 
 type DiceGroup {

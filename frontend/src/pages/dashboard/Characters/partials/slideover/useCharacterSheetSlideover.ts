@@ -5,7 +5,9 @@ export function useCharacterSheetSlideover() {
   const context = useContext(CharacterSheetSlideoverContext);
 
   if (!context) {
-    throw new Error("useCharacterSheetSlideover must be used within CharacterSheetSlideoverProvider");
+    throw new Error(
+      "useCharacterSheetSlideover must be used within CharacterSheetSlideoverProvider",
+    );
   }
 
   return context;

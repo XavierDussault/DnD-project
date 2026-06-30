@@ -77,7 +77,7 @@ export interface CharacterModel {
     }
   >;
   darkvision: number;
-  speed?: number | null;
+  speed: Record<string, number>;
   size?: string | null;
   conditionAdvantage: string[];
   conditionImmunity: string[];

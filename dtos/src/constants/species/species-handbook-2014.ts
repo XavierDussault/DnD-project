@@ -130,7 +130,7 @@ const DWARF: Specie = {
   edition: 2014,
   source: Source.PLAYER_HANDBOOK,
   size: Size.MEDIUM,
-  speed: 25,
+  speed: { Walking: 25, Climbing: 0, Swimming: 0, Flying: 0, Burrowing: 0 },
   languages: { proficiencie: [COMMON, DWARVISH] },
   features: [
     createAbilityScoreIncreaseFeature([
@@ -281,7 +281,7 @@ const ELF: Specie = {
   edition: 2014,
   source: Source.PLAYER_HANDBOOK,
   size: Size.MEDIUM,
-  speed: 30,
+  speed: { Walking: 30, Climbing: 0, Swimming: 0, Flying: 0, Burrowing: 0 },
   languages: { proficiencie: [COMMON, ELVISH] },
   features: [
     createAbilityScoreIncreaseFeature([
@@ -390,7 +390,7 @@ const HALFLING: Specie = {
   edition: 2014,
   source: Source.PLAYER_HANDBOOK,
   size: Size.SMALL,
-  speed: 25,
+  speed: { Walking: 25, Climbing: 0, Swimming: 0, Flying: 0, Burrowing: 0 },
   languages: { proficiencie: [COMMON, HALFLING_LANGUAGE] },
   features: [
     createAbilityScoreIncreaseFeature([
@@ -493,7 +493,7 @@ const HUMAN: Specie = {
   edition: 2014,
   source: Source.PLAYER_HANDBOOK,
   size: Size.MEDIUM,
-  speed: 30,
+  speed: { Walking: 30, Climbing: 0, Swimming: 0, Flying: 0, Burrowing: 0 },
   languages: { proficiencie: [COMMON] },
   features: [
     createAbilityScoreIncreaseFeature([
@@ -536,7 +536,7 @@ const DRAGONORN: Specie = {
   edition: 2014,
   source: Source.PLAYER_HANDBOOK,
   size: Size.MEDIUM,
-  speed: 30,
+  speed: { Walking: 30, Climbing: 0, Swimming: 0, Flying: 0, Burrowing: 0 },
   languages: { proficiencie: [COMMON, DRACONIC] },
   features: [
     createAbilityScoreIncreaseFeature([
@@ -647,7 +647,7 @@ const GNOME: Specie = {
   edition: 2014,
   source: Source.PLAYER_HANDBOOK,
   size: Size.SMALL,
-  speed: 25,
+  speed: { Walking: 25, Climbing: 0, Swimming: 0, Flying: 0, Burrowing: 0 },
   languages: { proficiencie: [COMMON, GNOMISH] },
   features: [
     createAbilityScoreIncreaseFeature([
@@ -691,7 +691,7 @@ const HALF_ELF: Specie = {
   edition: 2014,
   source: Source.PLAYER_HANDBOOK,
   size: Size.MEDIUM,
-  speed: 30,
+  speed: { Walking: 30, Climbing: 0, Swimming: 0, Flying: 0, Burrowing: 0 },
   languages: { proficiencie: [COMMON, ELVISH] },
   features: [
     createAbilityScoreIncreaseFeature([
@@ -754,7 +754,7 @@ const HALF_ORC: Specie = {
   edition: 2014,
   source: Source.PLAYER_HANDBOOK,
   size: Size.MEDIUM,
-  speed: 30,
+  speed: { Walking: 30, Climbing: 0, Swimming: 0, Flying: 0, Burrowing: 0 },
   languages: { proficiencie: [COMMON, ORC] },
   features: [
     createAbilityScoreIncreaseFeature([
@@ -805,7 +805,7 @@ const TIEFLING: Specie = {
   edition: 2014,
   source: Source.PLAYER_HANDBOOK,
   size: Size.MEDIUM,
-  speed: 30,
+  speed: { Walking: 30, Climbing: 0, Swimming: 0, Flying: 0, Burrowing: 0 },
   languages: { proficiencie: [COMMON, INFERNAL] },
   features: [
     createAbilityScoreIncreaseFeature([

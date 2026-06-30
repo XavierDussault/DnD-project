@@ -1,6 +1,9 @@
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
 import { SkillName } from "~dtos/enums/skill-name";
-import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
+import {
+  createDescriptionTable,
+  createUnorderedListDescription,
+} from "~dtos/utils/descriptionsUtils";
 import { AbilityTextEn } from "../../Character/AbilityTextEn";
 import { ClassFeatureTextEn } from "../../Character/CharacterFeatureTextEn";
 import { FeatTextEn } from "../../Character/FeatTextEn";
@@ -12,7 +15,9 @@ import { EquipmentNameTextEn } from "../Equipment/EquipmentNameTextEn";
 import { ToolsTextEn } from "../Equipment/ToolsTextEn";
 import { WeaponsTextEn } from "../Equipment/WeaponsTextEn";
 import { SpeciesFeatureNameTextEn } from "../Species/SpeciesFeatureNameTextEn";
+import { ConditionTextEn } from "./ConditionTextEn";
 import { ProficiencyLevelTextEn } from "./ProficiencyLevelTextEn";
+import { SpeedTypeTextEn } from "./SpeedTypeTextEn";
 
 const customizationTitle = "Customize";
 const equipmentNames = {
@@ -81,6 +86,160 @@ export const CharacterSheetTextEn: CharacterSheetText = {
       ties: "<strong><em>Ties.</em></strong> If a tie occurs, the DM decides the order among tied monsters, and the players decide the order among tied characters. The DM decides the order if the tie is between a monster and a player character.",
       replacementRule:
         "Sometimes a DM might have combatants use their Initiative scores instead of rolling Initiative. Your Initiative score equals 10 plus your Dexterity modifier. If you have Advantage on Initiative rolls, increase your Initiative score by 5. If you have Disadvantage on those rolls, decrease that score by 5.",
+    },
+  },
+  speeds: {
+    speed: "Speed",
+    speedTypes: SpeedTypeTextEn,
+    feet: "ft.",
+    slideover: {
+      customizationTitle,
+      sourcePlaceholder,
+      selectOptions: FormsTextEn,
+      overrideSpeeds: "Override Speeds",
+      setMovementDisplay: "Set Movement Display",
+      description:
+        "Every character has a speed, which is the distance in feet that the character can walk in 1 round. This number assumes short bursts of energetic movement in the midst of a life-threatening situation.",
+      otherSpeedDescription:
+        "While climbing or swimming, each foot of movement costs 1 extra foot (2 extra feet in difficult terrain), unless a creature has a climbing or swimming speed. At the DM’s option, climbing a slippery vertical surface or one with few handholds requires a successful Strength (Athletics) check. Similarly, gaining any distance in rough water might require a successful Strength (Athletics) check.",
+      usingStrength: "Your Strength determines how far you can jump",
+      longJump:
+        "<strong>Long Jump.</strong> When you make a long jump, you cover a number of feet up to your Strength score if you move at least 10 feet on foot immediately before the jump. When you make a standing long jump, you can leap only half that distance. Either way, each foot you clear on the jump costs a foot of movement.",
+      jumpingRule:
+        "This rule assumes that the height of your jump doesn't matter, such as a jump across a stream or chasm. At your DM's option, you must succeed on a DC 10 Strength (Athletics) check to clear a low obstacle (no taller than a quarter of the jump's distance), such as a hedge or low wall. Otherwise, you hit it.",
+      jumpLanding:
+        "When you land in difficult terrain, you must succeed on a DC 10 Dexterity (Acrobatics) check to land on your feet. Otherwise, you land prone.",
+      highJump:
+        "<strong>High Jump.</strong> When you make a high jump, you leap into the air a number of feet equal to 3 + your Strength modifier (minimum of 0 feet) if you move at least 10 feet on foot immediately before the jump. When you make a standing high jump, you can jump only half that distance. Either way, each foot you clear on the jump costs a foot of movement. In some circumstances, your DM might allow you to make a Strength (Athletics) check to jump higher than you normally can.",
+      reach:
+        "You can extend your arms half your height above yourself during the jump. Thus, you can reach above you a distance equal to the height of the jump plus 1 1/2 times your height.",
+      speedDistance: "Speed (ft.)",
+    },
+  },
+  conditions: {
+    conditions: "Conditions",
+    noConditions: "No Active Conditions",
+    conditionNames: ConditionTextEn,
+    exhaustion: "Exhaustion",
+    level: "Level",
+    conditionDescription: (condition: string) =>
+      `While you have the ${condition} condition, you experience the following effects:`,
+    exhaustionDescription: {
+      cause:
+        "Some special abilities and environmental hazards, such as starvation and the long-term effects of freezing or scorching temperatures, can lead to a special condition called exhaustion. Exhaustion is measured in six levels. An effect can give a creature one or more levels of exhaustion, as specified in the effect's description.",
+      additionalEffects:
+        "If an already exhausted creature suffers another effect that causes exhaustion, its current level of exhaustion increases by the amount specified in the effect's description.",
+      stackingEffects:
+        "A creature suffers the effect of its current level of exhaustion as well as all lower levels. For example, a creature suffering level 2 exhaustion has its speed halved and has disadvantage on ability checks.",
+      recovery:
+        "An effect that removes exhaustion reduces its level as specified in the effect's description, with all exhaustion effects ending if a creature's exhaustion level is reduced below 1.",
+      longRest:
+        " Finishing a long rest reduces a creature's exhaustion level by 1, provided that the creature has also ingested some food and drink. Also, being raised from the dead reduces a creature's exhaustion level by 1.",
+      removeAllExhaustion: "Remove All Exhaustion",
+      table: {
+        applied: "Applied",
+        level: "Level",
+        effect: "Effect",
+        1: "Disadvantage on ability checks",
+        2: "Speed halved",
+        3: "Disadvantage on attack rolls and saving throws",
+        4: "Hit point maximum halved",
+        5: "Speed reduced to 0",
+        6: "Remove All Exhaustion",
+      },
+    },
+    Blinded: {
+      conditionEffects: createUnorderedListDescription([
+        "A blinded creature can't see and automatically fails any ability check that requires sight.",
+        "Attack rolls against the creature have advantage, and the creature's attack rolls have disadvantage.",
+      ]),
+    },
+    Charmed: {
+      conditionEffects: createUnorderedListDescription([
+        "A charmed creature can't attack the charmer or target the charmer with harmful abilities or magical effects.",
+        "The charmer has advantage on any ability check to interact socially with the creature.",
+      ]),
+    },
+    Deafened: {
+      conditionEffects: createUnorderedListDescription([
+        "A deafened creature can't hear and automatically fails any ability check that requires hearing.",
+      ]),
+    },
+    Frightened: {
+      conditionEffects: createUnorderedListDescription([
+        "A frightened creature has disadvantage on ability checks and attack rolls while the source of its fear is within line of sight.",
+        "The creature can't willingly move closer to the source of its fear.",
+      ]),
+    },
+    Grappled: {
+      conditionEffects: createUnorderedListDescription([
+        "A grappled creature's speed becomes 0, and it can't benefit from any bonus to its speed.",
+        "The condition ends if the grappler is incapacitated (see the condition).",
+        "The condition also ends if an effect removes the grappled creature from the reach of the grappler or grappling effect, such as when a creature is hurled away by the thunderwave spell.",
+      ]),
+    },
+    Incapacitated: {
+      conditionEffects: createUnorderedListDescription([
+        "An incapacitated creature can't take actions or reactions.",
+      ]),
+    },
+    Invisible: {
+      conditionEffects: createUnorderedListDescription([
+        "An invisible creature is impossible to see without the aid of magic or a special sense. For the purpose of hiding, the creature is heavily obscured. The creature's location can be detected by any noise it makes or any tracks it leaves.",
+        "Attack rolls against the creature have disadvantage, and the creature's attack rolls have advantage.",
+      ]),
+    },
+    Paralyzed: {
+      conditionEffects: createUnorderedListDescription([
+        "A paralyzed creature is incapacitated (see the condition) and can't move or speak.",
+        "The creature automatically fails Strength and Dexterity saving throws. Attack rolls against the creature have advantage.",
+        "Any attack that hits the creature is a critical hit if the attacker is within 5 feet of the creature.",
+      ]),
+    },
+    Petrified: {
+      conditionEffects: createUnorderedListDescription([
+        "A petrified creature is transformed, along with any nonmagical object it is wearing or carrying, into a solid inanimate substance (usually stone). Its weight increases by a factor of ten, and it ceases aging.",
+        "The creature is incapacitated (see the condition), can't move or speak, and is unaware of its surroundings.",
+        "Attack rolls against the creature have advantage.",
+        "The creature automatically fails Strength and Dexterity saving throws.",
+        "The creature has resistance to all damage.",
+        "The creature is immune to poison and disease, although a poison or disease already in its system is suspended, not neutralized.",
+      ]),
+    },
+    Poisoned: {
+      conditionEffects: createUnorderedListDescription([
+        "A poisoned creature has disadvantage on attack rolls and ability checks.",
+      ]),
+    },
+    Prone: {
+      conditionEffects: createUnorderedListDescription([
+        "A prone creature's only movement option is to crawl, unless it stands up and thereby ends the condition.",
+        "The creature has disadvantage on attack rolls.",
+        "An attack roll against the creature has advantage if the attacker is within 5 feet of the creature. Otherwise, the attack roll has disadvantage.",
+      ]),
+    },
+    Restrained: {
+      conditionEffects: createUnorderedListDescription([
+        "A restrained creature's speed becomes 0, and it can't benefit from any bonus to its speed.",
+        "Attack rolls against the creature have advantage, and the creature's attack rolls have disadvantage.",
+        "The creature has disadvantage on Dexterity saving throws.",
+      ]),
+    },
+    Stunned: {
+      conditionEffects: createUnorderedListDescription([
+        "A stunned creature is incapacitated (see the condition), can't move, and can speak only falteringly.",
+        "The creature automatically fails Strength and Dexterity saving throws.",
+        "Attack rolls against the creature have advantage.",
+      ]),
+    },
+    Unconscious: {
+      conditionEffects: createUnorderedListDescription([
+        "An unconscious creature is incapacitated, can't move or speak, and is unaware of its surroundings.",
+        "The creature drops whatever it's holding and falls prone.",
+        "The creature automatically fails Strength and Dexterity saving throws.",
+        "Attack rolls against the creature have advantage.",
+        "Any attack that hits the creature is a critical hit if the attacker is within 5 feet of the creature.",
+      ]),
     },
   },
   armorClass: {
@@ -336,16 +495,24 @@ export const CharacterSheetTextEn: CharacterSheetText = {
         "If your Constitution modifier changes, your hit point maximum changes as well, as though you had the new modifier from 1st level. For example, if you raise your Constitution score when you reach 4th level and your Constitution modifier increases from +1 to +2, you adjust your hit point maximum as though the modifier had always been +2. So you add 3 hit points for your first three levels, and then roll your hit points for 4th level using your new modifier. Or if you're 7th level and some effect lowers your Constitution score so as to reduce your Constitution modifier by 1, your hit point maximum is reduced by 7.",
     },
     Intelligence: {
-      description: "Intelligence measures mental acuity, accuracy of recall, and the ability to reason.",
+      description:
+        "Intelligence measures mental acuity, accuracy of recall, and the ability to reason.",
       intelligenceChecks: "Intelligence Checks",
-      intelligenceChecksDescription: "An Intelligence check can model any attempt to draw on knowledge, recall facts, or solve problems. The Arcana, History, Investigation, Nature, and Religion skills reflect aptitude in certain kinds of Intelligence checks.",
-      arcana: "Your Intelligence (Arcana) check measures your ability to recall lore about spells, magic items, eldritch symbols, magical traditions, the planes of existence, and the inhabitants of those planes.",
-      history: "Your Intelligence (History) check measures your ability to recall lore about historical events, legendary people, ancient kingdoms, past disputes, recent wars, and lost civilizations.",
-      investigation: "When you look around for clues and make deductions based on those clues, you make an Intelligence (Investigation) check. You might deduce the location of a hidden object, discern from the appearance of a wound what kind of weapon dealt it, or determine the weakest point in a tunnel that could cause it to collapse. Poring through ancient scrolls in search of a hidden fragment of knowledge might also call for an Intelligence (Investigation) check.",
-      nature: "Your Intelligence (Nature) check measures your ability to recall lore about terrain, plants and animals, the weather, and natural cycles.",
-      religion: "Your Intelligence (Religion) check measures your ability to recall lore about deities, rites and prayers, religious hierarchies, holy symbols, and the practices of secret cults.",
+      intelligenceChecksDescription:
+        "An Intelligence check can model any attempt to draw on knowledge, recall facts, or solve problems. The Arcana, History, Investigation, Nature, and Religion skills reflect aptitude in certain kinds of Intelligence checks.",
+      arcana:
+        "Your Intelligence (Arcana) check measures your ability to recall lore about spells, magic items, eldritch symbols, magical traditions, the planes of existence, and the inhabitants of those planes.",
+      history:
+        "Your Intelligence (History) check measures your ability to recall lore about historical events, legendary people, ancient kingdoms, past disputes, recent wars, and lost civilizations.",
+      investigation:
+        "When you look around for clues and make deductions based on those clues, you make an Intelligence (Investigation) check. You might deduce the location of a hidden object, discern from the appearance of a wound what kind of weapon dealt it, or determine the weakest point in a tunnel that could cause it to collapse. Poring through ancient scrolls in search of a hidden fragment of knowledge might also call for an Intelligence (Investigation) check.",
+      nature:
+        "Your Intelligence (Nature) check measures your ability to recall lore about terrain, plants and animals, the weather, and natural cycles.",
+      religion:
+        "Your Intelligence (Religion) check measures your ability to recall lore about deities, rites and prayers, religious hierarchies, holy symbols, and the practices of secret cults.",
       otherIntelligenceChecks: "Other Intelligence Checks",
-      tasks: "The DM might call for an Intelligence check when you try to accomplish tasks like the following:",
+      tasks:
+        "The DM might call for an Intelligence check when you try to accomplish tasks like the following:",
       communicate: "Communicate with a creature without using words",
       estimateValue: "Estimate the value of a precious item",
       createDisguise: "Pull together a disguise to pass as a city guard",
@@ -353,41 +520,64 @@ export const CharacterSheetTextEn: CharacterSheetText = {
       recallLore: "Recall lore about a craft or trade",
       winGameOfSkills: "Win a game of skill",
       spellCastingAbility: "Spellcasting Ability",
-      spellCasters: "Artificers, some Blood Hunters, and Wizards use Intelligence as their spellcasting ability, which helps determine the saving throw DCs of spells they cast.",
+      spellCasters:
+        "Artificers, some Blood Hunters, and Wizards use Intelligence as their spellcasting ability, which helps determine the saving throw DCs of spells they cast.",
     },
     Wisdom: {
-      description: "Wisdom reflects how attuned you are to the world around you and represents perceptiveness and intuition.",
+      description:
+        "Wisdom reflects how attuned you are to the world around you and represents perceptiveness and intuition.",
       wisdomChecks: "Wisdom Checks",
-      wisdomChecksDescription: "A Wisdom check might reflect an effort to read body language, understand someone’s feelings, notice things about the environment, or care for an injured person. The Animal Handling, Insight, Medicine, Perception, and Survival skills reflect aptitude in certain kinds of Wisdom checks.",
-      animalHandling: "When there is any question whether you can calm down a domesticated animal, keep a mount from getting spooked, or intuit an animal’s intentions, the DM might call for a Wisdom (Animal Handling) check. You also make a Wisdom (Animal Handling) check to control your mount when you attempt a risky maneuver.",
-      insight: "Your Wisdom (Insight) check decides whether you can determine the true intentions of a creature, such as when searching out a lie or predicting someone’s next move. Doing so involves gleaning clues from body language, speech habits, and changes in mannerisms.",
-      medicine: "A Wisdom (Medicine) check lets you try to stabilize a dying companion or diagnose an illness.",
-      perception: "Your Wisdom (Perception) check lets you spot, hear, or otherwise detect the presence of something. It measures your general awareness of your surroundings and the keenness of your senses.",
+      wisdomChecksDescription:
+        "A Wisdom check might reflect an effort to read body language, understand someone’s feelings, notice things about the environment, or care for an injured person. The Animal Handling, Insight, Medicine, Perception, and Survival skills reflect aptitude in certain kinds of Wisdom checks.",
+      animalHandling:
+        "When there is any question whether you can calm down a domesticated animal, keep a mount from getting spooked, or intuit an animal’s intentions, the DM might call for a Wisdom (Animal Handling) check. You also make a Wisdom (Animal Handling) check to control your mount when you attempt a risky maneuver.",
+      insight:
+        "Your Wisdom (Insight) check decides whether you can determine the true intentions of a creature, such as when searching out a lie or predicting someone’s next move. Doing so involves gleaning clues from body language, speech habits, and changes in mannerisms.",
+      medicine:
+        "A Wisdom (Medicine) check lets you try to stabilize a dying companion or diagnose an illness.",
+      perception:
+        "Your Wisdom (Perception) check lets you spot, hear, or otherwise detect the presence of something. It measures your general awareness of your surroundings and the keenness of your senses.",
       findingHiddenObject: "Finding a Hidden Object",
-      lookForObject: "When your character searches for a hidden object such as a secret door or a trap, the DM typically asks you to make a Wisdom (Perception) check. Such a check can be used to find hidden details or other information and clues that you might otherwise overlook.",
-      describeObject: "In most cases, you need to describe where you are looking in order for the DM to determine your chance of success. For example, a key is hidden beneath a set of folded clothes in the top drawer of a bureau. If you tell the DM that you pace around the room, looking at the walls and furniture for clues, you have no chance of finding the key, regardless of your Wisdom (Perception) check result. You would have to specify that you were opening the drawers or searching the bureau in order to have any chance of success.",
-      survival: "The DM might ask you to make a Wisdom (Survival) check to follow tracks, hunt wild game, guide your group through frozen wastelands, identify signs that owlbears live nearby, predict the weather, or avoid quicksand and other natural hazards.",
+      lookForObject:
+        "When your character searches for a hidden object such as a secret door or a trap, the DM typically asks you to make a Wisdom (Perception) check. Such a check can be used to find hidden details or other information and clues that you might otherwise overlook.",
+      describeObject:
+        "In most cases, you need to describe where you are looking in order for the DM to determine your chance of success. For example, a key is hidden beneath a set of folded clothes in the top drawer of a bureau. If you tell the DM that you pace around the room, looking at the walls and furniture for clues, you have no chance of finding the key, regardless of your Wisdom (Perception) check result. You would have to specify that you were opening the drawers or searching the bureau in order to have any chance of success.",
+      survival:
+        "The DM might ask you to make a Wisdom (Survival) check to follow tracks, hunt wild game, guide your group through frozen wastelands, identify signs that owlbears live nearby, predict the weather, or avoid quicksand and other natural hazards.",
       otherWisdomChecks: "Other Wisdom Checks",
-      tasks: "The DM might call for a Wisdom check when you try to accomplish tasks like the following:",
+      tasks:
+        "The DM might call for a Wisdom check when you try to accomplish tasks like the following:",
       gutFeeling: "Get a gut feeling about what course of action to follow",
-      discernElement: "Discern whether a seemingly dead or living creature is undead",
+      discernElement:
+        "Discern whether a seemingly dead or living creature is undead",
       spellCastingAbility: "Spellcasting Ability",
-      spellCasters: "Clerics, Druids, Rangers, and some Blood Hunters use Wisdom as their spellcasting ability, which helps determine the saving throw DCs of spells they cast.",
+      spellCasters:
+        "Clerics, Druids, Rangers, and some Blood Hunters use Wisdom as their spellcasting ability, which helps determine the saving throw DCs of spells they cast.",
     },
     Charisma: {
-      description: "Charisma measures your ability to interact effectively with others. It includes such factors as confidence and eloquence, and it can represent a charming or commanding personality.",
+      description:
+        "Charisma measures your ability to interact effectively with others. It includes such factors as confidence and eloquence, and it can represent a charming or commanding personality.",
       charismaChecks: "Charisma Checks",
-      charismaChecksDescription: "A Charisma check might arise when you try to influence or entertain others, when you try to make an impression or tell a convincing lie, or when you are navigating a tricky social situation. The Deception, Intimidation, Performance, and Persuasion skills reflect aptitude in certain kinds of Charisma checks.",
-      deception: "Your Charisma (Deception) check determines whether you can convincingly hide the truth, either verbally or through your actions. This deception can encompass everything from misleading others through ambiguity to telling outright lies. Typical situations include trying to fast-talk a guard, con a merchant, earn money through gambling, pass yourself off in a disguise, dull someone's suspicions with false assurances, or maintain a straight face while telling a blatant lie.",
-      intimidation: "When you attempt to influence someone through overt threats, hostile actions, and physical violence, the DM might ask you to make a Charisma (Intimidation) check. Examples include trying to pry information out of a prisoner, convincing street thugs to back down from a confrontation, or using the edge of a broken bottle to convince a sneering vizier to reconsider a decision.",
-      performance: "Your Charisma (Performance) check determines how well you can delight an audience with music, dance, acting, storytelling, or some other form of entertainment.",
-      persuasion: "When you attempt to influence someone or a group of people with tact, social graces, or good nature, the DM might ask you to make a Charisma (Persuasion) check. Typically, you use persuasion when acting in good faith, to foster friendships, make cordial requests, or exhibit proper etiquette. Examples of persuading others include convincing a chamberlain to let your party see the king, negotiating peace between warring tribes, or inspiring a crowd of townsfolk.",
+      charismaChecksDescription:
+        "A Charisma check might arise when you try to influence or entertain others, when you try to make an impression or tell a convincing lie, or when you are navigating a tricky social situation. The Deception, Intimidation, Performance, and Persuasion skills reflect aptitude in certain kinds of Charisma checks.",
+      deception:
+        "Your Charisma (Deception) check determines whether you can convincingly hide the truth, either verbally or through your actions. This deception can encompass everything from misleading others through ambiguity to telling outright lies. Typical situations include trying to fast-talk a guard, con a merchant, earn money through gambling, pass yourself off in a disguise, dull someone's suspicions with false assurances, or maintain a straight face while telling a blatant lie.",
+      intimidation:
+        "When you attempt to influence someone through overt threats, hostile actions, and physical violence, the DM might ask you to make a Charisma (Intimidation) check. Examples include trying to pry information out of a prisoner, convincing street thugs to back down from a confrontation, or using the edge of a broken bottle to convince a sneering vizier to reconsider a decision.",
+      performance:
+        "Your Charisma (Performance) check determines how well you can delight an audience with music, dance, acting, storytelling, or some other form of entertainment.",
+      persuasion:
+        "When you attempt to influence someone or a group of people with tact, social graces, or good nature, the DM might ask you to make a Charisma (Persuasion) check. Typically, you use persuasion when acting in good faith, to foster friendships, make cordial requests, or exhibit proper etiquette. Examples of persuading others include convincing a chamberlain to let your party see the king, negotiating peace between warring tribes, or inspiring a crowd of townsfolk.",
       otherCharismaChecks: "Other Charisma Checks",
-      tasks: "The DM might call for a Charisma check when you try to accomplish tasks like the following:",
-      talkToPeople: "Find the best person to talk to for news, rumors, and gossip",
-      blendInCrowd: "Blend into a crowd to get the sense of key topics of conversation",
+      tasks:
+        "The DM might call for a Charisma check when you try to accomplish tasks like the following:",
+      talkToPeople:
+        "Find the best person to talk to for news, rumors, and gossip",
+      blendInCrowd:
+        "Blend into a crowd to get the sense of key topics of conversation",
       spellCastingAbility: "Spellcasting Ability",
-      spellCasters: "Bards, Paladins, Sorcerers, and Warlocks use Charisma as their spellcasting ability, which helps determine the saving throw DCs of spells they cast.",
+      spellCasters:
+        "Bards, Paladins, Sorcerers, and Warlocks use Charisma as their spellcasting ability, which helps determine the saving throw DCs of spells they cast.",
     },
   },
 };

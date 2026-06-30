@@ -9,12 +9,14 @@ interface Props {
 }
 
 export default function CharacterProficiencyBonus({ bonus, text }: Props) {
-
-  const openProficiencyDetails = useSlideoverManager({
-    title: text.slideover.title,
-    content: <ProficiencyBonusSlideoverContent text={text} />,
-    deps: [text],
-  }, `proficiency-bonus`);
+  const openProficiencyDetails = useSlideoverManager(
+    {
+      title: text.slideover.title,
+      content: <ProficiencyBonusSlideoverContent text={text} />,
+      deps: [text],
+    },
+    `proficiency-bonus`,
+  );
 
   return (
     <div
