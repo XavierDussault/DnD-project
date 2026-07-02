@@ -1,7 +1,7 @@
 import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
+import useCharacterAbility from "@/pages/dashboard/Characters/hooks/useCharacterAbility";
 import DiceGroup from "./DiceGroup";
 import { DiceRollSectionBodyProps } from "./DiceRollSection";
-import useCharacterAbility from "@/pages/dashboard/Characters/hooks/useCharacterAbility";
 
 export default function DiceRollSectionBody({
   character,

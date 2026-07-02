@@ -9,8 +9,6 @@ interface Props {
   readonly skill: Skill;
   readonly lang: string;
   readonly featNames: FeatText;
-  readonly iconSize?: "sm" | "md" | "lg";
-  readonly displaySource?: boolean;
 }
 
 export default function SkillFeatModifier({
@@ -18,8 +16,6 @@ export default function SkillFeatModifier({
   skill,
   lang,
   featNames,
-  iconSize = "md",
-  displaySource = true,
 }: Props) {
   const relevantFeats = feats.filter(
     (feat) => feat.skillAdvantage?.some((s) => s.name === skill.name),
@@ -44,8 +40,7 @@ export default function SkillFeatModifier({
             hasAdvantage={true}
             label={label}
             source={sourceName}
-            iconSize={iconSize}
-            displaySource={displaySource}
+            displaySource
           />
         ) : null;
       })}

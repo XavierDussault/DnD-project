@@ -1,9 +1,9 @@
-import { useState } from "react";
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
-import ToggableHeader from "../../ToggableHeader";
+import { useState } from "react";
 import { Character } from "~dtos/dto/character-dto";
-import NotesSection from "./NotesSection";
 import ToggableBody from "../../ToggableBody";
+import ToggableHeader from "../../ToggableHeader";
+import NotesSection from "./NotesSection";
 
 interface Props {
   readonly text: BuilderBackgroundText;

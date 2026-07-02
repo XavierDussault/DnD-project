@@ -4,7 +4,7 @@ import Gold from "@/assets/icons/currency/Gold.svg?react";
 import Platinum from "@/assets/icons/currency/Platinum.svg?react";
 import Silver from "@/assets/icons/currency/Silver.svg?react";
 import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/Equipment/BuilderEquipmentText";
-import { SVGProps, ComponentType, useState } from "react";
+import { ComponentType, SVGProps, useState } from "react";
 import { Inventory } from "~dtos/dto/inventory";
 import { MoneyType } from "~dtos/enums/money-type";
 import CurrencyItem from "./partials/CurrencyItem";

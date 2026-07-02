@@ -3,10 +3,7 @@ import { AbilityScores, ClassLevel } from "~dtos/dto/character-dto";
 import { Inventory } from "~dtos/dto/inventory";
 import { Ability } from "~dtos/enums/ability";
 import { ClassName } from "~dtos/enums/class-name";
-import {
-  CharacterClass,
-  SubClass,
-} from "~dtos/types/character-class.type";
+import { CharacterClass, SubClass } from "~dtos/types/character-class.type";
 import { findReferenceClass } from "~dtos/utils/classNameUtils";
 
 const SPELLCASTING_ABILITIES = new Set([

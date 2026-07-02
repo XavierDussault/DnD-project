@@ -27,7 +27,9 @@ export default function CharacterBuilderNavigationButton({
           isPrevious
             ? "md:left-[calc(5%-2.5rem)] lg:left-[calc(12.5%-5rem)]"
             : "md:right-[calc(5%-2.5rem)] lg:right-[calc(12.5%-5rem)]"
-        } ${href && !isDisabled ? "" : "bg-[#eaeaea] text-[#777777]"} md:inline-flex`}
+        } ${
+          href && !isDisabled ? "" : "bg-[#eaeaea] text-[#777777]"
+        } md:inline-flex`}
       >
         {isPrevious ? (
           <>

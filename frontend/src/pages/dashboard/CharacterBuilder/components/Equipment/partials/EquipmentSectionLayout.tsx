@@ -1,8 +1,8 @@
+import Lucide from "@/components/Base/Lucide";
+import useScreenSize from "@/hooks/useScreenSize";
+import { handleKeyboardEvent } from "@/utils/eventHelper";
 import clsx from "clsx";
 import type { ReactNode } from "react";
-import Lucide from "@/components/Base/Lucide";
-import { handleKeyboardEvent } from "@/utils/eventHelper";
-import useScreenSize from "@/hooks/useScreenSize";
 export interface EquipmentSectionLayoutProps {
   readonly onOpen: (value: boolean) => void;
   readonly isOpen: boolean;

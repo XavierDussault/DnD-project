@@ -1,8 +1,8 @@
+import Lucide from "@/components/Base/Lucide";
+import useScreenSize from "@/hooks/useScreenSize";
+import { handleKeyboardEvent } from "@/utils/eventHelper";
 import clsx from "clsx";
 import type { ReactNode } from "react";
-import Lucide from "@/components/Base/Lucide";
-import { handleKeyboardEvent } from "@/utils/eventHelper";
-import useScreenSize from "@/hooks/useScreenSize";
 export interface TogglableLayoutProps {
   readonly onOpen: (value: boolean) => void;
   readonly isOpen: boolean;
@@ -28,7 +28,9 @@ function TogglableLayout({
       className={clsx([
         "h-16.25 bg-size-[100%_65px] relative z-10 flex cursor-pointer items-center bg-clip-border bg-repeat-round px-4 transition-[background-image] hover:bg-old-paper",
         isOpen ? "bg-old-paper duration-100" : "bg-paper-white duration-200",
-        isMissingValue ? "before:z-3 bg-paper-white-highlight before:absolute before:-left-1 before:top-0 before:flex before:size-5 before:items-center before:justify-center before:rounded-[50%] before:bg-[#1c9aef] before:font-bold before:text-white before:content-['!'] hover:bg-old-paper-highlight" : "",
+        isMissingValue
+          ? "before:z-3 bg-paper-white-highlight before:absolute before:-left-1 before:top-0 before:flex before:size-5 before:items-center before:justify-center before:rounded-[50%] before:bg-[#1c9aef] before:font-bold before:text-white before:content-['!'] hover:bg-old-paper-highlight"
+          : "",
       ])}
       onClick={() => handleEvents()}
       onKeyDown={(e) => {

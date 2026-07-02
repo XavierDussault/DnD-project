@@ -6,7 +6,7 @@ import { AllEquipmentNamesText } from "@/locales/interfaces/CharacterBuilder/Equ
 import { filterWithLanguageQueryText } from "@/pages/dashboard/CharacterBuilder/builder.utils";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
 import clsx from "clsx";
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 import Equipment from "~dtos/constants/equipment/equipment";
 import { Character } from "~dtos/dto/character-dto";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
@@ -109,7 +109,7 @@ export default function EquipmentFilters({
     );
   };
 
-  useEffect(() => {
+  useMemo(() => {
     let filteredEquipment = equipment;
 
     if (selectedTypes.length > 0) {

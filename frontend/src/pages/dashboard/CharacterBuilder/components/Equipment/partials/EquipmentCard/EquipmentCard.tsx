@@ -46,19 +46,21 @@ export default function EquipmentCard({
             },
           },
         )
-      : addItem({
-          inventoryId: character?.inventoryId ?? "",
-          quantity: amountToAdd,
-          hasUses: item.equipment.uses !== undefined,
-          isContainer: item.equipment.isContainer,
-          name: item.equipment.name,
-          buff: item.equipment.buff,
-        },
+      : addItem(
+          {
+            inventoryId: character?.inventoryId ?? "",
+            quantity: amountToAdd,
+            hasUses: item.equipment.uses !== undefined,
+            isContainer: item.equipment.isContainer,
+            name: item.equipment.name,
+            buff: item.equipment.buff,
+          },
           {
             onSuccess: () => {
               toastSuccess(text.itemsAdded);
             },
-          });
+          },
+        );
   };
 
   const handleOnRemoveClicked = () => {

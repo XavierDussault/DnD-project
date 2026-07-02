@@ -98,8 +98,11 @@ function getAvailableAbilityScores(
   return optionGroup.options.filter(
     (option) =>
       keepCurrent(option, currentValue) ||
-      getTotalAbilityScore(option.value as Ability, equippedItems, character?.abilityScores) <
-        20,
+      getTotalAbilityScore(
+        option.value as Ability,
+        equippedItems,
+        character?.abilityScores,
+      ) < 20,
   );
 }
 
@@ -183,9 +186,7 @@ function getAvailableSavingThrows(
   return optionGroup.options.filter(
     (option) =>
       keepCurrent(option, currentValue) ||
-      !character.proficiencies.savingThrows.includes(
-        option.value as Ability,
-      ),
+      !character.proficiencies.savingThrows.includes(option.value as Ability),
   );
 }
 
@@ -288,7 +289,12 @@ export function getAvailableOptions(
   currentValue = "",
 ) {
   if (optionGroup.type === "abilityScores") {
-    return getAvailableAbilityScores(character, optionGroup, currentValue, equippedItems);
+    return getAvailableAbilityScores(
+      character,
+      optionGroup,
+      currentValue,
+      equippedItems,
+    );
   }
 
   if (optionGroup.isInfinite) {

@@ -17,7 +17,11 @@ import {
   WeaponCategory,
   WeaponGroupName,
 } from "~dtos/enums/equipment/weapon-classification";
-import { CharacterClass, ClassFeature, Feature } from "~dtos/types/character-class.type";
+import {
+  CharacterClass,
+  ClassFeature,
+  Feature,
+} from "~dtos/types/character-class.type";
 import { OptionGroup } from "~dtos/types/options.type";
 import { Tool } from "~dtos/types/tool.type";
 import { translateOptionText } from "../../../builder.utils";

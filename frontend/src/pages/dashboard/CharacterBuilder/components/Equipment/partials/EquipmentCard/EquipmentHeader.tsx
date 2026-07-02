@@ -138,9 +138,10 @@ export default function EquipmentHeader({
   const renderToggleEquipButton = (buttonText: string | null) => (
     <button
       className={`min-w-10.75  min-h-5.5 p-1.25 duration-50 inline-block rounded-[3px] border border-[#96bf6b] text-[8px] uppercase transition-all hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] disabled:hover:shadow-none
-        ${item.item.isEquipped
-          ? "bg-[#96bf6b] text-white hover:bg-[#96bf6b] hover:text-white"
-          : "bg-white text-[#96bf6b] hover:bg-white hover:text-[#96bf6b]"
+        ${
+          item.item.isEquipped
+            ? "bg-[#96bf6b] text-white hover:bg-[#96bf6b] hover:text-white"
+            : "bg-white text-[#96bf6b] hover:bg-white hover:text-[#96bf6b]"
         }`}
       onClick={(e) => {
         e.stopPropagation();

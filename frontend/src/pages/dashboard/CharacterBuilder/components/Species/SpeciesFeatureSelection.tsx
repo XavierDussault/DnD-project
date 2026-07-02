@@ -1,20 +1,20 @@
-import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
-import { useTranslation } from "react-i18next";
 import Loading from "@/components/Loading";
-import { CharacterSpeciesProvider } from "./partials/context/CharacterSpeciesContext";
-import SpeciesFeatureSelectionTabGroup from "./SpeciesFeatureSelectionTabGroup";
 import BuilderSpeciesText from "@/locales/interfaces/CharacterBuilder/Species/BuilderSpeciesText";
-import { mergeSpeciesDescriptions } from "./utils/speciesUtils";
+import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
+import useRouteData from "@/pages/dashboard/Characters/hooks/useRouteData";
+import { handleKeyboardEvent } from "@/utils/eventHelper";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
+import { SpeciesName } from "~dtos/enums/species/species-name";
 import {
   findGlobalSpecies,
   mergeSpeciesFeatures,
 } from "~dtos/utils/speciesUtils";
 import Paragraph from "../Paragraph";
-import { SpeciesName } from "~dtos/enums/species/species-name";
-import { useNavigate } from "react-router-dom";
-import useRouteData from "@/pages/dashboard/Characters/hooks/useRouteData";
+import { CharacterSpeciesProvider } from "./partials/context/CharacterSpeciesContext";
 import { useRequireSpecies } from "./partials/hooks/useRequireSpecies";
-import { handleKeyboardEvent } from "@/utils/eventHelper";
+import SpeciesFeatureSelectionTabGroup from "./SpeciesFeatureSelectionTabGroup";
+import { mergeSpeciesDescriptions } from "./utils/speciesUtils";
 
 function SpeciesFeatureSelection() {
   const { characterId } = useRouteData();

@@ -289,7 +289,9 @@ export const CharacterSheetTextEn: CharacterSheetText = {
       equipmentNames,
       classFeaturesNames: ClassFeatureTextEn,
       featNames: FeatTextEn,
+      conditionNames: ConditionTextEn,
       equipmentDisadvantage: "when not proficient with armor worn",
+      exhaustionLevelSource: (level) => `Exhaustion Level ${level}`,
       description: {
         [SkillName.ACROBATICS]:
           "Acrobatics allows you to stay on your feet in a tricky situation, or perform an acrobatic stunt.",
@@ -348,6 +350,7 @@ export const CharacterSheetTextEn: CharacterSheetText = {
     classFeaturesNames: ClassFeatureTextEn,
     speciesFeaturesNames: SpeciesFeatureNameTextEn,
     featNames: FeatTextEn,
+    conditionNames: ConditionTextEn,
     spellSavingThrowAdvantage: "against Spells",
     spellAndMagicAdvantage: "against Spells and Magical Effects",
     equipmentDisadvantage: (abilityAdvantage) =>
@@ -359,6 +362,12 @@ export const CharacterSheetTextEn: CharacterSheetText = {
         .substring(0, 3)
         .toUpperCase()} saves`,
     savingThrowBonus: (bonus) => `+${bonus} on saves`,
+    conditionDisadvantage: (abilityAdvantage) =>
+      `on ${AbilityTextEn[abilityAdvantage.name]
+        .substring(0, 3)
+        .toUpperCase()} saves`,
+    exhaustionDisadvantage: "on all saving throws",
+    exhaustionLevelSource: (level) => `Exhaustion Level ${level}`,
     slideover: {
       customizationTitle,
       savingThrowModifiers: "Saving Throw Modifiers",

@@ -26,7 +26,7 @@ export default function ModifierEntryRow({
         bonus={bonus}
         className={clsx(
           "size-4.5 mt-0.5 inline-flex align-middle",
-          iconSize === "sm" && "size-3.5!",
+          iconSize === "sm" && "size-3.5! mt-0!",
           iconSize === "lg" && "size-5.5!",
         )}
       />

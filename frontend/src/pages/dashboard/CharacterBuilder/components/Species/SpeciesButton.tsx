@@ -68,9 +68,7 @@ function SpeciesButton({
           strokeWidth={2}
           size={32}
           className={`ml-auto transition-all duration-200 ${
-            isParent
-              ? `text-[#a2acb2] ${chevronRotation}`
-              : "text-[#4b8ed7]"
+            isParent ? `text-[#a2acb2] ${chevronRotation}` : "text-[#4b8ed7]"
           }`}
         />
       )}

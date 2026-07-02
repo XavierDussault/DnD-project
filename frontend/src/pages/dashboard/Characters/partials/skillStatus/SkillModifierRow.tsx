@@ -7,7 +7,7 @@ interface Props {
   readonly label?: string | null;
   readonly source: string;
   readonly sourceClassName?: string;
-  readonly iconSize: "sm" | "md" | "lg";
+  readonly iconSize?: "sm" | "md" | "lg";
   readonly displaySource: boolean;
   readonly bonus?: number;
   readonly sourceRequiresAttunement?: boolean;

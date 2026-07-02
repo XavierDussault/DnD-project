@@ -1,9 +1,9 @@
-import { Character } from "~dtos/dto/character-dto";
-import OptionSelect from "../OptionSelect";
 import FormsText from "@/locales/interfaces/FormsText";
+import { Character } from "~dtos/dto/character-dto";
 import { AbilityGenerationMethod } from "~dtos/enums/ability-generation-method";
-import { translateOptionText } from "../../builder.utils";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
+import { translateOptionText } from "../../builder.utils";
+import OptionSelect from "../OptionSelect";
 
 interface Props {
   readonly character: Character;

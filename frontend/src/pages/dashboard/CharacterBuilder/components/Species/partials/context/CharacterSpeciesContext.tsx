@@ -11,7 +11,7 @@ export function CharacterSpeciesProvider({
   character = undefined,
   children,
 }: Readonly<ProviderProps>) {
-  const { referenceSpecies, parentSpecies } = useCharacterSpecies(character)
+  const { referenceSpecies, parentSpecies } = useCharacterSpecies(character);
 
   const contextValue = useMemo(
     () => ({ character, referenceSpecies, parentSpecies }),

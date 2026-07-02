@@ -1,18 +1,24 @@
 import { useMemo } from "react";
 import { Skill } from "~dtos/constants/skills";
 import { Character } from "~dtos/dto/character-dto";
+import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { EquipmentItem, Inventory } from "~dtos/dto/inventory";
+import { Condition } from "~dtos/enums/conditions";
 import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
 import { getReferenceFeat } from "~dtos/utils/speciesUtils";
 import { hasEquipmentDisadvantage } from "../../Equipment/utils/equipment-utils";
 import useCharacterClasses from "./useCharacterClasses";
+import useCharacterConditions from "./useCharacterConditions";
 
 export default function useSkillAdvantageDisadvantage(
   character: Character,
+  characterSheet: CharacterSheet,
   equippedItems: Inventory["items"],
   skill: Skill,
 ) {
   const characterClasses = useCharacterClasses(character);
+  const { activeConditions, exhaustionLevel } =
+    useCharacterConditions(characterSheet);
 
   return useMemo(() => {
     const hasItemAdvantage = (item: EquipmentItem) => {
@@ -62,16 +68,29 @@ export default function useSkillAdvantageDisadvantage(
       (feat) => feat.skillAdvantage?.some((s) => s.name === skill.name),
     );
 
+    const hasConditionDisadvantage =
+      activeConditions.some((condition) =>
+        [Condition.FRIGHTENED, Condition.POISONED].includes(condition),
+      ) || exhaustionLevel > 0;
+
     return {
       hasAdvantage:
         advantageItems.length > 0 ||
         advantageClassFeatures.length > 0 ||
         advantageFeats.length > 0,
-      hasDisadvantage: disadvantageItems.length > 0,
+      hasDisadvantage: disadvantageItems.length > 0 || hasConditionDisadvantage,
       advantageItems,
       disadvantageItems,
       advantageClassFeatures,
       advantageFeats,
+      hasConditionDisadvantage,
     };
-  }, [character, characterClasses, equippedItems, skill]);
+  }, [
+    character,
+    characterClasses,
+    equippedItems,
+    skill,
+    activeConditions,
+    exhaustionLevel,
+  ]);
 }

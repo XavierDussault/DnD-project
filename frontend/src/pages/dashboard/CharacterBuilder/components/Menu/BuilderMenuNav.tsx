@@ -104,14 +104,18 @@ function BuilderMenuNav({
             lang={lang}
           />
         ))}
-
       </div>
 
       <div className="relative mx-12 overflow-hidden md:hidden" ref={emblaRef}>
         <div className="flex w-full">
           {menuItems.map((route) => (
             <div key={route.form} className="min-w-0 flex-[0_0_33%]">
-              <BuilderMenuItem route={route} isHelpActive={false} page={page} lang={lang} />
+              <BuilderMenuItem
+                route={route}
+                isHelpActive={false}
+                page={page}
+                lang={lang}
+              />
             </div>
           ))}
         </div>

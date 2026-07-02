@@ -1,9 +1,9 @@
-import { useTranslation } from "react-i18next";
-import { useCharacterSpeciesContext } from "../hooks/useCharacterSpeciesContext";
-import { mergeSpeciesFeatures } from "~dtos/utils/speciesUtils";
-import SpeciesFeaturesList from "../../SpeciesFeaturesList";
 import SpecieModalText from "@/locales/interfaces/CharacterBuilder/Species/SpecieModalText";
 import SpeciesNameText from "@/locales/interfaces/CharacterBuilder/Species/SpeciesNameText";
+import { useTranslation } from "react-i18next";
+import { mergeSpeciesFeatures } from "~dtos/utils/speciesUtils";
+import SpeciesFeaturesList from "../../SpeciesFeaturesList";
+import { useCharacterSpeciesContext } from "../hooks/useCharacterSpeciesContext";
 
 function SpecieFeatureTabBody() {
   const { t, i18n } = useTranslation("characterBuilder", {

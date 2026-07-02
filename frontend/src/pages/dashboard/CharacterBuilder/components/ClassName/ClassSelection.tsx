@@ -4,9 +4,7 @@ import useCharacterClass from "@/pages/dashboard/Characters/hooks/useCharacterCl
 import { toastSuccess } from "@/utils/notification";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  CLASSES,
-} from "~dtos/constants/classes/character-class";
+import { CLASSES } from "~dtos/constants/classes/character-class";
 import { ClassName } from "~dtos/enums/class-name";
 import { Source } from "~dtos/enums/source";
 import { CharacterClass } from "~dtos/types/character-class.type";

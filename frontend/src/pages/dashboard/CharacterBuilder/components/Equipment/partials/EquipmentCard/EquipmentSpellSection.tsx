@@ -34,7 +34,10 @@ export default function EquipmentSpellSection({ item, text }: Props) {
                 {referenceSpell?.concentration && (
                   <div className="ml-0.75 inline-block">
                     <Tippy content={text.concentration}>
-                      <Concentration className="mr-0 size-3" aria-hidden="true" />
+                      <Concentration
+                        className="mr-0 size-3"
+                        aria-hidden="true"
+                      />
                     </Tippy>
                   </div>
                 )}

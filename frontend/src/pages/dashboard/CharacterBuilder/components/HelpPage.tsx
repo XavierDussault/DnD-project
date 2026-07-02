@@ -1,9 +1,9 @@
+import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/AbiltyScores/BuilderAbilityScoresText";
 import { useTranslation } from "react-i18next";
 import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
-import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/AbiltyScores/BuilderAbilityScoresText";
+import useRouteData from "../../Characters/hooks/useRouteData";
 import AbilityScoresTable from "./AbilityScores/AbilityScoresTable";
 import Paragraph from "./Paragraph";
-import useRouteData from "../../Characters/hooks/useRouteData";
 
 function HelpPage() {
   const { page } = useRouteData();

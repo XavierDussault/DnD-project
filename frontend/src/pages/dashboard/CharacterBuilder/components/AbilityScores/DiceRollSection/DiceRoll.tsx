@@ -1,9 +1,9 @@
 import { Ability } from "~dtos/enums/ability";
+import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
+import { calculateTopThreeSum } from "~dtos/utils/abilityUtils";
 import OptionSelect from "../../OptionSelect";
 import { DiceRollSectionBodyProps } from "./DiceRollSection";
 import Die from "./Die";
-import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
-import { calculateTopThreeSum } from "~dtos/utils/abilityUtils";
 
 interface Props extends DiceRollSectionBodyProps {
   readonly id: string;

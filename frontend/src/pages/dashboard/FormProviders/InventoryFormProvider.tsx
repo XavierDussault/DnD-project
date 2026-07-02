@@ -3,14 +3,17 @@ import { ReactNode } from "react";
 import { useForm } from "react-hook-form";
 import { Inventory } from "~dtos/dto/inventory";
 
-interface Props{
-    readonly inventory?:Inventory;
-    readonly children: ReactNode;
+interface Props {
+  readonly inventory?: Inventory;
+  readonly children: ReactNode;
 }
 
-export default function InventoryFormProvider({ inventory=undefined, children }: Readonly<Props>) {
+export default function InventoryFormProvider({
+  inventory = undefined,
+  children,
+}: Readonly<Props>) {
   const formProps = useForm<Inventory>({
-    values: inventory
+    defaultValues: inventory
       ? {
           ...inventory,
         }
@@ -22,5 +25,5 @@ export default function InventoryFormProvider({ inventory=undefined, children }:
         },
   });
 
-return <FormProvider props={formProps}>{children}</FormProvider>
+  return <FormProvider props={formProps}>{children}</FormProvider>;
 }

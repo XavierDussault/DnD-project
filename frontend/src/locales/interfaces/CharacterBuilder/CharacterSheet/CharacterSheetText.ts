@@ -143,6 +143,8 @@ export default interface CharacterSheetText {
       equipmentNames: AllEquipmentNamesText;
       classFeaturesNames: ClassFeatureText;
       featNames: FeatText;
+      conditionNames: ConditionText;
+      exhaustionLevelSource: (level: number) => string;
       equipmentDisadvantage: string;
       description: { [key in SkillName]: string };
       selectOptions: FormsText;
@@ -170,6 +172,10 @@ export default interface CharacterSheetText {
     classFeaturesNames: ClassFeatureText;
     speciesFeaturesNames: SpeciesFeatureNameText;
     featNames: FeatText;
+    conditionNames: ConditionText;
+    conditionDisadvantage: (abilityAdvantage: AbilityAdvantage) => string;
+    exhaustionDisadvantage: string;
+    exhaustionLevelSource: (level: number) => string;
     slideover: {
       savingThrowModifiers: string;
       customizationTitle: string;

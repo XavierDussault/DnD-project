@@ -38,14 +38,12 @@ export default function CharacterSkill({
     skillAbility,
   } = useSkillModifier(character, characterSheet, equippedItems, skill);
 
-  const {
-    hasAdvantage,
-    hasDisadvantage,
-    advantageItems,
-    disadvantageItems,
-    advantageClassFeatures,
-    advantageFeats,
-  } = useSkillAdvantageDisadvantage(character, equippedItems, skill);
+  const { hasAdvantage, hasDisadvantage } = useSkillAdvantageDisadvantage(
+    character,
+    characterSheet,
+    equippedItems,
+    skill,
+  );
 
   const skillName = text.skills[skill.name] || skill.name;
   const modifierAbbreviation = text.abilities[skillAbility]
@@ -90,26 +88,13 @@ export default function CharacterSkill({
       <SkillSlideoverContent
         character={character}
         characterSheet={characterSheet}
-        advantageItems={advantageItems}
-        disadvantageItems={disadvantageItems}
-        advantageClassFeatures={advantageClassFeatures}
-        advantageFeats={advantageFeats}
+        equippedItems={equippedItems}
         text={text}
         skill={skill}
         lang={lang}
       />
     );
-  }, [
-    character,
-    characterSheet,
-    advantageItems,
-    disadvantageItems,
-    advantageClassFeatures,
-    advantageFeats,
-    text,
-    skill,
-    lang,
-  ]);
+  }, [character, characterSheet, equippedItems, text, skill, lang]);
 
   const openSkillDetails = useSlideoverManager(
     {

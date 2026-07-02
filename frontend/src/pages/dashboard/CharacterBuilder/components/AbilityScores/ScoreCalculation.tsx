@@ -16,7 +16,10 @@ interface Props {
 }
 
 export default function ScoreCalculation({ character, text }: Props) {
-  const abilityIcons: Record<Ability, ComponentType<SVGProps<SVGSVGElement>>> = {
+  const abilityIcons: Record<
+    Ability,
+    ComponentType<SVGProps<SVGSVGElement>>
+  > = {
     [Ability.STRENGTH]: Bull,
     [Ability.DEXTERITY]: Lynx,
     [Ability.CONSTITUTION]: Bear,

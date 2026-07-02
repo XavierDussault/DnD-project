@@ -1,6 +1,7 @@
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
 import Equipment from "~dtos/constants/equipment/equipment";
 import { Ability } from "~dtos/enums/ability";
+import { Condition } from "~dtos/enums/conditions";
 import AbilityAdvantage from "~dtos/types/ability-advantage.type";
 import { Feature } from "~dtos/types/character-class.type";
 import { Feat } from "~dtos/types/feats.type";
@@ -68,6 +69,9 @@ export function groupSavingThrowModifiers(
   advantageClassFeatures: Feature[],
   advantageSpeciesFeatures: SpeciesFeature[],
   advantageFeats: Feat[],
+  isRestrained: boolean,
+  hasExhaustionDisadvantage: boolean,
+  exhaustionLevel: number,
   text: CharacterSheetText["savingThrows"],
   lang: string,
 ): ModifierEntry[] {
@@ -86,6 +90,32 @@ export function groupSavingThrowModifiers(
       entries.set(key, { effect, label, bonus, sources: [source] });
     }
   };
+
+  // Class features
+  for (const feature of advantageClassFeatures) {
+    for (const abilityAdvantage of feature.savingThrowAdvantage ?? []) {
+      const label = lang === "en" ? abilityAdvantage?.en : abilityAdvantage?.fr;
+      if (label) {
+        upsert(label, "advantage", {
+          name: text.classFeaturesNames[feature.name] ?? feature.name,
+          requiresAttunement: false,
+        });
+      }
+    }
+  }
+
+  // Feats
+  for (const feat of advantageFeats) {
+    for (const abilityAdvantage of feat.savingThrowAdvantage ?? []) {
+      const label = lang === "en" ? abilityAdvantage?.en : abilityAdvantage?.fr;
+      if (label) {
+        upsert(label, "advantage", {
+          name: text.featNames[feat.name] ?? feat.name,
+          requiresAttunement: false,
+        });
+      }
+    }
+  }
 
   // Équipements — avantage
   for (const item of advantageItems) {
@@ -144,6 +174,26 @@ export function groupSavingThrowModifiers(
     );
   }
 
+  // Condition "Restrained" → désavantage sur DEX uniquement
+  if (isRestrained) {
+    upsert(
+      text.conditionDisadvantage({ name: Ability.DEXTERITY }),
+      "disadvantage",
+      {
+        name: text.conditionNames[Condition.RESTRAINED] ?? Condition.RESTRAINED,
+        requiresAttunement: false,
+      },
+    );
+  }
+
+  // Épuisement niveau 3+ → désavantage sur tous les saving throws
+  if (hasExhaustionDisadvantage) {
+    upsert(text.exhaustionDisadvantage, "disadvantage", {
+      name: text.exhaustionLevelSource(exhaustionLevel),
+      requiresAttunement: false,
+    });
+  }
+
   // Équipements — bonus
   for (const item of bonusItems) {
     const source: ModifierSource = {
@@ -157,32 +207,6 @@ export function groupSavingThrowModifiers(
       source,
       item.savingThrowBonus,
     );
-  }
-
-  // Class features
-  for (const feature of advantageClassFeatures) {
-    for (const abilityAdvantage of feature.savingThrowAdvantage ?? []) {
-      const label = lang === "en" ? abilityAdvantage?.en : abilityAdvantage?.fr;
-      if (label) {
-        upsert(label, "advantage", {
-          name: text.classFeaturesNames[feature.name] ?? feature.name,
-          requiresAttunement: false,
-        });
-      }
-    }
-  }
-
-  // Feats
-  for (const feat of advantageFeats) {
-    for (const abilityAdvantage of feat.savingThrowAdvantage ?? []) {
-      const label = lang === "en" ? abilityAdvantage?.en : abilityAdvantage?.fr;
-      if (label) {
-        upsert(label, "advantage", {
-          name: text.featNames[feat.name] ?? feat.name,
-          requiresAttunement: false,
-        });
-      }
-    }
   }
 
   return Array.from(entries.values());

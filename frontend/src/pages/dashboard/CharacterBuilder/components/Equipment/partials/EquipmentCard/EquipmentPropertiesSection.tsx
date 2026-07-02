@@ -50,7 +50,7 @@ export default function EquipmentPropertiesSection({
                 </>
               ) : (
                 (equipment as Armor).armorCategory.armorClass +
-                      (equipment.armorClassBonus ?? 0)
+                (equipment.armorClassBonus ?? 0)
               )}
             </span>
           </p>

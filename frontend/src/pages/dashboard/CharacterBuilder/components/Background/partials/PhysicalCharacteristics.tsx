@@ -1,8 +1,8 @@
-import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
-import ToggableHeader from "../../ToggableHeader";
-import { useState } from "react";
 import { InputField } from "@/components/Base/Form/InputField";
+import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
+import { useState } from "react";
 import ToggableBody from "../../ToggableBody";
+import ToggableHeader from "../../ToggableHeader";
 
 interface Props {
   readonly text: BuilderBackgroundText;

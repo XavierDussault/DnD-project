@@ -12,9 +12,7 @@ export function recalculateFeatOptions(
   level?: number,
 ): OptionGroup[] {
   const availableFeats = FEATS_2014.filter(
-    (feat) =>
-      (feat.prerequesite?.condition(character)) ||
-      !feat.prerequesite,
+    (feat) => feat.prerequesite?.condition(character) || !feat.prerequesite,
   ).map((feat) => ({
     text: translateOptionText("feats", feat.name, "species"),
     value: feat.name,

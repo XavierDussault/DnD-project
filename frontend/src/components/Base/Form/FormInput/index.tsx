@@ -1,8 +1,8 @@
 // ...existing code...
+import { useFormContext } from "@/hooks/useFormContext";
 import { forwardRef, useContext } from "react";
 import type { RegisterOptions } from "react-hook-form";
 import { twMerge } from "tailwind-merge";
-import { useFormContext } from "../../../../hooks/useFormContext";
 import { formInlineContext } from "../FormInline";
 import { inputGroupContext } from "../InputGroup";
 
@@ -38,7 +38,7 @@ const FormInput = forwardRef((props: FormInputProps, _ref) => {
   const {
     formInputSize,
     rounded,
-    type="text",
+    type = "text",
     className,
     onBlur,
     onChange,
@@ -47,8 +47,7 @@ const FormInput = forwardRef((props: FormInputProps, _ref) => {
 
   const registration = register(props.name, {
     ...props.rules,
-    setValueAs:
-      type === "number" ? (v) => toIntegerOrUndefined(v) : undefined,
+    setValueAs: type === "number" ? (v) => toIntegerOrUndefined(v) : undefined,
   });
 
   const getMinMaxValues = () => {
@@ -61,15 +60,17 @@ const FormInput = forwardRef((props: FormInputProps, _ref) => {
   };
 
   const callFinalBlur = (ev: React.FocusEvent<HTMLInputElement>) => {
-    if (registration && typeof (registration).onBlur === "function") {
-      (registration).onBlur(ev);
+    if (registration && typeof registration.onBlur === "function") {
+      registration.onBlur(ev);
     }
     if (onBlur) {
       onBlur(ev);
     }
   };
 
-  const handleNumberInputLimits = (e: React.SyntheticEvent<HTMLInputElement>) => {
+  const handleNumberInputLimits = (
+    e: React.SyntheticEvent<HTMLInputElement>,
+  ) => {
     if (type !== "number") {
       return;
     }
@@ -109,8 +110,8 @@ const FormInput = forwardRef((props: FormInputProps, _ref) => {
   };
 
   const callFinalChange = (ev: React.ChangeEvent<HTMLInputElement>) => {
-    if (registration && typeof (registration).onChange === "function") {
-      (registration).onChange(ev);
+    if (registration && typeof registration.onChange === "function") {
+      registration.onChange(ev);
     }
     if (onChange) {
       onChange(ev);
@@ -118,14 +119,14 @@ const FormInput = forwardRef((props: FormInputProps, _ref) => {
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-      callFinalChange(e);
+    callFinalChange(e);
   };
 
   return (
     <input
       {...registration}
       id={props.name}
-      aria-invalid={(errors)[props.name] ? "true" : "false"}
+      aria-invalid={errors[props.name] ? "true" : "false"}
       className={twMerge([
         "disabled:bg-slate-100 disabled:cursor-not-allowed dark:disabled:bg-darkmode-800/50 dark:disabled:border-transparent",
         "[[readonly]]:bg-slate-100 [[readonly]]:cursor-not-allowed [[readonly]]:dark:bg-darkmode-800/50 [[readonly]]:dark:border-transparent",

@@ -1,7 +1,7 @@
-import { Trans } from "react-i18next";
+import ModalPreviewText from "@/locales/interfaces/Modals/ModalPreviewText";
 import parse from "html-react-parser";
 import type { ReactNode } from "react";
-import ModalPreviewText from "@/locales/interfaces/Modals/ModalPreviewText";
+import { Trans } from "react-i18next";
 
 interface Props {
   readonly text: ModalPreviewText;

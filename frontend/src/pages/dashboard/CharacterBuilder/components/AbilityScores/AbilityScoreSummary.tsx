@@ -10,7 +10,6 @@ import { Ability } from "~dtos/enums/ability";
 import AbilityBonusSection from "./AbilityBonusSection";
 import { AbilityIncreaseRows } from "./AbilityIncreaseRows";
 
-
 interface Props {
   readonly ability: Ability;
   readonly character: Character;
@@ -28,19 +27,34 @@ export default function AbilityScoreSummary({
 }: Props) {
   const Icon = icon;
 
-  const { i18n } = useTranslation()
+  const { i18n } = useTranslation();
   const lang = i18n.language;
 
   const { updateAbilityScore } = useCharacterAbility(character?.id);
 
-  const { totalScore, modifier, setScore, stackingBonus, setItems, stackingItems, classIncreases, speciesIncreases } = useCharacterAbilityScore(character, ability);
+  const {
+    totalScore,
+    modifier,
+    setScore,
+    stackingBonus,
+    setItems,
+    stackingItems,
+    classIncreases,
+    speciesIncreases,
+  } = useCharacterAbilityScore(character, ability);
 
   const modifierSign = modifier >= 0 ? "+" : "-";
   const modifierValue = Math.abs(modifier);
 
   const increaseRows = [
-    ...classIncreases.map((inc) => ({ score: inc.score, label: text.classesNames[inc.source] })),
-    ...speciesIncreases.map((inc) => ({ score: inc.score, label: text.speciesNames[inc.source] })),
+    ...classIncreases.map((inc) => ({
+      score: inc.score,
+      label: text.classesNames[inc.source],
+    })),
+    ...speciesIncreases.map((inc) => ({
+      score: inc.score,
+      label: text.speciesNames[inc.source],
+    })),
   ];
 
   return (

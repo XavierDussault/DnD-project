@@ -29,6 +29,7 @@ export default function CharacterSavingThrows({
 }: Props) {
   const { modifierEntries } = useSavingThrowsAdvantageDisadvantage(
     character,
+    characterSheet,
     equippedItems,
     text,
     lang,
@@ -70,7 +71,7 @@ export default function CharacterSavingThrows({
           tabIndex={0}
           onKeyDown={(e) => handleKeyboardEvent(e, openSkillDetails)}
         >
-          <div className="md:leading-4.25 relative flex flex-col justify-center gap-1.5 overflow-hidden text-[11px] leading-[1.2] md:gap-0 md:truncate lg:gap-0.5">
+          <div className="md:leading-2.75 relative flex flex-col justify-center gap-1.5 overflow-hidden text-[11px] leading-[1.1] md:gap-0 md:truncate lg:gap-1">
             {selectModifierEntries(modifierEntries).map((entry, i) => (
               <ModifierEntryRow
                 key={`${entry.sources.map((s) => s.name).join("-")}-${i}`}

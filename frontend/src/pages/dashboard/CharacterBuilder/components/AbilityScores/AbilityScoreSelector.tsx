@@ -32,7 +32,11 @@ export default function AbilityScoreSelector({
 
   const { equippedItems } = useCharacterEquippedItems(character);
 
-  const totalScore = getTotalAbilityScore(ability, equippedItems, character?.abilityScores);
+  const totalScore = getTotalAbilityScore(
+    ability,
+    equippedItems,
+    character?.abilityScores,
+  );
   return (
     <div className="px-1.25 mt-2.5 w-1/3 py-0 md:w-1/6">
       <div className="m-0">

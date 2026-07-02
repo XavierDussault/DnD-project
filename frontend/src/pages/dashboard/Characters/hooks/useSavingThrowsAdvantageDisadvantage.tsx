@@ -1,23 +1,30 @@
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
 import { useMemo } from "react";
 import { Character } from "~dtos/dto/character-dto";
+import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { EquipmentItem, Inventory } from "~dtos/dto/inventory";
 import { Ability } from "~dtos/enums/ability";
+import { Condition } from "~dtos/enums/conditions";
 import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
 import { getReferenceFeat } from "~dtos/utils/speciesUtils";
 import { isAbilityWithEquipmentDisadvantage } from "../../Equipment/utils/equipment-utils";
 import { groupSavingThrowModifiers } from "../utils/skillsUtils";
 import useCharacterClasses from "./useCharacterClasses";
+import useCharacterConditions from "./useCharacterConditions";
 import useCharacterSpecies from "./useCharacterSpecies";
 
 export default function useSavingThrowsAdvantageDisadvantage(
   character: Character,
+  characterSheet: CharacterSheet,
   equippedItems: Inventory["items"],
   text: CharacterSheetText["savingThrows"],
   lang: string,
 ) {
   const characterClasses = useCharacterClasses(character);
   const { speciesFeatures } = useCharacterSpecies(character);
+
+  const { activeConditions, exhaustionLevel } =
+    useCharacterConditions(characterSheet);
 
   return useMemo(() => {
     const hasItemAdvantage = (item: EquipmentItem) => {
@@ -90,6 +97,9 @@ export default function useSavingThrowsAdvantageDisadvantage(
       (feat) => feat.savingThrowAdvantage?.length,
     );
 
+    const isRestrained = activeConditions.includes(Condition.RESTRAINED);
+    const hasExhaustionDisadvantage = exhaustionLevel >= 3;
+
     const modifierEntries = groupSavingThrowModifiers(
       advantageItems,
       disadvantageItems,
@@ -97,6 +107,9 @@ export default function useSavingThrowsAdvantageDisadvantage(
       advantageClassFeatures,
       advantageSpeciesFeatures,
       advantageFeats,
+      isRestrained,
+      hasExhaustionDisadvantage,
+      exhaustionLevel,
       text,
       lang,
     );
@@ -111,5 +124,14 @@ export default function useSavingThrowsAdvantageDisadvantage(
       hasDisadvantage: disadvantageItems.length > 0,
       hasBonus: bonusItems.length > 0,
     };
-  }, [equippedItems, characterClasses, speciesFeatures, character, text, lang]);
+  }, [
+    equippedItems,
+    characterClasses,
+    speciesFeatures,
+    character,
+    text,
+    lang,
+    activeConditions,
+    exhaustionLevel,
+  ]);
 }

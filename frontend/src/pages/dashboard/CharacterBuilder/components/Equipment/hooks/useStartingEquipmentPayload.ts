@@ -8,8 +8,8 @@ import { Background } from "~dtos/types/background.type";
 import { CharacterClass } from "~dtos/types/character-class.type";
 import { findReferenceEquipment } from "~dtos/utils/equipmentUtils";
 import {
-    buildBackgroundStartingEquipmentItemKey,
-    buildClassStartingEquipmentItemKey,
+  buildBackgroundStartingEquipmentItemKey,
+  buildClassStartingEquipmentItemKey,
 } from "../utils/startingEquipmentKeys";
 
 interface Params {

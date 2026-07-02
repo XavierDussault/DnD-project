@@ -7,8 +7,12 @@ import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
 import EquipmentCard from "./partials/EquipmentCard/EquipmentCard";
 import EquipmentSectionBody from "./partials/EquipmentSectionBody";
 import EquipmentSectionHeader from "./partials/EquipmentSectionHeader";
-import { getTotalWeight, mapEquipmentToSortable, sortEquipment } from "./utils/equipmentUtils";
 import { EquipmentSectionIds } from "./utils/equipment-section-ids";
+import {
+  getTotalWeight,
+  mapEquipmentToSortable,
+  sortEquipment,
+} from "./utils/equipmentUtils";
 
 export type CharacterEquipmentItem = {
   item: EquipmentItem;

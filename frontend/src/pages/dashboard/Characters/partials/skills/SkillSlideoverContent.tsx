@@ -3,19 +3,19 @@ import CustomSelect from "@/components/Select/CustomSelect";
 import { useFormContext } from "@/hooks/useFormContext";
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
 import clsx from "clsx";
-import Equipment from "~dtos/constants/equipment/equipment";
 import { Skill } from "~dtos/constants/skills";
 import { Character } from "~dtos/dto/character-dto";
 import { CharacterSheet, OverrideSkill } from "~dtos/dto/character-sheet";
-import { Feature } from "~dtos/types/character-class.type";
-import { Feat } from "~dtos/types/feats.type";
+import { Inventory } from "~dtos/dto/inventory";
 import useCharacterSheet from "../../hooks/useCharacterSheet";
+import useSkillAdvantageDisadvantage from "../../hooks/useSkillAdvantageDisadvantage";
 import {
   getAbilitiesOption,
   getProficiencyLevelsOptions,
 } from "../../utils/constants";
 import CustomizableSection from "../slideover/CustomizableSection";
 import SkillClassFeatureModifier from "./SkillClassFeatureModifier";
+import SkillConditionModifier from "./SkillConditionModifier";
 import SkillEquipmentModifier from "./SkillEquipmentModifier";
 import SkillFeatModifier from "./SkillFeatModifier";
 
@@ -30,10 +30,7 @@ type UpdateFieldMap = {
 interface Props {
   readonly character: Character;
   readonly characterSheet: CharacterSheet;
-  readonly advantageItems: Equipment[];
-  readonly disadvantageItems: Equipment[];
-  readonly advantageClassFeatures: Feature[];
-  readonly advantageFeats: Feat[];
+  readonly equippedItems: Inventory["items"];
   readonly text: CharacterSheetText["skills"];
   readonly skill: Skill;
   readonly lang: string;
@@ -42,10 +39,7 @@ interface Props {
 export default function SkillSlideoverContent({
   character,
   characterSheet,
-  advantageItems,
-  disadvantageItems,
-  advantageClassFeatures,
-  advantageFeats,
+  equippedItems,
   text,
   skill,
   lang,
@@ -53,6 +47,19 @@ export default function SkillSlideoverContent({
   const { control, getValues } = useFormContext();
 
   const { updateSheet } = useCharacterSheet(characterSheet.id);
+
+  const {
+    advantageItems,
+    disadvantageItems,
+    advantageClassFeatures,
+    advantageFeats,
+    hasConditionDisadvantage,
+  } = useSkillAdvantageDisadvantage(
+    character,
+    characterSheet,
+    equippedItems,
+    skill,
+  );
 
   const skillName = skill.name;
 
@@ -91,7 +98,8 @@ export default function SkillSlideoverContent({
     advantageClassFeatures.length > 0 ||
     advantageFeats.length > 0 ||
     advantageItems.length > 0 ||
-    disadvantageItems.length > 0;
+    disadvantageItems.length > 0 ||
+    hasConditionDisadvantage;
 
   return (
     <>
@@ -264,6 +272,12 @@ export default function SkillSlideoverContent({
             lang={lang}
             equipmentNames={text.slideover.equipmentNames}
             equipmentDisadvantage={text.slideover.equipmentDisadvantage}
+          />
+          <SkillConditionModifier
+            characterSheet={characterSheet}
+            conditionNames={text.slideover.conditionNames}
+            exhaustionLevelSource={text.slideover.exhaustionLevelSource}
+            lang={lang}
           />
         </div>
       )}

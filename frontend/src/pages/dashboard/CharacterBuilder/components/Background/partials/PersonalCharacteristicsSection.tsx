@@ -1,9 +1,9 @@
-import { useState } from "react";
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
-import CharacteristicsModal from "./CharacteristicsModal";
+import { useState } from "react";
 import { Character } from "~dtos/dto/character-dto";
 import { ShortDescription } from "~dtos/utils/DescriptionText";
 import ModalSectionPreview from "../../ModalSectionPreview";
+import CharacteristicsModal from "./CharacteristicsModal";
 
 interface Props {
   readonly text: BuilderBackgroundText;

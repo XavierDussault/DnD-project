@@ -94,9 +94,9 @@ export abstract class BaseCharacterSheetRepository<TDbModel> {
       initiative: {
         modifier: data.initiative.modifier,
         abilityModifier: data.initiative.abilityModifier
-          ? (Object.values(Ability).find(
+          ? Object.values(Ability).find(
               (ab) => ab === data.initiative.abilityModifier,
-            ) as Ability)
+            )
           : undefined,
         notes: data.initiative.notes,
       },

@@ -7,8 +7,8 @@ import EquipmentCard from "./partials/EquipmentCard/EquipmentCard";
 import EquipmentFilters from "./partials/EquipmentFilters";
 import EquipmentSectionBody from "./partials/EquipmentSectionBody";
 import EquipmentSectionHeader from "./partials/EquipmentSectionHeader";
-import { mapEquipmentToSortable, sortEquipment } from "./utils/equipmentUtils";
 import { EquipmentSectionIds } from "./utils/equipment-section-ids";
+import { mapEquipmentToSortable, sortEquipment } from "./utils/equipmentUtils";
 
 interface Props {
   readonly character: Character;
@@ -50,6 +50,10 @@ export default function AddInventoryItemsSection({
     setVisibleCount((prev) => Math.min(EQUIPMENT_2014.length, prev + 25));
   }, []);
 
+  const handleSetFiltered = useCallback((equipment: Equipment[]) => {
+    setFilteredEquipment(equipment);
+  }, []);
+
   return (
     <>
       <EquipmentSectionHeader
@@ -64,7 +68,7 @@ export default function AddInventoryItemsSection({
           lang={lang}
           equipmentNames={sectionText.equipmentCard.header.names}
           text={sectionText.filters}
-          setFilteredEquipment={setFilteredEquipment}
+          setFilteredEquipment={handleSetFiltered}
         />
         {visibleEquipment.map(({ equipment, nameLabel }, idx) => (
           <EquipmentCard

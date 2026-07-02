@@ -33,7 +33,7 @@ function Main() {
 
   const navText = { previous: t("previous"), next: t("next") };
   const section = page?.includes("manage") ? "manage" : "help";
-  const title = t("menu.title")
+  const title = t("menu.title");
 
   return (
     <div className="relative z-0">

@@ -31,7 +31,7 @@ export default function OptionSelect({
   onSelectionChange = undefined,
   compactDisplay = false,
 }: Props) {
-  const {equippedItems} = useCharacterEquippedItems(character);
+  const { equippedItems } = useCharacterEquippedItems(character);
   const { getValues, control } = useFormContext<Character>();
   const values = [
     getValues().choices.classSelection,
@@ -94,7 +94,13 @@ export default function OptionSelect({
         }
         name={id}
         id={id}
-        options={getAvailableOptions(optionGroup, character, id, equippedItems, currentValue)}
+        options={getAvailableOptions(
+          optionGroup,
+          character,
+          id,
+          equippedItems,
+          currentValue,
+        )}
         className="mt-2.5"
         allowEmpty
         value={currentValue}

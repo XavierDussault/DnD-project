@@ -18,8 +18,6 @@ interface Props {
   readonly equipmentNames: AllEquipmentNamesText;
   readonly equipmentDisadvantage: string;
   readonly lang: string;
-  readonly iconSize?: "sm" | "md" | "lg";
-  readonly displaySource?: boolean;
   readonly bonus?: number;
 }
 
@@ -31,8 +29,6 @@ export default function SkillEquipmentModifier({
   lang,
   equipmentNames,
   equipmentDisadvantage,
-  iconSize = "md",
-  displaySource = true,
   bonus,
 }: Props) {
   return (
@@ -54,8 +50,7 @@ export default function SkillEquipmentModifier({
             label={skillModifierText}
             source={getEquipmentName(item, lang, equipmentNames) ?? item.name}
             sourceClassName={getRarityClassName(item.rarity)}
-            iconSize={iconSize}
-            displaySource={displaySource}
+            displaySource
             bonus={bonus}
           />
           {hasDisadvantageOnEquipment ? (
@@ -64,8 +59,7 @@ export default function SkillEquipmentModifier({
               label={equipmentDisadvantage}
               source={getEquipmentName(item, lang, equipmentNames) ?? item.name}
               sourceClassName={getRarityClassName(item.rarity)}
-              iconSize={iconSize}
-              displaySource={displaySource}
+              displaySource
               bonus={bonus}
             />
           ) : null}

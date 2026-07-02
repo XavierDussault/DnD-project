@@ -36,16 +36,14 @@ function BackgroundProficiencies({
   const languageOption = referenceBackground?.languages
     ? {
         ...referenceBackground.languages,
-        options: referenceBackground.languages.options.map(
-          (langOption) => ({
-            ...langOption,
-            text: translateOptionText(
-              "languages",
-              langOption.value,
-              "background",
-            ),
-          }),
-        ),
+        options: referenceBackground.languages.options.map((langOption) => ({
+          ...langOption,
+          text: translateOptionText(
+            "languages",
+            langOption.value,
+            "background",
+          ),
+        })),
       }
     : undefined;
 
@@ -73,11 +71,16 @@ function BackgroundProficiencies({
             </span>
             <div className="inline">
               {(referenceBackground.tools.proficiencie as Tool[])
-                .map((tool) => text.toolSection.values[tool.name as keyof typeof text.toolSection.values])
+                .map(
+                  (tool) =>
+                    text.toolSection.values[
+                      tool.name as keyof typeof text.toolSection.values
+                    ],
+                )
                 .join(", ")}
             </div>
             {toolsOption &&
-              Array.from({length: toolsOption.upgrades.times})
+              Array.from({ length: toolsOption.upgrades.times })
                 .fill(null)
                 .map((_, i) => (
                   <OptionSelect
@@ -99,7 +102,7 @@ function BackgroundProficiencies({
             <span className="mr-1.25 font-bold">{`${text.language}:`}</span>
           </div>
           {languageOption &&
-            Array.from({length: languageOption.upgrades.times})
+            Array.from({ length: languageOption.upgrades.times })
               .fill(null)
               .map((_, i) => (
                 <OptionSelect

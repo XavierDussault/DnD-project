@@ -23,7 +23,6 @@ function Main() {
     error: inventoryError,
   } = useInventory(character?.inventoryId);
 
-
   if (error || inventoryError) {
     throw error || inventoryError;
   }

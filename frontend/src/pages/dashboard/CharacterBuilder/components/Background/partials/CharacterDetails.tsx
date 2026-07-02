@@ -1,15 +1,15 @@
-import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
-import ToggableHeader from "../../ToggableHeader";
-import { useState } from "react";
 import { InputField } from "@/components/Base/Form/InputField";
-import { Alignment } from "~dtos/enums/alignment";
+import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
 import { translateOptionText } from "@/pages/dashboard/CharacterBuilder/builder.utils";
+import { useState } from "react";
 import { LIFESTYLES } from "~dtos/constants/lifestyle";
-import Money from "~dtos/dto/money";
-import OptionSelect from "../../OptionSelect";
 import { Character } from "~dtos/dto/character-dto";
+import Money from "~dtos/dto/money";
+import { Alignment } from "~dtos/enums/alignment";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
+import OptionSelect from "../../OptionSelect";
 import ToggableBody from "../../ToggableBody";
+import ToggableHeader from "../../ToggableHeader";
 
 interface Props {
   readonly character: Character;
