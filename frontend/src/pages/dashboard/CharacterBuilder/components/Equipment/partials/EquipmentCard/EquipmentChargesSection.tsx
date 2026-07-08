@@ -2,7 +2,7 @@ import EquipmentCardText from "@/locales/interfaces/CharacterBuilder/Equipment/E
 import { handleKeyboardEvent } from "@/utils/eventHelper";
 import clsx from "clsx";
 import { useMemo, useState } from "react";
-import { CharacterEquipmentItem } from "../../CurrentInventorySection";
+import { CharacterEquipmentItem } from "../../utils/equipmentUtils";
 
 interface Props {
   readonly item: CharacterEquipmentItem;

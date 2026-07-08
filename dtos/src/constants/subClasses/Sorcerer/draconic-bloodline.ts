@@ -1,6 +1,7 @@
 import { DRACONIC_ANCESTRIES } from "~dtos/enums/draconic-ancestry/draconicAncestry";
 import { DRACONIC } from "~dtos/enums/languages/languages";
 import { Source } from "~dtos/enums/source";
+import { SpeedType } from "~dtos/enums/speed-type";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
 import { SubClass } from "~dtos/types/character-class.type";
@@ -127,6 +128,7 @@ export const DRACONIC_BLOODLINE: SubClass = {
     {
       name: SubClassFeatureName.DRAGON_WINGS,
       levels: [14],
+      mirrorWalkSpeed: SpeedType.FLYING,
       descriptionEn: {
         paragraphs: [
           {

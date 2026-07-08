@@ -12,10 +12,11 @@ import { DWARVISH } from "~dtos/enums/languages/languages";
 import { SkillName } from "~dtos/enums/skill-name";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import { SpeedType } from "~dtos/enums/speed-type";
 import { rechargeChargesBasedOnDiceRoll } from "~dtos/utils/commonUtils";
 import {
-    createDescriptionTable,
-    createUnorderedListDescription,
+  createDescriptionTable,
+  createUnorderedListDescription,
 } from "~dtos/utils/descriptionsUtils";
 import { meetsClassAtunementCondition } from "~dtos/utils/equipmentBuilderUtils";
 
@@ -223,7 +224,13 @@ export const RARE_ITEMS: Equipment[] = [
     name: EquipmentName.BELT_OF_DWARVENKIND,
     languages: [DWARVISH],
     damageResistance: [DamageType.POISON],
-    conditionAdvantage: [{name: Condition.POISONED, en: "against being poisoned", fr: "contre le poison"}],
+    conditionAdvantage: [
+      {
+        name: Condition.POISONED,
+        en: "against being poisoned",
+        fr: "contre le poison",
+      },
+    ],
     darkvision: 60,
     abilitiesBonus: [{ ability: Ability.CONSTITUTION, bonus: 2 }],
     skillAdvantage: [
@@ -664,6 +671,8 @@ export const RARE_ITEMS: Equipment[] = [
       ],
     ),
     name: EquipmentName.HORSESHOE_OF_SPEED,
+    speedBoost: 30,
+    speedBoostType: SpeedType.WALKING,
   },
   ...[
     {

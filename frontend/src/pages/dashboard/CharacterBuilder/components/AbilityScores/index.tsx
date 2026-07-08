@@ -100,39 +100,37 @@ function Main() {
 
   return (
     <div>
-      {character && (
-        <div>
-          <div className="mb-2.5 text-center text-2xl md:text-left">
-            {ABILITY_PAGE_TEXT.title}
-          </div>
-
-          <AbilityGenerationSelector
-            character={character}
-            text={ABILITY_PAGE_TEXT.form}
-            lang={lang}
-            onChange={handleMethodChange}
-          />
-
-          <div className="mb-5 flex flex-col gap-2 border-b border-[#eaeaea] pb-5">
-            {displayAbilityScoreSelection()}
-          </div>
-
-          <CharacterSpeciesProvider character={character}>
-            <SpeciesFeaturesList
-              characterSpecies={character.species?.name}
-              lang={lang}
-              canChoose
-              modalText={SPECIES_TEXT.specieModal}
-              speciesText={SPECIES_TEXT.species}
-              character={character}
-              speciesFeatures={abilityFeatures}
-              displaySpeciesName
-            />
-          </CharacterSpeciesProvider>
-
-          <ScoreCalculation character={character} text={ABILITY_PAGE_TEXT} />
+      <div>
+        <div className="mb-2.5 text-center text-2xl md:text-left">
+          {ABILITY_PAGE_TEXT.title}
         </div>
-      )}
+
+        <AbilityGenerationSelector
+          character={character}
+          text={ABILITY_PAGE_TEXT.form}
+          lang={lang}
+          onChange={handleMethodChange}
+        />
+
+        <div className="mb-5 flex flex-col gap-2 border-b border-[#eaeaea] pb-5">
+          {displayAbilityScoreSelection()}
+        </div>
+
+        <CharacterSpeciesProvider character={character}>
+          <SpeciesFeaturesList
+            characterSpecies={character.species?.name}
+            lang={lang}
+            canChoose
+            modalText={SPECIES_TEXT.specieModal}
+            speciesText={SPECIES_TEXT.species}
+            character={character}
+            speciesFeatures={abilityFeatures}
+            displaySpeciesName
+          />
+        </CharacterSpeciesProvider>
+
+        <ScoreCalculation character={character} text={ABILITY_PAGE_TEXT} />
+      </div>
     </div>
   );
 }

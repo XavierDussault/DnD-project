@@ -11,6 +11,7 @@ import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
 import ConditionAdvantage from "./condition-advantage.type";
 import { LimitedUse } from "./limited-use.type";
 import SkillAdvantage from "./skill-advantage.type";
+import { SpeedModifier } from "./speed-modifier.type";
 
 export default interface EquipmentBuff {
   name: BuffName;
@@ -60,5 +61,5 @@ export default interface EquipmentBuff {
     proficiencyBonus?: number;
     languages?: Language[];
     darkvision?: number;
-  };
+  } & SpeedModifier;
 }

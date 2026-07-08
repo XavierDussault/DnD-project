@@ -20,6 +20,7 @@ import { LimitedUse } from "./limited-use.type";
 import { OptionGroup } from "./options.type";
 import RuleReference from "./rule-reference.type";
 import SkillAdvantage from "./skill-advantage.type";
+import { SpeedModifier } from "./speed-modifier.type";
 import { Tool } from "./tool.type";
 
 export const MULTICLASS_ABILITY_MINIMUM = 13;
@@ -63,9 +64,8 @@ export interface SubClass extends Class, DescriptionText {
   proficienciesUpgrades?: Partial<ProficienciesOptions>;
 }
 
-export interface ClassFeature extends DescriptionText {
+interface BaseFeature extends DescriptionText, SpeedModifier {
   name: ClassFeatureName | SubClassFeatureName;
-  levels: number[];
   darkvision?: number;
   options?: OptionGroup[];
   abilityIncrease?: {
@@ -80,22 +80,13 @@ export interface ClassFeature extends DescriptionText {
   savingThrowAdvantage?: AbilityAdvantage[];
 }
 
-export interface Feature extends DescriptionText {
-  name: ClassFeatureName | SubClassFeatureName;
+export interface ClassFeature extends BaseFeature {
+  levels: number[];
+}
+
+export interface Feature extends BaseFeature {
   level: number;
-  options?: OptionGroup[];
   isSubclassFeature: boolean;
-  abilityIncrease?: {
-    abilities: Ability[];
-    score: number;
-    options?: OptionGroup;
-  }[];
-  darkvision?: number;
-  uses?: LimitedUse;
-  spellSavingThrowAdvantage?: boolean;
-  initiativeAdvantage?: boolean;
-  skillAdvantage?: SkillAdvantage[];
-  savingThrowAdvantage?: AbilityAdvantage[];
 }
 
 export interface ClassTableColumn {

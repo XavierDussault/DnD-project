@@ -73,7 +73,7 @@ function SpeciesSelection() {
     ? findReferenceSpecie(character.species)
     : undefined;
 
-  if (isPending) {
+  if (!character || isPending) {
     return <Loading />;
   }
 

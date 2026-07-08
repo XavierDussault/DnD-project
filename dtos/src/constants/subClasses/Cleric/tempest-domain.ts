@@ -5,6 +5,7 @@ import { ArmorType } from "~dtos/enums/armor-type";
 import { WeaponCategory } from "~dtos/enums/equipment/weapon-classification";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import { SpeedType } from "~dtos/enums/speed-type";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
 import { SubClass } from "~dtos/types/character-class.type";
@@ -149,6 +150,7 @@ export const TEMPEST_DOMAIN: SubClass = {
     {
       name: SubClassFeatureName.STORMBORN,
       levels: [17],
+      mirrorWalkSpeed: SpeedType.FLYING,
       descriptionEn: {
         paragraphs: [
           {

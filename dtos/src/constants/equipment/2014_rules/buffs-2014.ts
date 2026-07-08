@@ -8,6 +8,7 @@ import { ArmorCategoryName } from "~dtos/enums/equipment/armor-category-name";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
+import { SpeedType } from "~dtos/enums/speed-type";
 import EquipmentBuff from "~dtos/types/equipment-buff.type";
 import { rechargeChargesBasedOnDiceRoll } from "~dtos/utils/commonUtils";
 import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
@@ -15,7 +16,8 @@ import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
 const meetsClassAtunementCondition = (
   character: Character,
   classNames: ClassName[],
-) => character.classes.some((classLevel) => classNames.includes(classLevel.name));
+) =>
+  character.classes.some((classLevel) => classNames.includes(classLevel.name));
 
 const damageTypes: {
   key: DamageType;
@@ -232,6 +234,7 @@ export const MARINERS_ARMOR_BUFF: EquipmentBuff = {
   fr: (equipment: string) => `Armure de matelot, ${equipment}`,
   name: BuffName.MARINERS_ARMOR,
   buff: {
+    mirrorWalkSpeed: SpeedType.SWIMMING,
     descriptionEn: {
       paragraphs: [
         {

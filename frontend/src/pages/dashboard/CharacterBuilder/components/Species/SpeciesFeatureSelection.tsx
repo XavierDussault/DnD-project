@@ -49,7 +49,7 @@ function SpeciesFeatureSelection() {
   const handleNavigate = () =>
     navigate(`/characters/builder/${characterId}/species-manage-choose`);
 
-  if (isPending) {
+  if (!character || isPending) {
     return <Loading />;
   }
 

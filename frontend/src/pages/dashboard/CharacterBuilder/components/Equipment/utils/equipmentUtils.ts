@@ -15,13 +15,22 @@ import { AllEquipmentNamesText } from "@/locales/interfaces/CharacterBuilder/Equ
 import EquipmentTypeText from "@/locales/interfaces/CharacterBuilder/Equipment/EquipmentTypeText";
 import Equipment, { Armor, Weapon } from "~dtos/constants/equipment/equipment";
 import { Character } from "~dtos/dto/character-dto";
-import { EquipmentItem } from "~dtos/dto/inventory";
+import { EquipmentItem, Inventory } from "~dtos/dto/inventory";
 import { DamageType } from "~dtos/enums/damage-type";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
 import { MoneyType } from "~dtos/enums/money-type";
 import { Vehicle } from "~dtos/types/tool.type";
 import { getReferenceBuff } from "~dtos/utils/buffsUtils";
+import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
+
+export type CharacterEquipmentItem = {
+  item: EquipmentItem;
+  equipment: Equipment;
+  hasParentContainer: boolean;
+  isContainer: boolean;
+  parentName?: string;
+};
 
 const RARITY_ORDER: Record<Rarity, number> = {
   [Rarity.COMMON]: 0,
@@ -66,6 +75,77 @@ export function getTotalInGoldPieces(currency?: Record<MoneyType, number>) {
 
   return Math.floor(gp + cp / 100 + sp / 10 + ep / 2 + pp * 10);
 }
+
+export const mapToCharacterEquipmentItem = (
+  inventoryItems: Inventory["items"],
+) => {
+  const result: CharacterEquipmentItem[] = [];
+
+  const pushNonStackable = (
+    item: EquipmentItem,
+    equipment: Equipment,
+    hasParentContainer: boolean,
+    isContainer: boolean,
+    parentName?: string,
+  ) => {
+    for (let i = 0; i < (item.quantity ?? 1); i += 1) {
+      result.push({
+        item,
+        equipment,
+        hasParentContainer,
+        isContainer,
+        parentName,
+      });
+    }
+  };
+
+  const handleItem = (
+    item: EquipmentItem & { content?: EquipmentItem[] },
+    equipment: Equipment,
+    containerKey: string,
+    hasParentContainer: boolean,
+  ) => {
+    if (item.content?.length) {
+      processItems(item.content, String(item.name), true);
+    }
+
+    if (equipment.canStack) {
+      result.push({
+        item,
+        equipment,
+        hasParentContainer,
+        isContainer: !!item.content?.length,
+        parentName: hasParentContainer ? containerKey : undefined,
+      });
+    } else {
+      pushNonStackable(
+        item,
+        equipment,
+        hasParentContainer,
+        !!item.content?.length,
+        hasParentContainer ? containerKey : undefined,
+      );
+    }
+  };
+
+  const processItems = (
+    items: EquipmentItem[],
+    containerKey: string,
+    hasParentContainer: boolean,
+  ) => {
+    items.forEach((item) => {
+      const equipment = getReferenceEquipment(item);
+      if (!equipment) {
+        return;
+      }
+
+      handleItem(item, equipment, containerKey, hasParentContainer);
+    });
+  };
+
+  processItems(inventoryItems, "ROOT", false);
+  return result;
+};
 
 export function getTotalWeight(
   items: {

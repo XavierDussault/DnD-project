@@ -2,6 +2,7 @@ import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import { SpeedType } from "~dtos/enums/speed-type";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
 import { SubClass } from "~dtos/types/character-class.type";
@@ -124,6 +125,7 @@ export const OATH_OF_VENGEANCE: SubClass = {
     {
       name: SubClassFeatureName.AVENGING_ANGEL,
       levels: [20],
+      mirrorWalkSpeed: SpeedType.FLYING,
       uses: {
         amount: 1,
         recharge: SlotRecharge.LONG_REST,

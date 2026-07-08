@@ -2,7 +2,7 @@ import Concentration from "@/assets/icons/Concentration.svg?react";
 import Tippy from "@/components/Base/Tippy";
 import EquipmentCardText from "@/locales/interfaces/CharacterBuilder/Equipment/EquipmentCardText";
 import { findReferenceSpell } from "~dtos/utils/spellsUtils";
-import { CharacterEquipmentItem } from "../../CurrentInventorySection";
+import { CharacterEquipmentItem } from "../../utils/equipmentUtils";
 interface Props {
   readonly item: CharacterEquipmentItem;
   readonly text: EquipmentCardText["description"]["spells"];

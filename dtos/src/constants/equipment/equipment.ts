@@ -19,6 +19,7 @@ import ConditionAdvantage from "~dtos/types/condition-advantage.type";
 import { LimitedUse } from "~dtos/types/limited-use.type";
 import RuleReference from "~dtos/types/rule-reference.type";
 import SkillAdvantage from "~dtos/types/skill-advantage.type";
+import { SpeedModifier } from "~dtos/types/speed-modifier.type";
 import { WeaponGroup } from "~dtos/types/weapon-group.type";
 import DescriptionText from "~dtos/utils/DescriptionText";
 import { SpellName } from "../spells/basic-rules-2014/spell-name";
@@ -29,7 +30,10 @@ export type AllEquipmentNames =
   | WeaponGroupName
   | ToolName;
 
-export default interface Equipment extends DescriptionText, RuleReference {
+export default interface Equipment
+  extends DescriptionText,
+    RuleReference,
+    SpeedModifier {
   name: AllEquipmentNames;
   equipmentType: EquipmentType;
   image: string;
@@ -112,4 +116,3 @@ export const meetsSpellCastingAtunementCondition = {
   fr: "harmonisation requise avec un lanceur de sorts",
   condition: (character: Character) => character.spells.length > 0,
 };
-

@@ -38,7 +38,7 @@ export default function SkillConditionModifier({
             : null;
         return (
           <SkillModifierRow
-            key={`condition-modifier-${condition}`}
+            key={condition}
             hasAdvantage={false}
             label={skillModifierText}
             source={conditionNames[condition] ?? condition}

@@ -4,11 +4,11 @@ import { Character } from "~dtos/dto/character-dto";
 import { CharacterSpecieContext } from "../hooks/useCharacterSpeciesContext";
 
 interface ProviderProps extends React.PropsWithChildren {
-  readonly character?: Character;
+  readonly character: Character;
 }
 
 export function CharacterSpeciesProvider({
-  character = undefined,
+  character,
   children,
 }: Readonly<ProviderProps>) {
   const { referenceSpecies, parentSpecies } = useCharacterSpecies(character);
