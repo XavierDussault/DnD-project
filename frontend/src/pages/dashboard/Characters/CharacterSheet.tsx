@@ -1,0 +1,235 @@
+import Loading from "@/components/Loading";
+import useScreenSize from "@/hooks/useScreenSize";
+import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
+import { useErrorBoundary } from "react-error-boundary";
+import { useTranslation } from "react-i18next";
+import type { Character } from "~dtos/dto/character-dto";
+import type { CharacterSheet } from "~dtos/dto/character-sheet";
+import type { Inventory } from "~dtos/dto/inventory";
+import CharacterSheetFormProvider from "../FormProviders/CharacterSheetFormProvider";
+import useCharacter from "./hooks/useCharacter";
+import useCharacterEquippedItems from "./hooks/useCharacterEquippedItems";
+import useCharacterSheet from "./hooks/useCharacterSheet";
+import useNavigationData from "./hooks/useNavigationData";
+import CharacterAbilities from "./partials/abilities/CharacterAbilities";
+import CharacterArmorClass from "./partials/armorClass/CharacterArmorClass";
+import CharacterHealth from "./partials/CharacterHealth";
+import CharacterProficiencies from "./partials/CharacterProficiencies";
+import CharacterSheetHeader from "./partials/CharacterSheetHeader";
+import CharacterStatuses from "./partials/CharacterStatuses";
+import CombatSection from "./partials/CombatSection";
+import HeroicInspiration from "./partials/heroicInspiration/HeroicInspiration";
+import CharacterInitiative from "./partials/initiative/CharacterInitiative";
+import PhoneSizeSheet from "./partials/PhoneSizeSheet";
+import CharacterProficiencyBonus from "./partials/proficiencyBonus/CharacterProficiencyBonus";
+import CharacterSavingThrows from "./partials/savingThrows/CharacterSavingThrows";
+import CharacterSenses from "./partials/senses/CharacterSenses";
+import CharacterSkills from "./partials/skills/CharacterSkills";
+import { CharacterSheetSlideoverProvider } from "./partials/slideover/CharacterSheetSlideover";
+import CharacterSpeed from "./partials/speed/CharacterSpeed";
+import TabletSizeSheet from "./partials/TabletSizeSheet";
+
+type CharacterSheetContentProps = {
+  readonly character: Character;
+  readonly characterSheet: CharacterSheet;
+  readonly equippedItems: Inventory["items"];
+  readonly isSmallSize: boolean;
+  readonly isTabletSize: boolean;
+  readonly isDesktopSize: boolean;
+};
+
+function CharacterSheetContent({
+  character,
+  characterSheet,
+  equippedItems,
+  isSmallSize,
+  isTabletSize,
+  isDesktopSize,
+}: CharacterSheetContentProps) {
+  const { t, i18n } = useTranslation("characterBuilder");
+
+  const CHARACTER_SHEET_TEXT: CharacterSheetText = t("characterSheet", {
+    returnObjects: true,
+  }) as CharacterSheetText;
+
+  const lang = i18n.language;
+
+  return (
+    <div className="md:before:h-26 border-t border-[#333] md:border-t-0 md:before:absolute md:before:inset-x-0 md:before:top-px md:before:block md:before:bg-[#2b2b2a] lg:flex lg:justify-center lg:pt-2.5 xl:before:ml-5 xl:before:pr-5">
+      <CharacterSheetHeader
+        character={character}
+        characterSheet={characterSheet}
+        equippedItems={equippedItems}
+        text={CHARACTER_SHEET_TEXT}
+      />
+      <div className="max-w-300 mx-auto my-0 transition-all duration-150 lg:translate-x-0">
+        <div className="pt-27 flex justify-center md:block md:p-0 lg:mx-auto lg:my-0 lg:p-0">
+          {isSmallSize && (
+            <PhoneSizeSheet
+              character={character}
+              characterSheet={characterSheet}
+              equippedItems={equippedItems}
+              text={CHARACTER_SHEET_TEXT}
+              lang={lang}
+            />
+          )}
+          {isTabletSize && (
+            <>
+              <CombatSection
+                character={character}
+                characterSheet={characterSheet}
+                equippedItems={equippedItems}
+                text={CHARACTER_SHEET_TEXT}
+              />
+              <TabletSizeSheet
+                character={character}
+                characterSheet={characterSheet}
+                equippedItems={equippedItems}
+                text={CHARACTER_SHEET_TEXT}
+                lang={lang}
+              />
+            </>
+          )}
+          {isDesktopSize && (
+            <>
+              <div className="z-1 relative mx-0 -mt-2 mb-2.5 flex w-full justify-between text-center">
+                <CharacterAbilities
+                  character={character}
+                  text={CHARACTER_SHEET_TEXT.abilities}
+                />
+                <CharacterProficiencyBonus
+                  bonus={character.proficiencyBonus}
+                  text={CHARACTER_SHEET_TEXT.proficiencyBonus}
+                />
+                <CharacterSpeed
+                  character={character}
+                  characterSheet={characterSheet}
+                  text={CHARACTER_SHEET_TEXT.speeds}
+                />
+                <HeroicInspiration
+                  characterSheet={characterSheet}
+                  text={CHARACTER_SHEET_TEXT.heroicInspiration}
+                />
+                <CharacterHealth
+                  character={character}
+                  currentHp={5}
+                  equippedItems={equippedItems}
+                />
+              </div>
+              <div className="h-192.5 relative">
+                <CharacterSavingThrows
+                  character={character}
+                  characterSheet={characterSheet}
+                  text={CHARACTER_SHEET_TEXT.savingThrows}
+                  equippedItems={equippedItems}
+                  lang={lang}
+                />
+                <CharacterSenses
+                  character={character}
+                  characterSheet={characterSheet}
+                  equippedItems={equippedItems}
+                  text={CHARACTER_SHEET_TEXT.senses}
+                />
+                <CharacterProficiencies
+                  character={character}
+                  equippedItems={equippedItems}
+                  lang={lang}
+                />
+                <CharacterSkills
+                  character={character}
+                  characterSheet={characterSheet}
+                  equippedItems={equippedItems}
+                  text={CHARACTER_SHEET_TEXT.skills}
+                  lang={lang}
+                />
+                <div className="absolute right-0 top-0">
+                  <div className="w-136">
+                    <div className="flex">
+                      <CharacterInitiative
+                        character={character}
+                        text={CHARACTER_SHEET_TEXT.initiative}
+                        equippedItems={equippedItems}
+                      />
+                      <CharacterArmorClass
+                        character={character}
+                        equippedItems={equippedItems}
+                        text={CHARACTER_SHEET_TEXT.armorClass}
+                        characterSheet={characterSheet}
+                      />
+                      <CharacterStatuses
+                        character={character}
+                        characterSheet={characterSheet}
+                        text={CHARACTER_SHEET_TEXT}
+                      />
+                    </div>
+                  </div>
+                </div>
+                {/* <CharacterSummary /> */}
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function getFirstDefinedError(...errors: Array<unknown>) {
+  return errors.find((error) => error !== null && error !== undefined);
+}
+
+function CharacterSheetPage() {
+  const { characterId } = useNavigationData();
+  const { showBoundary } = useErrorBoundary();
+  const { character, isPending, error } = useCharacter(characterId);
+  const { isSmallSize, isTabletSize, isDesktopSize } = useScreenSize();
+
+  const {
+    characterSheet,
+    isPending: isCharacterSheetPending,
+    error: characterSheetError,
+  } = useCharacterSheet(character?.characterSheetId);
+
+  const { inventory, equippedItems, isInventoryPending, inventoryError } =
+    useCharacterEquippedItems(character);
+
+  const firstError = getFirstDefinedError(
+    error,
+    characterSheetError,
+    inventoryError,
+  );
+
+  if (firstError) {
+    showBoundary(firstError);
+  }
+
+  const isFetchingData =
+    isPending || isCharacterSheetPending || isInventoryPending;
+
+  if (isFetchingData) {
+    return <Loading />;
+  }
+
+  if (!character || !characterSheet || !inventory) {
+    return <Loading />;
+  }
+
+  return (
+    <CharacterSheetFormProvider characterSheet={characterSheet}>
+      <CharacterSheetSlideoverProvider>
+        <CharacterSheetContent
+          character={character}
+          characterSheet={characterSheet}
+          equippedItems={equippedItems}
+          isSmallSize={isSmallSize}
+          isTabletSize={isTabletSize}
+          isDesktopSize={isDesktopSize}
+        />
+      </CharacterSheetSlideoverProvider>
+    </CharacterSheetFormProvider>
+  );
+}
+
+export default function CharacterSheet() {
+  return <CharacterSheetPage />;
+}

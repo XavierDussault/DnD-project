@@ -14,6 +14,7 @@ import { AbilityGenerationMethod } from '~dtos/enums/ability-generation-method';
 import { Condition } from '~dtos/enums/conditions';
 import { DamageType } from '~dtos/enums/damage-type';
 import { Size } from '~dtos/enums/size';
+import { Sights } from '~dtos/types/sights.type';
 import { Speeds } from '~dtos/types/speeds.type';
 import Spell from '~dtos/types/spell.type';
 import { AbilityScores } from '../../../../../dtos/src/dto/character-dto';
@@ -37,7 +38,7 @@ export class CharacterDto implements Character {
     public spells: Spell[],
     public spellbook: Spell[],
     public abilityScores: AbilityScores,
-    public darkvision: number,
+    public sight: Sights,
     public conditionAdvantage: Condition[],
     public conditionImmunity: Condition[],
     public damageResistance: DamageType[],

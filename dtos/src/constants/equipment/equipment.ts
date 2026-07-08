@@ -18,6 +18,7 @@ import ArmorCategory from "~dtos/types/armor-category.type";
 import ConditionAdvantage from "~dtos/types/condition-advantage.type";
 import { LimitedUse } from "~dtos/types/limited-use.type";
 import RuleReference from "~dtos/types/rule-reference.type";
+import { Sighted } from "~dtos/types/sighted.type";
 import SkillAdvantage from "~dtos/types/skill-advantage.type";
 import { SpeedModifier } from "~dtos/types/speed-modifier.type";
 import { WeaponGroup } from "~dtos/types/weapon-group.type";
@@ -33,7 +34,8 @@ export type AllEquipmentNames =
 export default interface Equipment
   extends DescriptionText,
     RuleReference,
-    SpeedModifier {
+    SpeedModifier,
+    Sighted {
   name: AllEquipmentNames;
   equipmentType: EquipmentType;
   image: string;
@@ -80,7 +82,6 @@ export default interface Equipment
     en?: string;
     fr?: string;
   };
-  darkvision?: number;
 }
 export interface Armor extends Equipment {
   armorCategory: ArmorCategory;

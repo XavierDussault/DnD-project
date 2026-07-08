@@ -1,15 +1,16 @@
-import { SpeciesName } from '~dtos/enums/species/species-name';
-import { createCharacterFixture } from '../domain/character-fixture';
-import { CharacterSpeciesService } from 'src/character/application/character-species.service';
-import { CharacterProficiencyService } from 'src/character/application/character-proficiencies.service';
-import { CharacterChoiceService } from 'src/character/application/choice/character-choices.service';
 import { Test } from '@nestjs/testing';
+import { CharacterProficiencyService } from 'src/character/application/character-proficiencies.service';
+import { CharacterSpeciesService } from 'src/character/application/character-species.service';
+import { CharacterChoiceService } from 'src/character/application/choice/character-choices.service';
+import { Ability } from '~dtos/enums/ability';
 import { Condition } from '~dtos/enums/conditions';
 import { DamageType } from '~dtos/enums/damage-type';
-import { Ability } from '~dtos/enums/ability';
-import { createSpeciesCoreFixture } from '../domain/species-fixture';
+import { SightType } from '~dtos/enums/sight-type';
 import { Size } from '~dtos/enums/size';
-import { SpecieCore } from '~dtos/constants/species/species';
+import { SpeciesName } from '~dtos/enums/species/species-name';
+import { SpecieCore } from '~dtos/types/species.type';
+import { createCharacterFixture } from '../domain/character-fixture';
+import { createSpeciesCoreFixture } from '../domain/species-fixture';
 
 describe('CharacterSpeciesService', () => {
   let speciesService: CharacterSpeciesService;
@@ -92,7 +93,7 @@ describe('CharacterSpeciesService', () => {
         referenceSpecies.edition,
       );
 
-      expect(character.darkvision).toEqual(120);
+      expect(character.sight[SightType.DARKVISION]).toEqual(120);
     });
 
     it('should assign species size', () => {

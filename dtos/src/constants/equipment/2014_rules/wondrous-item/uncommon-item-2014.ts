@@ -875,7 +875,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       ],
     ),
     name: EquipmentName.GOGGLES_OF_NIGHT,
-    darkvision: 60,
+    sight: { Darkvision: 60, Blindsight: 0, Tremorsense: 0, Truesight: 0 },
   },
   {
     ...base(

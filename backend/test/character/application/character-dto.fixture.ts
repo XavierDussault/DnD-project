@@ -8,6 +8,7 @@ export function createCharacterDtoFixture(
   return {
     id: character.id,
     name: character.name,
+    characterSheetId: character.characterSheetId,
     maxLevel: 1,
     proficiencyBonus: 2,
     background: { ...character.background },
@@ -22,7 +23,7 @@ export function createCharacterDtoFixture(
     classes: character.classes,
     conditionAdvantage: character.conditionAdvantage,
     damageResistance: character.damageResistance,
-    darkvision: character.darkvision,
+    sight: character.sight,
     spellbook: character.spellbook,
     spells: character.spells,
     species: character.species,
@@ -34,12 +35,12 @@ export function createCharacterDtoFixture(
     diceGroups: [
       {
         id: 'diceGroup0',
-        rolls: [...Array.from({length: 6})].map(() => ({
+        rolls: [...Array.from({ length: 6 })].map(() => ({
           dice: [],
         })),
       },
     ],
     inventoryId: character.inventoryId,
-    ...(override),
+    ...override,
   };
 }

@@ -1,6 +1,7 @@
 import { Ability } from "~dtos/enums/ability";
 import { Condition } from "~dtos/enums/conditions";
 import { ProficiencyLevel } from "~dtos/enums/Proficiency-level";
+import { SightType } from "~dtos/enums/sight-type";
 import { SkillName } from "~dtos/enums/skill-name";
 import { SpeedType } from "~dtos/enums/speed-type";
 
@@ -30,11 +31,7 @@ export interface CharacterSheet {
     passivePerception: OverrideScore;
     passiveInvestigation: OverrideScore;
     passiveInsight: OverrideScore;
-    blindsight: OverrideRange;
-    darkvision: OverrideRange;
-    tremorsense: OverrideRange;
-    truesight: OverrideRange;
-  };
+  } & Record<SightType, OverrideRange>;
   skills: Record<SkillName, OverrideSkill>;
 }
 

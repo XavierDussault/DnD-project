@@ -1,8 +1,9 @@
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
 import { useMemo } from "react";
+import Equipment from "~dtos/constants/equipment/equipment";
 import { Character } from "~dtos/dto/character-dto";
 import { CharacterSheet } from "~dtos/dto/character-sheet";
-import { EquipmentItem, Inventory } from "~dtos/dto/inventory";
+import { Inventory } from "~dtos/dto/inventory";
 import { Ability } from "~dtos/enums/ability";
 import { Condition } from "~dtos/enums/conditions";
 import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
@@ -27,22 +28,19 @@ export default function useSavingThrowsAdvantageDisadvantage(
     useCharacterConditions(characterSheet);
 
   return useMemo(() => {
-    const hasItemAdvantage = (item: EquipmentItem) => {
-      const equipment = getReferenceEquipment(item);
+    const hasItemAdvantage = (equipment: Equipment) => {
       return (
-        equipment?.spellSavingThrowAdvantage ||
-        equipment?.spellAndMagicAdvantage ||
-        equipment?.conditionAdvantage?.length
+        equipment.spellSavingThrowAdvantage ||
+        equipment.spellAndMagicAdvantage ||
+        equipment.conditionAdvantage?.length
       );
     };
 
-    const hasItemBonus = (item: EquipmentItem) => {
-      const equipment = getReferenceEquipment(item);
-      return equipment?.savingThrowBonus;
+    const hasItemBonus = (equipment: Equipment) => {
+      return equipment.savingThrowBonus;
     };
 
-    const hasItemDisadvantage = (item: EquipmentItem) => {
-      const equipment = getReferenceEquipment(item);
+    const hasItemDisadvantage = (equipment: Equipment) => {
       return (
         isAbilityWithEquipmentDisadvantage(
           character,
@@ -57,20 +55,15 @@ export default function useSavingThrowsAdvantageDisadvantage(
       );
     };
 
-    const advantageItems = equippedItems
-      .filter(hasItemAdvantage)
+    const resolvedEquipment = equippedItems
       .map(getReferenceEquipment)
       .filter((e) => e !== null);
 
-    const disadvantageItems = equippedItems
-      .filter(hasItemDisadvantage)
-      .map(getReferenceEquipment)
-      .filter((e) => e !== null);
+    const advantageItems = resolvedEquipment.filter(hasItemAdvantage);
 
-    const bonusItems = equippedItems
-      .filter(hasItemBonus)
-      .map(getReferenceEquipment)
-      .filter((e) => e !== null);
+    const disadvantageItems = resolvedEquipment.filter(hasItemDisadvantage);
+
+    const bonusItems = resolvedEquipment.filter(hasItemBonus);
 
     const classFeatures = characterClasses.flatMap((c) => c.unlockedFeatures);
 

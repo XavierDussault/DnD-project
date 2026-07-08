@@ -19,6 +19,7 @@ import AbilityAdvantage from "./ability-advantage.type";
 import { LimitedUse } from "./limited-use.type";
 import { OptionGroup } from "./options.type";
 import RuleReference from "./rule-reference.type";
+import { Sighted } from "./sighted.type";
 import SkillAdvantage from "./skill-advantage.type";
 import { SpeedModifier } from "./speed-modifier.type";
 import { Tool } from "./tool.type";
@@ -64,9 +65,8 @@ export interface SubClass extends Class, DescriptionText {
   proficienciesUpgrades?: Partial<ProficienciesOptions>;
 }
 
-interface BaseFeature extends DescriptionText, SpeedModifier {
+interface BaseFeature extends DescriptionText, SpeedModifier, Sighted {
   name: ClassFeatureName | SubClassFeatureName;
-  darkvision?: number;
   options?: OptionGroup[];
   abilityIncrease?: {
     abilities: Ability[];

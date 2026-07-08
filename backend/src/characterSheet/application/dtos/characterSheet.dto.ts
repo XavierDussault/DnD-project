@@ -8,6 +8,7 @@ import {
 } from '~dtos/dto/character-sheet';
 import { Ability } from '~dtos/enums/ability';
 import { Condition } from '~dtos/enums/conditions';
+import { SightType } from '~dtos/enums/sight-type';
 import { SkillName } from '~dtos/enums/skill-name';
 import { SpeedType } from '~dtos/enums/speed-type';
 
@@ -43,11 +44,7 @@ export class CharacterSheetDto implements CharacterSheet {
       passivePerception: OverrideScore;
       passiveInvestigation: OverrideScore;
       passiveInsight: OverrideScore;
-      blindsight: OverrideRange;
-      darkvision: OverrideRange;
-      tremorsense: OverrideRange;
-      truesight: OverrideRange;
-    },
+    } & Record<SightType, OverrideRange>,
     public skills: Record<SkillName, OverrideSkill>,
   ) {}
 }

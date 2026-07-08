@@ -44,7 +44,7 @@ model Character {
   spellbook               Spell[]
   abilityGenerationMethod String?
   abilityScores           AbilityScores
-  darkvision              Int
+  sight                   Sights
   speed                   Speeds
   size                    String?
   conditionAdvantage      String[]
@@ -162,6 +162,13 @@ type Notes {
   enemies       String?
   backstory     String?
   other         String?
+}
+
+type Sights {
+  Blindsight  Int?
+  Darkvision  Int?
+  Tremorsense Int?
+  Truesight   Int?
 }
 
 type Speeds {
@@ -288,10 +295,10 @@ type CharacterSenses {
   passivePerception    ScoreOverride
   passiveInvestigation ScoreOverride
   passiveInsight       ScoreOverride
-  blindsight           RangeOverride
-  darkvision           RangeOverride
-  tremorsense          RangeOverride
-  truesight            RangeOverride
+  Blindsight           RangeOverride
+  Darkvision           RangeOverride
+  Tremorsense          RangeOverride
+  Truesight            RangeOverride
 }
 
 type CharacterSkills {

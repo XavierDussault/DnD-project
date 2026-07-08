@@ -36,6 +36,7 @@ import { ALL_LANGUAGES } from '~dtos/enums/languages/languages';
 import { Size } from '~dtos/enums/size';
 import { SkillName } from '~dtos/enums/skill-name';
 import { SpeciesName } from '~dtos/enums/species/species-name';
+import { Sights } from '~dtos/types/sights.type';
 import { Speeds } from '~dtos/types/speeds.type';
 import Spell from '~dtos/types/spell.type';
 
@@ -75,7 +76,7 @@ export type CharacterBaseData = {
   damageResistance: DamageType[];
   damageImmunity: DamageType[];
   diceGroups: DiceGroup[];
-  darkvision: number;
+  sight: Sights;
   inventoryId: string;
   characterSheetId: string;
 };
@@ -272,7 +273,7 @@ export abstract class BaseCharacterRepository<TDbModel>
       damageResistance: character.damageResistance,
       damageImmunity: character.damageImmunity,
       diceGroups: character.diceGroups,
-      darkvision: character.darkvision,
+      sight: character.sight,
       inventoryId: character.inventoryId,
       characterSheetId: character.characterSheetId,
     };

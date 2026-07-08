@@ -34,7 +34,7 @@ export class CharacterAssembler {
         character.choices,
         character.abilityScores,
       ),
-      character.darkvision,
+      character.sight,
       character.conditionAdvantage,
       this.characterStatsService.getClassConditionModifiers(character),
       Array.from(

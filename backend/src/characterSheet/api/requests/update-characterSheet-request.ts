@@ -200,22 +200,22 @@ export class SensesDto {
   @IsOptional()
   @ValidateNested()
   @Type(() => OverrideRangeDto)
-  blindsight: OverrideRangeDto;
+  Blindsight: OverrideRangeDto;
 
   @IsOptional()
   @ValidateNested()
   @Type(() => OverrideRangeDto)
-  darkvision: OverrideRangeDto;
+  Darkvision: OverrideRangeDto;
 
   @IsOptional()
   @ValidateNested()
   @Type(() => OverrideRangeDto)
-  tremorsense: OverrideRangeDto;
+  Tremorsense: OverrideRangeDto;
 
   @IsOptional()
   @ValidateNested()
   @Type(() => OverrideRangeDto)
-  truesight: OverrideRangeDto;
+  Truesight: OverrideRangeDto;
 }
 
 export class UpdateCharacterSheetRequest implements Request {

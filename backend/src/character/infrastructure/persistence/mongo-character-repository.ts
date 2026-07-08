@@ -5,6 +5,7 @@ import {
 } from 'src/character/domain/base-character-repository';
 import { Character } from 'src/character/domain/character';
 import { PrismaService } from 'src/prisma/prisma.service';
+import { Sights } from '~dtos/types/sights.type';
 export interface CharacterModel {
   id: string;
   accountId: string;
@@ -76,7 +77,7 @@ export interface CharacterModel {
       overrideScore: number | null;
     }
   >;
-  darkvision: number;
+  sight: Sights;
   speed: Record<string, number>;
   size?: string | null;
   conditionAdvantage: string[];

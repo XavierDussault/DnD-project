@@ -231,7 +231,7 @@ export const RARE_ITEMS: Equipment[] = [
         fr: "contre le poison",
       },
     ],
-    darkvision: 60,
+    sight: { Darkvision: 60, Blindsight: 0, Tremorsense: 0, Truesight: 0 },
     abilitiesBonus: [{ ability: Ability.CONSTITUTION, bonus: 2 }],
     skillAdvantage: [
       {
@@ -1092,8 +1092,8 @@ export const RARE_ITEMS: Equipment[] = [
         "Cette robe est ornée de motifs en forme d'œil. En la portant, vous bénéficiez des avantages suivants:",
         createUnorderedListDescription([
           "La robe vous permet de voir dans toutes les directions, et vous avez un avantage aux jets de Sagesse (Perception) qui reposent sur la vue.",
-          "You have darkvision out to a range of 120 feet.",
-          "You can see invisible creatures and objects, as well as see into the Ethereal Plane, out to a range of 120 feet.",
+          "Vous bénéficiez d'une vision dans le noir jusqu'à une portée de 120 pieds.",
+          "Vous pouvez voir les créatures et les objets invisibles, ainsi que voir dans le Plan Éthérique, jusqu'à une portée de 120 pieds.",
         ]),
         "Les yeux dessinés sur la robe ne peuvent être ni fermés ni détournés. Bien que vous puissiez fermer ou détourner les yeux, cela n'est jamais considéré comme une action commise lorsque vous portez cette robe.",
         "Un sort de Lumière lancé sur la robe ou un sort de Lumière du jour lancé à moins de 5 pieds de la robe vous rend aveugle pendant 1 minute. À la fin de chacun de vos tours, vous pouvez effectuer un jet de sauvegarde de Constitution (DC 11 pour Lumière ou DC 15 pour la Lumière du jour); en cas de réussite, la cécité prend fin.",
@@ -1101,7 +1101,7 @@ export const RARE_ITEMS: Equipment[] = [
       true,
     ),
     name: EquipmentName.ROBE_OF_EYES,
-    darkvision: 120,
+    sight: { Darkvision: 120, Blindsight: 0, Tremorsense: 0, Truesight: 0 },
     skillAdvantage: [
       {
         name: SkillName.PERCEPTION,

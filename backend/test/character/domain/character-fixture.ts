@@ -9,6 +9,7 @@ export function createCharacterFixture(
   return {
     id: 'character-id',
     accountId: 'account-id',
+    characterSheetId: 'character-sheet-id',
     xp: 0,
     maxLevel: 1,
     proficiencyBonus: 2,
@@ -28,7 +29,7 @@ export function createCharacterFixture(
       classSelection: [],
       species: [],
       abilityScores: [],
-      equipment:[],
+      equipment: [],
     },
     proficiencies: {
       armor: [],
@@ -48,7 +49,12 @@ export function createCharacterFixture(
       Strength: { bonus: 0 },
       Wisdom: { bonus: 0 },
     },
-    darkvision: 0,
+    sight: {
+      Darkvision: 0,
+      Blindsight: 0,
+      Tremorsense: 0,
+      Truesight: 0,
+    },
     conditionAdvantage: [],
     damageResistance: [],
     conditionImmunity: [],
@@ -56,12 +62,13 @@ export function createCharacterFixture(
     diceGroups: [
       {
         id: 'diceGroup0',
-        rolls: [...Array.from({length: 6})].map(() => ({
+        rolls: [...Array.from({ length: 6 })].map(() => ({
           dice: [],
         })),
       },
     ],
-      inventoryId: 'inventory-id',
+    inventoryId: 'inventory-id',
+    speed: { Burrowing: 0, Climbing: 0, Flying: 0, Swimming: 0, Walking: 30 },
     ...character,
   };
 }

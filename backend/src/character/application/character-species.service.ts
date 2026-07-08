@@ -1,6 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
+import { SightType } from '~dtos/enums/sight-type';
 import { SpeciesName } from '~dtos/enums/species/species-name';
-import { Specie, SpecieCore } from "~dtos/types/species.type";
+import { Specie, SpecieCore } from '~dtos/types/species.type';
 import {
   findGlobalSpecies,
   mergeSpeciesFeatures,
@@ -53,11 +54,12 @@ export class CharacterSpeciesService {
 
     character.speed = parentSpecies.speed;
 
-    const maxDarkvision = Math.max(
-      0,
-      ...newSpeciesFeatures.map((feat) => feat.darkvision ?? 0),
-    );
-    character.darkvision = maxDarkvision;
+    for (const sightType of Object.values(SightType)) {
+      character.sight[sightType] = Math.max(
+        0,
+        ...newSpeciesFeatures.map((feat) => feat.sight?.[sightType] ?? 0),
+      );
+    }
 
     character.size = parentSpecies.size;
 

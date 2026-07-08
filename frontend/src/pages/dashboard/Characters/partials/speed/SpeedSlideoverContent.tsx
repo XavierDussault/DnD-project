@@ -76,13 +76,7 @@ export default function SpeedSlideoverContent({
 
   return (
     <>
-      <div
-        className={`mt-2.5 border-t border-theme-1/60 pt-2.5 ${
-          characterSheet.armorClass.currentAC.score === null
-            ? "opacity-100"
-            : "opacity-40"
-        }`}
-      >
+      <div className="mt-2.5 border-t border-theme-1/60 pt-2.5">
         <div className="flex flex-col gap-1">
           {visibleSpeedTypes.map((speedType) => {
             const suppressed = isSpeedSuppressed(speedType);

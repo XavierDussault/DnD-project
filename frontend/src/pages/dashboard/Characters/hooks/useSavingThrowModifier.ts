@@ -21,10 +21,10 @@ export default function useSavingThrowModifier(
 
   const { equippedItems } = useCharacterEquippedItems(character);
 
-  const abilityModifier = getAbilityScoreModifier(
-    ability,
-    character.abilityScores,
-    equippedItems,
+  const abilityModifier = useMemo(
+    () =>
+      getAbilityScoreModifier(ability, character.abilityScores, equippedItems),
+    [ability, character.abilityScores, equippedItems],
   );
 
   const isProficient = useMemo(
@@ -49,26 +49,36 @@ export default function useSavingThrowModifier(
     character,
   );
 
-  const overrided = Boolean(magicBonus.score || additionalBonus.score);
-  const proficiencyLevelOverrided = Boolean(sheetProficiencyLevel?.level);
+  return useMemo(() => {
+    const overrided = Boolean(magicBonus.score || additionalBonus.score);
+    const proficiencyLevelOverrided = Boolean(sheetProficiencyLevel?.level);
 
-  if (overrideScore.score) {
+    if (overrideScore.score) {
+      return {
+        proficiencyLevel,
+        proficiencyLevelOverrided,
+        modifier: overrideScore.score,
+        overrided: true,
+      };
+    }
+
     return {
       proficiencyLevel,
       proficiencyLevelOverrided,
-      modifier: overrideScore.score,
-      overrided: true,
+      overrided,
+      modifier:
+        abilityModifier +
+        proficiencyBonus +
+        (magicBonus.score ?? 0) +
+        (additionalBonus.score ?? 0),
     };
-  }
-
-  return {
+  }, [
+    abilityModifier,
+    proficiencyBonus,
     proficiencyLevel,
-    proficiencyLevelOverrided,
-    overrided,
-    modifier:
-      abilityModifier +
-      proficiencyBonus +
-      (magicBonus.score ?? 0) +
-      (additionalBonus.score ?? 0),
-  };
+    magicBonus.score,
+    additionalBonus.score,
+    overrideScore.score,
+    sheetProficiencyLevel,
+  ]);
 }

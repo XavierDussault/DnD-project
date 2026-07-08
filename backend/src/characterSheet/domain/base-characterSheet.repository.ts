@@ -1,5 +1,6 @@
 import { Ability } from '~dtos/enums/ability';
 import { Condition } from '~dtos/enums/conditions';
+import { SightType } from '~dtos/enums/sight-type';
 import { SpeedType } from '~dtos/enums/speed-type';
 import {
   transformConditionsFromPrisma,
@@ -48,11 +49,7 @@ export type CharacterSheetBaseData = {
     passivePerception: OverrideScore;
     passiveInvestigation: OverrideScore;
     passiveInsight: OverrideScore;
-    blindsight: OverrideRange;
-    darkvision: OverrideRange;
-    tremorsense: OverrideRange;
-    truesight: OverrideRange;
-  };
+  } & Record<SightType, OverrideRange>;
   skills: Record<
     string,
     {

@@ -326,7 +326,7 @@ export class CharacterService {
         [Ability.WISDOM]: this.BASE_ABILITY_SCORE,
         [Ability.CHARISMA]: this.BASE_ABILITY_SCORE,
       },
-      darkvision: 0,
+      sight: { Darkvision: 0, Blindsight: 0, Tremorsense: 0, Truesight: 0 },
       conditionAdvantage: [],
       conditionImmunity: [],
       damageResistance: [],

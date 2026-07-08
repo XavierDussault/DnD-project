@@ -11,6 +11,7 @@ import SpeciesFeatureNameText from "../Species/SpeciesFeatureNameText";
 import ConditionEntries from "./ConditionEntries";
 import ConditionText from "./ConditionText";
 import ProficiencyLevelText from "./ProficiencyLevelText";
+import SightTypeText from "./SightTypeText";
 import SpeedTypeText from "./SpeedTypeText";
 
 export default interface CharacterSheetText {
@@ -69,6 +70,34 @@ export default interface CharacterSheetText {
       speedDistance: string;
       sourcePlaceholder: string;
     };
+  };
+  senses: {
+    senses: string;
+    additionalSenses: string;
+    passivePerception: string;
+    passiveInvestigation: string;
+    passiveInsight: string;
+    sightsTypes: SightTypeText;
+    feet: string;
+    form: {
+      customizationTitle: string;
+      sourcePlaceholder: string;
+      distance: string;
+      scorePlaceholder: string;
+      passivePerception: string;
+      passiveInvestigation: string;
+      passiveInsight: string;
+    };
+    passiveChecks: string;
+    passiveChecksDescription: string;
+    specialSenses: string;
+    blindsightDescription: string;
+    eyelessCreatures: string;
+    naturallyBlindMonster: string;
+    darkvisionDescription: string;
+    tremorsenseDescription: string;
+    tremorsenseUsage: string;
+    truesightDescription: string;
   };
   conditions: {
     conditions: string;

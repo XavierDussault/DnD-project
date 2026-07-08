@@ -10,6 +10,7 @@ import { Language } from "~dtos/enums/languages/languages";
 import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
 import ConditionAdvantage from "./condition-advantage.type";
 import { LimitedUse } from "./limited-use.type";
+import { Sights } from "./sights.type";
 import SkillAdvantage from "./skill-advantage.type";
 import { SpeedModifier } from "./speed-modifier.type";
 
@@ -60,6 +61,6 @@ export default interface EquipmentBuff {
     unarmoredArmorClass?: number;
     proficiencyBonus?: number;
     languages?: Language[];
-    darkvision?: number;
+    sight?: Sights;
   } & SpeedModifier;
 }

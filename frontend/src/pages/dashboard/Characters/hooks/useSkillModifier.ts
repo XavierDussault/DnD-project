@@ -9,6 +9,7 @@ import { ProficiencyLevel } from "~dtos/enums/Proficiency-level";
 import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
 import useCharacterClasses from "./useCharacterClasses";
 import useProficiencyLevelModifier from "./useProficiencyLevelModifier";
+import useSkillAdvantageDisadvantage from "./useSkillAdvantageDisadvantage";
 
 export default function useSkillModifier(
   character: Character,
@@ -25,6 +26,13 @@ export default function useSkillModifier(
     statOverride,
     proficiencyLevel: sheetProficiencyLevel,
   } = characterSheet.skills[skill.name];
+
+  const { hasAdvantage, hasDisadvantage } = useSkillAdvantageDisadvantage(
+    character,
+    characterSheet,
+    equippedItems,
+    skill,
+  );
 
   const skillAbility = statOverride.ability ?? skill.modifier;
   const abilityModifier = getAbilityScoreModifier(
@@ -91,6 +99,8 @@ export default function useSkillModifier(
       proficiencyLevel,
       proficiencyLevelOverrided,
       abilityOverride,
+      hasAdvantage,
+      hasDisadvantage,
       modifier: overrideScore.score,
       overrided: true,
     };
@@ -102,6 +112,8 @@ export default function useSkillModifier(
     proficiencyLevelOverrided,
     abilityOverride,
     overrided,
+    hasAdvantage,
+    hasDisadvantage,
     modifier:
       abilityModifier +
       proficiencyBonus +
