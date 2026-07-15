@@ -1,24 +1,25 @@
 import SectionText from "@/locales/interfaces/SourceCategoryText";
 import {
-    CSSProperties,
-    RefObject,
-    useEffect,
-    useLayoutEffect,
-    useState,
+  CSSProperties,
+  RefObject,
+  useEffect,
+  useLayoutEffect,
+  useState,
 } from "react";
 import { createPortal } from "react-dom";
-import { ControllerRenderProps } from "react-hook-form";
+import { ControllerRenderProps, FieldValues } from "react-hook-form";
 import { Option, SectionedOptions } from "~dtos/types/options.type";
 import SelectOption from "./SelectOption";
 
 interface DropdownProps {
   readonly dropdownRef?: RefObject<HTMLDivElement | null>;
   readonly anchorRef?: RefObject<HTMLElement | null>;
-  readonly field: ControllerRenderProps<any, string>;
+  readonly field: ControllerRenderProps<FieldValues, string>;
   readonly emptyOption: Option;
   readonly options: Option[] | SectionedOptions[];
   readonly allowEmpty?: boolean;
   readonly sectionsText: SectionText;
+  readonly getSectionLabel?: (section: string) => string;
   readonly value?: string | null;
   readonly isOpen: boolean;
   readonly openDirection: string;
@@ -35,6 +36,7 @@ export default function Dropdown({
   options,
   allowEmpty,
   sectionsText,
+  getSectionLabel = undefined,
   value = undefined,
   isOpen,
   openDirection,
@@ -67,7 +69,7 @@ export default function Dropdown({
 
   useEffect(() => {
     if (!isOpen) {
-      return () => { };
+      return () => {};
     }
 
     const handleScroll = (event: Event) => {
@@ -107,25 +109,31 @@ export default function Dropdown({
     if (options[0] && "section" in options[0]) {
       return (options as SectionedOptions[]).map((section, sectionIndex) => {
         const sectionKey = sectionIndex;
+        const sectionLabel =
+          getSectionLabel?.(section.section) ??
+          sectionsText[section.section as keyof SectionText] ??
+          section.section;
         return (
           section.options.length > 0 && (
             <div key={sectionKey}>
-              <option className="px-3 py-1 font-bold">
-                {sectionsText[section.section as keyof SectionText]}
-              </option>
-              {(sortOptions ? [...section.options].sort(optionsSort) : section.options).map((option, index) =>
-                renderOption(
-                  option,
-                  `${sectionKey}_${index}_${option.value}`,
-                ),
+              <option className="px-3 py-1 font-bold">{sectionLabel}</option>
+              {(sortOptions
+                ? [...section.options].sort(optionsSort)
+                : section.options
+              ).map((option, index) =>
+                renderOption(option, `${sectionKey}_${index}_${option.value}`),
               )}
             </div>
           )
         );
       });
     }
-    const optionsList: Option[] = sortOptions ? [...(options as Option[])].sort(optionsSort) : (options as Option[]);
-    return optionsList.map((option, index) => renderOption(option, `${index}_${option.value}`));
+    const optionsList: Option[] = sortOptions
+      ? [...(options as Option[])].sort(optionsSort)
+      : (options as Option[]);
+    return optionsList.map((option, index) =>
+      renderOption(option, `${index}_${option.value}`),
+    );
   };
 
   const renderOption = (option: Option, key: string) => {
@@ -142,8 +150,9 @@ export default function Dropdown({
   const dropdown = (
     <div
       style={style}
-      className={`z-100! overflow-hidden rounded-md bg-white shadow-lg transition-all duration-200 ${isOpen ? "max-h-50 border" : "max-h-0"
-        }`}
+      className={`z-100! overflow-hidden rounded-md bg-white shadow-lg transition-all duration-200 ${
+        isOpen ? "max-h-50 border" : "max-h-0"
+      }`}
     >
       <div ref={dropdownRef} className="overflow-hidden">
         <div

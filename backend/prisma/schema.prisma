@@ -216,7 +216,7 @@ type InventoryContentItem {
 }
 
 model CharacterSheet {
-  id                String                @id @map("_id")
+  id                String                 @id @map("_id")
   characterId       String?
   heroicInspiration Boolean
   hitPoints         CharacterHitPoints
@@ -227,6 +227,7 @@ model CharacterSheet {
   savingThrows      CharacterSavingThrows
   senses            CharacterSenses
   skills            CharacterSkills
+  proficiencies     CharacterProficiencies
 }
 
 type CharacterHitPoints {
@@ -322,6 +323,13 @@ type CharacterSkills {
   Survival       SkillOverride
 }
 
+type CharacterProficiencies {
+  armor     CharacterProficiency[]
+  weapons   CharacterProficiency[]
+  tools     CharacterProficiency[]
+  languages CharacterProficiency[]
+}
+
 type SkillOverride {
   overrideScore    ScoreOverride
   magicBonus       ScoreOverride
@@ -353,4 +361,9 @@ type RangeOverride {
 type AbilityOverride {
   ability String?
   notes   String?
+}
+
+type CharacterProficiency {
+  name  String
+  notes String?
 }

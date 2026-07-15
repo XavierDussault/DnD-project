@@ -44,11 +44,13 @@ export default function useSavingThrowsAdvantageDisadvantage(
       return (
         isAbilityWithEquipmentDisadvantage(
           character,
+          characterSheet,
           Ability.DEXTERITY,
           equipment,
         ) ||
         isAbilityWithEquipmentDisadvantage(
           character,
+          characterSheet,
           Ability.STRENGTH,
           equipment,
         )
@@ -122,9 +124,10 @@ export default function useSavingThrowsAdvantageDisadvantage(
     characterClasses,
     speciesFeatures,
     character,
-    text,
-    lang,
     activeConditions,
     exhaustionLevel,
+    text,
+    lang,
+    characterSheet,
   ]);
 }

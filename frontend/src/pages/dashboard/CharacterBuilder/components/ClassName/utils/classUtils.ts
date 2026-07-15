@@ -413,3 +413,35 @@ export function buildProficiencyFeature(
 
   return feature;
 }
+
+export function formatManualProficiencyEntries<T extends string>(
+  items: { name: T | string; notes?: string }[],
+  text: Partial<Record<T, string>>,
+  enumValues: readonly T[],
+): string[] {
+  return items.map((item) => {
+    const isKnown = (enumValues as readonly string[]).includes(item.name);
+    const label = isKnown ? text[item.name as T] ?? item.name : item.name;
+    return item.notes ? `${label} (${item.notes})` : label;
+  });
+}
+
+export function mergeAndSortProficiencies(
+  lists: string[][],
+  lang: string,
+): string {
+  const seen = new Set<string>();
+  const merged: string[] = [];
+
+  for (const list of lists) {
+    for (const label of list) {
+      const key = label.toLowerCase();
+      if (!seen.has(key)) {
+        seen.add(key);
+        merged.push(label);
+      }
+    }
+  }
+
+  return merged.sort((a, b) => a.localeCompare(b, lang)).join(", ");
+}

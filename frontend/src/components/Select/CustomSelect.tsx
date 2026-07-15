@@ -1,6 +1,6 @@
 import SectionText from "@/locales/interfaces/SourceCategoryText";
 import { useEffect, useRef, useState } from "react";
-import { Control, Controller } from "react-hook-form";
+import { Control, Controller, FieldValues } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { twMerge } from "tailwind-merge";
 import { Option, SectionedOptions } from "~dtos/types/options.type";
@@ -14,7 +14,7 @@ interface Props {
   readonly label?: string;
   readonly description?: string;
   readonly options: Option[] | SectionedOptions[];
-  readonly control?: Control<any, unknown>;
+  readonly control?: Control<FieldValues, unknown>;
   readonly value?: string | null;
   readonly placeholder?: string;
   readonly className?: string;
@@ -22,6 +22,7 @@ interface Props {
   readonly allowEmpty?: boolean;
   readonly hasRequiredValue?: boolean;
   readonly sortOptions?: boolean;
+  readonly getSectionLabel?: (section: string) => string;
 }
 
 function CustomSelect({
@@ -38,6 +39,7 @@ function CustomSelect({
   allowEmpty = false,
   hasRequiredValue = true,
   sortOptions = true,
+  getSectionLabel = undefined,
 }: Props) {
   const [isOpen, setIsOpen] = useState(false);
   const [openDirection, setOpenDirection] = useState("down");
@@ -78,8 +80,11 @@ function CustomSelect({
         const spaceAbove = rect.top;
 
         if (spaceBelow < height && spaceAbove > spaceBelow) {
+          // The dropdown direction is derived from DOM measurements.
+          // eslint-disable-next-line react-hooks/set-state-in-effect
           setOpenDirection("up");
         } else {
+          // eslint-disable-next-line react-hooks/set-state-in-effect
           setOpenDirection("down");
         }
       }
@@ -163,6 +168,7 @@ function CustomSelect({
               field={field}
               options={options}
               sectionsText={sectionsText}
+              getSectionLabel={getSectionLabel}
               allowEmpty={allowEmpty}
               isOpen={isOpen}
               openDirection={openDirection}

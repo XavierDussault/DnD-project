@@ -3,10 +3,15 @@ import AbilityAdvantage from "~dtos/types/ability-advantage.type";
 import AbilityText from "../../Character/AbilityText";
 import ClassFeatureText from "../../Character/ClassFeatureText";
 import FeatText from "../../Character/FeatText";
+import LanguageText from "../../Character/LanguageText";
 import SkillsText from "../../Character/SkillsText";
 import FormsText from "../../FormsText";
 import AbilityScoreSummaryText from "../AbiltyScores/AbilityScoreSummaryText";
+import ArmorCategoryText from "../Equipment/ArmorCategoryText";
+import ArmorText from "../Equipment/ArmorText";
 import { AllEquipmentNamesText } from "../Equipment/EquipmentCardText";
+import ToolsText from "../Equipment/ToolsText";
+import WeaponsText from "../Equipment/WeaponsText";
 import SpeciesFeatureNameText from "../Species/SpeciesFeatureNameText";
 import ConditionEntries from "./ConditionEntries";
 import ConditionText from "./ConditionText";
@@ -156,6 +161,30 @@ export default interface CharacterSheetText {
         additionalBonus: string;
         sourcePlaceholder: string;
       };
+    };
+  };
+  proficiencies: {
+    proficienciesAndTraining: string;
+    none: string;
+    armor: string;
+    weapons: string;
+    tools: string;
+    languages: string;
+    armorTypes: ArmorText;
+    armorCategories: ArmorCategoryText;
+    weaponNames: WeaponsText;
+    toolNames: ToolsText;
+    languageNames: LanguageText;
+    slideover: {
+      sourcePlaceholder: string;
+      enterName: string;
+      removeProficiency: string;
+      addNewProficiencies: string;
+      selectOptions: FormsText;
+      existing: string;
+      custom: string;
+      customTool: (suffix: number) => string;
+      customLanguage: (suffix: number) => string;
     };
   };
   skills: {

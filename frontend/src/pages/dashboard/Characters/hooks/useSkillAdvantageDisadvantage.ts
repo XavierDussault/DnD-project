@@ -32,7 +32,12 @@ export default function useSkillAdvantageDisadvantage(
       const equipment = getReferenceEquipment(item);
       return (
         (equipment?.skillDisadvantage?.some((s) => s.name === skill.name) ||
-          hasEquipmentDisadvantage(character, skill, equipment)) ??
+          hasEquipmentDisadvantage(
+            character,
+            characterSheet,
+            skill,
+            equipment,
+          )) ??
         false
       );
     };
@@ -86,11 +91,12 @@ export default function useSkillAdvantageDisadvantage(
       hasConditionDisadvantage,
     };
   }, [
-    character,
-    characterClasses,
     equippedItems,
-    skill,
+    characterClasses,
+    character,
     activeConditions,
     exhaustionLevel,
+    skill,
+    characterSheet,
   ]);
 }

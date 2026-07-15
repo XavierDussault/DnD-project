@@ -1,9 +1,14 @@
 import { Ability } from '~dtos/enums/ability';
 import { Condition } from '~dtos/enums/conditions';
+import { ArmorCategoryName } from '~dtos/enums/equipment/armor-category-name';
+import { ToolName } from '~dtos/enums/equipment/tools/tool-name';
+import { WeaponGroupName } from '~dtos/enums/equipment/weapon-classification';
+import { LanguageName } from '~dtos/enums/languages/language-name';
 import { ProficiencyLevel } from '~dtos/enums/Proficiency-level';
 import { SkillName } from '~dtos/enums/skill-name';
 import { SpeedType } from '~dtos/enums/speed-type';
 import {
+  CharacterProficiencies,
   OverrideSavingThrow,
   OverrideScore,
   OverrideSkill,
@@ -93,9 +98,9 @@ export const transformSkillsFromPrisma = (
       additionalBonus: skillData.additionalBonus,
       proficiencyLevel: {
         level: skillData.proficiencyLevel?.level
-          ? (Object.values(ProficiencyLevel).find(
+          ? Object.values(ProficiencyLevel).find(
               (pf) => pf === skillData.proficiencyLevel.level,
-            ) as ProficiencyLevel)
+            )
           : undefined,
         notes: skillData.proficiencyLevel?.notes,
       },
@@ -200,4 +205,44 @@ export const transformSpeedsFromPrisma = (
   }
 
   return transformed;
+};
+
+const mapProficiencyList = <T extends string>(
+  items: { name: string; notes?: string }[] | undefined,
+  enumValues: readonly T[],
+): { name: T; notes?: string }[] => {
+  if (!items) {
+    return [];
+  }
+
+  return items.map((item) => {
+    const matched = enumValues.find((value) => value === item.name);
+    return {
+      name: (matched ?? item.name) as T,
+      notes: item.notes,
+    };
+  });
+};
+
+export const transformProficienciesFromPrisma = (proficiencies: {
+  armor?: { name: string; notes?: string }[];
+  weapons?: { name: string; notes?: string }[];
+  tools?: { name: string; notes?: string }[];
+  languages?: { name: string; notes?: string }[];
+}): CharacterProficiencies => {
+  return {
+    armor: mapProficiencyList(
+      proficiencies.armor,
+      Object.values(ArmorCategoryName),
+    ),
+    weapons: mapProficiencyList(
+      proficiencies.weapons,
+      Object.values(WeaponGroupName),
+    ),
+    tools: mapProficiencyList(proficiencies.tools, Object.values(ToolName)),
+    languages: mapProficiencyList(
+      proficiencies.languages,
+      Object.values(LanguageName),
+    ),
+  };
 };

@@ -15,6 +15,7 @@ import { AllEquipmentNamesText } from "@/locales/interfaces/CharacterBuilder/Equ
 import EquipmentTypeText from "@/locales/interfaces/CharacterBuilder/Equipment/EquipmentTypeText";
 import Equipment, { Armor, Weapon } from "~dtos/constants/equipment/equipment";
 import { Character } from "~dtos/dto/character-dto";
+import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { EquipmentItem, Inventory } from "~dtos/dto/inventory";
 import { DamageType } from "~dtos/enums/damage-type";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
@@ -249,24 +250,30 @@ function isToolEquipment(equipmentType: EquipmentType): boolean {
 function checkArmorProficiency(
   equipment: Equipment,
   character: Character,
+  characterSheet: CharacterSheet,
 ): boolean {
+  const armor = equipment as Armor;
+
   return (
-    character.proficiencies.armor.includes(
-      (equipment as Armor).armorCategory.armorType,
-    ) || (equipment as Armor).alwaysProficient
+    character.proficiencies.armor.includes(armor.armorCategory.armorType) ||
+    armor.alwaysProficient ||
+    characterSheet.proficiencies.armor.some(
+      (proficiency) => proficiency.name === armor.armorCategory.name,
+    )
   );
 }
 
 function checkWeaponProficiency(
   equipment: Equipment,
   character: Character,
+  characterSheet: CharacterSheet,
 ): boolean {
+  const weapon = equipment as Weapon;
   return (
-    character.proficiencies.weapons.includes(
-      (equipment as Weapon).weaponGroup.category,
-    ) ||
-    character.proficiencies.weapons.includes(
-      (equipment as Weapon).weaponGroup.name,
+    character.proficiencies.weapons.includes(weapon.weaponGroup.category) ||
+    character.proficiencies.weapons.includes(weapon.weaponGroup.name) ||
+    characterSheet.proficiencies.weapons.some(
+      (proficiency) => proficiency.name === weapon.weaponGroup.name,
     )
   );
 }
@@ -274,19 +281,28 @@ function checkWeaponProficiency(
 function checkToolProficiency(
   equipment: Equipment,
   character: Character,
+  characterSheet: CharacterSheet,
 ): boolean {
-  return character.proficiencies.tools.some(
-    (tool) =>
-      tool.name === equipment.name ||
-      tool.name === (equipment as Vehicle).toolName,
+  return (
+    character.proficiencies.tools.some(
+      (tool) =>
+        tool.name === equipment.name ||
+        tool.name === (equipment as Vehicle).toolName,
+    ) ||
+    characterSheet.proficiencies.tools.some(
+      (tool) =>
+        tool.name === equipment.name ||
+        tool.name === (equipment as Vehicle).toolName,
+    )
   );
 }
 
 export function isProficientWith(
   equipment: Equipment,
   character?: Character,
+  characterSheet?: CharacterSheet,
 ): boolean {
-  if (!character) {
+  if (!character || !characterSheet) {
     return false;
   }
 
@@ -299,10 +315,11 @@ export function isProficientWith(
   }
 
   const isProficientArmor =
-    isArmor && checkArmorProficiency(equipment, character);
+    isArmor && checkArmorProficiency(equipment, character, characterSheet);
   const isProficientWeapon =
-    isWeapon && checkWeaponProficiency(equipment, character);
-  const isProficientTool = isTool && checkToolProficiency(equipment, character);
+    isWeapon && checkWeaponProficiency(equipment, character, characterSheet);
+  const isProficientTool =
+    isTool && checkToolProficiency(equipment, character, characterSheet);
 
   return isProficientArmor || isProficientWeapon || isProficientTool;
 }

@@ -75,38 +75,29 @@ export default function SensesSlideoverContent({
     <>
       <div className="mt-2.5 border-t border-theme-1/60 pt-2.5">
         <div className="flex flex-col gap-1">
-          <div className="flex items-center">
-            <span className="mr-1.25">{`${text.passivePerception}:`}</span>
-            <span className="font-roboto-condensed text-sm font-bold">
-              <span className="text-[#12181c]">
-                <span>
-                  {characterSheet.senses.passivePerception?.score ??
-                    passiveSkills.passivePerception}
+          {(
+            Object.entries(passiveSkills) as [
+              keyof typeof passiveSkills,
+              number,
+            ][]
+          ).map(([passiveSkill, passiveSkillData]) => (
+            <div className="flex items-center" key={passiveSkill}>
+              <span className="mr-1.25">{`${text[passiveSkill]}:`}</span>
+              <span className="font-roboto-condensed text-sm font-bold">
+                <span className="text-[#12181c]">
+                  <span>
+                    {characterSheet.senses[passiveSkill]?.score ??
+                      passiveSkillData}
+                  </span>
                 </span>
               </span>
-            </span>
-            {characterSheet.senses.passivePerception?.notes && (
-              <span className="ml-2.5 flex-1 text-[#75838b]">
-                {`(${characterSheet.senses.passivePerception?.notes})`}
-              </span>
-            )}
-          </div>
-          <div className="flex items-center">
-            <span className="mr-1.25">{`${text.passiveInvestigation}:`}</span>
-            <span className="font-roboto-condensed text-sm font-bold">
-              <span className="text-[#12181c]">
-                <span>
-                  {characterSheet.senses.passiveInvestigation?.score ??
-                    passiveSkills.passiveInvestigation}
+              {characterSheet.senses[passiveSkill]?.notes && (
+                <span className="ml-2.5 flex-1 text-[#75838b]">
+                  {`(${characterSheet.senses[passiveSkill]?.notes})`}
                 </span>
-              </span>
-            </span>
-            {characterSheet.senses.passiveInvestigation?.notes && (
-              <span className="ml-2.5 flex-1 text-[#75838b]">
-                {`(${characterSheet.senses.passiveInvestigation?.notes})`}
-              </span>
-            )}
-          </div>
+              )}
+            </div>
+          ))}
           <div className="flex items-center">
             <span className="mr-1.25">{`${text.passiveInsight}:`}</span>
             <span className="font-roboto-condensed text-sm font-bold">
@@ -175,7 +166,7 @@ export default function SensesSlideoverContent({
                       )
                     }
                     min={0}
-                    max={10000}
+                    max={"range" in senseData ? 10000 : 50}
                     step={1}
                     placeholder={
                       "range" in senseData

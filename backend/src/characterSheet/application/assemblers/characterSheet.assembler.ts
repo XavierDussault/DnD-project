@@ -17,6 +17,7 @@ export class CharacterSheetAssembler {
       characterSheet.savingThrows,
       characterSheet.senses,
       characterSheet.skills,
+      characterSheet.proficiencies,
     );
   }
 }

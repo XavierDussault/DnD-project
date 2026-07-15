@@ -2,8 +2,12 @@ import { CHARACTER_SHEET_KEY } from "@/utils/query-keys";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { useErrorBoundary } from "react-error-boundary";
+import { ProficiencySection } from "~dtos/dto/character-sheet";
+import { AddProficiencyRequest } from "~dtos/requests/characterSheet/add-proficiency-request";
 import { UpdateCharacterSheetRequest } from "~dtos/requests/characterSheet/update-characterSheet-request";
 import {
+  addProficiencyToSheet,
+  deleteProficiencyFromSheet,
   getCharacterSheet,
   updateCharacterSheet,
 } from "../services/character-sheet-service";
@@ -35,23 +39,45 @@ function useCharacterSheet(characterSheetId = "") {
     updateCharacterSheet(characterSheetId, data),
   );
 
+  const addProficiency = useGenericMutation<{
+    section: ProficiencySection;
+    data: AddProficiencyRequest;
+  }>(({ section, data }) =>
+    addProficiencyToSheet(characterSheetId, section, data),
+  );
+
+  const removeProficiency = useGenericMutation<{
+    section: ProficiencySection;
+    index: number;
+  }>(({ section, index }) =>
+    deleteProficiencyFromSheet(characterSheetId, section, index),
+  );
+
   if (fetchCharacterError && fetchCharacterError.response?.status !== 403) {
     showBoundary(fetchCharacterError);
   }
 
-  const isPending = [fetchCharacterPending, updateSheet.isPending].some(
-    Boolean,
-  );
+  const isPending = [
+    fetchCharacterPending,
+    updateSheet.isPending,
+    addProficiency.isPending,
+    removeProficiency.isPending,
+  ].some(Boolean);
 
-  const error = [fetchCharacterError, updateSheet.error].find(
-    (err) => err !== null && err !== undefined,
-  );
+  const error = [
+    fetchCharacterError,
+    updateSheet.error,
+    addProficiency.error,
+    removeProficiency.error,
+  ].find((err) => err !== null && err !== undefined);
 
   return {
     characterSheet,
     isPending,
     error,
     updateSheet: updateSheet.mutate,
+    addProficiency: addProficiency.mutate,
+    removeProficiency: removeProficiency.mutate,
   };
 }
 

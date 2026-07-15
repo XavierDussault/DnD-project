@@ -1,13 +1,13 @@
 import InitiativeFrame from "@/assets/frame/InitiativeFrame.svg?react";
 import useScreenSize from "@/hooks/useScreenSize";
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
+import { isAbilityWithEquipmentDisadvantage } from "@/pages/dashboard/Equipment/utils/equipment-utils";
 import { useMemo } from "react";
-import { Armor } from "~dtos/constants/equipment/equipment";
 import { getAbilityScoreModifier } from "~dtos/constants/utils/abilities-utils";
 import { Character } from "~dtos/dto/character-dto";
+import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { Inventory } from "~dtos/dto/inventory";
 import { Ability } from "~dtos/enums/ability";
-import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
 import useCharacterClasses from "../../hooks/useCharacterClasses";
 import RollModifier from "../skillStatus/RollModifier";
@@ -16,12 +16,14 @@ import InitiativeSlideoverContent from "./InitiativeSlideoverContent";
 
 interface Props {
   readonly character: Character;
+  readonly characterSheet: CharacterSheet;
   readonly text: CharacterSheetText["initiative"];
   readonly equippedItems: Inventory["items"];
 }
 
 function computeAdvantageDisadvantage(
   character: Character,
+  characterSheet: CharacterSheet,
   equippedItems: Inventory["items"],
   characterClasses: ReturnType<typeof useCharacterClasses>,
 ): { hasAdvantage: boolean; hasDisadvantage: boolean } {
@@ -39,13 +41,12 @@ function computeAdvantageDisadvantage(
 
   const hasDisadvantage = equippedItems.some((item) => {
     const equipment = getReferenceEquipment(item);
-    let disadvantage = false;
-    if (equipment?.equipmentType === EquipmentType.ARMOR) {
-      disadvantage = !character.proficiencies.armor.includes(
-        (equipment as Armor).armorCategory.armorType,
-      );
-    }
-    return disadvantage;
+    return isAbilityWithEquipmentDisadvantage(
+      character,
+      characterSheet,
+      Ability.DEXTERITY,
+      equipment,
+    );
   });
 
   return { hasAdvantage, hasDisadvantage };
@@ -53,6 +54,7 @@ function computeAdvantageDisadvantage(
 
 export default function CharacterInitiative({
   character,
+  characterSheet,
   text,
   equippedItems,
 }: Props) {
@@ -67,6 +69,7 @@ export default function CharacterInitiative({
 
   const { hasAdvantage, hasDisadvantage } = computeAdvantageDisadvantage(
     character,
+    characterSheet,
     equippedItems,
     characterClasses,
   );

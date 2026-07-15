@@ -14,13 +14,13 @@ import useNavigationData from "./hooks/useNavigationData";
 import CharacterAbilities from "./partials/abilities/CharacterAbilities";
 import CharacterArmorClass from "./partials/armorClass/CharacterArmorClass";
 import CharacterHealth from "./partials/CharacterHealth";
-import CharacterProficiencies from "./partials/CharacterProficiencies";
 import CharacterSheetHeader from "./partials/CharacterSheetHeader";
 import CharacterStatuses from "./partials/CharacterStatuses";
 import CombatSection from "./partials/CombatSection";
 import HeroicInspiration from "./partials/heroicInspiration/HeroicInspiration";
 import CharacterInitiative from "./partials/initiative/CharacterInitiative";
 import PhoneSizeSheet from "./partials/PhoneSizeSheet";
+import CharacterProficiencies from "./partials/proficiencies/CharacterProficiencies";
 import CharacterProficiencyBonus from "./partials/proficiencyBonus/CharacterProficiencyBonus";
 import CharacterSavingThrows from "./partials/savingThrows/CharacterSavingThrows";
 import CharacterSenses from "./partials/senses/CharacterSenses";
@@ -132,8 +132,10 @@ function CharacterSheetContent({
                 />
                 <CharacterProficiencies
                   character={character}
+                  characterSheet={characterSheet}
                   equippedItems={equippedItems}
                   lang={lang}
+                  text={CHARACTER_SHEET_TEXT.proficiencies}
                 />
                 <CharacterSkills
                   character={character}
@@ -147,6 +149,7 @@ function CharacterSheetContent({
                     <div className="flex">
                       <CharacterInitiative
                         character={character}
+                        characterSheet={characterSheet}
                         text={CHARACTER_SHEET_TEXT.initiative}
                         equippedItems={equippedItems}
                       />

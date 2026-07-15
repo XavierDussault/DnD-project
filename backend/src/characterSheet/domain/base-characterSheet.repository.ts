@@ -4,6 +4,7 @@ import { SightType } from '~dtos/enums/sight-type';
 import { SpeedType } from '~dtos/enums/speed-type';
 import {
   transformConditionsFromPrisma,
+  transformProficienciesFromPrisma,
   transformSavingThrowsFromPrisma,
   transformSkillsFromPrisma,
   transformSkillsToPrisma,
@@ -60,6 +61,12 @@ export type CharacterSheetBaseData = {
       statOverride: { ability?: string; notes?: string };
     }
   >;
+  proficiencies: {
+    armor: { name: string; notes?: string }[];
+    weapons: { name: string; notes?: string }[];
+    tools: { name: string; notes?: string }[];
+    languages: { name: string; notes?: string }[];
+  };
 };
 
 export abstract class BaseCharacterSheetRepository<TDbModel> {
@@ -102,6 +109,7 @@ export abstract class BaseCharacterSheetRepository<TDbModel> {
       savingThrows: transformSavingThrowsFromPrisma(data.savingThrows),
       senses: data.senses,
       skills: transformSkillsFromPrisma(data.skills),
+      proficiencies: transformProficienciesFromPrisma(data.proficiencies),
     };
   }
 
@@ -124,6 +132,7 @@ export abstract class BaseCharacterSheetRepository<TDbModel> {
       savingThrows: characterSheet.savingThrows,
       senses: characterSheet.senses,
       skills: transformSkillsToPrisma(characterSheet.skills),
+      proficiencies: characterSheet.proficiencies,
     };
   }
 }

@@ -7,10 +7,12 @@ import {
 import { AbilityTextFr } from "../../Character/AbilityTextFr";
 import { ClassFeatureTextFr } from "../../Character/CharacterFeatureTextFr";
 import { FeatTextFr } from "../../Character/FeatTextFr";
+import { LanguageTextFr } from "../../Character/LanguageTextFr";
 import { SkillsTextFr } from "../../Character/SkillsTextFr";
 import { FormsTextFr } from "../../FormsTextFr";
 import { AbilityScoreSummaryTextFr } from "../AbilityScores/AbilityScoreSummaryTextFr";
 import { ArmorCategoryTextFr } from "../Equipment/ArmorCategoryTextFr";
+import { ArmorTextFr } from "../Equipment/ArmorTextFr";
 import { EquipmentNameTextFr } from "../Equipment/EquipmentNameTextFr";
 import { ToolsTextFr } from "../Equipment/ToolsTextFr";
 import { WeaponsTextFr } from "../Equipment/WeaponsTextFr";
@@ -310,6 +312,30 @@ export const CharacterSheetTextFr: CharacterSheetText = {
         magicBonuses: "Bonus magique additionnel",
         additionalBonus: "Autres bonus",
       },
+    },
+  },
+  proficiencies: {
+    proficienciesAndTraining: "Maîtrises et entraînements",
+    none: "Aucune",
+    armor: "Armure",
+    weapons: "Armes",
+    tools: "Outils",
+    languages: "Langues",
+    armorTypes: ArmorTextFr,
+    armorCategories: ArmorCategoryTextFr,
+    weaponNames: WeaponsTextFr,
+    toolNames: ToolsTextFr,
+    languageNames: LanguageTextFr,
+    slideover: {
+      sourcePlaceholder,
+      enterName: "Entrez un nom",
+      removeProficiency: "Supprimer la maîtrise",
+      addNewProficiencies: "Ajouter de nouvelles maîtrises",
+      selectOptions: FormsTextFr,
+      existing: "Existante",
+      custom: "Personnalisée",
+      customTool: (suffix) => `Outil personnalisé ${suffix}`,
+      customLanguage: (suffix) => `Langue personnalisée ${suffix}`,
     },
   },
   skills: {

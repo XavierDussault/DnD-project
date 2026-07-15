@@ -7,10 +7,12 @@ import {
 import { AbilityTextEn } from "../../Character/AbilityTextEn";
 import { ClassFeatureTextEn } from "../../Character/CharacterFeatureTextEn";
 import { FeatTextEn } from "../../Character/FeatTextEn";
+import { LanguageTextEn } from "../../Character/LanguageTextEn";
 import { SkillsTextEn } from "../../Character/SkillsTextEn";
 import { FormsTextEn } from "../../FormsTextEn";
 import { AbilityScoreSummaryTextEn } from "../AbilityScores/AbilityScoreSummaryTextEn";
 import { ArmorCategoryTextEn } from "../Equipment/ArmorCategoryTextEn";
+import { ArmorTextEn } from "../Equipment/ArmorTextEn";
 import { EquipmentNameTextEn } from "../Equipment/EquipmentNameTextEn";
 import { ToolsTextEn } from "../Equipment/ToolsTextEn";
 import { WeaponsTextEn } from "../Equipment/WeaponsTextEn";
@@ -310,6 +312,30 @@ export const CharacterSheetTextEn: CharacterSheetText = {
         magicBonuses: "Additional Magic Bonus",
         additionalBonus: "Additional Bonuses",
       },
+    },
+  },
+  proficiencies: {
+    proficienciesAndTraining: "Proficiencies & Training",
+    none: "None",
+    armor: "Armor",
+    weapons: "Weapons",
+    tools: "Tools",
+    languages: "Languages",
+    armorTypes: ArmorTextEn,
+    armorCategories: ArmorCategoryTextEn,
+    weaponNames: WeaponsTextEn,
+    toolNames: ToolsTextEn,
+    languageNames: LanguageTextEn,
+    slideover: {
+      sourcePlaceholder,
+      enterName: "Enter Name",
+      removeProficiency: "Remove Proficiency",
+      addNewProficiencies: "Add New Proficiencies",
+      selectOptions: FormsTextEn,
+      existing: "Existing",
+      custom: "Custom",
+      customTool: (suffix: number) => `Custom Tool ${suffix}`,
+      customLanguage: (suffix: number) => `Custom Language ${suffix}`,
     },
   },
   skills: {

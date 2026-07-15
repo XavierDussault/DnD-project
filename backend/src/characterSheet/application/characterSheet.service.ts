@@ -3,11 +3,14 @@ import { randomUUID } from 'node:crypto';
 import { Ability } from '~dtos/enums/ability';
 import { SkillName } from '~dtos/enums/skill-name';
 import { SpeedType } from '~dtos/enums/speed-type';
+import { AddProficiencyRequest } from '../api/requests/add-proficiency-request';
 import { UpdateCharacterSheetRequest } from '../api/requests/update-characterSheet-request';
 import {
+  CharacterProficiencies,
   CharacterSheet,
   OverrideSavingThrow,
   OverrideSkill,
+  ProficiencySection,
 } from '../domain/characterSheet';
 import { CharacterSheetRepository } from '../domain/characterSheet.repository';
 import { CharacterSheetAssembler } from './assemblers/characterSheet.assembler';
@@ -103,6 +106,12 @@ export class CharacterSheetService {
       skills: Object.fromEntries(
         Object.values(SkillName).map((skill) => [skill, createSkillEntry()]),
       ) as Record<SkillName, OverrideSkill>,
+      proficiencies: {
+        armor: [],
+        weapons: [],
+        tools: [],
+        languages: [],
+      },
     };
     this.characterSheetRepository.save(newCharacterSheet);
     return this.characterSheetAssembler.toDto(newCharacterSheet);
@@ -119,11 +128,67 @@ export class CharacterSheetService {
     characterSheetId: string,
     updateData: UpdateCharacterSheetRequest,
   ) {
+    return this.getAndUpdateCharacterSheet(
+      characterSheetId,
+      (characterSheet) => {
+        Object.assign(
+          characterSheet,
+          this.deepMerge(characterSheet, updateData),
+        );
+      },
+    );
+  }
+
+  async addProficiency<T extends ProficiencySection>(
+    characterSheetId: string,
+    section: T,
+    proficiency: AddProficiencyRequest,
+  ): Promise<CharacterSheet> {
+    return this.getAndUpdateCharacterSheet(
+      characterSheetId,
+      (characterSheet) => {
+        const current = characterSheet.proficiencies[section];
+        characterSheet.proficiencies = this.setProficiencySection(
+          characterSheet.proficiencies,
+          section,
+          [...current, proficiency] as CharacterProficiencies[T],
+        );
+      },
+    );
+  }
+
+  async removeProficiency<T extends ProficiencySection>(
+    characterSheetId: string,
+    section: T,
+    index: number,
+  ): Promise<CharacterSheet> {
+    return this.getAndUpdateCharacterSheet(
+      characterSheetId,
+      (characterSheet) => {
+        const list = [...characterSheet.proficiencies[section]];
+        list.splice(index, 1);
+        characterSheet.proficiencies = this.setProficiencySection(
+          characterSheet.proficiencies,
+          section,
+          list as CharacterProficiencies[T],
+        );
+      },
+    );
+  }
+
+  private async getAndUpdateCharacterSheet(
+    characterSheetId: string,
+    operation: (characterSheet: CharacterSheet) => void | Promise<void>,
+  ): Promise<CharacterSheet> {
     const characterSheet =
       await this.characterSheetRepository.findById(characterSheetId);
-    const merged = this.deepMerge(characterSheet, updateData);
-    this.characterSheetRepository.save(merged);
-    return this.characterSheetAssembler.toDto(merged);
+
+    await operation(characterSheet);
+
+    const updatedCharacterSheet =
+      await this.characterSheetRepository.save(characterSheet);
+
+    return this.characterSheetAssembler.toDto(updatedCharacterSheet);
   }
 
   private deepMerge(
@@ -147,5 +212,16 @@ export class CharacterSheetService {
 
   private isObject(item): boolean {
     return item && typeof item === 'object' && !Array.isArray(item);
+  }
+
+  private setProficiencySection<T extends ProficiencySection>(
+    proficiencies: CharacterProficiencies,
+    section: T,
+    list: CharacterProficiencies[T],
+  ): CharacterProficiencies {
+    return {
+      ...proficiencies,
+      [section]: list,
+    } as CharacterProficiencies;
   }
 }

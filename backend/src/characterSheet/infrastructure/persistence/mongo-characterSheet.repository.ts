@@ -58,6 +58,12 @@ type CharacterSheetModel = {
       statOverride: { ability?: string; notes?: string };
     }
   >;
+  proficiencies: {
+    armor: { name: string; notes?: string }[];
+    weapons: { name: string; notes?: string }[];
+    tools: { name: string; notes?: string }[];
+    languages: { name: string; notes?: string }[];
+  };
 };
 
 @Injectable()
@@ -83,6 +89,7 @@ export class MongoCharacterSheetRepository extends BaseCharacterSheetRepository<
           savingThrows: data.savingThrows,
           senses: data.senses,
           skills: data.skills,
+          proficiencies: data.proficiencies,
         },
         create: data,
       });

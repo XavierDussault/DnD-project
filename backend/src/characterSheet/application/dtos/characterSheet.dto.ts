@@ -1,4 +1,5 @@
 import {
+  CharacterProficiencies,
   CharacterSheet,
   OverrideRange,
   OverrideSavingThrow,
@@ -46,5 +47,6 @@ export class CharacterSheetDto implements CharacterSheet {
       passiveInsight: OverrideScore;
     } & Record<SightType, OverrideRange>,
     public skills: Record<SkillName, OverrideSkill>,
+    public proficiencies: CharacterProficiencies,
   ) {}
 }

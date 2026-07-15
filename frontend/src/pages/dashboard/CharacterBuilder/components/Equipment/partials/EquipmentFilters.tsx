@@ -4,6 +4,7 @@ import Checkbox from "@/components/CheckBox";
 import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/Equipment/BuilderEquipmentText";
 import { AllEquipmentNamesText } from "@/locales/interfaces/CharacterBuilder/Equipment/EquipmentCardText";
 import { filterWithLanguageQueryText } from "@/pages/dashboard/CharacterBuilder/builder.utils";
+import useCharacterSheet from "@/pages/dashboard/Characters/hooks/useCharacterSheet";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
 import clsx from "clsx";
 import { useMemo, useState } from "react";
@@ -34,6 +35,8 @@ export default function EquipmentFilters({
   const [selectedConditions, setSelectedConditions] = useState<string[]>([]);
   const [queryFilter, setQueryFilter] = useState<string>("");
   const [typeFilterOpen, setTypeFilterOpen] = useState<boolean>(true);
+
+  const { characterSheet } = useCharacterSheet(character?.characterSheetId);
 
   const typeFilters = {
     buttons: [
@@ -72,7 +75,8 @@ export default function EquipmentFilters({
     checkbox: [
       {
         text: text.proficient,
-        value: (item: Equipment) => isProficientWith(item, character),
+        value: (item: Equipment) =>
+          isProficientWith(item, character, characterSheet),
         key: "proficient",
       },
       {
