@@ -1,7 +1,10 @@
 import { SkillName } from "~dtos/enums/skill-name";
 import AbilityAdvantage from "~dtos/types/ability-advantage.type";
 import AbilityText from "../../Character/AbilityText";
+import CharacterClassText from "../../Character/CharacterClassText";
+import CharacterSubClassText from "../../Character/CharacterSubClassText";
 import ClassFeatureText from "../../Character/ClassFeatureText";
+import DamageTypeText from "../../Character/DamageTypeText";
 import FeatText from "../../Character/FeatText";
 import LanguageText from "../../Character/LanguageText";
 import SkillsText from "../../Character/SkillsText";
@@ -15,6 +18,7 @@ import WeaponsText from "../Equipment/WeaponsText";
 import SpeciesFeatureNameText from "../Species/SpeciesFeatureNameText";
 import ConditionEntries from "./ConditionEntries";
 import ConditionText from "./ConditionText";
+import DefenseTypeText from "./DefenseTypeText";
 import ProficiencyLevelText from "./ProficiencyLevelText";
 import SightTypeText from "./SightTypeText";
 import SpeedTypeText from "./SpeedTypeText";
@@ -103,6 +107,33 @@ export default interface CharacterSheetText {
     tremorsenseDescription: string;
     tremorsenseUsage: string;
     truesightDescription: string;
+  };
+  defenses: {
+    defenses: string;
+    emptyDefenses: string;
+    magicalSleepImmunity: string;
+    diseaseImmunity: string;
+    nonmagicalPhysical: (damageType: string) => string;
+    fallBludgeoning: string;
+    none: string;
+    custom: string;
+    damageTypeNames: DamageTypeText;
+    conditionNames: ConditionText;
+    equipmentNames: AllEquipmentNamesText;
+    classNames: CharacterClassText & CharacterSubClassText;
+    classFeaturesNames: ClassFeatureText;
+    speciesFeaturesNames: SpeciesFeatureNameText;
+    slideover: {
+      customizationTitle: string;
+      defenseType: string;
+      resistances: string;
+      immunities: string;
+      vulnerabilities: string;
+      defenseTypes: DefenseTypeText;
+      selectOptions: FormsText;
+      removeDefense: string;
+      sourcePlaceholder: string;
+    };
   };
   conditions: {
     conditions: string;

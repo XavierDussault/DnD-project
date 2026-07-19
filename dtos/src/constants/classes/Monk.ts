@@ -2,6 +2,7 @@ import { TOOLS_2014 } from "~dtos/constants/equipment/tool";
 import { Ability } from "~dtos/enums/ability";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
+import { DamageType } from "~dtos/enums/damage-type";
 import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
 import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
 import {
@@ -61,6 +62,7 @@ export const MONK_2014: CharacterClass = {
       upgrades: { savingThrows: Object.values(Ability) },
     },
   ],
+  damageImmunity: [{ level: 10, types: [{ type: DamageType.POISON }] }],
   multiclassRequirements: [Ability.DEXTERITY, Ability.WISDOM],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
@@ -525,6 +527,7 @@ export const MONK_2014: CharacterClass = {
     {
       name: ClassFeatureName.PURITY_OF_BODY,
       levels: [10],
+      diseaseImmunity: true,
       descriptionEn: {
         paragraphs: [
           {

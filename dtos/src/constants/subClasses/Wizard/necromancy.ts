@@ -12,7 +12,7 @@ export const SCHOOL_OF_NECROMANCY: SubClass = {
   damageResistance: [
     {
       level: 10,
-      types: [DamageType.NECROTIC],
+      types: [{ type: DamageType.NECROTIC }],
     },
   ],
   features: [

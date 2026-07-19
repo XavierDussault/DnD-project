@@ -10,6 +10,7 @@ import {
   Min,
   ValidateNested,
 } from 'class-validator';
+import { CharacterDefenseEntry } from 'src/characterSheet/domain/characterSheet';
 import {
   OverrideRange,
   OverrideSavingThrow,
@@ -19,8 +20,17 @@ import {
 } from '~dtos/dto/character-sheet';
 import { Ability } from '~dtos/enums/ability';
 import { Condition } from '~dtos/enums/conditions';
+import { DamageQualifier } from '~dtos/enums/damage-qualifier';
+import { DamageType } from '~dtos/enums/damage-type';
+import { DefenseCategory } from '~dtos/enums/defense-category';
+import { DefenseType } from '~dtos/enums/defense-type';
+import { ArmorCategoryName } from '~dtos/enums/equipment/armor-category-name';
+import { ToolName } from '~dtos/enums/equipment/tools/tool-name';
+import { WeaponGroupName } from '~dtos/enums/equipment/weapon-classification';
+import { LanguageName } from '~dtos/enums/languages/language-name';
 import { ProficiencyLevel } from '~dtos/enums/Proficiency-level';
 import { SkillName } from '~dtos/enums/skill-name';
+import { SpecialDefenseKey } from '~dtos/enums/special-defense-key';
 import { SpeedType } from '~dtos/enums/speed-type';
 import { UpdateCharacterSheetRequest as Request } from '~dtos/requests/characterSheet/update-characterSheet-request';
 
@@ -218,6 +228,101 @@ export class SensesDto {
   Truesight: OverrideRangeDto;
 }
 
+export class DefenseEntryDto implements CharacterDefenseEntry {
+  @IsEnum(DefenseCategory)
+  category: DefenseCategory;
+
+  @IsString()
+  key: DamageType | Condition | SpecialDefenseKey;
+
+  @IsOptional()
+  @IsEnum(DamageQualifier)
+  qualifier?: DamageQualifier;
+
+  @IsOptional()
+  @IsString()
+  notes: string;
+}
+
+export class DefensesDto {
+  @IsOptional()
+  @ValidateNested({ each: true })
+  @Type(() => DefenseEntryDto)
+  [DefenseType.RESISTANCE]?: DefenseEntryDto[];
+
+  @IsOptional()
+  @ValidateNested({ each: true })
+  @Type(() => DefenseEntryDto)
+  [DefenseType.IMMUNITY]?: DefenseEntryDto[];
+
+  @IsOptional()
+  @ValidateNested({ each: true })
+  @Type(() => DefenseEntryDto)
+  [DefenseType.VULNERABILITY]?: DefenseEntryDto[];
+}
+
+export class ArmorProficiencyDto {
+  @IsOptional()
+  @IsEnum(ArmorCategoryName)
+  name?: ArmorCategoryName;
+
+  @IsOptional()
+  @IsString()
+  notes?: string;
+}
+
+export class WeaponProficiencyDto {
+  @IsOptional()
+  @IsEnum(WeaponGroupName)
+  name?: WeaponGroupName;
+
+  @IsOptional()
+  @IsString()
+  notes?: string;
+}
+
+export class ToolProficiencyDto {
+  @IsOptional()
+  @IsString()
+  name?: ToolName | string;
+
+  @IsOptional()
+  @IsString()
+  notes?: string;
+}
+
+export class LanguageProficiencyDto {
+  @IsOptional()
+  @IsString()
+  name?: LanguageName | string;
+
+  @IsOptional()
+  @IsString()
+  notes?: string;
+}
+
+export class ProficienciesSectionsDto {
+  @IsOptional()
+  @ValidateNested({ each: true })
+  @Type(() => ArmorProficiencyDto)
+  armor?: ArmorProficiencyDto[];
+
+  @IsOptional()
+  @ValidateNested({ each: true })
+  @Type(() => WeaponProficiencyDto)
+  weapons?: WeaponProficiencyDto[];
+
+  @IsOptional()
+  @ValidateNested({ each: true })
+  @Type(() => ToolProficiencyDto)
+  tools?: ToolProficiencyDto[];
+
+  @IsOptional()
+  @ValidateNested({ each: true })
+  @Type(() => LanguageProficiencyDto)
+  languages?: LanguageProficiencyDto[];
+}
+
 export class UpdateCharacterSheetRequest implements Request {
   @IsOptional()
   @IsBoolean()
@@ -244,6 +349,11 @@ export class UpdateCharacterSheetRequest implements Request {
   senses?: SensesDto;
 
   @IsOptional()
+  @ValidateNested()
+  @Type(() => DefensesDto)
+  defenses?: DefensesDto;
+
+  @IsOptional()
   @IsObject()
   conditions?: Record<Condition, boolean> & { exhaustionLevel?: number };
 
@@ -258,4 +368,9 @@ export class UpdateCharacterSheetRequest implements Request {
   @IsOptional()
   @IsObject()
   speeds?: Record<SpeedType, OverrideSpeed> & { display?: SpeedType };
+
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => ProficienciesSectionsDto)
+  proficiencies?: ProficienciesSectionsDto;
 }

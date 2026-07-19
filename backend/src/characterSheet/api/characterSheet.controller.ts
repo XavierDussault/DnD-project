@@ -7,8 +7,10 @@ import {
   ParseIntPipe,
   Patch,
 } from '@nestjs/common';
+import { DefenseType } from '~dtos/enums/defense-type';
 import { CharacterSheetService } from '../application/characterSheet.service';
 import { CharacterSheet, ProficiencySection } from '../domain/characterSheet';
+import { AddDefenseRequest } from './requests/add-defense-request';
 import { AddProficiencyRequest } from './requests/add-proficiency-request';
 import { UpdateCharacterSheetRequest } from './requests/update-characterSheet-request';
 
@@ -50,5 +52,23 @@ export class CharacterSheetController {
     @Param('index', ParseIntPipe) index: number,
   ): Promise<CharacterSheet> {
     return this.characterSheetService.removeProficiency(id, section, index);
+  }
+
+  @Patch(':id/defenses/:section')
+  addDefense(
+    @Param('id') id: string,
+    @Param('section') section: DefenseType,
+    @Body() request: AddDefenseRequest,
+  ): Promise<CharacterSheet> {
+    return this.characterSheetService.addDefense(id, section, request);
+  }
+
+  @Delete(':id/defenses/:section/:index')
+  removeDefense(
+    @Param('id') id: string,
+    @Param('section') section: DefenseType,
+    @Param('index', ParseIntPipe) index: number,
+  ): Promise<CharacterSheet> {
+    return this.characterSheetService.removeDefense(id, section, index);
   }
 }

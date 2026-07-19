@@ -5,7 +5,10 @@ import {
   createUnorderedListDescription,
 } from "~dtos/utils/descriptionsUtils";
 import { AbilityTextFr } from "../../Character/AbilityTextFr";
+import { CharacterClassTextFr } from "../../Character/CharacterClassTextFr";
 import { ClassFeatureTextFr } from "../../Character/CharacterFeatureTextFr";
+import { CharacterSubClassTextFr } from "../../Character/CharacterSubClassTextFr";
+import { DamageTypeTextFr } from "../../Character/DamageTypeTextFr";
 import { FeatTextFr } from "../../Character/FeatTextFr";
 import { LanguageTextFr } from "../../Character/LanguageTextFr";
 import { SkillsTextFr } from "../../Character/SkillsTextFr";
@@ -18,6 +21,7 @@ import { ToolsTextFr } from "../Equipment/ToolsTextFr";
 import { WeaponsTextFr } from "../Equipment/WeaponsTextFr";
 import { SpeciesFeatureNameTextFr } from "../Species/SpeciesFeatureNameTextFr";
 import { ConditionTextFr } from "./ConditionTextFr";
+import { DefenseTypeTextFr } from "./DefenseTypeTextFr";
 import { ProficiencyLevelTextFr } from "./ProficiencyLevelTextFr";
 import { SightTypeTextFr } from "./SightTypeTextFr";
 import { SpeedTypeTextFr } from "./SpeedTypeTextFr";
@@ -154,6 +158,34 @@ export const CharacterSheetTextFr: CharacterSheetText = {
       "La perception des vibrations ne peut pas être utilisée pour détecter les créatures volantes ou incorporelles. De nombreuses créatures terriennes, comme les ankhegs, ont ce sens spécial.",
     truesightDescription:
       "Un monstre avec la vision véritable peut, jusqu'à une portée spécifique, voir dans l'obscurité normale et magique, voir les créatures et objets invisibles, détecter automatiquement les illusions visuelles et réussir les jets de sauvegarde contre elles, et percevoir la forme originale d'un changeur de forme ou d'une créature transformée par la magie. De plus, le monstre peut voir dans le Plan Éthéré dans la même portée.",
+  },
+  defenses: {
+    equipmentNames,
+    defenses: "Défenses",
+    emptyDefenses: "Résistances, Immunités, ou Vulnérabilités",
+    magicalSleepImmunity: "Sommeil magique",
+    diseaseImmunity: "Maladie",
+    nonmagicalPhysical: (damageType: string) =>
+      `${damageType} d'attaques non magiques`,
+    fallBludgeoning: "Dégâts contondants de chute",
+    none: "Aucune",
+    custom: "Personnalisée",
+    classNames: { ...CharacterClassTextFr, ...CharacterSubClassTextFr },
+    classFeaturesNames: ClassFeatureTextFr,
+    conditionNames: ConditionTextFr,
+    damageTypeNames: DamageTypeTextFr,
+    speciesFeaturesNames: SpeciesFeatureNameTextFr,
+    slideover: {
+      customizationTitle,
+      sourcePlaceholder,
+      defenseType: "Type de défense",
+      resistances: "Résistances",
+      immunities: "Immunitiés",
+      vulnerabilities: "Vulnérabilités",
+      removeDefense: "Supprimer la défense",
+      defenseTypes: DefenseTypeTextFr,
+      selectOptions: FormsTextFr,
+    },
   },
   conditions: {
     conditions: "Conditions",

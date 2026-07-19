@@ -7,6 +7,7 @@ import { DamageType } from '~dtos/enums/damage-type';
 import { FeatName } from '~dtos/enums/feat-name';
 import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
 import { Class } from '~dtos/types/character-class.type';
+import DamageTypeDefense from '~dtos/types/damage-type-defense.type';
 import {
   findGlobalSpecies,
   mergeSpeciesFeatures,
@@ -56,7 +57,6 @@ export class CharacterStatsService {
   }
 
   calculateSpeed(character: Character) {
-    // TODO: handle unarmored monk speed
     const { parentSpecies, referenceSpecies } = findGlobalSpecies(
       character.species,
     );
@@ -122,11 +122,15 @@ export class CharacterStatsService {
           this.mapClassesToResistancesAndImmunities(
             characterClasses,
             attribute,
-          ),
-          this.mapClassesToResistancesAndImmunities(subClasses, attribute),
+          ) as DamageTypeDefense[],
+          this.mapClassesToResistancesAndImmunities(
+            subClasses,
+            attribute,
+          ) as DamageTypeDefense[],
         ]
           .flat()
-          .filter(Boolean),
+          .filter(Boolean)
+          .map((dr) => dr.type),
       ),
     ) as DamageType[];
   }
@@ -150,7 +154,7 @@ export class CharacterStatsService {
   private mapClassesToResistancesAndImmunities(
     characterClasses: { characterClass: Class; level: number }[],
     attribute: 'conditionImmunity' | 'damageResistance' | 'damageImmunity',
-  ): (DamageType | Condition)[] {
+  ): (DamageTypeDefense | Condition)[] {
     return characterClasses.flatMap(
       (characterClass) =>
         characterClass.characterClass[attribute]

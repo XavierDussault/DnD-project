@@ -1,4 +1,5 @@
 import {
+  CharacterDefenses,
   CharacterProficiencies,
   CharacterSheet,
   OverrideRange,
@@ -37,6 +38,7 @@ export class CharacterSheetDto implements CharacterSheet {
       magicBonuses: OverrideScore;
       additionalBonus: OverrideScore;
     },
+    public defenses: CharacterDefenses,
     public conditions: Record<Condition, boolean> & {
       exhaustionLevel: number;
     },

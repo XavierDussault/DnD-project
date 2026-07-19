@@ -127,7 +127,7 @@ export const STAFFS_2014: Equipment[] = [
       { name: SpellName.FIREBALL, cost: 3 },
       { name: SpellName.WALL_OF_FIRE, cost: 4 },
     ],
-    damageResistance: [DamageType.FIRE],
+    damageResistance: [{ type: DamageType.FIRE }],
   },
   {
     ...base(
@@ -166,7 +166,7 @@ export const STAFFS_2014: Equipment[] = [
       { name: SpellName.ICE_STORM, cost: 4 },
       { name: SpellName.WALL_OF_ICE, cost: 4 },
     ],
-    damageResistance: [DamageType.COLD],
+    damageResistance: [{ type: DamageType.COLD }],
   },
   {
     ...base(
@@ -409,7 +409,7 @@ export const STAFFS_2014: Equipment[] = [
     attackBonus: 2,
     damageBonus: 2,
     spellAttackBonus: 2,
-    spellSavingThrowAdvantage:true,
+    spellSavingThrowAdvantage: true,
     uses: {
       amount: 50,
       recharge: SlotRecharge.DAY,

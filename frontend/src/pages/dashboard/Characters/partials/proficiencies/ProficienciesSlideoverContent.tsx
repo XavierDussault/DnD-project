@@ -31,9 +31,14 @@ export default function ProficienciesSlideoverContent({
     section: T,
     proficiency: AddProficiencyRequest,
   ) => {
-    addProficiency({ section, data: proficiency });
-
-    setValue("newProficiencyName", "");
+    addProficiency(
+      { section, data: proficiency },
+      {
+        onSuccess: () => {
+          setValue("newProficiencyName", "");
+        },
+      },
+    );
   };
 
   return (

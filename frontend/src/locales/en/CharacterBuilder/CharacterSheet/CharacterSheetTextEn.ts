@@ -5,7 +5,10 @@ import {
   createUnorderedListDescription,
 } from "~dtos/utils/descriptionsUtils";
 import { AbilityTextEn } from "../../Character/AbilityTextEn";
+import { CharacterClassTextEn } from "../../Character/CharacterClassTextEn";
 import { ClassFeatureTextEn } from "../../Character/CharacterFeatureTextEn";
+import { CharacterSubClassTextEn } from "../../Character/CharacterSubClassTextEn";
+import { DamageTypeTextEn } from "../../Character/DamageTypeTextEn";
 import { FeatTextEn } from "../../Character/FeatTextEn";
 import { LanguageTextEn } from "../../Character/LanguageTextEn";
 import { SkillsTextEn } from "../../Character/SkillsTextEn";
@@ -18,6 +21,7 @@ import { ToolsTextEn } from "../Equipment/ToolsTextEn";
 import { WeaponsTextEn } from "../Equipment/WeaponsTextEn";
 import { SpeciesFeatureNameTextEn } from "../Species/SpeciesFeatureNameTextEn";
 import { ConditionTextEn } from "./ConditionTextEn";
+import { DefenseTypeTextEn } from "./DefenseTypeTextEn";
 import { ProficiencyLevelTextEn } from "./ProficiencyLevelTextEn";
 import { SightTypeTextEn } from "./SightTypeTextEn";
 import { SpeedTypeTextEn } from "./SpeedTypeTextEn";
@@ -154,6 +158,34 @@ export const CharacterSheetTextEn: CharacterSheetText = {
       "Tremorsense can't be used to detect flying or incorporeal creatures. Many burrowing creatures, such as ankhegs, have this special sense.",
     truesightDescription:
       "A monster with truesight can, out to a specific range, see in normal and magical darkness, see invisible creatures and objects, automatically detect visual illusions and succeed on saving throws against them, and perceive the original form of a shapechanger or a creature that is transformed by magic. Furthermore, the monster can see into the Ethereal Plane within the same range.",
+  },
+  defenses: {
+    equipmentNames,
+    defenses: "Defenses",
+    emptyDefenses: "Resistances, Immunities, or Vulnerabilities",
+    magicalSleepImmunity: "Magical Sleep",
+    diseaseImmunity: "Disease",
+    nonmagicalPhysical: (damageType: string) =>
+      `${damageType} from non magical attacks`,
+    fallBludgeoning: "Bludgeoning damage from falling",
+    none: "None",
+    custom: "Custom",
+    classNames: { ...CharacterClassTextEn, ...CharacterSubClassTextEn },
+    classFeaturesNames: ClassFeatureTextEn,
+    conditionNames: ConditionTextEn,
+    damageTypeNames: DamageTypeTextEn,
+    speciesFeaturesNames: SpeciesFeatureNameTextEn,
+    slideover: {
+      customizationTitle,
+      sourcePlaceholder,
+      defenseType: "Defense Type",
+      resistances: "Resistances",
+      immunities: "Immunities",
+      vulnerabilities: "Vulnerabilities",
+      removeDefense: "Remove Defense",
+      defenseTypes: DefenseTypeTextEn,
+      selectOptions: FormsTextEn,
+    },
   },
   conditions: {
     conditions: "Conditions",

@@ -6,7 +6,6 @@ import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
 import { Condition } from "~dtos/enums/conditions";
-import { DamageType } from "~dtos/enums/damage-type";
 import {
   WeaponCategory,
   WeaponGroupName,
@@ -16,6 +15,7 @@ import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
 import DescriptionText, { ShortDescription } from "~dtos/utils/DescriptionText";
 import AbilityAdvantage from "./ability-advantage.type";
+import DamageTypeDefense from "./damage-type-defense.type";
 import { LimitedUse } from "./limited-use.type";
 import { OptionGroup } from "./options.type";
 import RuleReference from "./rule-reference.type";
@@ -30,8 +30,8 @@ export interface Class extends RuleReference {
   features: ClassFeature[];
   table?: ClassTable;
   conditionImmunity?: { level: number; types: Condition[] }[];
-  damageResistance?: { level: number; types: DamageType[] }[];
-  damageImmunity?: { level: number; types: DamageType[] }[];
+  damageResistance?: { level: number; types: DamageTypeDefense[] }[];
+  damageImmunity?: { level: number; types: DamageTypeDefense[] }[];
 }
 
 export interface CharacterClass extends Class {
@@ -78,6 +78,7 @@ interface BaseFeature extends DescriptionText, SpeedModifier, Sighted {
   initiativeAdvantage?: boolean;
   skillAdvantage?: SkillAdvantage[];
   savingThrowAdvantage?: AbilityAdvantage[];
+  diseaseImmunity?: boolean;
 }
 
 export interface ClassFeature extends BaseFeature {

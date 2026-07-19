@@ -223,7 +223,7 @@ export const RARE_ITEMS: Equipment[] = [
     ),
     name: EquipmentName.BELT_OF_DWARVENKIND,
     languages: [DWARVISH],
-    damageResistance: [DamageType.POISON],
+    damageResistance: [{ type: DamageType.POISON }],
     conditionAdvantage: [
       {
         name: Condition.POISONED,
@@ -981,7 +981,7 @@ export const RARE_ITEMS: Equipment[] = [
     ),
     name: EquipmentName.PERIAPT_OF_PROOF_AGAINST_POISON,
     conditionImmunity: [Condition.POISONED],
-    damageImmunity: [DamageType.POISON],
+    damageImmunity: [{ type: DamageType.POISON }],
   },
   {
     ...base(

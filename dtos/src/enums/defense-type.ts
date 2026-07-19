@@ -1,5 +1,5 @@
 export enum DefenseType {
-  IMMUNITY = "Immunity",
   RESISTANCE = "Resistance",
+  IMMUNITY = "Immunity",
   VULNERABILITY = "Vulnerability",
 }

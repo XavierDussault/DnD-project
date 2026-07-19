@@ -256,59 +256,22 @@ export const MARINERS_ARMOR_BUFF: EquipmentBuff = {
   },
 };
 
-export const RESISTANCE_BUFFS = damageTypes.map((damageType) => ({
-  name: BuffName.RESISTANCE,
-  rarity: Rarity.RARE,
-  requireAttunement: { needsAttunement: false },
-  en: (equipment: string) =>
-    `${equipment} of resistance, ${damageType.values.en}`,
-  fr: (equipment: string) =>
-    `${equipment} de résistance, ${damageType.values.fr}`,
-  buff: {
-    damageTypeResistance: [damageType.key],
-    descriptionEn: {
-      paragraphs: [
-        {
-          content: [
-            `You have resistance to ${damageType.values.en} damage while you wear this armor.`,
-          ],
-        },
-      ],
-    },
-    descriptionFr: {
-      paragraphs: [
-        {
-          content: [
-            `Vous bénéficiez d'une résistance aux dégâts de ${damageType.values.frPlural} lorsque vous portez cette armure.`,
-          ],
-        },
-      ],
-    },
-  },
-}));
-
-export const VULNERABILITY_BUFFS = physicalDamageTypes.map((damageType) => {
-  const vulnerabilities = physicalDamageTypes.filter((dt) => dt !== damageType);
-
-  return {
-    name: BuffName.VULNERABILITY,
+export const RESISTANCE_BUFFS: EquipmentBuff[] = damageTypes.map(
+  (damageType) => ({
+    name: BuffName.RESISTANCE,
     rarity: Rarity.RARE,
-    requireAttunement: { needsAttunement: true },
+    requireAttunement: { needsAttunement: false },
     en: (equipment: string) =>
-      `${equipment} of vulnerability, ${damageType.values.en}`,
+      `${equipment} of resistance (${damageType.values.en})`,
     fr: (equipment: string) =>
-      `${equipment} de vulnérabilité, ${damageType.values.fr}`,
+      `${equipment} de résistance (${damageType.values.fr})`,
     buff: {
-      damageTypeResistance: [damageType.key],
-      damageTypeVulnerability: vulnerabilities.map((dt) => dt.key),
+      damageResistance: [{ type: damageType.key }],
       descriptionEn: {
         paragraphs: [
           {
             content: [
-              `While wearing this armor, you have resistance to ${damageType.values.en} damage.`,
-              `<strong>Curse.</strong> This armor is cursed, a fact that is revealed only when an Identify spell is cast on the armor or you attune to it. Attuning to the armor curses you until you are targeted by the Remove Curse spell or similar magic; removing the armor fails to end the curse. While cursed, you have vulnerability to ${vulnerabilities
-                .map((dt) => dt.values.en)
-                .join(" and ")} damage.`,
+              `You have resistance to ${damageType.values.en} damage while you wear this armor.`,
             ],
           },
         ],
@@ -317,17 +280,62 @@ export const VULNERABILITY_BUFFS = physicalDamageTypes.map((damageType) => {
         paragraphs: [
           {
             content: [
-              `Lorsque vous portez cette armure, vous êtes résistant aux dégâts ${damageType.values.frPlural}.`,
-              `<strong>Malédiction.</strong> Cette armure est maudite, un fait qui n'est révélé que lorsqu'un sort d'Identification est lancé sur elle ou que vous vous y harmonisez. L'harmonisation avec l'armure vous maudit jusqu'à ce que vous soyez la cible d'un sort Lever une malédiction ou d'une magie similaire; retirer l'armure ne met pas fin à la malédiction. Tant que vous êtes maudit, vous êtes vulnérable aux dégâts ${vulnerabilities
-                .map((dt) => dt.values.frPlural)
-                .join(" et ")}.`,
+              `Vous bénéficiez d'une résistance aux dégâts de ${damageType.values.frPlural} lorsque vous portez cette armure.`,
             ],
           },
         ],
       },
     },
-  };
-});
+  }),
+);
+
+export const VULNERABILITY_BUFFS: EquipmentBuff[] = physicalDamageTypes.map(
+  (damageType) => {
+    const vulnerabilities = physicalDamageTypes.filter(
+      (dt) => dt !== damageType,
+    );
+
+    return {
+      name: BuffName.VULNERABILITY,
+      rarity: Rarity.RARE,
+      requireAttunement: { needsAttunement: true },
+      en: (equipment: string) =>
+        `${equipment} of Vulnerability (${damageType.values.en})`,
+      fr: (equipment: string) =>
+        `${equipment} de vulnérabilité (${damageType.values.fr})`,
+      buff: {
+        damageResistance: [{ type: damageType.key }],
+        damageVulnerability: vulnerabilities.map((dt) => ({
+          type: dt.key,
+        })),
+        descriptionEn: {
+          paragraphs: [
+            {
+              content: [
+                `While wearing this armor, you have resistance to ${damageType.values.en} damage.`,
+                `<strong>Curse.</strong> This armor is cursed, a fact that is revealed only when an Identify spell is cast on the armor or you attune to it. Attuning to the armor curses you until you are targeted by the Remove Curse spell or similar magic; removing the armor fails to end the curse. While cursed, you have vulnerability to ${vulnerabilities
+                  .map((dt) => dt.values.en)
+                  .join(" and ")} damage.`,
+              ],
+            },
+          ],
+        },
+        descriptionFr: {
+          paragraphs: [
+            {
+              content: [
+                `Lorsque vous portez cette armure, vous êtes résistant aux dégâts ${damageType.values.frPlural}.`,
+                `<strong>Malédiction.</strong> Cette armure est maudite, un fait qui n'est révélé que lorsqu'un sort d'Identification est lancé sur elle ou que vous vous y harmonisez. L'harmonisation avec l'armure vous maudit jusqu'à ce que vous soyez la cible d'un sort Lever une malédiction ou d'une magie similaire; retirer l'armure ne met pas fin à la malédiction. Tant que vous êtes maudit, vous êtes vulnérable aux dégâts ${vulnerabilities
+                  .map((dt) => dt.values.frPlural)
+                  .join(" et ")}.`,
+              ],
+            },
+          ],
+        },
+      },
+    };
+  },
+);
 
 export const MITHRAL_BUFF: EquipmentBuff = {
   name: BuffName.MITHRAL,
@@ -522,7 +530,7 @@ export const FROST_BRAND_BUFF: EquipmentBuff = {
   en: (equipment: string) => `Frost Brand ${equipment}`,
   fr: (equipment: string) => `Fer gelé, ${equipment}`,
   buff: {
-    damageResistance: [DamageType.FIRE],
+    damageResistance: [{ type: DamageType.FIRE }],
 
     descriptionEn: {
       paragraphs: [

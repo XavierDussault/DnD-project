@@ -90,7 +90,7 @@ export const RINGS_2014: Equipment[] = [
       { name: SpellName.GUST_OF_WIND, cost: 2 },
       { name: SpellName.WIND_WALL, cost: 1 },
     ],
-    damageResistance: [DamageType.LIGHTNING],
+    damageResistance: [{ type: DamageType.LIGHTNING }],
     languages: [AURAN],
     mirrorWalkSpeed: SpeedType.FLYING,
   },
@@ -134,7 +134,7 @@ export const RINGS_2014: Equipment[] = [
       { name: SpellName.STONESKIN, cost: 3 },
       { name: SpellName.WALL_OF_STONE, cost: 3 },
     ],
-    damageResistance: [DamageType.ACID],
+    damageResistance: [{ type: DamageType.ACID }],
     languages: [TERRAN],
   },
   {
@@ -175,7 +175,7 @@ export const RINGS_2014: Equipment[] = [
       { name: SpellName.FIREBALL, cost: 2 },
       { name: SpellName.WALL_OF_FIRE, cost: 1 },
     ],
-    damageResistance: [DamageType.FIRE],
+    damageResistance: [{ type: DamageType.FIRE }],
     languages: [IGNAN],
   },
   {
@@ -432,7 +432,7 @@ export const RINGS_2014: Equipment[] = [
       ],
     ),
     name: resistanceRing.name,
-    damageResistance: [resistanceRing.resistance],
+    damageResistance: [{ type: resistanceRing.resistance }],
   })),
   {
     ...base(
@@ -587,7 +587,7 @@ export const RINGS_2014: Equipment[] = [
       ],
     ),
     name: EquipmentName.RING_OF_WARMTH,
-    damageResistance: [DamageType.COLD],
+    damageResistance: [{ type: DamageType.COLD }],
   },
   {
     ...base(

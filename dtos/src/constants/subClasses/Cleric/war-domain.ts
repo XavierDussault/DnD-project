@@ -19,7 +19,23 @@ export const WAR_DOMAIN: SubClass = {
   damageResistance: [
     {
       level: 17,
-      types: [DamageType.PIERCING, DamageType.BLUDGEONING, DamageType.SLASHING],
+      types: [
+        {
+          type: DamageType.PIERCING,
+          en: "from non-magical attacks",
+          fr: "d'attaque non magiques",
+        },
+        {
+          type: DamageType.BLUDGEONING,
+          en: "from non-magical attacks",
+          fr: "d'attaque non magiques",
+        },
+        {
+          type: DamageType.SLASHING,
+          en: "from non-magical attacks",
+          fr: "d'attaque non magiques",
+        },
+      ],
     },
   ],
   spellsUpgrades: [

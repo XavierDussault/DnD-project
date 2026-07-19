@@ -301,7 +301,7 @@ export const ARMORS_2014: Armor[] = [
     rarity: Rarity.VERY_RARE,
     requireAttunement: { needsAttunement: false },
     armorClassBonus: 1,
-    damageTypeResistance: [dragonType.damageType],
+    damageResistance: [{ type: dragonType.damageType }],
   })),
   {
     ...base(
@@ -331,7 +331,7 @@ export const ARMORS_2014: Armor[] = [
     ),
     name: EquipmentName.EFREETI_CHAIN,
     armorClassBonus: 3,
-    damageImmunity: [DamageType.FIRE],
+    damageImmunity: [{ type: DamageType.FIRE }],
     languages: [PRIMORDIAL],
   },
   {

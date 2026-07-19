@@ -1,13 +1,13 @@
 import { FormSwitch } from "@/components/Base/Form";
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
 import parse from "html-react-parser";
-import { ComponentType, SVGProps, useState } from "react";
+import { useState } from "react";
 import { Condition } from "~dtos/enums/conditions";
-import CharacterConditionBody from "./CHaracterConditionBody";
+import ConditionIcon from "../ConditionIcon";
+import CharacterConditionBody from "./CharacterConditionBody";
 import CharacterConditionHeader from "./CharacterConditionHeader";
 
 interface Props {
-  readonly icon: ComponentType<SVGProps<SVGSVGElement>>;
   readonly condition: Condition;
   readonly text: CharacterSheetText["conditions"];
   readonly updateCondition: (value: boolean) => void;
@@ -15,19 +15,17 @@ interface Props {
 }
 
 export default function CharacterCondition({
-  icon,
   condition,
   text,
   updateCondition,
   isActive,
 }: Props) {
   const [isOpen, setIsOpen] = useState(false);
-  const Icon = icon;
 
   return (
     <div>
       <CharacterConditionHeader
-        icon={Icon}
+        icon={<ConditionIcon condition={condition} className="size-5" />}
         label={text.conditionNames[condition]}
         isOpen={isOpen}
         setIsOpen={setIsOpen}

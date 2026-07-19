@@ -23,20 +23,14 @@ export default function ExtraProficienciesSection({
     value: string,
   ) => {
     const parsedValue = value.trim() === "" ? null : value.trim();
+    const currentEntries = characterSheet.proficiencies[section];
 
-    if (
-      characterSheet.proficiencies[section][index] &&
-      parsedValue !== characterSheet.proficiencies[section][index][field]
-    ) {
-      updateSheet({
-        proficiencies: {
-          [section]: {
-            [index]: {
-              [field]: parsedValue,
-            },
-          },
-        },
-      });
+    if (currentEntries[index] && parsedValue !== currentEntries[index][field]) {
+      const updatedEntries = currentEntries.map((entry, i) =>
+        i === index ? { ...entry, [field]: parsedValue } : entry,
+      );
+
+      updateSheet({ proficiencies: { [section]: updatedEntries } });
     }
   };
 

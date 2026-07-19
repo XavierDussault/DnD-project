@@ -1,11 +1,14 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { Ability } from '~dtos/enums/ability';
+import { DefenseType } from '~dtos/enums/defense-type';
 import { SkillName } from '~dtos/enums/skill-name';
 import { SpeedType } from '~dtos/enums/speed-type';
+import { AddDefenseRequest } from '../api/requests/add-defense-request';
 import { AddProficiencyRequest } from '../api/requests/add-proficiency-request';
 import { UpdateCharacterSheetRequest } from '../api/requests/update-characterSheet-request';
 import {
+  CharacterDefenses,
   CharacterProficiencies,
   CharacterSheet,
   OverrideSavingThrow,
@@ -86,6 +89,11 @@ export class CharacterSheetService {
         baseAC: createScoreAndNotes(),
         magicBonuses: createScoreAndNotes(),
         additionalBonus: createScoreAndNotes(),
+      },
+      defenses: {
+        [DefenseType.RESISTANCE]: [],
+        [DefenseType.IMMUNITY]: [],
+        [DefenseType.VULNERABILITY]: [],
       },
       conditions: { ...CONDITIONS, exhaustionLevel: 0 },
       savingThrows: Object.fromEntries(
@@ -176,6 +184,43 @@ export class CharacterSheetService {
     );
   }
 
+  async addDefense(
+    characterSheetId: string,
+    section: DefenseType,
+    defense: AddDefenseRequest,
+  ): Promise<CharacterSheet> {
+    return this.getAndUpdateCharacterSheet(
+      characterSheetId,
+      (characterSheet) => {
+        const current = characterSheet.defenses[section];
+        characterSheet.defenses = this.setDefenseSection(
+          characterSheet.defenses,
+          section,
+          [...current, defense] as CharacterDefenses[DefenseType],
+        );
+      },
+    );
+  }
+
+  async removeDefense(
+    characterSheetId: string,
+    section: DefenseType,
+    index: number,
+  ): Promise<CharacterSheet> {
+    return this.getAndUpdateCharacterSheet(
+      characterSheetId,
+      (characterSheet) => {
+        const list = [...characterSheet.defenses[section]];
+        list.splice(index, 1);
+        characterSheet.defenses = this.setDefenseSection(
+          characterSheet.defenses,
+          section,
+          list as CharacterDefenses[DefenseType],
+        );
+      },
+    );
+  }
+
   private async getAndUpdateCharacterSheet(
     characterSheetId: string,
     operation: (characterSheet: CharacterSheet) => void | Promise<void>,
@@ -223,5 +268,16 @@ export class CharacterSheetService {
       ...proficiencies,
       [section]: list,
     } as CharacterProficiencies;
+  }
+
+  private setDefenseSection(
+    defenses: CharacterDefenses,
+    section: DefenseType,
+    list: CharacterDefenses[DefenseType],
+  ): CharacterDefenses {
+    return {
+      ...defenses,
+      [section]: list,
+    } as CharacterDefenses;
   }
 }

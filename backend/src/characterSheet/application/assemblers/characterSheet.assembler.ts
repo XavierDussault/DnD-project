@@ -13,6 +13,7 @@ export class CharacterSheetAssembler {
       characterSheet.speeds,
       characterSheet.initiative,
       characterSheet.armorClass,
+      characterSheet.defenses,
       characterSheet.conditions,
       characterSheet.savingThrows,
       characterSheet.senses,

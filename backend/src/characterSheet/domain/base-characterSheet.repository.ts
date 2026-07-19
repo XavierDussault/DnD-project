@@ -1,5 +1,6 @@
 import { Ability } from '~dtos/enums/ability';
 import { Condition } from '~dtos/enums/conditions';
+import { DefenseType } from '~dtos/enums/defense-type';
 import { SightType } from '~dtos/enums/sight-type';
 import { SpeedType } from '~dtos/enums/speed-type';
 import {
@@ -36,6 +37,10 @@ export type CharacterSheetBaseData = {
     magicBonuses: OverrideScore;
     additionalBonus: OverrideScore;
   };
+  defenses: Record<
+    DefenseType,
+    { key: string; category: string; qualifier?: string; notes?: string }[]
+  >;
   conditions: Record<Condition, boolean> & { exhaustionLevel?: number };
   savingThrows: Record<
     Ability,
@@ -105,6 +110,7 @@ export abstract class BaseCharacterSheetRepository<TDbModel> {
         notes: data.initiative.notes,
       },
       armorClass: data.armorClass,
+      defenses: data.defenses,
       conditions: transformConditionsFromPrisma(data.conditions),
       savingThrows: transformSavingThrowsFromPrisma(data.savingThrows),
       senses: data.senses,
@@ -129,6 +135,7 @@ export abstract class BaseCharacterSheetRepository<TDbModel> {
       },
       armorClass: characterSheet.armorClass,
       conditions: characterSheet.conditions,
+      defenses: characterSheet.defenses,
       savingThrows: characterSheet.savingThrows,
       senses: characterSheet.senses,
       skills: transformSkillsToPrisma(characterSheet.skills),

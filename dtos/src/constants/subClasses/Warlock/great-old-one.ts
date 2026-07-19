@@ -14,7 +14,7 @@ export const THE_GREAT_OLD_ONE: SubClass = {
   damageResistance: [
     {
       level: 10,
-      types: [DamageType.PSYCHIC],
+      types: [{ type: DamageType.PSYCHIC }],
     },
   ],
   spellsUpgrades: [

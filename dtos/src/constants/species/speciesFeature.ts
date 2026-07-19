@@ -28,8 +28,14 @@ import { getFeatOptions } from "../utils/common-choice-utils";
 
 export const DWARVEN_RESILIENCE: SpeciesFeature = {
   name: SpeciesFeatureName.DWARVEN_RESILIENCE,
-  conditionAdvantage: [{name: Condition.POISONED, en: "against being poisoned", fr: "contre le poison"}],
-  damageResistance: [DamageType.POISON],
+  conditionAdvantage: [
+    {
+      name: Condition.POISONED,
+      en: "against being poisoned",
+      fr: "contre le poison",
+    },
+  ],
+  damageResistance: [{ type: DamageType.POISON }],
   descriptionEn: {
     paragraphs: [
       {
@@ -180,7 +186,14 @@ export const DWARVEN_ARMOR_TRAINING: SpeciesFeature = {
 
 export const FEY_ANCESTRY: SpeciesFeature = {
   name: SpeciesFeatureName.FEY_ANCESTRY,
-  conditionAdvantage: [ {name: Condition.CHARMED, en:"against being charmed", fr: "contre le charme"}],
+  conditionAdvantage: [
+    {
+      name: Condition.CHARMED,
+      en: "against being charmed",
+      fr: "contre le charme",
+    },
+  ],
+  magicalSleepImmunity: true,
   descriptionEn: {
     paragraphs: [
       {
@@ -504,7 +517,13 @@ export const LUCKY: SpeciesFeature = {
 
 export const BRAVE: SpeciesFeature = {
   name: SpeciesFeatureName.BRAVE,
-  conditionAdvantage: [{name: Condition.FRIGHTENED, en: "against being frightened", fr: "contre la peur"}],
+  conditionAdvantage: [
+    {
+      name: Condition.FRIGHTENED,
+      en: "against being frightened",
+      fr: "contre la peur",
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -571,8 +590,14 @@ export const NATURALLY_STEALTHY: SpeciesFeature = {
 
 export const STOUT_RESILIENCE: SpeciesFeature = {
   name: SpeciesFeatureName.STOUT_RESILIENCE,
-  conditionAdvantage: [{name: Condition.POISONED, en: "against being poisoned", fr: "contre le poison"}],
-  damageResistance: [DamageType.POISON],
+  conditionAdvantage: [
+    {
+      name: Condition.POISONED,
+      en: "against being poisoned",
+      fr: "contre le poison",
+    },
+  ],
+  damageResistance: [{ type: DamageType.POISON }],
   descriptionEn: {
     paragraphs: [
       {
@@ -973,7 +998,7 @@ export const SAVAGE_ATTACKS: SpeciesFeature = {
 
 export const HELLISH_RESISTANCE: SpeciesFeature = {
   name: SpeciesFeatureName.HELLISH_RESISTANCE,
-  damageResistance: [DamageType.FIRE],
+  damageResistance: [{ type: DamageType.FIRE }],
   descriptionEn: {
     paragraphs: [
       {

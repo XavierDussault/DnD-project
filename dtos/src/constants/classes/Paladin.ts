@@ -346,6 +346,7 @@ export const PALADIN_2014: CharacterClass = {
     {
       name: ClassFeatureName.DIVINE_HEALTH,
       levels: [3],
+      diseaseImmunity: true,
       descriptionEn: {
         paragraphs: [
           {

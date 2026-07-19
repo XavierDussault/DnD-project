@@ -7,11 +7,13 @@ import {
 import Equipment from "~dtos/constants/equipment/equipment";
 import { Skill } from "~dtos/constants/skills";
 import { Character } from "~dtos/dto/character-dto";
+import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { getSkillModifierText } from "../../utils/skillsUtils";
 import SkillModifierRow from "../skillStatus/SkillModifierRow";
 
 interface Props {
   readonly character: Character;
+  readonly characterSheet: CharacterSheet;
   readonly equipments: Equipment[];
   readonly skill: Skill;
   readonly advantage: boolean;
@@ -23,6 +25,7 @@ interface Props {
 
 export default function SkillEquipmentModifier({
   character,
+  characterSheet,
   equipments,
   skill,
   advantage,
@@ -40,6 +43,7 @@ export default function SkillEquipmentModifier({
       const skillModifierText = getSkillModifierText(lang, skillModifier);
       const hasDisadvantageOnEquipment = hasEquipmentDisadvantage(
         character,
+        characterSheet,
         skill,
         item,
       );

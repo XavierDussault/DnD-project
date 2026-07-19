@@ -3,10 +3,14 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { useErrorBoundary } from "react-error-boundary";
 import { ProficiencySection } from "~dtos/dto/character-sheet";
+import { DefenseType } from "~dtos/enums/defense-type";
+import { AddDefenseRequest } from "~dtos/requests/characterSheet/add-defense-request";
 import { AddProficiencyRequest } from "~dtos/requests/characterSheet/add-proficiency-request";
 import { UpdateCharacterSheetRequest } from "~dtos/requests/characterSheet/update-characterSheet-request";
 import {
+  addDefenseToSheet,
   addProficiencyToSheet,
+  deleteDefenseFromSheet,
   deleteProficiencyFromSheet,
   getCharacterSheet,
   updateCharacterSheet,
@@ -53,6 +57,18 @@ function useCharacterSheet(characterSheetId = "") {
     deleteProficiencyFromSheet(characterSheetId, section, index),
   );
 
+  const addDefense = useGenericMutation<{
+    section: DefenseType;
+    data: AddDefenseRequest;
+  }>(({ section, data }) => addDefenseToSheet(characterSheetId, section, data));
+
+  const removeDefense = useGenericMutation<{
+    section: DefenseType;
+    index: number;
+  }>(({ section, index }) =>
+    deleteDefenseFromSheet(characterSheetId, section, index),
+  );
+
   if (fetchCharacterError && fetchCharacterError.response?.status !== 403) {
     showBoundary(fetchCharacterError);
   }
@@ -62,6 +78,8 @@ function useCharacterSheet(characterSheetId = "") {
     updateSheet.isPending,
     addProficiency.isPending,
     removeProficiency.isPending,
+    addDefense.isPending,
+    removeDefense.isPending,
   ].some(Boolean);
 
   const error = [
@@ -69,6 +87,8 @@ function useCharacterSheet(characterSheetId = "") {
     updateSheet.error,
     addProficiency.error,
     removeProficiency.error,
+    addDefense.error,
+    removeDefense.error,
   ].find((err) => err !== null && err !== undefined);
 
   return {
@@ -78,6 +98,8 @@ function useCharacterSheet(characterSheetId = "") {
     updateSheet: updateSheet.mutate,
     addProficiency: addProficiency.mutate,
     removeProficiency: removeProficiency.mutate,
+    addDefense: addDefense.mutate,
+    removeDefense: removeDefense.mutate,
   };
 }
 

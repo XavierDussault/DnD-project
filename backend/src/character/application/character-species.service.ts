@@ -67,7 +67,7 @@ export class CharacterSpeciesService {
       (feat) => feat.conditionAdvantage?.map((adv) => adv.name) ?? [],
     );
     character.damageResistance = newSpeciesFeatures.flatMap(
-      (feat) => feat.damageResistance ?? [],
+      (feat) => feat.damageResistance?.map((dr) => dr.type) ?? [],
     );
 
     const { parentSpecies: oldParent, referenceSpecies: oldReference } =

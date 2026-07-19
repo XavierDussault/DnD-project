@@ -27,8 +27,8 @@ export default function CustomizableSection({ children, title }: Props) {
         <div className="size-4.5 min-w-4.5 ml-2.25 flex items-center justify-center">
           <Lucide
             icon="ChevronUp"
-            strokeWidth={2}
-            size={18}
+            strokeWidth={4}
+            size={20}
             className={`ml-1.25 cursor-pointer transition-all duration-200 ${
               isOpen ? "" : "rotate-180"
             }`}

@@ -257,6 +257,7 @@ export default function SkillSlideoverContent({
           />
           <SkillEquipmentModifier
             character={character}
+            characterSheet={characterSheet}
             equipments={advantageItems}
             skill={skill}
             advantage={true}
@@ -266,6 +267,7 @@ export default function SkillSlideoverContent({
           />
           <SkillEquipmentModifier
             character={character}
+            characterSheet={characterSheet}
             equipments={disadvantageItems}
             skill={skill}
             advantage={false}

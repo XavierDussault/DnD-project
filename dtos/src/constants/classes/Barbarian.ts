@@ -27,7 +27,6 @@ import {
   getRageCharges,
 } from "../utils/classes-utils";
 
-
 export const BARBARIAN_2014: CharacterClass = {
   type: ClassName.BARBARIAN,
   descriptionEn: "A fierce warrior who can enter a battle rage",
@@ -339,7 +338,6 @@ export const BARBARIAN_2014: CharacterClass = {
         ],
       },
     },
-    // TODO check equipement to add movement bonus
     {
       name: ClassFeatureName.FAST_MOVEMENT,
       levels: [5],

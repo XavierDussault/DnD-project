@@ -1,6 +1,7 @@
 import Equipment, { Armor } from "~dtos/constants/equipment/equipment";
 import { Skill } from "~dtos/constants/skills";
 import { Character } from "~dtos/dto/character-dto";
+import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
@@ -27,16 +28,25 @@ export const getRarityClassName = (rarity: Rarity): string => {
 
 export const isAbilityWithEquipmentDisadvantage = (
   character: Character,
+  characterSheet: CharacterSheet,
   ability: Ability,
   equipment: Equipment | null,
 ) => {
   const isArmorEquipment = equipment?.equipmentType === EquipmentType.ARMOR;
+  const armor = equipment as Armor;
+
+  const isProficientViaCharacter =
+    isArmorEquipment &&
+    character.proficiencies.armor.includes(armor.armorCategory.armorType);
+
+  const isProficientViaSheet =
+    isArmorEquipment &&
+    characterSheet.proficiencies.armor.some(
+      (proficiency) => proficiency.name === armor.armorCategory.name,
+    );
 
   const isNotProficientWithArmor =
-    isArmorEquipment &&
-    !character.proficiencies.armor.includes(
-      (equipment as Armor).armorCategory.armorType,
-    );
+    isArmorEquipment && !isProficientViaCharacter && !isProficientViaSheet;
 
   const isDexterity = ability === Ability.DEXTERITY;
   const isStrenghtOrDexterity = ability === Ability.STRENGTH || isDexterity;
@@ -46,11 +56,13 @@ export const isAbilityWithEquipmentDisadvantage = (
 
 export const hasEquipmentDisadvantage = (
   character: Character,
+  characterSheet: CharacterSheet,
   skill: Skill,
   equipment: Equipment | null,
 ) => {
   const givesEquipmentDisadvantage = isAbilityWithEquipmentDisadvantage(
     character,
+    characterSheet,
     skill.modifier,
     equipment,
   );

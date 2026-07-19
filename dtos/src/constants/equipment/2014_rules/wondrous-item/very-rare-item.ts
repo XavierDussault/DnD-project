@@ -10,8 +10,8 @@ import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { rechargeChargesBasedOnDiceRoll } from "~dtos/utils/commonUtils";
 import {
-    createDescriptionTable,
-    createUnorderedListDescription,
+  createDescriptionTable,
+  createUnorderedListDescription,
 } from "~dtos/utils/descriptionsUtils";
 const base = (
   descriptionEn: string[],
@@ -211,7 +211,7 @@ export const VERY_RARE_ITEMS: Equipment[] = [
       true,
     ),
     name: EquipmentName.CLOAK_OF_ARACHNIDA,
-    damageResistance: [DamageType.POISON],
+    damageResistance: [{ type: DamageType.POISON }],
     spells: [{ name: SpellName.WEB, cost: 1 }],
     uses: { amount: 1, recharge: SlotRecharge.DAY, rechargeAmount: "all" },
   },
@@ -261,7 +261,7 @@ export const VERY_RARE_ITEMS: Equipment[] = [
       ],
     ),
     name: EquipmentName.EFREETI_BOTTLE,
-    damageResistance: [DamageType.POISON],
+    damageResistance: [{ type: DamageType.POISON }],
   },
   {
     ...base(
@@ -290,7 +290,7 @@ export const VERY_RARE_ITEMS: Equipment[] = [
       true,
     ),
     name: EquipmentName.HELM_OF_BRILLANCE,
-    damageResistance: [DamageType.FIRE],
+    damageResistance: [{ type: DamageType.FIRE }],
   },
   {
     ...base(

@@ -1,13 +1,13 @@
 import Lucide from "@/components/Base/Lucide";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
-import { ComponentType, ReactNode, SVGProps } from "react";
+import { ReactNode } from "react";
 
 interface Props {
   readonly children: ReactNode;
   readonly footer?: ReactNode;
   readonly isOpen: boolean;
   readonly setIsOpen: (isOpen: boolean) => void;
-  readonly icon: ComponentType<SVGProps<SVGSVGElement>>;
+  readonly icon: ReactNode;
   readonly label: string;
   readonly isActive: boolean;
 }
@@ -33,9 +33,7 @@ export default function CharacterConditionHeader({
           <div className="min-w-0 flex-1">
             <div className="px-1.25 flex items-center py-2.5">
               <div className="flex w-full items-center">
-                <div className="mr-2.5">
-                  <Icon className="size-5" />
-                </div>
+                <div className="mr-2.5">{Icon}</div>
                 <div
                   className={`flex-1 text-sm ${isActive ? "font-bold" : ""}`}
                 >

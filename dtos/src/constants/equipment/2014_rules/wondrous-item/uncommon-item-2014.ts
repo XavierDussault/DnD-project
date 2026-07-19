@@ -281,7 +281,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       true,
     ),
     name: EquipmentName.BOOTS_OF_THE_WINTERLANDS,
-    damageResistance: [DamageType.COLD],
+    damageResistance: [{ type: DamageType.COLD }],
   },
   {
     ...base(
@@ -306,7 +306,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       true,
     ),
     name: EquipmentName.BROOCH_OF_SHIELDING,
-    damageResistance: [DamageType.FORCE],
+    damageResistance: [{ type: DamageType.FORCE }],
   },
   {
     ...base(
@@ -1150,6 +1150,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
         "Vous êtes immunisé contre toute maladie tant que vous portez ce pendentif. Si vous êtes déjà atteint d'une maladie, ses effets sont atténués tant que vous portez le pendentif.",
       ],
     ),
+    diseaseImmunity: true,
     name: EquipmentName.PERIAPT_OF_HEALTH,
   },
   {

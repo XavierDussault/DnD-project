@@ -1,12 +1,12 @@
 import { ProficienciesSelection } from "~dtos/constants/proficienciesSelection";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import { Ability } from "~dtos/enums/ability";
-import { DamageType } from "~dtos/enums/damage-type";
 import { Size } from "~dtos/enums/size";
 import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
 import { SpeciesName } from "~dtos/enums/species/species-name";
 import DescriptionText from "~dtos/utils/DescriptionText";
 import ConditionAdvantage from "./condition-advantage.type";
+import DamageTypeDefense from "./damage-type-defense.type";
 import { LimitedUse } from "./limited-use.type";
 import { OptionGroup } from "./options.type";
 import RuleReference from "./rule-reference.type";
@@ -36,7 +36,7 @@ export interface SpeciesFeature extends DescriptionText {
   armor?: ProficienciesSelection;
   sight?: Sights;
   speed?: Speeds;
-  damageResistance?: DamageType[];
+  damageResistance?: DamageTypeDefense[];
   conditionAdvantage?: ConditionAdvantage[];
   abilityIncrease?: {
     abilities: Ability[];
@@ -49,4 +49,5 @@ export interface SpeciesFeature extends DescriptionText {
   uses?: LimitedUse;
   initiativeAdvantage?: boolean;
   magicalSleepImmunity?: boolean;
+  diseaseImmunity?: boolean;
 }

@@ -223,6 +223,7 @@ model CharacterSheet {
   speeds            CharacterSpeed
   initiative        CharacterInitiative
   armorClass        CharacterArmorClass
+  defenses          CharacterDefenses
   conditions        CharacterConditions
   savingThrows      CharacterSavingThrows
   senses            CharacterSenses
@@ -256,6 +257,19 @@ type CharacterArmorClass {
   baseAC          ScoreOverride
   magicBonuses    ScoreOverride
   additionalBonus ScoreOverride
+}
+
+type CharacterDefenses {
+  Resistance    CharacterDefensesEntry[]
+  Immunity      CharacterDefensesEntry[]
+  Vulnerability CharacterDefensesEntry[]
+}
+
+type CharacterDefensesEntry {
+  category  String
+  key       String
+  qualifier String?
+  notes     String?
 }
 
 type CharacterConditions {

@@ -16,6 +16,20 @@ export default function useCharacterSpecies(character: Character) {
       referenceSpecies?.name,
     );
 
-    return { referenceSpecies, parentSpecies, speciesFeatures };
+    const magicalSleepImmunityFeature = speciesFeatures.find(
+      (feature) => feature.magicalSleepImmunity,
+    );
+
+    const diseaseImmunityFeature = speciesFeatures.find(
+      (feature) => feature.diseaseImmunity,
+    );
+
+    return {
+      referenceSpecies,
+      parentSpecies,
+      speciesFeatures,
+      magicalSleepImmunityFeature,
+      diseaseImmunityFeature,
+    };
   }, [character.species]);
 }

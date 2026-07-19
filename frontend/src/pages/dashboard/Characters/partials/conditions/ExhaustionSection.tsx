@@ -1,10 +1,10 @@
-import ExhaustionIcon from "@/assets/icons/conditions/Exhaustion.svg?react";
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
 import clsx from "clsx";
 import { useState } from "react";
 import { CharacterSheet } from "~dtos/dto/character-sheet";
-import CharacterConditionBody from "./CHaracterConditionBody";
+import ConditionIcon from "../ConditionIcon";
+import CharacterConditionBody from "./CharacterConditionBody";
 import CharacterConditionHeader from "./CharacterConditionHeader";
 
 interface Props {
@@ -26,7 +26,7 @@ export default function ExhaustionSection({
       <div>
         <div>
           <CharacterConditionHeader
-            icon={ExhaustionIcon}
+            icon={<ConditionIcon condition="exhaustion" className="size-5" />}
             label={text.exhaustion}
             isOpen={isExhaustionOpen}
             setIsOpen={setIsExhaustionOpen}
