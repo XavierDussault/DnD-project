@@ -4,23 +4,20 @@ import BuilderMenuNav from "./BuilderMenuNav";
 
 interface Props {
   readonly page?: string;
-  readonly character?: Character;
+  readonly character: Character;
   readonly navTitle: string;
   readonly navButtonText: { previous: string; next: string };
 }
 
 function BuilderMenu({
   page = undefined,
-  character = undefined,
+  character,
   navTitle,
   navButtonText,
 }: Props) {
   return (
     <div className="flex w-full items-center justify-between">
-      <BuilderMenuHeader
-        characterName={character?.name ?? ""}
-        title={navTitle}
-      />
+      <BuilderMenuHeader characterName={character.name} title={navTitle} />
       <BuilderMenuNav
         page={page}
         character={character}

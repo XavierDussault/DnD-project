@@ -21,8 +21,9 @@ type CharacterSheetModel = {
   heroicInspiration: boolean;
   hitPoints: {
     currentHP: number;
-    temporaryHP?: number;
+    temporaryHP: number;
     maxHpModifier?: number;
+    deathSaves: { success: number; failure: number };
   };
   speeds: Record<SpeedType, OverrideSpeed> & {
     display: string;

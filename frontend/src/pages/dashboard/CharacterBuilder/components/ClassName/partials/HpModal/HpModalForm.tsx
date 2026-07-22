@@ -5,7 +5,7 @@ import useCharacterEquippedItems from "@/pages/dashboard/Characters/hooks/useCha
 import {
   getFixedHp,
   getTotalPossibleRolledHp,
-} from "@/pages/dashboard/Characters/utils/utils";
+} from "@/pages/dashboard/Characters/utils/healthUtils";
 import { Character } from "~dtos/dto/character-dto";
 import { HitPointsManagement } from "~dtos/enums/hit-points-management";
 

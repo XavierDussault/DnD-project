@@ -1,6 +1,5 @@
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
-import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Character } from "~dtos/dto/character-dto";
 import { CharacterSheet } from "~dtos/dto/character-sheet";
@@ -37,22 +36,17 @@ export default function CharacterDefenses({
     lang,
   );
 
-  const slideoverContent = useMemo(
-    () => (
-      <DefenseSlideoverContent
-        defenses={characterDefenses}
-        characterSheet={characterSheet}
-        text={text}
-      />
-    ),
-    [characterDefenses, characterSheet, text],
-  );
-
   const openDefenseDetails = useSlideoverManager(
     {
       title: text.defenses,
-      content: slideoverContent,
-      deps: [slideoverContent],
+      content: (
+        <DefenseSlideoverContent
+          defenses={characterDefenses}
+          characterSheet={characterSheet}
+          text={text}
+        />
+      ),
+      deps: [characterDefenses, characterSheet],
     },
     "defenses",
   );

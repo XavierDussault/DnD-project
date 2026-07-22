@@ -68,8 +68,9 @@ export class CharacterSheetService {
       heroicInspiration: false,
       hitPoints: {
         currentHP: 3,
-        temporaryHP: null,
+        temporaryHP: 0,
         maxHpModifier: null,
+        deathSaves: { success: 0, failure: 0 },
       },
       speeds: {
         ...Object.fromEntries(
@@ -120,7 +121,7 @@ export class CharacterSheetService {
         tools: [],
         languages: [],
       },
-    };
+    } satisfies CharacterSheet;
     this.characterSheetRepository.save(newCharacterSheet);
     return this.characterSheetAssembler.toDto(newCharacterSheet);
   }

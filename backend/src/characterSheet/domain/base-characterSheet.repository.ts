@@ -24,8 +24,9 @@ export type CharacterSheetBaseData = {
   heroicInspiration: boolean;
   hitPoints: {
     currentHP: number;
-    temporaryHP?: number;
+    temporaryHP: number;
     maxHpModifier?: number;
+    deathSaves: { success: number; failure: number };
   };
   speeds: Record<SpeedType, OverrideSpeed> & {
     display: string;
@@ -91,14 +92,7 @@ export abstract class BaseCharacterSheetRepository<TDbModel> {
 
   private mapToCharacterSheet(data): CharacterSheet {
     return {
-      id: data.id,
-      characterId: data.characterId,
-      heroicInspiration: data.heroicInspiration,
-      hitPoints: {
-        currentHP: data.hitPoints.currentHP,
-        temporaryHP: data.hitPoints.temporaryHP,
-        maxHpModifier: data.hitPoints.maxHpModifier,
-      },
+      ...data,
       speeds: transformSpeedsFromPrisma(data.speeds),
       initiative: {
         modifier: data.initiative.modifier,
@@ -109,11 +103,8 @@ export abstract class BaseCharacterSheetRepository<TDbModel> {
           : undefined,
         notes: data.initiative.notes,
       },
-      armorClass: data.armorClass,
-      defenses: data.defenses,
       conditions: transformConditionsFromPrisma(data.conditions),
       savingThrows: transformSavingThrowsFromPrisma(data.savingThrows),
-      senses: data.senses,
       skills: transformSkillsFromPrisma(data.skills),
       proficiencies: transformProficienciesFromPrisma(data.proficiencies),
     };
@@ -123,23 +114,8 @@ export abstract class BaseCharacterSheetRepository<TDbModel> {
     characterSheet: CharacterSheet,
   ): CharacterSheetBaseData {
     return {
-      id: characterSheet.id,
-      characterId: characterSheet.characterId,
-      heroicInspiration: characterSheet.heroicInspiration,
-      hitPoints: characterSheet.hitPoints,
-      speeds: characterSheet.speeds,
-      initiative: {
-        modifier: characterSheet.initiative.modifier,
-        abilityModifier: characterSheet.initiative.abilityModifier,
-        notes: characterSheet.initiative.notes,
-      },
-      armorClass: characterSheet.armorClass,
-      conditions: characterSheet.conditions,
-      defenses: characterSheet.defenses,
-      savingThrows: characterSheet.savingThrows,
-      senses: characterSheet.senses,
+      ...characterSheet,
       skills: transformSkillsToPrisma(characterSheet.skills),
-      proficiencies: characterSheet.proficiencies,
     };
   }
 }

@@ -5,7 +5,7 @@ import {
   getFixedHp,
   getTotalAverageHp,
   getTotalPossibleHp,
-} from "@/pages/dashboard/Characters/utils/utils";
+} from "@/pages/dashboard/Characters/utils/healthUtils";
 import { Character } from "~dtos/dto/character-dto";
 
 interface Props {
@@ -14,12 +14,8 @@ interface Props {
   readonly classNames: CharacterClassText;
 }
 
-function HpModalDescription({
-  text,
-  character,
-  classNames,
-}: Props) {
-const {equippedItems} = useCharacterEquippedItems(character);
+function HpModalDescription({ text, character, classNames }: Props) {
+  const { equippedItems } = useCharacterEquippedItems(character);
 
   return (
     character && (

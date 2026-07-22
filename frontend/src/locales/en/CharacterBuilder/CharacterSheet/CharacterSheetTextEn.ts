@@ -4,6 +4,7 @@ import {
   createDescriptionTable,
   createUnorderedListDescription,
 } from "~dtos/utils/descriptionsUtils";
+import { ActionTextEn } from "../../ActionTextEn";
 import { AbilityTextEn } from "../../Character/AbilityTextEn";
 import { CharacterClassTextEn } from "../../Character/CharacterClassTextEn";
 import { ClassFeatureTextEn } from "../../Character/CharacterFeatureTextEn";
@@ -36,6 +37,44 @@ const equipmentNames = {
 const sourcePlaceholder = "Enter Source Notes...";
 
 export const CharacterSheetTextEn: CharacterSheetText = {
+  hitPoints: {
+    dead: "Dead",
+    hitPoints: "Hit Points",
+    heal: "Heal",
+    damage: "Damage",
+    current: "Current",
+    temporary: "Temp",
+    max: "Max",
+    deathSaves: "Death Saves",
+    success: "Success",
+    failure: "Failure",
+    hitPointsManagement: "HP Management",
+    maxHpModifier: "Max HP Modifier",
+    overrideMaxHp: "Override Max HP",
+    healing: "Healing",
+    newHp: "New HP",
+    newTemp: "New Temp",
+    applyChanges: "Apply Changes",
+    cancel: ActionTextEn.cancel,
+    restoreLife: "Restore Life",
+    restoreLifeWithFullHP: "Restore Life with Full HP",
+    restoreLifeWith1HP: "Restore Life with 1 HP",
+    deathSavingThrowsRules: {
+      title: "Death Saving Throws Rules",
+      description:
+        "<em>A player character must make a Death Saving Throw (also called a Death Save) if they start their turn with 0 Hit Points.</em>",
+      whenToRoll:
+        "Whenever you start your turn with 0 Hit Points, you must make a Death Saving Throw to determine whether you creep closer to death or hang on to life. Unlike other saving throws, this one isn't tied to an ability score. You're in the hands of fate now.",
+      successesAndFailures:
+        "<strong><em>Three Successes/Failures.</em> </strong> Roll 1d20. If the roll is 10 or higher, you succeed. Otherwise, you fail. A success or failure has no effect by itself. On your third success, you become Stable. On your third failure, you die.",
+      countingSuccessesAndFailures:
+        "The successes and failures don't need to be consecutive; keep track of both until you collect three of a kind. The number of both is reset to zero when you regain any Hit Points or become Stable.",
+      rolling1Or20:
+        "<strong><em>Rolling a 1 or 20.</em></strong> When you roll a 1 on the d20 for a Death Saving Throw, you suffer two failures. If you roll a 20 on the d20, you regain 1 Hit Point.",
+      damageAt0HitPoints:
+        "<strong><em>Damage at 0 Hit Points.</em> </strong> If you take any damage while you have 0 Hit Points, you suffer a Death Saving Throw failure. If the damage is from a Critical Hit, you suffer two failures instead. If the damage equals or exceeds your Hit Point maximum, you die.",
+    },
+  },
   proficiencyBonus: {
     topLine: "Proficiency",
     bottomLine: "Bonus",

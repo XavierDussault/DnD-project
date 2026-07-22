@@ -24,6 +24,38 @@ import SightTypeText from "./SightTypeText";
 import SpeedTypeText from "./SpeedTypeText";
 
 export default interface CharacterSheetText {
+  hitPoints: {
+    dead: string;
+    hitPoints: string;
+    heal: string;
+    damage: string;
+    current: string;
+    temporary: string;
+    max: string;
+    deathSaves: string;
+    success: string;
+    failure: string;
+    hitPointsManagement: string;
+    maxHpModifier: string;
+    overrideMaxHp: string;
+    healing: string;
+    newHp: string;
+    newTemp: string;
+    applyChanges: string;
+    cancel: string;
+    restoreLife: string;
+    restoreLifeWithFullHP: string;
+    restoreLifeWith1HP: string;
+    deathSavingThrowsRules: {
+      title: string;
+      description: string;
+      whenToRoll: string;
+      successesAndFailures: string;
+      countingSuccessesAndFailures: string;
+      rolling1Or20: string;
+      damageAt0HitPoints: string;
+    };
+  };
   proficiencyBonus: {
     topLine: string;
     bottomLine: string;

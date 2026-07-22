@@ -23,7 +23,7 @@ function Main() {
     }
   }
 
-  if (isPending) {
+  if (isPending || !character) {
     return <Loading />;
   }
 

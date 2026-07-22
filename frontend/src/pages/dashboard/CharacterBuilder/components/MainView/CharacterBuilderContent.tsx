@@ -7,7 +7,7 @@ export default function CharacterBuilderContent({
   onUpdateName,
   characterNameLabel,
 }: Readonly<{
-  character?: Character;
+  character: Character;
   onUpdateName: (value: string) => void;
   characterNameLabel: string;
 }>) {
@@ -19,7 +19,7 @@ export default function CharacterBuilderContent({
           <div className="relative flex flex-1">
             <div className="m-0 w-full">
               <CharacterNameField
-                characterName={character?.name}
+                characterName={character.name}
                 onUpdateName={onUpdateName}
                 label={characterNameLabel}
               />

@@ -42,6 +42,7 @@ const FormInput = forwardRef((props: FormInputProps, _ref) => {
     className,
     onBlur,
     onChange,
+    onClick,
     ...computedProps
   } = props;
 

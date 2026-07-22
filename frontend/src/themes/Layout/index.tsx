@@ -1,19 +1,19 @@
 import "@/assets/css/vendors/simplebar.css";
-import clsx from "clsx";
-import { useState } from "react";
-import { Outlet } from "react-router-dom";
-import { useTranslation } from "react-i18next";
 import Breadcrumb from "@/components/Base/Breadcrumb";
 import { Menu } from "@/components/Base/Headless";
 import Lucide from "@/components/Base/Lucide";
 import useSignOut from "@/hooks/auth/useSignOut";
-import { selectCompactMenu } from "../../stores/compactMenuSlice";
 import { useAppSelector } from "@/stores/hooks";
+import clsx from "clsx";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Outlet } from "react-router-dom";
+import { selectCompactMenu } from "../../stores/compactMenuSlice";
 
 import Icon from "@/assets/images/favicon.svg?react";
 import SideBar from "@/themes/Layout/side-bar";
-import { Account } from "~dtos/dto/account-dto";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
+import { Account } from "~dtos/dto/account-dto";
 
 interface LayoutProps {
   readonly myAccount?: Account;
@@ -88,7 +88,7 @@ function Main({ myAccount = undefined }: LayoutProps) {
           />
         )}
 
-        <div className="h-16.25 xl:ml-68.75 group-[.side-menu--collapsed]:xl:ml-22.5 fixed inset-x-0 top-0 mt-3.5 transition-[margin] duration-100">
+        <div className="h-16.25 xl:ml-68.75 group-[.side-menu--collapsed]:xl:ml-22.5 pointer-events-none fixed inset-x-0 top-0 mt-3.5 transition-[margin] duration-100">
           <div
             className={clsx([
               "top-bar group absolute inset-x-0 mx-5 h-full xl:left-3.5",
@@ -98,8 +98,9 @@ function Main({ myAccount = undefined }: LayoutProps) {
           >
             <div
               className="
-                box group-[.top-bar--active]:box group-[.top-bar--active]:bg-linear-to-r container flex size-full items-center border-transparent bg-transparent shadow-none transition-[padding,background-color,border-color] duration-300
-                ease-in-out group-[.top-bar--active]:from-theme-1 group-[.top-bar--active]:to-theme-2 group-[.top-bar--active]:px-5"
+                box group-[.top-bar--active]:box group-[.top-bar--active]:bg-linear-to-r container flex size-full items-center border-transparent bg-transparent shadow-none transition-[padding,background-color,border-color]
+                duration-300 ease-in-out group-[.top-bar--active]:from-theme-1 group-[.top-bar--active]:to-theme-2
+                group-[.top-bar--active]:px-5"
             >
               {myAccount && (
                 <div className="flex items-center gap-1 xl:hidden">
@@ -122,13 +123,16 @@ function Main({ myAccount = undefined }: LayoutProps) {
                 </div>
               )}
 
-              <Breadcrumb light className="hidden flex-1 xl:block">
+              <Breadcrumb
+                light
+                className="pointer-events-auto hidden flex-1 xl:block"
+              >
                 <Breadcrumb.Link to="/">{t("home")}</Breadcrumb.Link>
               </Breadcrumb>
 
               <div className="flex flex-1 items-center">
                 <div className="ml-auto flex items-center gap-1" />
-                <Menu className="ml-5">
+                <Menu className="pointer-events-auto ml-5">
                   <Menu.Button className="image-fit size-9 overflow-hidden rounded-full border-[3px] border-white/15 bg-white">
                     <Icon className="size-full" aria-label="D&D" role="img" />
                   </Menu.Button>

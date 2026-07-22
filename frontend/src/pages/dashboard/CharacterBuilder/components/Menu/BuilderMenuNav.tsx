@@ -16,15 +16,11 @@ import {
 
 interface Props {
   readonly page?: string;
-  readonly character?: Character;
+  readonly character: Character;
   readonly navButtonText: { previous: string; next: string };
 }
 
-function BuilderMenuNav({
-  page = undefined,
-  character = undefined,
-  navButtonText,
-}: Props) {
+function BuilderMenuNav({ page = undefined, character, navButtonText }: Props) {
   const { i18n } = useTranslation("characterBuilder");
   const lang = i18n.language;
 
@@ -50,10 +46,10 @@ function BuilderMenuNav({
   };
 
   const canNavigateToSheet =
-    character?.classes.length &&
-    character?.species &&
-    character?.choices.abilityScores.length &&
-    Object.values(character?.abilityScores).every(
+    character.classes.length &&
+    character.species &&
+    character.choices.abilityScores.length &&
+    Object.values(character.abilityScores).every(
       (abilityScore) => abilityScore.baseScore,
     );
 
@@ -125,7 +121,7 @@ function BuilderMenuNav({
         {canNavigateToSheet ? (
           <Link
             className="size-7.5 inline-flex items-center justify-center fill-white"
-            to={`/characters/${character?.id}`}
+            to={`/characters/${character.id}`}
           >
             <SheetIcon className="size-7.5" aria-hidden="true" />
           </Link>

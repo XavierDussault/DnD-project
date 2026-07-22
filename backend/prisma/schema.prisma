@@ -233,8 +233,14 @@ model CharacterSheet {
 
 type CharacterHitPoints {
   currentHP     Int
-  temporaryHP   Int?
+  temporaryHP   Int
   maxHpModifier Int?
+  deathSaves    DeathSaves
+}
+
+type DeathSaves {
+  success Int
+  failure Int
 }
 
 type CharacterSpeed {

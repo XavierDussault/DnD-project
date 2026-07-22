@@ -21,8 +21,9 @@ export class CharacterSheetDto implements CharacterSheet {
     public heroicInspiration: boolean,
     public hitPoints: {
       currentHP: number;
-      temporaryHP?: number;
+      temporaryHP: number;
       maxHpModifier?: number;
+      deathSaves: { success: number; failure: number };
     },
     public speeds: Record<SpeedType, OverrideSpeed> & {
       display: SpeedType;

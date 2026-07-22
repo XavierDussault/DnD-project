@@ -15,6 +15,8 @@ export default function useScreenSize() {
   const isMediumSize = screenWidth < 1024;
   const isLargeSize = screenWidth < 1280;
   const isXLargeSize = screenWidth < 1536;
+  const isTabletSize = screenWidth >= 768 && screenWidth < 1024;
+  const isDesktopSize = screenWidth >= 1024;
 
   return {
     screenWidth,
@@ -23,5 +25,7 @@ export default function useScreenSize() {
     isMediumSize,
     isLargeSize,
     isXLargeSize,
+    isTabletSize,
+    isDesktopSize,
   };
 }

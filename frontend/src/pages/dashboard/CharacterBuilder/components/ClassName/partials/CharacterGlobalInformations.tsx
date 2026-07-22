@@ -1,8 +1,6 @@
 import useCharacterEquippedItems from "@/pages/dashboard/Characters/hooks/useCharacterEquippedItems";
-import {
-  getLevelSum,
-  getMaxHitPoints,
-} from "@/pages/dashboard/Characters/utils/utils";
+import { getMaxHitPoints } from "@/pages/dashboard/Characters/utils/healthUtils";
+import { getLevelSum } from "@/pages/dashboard/Characters/utils/utils";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
 import clsx from "clsx";
 import { useTranslation } from "react-i18next";
@@ -88,7 +86,7 @@ export default function CharacterGlobalInformations({
               <span className="mr-1.75 font-roboto-condensed font-bold">
                 {t("maxHitPoints")}:
               </span>
-              <span>{getMaxHitPoints(character,equippedItems)}</span>
+              <span>{getMaxHitPoints(character, equippedItems)}</span>
             </div>
             <div>
               <span className="mr-1.75 font-roboto-condensed font-bold">

@@ -22,6 +22,7 @@ interface Props {
   readonly containerClassName?: string;
   readonly onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   readonly onBlur?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  readonly onClick?: (e: React.PointerEvent<HTMLInputElement>) => void;
 }
 
 export function InputField({

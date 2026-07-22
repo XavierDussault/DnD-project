@@ -76,8 +76,8 @@ export interface ClassLevel {
 
 export interface HealthPoints {
   rolledHp: number;
-  hpModifier?: number;
-  overrideHp?: number;
+  hpModifier?: number | null;
+  overrideHp?: number | null;
 }
 
 export interface Choices {

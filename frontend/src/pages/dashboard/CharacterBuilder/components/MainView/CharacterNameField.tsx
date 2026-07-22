@@ -3,7 +3,7 @@ import { useFormContext } from "react-hook-form";
 import { CharacterUpdatable } from "~dtos/dto/character-dto";
 
 interface CharacterNameFieldProps {
-  readonly characterName?: string;
+  readonly characterName: string;
   readonly onUpdateName: (value: string) => void;
   readonly label: string;
 }

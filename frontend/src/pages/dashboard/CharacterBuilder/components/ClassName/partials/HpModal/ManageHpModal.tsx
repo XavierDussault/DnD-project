@@ -1,7 +1,7 @@
 import CharacterClassText from "@/locales/interfaces/Character/CharacterClassText";
 import ManageHpModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ManageHpModalText";
 import useCharacterEquippedItems from "@/pages/dashboard/Characters/hooks/useCharacterEquippedItems";
-import { getMaxHitPoints } from "@/pages/dashboard/Characters/utils/utils";
+import { getMaxHitPoints } from "@/pages/dashboard/Characters/utils/healthUtils";
 import { useState } from "react";
 import { Character, HealthPoints } from "~dtos/dto/character-dto";
 import Modal from "../../../Modal";

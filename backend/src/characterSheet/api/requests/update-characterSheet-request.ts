@@ -139,6 +139,20 @@ export class OverrideSkillDto {
   statOverride?: AbilityOverrideDto;
 }
 
+export class DeathSavesDto {
+  @IsOptional()
+  @IsNumber()
+  @Min(0)
+  @Max(3)
+  success?: number;
+
+  @IsOptional()
+  @IsNumber()
+  @Min(0)
+  @Max(3)
+  failure?: number;
+}
+
 export class HitPointsDto {
   @IsOptional()
   @IsNumber()
@@ -153,6 +167,11 @@ export class HitPointsDto {
   @IsOptional()
   @IsNumber()
   maxHpModifier?: number;
+
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => DeathSavesDto)
+  deathSaves?: DeathSavesDto;
 }
 
 export class InitiativeDto {

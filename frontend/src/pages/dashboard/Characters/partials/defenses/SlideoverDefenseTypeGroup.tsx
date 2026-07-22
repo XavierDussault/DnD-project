@@ -14,7 +14,7 @@ export default function SlideoverDefenseTypeGroup({
   text,
 }: Props) {
   return (
-    <div className="not-first:mt-5">
+    <div className="not-first:mt-5 first:mt-2.5">
       <div className="mb-2.5 font-roboto-condensed text-base font-bold uppercase">
         {title}
       </div>
