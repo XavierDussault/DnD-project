@@ -4,6 +4,7 @@ import { ArmorType } from "~dtos/enums/armor-type";
 import { FeatName } from "~dtos/enums/feat-name";
 import DescriptionText, { ShortDescription } from "~dtos/utils/DescriptionText";
 import AbilityAdvantage from "./ability-advantage.type";
+import { ActionGrant } from "./action-grant";
 import { LimitedUse } from "./limited-use.type";
 import { OptionGroup } from "./options.type";
 import RuleReference from "./rule-reference.type";
@@ -20,9 +21,11 @@ export interface Feat extends DescriptionText, RuleReference {
     abilities: Ability[];
     score: number;
   }[];
+  actionGrants?: ActionGrant[];
+  sharedResourceId?: string;
   uses?: LimitedUse;
   skillAdvantage?: SkillAdvantage[];
   initiativeAdvantage?: boolean;
   spellSavingThrowAdvantage?: boolean;
-  savingThrowAdvantage?: AbilityAdvantage[] ;
+  savingThrowAdvantage?: AbilityAdvantage[];
 }

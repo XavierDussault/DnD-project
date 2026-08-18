@@ -1,4 +1,5 @@
 import type { Choices } from "~dtos/dto/character-dto";
+import { ClassName } from "~dtos/enums/class-name";
 import DescriptionText from "~dtos/utils/DescriptionText";
 import { LimitedUse } from "./limited-use.type";
 
@@ -14,6 +15,7 @@ export interface OptionGroup {
 export interface Option {
   value: string;
   text: string;
+  className?: ClassName;
 }
 
 export interface SectionedOptions {

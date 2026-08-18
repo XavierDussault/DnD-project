@@ -15,6 +15,7 @@ import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
 import DescriptionText, { ShortDescription } from "~dtos/utils/DescriptionText";
 import AbilityAdvantage from "./ability-advantage.type";
+import { ActionGrant } from "./action-grant";
 import DamageTypeDefense from "./damage-type-defense.type";
 import { LimitedUse } from "./limited-use.type";
 import { OptionGroup } from "./options.type";
@@ -63,9 +64,11 @@ export interface SubClass extends Class, DescriptionText {
     spells: SpellName[];
   }[];
   proficienciesUpgrades?: Partial<ProficienciesOptions>;
+  spellCastingAbility?: Ability;
+  spellCastingClass?: ClassName;
 }
 
-interface BaseFeature extends DescriptionText, SpeedModifier, Sighted {
+export interface BaseFeature extends DescriptionText, SpeedModifier, Sighted {
   name: ClassFeatureName | SubClassFeatureName;
   options?: OptionGroup[];
   abilityIncrease?: {
@@ -73,6 +76,9 @@ interface BaseFeature extends DescriptionText, SpeedModifier, Sighted {
     score: number;
     options?: OptionGroup;
   }[];
+  isRepeatableChoice?: boolean;
+  actionGrants?: ActionGrant[];
+  sharedResourceId?: string;
   uses?: LimitedUse;
   spellSavingThrowAdvantage?: boolean;
   initiativeAdvantage?: boolean;

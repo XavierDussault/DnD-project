@@ -9,12 +9,10 @@ export type RechargeAmount =
   | ((dice: DiceRoll, modifier: number) => number)
   | number;
 
-export type RechargeCondition =
-  | SlotRecharge
-  | { die: DiceRoll; successOn: number[] };
-
 export interface LimitedUse {
-  amount: number | ((character: Character, equippedItems: Inventory["items"]) => number);
-  recharge: RechargeCondition;
+  amount:
+    | number
+    | ((character: Character, equippedItems: Inventory["items"]) => number);
+  recharge: SlotRecharge;
   rechargeAmount: RechargeAmount;
 }

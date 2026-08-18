@@ -5,6 +5,8 @@ import { Size } from "~dtos/enums/size";
 import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
 import { SpeciesName } from "~dtos/enums/species/species-name";
 import DescriptionText from "~dtos/utils/DescriptionText";
+import AbilityAdvantage from "./ability-advantage.type";
+import { ActionGrant } from "./action-grant";
 import ConditionAdvantage from "./condition-advantage.type";
 import DamageTypeDefense from "./damage-type-defense.type";
 import { LimitedUse } from "./limited-use.type";
@@ -46,8 +48,10 @@ export interface SpeciesFeature extends DescriptionText {
   spells?:
     | { level: number; spellName: SpellName; uses?: LimitedUse }[]
     | OptionGroup;
+  actionGrants?: ActionGrant[];
   uses?: LimitedUse;
   initiativeAdvantage?: boolean;
   magicalSleepImmunity?: boolean;
   diseaseImmunity?: boolean;
+  savingThrowAdvantage?: AbilityAdvantage[];
 }
