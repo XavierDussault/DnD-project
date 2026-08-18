@@ -1,11 +1,12 @@
 import { Ability } from "~dtos/enums/ability";
 import { ClassName } from "~dtos/enums/class-name";
+import { DamageType } from "~dtos/enums/damage-type";
+import { ShapeName } from "~dtos/enums/shape-name";
 import { Source } from "~dtos/enums/source";
 import { SpellComponent } from "~dtos/enums/spells/spellComponents";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import Spell from "~dtos/types/spell.type";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
-import { CUBE, SPHERE } from "../area-shape";
 import {
   ABJURATION,
   CONJURATION,
@@ -61,7 +62,7 @@ export const ANTIMAGIC_FIELD: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: -1,
-  area: { distance: 10, type: SPHERE },
+  area: { distance: 10, type: ShapeName.SPHERE },
   components: {
     values: [
       SpellComponent.VERBAL,
@@ -123,7 +124,7 @@ export const ANTIPATHY_SYMPATHY: Spell = {
   castingTime: { value: 1, unit: TimeUnit.HOUR },
   ritual: false,
   range: 60,
-  area: { distance: 200, type: CUBE },
+  area: { distance: 200, type: ShapeName.CUBE },
   components: {
     values: [
       SpellComponent.VERBAL,
@@ -227,7 +228,7 @@ export const CONTROL_WEATHER: Spell = {
   castingTime: { value: 10, unit: TimeUnit.MINUTE },
   ritual: false,
   range: -1,
-  area: { distance: 26400, type: SPHERE },
+  area: { distance: 26400, type: ShapeName.SPHERE },
   components: {
     values: [
       SpellComponent.VERBAL,
@@ -471,6 +472,10 @@ export const EARTHQUAKE: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.CLERIC, ClassName.DRUID, ClassName.SORCERER],
+  extraDamage: {
+    type: DamageType.BLUDGEONING,
+    value: { amount: 5, dieValue: 6 },
+  },
   descriptionEn: {
     paragraphs: [
       {
@@ -532,6 +537,7 @@ export const FEEBLEMIND: Spell = {
     ClassName.WARLOCK,
     ClassName.WIZARD,
   ],
+  damage: { type: DamageType.PSYCHIC, value: { amount: 4, dieValue: 6 } },
   descriptionEn: {
     paragraphs: [
       {
@@ -599,7 +605,7 @@ export const HOLY_AURA: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: -1,
-  area: { distance: 30, type: SPHERE },
+  area: { distance: 30, type: ShapeName.SPHERE },
   components: {
     values: [
       SpellComponent.VERBAL,
@@ -644,7 +650,7 @@ export const INCENDIARY_CLOUD: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: 150,
-  area: { distance: 20, type: SPHERE },
+  area: { distance: 20, type: ShapeName.SPHERE },
   components: {
     values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
   },
@@ -655,6 +661,7 @@ export const INCENDIARY_CLOUD: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WIZARD],
+  damage: { type: DamageType.FIRE, value: { amount: 10, dieValue: 8 } },
   descriptionEn: {
     paragraphs: [
       {
@@ -801,7 +808,7 @@ export const SUNBURST: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: 150,
-  area: { distance: 60, type: SPHERE },
+  area: { distance: 60, type: ShapeName.SPHERE },
   components: {
     values: [
       SpellComponent.VERBAL,
@@ -820,6 +827,7 @@ export const SUNBURST: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.DRUID, ClassName.SORCERER, ClassName.WIZARD],
+  damage: { type: DamageType.RADIANT, value: { amount: 12, dieValue: 6 } },
   descriptionEn: {
     paragraphs: [
       {
@@ -905,6 +913,11 @@ export const TSUNAMI: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.DRUID],
+  damage: { type: DamageType.BLUDGEONING, value: { amount: 6, dieValue: 10 } },
+  extraDamage: {
+    type: DamageType.BLUDGEONING,
+    value: { amount: 5, dieValue: 10 },
+  },
   descriptionEn: {
     paragraphs: [
       {

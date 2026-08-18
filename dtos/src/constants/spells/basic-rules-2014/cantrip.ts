@@ -1,12 +1,13 @@
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import { Ability } from "~dtos/enums/ability";
 import { ClassName } from "~dtos/enums/class-name";
+import { DamageType } from "~dtos/enums/damage-type";
+import { ShapeName } from "~dtos/enums/shape-name";
 import { Source } from "~dtos/enums/source";
 import { SpellComponent } from "~dtos/enums/spells/spellComponents";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import Spell from "~dtos/types/spell.type";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
-import { CUBE, SPHERE } from "../area-shape";
 import {
   ABJURATION,
   CONJURATION,
@@ -34,6 +35,16 @@ export const ACID_SPLASH: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WIZARD, ClassName.ARTIFICER],
+  damage: { type: DamageType.ACID, value: { amount: 1, dieValue: 6 } },
+  scaling: [
+    {
+      by: "characterLevel",
+      kind: "damage",
+      startAt: 5,
+      every: 6,
+      increaseBy: { amount: 1, dieValue: 6 },
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -107,6 +118,16 @@ export const CHILL_TOUCH: Spell = {
   attackRoll: true,
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WARLOCK, ClassName.WIZARD],
+  damage: { type: DamageType.NECROTIC, value: { amount: 1, dieValue: 8 } },
+  scaling: [
+    {
+      by: "characterLevel",
+      kind: "damage",
+      startAt: 5,
+      every: 6,
+      increaseBy: { amount: 1, dieValue: 8 },
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -244,6 +265,18 @@ export const ELDRITCH_BLAST: Spell = {
   attackRoll: true,
   edition: 2014,
   available: [ClassName.WARLOCK],
+  baseCount: 1,
+  damage: { type: DamageType.FORCE, value: { amount: 1, dieValue: 10 } },
+  scaling: [
+    {
+      by: "characterLevel",
+      kind: "rays",
+      startAt: 5,
+      every: 6,
+      increaseBy: 1,
+      max: 4,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -326,6 +359,16 @@ export const FIRE_BOLT: Spell = {
   attackRoll: true,
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WIZARD, ClassName.ARTIFICER],
+  damage: { type: DamageType.FIRE, value: { amount: 1, dieValue: 10 } },
+  scaling: [
+    {
+      by: "characterLevel",
+      kind: "damage",
+      startAt: 5,
+      every: 6,
+      increaseBy: { amount: 1, dieValue: 10 },
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -389,7 +432,7 @@ export const LIGHT: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: 0,
-  area: { distance: 20, type: SPHERE },
+  area: { distance: 20, type: ShapeName.SPHERE },
   components: {
     values: [SpellComponent.VERBAL, SpellComponent.MATERIAL],
     material: {
@@ -582,7 +625,7 @@ export const MINOR_ILLUSION: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: 30,
-  area: { distance: 5, type: CUBE },
+  area: { distance: 5, type: ShapeName.CUBE },
   components: {
     values: [SpellComponent.SOMMATIC, SpellComponent.MATERIAL],
     material: {
@@ -648,6 +691,16 @@ export const POISON_SPRAY: Spell = {
     ClassName.WARLOCK,
     ClassName.WIZARD,
     ClassName.ARTIFICER,
+  ],
+  damage: { type: DamageType.POISON, value: { amount: 1, dieValue: 12 } },
+  scaling: [
+    {
+      by: "characterLevel",
+      kind: "damage",
+      startAt: 5,
+      every: 6,
+      increaseBy: { amount: 1, dieValue: 12 },
+    },
   ],
   descriptionEn: {
     paragraphs: [
@@ -746,6 +799,16 @@ export const PRODUCE_FLAME: Spell = {
   attackRoll: true,
   edition: 2014,
   available: [ClassName.DRUID],
+  damage: { type: DamageType.FIRE, value: { amount: 1, dieValue: 8 } },
+  scaling: [
+    {
+      by: "characterLevel",
+      kind: "damage",
+      startAt: 5,
+      every: 6,
+      increaseBy: { amount: 1, dieValue: 8 },
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -786,6 +849,16 @@ export const RAY_OF_FROST: Spell = {
   attackRoll: true,
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WIZARD, ClassName.ARTIFICER],
+  damage: { type: DamageType.COLD, value: { amount: 1, dieValue: 8 } },
+  scaling: [
+    {
+      by: "characterLevel",
+      kind: "damage",
+      startAt: 5,
+      every: 6,
+      increaseBy: { amount: 1, dieValue: 8 },
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -864,6 +937,16 @@ export const SACRED_FLAME: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.CLERIC],
+  damage: { type: DamageType.RADIANT, value: { amount: 1, dieValue: 8 } },
+  scaling: [
+    {
+      by: "characterLevel",
+      kind: "damage",
+      startAt: 5,
+      every: 6,
+      increaseBy: { amount: 1, dieValue: 8 },
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -946,6 +1029,16 @@ export const SHOCKING_GRASP: Spell = {
   attackRoll: true,
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WIZARD, ClassName.ARTIFICER],
+  damage: { type: DamageType.LIGHTNING, value: { amount: 1, dieValue: 8 } },
+  scaling: [
+    {
+      by: "characterLevel",
+      kind: "damage",
+      startAt: 5,
+      every: 6,
+      increaseBy: { amount: 1, dieValue: 8 },
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -1080,6 +1173,16 @@ export const THORN_WHIP: Spell = {
   attackRoll: true,
   edition: 2014,
   available: [ClassName.DRUID, ClassName.ARTIFICER],
+  damage: { type: DamageType.PIERCING, value: { amount: 1, dieValue: 6 } },
+  scaling: [
+    {
+      by: "characterLevel",
+      kind: "damage",
+      startAt: 5,
+      every: 6,
+      increaseBy: { amount: 1, dieValue: 6 },
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -1158,6 +1261,16 @@ export const VICIOUS_MOCKERY: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.BARD],
+  damage: { type: DamageType.PSYCHIC, value: { amount: 1, dieValue: 4 } },
+  scaling: [
+    {
+      by: "characterLevel",
+      kind: "damage",
+      startAt: 5,
+      every: 6,
+      increaseBy: { amount: 1, dieValue: 4 },
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {

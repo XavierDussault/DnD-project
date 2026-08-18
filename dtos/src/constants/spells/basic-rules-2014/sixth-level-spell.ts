@@ -1,5 +1,7 @@
 import { Ability } from "~dtos/enums/ability";
 import { ClassName } from "~dtos/enums/class-name";
+import { DamageType } from "~dtos/enums/damage-type";
+import { ShapeName } from "~dtos/enums/shape-name";
 import { Source } from "~dtos/enums/source";
 import { SpellComponent } from "~dtos/enums/spells/spellComponents";
 import { TimeUnit } from "~dtos/enums/time-unit";
@@ -8,7 +10,6 @@ import {
   createDescriptionTable,
   createUnorderedListDescription,
 } from "~dtos/utils/descriptionsUtils";
-import { CUBE, LINE, SPHERE, SQUARE } from "../area-shape";
 import {
   ABJURATION,
   CONJURATION,
@@ -122,13 +123,14 @@ export const CHAIN_LIGHTNING: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WIZARD],
+  damage: { type: DamageType.LIGHTNING, value: { amount: 10, dieValue: 8 } },
   descriptionEn: {
     paragraphs: [
       {
         content: [
           "You create a bolt of lightning that arcs toward a target of your choice that you can see within range. Three bolts then leap from that target to as many as three other targets, each of which must be within 30 feet of the first target. A target can be a creature or an object and can be targeted by only one of the bolts.",
           "A target must make a Dexterity saving throw. The target takes 10d8 lightning damage on a failed save, or half as much damage on a successful one.",
-          "<strong>At Higher Levels.</strong> When you cast this spell using a spell slot of 2nd level or higher, roll an additional 2d8 for each slot level above 1st.",
+          "<strong>At Higher Levels.</strong> When you cast this spell using a spell slot of 7th level or higher, one additional bolt leaps from the first target to another target for each slot level above 6th.",
         ],
       },
     ],
@@ -139,7 +141,7 @@ export const CHAIN_LIGHTNING: Spell = {
         content: [
           "Vous créez un éclair qui se dirige vers une cible de votre choix que vous pouvez voir à portée. Trois éclairs bondissent ensuite de cette cible vers trois autres cibles, chacune devant être à moins de 30 pieds de la première cible. Une cible peut être une créature ou un objet et ne peut être ciblée que par un seul des éclairs.",
           "Une cible doit réussir un jet de sauvegarde de Dextérité. La cible subit 10d8 dégâts de foudre en cas d'échec, ou la moitié de ces dégâts en cas de réussite.",
-          "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 2 ou supérieur, lancez 2d8 supplémentaires pour chaque niveau d'emplacement au-dessus du 1er.",
+          "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 7 ou supérieur, un éclair supplémentaire bondit de la première cible vers une autre cible pour chaque niveau d'emplacement au-dessus du 6ème.",
         ],
       },
     ],
@@ -152,7 +154,7 @@ export const CIRCLE_OF_DEATH: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: 150,
-  area: { distance: 60, type: SPHERE },
+  area: { distance: 60, type: ShapeName.SPHERE },
   components: {
     values: [
       SpellComponent.VERBAL,
@@ -171,6 +173,16 @@ export const CIRCLE_OF_DEATH: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WARLOCK, ClassName.WIZARD],
+  damage: { type: DamageType.NECROTIC, value: { amount: 8, dieValue: 6 } },
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "damage",
+      startAt: 7,
+      every: 1,
+      increaseBy: { amount: 2, dieValue: 6 },
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -429,6 +441,17 @@ export const DISINTEGRATE: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WIZARD],
+  damage: { type: DamageType.FORCE, value: { amount: 10, dieValue: 6 } },
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "damage",
+      startAt: 7,
+      every: 1,
+      increaseBy: { amount: 3, dieValue: 6 },
+    },
+  ],
+  damageBonus: 40,
   descriptionEn: {
     paragraphs: [
       {
@@ -654,7 +677,7 @@ export const FORBIDDANCE: Spell = {
   castingTime: { value: 10, unit: TimeUnit.MINUTE },
   ritual: true,
   range: 0,
-  area: { distance: 40000, type: SQUARE },
+  area: { distance: 40000, type: ShapeName.SQUARE },
   components: {
     values: [
       SpellComponent.VERBAL,
@@ -672,6 +695,7 @@ export const FORBIDDANCE: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.CLERIC],
+  damage: { type: DamageType.NONE, value: { amount: 5, dieValue: 10 } },
   descriptionEn: {
     paragraphs: [
       {
@@ -704,7 +728,7 @@ export const GLOBE_OF_INVULNERABILITY: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: -1,
-  area: { distance: 10, type: SPHERE },
+  area: { distance: 10, type: ShapeName.SPHERE },
   components: {
     values: [
       SpellComponent.VERBAL,
@@ -752,7 +776,7 @@ export const GUARDS_AND_WARDS: Spell = {
   castingTime: { value: 10, unit: TimeUnit.MINUTE },
   ritual: false,
   range: -1,
-  area: { distance: 2500, type: SQUARE },
+  area: { distance: 2500, type: ShapeName.SQUARE },
   components: {
     values: [
       SpellComponent.VERBAL,
@@ -836,6 +860,7 @@ export const HARM: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.CLERIC],
+  damage: { type: DamageType.NECROTIC, value: { amount: 14, dieValue: 6 } },
   descriptionEn: {
     paragraphs: [
       {
@@ -871,6 +896,7 @@ export const HEAL: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.CLERIC, ClassName.DRUID],
+  damage: { type: DamageType.HEALING, value: 70 },
   descriptionEn: {
     paragraphs: [
       {
@@ -1103,7 +1129,7 @@ export const OTILUKES_FREEZING_SPHERE: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: 300,
-  area: { distance: 60, type: SPHERE },
+  area: { distance: 60, type: ShapeName.SPHERE },
   components: {
     values: [
       SpellComponent.VERBAL,
@@ -1122,6 +1148,16 @@ export const OTILUKES_FREEZING_SPHERE: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.WIZARD],
+  damage: { type: DamageType.COLD, value: { amount: 10, dieValue: 6 } },
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "damage",
+      startAt: 7,
+      every: 1,
+      increaseBy: { amount: 1, dieValue: 6 },
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -1237,7 +1273,7 @@ export const PROGRAMMED_ILLUSION: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: 120,
-  area: { distance: 30, type: CUBE },
+  area: { distance: 30, type: ShapeName.CUBE },
   components: {
     values: [
       SpellComponent.VERBAL,
@@ -1287,7 +1323,7 @@ export const SUNBEAM: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: -1,
-  area: { distance: 60, type: LINE },
+  area: { distance: 60, type: ShapeName.LINE },
   components: {
     values: [
       SpellComponent.VERBAL,
@@ -1306,6 +1342,7 @@ export const SUNBEAM: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.DRUID, ClassName.SORCERER, ClassName.WIZARD],
+  damage: { type: DamageType.RADIANT, value: { amount: 6, dieValue: 8 } },
   descriptionEn: {
     paragraphs: [
       {
@@ -1438,6 +1475,24 @@ export const WALL_OF_ICE: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.WIZARD],
+  damage: { type: DamageType.COLD, value: { amount: 10, dieValue: 6 } },
+  extraDamage: { type: DamageType.COLD, value: { amount: 5, dieValue: 6 } },
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "damage",
+      startAt: 7,
+      every: 1,
+      increaseBy: { amount: 2, dieValue: 6 },
+    },
+    {
+      by: "spellSlot",
+      kind: "damage",
+      startAt: 7,
+      every: 1,
+      increaseBy: { amount: 1, dieValue: 6 },
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -1488,6 +1543,24 @@ export const WALL_OF_THORNS: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.DRUID],
+  damage: { type: DamageType.PIERCING, value: { amount: 7, dieValue: 8 } },
+  extraDamage: { type: DamageType.SLASHING, value: { amount: 7, dieValue: 8 } },
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "damage",
+      startAt: 7,
+      every: 1,
+      increaseBy: { amount: 1, dieValue: 8 },
+    },
+    {
+      by: "spellSlot",
+      kind: "damage",
+      startAt: 7,
+      every: 1,
+      increaseBy: { amount: 1, dieValue: 8 },
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {

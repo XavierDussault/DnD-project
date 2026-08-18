@@ -1,5 +1,7 @@
 import { Ability } from "~dtos/enums/ability";
 import { ClassName } from "~dtos/enums/class-name";
+import { DamageType } from "~dtos/enums/damage-type";
+import { ShapeName } from "~dtos/enums/shape-name";
 import { Source } from "~dtos/enums/source";
 import { SpellComponent } from "~dtos/enums/spells/spellComponents";
 import { TimeUnit } from "~dtos/enums/time-unit";
@@ -8,7 +10,6 @@ import {
   createDescriptionTable,
   createUnorderedListDescription,
 } from "~dtos/utils/descriptionsUtils";
-import { CONE, CUBE, CYLINDER, SPHERE, SQUARE } from "../area-shape";
 import {
   ABJURATION,
   CONJURATION,
@@ -66,7 +67,7 @@ export const DELAYED_BLAST_FIREBALL: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: 150,
-  area: { distance: 20, type: SPHERE },
+  area: { distance: 20, type: ShapeName.SPHERE },
   components: {
     values: [
       SpellComponent.VERBAL,
@@ -85,6 +86,17 @@ export const DELAYED_BLAST_FIREBALL: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WIZARD],
+  damage: { type: DamageType.FIRE, value: { amount: 12, dieValue: 6 } },
+  extraDamage: { type: DamageType.FIRE, value: { amount: 1, dieValue: 6 } },
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "damage",
+      startAt: 8,
+      every: 1,
+      increaseBy: { amount: 1, dieValue: 6 },
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -230,6 +242,8 @@ export const FINGER_OF_DEATH: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WARLOCK, ClassName.WIZARD],
+  damage: { type: DamageType.NECROTIC, value: { amount: 7, dieValue: 8 } },
+  damageBonus: 30,
   descriptionEn: {
     paragraphs: [
       {
@@ -268,6 +282,7 @@ export const FIRE_STORM: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.CLERIC, ClassName.DRUID, ClassName.SORCERER],
+  damage: { type: DamageType.FIRE, value: { amount: 7, dieValue: 10 } },
   descriptionEn: {
     paragraphs: [
       {
@@ -290,13 +305,13 @@ export const FIRE_STORM: Spell = {
   },
 };
 
-export const FORECAGE: Spell = {
-  name: SpellName.FORECAGE,
+export const FORCECAGE: Spell = {
+  name: SpellName.FORCECAGE,
   level: 7,
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: 100,
-  area: { distance: 0, type: CUBE },
+  area: { distance: 0, type: ShapeName.CUBE },
   components: {
     values: [
       SpellComponent.VERBAL,
@@ -351,7 +366,7 @@ export const MIRAGE_ARCANE: Spell = {
   castingTime: { value: 10, unit: TimeUnit.MINUTE },
   ritual: false,
   range: -2,
-  area: { distance: 5280, type: SQUARE },
+  area: { distance: 5280, type: ShapeName.SQUARE },
   components: {
     values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
   },
@@ -393,7 +408,7 @@ export const MORDENKAINENS_MAGNIFICIENT_MANSION: Spell = {
   castingTime: { value: 1, unit: TimeUnit.MINUTE },
   ritual: false,
   range: 300,
-  area: { distance: 0, type: CUBE },
+  area: { distance: 0, type: ShapeName.CUBE },
   components: {
     values: [
       SpellComponent.VERBAL,
@@ -541,7 +556,7 @@ export const PRISMATIC_SPRAY: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: 0,
-  area: { distance: 60, type: CONE },
+  area: { distance: 60, type: ShapeName.CONE },
   components: {
     values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
   },
@@ -725,7 +740,7 @@ export const REVERSE_GRAVITY: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: 100,
-  area: { distance: 50, type: CYLINDER },
+  area: { distance: 50, type: ShapeName.CYLINDER },
   components: {
     values: [
       SpellComponent.VERBAL,
@@ -870,7 +885,7 @@ export const SYMBOL: Spell = {
   castingTime: { value: 1, unit: TimeUnit.MINUTE },
   ritual: false,
   range: 0,
-  area: { distance: 60, type: SPHERE },
+  area: { distance: 60, type: ShapeName.SPHERE },
   components: {
     values: [
       SpellComponent.VERBAL,
@@ -1020,7 +1035,7 @@ export const SEVENTH_LEVEL_SPELLS_2014: Spell[] = [
   ETHEREALNESS,
   FINGER_OF_DEATH,
   FIRE_STORM,
-  FORECAGE,
+  FORCECAGE,
   MIRAGE_ARCANE,
   MORDENKAINENS_MAGNIFICIENT_MANSION,
   MORDENKAINENS_SWORD,

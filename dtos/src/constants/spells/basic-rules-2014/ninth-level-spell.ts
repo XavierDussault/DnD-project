@@ -1,11 +1,12 @@
 import { Ability } from "~dtos/enums/ability";
 import { ClassName } from "~dtos/enums/class-name";
+import { DamageType } from "~dtos/enums/damage-type";
+import { ShapeName } from "~dtos/enums/shape-name";
 import { Source } from "~dtos/enums/source";
 import { SpellComponent } from "~dtos/enums/spells/spellComponents";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import Spell from "~dtos/types/spell.type";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
-import { SPHERE } from "../area-shape";
 import {
   ABJURATION,
   CONJURATION,
@@ -255,6 +256,7 @@ export const MASS_HEAL: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.CLERIC],
+  damage: { type: DamageType.HEALING, value: 700 },
   descriptionEn: {
     paragraphs: [
       {
@@ -281,7 +283,7 @@ export const METEOR_SWARM: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: 5280,
-  area: { distance: 0, type: SPHERE },
+  area: { distance: 0, type: ShapeName.SPHERE },
   components: {
     values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
   },
@@ -292,6 +294,11 @@ export const METEOR_SWARM: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WIZARD],
+  damage: { type: DamageType.FIRE, value: { amount: 20, dieValue: 6 } },
+  extraDamage: {
+    type: DamageType.BLUDGEONING,
+    value: { amount: 20, dieValue: 6 },
+  },
   descriptionEn: {
     paragraphs: [
       {
@@ -682,7 +689,7 @@ export const WEIRD: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: 120,
-  area: { distance: 30, type: SPHERE },
+  area: { distance: 30, type: ShapeName.SPHERE },
   components: {
     values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
   },

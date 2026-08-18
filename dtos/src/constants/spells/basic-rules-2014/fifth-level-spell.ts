@@ -1,6 +1,8 @@
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import { Ability } from "~dtos/enums/ability";
 import { ClassName } from "~dtos/enums/class-name";
+import { DamageType } from "~dtos/enums/damage-type";
+import { ShapeName } from "~dtos/enums/shape-name";
 import { Source } from "~dtos/enums/source";
 import { SpellComponent } from "~dtos/enums/spells/spellComponents";
 import { TimeUnit } from "~dtos/enums/time-unit";
@@ -9,7 +11,6 @@ import {
   createDescriptionTable,
   createUnorderedListDescription,
 } from "~dtos/utils/descriptionsUtils";
-import { CONE, CUBE, CYLINDER, SPHERE } from "../area-shape";
 import {
   ABJURATION,
   CONJURATION,
@@ -133,7 +134,7 @@ export const ANTILIFE_SHELL: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: -1,
-  area: { distance: 10, type: SPHERE },
+  area: { distance: 10, type: ShapeName.SPHERE },
   components: {
     values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
   },
@@ -227,6 +228,7 @@ export const BANISHING_SMITE: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.PALADIN],
+  damage: { type: DamageType.FORCE, value: { amount: 5, dieValue: 10 } },
   descriptionEn: {
     paragraphs: [
       {
@@ -310,7 +312,7 @@ export const CIRCLE_OF_POWER: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: -1,
-  area: { distance: 30, type: SPHERE },
+  area: { distance: 30, type: ShapeName.SPHERE },
   components: {
     values: [SpellComponent.VERBAL],
   },
@@ -349,7 +351,7 @@ export const CLOUDKILL: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: 120,
-  area: { distance: 20, type: SPHERE },
+  area: { distance: 20, type: ShapeName.SPHERE },
   components: {
     values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
   },
@@ -360,6 +362,16 @@ export const CLOUDKILL: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WIZARD],
+  damage: { type: DamageType.POISON, value: { amount: 5, dieValue: 8 } },
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "damage",
+      startAt: 6,
+      every: 1,
+      increaseBy: { amount: 1, dieValue: 8 },
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -492,7 +504,7 @@ export const CONE_OF_COLD: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: -1,
-  area: { distance: 60, type: CONE },
+  area: { distance: 60, type: ShapeName.CONE },
   components: {
     values: [
       SpellComponent.VERBAL,
@@ -511,6 +523,16 @@ export const CONE_OF_COLD: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WIZARD],
+  damage: { type: DamageType.COLD, value: { amount: 8, dieValue: 8 } },
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "damage",
+      startAt: 6,
+      every: 1,
+      increaseBy: { amount: 1, dieValue: 8 },
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -549,7 +571,7 @@ export const CONJURE_ELEMENTAL: Spell = {
     ],
     material: {
       en: "Burning incense for air, soft clay for earth, sulfur and phosphorus for fire, or water and sand for water",
-      fr: "Brûler de l'encens pour l'air, de l'argile molle pour la terre, du soufre et du phosphore pour le feu, ou de l'eau et du sable pour l'eau",
+      fr: "De l'encens qui brûle pour l'air, de l'argile molle pour la terre, du soufre et du phosphore pour le feu, ou de l'eau et du sable pour l'eau",
     },
   },
   duration: { value: 1, unit: TimeUnit.HOUR },
@@ -641,6 +663,7 @@ export const CONJURE_VOLLEY: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.RANGER],
+  damage: { type: DamageType.NONE, value: { amount: 8, dieValue: 8 } },
   descriptionEn: {
     paragraphs: [
       {
@@ -759,7 +782,7 @@ export const CREATION: Spell = {
   range: 30,
   area: {
     distance: 5,
-    type: CUBE,
+    type: ShapeName.CUBE,
   },
   components: {
     values: [
@@ -832,7 +855,7 @@ export const DESTRUCTIVE_WAVE: Spell = {
   range: 0,
   area: {
     distance: 30,
-    type: SPHERE,
+    type: ShapeName.SPHERE,
   },
   components: {
     values: [SpellComponent.VERBAL],
@@ -843,6 +866,8 @@ export const DESTRUCTIVE_WAVE: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.PALADIN],
+  damage: { type: DamageType.THUNDER, value: { amount: 5, dieValue: 6 } },
+  extraDamage: { type: DamageType.NONE, value: { amount: 5, dieValue: 6 } },
   descriptionEn: {
     paragraphs: [
       {
@@ -1014,7 +1039,7 @@ export const FLAME_STRIKE: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: 60,
-  area: { distance: 10, type: CYLINDER },
+  area: { distance: 10, type: ShapeName.CYLINDER },
   components: {
     values: [
       SpellComponent.VERBAL,
@@ -1033,6 +1058,17 @@ export const FLAME_STRIKE: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.CLERIC],
+  damage: { type: DamageType.FIRE, value: { amount: 4, dieValue: 6 } },
+  extraDamage: { type: DamageType.RADIANT, value: { amount: 4, dieValue: 6 } },
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "damage",
+      startAt: 6,
+      every: 1,
+      increaseBy: { amount: 1, dieValue: 6 },
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -1169,7 +1205,7 @@ export const HALLOW: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: 0,
-  area: { distance: 60, type: SPHERE },
+  area: { distance: 60, type: ShapeName.SPHERE },
   components: {
     values: [
       SpellComponent.VERBAL,
@@ -1289,7 +1325,7 @@ export const INSECT_PLAGUE: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: 300,
-  area: { distance: 20, type: SPHERE },
+  area: { distance: 20, type: ShapeName.SPHERE },
   components: {
     values: [
       SpellComponent.VERBAL,
@@ -1308,6 +1344,7 @@ export const INSECT_PLAGUE: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.CLERIC, ClassName.DRUID, ClassName.SORCERER],
+  damage: { type: DamageType.PIERCING, value: { amount: 4, dieValue: 10 } },
   descriptionEn: {
     paragraphs: [
       {
@@ -1383,7 +1420,7 @@ export const MASS_CURE_WOUNDS: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: 60,
-  area: { distance: 30, type: SPHERE },
+  area: { distance: 30, type: ShapeName.SPHERE },
   components: {
     values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
   },
@@ -1393,6 +1430,8 @@ export const MASS_CURE_WOUNDS: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.BARD, ClassName.CLERIC, ClassName.DRUID],
+  damage: { type: DamageType.HEALING, value: { amount: 3, dieValue: 8 } },
+  addModifier: true,
   descriptionEn: {
     paragraphs: [
       {
