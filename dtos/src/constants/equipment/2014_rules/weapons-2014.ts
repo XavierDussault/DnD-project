@@ -17,12 +17,13 @@ import { Source } from "~dtos/enums/source";
 import { SpeciesName } from "~dtos/enums/species/species-name";
 import EquipmentBuff from "~dtos/types/equipment-buff.type";
 import { WeaponGroup } from "~dtos/types/weapon-group.type";
-import { meetsAlignmentAtunementCondition, meetsLawfulAlignmentAtunementCondition } from "~dtos/utils/alignment-utils";
+import {
+  meetsAlignmentAtunementCondition,
+  meetsLawfulAlignmentAtunementCondition,
+} from "~dtos/utils/alignment-utils";
 import { resolveBuffValue } from "~dtos/utils/buffsUtils";
 import { rechargeChargesBasedOnDiceRoll } from "~dtos/utils/commonUtils";
-import {
-  meetsRacialAtunementCondition,
-} from "~dtos/utils/equipmentBuilderUtils";
+import { meetsRacialAtunementCondition } from "~dtos/utils/equipmentBuilderUtils";
 import {
   DAGGER,
   GREATSWORD,
@@ -297,7 +298,7 @@ export const WEAPONS_2014: Weapon[] = [
     name: EquipmentName.HAMMER_OF_THUNDERBOLTS,
     attackBonus: 1,
     damageBonus: 1,
-    stackingBonus:{ability:Ability.STRENGTH, score:4},
+    stackingBonus: { ability: Ability.STRENGTH, score: 4 },
     uses: {
       amount: 5,
       recharge: SlotRecharge.DAY,
@@ -576,7 +577,7 @@ export const WEAPONS_2014: Weapon[] = [
       recharge: SlotRecharge.DAY,
       rechargeAmount: rechargeChargesBasedOnDiceRoll(3),
     },
-    spells: [{ name: SpellName.DOMINATE_BEAST, cost: 1 }],
+    spells: [{ name: SpellName.DOMINATE_BEAST, cost: 1, dc: 15 }],
   },
   {
     ...base(
@@ -616,7 +617,7 @@ export const WEAPONS_2014: Weapon[] = [
       recharge: SlotRecharge.DAY,
       rechargeAmount: rechargeChargesBasedOnDiceRoll(3),
     },
-    spells: [{ name: SpellName.DOMINATE_BEAST, cost: 1 }],
+    spells: [{ name: SpellName.DOMINATE_BEAST, cost: 1, dc: 15 }],
     initiativeAdvantage: true,
   },
   {

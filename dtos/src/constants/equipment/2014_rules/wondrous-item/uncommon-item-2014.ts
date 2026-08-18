@@ -122,8 +122,6 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       ],
     ),
     name: EquipmentName.BAG_OF_HOLDING,
-    spells: [{ name: SpellName.PLANE_SHIFT, cost: 0 }],
-    uses: { amount: 3, recharge: SlotRecharge.DAY, rechargeAmount: "all" },
     isContainer: true,
     capacity: 500,
   },
@@ -344,7 +342,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       ],
     ),
     name: EquipmentName.CIRCLET_OF_BLASTING,
-    spells: [{ name: SpellName.SCORCHING_RAY, cost: 1 }],
+    spells: [{ name: SpellName.SCORCHING_RAY, cost: 1, toHitBonus: 5 }],
     uses: { amount: 1, recharge: SlotRecharge.DAY, rechargeAmount: "all" },
   },
   {
@@ -402,7 +400,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       ],
     ),
     name: EquipmentName.CRYSTAL_BALL,
-    spells: [{ name: SpellName.SCRYING, cost: 0 }],
+    spells: [{ name: SpellName.SCRYING, cost: 1, dc: 17 }],
   },
   {
     ...base(
@@ -632,7 +630,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       true,
     ),
     name: EquipmentName.EYES_OF_CHARMING,
-    spells: [{ name: SpellName.CHARM_PERSON, cost: 1 }],
+    spells: [{ name: SpellName.CHARM_PERSON, cost: 1, dc: 13 }],
     uses: { amount: 3, recharge: SlotRecharge.DAY, rechargeAmount: "all" },
   },
   {
@@ -927,8 +925,8 @@ export const UNCOMMON_ITEMS: Equipment[] = [
     ),
     name: EquipmentName.HELM_OF_TELEPATHY,
     spells: [
-      { name: SpellName.DETECT_THOUGHTS, cost: 0 },
-      { name: SpellName.SUGGESTION, cost: 1 },
+      { name: SpellName.DETECT_THOUGHTS, cost: 0, dc: 13 },
+      { name: SpellName.SUGGESTION, cost: 1, dc: 13 },
     ],
     uses: { amount: 1, recharge: SlotRecharge.DAY, rechargeAmount: "all" },
   },
@@ -1042,11 +1040,19 @@ export const UNCOMMON_ITEMS: Equipment[] = [
     name: instrument.name,
     rarity: instrument.rarity,
     spells: [
-      { name: SpellName.FLY, cost: 1 },
-      { name: SpellName.INVISIBILITY, cost: 1 },
-      { name: SpellName.LEVITATE, cost: 1 },
-      { name: SpellName.PROTECTION_FROM_EVIL_AND_GOOD, cost: 1 },
-      ...instrument.spells.map((spell) => ({ ...spell, cost: 1 })),
+      { name: SpellName.FLY, cost: 1, useSpellcastingModifier: true },
+      { name: SpellName.INVISIBILITY, cost: 1, useSpellcastingModifier: true },
+      { name: SpellName.LEVITATE, cost: 1, useSpellcastingModifier: true },
+      {
+        name: SpellName.PROTECTION_FROM_EVIL_AND_GOOD,
+        cost: 1,
+        useSpellcastingModifier: true,
+      },
+      ...instrument.spells.map((spell) => ({
+        ...spell,
+        cost: 1,
+        useSpellcastingModifier: true,
+      })),
     ],
     uses: {
       amount: 1,
@@ -1100,7 +1106,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       recharge: SlotRecharge.DAY,
       rechargeAmount: rechargeChargesBasedOnDiceRoll(3),
     },
-    spells: [{ name: SpellName.DETECT_THOUGHTS, cost: 1 }],
+    spells: [{ name: SpellName.DETECT_THOUGHTS, cost: 1, dc: 13 }],
   },
   {
     ...base(
@@ -1402,7 +1408,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       ],
     ),
     name: EquipmentName.WIND_FAN,
-    spells: [{ name: SpellName.GUST_OF_WIND, cost: 0 }],
+    spells: [{ name: SpellName.GUST_OF_WIND, cost: 0, dc: 13 }],
   },
   {
     ...base(

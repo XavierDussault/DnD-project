@@ -968,6 +968,15 @@ export const RARE_ITEMS: Equipment[] = [
       },
     ),
     name: EquipmentName.NECKLACE_OF_PRAYER_BEADS,
+    spells: [
+      { name: SpellName.BLESS, cost: 1, maxLevel: 1 },
+      { name: SpellName.CURE_WOUNDS, cost: 1, targetLevel: 2 },
+      { name: SpellName.LESSER_RESTORATION, cost: 1, maxLevel: 2 },
+      { name: SpellName.GREATER_RESTORATION, cost: 1, maxLevel: 5 },
+      { name: SpellName.BRANDING_SMITE, cost: 1, maxLevel: 2 },
+      { name: SpellName.PLANAR_ALLY, cost: 1, maxLevel: 6 },
+      { name: SpellName.WIND_WALK, cost: 1, maxLevel: 6 },
+    ],
   },
   {
     ...base(

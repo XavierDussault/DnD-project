@@ -7,15 +7,16 @@ import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
-import { meetsEvilAlignmentAtunementCondition, meetsGoodAlignmentAtunementCondition } from "~dtos/utils/alignment-utils";
+import {
+  meetsEvilAlignmentAtunementCondition,
+  meetsGoodAlignmentAtunementCondition,
+} from "~dtos/utils/alignment-utils";
 import { rechargeChargesBasedOnDiceRoll } from "~dtos/utils/commonUtils";
 import {
-    createDescriptionTable,
-    createUnorderedListDescription,
+  createDescriptionTable,
+  createUnorderedListDescription,
 } from "~dtos/utils/descriptionsUtils";
-import {
-    meetsClassAtunementCondition,
-} from "~dtos/utils/equipmentBuilderUtils";
+import { meetsClassAtunementCondition } from "~dtos/utils/equipmentBuilderUtils";
 
 const base = (
   descriptionEn: string[],
@@ -235,8 +236,8 @@ export const LEGENDARY_ITEMS: Equipment[] = [
     ),
     name: EquipmentName.CRYSTAL_BALL_OF_MIND_READING,
     spells: [
-      { name: SpellName.SCRYING, cost: 0 },
-      { name: SpellName.DETECT_THOUGHTS, cost: 0 },
+      { name: SpellName.SCRYING, cost: 0, dc: 17 },
+      { name: SpellName.DETECT_THOUGHTS, cost: 0, dc: 17 },
     ],
   },
   {
@@ -251,8 +252,8 @@ export const LEGENDARY_ITEMS: Equipment[] = [
     name: EquipmentName.CRYSTAL_BALL_OF_TELEPATHY,
     uses: { amount: 1, recharge: SlotRecharge.DAY, rechargeAmount: "all" },
     spells: [
-      { name: SpellName.SCRYING, cost: 0 },
-      { name: SpellName.SUGGESTION, cost: 1 },
+      { name: SpellName.SCRYING, cost: 0, dc: 17 },
+      { name: SpellName.SUGGESTION, cost: 1, dc: 17 },
     ],
   },
   {
@@ -265,7 +266,7 @@ export const LEGENDARY_ITEMS: Equipment[] = [
       ],
     ),
     name: EquipmentName.CRYSTAL_BALL_OF_TRUE_SEEING,
-    spells: [{ name: SpellName.SCRYING, cost: 0 }],
+    spells: [{ name: SpellName.SCRYING, cost: 0, dc: 17 }],
   },
   {
     ...base(

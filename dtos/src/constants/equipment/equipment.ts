@@ -56,6 +56,9 @@ export default interface Equipment
     cost: number;
     maxLevel?: number;
     targetLevel?: number;
+    useSpellcastingModifier?: boolean;
+    toHitBonus?: number;
+    dc?: number;
   }[];
   skillAdvantage?: SkillAdvantage[];
   skillDisadvantage?: SkillAdvantage[];

@@ -35,7 +35,7 @@ export const BLOWGUN: WeaponGroup = {
   type: WeaponType.RANGED,
   category: WeaponCategory.MARTIAL,
   cost: { value: 10, currency: MoneyType.GOLD },
-  damage: { value: { amount: 1, dieValue: 1 }, type: DamageType.PIERCING },
+  damage: { value: 1, type: DamageType.PIERCING },
   weight: 3,
   range: { min: 25, max: 100 },
   properties: [WeaponProperty.AMMUNITION, WeaponProperty.LOADING],

@@ -1,4 +1,6 @@
-import Equipment, { meetsSpellCastingAtunementCondition } from "~dtos/constants/equipment/equipment";
+import Equipment, {
+  meetsSpellCastingAtunementCondition,
+} from "~dtos/constants/equipment/equipment";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
@@ -64,8 +66,8 @@ export const WANDS_2014: Equipment[] = [
       rechargeAmount: rechargeChargesBasedOnDiceRoll(6, 1),
     },
     spells: [
-      { name: SpellName.HOLD_MONSTER, cost: 5 },
-      { name: SpellName.HOLD_PERSON, cost: 2 },
+      { name: SpellName.HOLD_MONSTER, cost: 5, dc: 17 },
+      { name: SpellName.HOLD_PERSON, cost: 2, dc: 17 },
     ],
   },
   {
@@ -136,7 +138,7 @@ export const WANDS_2014: Equipment[] = [
       recharge: SlotRecharge.DAY,
       rechargeAmount: rechargeChargesBasedOnDiceRoll(6, 1),
     },
-    spells: [{ name: SpellName.FIREBALL, cost: 1 }],
+    spells: [{ name: SpellName.FIREBALL, cost: 1, dc: 15 }],
   },
   {
     ...base(
@@ -160,7 +162,7 @@ export const WANDS_2014: Equipment[] = [
       recharge: SlotRecharge.DAY,
       rechargeAmount: rechargeChargesBasedOnDiceRoll(6, 1),
     },
-    spells: [{ name: SpellName.LIGHTNING_BOLT, cost: 1 }],
+    spells: [{ name: SpellName.LIGHTNING_BOLT, cost: 1, dc: 15 }],
   },
   {
     ...base(
@@ -251,7 +253,7 @@ export const WANDS_2014: Equipment[] = [
       recharge: SlotRecharge.DAY,
       rechargeAmount: rechargeChargesBasedOnDiceRoll(6, 1),
     },
-    spells: [{ name: SpellName.POLYMORPH, cost: 1 }],
+    spells: [{ name: SpellName.POLYMORPH, cost: 1, dc: 15 }],
   },
   {
     ...base(
@@ -319,7 +321,7 @@ export const WANDS_2014: Equipment[] = [
       recharge: SlotRecharge.DAY,
       rechargeAmount: rechargeChargesBasedOnDiceRoll(6, 1),
     },
-    spells: [{ name: SpellName.WEB, cost: 1 }],
+    spells: [{ name: SpellName.WEB, cost: 1, dc: 15 }],
   },
   {
     ...base(
