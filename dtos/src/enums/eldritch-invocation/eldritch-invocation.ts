@@ -1,20 +1,25 @@
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import { Character } from "~dtos/dto/character-dto";
+import { ActionGrant } from "~dtos/types/action-grant";
 import { LimitedUse } from "~dtos/types/limited-use.type";
 import DescriptionText from "~dtos/utils/DescriptionText";
 import { ClassName } from "../class-name";
 import { PactBoon } from "../pact-boon";
 import { SlotRecharge } from "../slot-recharge";
+import { TimeUnit } from "../time-unit";
 import { EldritchInvocationName } from "./eldritch-invocation-name";
 
 export interface EldritchInvocation extends DescriptionText {
   name: EldritchInvocationName;
   prerequisities?: (character: Character) => boolean;
+  actionGrants?: ActionGrant[];
   uses?: LimitedUse;
 }
 
 const meetsEldritchBlastCondition = (character: Character) =>
-  character.spells.some((spell) => spell.name === SpellName.ELDRITCH_BLAST) ||
+  character.spells.some(
+    ({ spell }) => spell.name === SpellName.ELDRITCH_BLAST,
+  ) ||
   [character.choices.classSelection, character.choices.species]
     .flat()
     .some((choice) => choice.value === SpellName.ELDRITCH_BLAST);
@@ -153,7 +158,7 @@ export const BEWITCHING_WHISPERS: EldritchInvocation = {
     paragraphs: [
       {
         content: [
-          "You can cast compulsion once using a warlock spell slot. You can’t do so again until you finish a long rest.",
+          "You can cast Compulsion once using a warlock spell slot. You can’t do so again until you finish a long rest.",
         ],
       },
     ],
@@ -162,7 +167,7 @@ export const BEWITCHING_WHISPERS: EldritchInvocation = {
     paragraphs: [
       {
         content: [
-          "Vous pouvez lancer contrainte une fois en utilisant un emplacement de sort de démoniste. Vous ne pouvez pas le faire à nouveau avant d'avoir terminé un long repos.",
+          "Vous pouvez lancer Contrainte une fois en utilisant un emplacement de sort de démoniste. Vous ne pouvez pas le faire à nouveau avant d'avoir terminé un long repos.",
         ],
       },
     ],
@@ -250,7 +255,7 @@ export const DREADFUL_WORD: EldritchInvocation = {
     paragraphs: [
       {
         content: [
-          "You can cast confusion once using a warlock spell slot. You can’t do so again until you finish a long rest.",
+          "You can cast Confusion once using a warlock spell slot. You can’t do so again until you finish a long rest.",
         ],
       },
     ],
@@ -272,7 +277,7 @@ export const ELDRITCH_SIGHT: EldritchInvocation = {
     paragraphs: [
       {
         content: [
-          "You can cast detect magic at will, without expending a spell slot.",
+          "You can cast Detect Magic at will, without expending a spell slot.",
         ],
       },
     ],
@@ -294,7 +299,7 @@ export const ELDRITCH_SPEAR: EldritchInvocation = {
   descriptionEn: {
     paragraphs: [
       {
-        content: ["When you cast eldritch blast, its range is 300 feet."],
+        content: ["When you cast Eldritch Blast, its range is 300 feet."],
       },
     ],
   },
@@ -333,7 +338,7 @@ export const FIENDISH_VIGOR: EldritchInvocation = {
     paragraphs: [
       {
         content: [
-          "You can cast false life on yourself at will as a 1st-level spell, without expending a spell slot or material components.",
+          "You can cast False Life on yourself at will as a 1st-level spell, without expending a spell slot or material components.",
         ],
       },
     ],
@@ -351,6 +356,19 @@ export const FIENDISH_VIGOR: EldritchInvocation = {
 
 export const GAZE_OF_TWO_MINDS: EldritchInvocation = {
   name: EldritchInvocationName.GAZE_OF_TWO_MINDS,
+  actionGrants: [
+    {
+      kind: "action",
+      nameEn: "Gaze of Two Minds",
+      nameFr: "Regard de deux esprits",
+      actionTime: TimeUnit.ACTION,
+      shortDescriptionEn:
+        "You can use your action to touch a willing humanoid and perceive through its senses until the end of your next turn. As long as the creature is on the same plane of existence as you, you can use your action on subsequent turns to maintain this connection, extending the duration until the end of your next turn. While perceiving through the other creature’s senses, you benefit from any special senses possessed by that creature, and you are blinded and deafened to your own surroundings.",
+      shortDescriptionFr:
+        "Vous pouvez utiliser votre action pour toucher un humanoïde consentant et percevoir grâce à ses sens jusqu'à la fin de votre prochain tour. Tant que la créature est sur le même plan d'existence que vous, vous pouvez utiliser votre action lors des tours suivants pour maintenir cette connexion, prolongeant ainsi la durée jusqu'à la fin de votre prochain tour. Pendant que vous percevez grâce aux sens de l'autre créature, vous bénéficiez de tous les sens spéciaux possédés par cette créature, et vous êtes aveuglé et assourdi par votre propre environnement.",
+      isGranted: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -402,7 +420,7 @@ export const MASK_OF_MANY_FACES: EldritchInvocation = {
     paragraphs: [
       {
         content: [
-          "You can cast disguise self at will, without expending a spell slot.",
+          "You can cast Disguise Self at will, without expending a spell slot.",
         ],
       },
     ],
@@ -425,7 +443,7 @@ export const MASTER_OF_MYRIAD_FORMS: EldritchInvocation = {
     paragraphs: [
       {
         content: [
-          "You can cast alter self at will, without expending a spell slot.",
+          "You can cast Alter Self at will, without expending a spell slot.",
         ],
       },
     ],
@@ -449,7 +467,7 @@ export const MINIONS_OF_CHAOS: EldritchInvocation = {
     paragraphs: [
       {
         content: [
-          "You can cast conjure elemental once using a warlock spell slot. You can’t do so again until you finish a long rest.",
+          "You can cast Conjure Elemental once using a warlock spell slot. You can’t do so again until you finish a long rest.",
         ],
       },
     ],
@@ -473,7 +491,7 @@ export const MIRE_THE_MIND: EldritchInvocation = {
     paragraphs: [
       {
         content: [
-          "You can cast slow once using a warlock spell slot. You can’t do so again until you finish a long rest.",
+          "You can cast Slow once using a warlock spell slot. You can’t do so again until you finish a long rest.",
         ],
       },
     ],
@@ -495,7 +513,7 @@ export const MISTY_VISION: EldritchInvocation = {
     paragraphs: [
       {
         content: [
-          "You can cast silent image at will, without expending a spell slot or material components.",
+          "You can cast Silent Image at will, without expending a spell slot or material components.",
         ],
       },
     ],
@@ -514,6 +532,19 @@ export const MISTY_VISION: EldritchInvocation = {
 export const ONE_WITH_SHADOWS: EldritchInvocation = {
   name: EldritchInvocationName.ONE_WITH_SHADOWS,
   prerequisities: (character) => meetsLevelCondition(character, 5),
+  actionGrants: [
+    {
+      kind: "action",
+      nameEn: "One with Shadows",
+      nameFr: "Maître des ombres",
+      actionTime: TimeUnit.ACTION,
+      shortDescriptionEn:
+        "When you are in an area of dim light or darkness, you can use your action to become invisible until you move or take an action or a reaction.",
+      shortDescriptionFr:
+        "Lorsque vous vous trouvez dans une zone de faible luminosité ou d'obscurité, vous pouvez utiliser votre action pour devenir invisible jusqu'à ce que vous bougiez ou que vous effectuiez une action ou une réaction.",
+      isGranted: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -541,7 +572,7 @@ export const OTHERWORDLY_LEAP: EldritchInvocation = {
     paragraphs: [
       {
         content: [
-          "You can cast jump on yourself at will, without expending a spell slot or material components.",
+          "You can cast Jump on yourself at will, without expending a spell slot or material components.",
         ],
       },
     ],
@@ -564,7 +595,7 @@ export const REPELLING_BLAST: EldritchInvocation = {
     paragraphs: [
       {
         content: [
-          "When you hit a creature with eldritch blast, you can push the creature up to 10 feet away from you in a straight line.",
+          "When you hit a creature with Eldritch Blast, you can push the creature up to 10 feet away from you in a straight line.",
         ],
       },
     ],
@@ -588,7 +619,7 @@ export const SCULPTOR_OF_FLESH: EldritchInvocation = {
     paragraphs: [
       {
         content: [
-          "You can cast polymorph once using a warlock spell slot. You can’t do so again until you finish a long rest.",
+          "You can cast Polymorph once using a warlock spell slot. You can’t do so again until you finish a long rest.",
         ],
       },
     ],
@@ -612,7 +643,7 @@ export const SIGN_OF_ILL_OMEN: EldritchInvocation = {
     paragraphs: [
       {
         content: [
-          "You can cast bestow curse once using a warlock spell slot. You can’t do so again until you finish a long rest.",
+          "You can cast Bestow Curse once using a warlock spell slot. You can’t do so again until you finish a long rest.",
         ],
       },
     ],
@@ -656,6 +687,19 @@ export const THIRSTING_BLADE: EldritchInvocation = {
   prerequisities: (character) =>
     meetsLevelCondition(character, 5) &&
     meetsPactCondition(character, PactBoon.BLADE),
+  actionGrants: [
+    {
+      kind: "action",
+      nameEn: "Thirsting Blade",
+      nameFr: "Lame de soif",
+      actionTime: TimeUnit.SPECIAL,
+      shortDescriptionEn:
+        "When you are in an area of dim light or darkness, you can use your action to become invisible until you move or take an action or a reaction.",
+      shortDescriptionFr:
+        "Lorsque vous vous trouvez dans une zone de faible luminosité ou d'obscurité, vous pouvez utiliser votre action pour devenir invisible jusqu'à ce que vous bougiez ou que vous effectuiez une action ou une réaction.",
+      isGranted: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -683,7 +727,7 @@ export const VISIONS_OF_DISTANT_REALMS: EldritchInvocation = {
     paragraphs: [
       {
         content: [
-          "You can cast arcane eye at will, without expending a spell slot.",
+          "You can cast Arcane Eye at will, without expending a spell slot.",
         ],
       },
     ],
@@ -729,7 +773,7 @@ export const WHISPERS_OF_THE_GRAVE: EldritchInvocation = {
     paragraphs: [
       {
         content: [
-          "You can cast speak with dead at will, without expending a spell slot.",
+          "You can cast Speak with Dead at will, without expending a spell slot.",
         ],
       },
     ],

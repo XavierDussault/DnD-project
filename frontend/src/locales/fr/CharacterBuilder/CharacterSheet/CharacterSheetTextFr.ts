@@ -13,7 +13,7 @@ import { ProficienciesTextFr } from "./ProficientiesTexFr";
 import { SavingThrowsTextFr } from "./SavingThrowsTextFr";
 import { SensesTextFr } from "./SensesTextFr";
 import { SkillsTextFr } from "./SkillsTextFr";
-import { SpeedTextFr } from "./SPeedTextFr";
+import { SpeedTextFr } from "./SpeedTextFr";
 
 export const CharacterSheetTextFr: CharacterSheetText = {
   hitPoints: HitPointsTextFr,

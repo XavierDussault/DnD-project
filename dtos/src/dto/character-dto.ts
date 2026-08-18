@@ -15,7 +15,9 @@ import {
 import { HitPointsManagement } from "~dtos/enums/hit-points-management";
 import { Language } from "~dtos/enums/languages/languages";
 import { Size } from "~dtos/enums/size";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { SpeciesName } from "~dtos/enums/species/species-name";
+import { SpellSlotPoolType } from "~dtos/enums/spell-slot-pool-type";
 import { Sights } from "~dtos/types/sights.type";
 import { Speeds } from "~dtos/types/speeds.type";
 import Spell from "~dtos/types/spell.type";
@@ -29,8 +31,8 @@ export interface CharacterUpdatable {
   choices: Choices;
   abilityGenerationMethod?: AbilityGenerationMethod;
   abilityScores: AbilityScores;
-  spells: Spell[];
-  spellbook: Spell[];
+  spells: { spell: Spell; className: ClassName }[];
+  spellbook: { spell: Spell; className: ClassName }[];
   characteristics: Characteristics;
   notes: CharacterNotes;
   diceGroups: DiceGroup[];
@@ -54,6 +56,8 @@ export interface Character extends CharacterUpdatable {
   damageImmunity: DamageType[];
   inventoryId: string;
   characterSheetId: string;
+  actionUsages: ResourceUsage[];
+  spellSlotUsages: SpellSlotUsage[];
 }
 
 export interface PreferenceOptions {
@@ -148,3 +152,16 @@ export type DiceGroup = {
   id: string;
   rolls: { dice: number[] }[];
 };
+
+export interface ResourceUsage {
+  trackingId: string;
+  chargeUsed: number;
+  recharge: SlotRecharge;
+}
+
+export interface SpellSlotUsage {
+  poolType: SpellSlotPoolType;
+  spellLevel: number;
+  slotsUsed: number;
+  recharge: SlotRecharge;
+}

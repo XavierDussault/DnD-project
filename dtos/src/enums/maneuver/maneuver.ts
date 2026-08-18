@@ -1,12 +1,28 @@
+import { ActionGrant } from "~dtos/types/action-grant";
 import DescriptionText from "~dtos/utils/DescriptionText";
+import { TimeUnit } from "../time-unit";
 import { ManeuverName } from "./maneuver-name";
 
 export interface Maneuver extends DescriptionText {
   name: ManeuverName;
+  actionGrants?: ActionGrant[];
 }
 
 export const AMBUSH: Maneuver = {
   name: ManeuverName.AMBUSH,
+  actionGrants: [
+    {
+      kind: "action",
+      actionTime: TimeUnit.SPECIAL,
+      isGranted: true,
+      nameEn: "Ambush",
+      nameFr: "Embuscade",
+      shortDescriptionEn:
+        "When you make a Dexterity (Stealth) check or an initiative roll, you can expend one superiority die and add the die to the roll, provided you aren't incapacitated.",
+      shortDescriptionFr:
+        "Lorsque vous effectuez un test de Dextérité (Discrétion) ou un jet d'initiative, vous pouvez dépenser un dé de supériorité et ajouter le dé au jet, à condition que vous ne soyez pas neutralisé.",
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -29,6 +45,19 @@ export const AMBUSH: Maneuver = {
 
 export const BAIT_AND_SWITCH: Maneuver = {
   name: ManeuverName.BAIT_AND_SWITCH,
+  actionGrants: [
+    {
+      kind: "action",
+      actionTime: TimeUnit.SPECIAL,
+      isGranted: true,
+      nameEn: "Bait and Switch",
+      nameFr: "Chassé-croisé",
+      shortDescriptionEn:
+        "When you're within 5 feet of a creature on your turn, you can expend one superiority die and switch places with that creature, provided you spend at least 5 feet of movement and the creature is willing and isn't incapacitated. This movement doesn't provoke opportunity attacks. Roll the superiority die. Until the start of your next turn, you or the other creature (your choice) gains a bonus to AC equal to the number rolled.",
+      shortDescriptionFr:
+        "Lorsque vous êtes à moins de 5 pieds d'une créature lors de votre tour, vous pouvez dépenser un dé de supériorité et échanger votre place avec cette créature, à condition de vous déplacer d'au moins 5 pieds et que la créature soit consentante et non neutralisée. Ce mouvement ne provoque pas d'attaques d'opportunité. Lancez le dé de supériorité. Jusqu'au début de votre prochain tour, vous ou l'autre créature (à votre choix) bénéficiez d'un bonus à la CA égal au résultat obtenu.",
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -53,6 +82,19 @@ export const BAIT_AND_SWITCH: Maneuver = {
 
 export const BRACE: Maneuver = {
   name: ManeuverName.BRACE,
+  actionGrants: [
+    {
+      kind: "action",
+      actionTime: TimeUnit.REACTION,
+      isGranted: true,
+      nameEn: "Brace",
+      nameFr: "Anticipation",
+      shortDescriptionEn:
+        "When a creature you can see moves into the reach you have with the melee weapon you're wielding, you can use your reaction to expend one superiority die and make one attack against the creature, using that weapon. If the attack hits, add the superiority die to the weapon's damage roll.",
+      shortDescriptionFr:
+        "Lorsqu'une créature visible se déplace à portée de votre arme de mêlée, vous pouvez utiliser votre réaction pour dépenser un dé de supériorité et effectuer une attaque contre la créature avec cette arme. Si l'attaque touche, ajoutez le dé de supériorité au jet de dégâts de l'arme.",
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -75,6 +117,19 @@ export const BRACE: Maneuver = {
 
 export const COMMANDERS_STRIKE: Maneuver = {
   name: ManeuverName.COMMANDERS_STRIKE,
+  actionGrants: [
+    {
+      kind: "action",
+      actionTime: TimeUnit.BONUS_ACTION,
+      isGranted: true,
+      nameEn: "Commander's Strike",
+      nameFr: "Frappe du commandant",
+      shortDescriptionEn:
+        "When you take the Attack action on your turn, you can forgo one of your attacks and use a bonus action to direct one of your companions to strike.",
+      shortDescriptionFr:
+        "Lorsque vous effectuez l'action Attaquer à votre tour, vous pouvez renoncer à l'une de vos attaques et utiliser une action bonus pour ordonner à l'un de vos compagnons de frapper.",
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -97,6 +152,19 @@ export const COMMANDERS_STRIKE: Maneuver = {
 
 export const COMMANDING_PRESENCE: Maneuver = {
   name: ManeuverName.COMMANDING_PRESENCE,
+  actionGrants: [
+    {
+      kind: "action",
+      actionTime: TimeUnit.SPECIAL,
+      isGranted: true,
+      nameEn: "Commanding Presence",
+      nameFr: "Autorité naturelle",
+      shortDescriptionEn:
+        "When you make a Charisma (Intimidation), a Charisma (Performance), or a Charisma (Persuasion) check, you can expend one superiority die and add the superiority die to the ability check.",
+      shortDescriptionFr:
+        "Lorsque vous effectuez un test de Charisme (Intimidation), de Charisme (Performance) ou de Charisme (Persuasion), vous pouvez dépenser un dé de supériorité et ajouter le dé de supériorité au test de caractéristique.",
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -119,6 +187,19 @@ export const COMMANDING_PRESENCE: Maneuver = {
 
 export const DISARMING_ATTACK: Maneuver = {
   name: ManeuverName.DISARMING_ATTACK,
+  actionGrants: [
+    {
+      kind: "action",
+      actionTime: TimeUnit.SPECIAL,
+      isGranted: true,
+      nameEn: "Disarming Attack",
+      nameFr: "Désarmement",
+      shortDescriptionEn:
+        "When you hit a creature with a weapon attack, you can expend one superiority die to attempt to disarm the target, forcing it to drop one item of your choice that it's holding.",
+      shortDescriptionFr:
+        "Lorsque vous touchez une créature avec une attaque armée, vous pouvez dépenser un dé de supériorité pour tenter de la désarmer, la forçant à lâcher un objet de votre choix qu'elle tient.",
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -141,6 +222,19 @@ export const DISARMING_ATTACK: Maneuver = {
 
 export const DISTRACTING_STRIKE: Maneuver = {
   name: ManeuverName.DISTRACTING_STRIKE,
+  actionGrants: [
+    {
+      kind: "action",
+      actionTime: TimeUnit.SPECIAL,
+      isGranted: true,
+      nameEn: "Distracting Strike",
+      nameFr: "Détourner l'attention",
+      shortDescriptionEn:
+        "When you hit a creature with a weapon attack, you can expend one superiority die to distract the creature, giving your allies an opening.",
+      shortDescriptionFr:
+        "Lorsque vous touchez une créature avec une attaque d'arme, vous pouvez dépenser un dé de supériorité pour la distraire et offrir une ouverture à vos alliés.",
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -163,6 +257,19 @@ export const DISTRACTING_STRIKE: Maneuver = {
 
 export const EVASIVE_FOOTWORK: Maneuver = {
   name: ManeuverName.EVASIVE_FOOTWORK,
+  actionGrants: [
+    {
+      kind: "action",
+      actionTime: TimeUnit.SPECIAL,
+      isGranted: true,
+      nameEn: "Evasive Footwork",
+      nameFr: "Jeu de jambe défensif",
+      shortDescriptionEn:
+        "When you move, you can expend one superiority die, rolling the die and adding the number rolled to your AC until you stop moving.",
+      shortDescriptionFr:
+        "Lorsque vous vous déplacez, vous pouvez dépenser un dé de supériorité, en lançant le dé et en ajoutant le nombre obtenu à votre CA jusqu'à ce que vous arrêtiez de bouger.",
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -185,6 +292,19 @@ export const EVASIVE_FOOTWORK: Maneuver = {
 
 export const FEINTING_ATTACK: Maneuver = {
   name: ManeuverName.FEINTING_ATTACK,
+  actionGrants: [
+    {
+      kind: "action",
+      actionTime: TimeUnit.BONUS_ACTION,
+      isGranted: true,
+      nameEn: "Feinting Attack",
+      nameFr: "Feinte",
+      shortDescriptionEn:
+        "You can expend one superiority die and use a bonus action on your turn to feint, choosing one creature within 5 feet of you as your target.",
+      shortDescriptionFr:
+        "Vous pouvez dépenser un dé de supériorité et utiliser une action bonus à votre tour pour feinter, en choisissant comme cible une créature à 5 pieds ou moins de vous.",
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -207,6 +327,19 @@ export const FEINTING_ATTACK: Maneuver = {
 
 export const GOADING_ATTACK: Maneuver = {
   name: ManeuverName.GOADING_ATTACK,
+  actionGrants: [
+    {
+      kind: "action",
+      actionTime: TimeUnit.SPECIAL,
+      isGranted: true,
+      nameEn: "Goading Attack",
+      nameFr: "Provocation",
+      shortDescriptionEn:
+        "When you hit a creature with a weapon attack, you can expend one superiority die to attempt to goad the target into attacking you.",
+      shortDescriptionFr:
+        "Lorsque vous touchez une créature avec une attaque d'arme, vous pouvez dépenser un dé de supériorité pour tenter de la pousser à vous attaquer.",
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -229,6 +362,19 @@ export const GOADING_ATTACK: Maneuver = {
 
 export const GRAPPLING_STRIKE: Maneuver = {
   name: ManeuverName.GRAPPLING_STRIKE,
+  actionGrants: [
+    {
+      kind: "action",
+      actionTime: TimeUnit.BONUS_ACTION,
+      isGranted: true,
+      nameEn: "Grappling Strike",
+      nameFr: "Lancer aggripant",
+      shortDescriptionEn:
+        "Immediately after you hit a creature with a melee attack on your turn, you can expend one superiority die and then try to grapple the target as a bonus action.",
+      shortDescriptionFr:
+        "Juste après avoir touché une créature avec une attaque de corps à corps à votre tour, vous pouvez dépenser un dé de supériorité pour tenter d'agripper la cible comme action bonus.",
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -251,6 +397,19 @@ export const GRAPPLING_STRIKE: Maneuver = {
 
 export const LUNGING_ATTACK: Maneuver = {
   name: ManeuverName.LUNGING_ATTACK,
+  actionGrants: [
+    {
+      kind: "action",
+      actionTime: TimeUnit.SPECIAL,
+      isGranted: true,
+      nameEn: "Lunging Attack",
+      nameFr: "Fente",
+      shortDescriptionEn:
+        "When you make a melee weapon attack on your turn, you can expend one superiority die to increase your reach for that attack by 5 feet.",
+      shortDescriptionFr:
+        "Lorsque vous effectuez une attaque au corps à corps pendant votre tour, vous pouvez dépenser un dé de supériorité pour augmenter votre portée de 5 pieds.",
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -273,6 +432,19 @@ export const LUNGING_ATTACK: Maneuver = {
 
 export const MANEUVERING_ATTACK: Maneuver = {
   name: ManeuverName.MANEUVERING_ATTACK,
+  actionGrants: [
+    {
+      kind: "action",
+      actionTime: TimeUnit.SPECIAL,
+      isGranted: true,
+      nameEn: "Maneuvering Attack",
+      nameFr: "Attaquer et manoeuvrer",
+      shortDescriptionEn:
+        "When you hit a creature with a weapon attack, you can expend one superiority die to maneuver one of your comrades into a more advantageous position.",
+      shortDescriptionFr:
+        "Lorsque vous touchez une créature avec une attaque d'arme, vous pouvez dépenser un dé de supériorité pour placer l'un de vos camarades dans une position plus avantageuse.",
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -295,6 +467,19 @@ export const MANEUVERING_ATTACK: Maneuver = {
 
 export const MENACING_ATTACK: Maneuver = {
   name: ManeuverName.MENACING_ATTACK,
+  actionGrants: [
+    {
+      kind: "action",
+      actionTime: TimeUnit.SPECIAL,
+      isGranted: true,
+      nameEn: "Menacing Attack",
+      nameFr: "Attaque menaçante",
+      shortDescriptionEn:
+        "When you hit a creature with a weapon attack, you can expend one superiority die to attempt to frighten the target.",
+      shortDescriptionFr:
+        "Lorsque vous touchez une créature avec une attaque d'arme, vous pouvez dépenser un dé de supériorité pour tenter d'effrayer la cible.",
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -317,6 +502,19 @@ export const MENACING_ATTACK: Maneuver = {
 
 export const PARRY: Maneuver = {
   name: ManeuverName.PARRY,
+  actionGrants: [
+    {
+      kind: "action",
+      actionTime: TimeUnit.REACTION,
+      isGranted: true,
+      nameEn: "Parry",
+      nameFr: "Parade",
+      shortDescriptionEn:
+        "When another creature damages you with a melee attack, you can use your reaction and expend one superiority die to reduce the damage by the number you roll on your superiority die + your Dexterity modifier.",
+      shortDescriptionFr:
+        "Lorsqu'une autre créature vous inflige des dégâts avec une attaque au corps à corps, vous pouvez utiliser votre réaction et dépenser un dé de supériorité pour réduire les dégâts du nombre que vous obtenez sur votre dé de supériorité + votre modificateur de Dextérité.",
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -339,6 +537,19 @@ export const PARRY: Maneuver = {
 
 export const PRECISION_ATTACK: Maneuver = {
   name: ManeuverName.PRECISION_ATTACK,
+  actionGrants: [
+    {
+      kind: "action",
+      actionTime: TimeUnit.SPECIAL,
+      isGranted: true,
+      nameEn: "Precision Attack",
+      nameFr: "Attaque précise",
+      shortDescriptionEn:
+        "When you make a weapon attack roll against a creature, you can expend one superiority die to add it to the roll.",
+      shortDescriptionFr:
+        "Lorsque vous effectuez un jet d'attaque avec une arme contre une créature, vous pouvez dépenser un dé de supériorité pour l'ajouter au jet.",
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -361,6 +572,19 @@ export const PRECISION_ATTACK: Maneuver = {
 
 export const PUSHING_ATTACK: Maneuver = {
   name: ManeuverName.PUSHING_ATTACK,
+  actionGrants: [
+    {
+      kind: "action",
+      actionTime: TimeUnit.SPECIAL,
+      isGranted: true,
+      nameEn: "Pushing Attack",
+      nameFr: "Attaquer et repousser",
+      shortDescriptionEn:
+        "When you hit a creature with a weapon attack, you can expend one superiority die to attempt to drive the target back.",
+      shortDescriptionFr:
+        "Lorsque vous touchez une créature avec une attaque d'arme, vous pouvez dépenser un dé de supériorité pour tenter de la repousser.",
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -383,6 +607,19 @@ export const PUSHING_ATTACK: Maneuver = {
 
 export const QUICK_TOSS: Maneuver = {
   name: ManeuverName.QUICK_TOSS,
+  actionGrants: [
+    {
+      kind: "action",
+      actionTime: TimeUnit.BONUS_ACTION,
+      isGranted: true,
+      nameEn: "Quick Toss",
+      nameFr: "Lancer preste",
+      shortDescriptionEn:
+        "As a bonus action, you can expend one superiority die and make a ranged attack with a weapon that has the thrown property.",
+      shortDescriptionFr:
+        "En tant qu'action bonus, vous pouvez dépenser un dé de supériorité et effectuer une attaque à distance avec une arme dotée de la propriété de lancer.",
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -405,6 +642,19 @@ export const QUICK_TOSS: Maneuver = {
 
 export const RALLY: Maneuver = {
   name: ManeuverName.RALLY,
+  actionGrants: [
+    {
+      kind: "action",
+      actionTime: TimeUnit.BONUS_ACTION,
+      isGranted: true,
+      nameEn: "Rally",
+      nameFr: "Mobilisation",
+      shortDescriptionEn:
+        "On your turn, you can use a bonus action and expend one superiority die to bolster the resolve of one of your companions.",
+      shortDescriptionFr:
+        "À votre tour, vous pouvez utiliser une action bonus et dépenser un dé de supériorité pour renforcer la détermination d'un de vos compagnons.",
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -427,6 +677,19 @@ export const RALLY: Maneuver = {
 
 export const RIPOSTE: Maneuver = {
   name: ManeuverName.RIPOSTE,
+  actionGrants: [
+    {
+      kind: "action",
+      actionTime: TimeUnit.REACTION,
+      isGranted: true,
+      nameEn: "Riposte",
+      nameFr: "Riposte",
+      shortDescriptionEn:
+        "When a creature misses you with a melee attack, you can use your reaction and expend one superiority die to make a melee weapon attack against the creature.",
+      shortDescriptionFr:
+        "Lorsqu'une créature vous rate lors d'une attaque au corps à corps, vous pouvez utiliser votre réaction et dépenser un dé de supériorité pour effectuer une attaque au corps à corps contre la créature.",
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -449,6 +712,19 @@ export const RIPOSTE: Maneuver = {
 
 export const SWEEPING_ATTACK: Maneuver = {
   name: ManeuverName.SWEEPING_ATTACK,
+  actionGrants: [
+    {
+      kind: "action",
+      actionTime: TimeUnit.SPECIAL,
+      isGranted: true,
+      nameEn: "Sweeping Attack",
+      nameFr: "Grande amplitude d'attaque",
+      shortDescriptionEn:
+        "When you hit a creature with a melee weapon attack, you can expend one superiority die to attempt to damage another creature with the same attack.",
+      shortDescriptionFr:
+        "Lorsque vous touchez une créature avec une attaque au corps à corps, vous pouvez dépenser un dé de supériorité pour tenter d'infliger des dégâts à une autre créature avec la même attaque.",
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -471,6 +747,19 @@ export const SWEEPING_ATTACK: Maneuver = {
 
 export const TACTICAL_ASSESSMENT: Maneuver = {
   name: ManeuverName.TACTICAL_ASSESSMENT,
+  actionGrants: [
+    {
+      kind: "action",
+      actionTime: TimeUnit.SPECIAL,
+      isGranted: true,
+      nameEn: "Tactical Assessment",
+      nameFr: "Évaluation tactique",
+      shortDescriptionEn:
+        "When you make an Intelligence (Investigation), an Intelligence (History), or a Wisdom (Insight) check, you can expend one superiority die and add the superiority die to the ability check.",
+      shortDescriptionFr:
+        "Lorsque vous effectuez un test d'Intelligence (Investigation), d'Intelligence (Histoire) ou de Sagesse (Intuition), vous pouvez dépenser un dé de supériorité et ajouter le dé de supériorité au test de caractéristique.",
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -493,6 +782,19 @@ export const TACTICAL_ASSESSMENT: Maneuver = {
 
 export const TRIP_ATTACK: Maneuver = {
   name: ManeuverName.TRIP_ATTACK,
+  actionGrants: [
+    {
+      kind: "action",
+      actionTime: TimeUnit.SPECIAL,
+      isGranted: true,
+      nameEn: "Trip Attack",
+      nameFr: "Croche-pied",
+      shortDescriptionEn:
+        "When you hit a creature with a weapon attack, you can expend one superiority die to attempt to knock the target down.",
+      shortDescriptionFr:
+        "Lorsque vous touchez une créature avec une attaque d'arme, vous pouvez dépenser un dé de supériorité pour tenter de la mettre à terre.",
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
