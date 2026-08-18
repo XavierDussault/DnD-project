@@ -39,6 +39,11 @@ export default interface EquipmentCardText {
   description: {
     legacy: string;
     rarity: RarityText;
+    location: {
+      inInventory: string;
+      inContainer: (name: string) => string;
+      inEquipment: string;
+    };
     charges: {
       charges: string;
       confirm: string;

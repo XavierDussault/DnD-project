@@ -7,6 +7,7 @@ export const DamageTypeTextEn: DamageTypeText = {
   [DamageType.COLD]: DamageType.COLD,
   [DamageType.FIRE]: DamageType.FIRE,
   [DamageType.FORCE]: DamageType.FORCE,
+  [DamageType.HEALING]: DamageType.HEALING,
   [DamageType.LIGHTNING]: DamageType.LIGHTNING,
   [DamageType.NECROTIC]: DamageType.NECROTIC,
   [DamageType.PIERCING]: DamageType.PIERCING,

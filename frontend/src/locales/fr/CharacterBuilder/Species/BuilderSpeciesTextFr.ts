@@ -4,7 +4,7 @@ import { DamageTypeTextFr } from "../../Character/DamageTypeTextFr";
 import { FeatTextFr } from "../../Character/FeatTextFr";
 import { LanguageTextFr } from "../../Character/LanguageTextFr";
 import { ManeuverTextFr } from "../../Character/ManeuverTextFr";
-import { SkillsTextFr } from "../../Character/SkillsTextFr";
+import { SkillNameTextFr } from "../../Character/SkillNameTextFr";
 import { SpellTextFr } from "../../Character/SpellTextFr";
 import { ToolsTextFr } from "../Equipment/ToolsTextFr";
 import { DragonColorTextFr } from "./DragonColorTextFr";
@@ -16,6 +16,8 @@ export const BuilderSpeciesTextFr: BuilderSpeciesText = {
   chooseTitle: "Choisir l'origine: Espèce",
   changeTitle: "Changer l'origine: Espèce",
   changeSpecies: "Changer d'espèce",
+  currentSpecies: "Espèce actuelle",
+  keepSpecies: "Garder l'espèce",
   coreRules: "Règles de base",
   legacy: "Règles de base 2014",
   otherSource: "Autre source",
@@ -33,7 +35,7 @@ export const BuilderSpeciesTextFr: BuilderSpeciesText = {
   damageType: DamageTypeTextFr,
   maneuver: ManeuverTextFr,
   spell: SpellTextFr,
-  skills: SkillsTextFr,
+  skills: SkillNameTextFr,
   tools: ToolsTextFr,
   languages: LanguageTextFr,
   dragonColor: DragonColorTextFr,

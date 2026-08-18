@@ -1,21 +1,23 @@
 import BuilderSpeciesText from "@/locales/interfaces/CharacterBuilder/Species/BuilderSpeciesText";
-import { SpeciesNameTextEn } from "./SpeciesNameTextEn";
-import { SpeciesFeatureNameTextEn } from "./SpeciesFeatureNameTextEn";
-import { SkillsTextEn } from "../../Character/SkillsTextEn";
-import { ToolsTextEn } from "../Equipment/ToolsTextEn";
+import { AbilityTextEn } from "../../Character/AbilityTextEn";
+import { DamageTypeTextEn } from "../../Character/DamageTypeTextEn";
+import { FeatTextEn } from "../../Character/FeatTextEn";
 import { LanguageTextEn } from "../../Character/LanguageTextEn";
+import { ManeuverTextEn } from "../../Character/ManeuverTextEn";
+import { SkillNameTextEn } from "../../Character/SkillNameTextEn";
+import { SpellTextEn } from "../../Character/SpellTextEn";
+import { ToolsTextEn } from "../Equipment/ToolsTextEn";
 import { DragonColorTextEn } from "./DragonColorTextEn";
 import { SpecieModalTextEn } from "./SpecieModalTextEn";
-import { AbilityTextEn } from "../../Character/AbilityTextEn";
-import { FeatTextEn } from "../../Character/FeatTextEn";
-import { DamageTypeTextEn } from "../../Character/DamageTypeTextEn";
-import { ManeuverTextEn } from "../../Character/ManeuverTextEn";
-import { SpellTextEn } from "../../Character/SpellTextEn";
+import { SpeciesFeatureNameTextEn } from "./SpeciesFeatureNameTextEn";
+import { SpeciesNameTextEn } from "./SpeciesNameTextEn";
 
 export const BuilderSpeciesTextEn: BuilderSpeciesText = {
   chooseTitle: "Choose Origin: Species",
   changeTitle: "Change Origin: Species",
   changeSpecies: "Change Species",
+  currentSpecies: "Current Species",
+  keepSpecies: "Keep Species",
   coreRules: "Core Rules",
   legacy: "2014 Core Rules",
   otherSource: "Other Source",
@@ -30,7 +32,7 @@ export const BuilderSpeciesTextEn: BuilderSpeciesText = {
   damageType: DamageTypeTextEn,
   maneuver: ManeuverTextEn,
   spell: SpellTextEn,
-  skills: SkillsTextEn,
+  skills: SkillNameTextEn,
   tools: ToolsTextEn,
   languages: LanguageTextEn,
   dragonColor: DragonColorTextEn,

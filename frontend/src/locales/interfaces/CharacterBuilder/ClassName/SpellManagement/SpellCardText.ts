@@ -24,7 +24,7 @@ export default interface SpellCardText {
       rangeAndArea: string;
       components: string;
       duration: string;
-      attackAndsave: string;
+      attackAndSave: string;
       source: string;
     };
     values: {
@@ -32,7 +32,7 @@ export default interface SpellCardText {
       range: (range: number) => string;
       feet: string;
       duration: (duration: SpellDuration, concentration: boolean) => string;
-      attackAndsave: AbilityText;
+      attackAndSave: AbilityText;
       source: (source: Source, edition?: number) => string;
     };
   };

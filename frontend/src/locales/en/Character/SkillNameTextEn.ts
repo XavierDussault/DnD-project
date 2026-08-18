@@ -1,7 +1,7 @@
-import SkillsText from "@/locales/interfaces/Character/SkillsText";
+import SkillNameText from "@/locales/interfaces/Character/SkillNameText";
 import { SkillName } from "~dtos/enums/skill-name";
 
-export const SkillsTextEn: SkillsText = {
+export const SkillNameTextEn: SkillNameText = {
   [SkillName.ACROBATICS]: SkillName.ACROBATICS,
   [SkillName.ANIMAL_HANDLING]: SkillName.ANIMAL_HANDLING,
   [SkillName.ARCANA]: SkillName.ARCANA,

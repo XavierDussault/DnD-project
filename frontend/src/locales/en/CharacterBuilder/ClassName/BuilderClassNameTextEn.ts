@@ -1,31 +1,31 @@
 import BuilderClassNameText from "@/locales/interfaces/CharacterBuilder/ClassName/BuilderClassNameText";
-import { ClassModalTextEn } from "./ClassModalTextEn";
-import { CharacterClassTextEn } from "../../Character/CharacterClassTextEn";
-import { ManageXpModalTextEn } from "./ManageXpModalTextEn";
-import { ManageHpModalTextEn } from "./ManageHpModalTextEn";
-import { SkillsTextEn } from "../../Character/SkillsTextEn";
-import { AbilityTextEn } from "../../Character/AbilityTextEn";
-import { ToolsTextEn } from "../Equipment/ToolsTextEn";
-import { WeaponsTextEn } from "../Equipment/WeaponsTextEn";
-import { ArmorTextEn } from "../Equipment/ArmorTextEn";
-import { TerrainTextEn } from "../../Character/TerrainTextEn";
-import { EnemyTypeTextEn } from "../../Enemy/EnemyTypeTextEn";
-import { LanguageTextEn } from "../../Character/LanguageTextEn";
-import { HumanoidRaceTextEn } from "../../Enemy/HumanoidRaceTextEn";
-import { MetamagicTextEn } from "../../Character/MetamagicTextEn";
-import { PactBoonTextEn } from "../../Character/PactBoonTextEn";
-import { EldritchInvocationEn } from "../../Character/EldritchInvocationTextEn";
-import { SpellTextEn } from "../../Character/SpellTextEn";
-import { SpellManagementTextEn } from "./SpellManagement/SpellManagementTextEn";
-import { CharacterSubClassTextEn } from "../../Character/CharacterSubClassTextEn";
-import { ManeuverTextEn } from "../../Character/ManeuverTextEn";
-import { FourElementsDisciplineTextEn } from "../../Character/FourElementsDisciplineTextEn";
-import { HunterFeatsTextEn } from "../../Character/HunterFeatsTextEn";
-import { FeatTextEn } from "../../Character/FeatTextEn";
-import { DamageTypeTextEn } from "../../Character/DamageTypeTextEn";
-import { TotemAnimalTextEn } from "../../Character/TotemAnimalTextEn";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
+import { AbilityTextEn } from "../../Character/AbilityTextEn";
+import { CharacterClassTextEn } from "../../Character/CharacterClassTextEn";
+import { CharacterSubClassTextEn } from "../../Character/CharacterSubClassTextEn";
+import { DamageTypeTextEn } from "../../Character/DamageTypeTextEn";
+import { EldritchInvocationEn } from "../../Character/EldritchInvocationTextEn";
+import { FeatTextEn } from "../../Character/FeatTextEn";
+import { FourElementsDisciplineTextEn } from "../../Character/FourElementsDisciplineTextEn";
+import { HunterFeatsTextEn } from "../../Character/HunterFeatsTextEn";
+import { LanguageTextEn } from "../../Character/LanguageTextEn";
+import { ManeuverTextEn } from "../../Character/ManeuverTextEn";
+import { MetamagicTextEn } from "../../Character/MetamagicTextEn";
+import { PactBoonTextEn } from "../../Character/PactBoonTextEn";
+import { SkillNameTextEn } from "../../Character/SkillNameTextEn";
+import { SpellTextEn } from "../../Character/SpellTextEn";
+import { TerrainTextEn } from "../../Character/TerrainTextEn";
+import { TotemAnimalTextEn } from "../../Character/TotemAnimalTextEn";
+import { EnemyTypeTextEn } from "../../Enemy/EnemyTypeTextEn";
+import { HumanoidRaceTextEn } from "../../Enemy/HumanoidRaceTextEn";
+import { ArmorTextEn } from "../Equipment/ArmorTextEn";
+import { ToolsTextEn } from "../Equipment/ToolsTextEn";
+import { WeaponsTextEn } from "../Equipment/WeaponsTextEn";
+import { ClassModalTextEn } from "./ClassModalTextEn";
+import { ManageHpModalTextEn } from "./ManageHpModalTextEn";
+import { ManageXpModalTextEn } from "./ManageXpModalTextEn";
+import { SpellManagementTextEn } from "./SpellManagement/SpellManagementTextEn";
 
 export const BuilderClassNameTextEn: BuilderClassNameText = {
   title: "Choose a Class",
@@ -48,7 +48,7 @@ export const BuilderClassNameTextEn: BuilderClassNameText = {
     weapons: WeaponsTextEn,
     tools: ToolsTextEn,
     ability: AbilityTextEn,
-    skills: SkillsTextEn,
+    skills: SkillNameTextEn,
   },
   classModal: ClassModalTextEn,
   xpModal: ManageXpModalTextEn,
@@ -67,7 +67,7 @@ export const BuilderClassNameTextEn: BuilderClassNameText = {
   favoredEnemy: EnemyTypeTextEn,
   languages: LanguageTextEn,
   feats: FeatTextEn,
-  skills: SkillsTextEn,
+  skills: SkillNameTextEn,
   tools: ToolsTextEn,
   abilityScores: AbilityTextEn,
   damageType: DamageTypeTextEn,

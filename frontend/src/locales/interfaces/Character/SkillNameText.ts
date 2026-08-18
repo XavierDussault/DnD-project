@@ -1,7 +1,7 @@
 import { SkillName } from "~dtos/enums/skill-name";
 
-type SkillsText = {
+type SkillNameText = {
   [key in SkillName]: string;
 };
 
-export default SkillsText;
+export default SkillNameText;

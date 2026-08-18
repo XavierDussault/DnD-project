@@ -3,7 +3,7 @@ import { ActionTextFr } from "../../ActionTextFr";
 import { AbilityTextFr } from "../../Character/AbilityTextFr";
 import { CharacterClassTextFr } from "../../Character/CharacterClassTextFr";
 import { ClassFeatureTextFr } from "../../Character/CharacterFeatureTextFr";
-import { SkillsTextFr } from "../../Character/SkillsTextFr";
+import { SkillNameTextFr } from "../../Character/SkillNameTextFr";
 import { FormsTextFr } from "../../FormsTextFr";
 import { ArmorTextFr } from "../Equipment/ArmorTextFr";
 import { ToolsTextFr } from "../Equipment/ToolsTextFr";
@@ -29,7 +29,7 @@ export const ClassModalTextFr: ClassModalText = {
     weapons: WeaponsTextFr,
     tools: ToolsTextFr,
     ability: AbilityTextFr,
-    skills: SkillsTextFr,
+    skills: SkillNameTextFr,
   },
   buttons: {
     cancelButton: ActionTextFr.cancel,

@@ -3,7 +3,7 @@ import { ActionTextEn } from "../../ActionTextEn";
 import { AbilityTextEn } from "../../Character/AbilityTextEn";
 import { CharacterClassTextEn } from "../../Character/CharacterClassTextEn";
 import { ClassFeatureTextEn } from "../../Character/CharacterFeatureTextEn";
-import { SkillsTextEn } from "../../Character/SkillsTextEn";
+import { SkillNameTextEn } from "../../Character/SkillNameTextEn";
 import { FormsTextEn } from "../../FormsTextEn";
 import { ArmorTextEn } from "../Equipment/ArmorTextEn";
 import { ToolsTextEn } from "../Equipment/ToolsTextEn";
@@ -29,7 +29,7 @@ export const ClassModalTextEn: ClassModalText = {
     weapons: WeaponsTextEn,
     tools: ToolsTextEn,
     ability: AbilityTextEn,
-    skills: SkillsTextEn,
+    skills: SkillNameTextEn,
   },
   buttons: {
     cancelButton: ActionTextEn.cancel,

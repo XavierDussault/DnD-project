@@ -6,7 +6,7 @@ import { SuperiorHunterDefenseName } from "~dtos/enums/superior-hunter-defense";
 
 export const HunterFeatsTextFr: HunterFeatsText = {
   [HuntersPreyName.COLLOSSUS_SLAYER]: "Tueur de colosses",
-  [HuntersPreyName.GIANT_KILLER]: "Tueur de géant",
+  [HuntersPreyName.GIANT_KILLER]: "Tueur de géants",
   [HuntersPreyName.HORDE_BREAKER]: "Briseur de hordes",
   [DefensiveTacticsName.ESCAPE_THE_HORDE]: "Échapper à la horde",
   [DefensiveTacticsName.MULTIATTACK_DEFENSE]:

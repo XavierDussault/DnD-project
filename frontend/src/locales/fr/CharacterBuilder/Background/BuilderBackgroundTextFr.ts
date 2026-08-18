@@ -1,22 +1,22 @@
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
-import { FormsTextFr } from "../../FormsTextFr";
-import { SkillsTextFr } from "../../Character/SkillsTextFr";
-import { NoteTextFr } from "./NoteTextFr";
-import { CharacteristicsTextFr } from "./CharacteristicsTextFr";
 import { ActionTextFr } from "../../ActionTextFr";
+import { AlignmentTextFr } from "../../Character/AlignmentTextFr";
+import { LanguageTextFr } from "../../Character/LanguageTextFr";
+import { LifestyleTextFr } from "../../Character/LifestyleTextFr";
+import { SkillNameTextFr } from "../../Character/SkillNameTextFr";
+import { FormsTextFr } from "../../FormsTextFr";
+import { ToolsTextFr } from "../Equipment/ToolsTextFr";
 import { BackgroundFeatureNameTextFr } from "./BackgroundFeatureNameTextFr";
 import { BackgroundNameTextFr } from "./BackgroundNameTextFr";
-import { ToolsTextFr } from "../Equipment/ToolsTextFr";
-import { LanguageTextFr } from "../../Character/LanguageTextFr";
-import { AlignmentTextFr } from "../../Character/AlignmentTextFr";
-import { LifestyleTextFr } from "../../Character/LifestyleTextFr";
+import { CharacteristicsTextFr } from "./CharacteristicsTextFr";
+import { NoteTextFr } from "./NoteTextFr";
 
 export const BuilderBackgroundTextFr: BuilderBackgroundText = {
   title: "Choisir une origine: Historique",
   select: FormsTextFr,
   skillSection: {
     header: "Maîtrise d'habileté",
-    values: SkillsTextFr,
+    values: SkillNameTextFr,
   },
   toolSection: { header: "Maîtrise d'outils", values: ToolsTextFr },
   language: "Maîtrise de langue",
@@ -32,7 +32,7 @@ export const BuilderBackgroundTextFr: BuilderBackgroundText = {
   random: ActionTextFr.random,
   backgroundFeature: BackgroundFeatureNameTextFr,
   background: BackgroundNameTextFr,
-  skills: SkillsTextFr,
+  skills: SkillNameTextFr,
   tools: ToolsTextFr,
   languages: LanguageTextFr,
   alignment: AlignmentTextFr,

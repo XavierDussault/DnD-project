@@ -149,7 +149,7 @@ export const SpellTextEn: SpellText = {
   [SpellName.FLY]: SpellName.FLY,
   [SpellName.FOG_CLOUD]: SpellName.FOG_CLOUD,
   [SpellName.FORBIDDANCE]: SpellName.FORBIDDANCE,
-  [SpellName.FORECAGE]: SpellName.FORECAGE,
+  [SpellName.FORCECAGE]: SpellName.FORCECAGE,
   [SpellName.FORESIGHT]: SpellName.FORESIGHT,
   [SpellName.FREEDOM_OF_MOVEMENT]: SpellName.FREEDOM_OF_MOVEMENT,
   [SpellName.FRIENDS]: SpellName.FRIENDS,

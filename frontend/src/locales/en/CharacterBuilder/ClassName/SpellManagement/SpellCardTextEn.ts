@@ -91,7 +91,7 @@ export const SpellCardTextEn: SpellCardText = {
       rangeAndArea: "Range/Area",
       components: "Components",
       duration: "Duration",
-      attackAndsave: "Attack/Save",
+      attackAndSave: "Attack/Save",
       source: "Source",
     },
     values: {
@@ -99,7 +99,7 @@ export const SpellCardTextEn: SpellCardText = {
       range: rangeTranslation,
       feet: feetText,
       duration: durationTranslation,
-      attackAndsave: AbilityTextEn,
+      attackAndSave: AbilityTextEn,
       source: sourceTranslation,
     },
   },

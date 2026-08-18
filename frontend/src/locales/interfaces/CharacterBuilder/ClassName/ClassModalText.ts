@@ -1,7 +1,7 @@
 import AbilityText from "../../Character/AbilityText";
 import CharacterClassText from "../../Character/CharacterClassText";
 import ClassFeatureText from "../../Character/ClassFeatureText";
-import SkillsText from "../../Character/SkillsText";
+import SkillNameText from "../../Character/SkillNameText";
 import FormsText from "../../FormsText";
 import ArmorText from "../Equipment/ArmorText";
 import ToolsText from "../Equipment/ToolsText";
@@ -27,7 +27,7 @@ export default interface ClassModalText {
     weapons: WeaponsText;
     tools: ToolsText;
     ability: AbilityText;
-    skills: SkillsText;
+    skills: SkillNameText;
   };
   buttons: { cancelButton: string; confirmButton: string };
 }

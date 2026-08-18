@@ -1,21 +1,23 @@
 import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
-import SpecieModalText from "./SpecieModalText";
+import AbilityText from "../../Character/AbilityText";
+import DamageTypeText from "../../Character/DamageTypeText";
+import FeatText from "../../Character/FeatText";
 import LanguageText from "../../Character/LanguageText";
-import SkillsText from "../../Character/SkillsText";
+import ManeuverText from "../../Character/ManeuverText";
+import SkillNameText from "../../Character/SkillNameText";
+import SpellText from "../../Character/SpellText";
 import ToolsText from "../Equipment/ToolsText";
 import DragonColorText from "./DragonColorText";
-import SpeciesNameText from "./SpeciesNameText";
+import SpecieModalText from "./SpecieModalText";
 import SpeciesFeatureNameText from "./SpeciesFeatureNameText";
-import AbilityText from "../../Character/AbilityText";
-import FeatText from "../../Character/FeatText";
-import DamageTypeText from "../../Character/DamageTypeText";
-import SpellText from "../../Character/SpellText";
-import ManeuverText from "../../Character/ManeuverText";
+import SpeciesNameText from "./SpeciesNameText";
 
 export default interface BuilderSpeciesText {
   chooseTitle: string;
   changeTitle: string;
   changeSpecies: string;
+  currentSpecies: string;
+  keepSpecies: string;
   coreRules: string;
   legacy: string;
   otherSource: string;
@@ -26,7 +28,7 @@ export default interface BuilderSpeciesText {
   abilityScores: AbilityText;
   species: SpeciesNameText;
   features: SpeciesFeatureNameText;
-  skills: SkillsText;
+  skills: SkillNameText;
   feats: FeatText;
   damageType: DamageTypeText;
   tools: ToolsText;

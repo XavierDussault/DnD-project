@@ -149,7 +149,7 @@ export const SpellTextFr: SpellText = {
   [SpellName.FLY]: "Vol",
   [SpellName.FOG_CLOUD]: "Nappe de brouillard",
   [SpellName.FORBIDDANCE]: "Interdictions",
-  [SpellName.FORECAGE]: "Cage de force",
+  [SpellName.FORCECAGE]: "Cage de force",
   [SpellName.FORESIGHT]: "Prémonition",
   [SpellName.FREEDOM_OF_MOVEMENT]: "Liberté de mouvement",
   [SpellName.FRIENDS]: "Amis",

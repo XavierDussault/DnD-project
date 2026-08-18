@@ -60,6 +60,11 @@ export const EquipmentCardTextEn: EquipmentCardText = {
   description: {
     legacy,
     rarity: RarityTextEn,
+    location: {
+      inInventory: "In Inventory",
+      inContainer: (name: string) => `In ${name}`,
+      inEquipment: "In Equipment",
+    },
     charges: {
       charges: "Charges",
       confirm: ActionTextEn.confirm,

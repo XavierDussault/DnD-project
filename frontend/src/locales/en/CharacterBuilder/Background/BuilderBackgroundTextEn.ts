@@ -1,22 +1,22 @@
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
-import { FormsTextEn } from "../../FormsTextEn";
-import { SkillsTextEn } from "../../Character/SkillsTextEn";
-import { BackgroundFeatureNameTextEn } from "./BackgroundFeatureNameTextEn";
 import { ActionTextEn } from "../../ActionTextEn";
-import { NoteTextEn } from "./NoteTextEn";
-import { CharacteristicsTextEn } from "./CharacteristicsTextEn";
-import { BackgroundNameTextEn } from "./BackgroundNameTextEn";
-import { ToolsTextEn } from "../Equipment/ToolsTextEn";
-import { LanguageTextEn } from "../../Character/LanguageTextEn";
 import { AlignmentTextEn } from "../../Character/AlignmentTextEn";
+import { LanguageTextEn } from "../../Character/LanguageTextEn";
 import { LifestyleTextEn } from "../../Character/LifestyleTextEn";
+import { SkillNameTextEn } from "../../Character/SkillNameTextEn";
+import { FormsTextEn } from "../../FormsTextEn";
+import { ToolsTextEn } from "../Equipment/ToolsTextEn";
+import { BackgroundFeatureNameTextEn } from "./BackgroundFeatureNameTextEn";
+import { BackgroundNameTextEn } from "./BackgroundNameTextEn";
+import { CharacteristicsTextEn } from "./CharacteristicsTextEn";
+import { NoteTextEn } from "./NoteTextEn";
 
 export const BuilderBackgroundTextEn: BuilderBackgroundText = {
   title: "Choose Origin: Background",
   select: FormsTextEn,
   skillSection: {
     header: "Skill Proficiencies",
-    values: SkillsTextEn,
+    values: SkillNameTextEn,
   },
   toolSection: { header: "Tool Proficiencies", values: ToolsTextEn },
   language: "Language Proficiencies",
@@ -32,7 +32,7 @@ export const BuilderBackgroundTextEn: BuilderBackgroundText = {
   random: ActionTextEn.random,
   backgroundFeature: BackgroundFeatureNameTextEn,
   background: BackgroundNameTextEn,
-  skills: SkillsTextEn,
+  skills: SkillNameTextEn,
   tools: ToolsTextEn,
   languages: LanguageTextEn,
   alignment: AlignmentTextEn,
