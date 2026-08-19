@@ -3,6 +3,7 @@ import { CHARACTER_KEY, INVENTORY_KEY } from "@/utils/query-keys";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { ChangeSpeciesRequest } from "~dtos/requests/character/change-species-request";
+import { UpdateChargeRequest } from "~dtos/requests/character/update-charge-request";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
 import { UpdateHpRequest } from "~dtos/requests/character/update-hp-request";
 import { UpdateNameRequest } from "~dtos/requests/character/update-name-request";
@@ -10,6 +11,7 @@ import { UpdatePreferencesRequest } from "~dtos/requests/character/update-prefer
 import { UpdateXpRequest } from "~dtos/requests/character/update-xp-request";
 import {
   getCharacter,
+  updateCharacterChargeUsage,
   updateCharacterChoice,
   updateCharacterHp,
   updateCharacterName,
@@ -78,6 +80,10 @@ function useCharacter(characterId = "") {
     updateCharacterSpecies(characterId, data),
   );
 
+  const updateChargeUsage = useGenericMutation((data: UpdateChargeRequest) =>
+    updateCharacterChargeUsage(characterId, data),
+  );
+
   const isPending = [
     fetchCharacterPending,
     updateName.isPending,
@@ -86,6 +92,7 @@ function useCharacter(characterId = "") {
     updateHp.isPending,
     updateChoice.isPending,
     changeSpecies.isPending,
+    updateChargeUsage.isPending,
   ].some(Boolean);
 
   const error = [
@@ -96,6 +103,7 @@ function useCharacter(characterId = "") {
     updateHp.error,
     updateChoice.error,
     changeSpecies.error,
+    updateChargeUsage.error,
   ].find((err) => err !== null && err !== undefined);
 
   return {
@@ -105,6 +113,7 @@ function useCharacter(characterId = "") {
     updateHp: updateHp.mutate,
     updateChoice: updateChoice.mutate,
     changeSpecies: changeSpecies.mutate,
+    updateChargeUsage: updateChargeUsage.mutate,
     character,
     isPending,
     error,

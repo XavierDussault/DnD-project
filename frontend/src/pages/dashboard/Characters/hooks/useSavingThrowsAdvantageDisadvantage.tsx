@@ -74,7 +74,9 @@ export default function useSavingThrowsAdvantageDisadvantage(
     );
 
     const advantageSpeciesFeatures = speciesFeatures.filter(
-      (feature) => feature.conditionAdvantage?.length,
+      (feature) =>
+        feature.conditionAdvantage?.length ||
+        feature.savingThrowAdvantage?.length,
     );
 
     const featChoices = [
