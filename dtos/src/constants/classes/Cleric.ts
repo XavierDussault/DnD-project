@@ -8,8 +8,10 @@ import {
   WeaponCategory,
   WeaponGroupName,
 } from "~dtos/enums/equipment/weapon-classification";
+import { SharedResourceId } from "~dtos/enums/shared-resource-id";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import { TimeUnit } from "~dtos/enums/time-unit";
 import { CharacterClass } from "~dtos/types/character-class.type";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 import { HOLY_SYMBOLS_2014 } from "../equipment/2014_rules/holy-symbol-2014";
@@ -19,6 +21,7 @@ import { CLERIC_SUBLASSES } from "../subClasses/Cleric/cleric-subclasses";
 import {
   getAbilityScoresImprovementBaseOptions,
   getChannelDivinityCharges,
+  getClassLevel,
 } from "../utils/classes-utils";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
 
@@ -180,11 +183,6 @@ export const CLERIC_2014: CharacterClass = {
   features: [
     {
       name: ClassFeatureName.SPELLCASTING,
-      uses: {
-        amount: 0,
-        recharge: SlotRecharge.LONG_REST,
-        rechargeAmount: "all",
-      },
       descriptionFr: {
         paragraphs: [
           {
@@ -311,6 +309,21 @@ export const CLERIC_2014: CharacterClass = {
     {
       name: ClassFeatureName.CHANNEL_DIVINITY,
       levels: [2, 6, 18],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Channel Divinity: Turn Undead",
+          nameFr: "Canalisation d'énergie divine: Repousser les morts-vivants",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "You present your holy symbol and speak a prayer censuring the undead. Each undead that can see or hear you within 30 feet of you must make a Wisdom saving throw. If the creature fails its saving throw, it is turned for 1 minute or until it takes any damage.",
+          shortDescriptionFr:
+            "Vous présentez votre symbole sacré et prononcez une prière dénonçant les morts-vivants. Chaque mort-vivant qui peut vous voir ou vous entendre dans un rayon de 30 pieds doit effectuer un jet de sauvegarde de Sagesse. Si la créature rate son jet de sauvegarde, elle est retournée pendant 1 minute ou jusqu'à ce qu'elle subisse des dégâts.",
+          isGranted: true,
+          range: 30,
+          sharedResourceId: SharedResourceId.CLERIC_CHANNEL_DIVINITY,
+        },
+      ],
       uses: {
         amount: getChannelDivinityCharges,
         recharge: SlotRecharge.SHORT_REST,
@@ -362,6 +375,21 @@ export const CLERIC_2014: CharacterClass = {
     {
       name: ClassFeatureName.DESTROY_UNDEAD,
       levels: [5],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Channel Divinity: Destroy Undead",
+          nameFr: "Canalisation d'énergie divine: Détruire les morts-vivants",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "When an undead fails its saving throw against your Turn Undead feature, the creature is instantly destroyed if its challenge rating is at or below a certain threshold.",
+          shortDescriptionFr:
+            "Lorsqu'un mort-vivant rate son jet de sauvegarde contre votre aptitude Repousser les morts-vivants, la créature est instantanément détruite si son niveau de défi est au ou en dessous d'un certain seuil.",
+          isGranted: true,
+          range: 30,
+          sharedResourceId: SharedResourceId.CLERIC_CHANNEL_DIVINITY,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -404,6 +432,24 @@ export const CLERIC_2014: CharacterClass = {
     {
       name: ClassFeatureName.DIVINE_INTERVENTION,
       levels: [10, 20],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Divine Intervention",
+          nameFr: "Intervention divine",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn: (character) => {
+            const level = getClassLevel(character, ClassName.CLERIC);
+            return `As an action, you can request your deity's aid and roll percentile dice. If your roll is equal to or less than ${level}, your deity intervenes (your DM chooses the nature of the intervention). If successful, you can't use this feature again for 7 days, otherwise, you can use it again after a long rest.<br/>At 20th level, your request succeeds automatically, no roll required.`;
+          },
+          shortDescriptionFr: (character) => {
+            const level = getClassLevel(character, ClassName.CLERIC);
+            return `Comme action, vous pouvez demander l'aide de votre divinité et lancer des dés percentile. Si votre jet est égal ou inférieur à ${level}, votre divinité intervient (votre DM choisit la nature de l'intervention). En cas de succès, vous ne pouvez plus utiliser cette fonctionnalité pendant 7 jours, sinon, vous pouvez l'utiliser à nouveau après un long repos.<br/>Au niveau 20, votre demande réussit automatiquement, aucun jet n'est requis.`;
+          },
+          isGranted: true,
+          range: 0,
+        },
+      ],
       uses: {
         amount: 1,
         recharge: SlotRecharge.LONG_REST,

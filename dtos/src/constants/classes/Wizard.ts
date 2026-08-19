@@ -5,6 +5,7 @@ import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
 import { WeaponGroupName } from "~dtos/enums/equipment/weapon-classification";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import { TimeUnit } from "~dtos/enums/time-unit";
 import { CharacterClass } from "~dtos/types/character-class.type";
 import { ARCANE_FOCUSES_2014 } from "../equipment/2014_rules/arcane-focus-2014";
 import {
@@ -141,11 +142,6 @@ export const WIZARD_2014: CharacterClass = {
     {
       name: ClassFeatureName.SPELLCASTING,
       levels: [1],
-      uses: {
-        amount: 0,
-        recharge: SlotRecharge.LONG_REST,
-        rechargeAmount: "all",
-      },
       descriptionEn: {
         paragraphs: [
           {
@@ -262,6 +258,19 @@ export const WIZARD_2014: CharacterClass = {
     {
       name: ClassFeatureName.ARCANE_RECOVERY,
       levels: [2],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Arcane Recovery",
+          nameFr: "Restauration arcanique",
+          actionTime: TimeUnit.SPECIAL,
+          shortDescriptionEn:
+            "You have learned to regain some of your magical energy by studying your spellbook. Once per day when you finish a short rest, you can choose expended spell slots to recover. The spell slots can have a combined level that is equal to or less than half your wizard level (rounded up), and none of the slots can be 6th level or higher.",
+          shortDescriptionFr:
+            "Vous avez appris à récupérer une partie de votre énergie magique en étudiant votre livre de sorts. Une fois par jour, lorsque vous terminez un court repos, vous pouvez choisir des emplacements de sorts dépensés à récupérer. Les emplacements de sorts peuvent avoir un niveau combiné égal ou inférieur à la moitié de votre niveau de magicien (arrondi au supérieur), et aucun des emplacements ne peut être de niveau 6 ou supérieur.",
+          isGranted: true,
+        },
+      ],
       uses: {
         amount: 1,
         recharge: SlotRecharge.LONG_REST,

@@ -1,7 +1,9 @@
 import { SKILLS } from "~dtos/constants/skills";
+import { SharedResourceId } from "~dtos/enums/shared-resource-id";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
 import { SubClass } from "~dtos/types/character-class.type";
 
 export const LORE: SubClass = {
@@ -48,6 +50,21 @@ export const LORE: SubClass = {
     {
       name: SubClassFeatureName.CUTTING_WORDS,
       levels: [3],
+      actionGrants: [
+        {
+          kind: "action",
+          actionTime: TimeUnit.REACTION,
+          nameEn: "Cutting Words",
+          nameFr: "Mots cinglants",
+          shortDescriptionEn:
+            "Use your reaction to expend one use of Bardic Inspiration, rolling a Bardic Inspiration die and subtracting the number rolled from a creature's attack roll, ability check, or damage roll.",
+          shortDescriptionFr:
+            "Utilisez votre réaction pour dépenser une utilisation d'Inspiration bardique, en lançant un dé d'Inspiration bardique et en soustrayant le résultat du jet d'attaque, du test d'attribut ou du jet de dégâts d'une créature.",
+          isGranted: true,
+          range: 60,
+          sharedResourceId: SharedResourceId.BARD_BARDIC_INSPIRATION,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -101,6 +118,20 @@ export const LORE: SubClass = {
     {
       name: SubClassFeatureName.PEERLESS_SKILL,
       levels: [14],
+      actionGrants: [
+        {
+          kind: "action",
+          actionTime: TimeUnit.SPECIAL,
+          nameEn: "Peerless Skill",
+          nameFr: "Habiletés hors-pair",
+          shortDescriptionEn:
+            "Starting at 14th level, when you make an ability check, you can expend one use of Bardic Inspiration and add the number rolled to your ability check.",
+          shortDescriptionFr:
+            "À partir du niveau 14, lorsque vous effectuez un test d'attribut, vous pouvez dépenser une utilisation d'Inspiration bardique et ajouter le résultat obtenu à votre test d'attribut.",
+          sharedResourceId: SharedResourceId.BARD_BARDIC_INSPIRATION,
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {

@@ -2,6 +2,7 @@ import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
 import { SubClass } from "~dtos/types/character-class.type";
 
 export const SCHOOL_OF_ABJURATION: SubClass = {
@@ -34,6 +35,19 @@ export const SCHOOL_OF_ABJURATION: SubClass = {
     {
       name: SubClassFeatureName.ARCANE_WARD,
       levels: [2],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Arcane Ward",
+          nameFr: "Protection magique",
+          actionTime: TimeUnit.SPECIAL,
+          shortDescriptionEn:
+            "When you cast an abjuration spell of 1st level or higher, you can create a magical ward on yourself that lasts until you finish a long rest. The ward has hit points equal to twice your wizard level + your Intelligence modifier. Whenever you take damage, the ward takes the damage instead. If this damage reduces the ward to 0 hit points, you take any remaining damage.",
+          shortDescriptionFr:
+            "Lorsque vous lancez un sort d'abjuration de niveau 1 ou supérieur, vous pouvez créer une protection magique sur vous-même qui dure jusqu'à la fin d'un long repos. La protection possède un nombre de points de vie égal à deux fois votre niveau de magicien + votre modificateur d'Intelligence. Chaque fois que vous subissez des dégâts, la protection les subit à votre place. Si ces dégâts réduisent la protection à 0 point de vie, vous subissez les dégâts restants.",
+          isGranted: true,
+        },
+      ],
       uses: {
         amount: 1,
         recharge: SlotRecharge.LONG_REST,
@@ -65,6 +79,20 @@ export const SCHOOL_OF_ABJURATION: SubClass = {
     {
       name: SubClassFeatureName.PROJECTED_WARD,
       levels: [6],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Projected Ward",
+          nameFr: "Transmission de protection",
+          actionTime: TimeUnit.REACTION,
+          shortDescriptionEn:
+            "When a creature that you can see within 30 feet of you takes damage, you can use your reaction to cause your Arcane Ward to absorb that damage. If this damage reduces the ward to 0 hit points, the warded creature takes any remaining damage.",
+          shortDescriptionFr:
+            "Lorsqu'une créature visible à moins de 30 pieds de vous subit des dégâts, vous pouvez utiliser votre réaction pour que votre Protection projetée absorbe ces dégâts. Si ces dégâts réduisent la protection à 0 point de vie, la créature protégée subit les dégâts restants.",
+          isGranted: true,
+          range: 30,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {

@@ -10,6 +10,7 @@ import {
 } from "~dtos/enums/equipment/weapon-classification";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import { TimeUnit } from "~dtos/enums/time-unit";
 import { CharacterClass } from "~dtos/types/character-class.type";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
@@ -172,9 +173,22 @@ export const BARBARIAN_2014: CharacterClass = {
     {
       name: ClassFeatureName.RAGE,
       levels: [1],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Rage",
+          nameFr: "Rage",
+          actionTime: TimeUnit.BONUS_ACTION,
+          shortDescriptionEn:
+            "On your turn, you can enter a rage as a bonus action.",
+          shortDescriptionFr:
+            "Pendant votre tour, vous pouvez entrer dans une rage en tant qu’action bonus.",
+          isGranted: true,
+        },
+      ],
       uses: {
         amount: getRageCharges,
-        recharge: SlotRecharge.SHORT_REST,
+        recharge: SlotRecharge.LONG_REST,
         rechargeAmount: "all",
       },
       descriptionEn: {

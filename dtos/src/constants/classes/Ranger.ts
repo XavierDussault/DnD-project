@@ -9,9 +9,9 @@ import {
   WeaponGroupName,
 } from "~dtos/enums/equipment/weapon-classification";
 import { SkillName } from "~dtos/enums/skill-name";
-import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { Terrain } from "~dtos/enums/terrains";
+import { TimeUnit } from "~dtos/enums/time-unit";
 import { CharacterClass } from "~dtos/types/character-class.type";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 import { ENEMY_CATEGORIES } from "../../enums/enemies/enemy-category";
@@ -301,11 +301,6 @@ export const RANGER_2014: CharacterClass = {
     {
       name: ClassFeatureName.SPELLCASTING,
       levels: [2],
-      uses: {
-        amount: 0,
-        recharge: SlotRecharge.LONG_REST,
-        rechargeAmount: "all",
-      },
       descriptionEn: {
         paragraphs: [
           {
@@ -396,6 +391,19 @@ export const RANGER_2014: CharacterClass = {
     {
       name: ClassFeatureName.PRIMEVAL_AWARENESS,
       levels: [3],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Primeval Awareness",
+          nameFr: "Vigilence primitive",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "You can use your action to sense the presence of certain types of creatures within a certain range.",
+          shortDescriptionFr:
+            "Vous pouvez utiliser votre action pour sentir la présence de certains types de créatures dans une certaine portée.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -468,6 +476,19 @@ export const RANGER_2014: CharacterClass = {
     {
       name: ClassFeatureName.HIDE_IN_PLAIN_SIGHT,
       levels: [10],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Hide in Plain Sight",
+          nameFr: "Camouflage naturel",
+          actionTime: TimeUnit.SPECIAL,
+          shortDescriptionEn:
+            "You can spend 1 minute creating camouflage for yourself.",
+          shortDescriptionFr:
+            "Vous pouvez passer 1 minute à créer votre camouflage.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -492,6 +513,19 @@ export const RANGER_2014: CharacterClass = {
     {
       name: ClassFeatureName.VANISH,
       levels: [14],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Vanish",
+          nameFr: "Disparition",
+          actionTime: TimeUnit.BONUS_ACTION,
+          shortDescriptionEn:
+            "You can use the Hide action as a bonus action on your turn.",
+          shortDescriptionFr:
+            "Vous pouvez utiliser l'action Cacher comme action bonus pendant votre tour.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {

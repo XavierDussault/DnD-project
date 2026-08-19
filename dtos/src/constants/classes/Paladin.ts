@@ -11,6 +11,7 @@ import {
 } from "~dtos/enums/equipment/weapon-classification";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import { TimeUnit } from "~dtos/enums/time-unit";
 import { CharacterClass } from "~dtos/types/character-class.type";
 import { HOLY_SYMBOLS_2014 } from "../equipment/2014_rules/holy-symbol-2014";
 import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
@@ -212,6 +213,19 @@ export const PALADIN_2014: CharacterClass = {
     {
       name: ClassFeatureName.LAY_ON_HANDS,
       levels: [2],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Lay on Hands",
+          nameFr: "Imposition des mains",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "As an action, you can touch a creature and draw power from the healing pool to restore a number of hit points to that creature, up to the maximum amount remaining in your pool.",
+          shortDescriptionFr:
+            "Comme action, vous pouvez toucher une créature et tirer de la puissance de la réserve de soins pour redonner un certain nombre de points de vie à cette créature, jusqu'à concurrence du montant maximum restant dans votre réserve.",
+          isGranted: true,
+        },
+      ],
       uses: {
         amount: getLayOnHandPool,
         recharge: SlotRecharge.LONG_REST,
@@ -249,11 +263,6 @@ export const PALADIN_2014: CharacterClass = {
     {
       name: ClassFeatureName.SPELLCASTING,
       levels: [2],
-      uses: {
-        amount: 0,
-        recharge: SlotRecharge.LONG_REST,
-        rechargeAmount: "all",
-      },
       descriptionEn: {
         paragraphs: [
           {
@@ -322,6 +331,19 @@ export const PALADIN_2014: CharacterClass = {
     {
       name: ClassFeatureName.DIVINE_SMITE,
       levels: [2, 11],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Divine Smite",
+          nameFr: "Châtiment divin",
+          actionTime: TimeUnit.SPECIAL,
+          shortDescriptionEn:
+            "When you hit with a melee weapon attack, you can expend one spell slot to deal 2d8 extra radiant damage to the target plus 1d8 for each spell level higher than 1st (max 5d8) and plus 1d8 against undead or fiends.",
+          shortDescriptionFr:
+            "Lorsque vous touchez avec une attaque au corps à corps avec une arme, vous pouvez dépenser un emplacement de sort pour infliger 2d8 dégâts radiants supplémentaires à la cible plus 1d8 pour chaque niveau de sort supérieur au 1er (max 5d8) et plus 1d8 contre les morts-vivants ou les démons.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -497,6 +519,19 @@ export const PALADIN_2014: CharacterClass = {
     {
       name: ClassFeatureName.CLEANSING_TOUCH,
       levels: [14],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Cleansing Touch",
+          nameFr: "Contact purifiant",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "You can use your action to end one spell on yourself or on one willing creature that you touch.",
+          shortDescriptionFr:
+            "Vous pouvez utiliser votre action pour mettre fin à un sort sur vous-même ou sur une créature volontaire que vous touchez.",
+          isGranted: true,
+        },
+      ],
       uses: {
         amount: (character, equippedItems) =>
           getChargesFromModifier(character, Ability.CHARISMA, equippedItems),

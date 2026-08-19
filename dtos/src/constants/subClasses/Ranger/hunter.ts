@@ -6,6 +6,7 @@ import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
 import { SUPERIOR_HUNTER_DEFENSES } from "~dtos/enums/superior-hunter-defense";
 import { SubClass } from "~dtos/types/character-class.type";
+import { getActionGrantsForChosenOptions } from "~dtos/utils/commonUtils";
 
 export const HUNTER: SubClass = {
   name: SubClassName.HUNTER,
@@ -15,6 +16,10 @@ export const HUNTER: SubClass = {
     {
       name: SubClassFeatureName.HUNTERS_PREY,
       levels: [3],
+      actionGrants: getActionGrantsForChosenOptions(
+        HUNTERS_PREY,
+        SubClassFeatureName.HUNTERS_PREY,
+      ),
       options: [
         {
           isInfinite: false,
@@ -85,6 +90,10 @@ export const HUNTER: SubClass = {
     {
       name: SubClassFeatureName.MULTIATTACK,
       levels: [11],
+      actionGrants: getActionGrantsForChosenOptions(
+        MULTIATTACKS,
+        SubClassFeatureName.MULTIATTACK,
+      ),
       options: [
         {
           isInfinite: false,
@@ -120,6 +129,10 @@ export const HUNTER: SubClass = {
     {
       name: SubClassFeatureName.SUPERIOR_HUNTERS_DEFENSE,
       levels: [15],
+      actionGrants: getActionGrantsForChosenOptions(
+        SUPERIOR_HUNTER_DEFENSES,
+        SubClassFeatureName.SUPERIOR_HUNTERS_DEFENSE,
+      ),
       options: [
         {
           isInfinite: false,

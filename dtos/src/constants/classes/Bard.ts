@@ -11,20 +11,22 @@ import {
   WeaponCategory,
   WeaponGroupName,
 } from "~dtos/enums/equipment/weapon-classification";
+import { SharedResourceId } from "~dtos/enums/shared-resource-id";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import { TimeUnit } from "~dtos/enums/time-unit";
 import { CharacterClass } from "~dtos/types/character-class.type";
 import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
 import { SKILLS } from "../skills";
 import { BARD_SUBCLASSES } from "../subClasses/Bard/bard-subclasses";
 import {
   getAbilityScoresImprovementBaseOptions,
+  getBardicInspirationDie,
   getChargesFromModifier,
+  getClassLevel,
   getExpertiseChoices,
 } from "../utils/classes-utils";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
-;
-
 export const BARD_2014: CharacterClass = {
   type: ClassName.BARD,
   descriptionEn:
@@ -187,11 +189,6 @@ export const BARD_2014: CharacterClass = {
     {
       name: ClassFeatureName.SPELLCASTING,
       levels: [1],
-      uses: {
-        amount: 0,
-        recharge: SlotRecharge.LONG_REST,
-        rechargeAmount: "all",
-      },
       descriptionEn: {
         paragraphs: [
           {
@@ -294,6 +291,29 @@ export const BARD_2014: CharacterClass = {
     {
       name: ClassFeatureName.BARDIC_INSPIRATION,
       levels: [1, 5, 10, 12, 15],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Bardic Inspiration",
+          nameFr: "Inspiration bardique",
+          actionTime: TimeUnit.BONUS_ACTION,
+          shortDescriptionEn: (character) => {
+            const die = getBardicInspirationDie(
+              getClassLevel(character, ClassName.BARD),
+            );
+            return `As a bonus action, a creature (other than yourself) within 60 ft. that can hear you gains an inspiration die (${die}). For 10 minutes, the creature can add it to one ability check, attack roll, or saving throw. This can be added after seeing the roll, but before knowing the outcome.`;
+          },
+          shortDescriptionFr: (character) => {
+            const die = getBardicInspirationDie(
+              getClassLevel(character, ClassName.BARD),
+            );
+            return `En tant qu'action bonus, une créature (autre que vous-même) située à moins de 60 pieds et pouvant vous entendre gagne un dé d'inspiration (${die}). Pendant 10 minutes, la créature peut l'ajouter à un test d'attribut, un jet d'attaque ou un jet de sauvegarde. Cela peut être ajouté après avoir vu le jet, mais avant de connaître le résultat.`;
+          },
+          range: 60,
+          isGranted: true,
+          sharedResourceId: SharedResourceId.BARD_BARDIC_INSPIRATION,
+        },
+      ],
       uses: {
         amount: (character, equippedItems) =>
           getChargesFromModifier(character, Ability.CHARISMA, equippedItems),
@@ -451,6 +471,20 @@ export const BARD_2014: CharacterClass = {
     {
       name: ClassFeatureName.COUNTERCHARM,
       levels: [6],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Countercharm",
+          nameFr: "Contre-charme",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "As an action, you can start a performance that lasts until the end of your next turn.",
+          shortDescriptionFr:
+            "En tant qu'action, vous pouvez commencer une performance qui dure jusqu'à la fin de votre prochain tour.",
+          isGranted: true,
+          range: 30,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {

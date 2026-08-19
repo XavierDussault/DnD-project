@@ -1,4 +1,7 @@
+import { DamageType } from "~dtos/enums/damage-type";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
+import { ClassFeature } from "~dtos/types/character-class.type";
 
 function getDivineStrikeDescription(
   damageTyeDescription: string,
@@ -11,12 +14,32 @@ function getDivineStrikeDescription(
 }
 
 export function getDivineStrikeFeature(
+  damageType: DamageType,
   damageTextEn: string,
   damageTextFr: string,
-) {
+): ClassFeature {
   return {
     name: SubClassFeatureName.DIVINE_STRIKE,
     levels: [8],
+    actionGrants: [
+      {
+        kind: "attack-modifier",
+        nameEn: "Divine Strike",
+        nameFr: "Frappe divine",
+        appliesToAttackKind: "any",
+        bonusDamage(characterLevel) {
+          return {
+            type: damageType,
+            value: { amount: characterLevel >= 14 ? 2 : 1, dieValue: 8 },
+          };
+        },
+        oncePerTurn: true,
+        actionTime: TimeUnit.ACTION,
+        shortDescriptionEn: `You can use your Divine Strike to deal ${damageTextEn} damage.`,
+        shortDescriptionFr: `Vous pouvez utiliser votre Frappe divine pour infliger des dégâts de ${damageTextFr}.`,
+        isGranted: true,
+      },
+    ],
     descriptionEn: {
       paragraphs: [
         {

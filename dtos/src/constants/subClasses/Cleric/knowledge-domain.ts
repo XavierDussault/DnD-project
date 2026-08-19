@@ -1,9 +1,11 @@
 import { ARCANA, HISTORY, NATURE, RELIGION } from "~dtos/constants/skills";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
+import { SharedResourceId } from "~dtos/enums/shared-resource-id";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
 import { SubClass } from "~dtos/types/character-class.type";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 import { getPotentSpellCastingFeature } from "./clericHelper";
@@ -79,6 +81,20 @@ export const KNOWLEDGE_DOMAIN: SubClass = {
     {
       name: SubClassFeatureName.KNOWLEDGE_OF_THE_AGES,
       levels: [1],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Channel Divinity: Knowledge of the Ages",
+          nameFr: " Canalisation d'énergie divine: Connaissance du passé",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "As an action, you choose one skill or tool. For 10 minutes, you have proficiency with the chosen skill or tool.",
+          shortDescriptionFr:
+            "Comme action, vous choisissez une habileté ou un outil. Pendant 10 minutes, vous maîtrisez l'habileté ou l'outil choisi.",
+          isGranted: true,
+          sharedResourceId: SharedResourceId.CLERIC_CHANNEL_DIVINITY,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -101,11 +117,21 @@ export const KNOWLEDGE_DOMAIN: SubClass = {
     {
       name: SubClassFeatureName.READ_THOUGHTS,
       levels: [6],
-      uses: {
-        amount: 1,
-        recharge: SlotRecharge.LONG_REST,
-        rechargeAmount: "all",
-      },
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Channel Divinity: Read Thoughts",
+          nameFr: " Canalisation d'énergie divine: Lecture des pensées",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "As an action, choose one creature that you can see within 60 feet of you. If it fails its saving throw, you can read its surface thoughts for 1 minute.",
+          shortDescriptionFr:
+            "Comme action, choisissez une créature visible à 60 pieds ou moins de vous. Si elle échoue à son jet de sauvegarde, vous pouvez lire ses pensées superficielles pendant 1 minute.",
+          isGranted: true,
+          range: 60,
+          sharedResourceId: SharedResourceId.CLERIC_CHANNEL_DIVINITY,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -135,6 +161,19 @@ export const KNOWLEDGE_DOMAIN: SubClass = {
     {
       name: SubClassFeatureName.VISIONS_OF_THE_PAST,
       levels: [17],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Visions of the Past",
+          nameFr: "Visions du passé",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "As an action, you can call up visions of the past that relate to an object you hold or your immediate surroundings. You spend at least 1 minute in meditation and prayer, then receive dreamlike, shadowy glimpses of recent events. You can meditate in this way for a number of minutes equal to your Wisdom score and must maintain concentration during that time, as if you were casting a spell.",
+          shortDescriptionFr:
+            "Comme action, vous pouvez invoquer des visions du passé liées à un objet que vous tenez ou à votre environnement immédiat. Vous passez au moins 1 minute en méditation et en prière, puis recevez des aperçus oniriques et obscurs d'événements récents. Vous pouvez méditer ainsi pendant un nombre de minutes égal à votre valeur de Sagesse et devez maintenir votre concentration pendant ce temps, comme si vous lanciez un sort.",
+          isGranted: true,
+        },
+      ],
       uses: {
         amount: 1,
         recharge: SlotRecharge.SHORT_REST,

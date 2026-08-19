@@ -2,6 +2,7 @@ import { SkillName } from "~dtos/enums/skill-name";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
 import { SubClass } from "~dtos/types/character-class.type";
 
 export const THIEF: SubClass = {
@@ -12,6 +13,19 @@ export const THIEF: SubClass = {
     {
       name: SubClassFeatureName.FAST_HANDS,
       levels: [3],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Fast Hands",
+          nameFr: "Mains rapides",
+          actionTime: TimeUnit.BONUS_ACTION,
+          shortDescriptionEn:
+            "You can use the bonus action granted by your Cunning Action to make a Dexterity (Sleight of Hand) check, use your thieves' tools to disarm a trap or open a lock, or take the Use an Object action.",
+          shortDescriptionFr:
+            "Vous pouvez utiliser l'action bonus accordée par votre action de Ruse pour effectuer un test de Dextérité (Escamotage), utiliser vos outils de voleur pour désamorcer un piège ou ouvrir une serrure, ou effectuer l'action Utiliser un objet.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {

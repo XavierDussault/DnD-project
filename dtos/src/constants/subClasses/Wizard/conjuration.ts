@@ -2,6 +2,7 @@ import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
 import { SubClass } from "~dtos/types/character-class.type";
 
 export const SCHOOL_OF_CONJURATION: SubClass = {
@@ -34,6 +35,19 @@ export const SCHOOL_OF_CONJURATION: SubClass = {
     {
       name: SubClassFeatureName.MINOR_CONJURATION,
       levels: [2],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Minor Conjuration",
+          nameFr: "Invocation mineure",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "You can use your action to conjure up an inanimate object in your hand or on the ground in an unoccupied space that you can see within 10 feet of you. This object can be no larger than 3 feet on a side and weigh no more than 10 pounds, and its form must be that of a nonmagical object that you have seen. The object is visibly magical, radiating dim light out to 5 feet.",
+          shortDescriptionFr:
+            "Vous pouvez utiliser votre action pour invoquer un objet inanimé dans votre main ou au sol, dans un espace libre visible à moins de 10 pieds de vous. Cet objet ne doit pas mesurer plus de 90 centimètres de côté et peser plus de 10 livres. Sa forme doit être celle d'un objet non magique que vous avez vu. L'objet est visiblement magique et émet une faible lumière jusqu'à 5 pieds.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -58,6 +72,20 @@ export const SCHOOL_OF_CONJURATION: SubClass = {
     {
       name: SubClassFeatureName.BENING_TRANSPORTATION,
       levels: [6],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Benign Transportation",
+          nameFr: "Transportation bénigne",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "You can use your action to teleport up to 30 feet to an unoccupied space that you can see. Alternatively, you can choose a space within range that is occupied by a Small or Medium creature. If that creature is willing, you both teleport, swapping places.",
+          shortDescriptionFr:
+            "Vous pouvez utiliser votre action pour vous téléporter jusqu'à 30 pieds vers un espace libre visible. Vous pouvez également choisir un espace à portée occupé par une créature de petite ou moyenne taille. Si cette créature le souhaite, vous vous téléportez tous les deux, échangeant ainsi vos places.",
+          isGranted: true,
+          range: 30,
+        },
+      ],
       uses: {
         amount: 1,
         recharge: SlotRecharge.LONG_REST,

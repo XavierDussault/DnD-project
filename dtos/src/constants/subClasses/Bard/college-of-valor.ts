@@ -4,6 +4,7 @@ import { WeaponCategory } from "~dtos/enums/equipment/weapon-classification";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
 import { SubClass } from "~dtos/types/character-class.type";
 
 export const VALOR: SubClass = {
@@ -84,6 +85,19 @@ export const VALOR: SubClass = {
     {
       name: SubClassFeatureName.BATTLE_MAGIC,
       levels: [14],
+      actionGrants: [
+        {
+          kind: "action",
+          actionTime: TimeUnit.BONUS_ACTION,
+          nameEn: "Battle Magic",
+          nameFr: "Magie guerrière",
+          shortDescriptionEn:
+            "At 14th level, you have mastered the art of weaving spellcasting and weapon use into a single harmonious act. When you use your action to cast a bard spell, you can make one weapon attack as a bonus action.",
+          shortDescriptionFr:
+            "Au niveau 14, vous maîtrisez l'art d'allier sorts et armes en un seul acte harmonieux. Lorsque vous utilisez votre action pour lancer un sort de barde, vous pouvez effectuer une attaque d'arme par action bonus.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {

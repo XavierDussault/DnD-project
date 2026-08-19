@@ -1,13 +1,15 @@
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { SharedResourceId } from "~dtos/enums/shared-resource-id";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
 import { SubClass } from "~dtos/types/character-class.type";
 import {
-    createDescriptionTable,
-    createUnorderedListDescription,
+  createDescriptionTable,
+  createUnorderedListDescription,
 } from "~dtos/utils/descriptionsUtils";
 
 export const OATH_OF_THE_ANCIENTS: SubClass = {
@@ -45,6 +47,34 @@ export const OATH_OF_THE_ANCIENTS: SubClass = {
     {
       name: ClassFeatureName.CHANNEL_DIVINITY,
       levels: [3],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Channel Divinity: Nature's Wrath",
+          nameFr: "Canalisation d'énergie divine : Colère de la nature",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "You can use your Channel Divinity to invoke primeval forces to ensnare a foe. As an action, you can cause spectral vines to spring up and reach for a creature within 10 feet of you that you can see. The creature must succeed on a Strength or Dexterity saving throw (its choice) or be restrained. While restrained by the vines, the creature repeats the saving throw at the end of each of its turns. On a success, it frees itself and the vines vanish.",
+          shortDescriptionFr:
+            "Vous pouvez utiliser votre Canalisation d'énergie divine pour invoquer des forces primitives et piéger un ennemi. Comme action, vous pouvez faire surgir des lianes spectrales et les attraper sur une créature visible à moins de 10 pieds de vous. La créature doit réussir un jet de sauvegarde de Force ou de Dextérité (au choix) ou être entravée. Tant qu'elle est entravée par les lianes, la créature renouvelle son jet de sauvegarde à la fin de chacun de ses tours. En cas de réussite, elle se libère et les lianes disparaissent.",
+          isGranted: true,
+          range: 10,
+          sharedResourceId: SharedResourceId.PALADIN_CHANNEL_DIVINITY,
+        },
+        {
+          kind: "action",
+          nameEn: "Channel Divinity: Turn the Faithless",
+          nameFr: "Canalisation d'énergie divine : Tourner les incrédibles",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "You can use your Channel Divinity to utter ancient words that are painful for fey and fiends to hear. As an action, you present your holy symbol, and each fey or fiend within 30 feet of you that can hear you must make a Wisdom saving throw. On a failed save, the creature is turned for 1 minute or until it takes damage.",
+          shortDescriptionFr:
+            "Vous pouvez utiliser votre Canalisation d'énergie divine pour prononcer des mots anciens qui sont douloureux à entendre pour les fées et les démons. Comme action, vous présentez votre symbole sacré, et chaque fée ou démon dans un rayon de 30 pieds autour de vous qui peut vous entendre doit effectuer un jet de sauvegarde de Sagesse. En cas d'échec, la créature est tournée pendant 1 minute ou jusqu'à ce qu'elle subisse des dégâts.",
+          isGranted: true,
+          range: 30,
+          sharedResourceId: SharedResourceId.PALADIN_CHANNEL_DIVINITY,
+        },
+      ],
       uses: {
         amount: 1,
         recharge: SlotRecharge.LONG_REST,
@@ -108,6 +138,19 @@ export const OATH_OF_THE_ANCIENTS: SubClass = {
     {
       name: SubClassFeatureName.UNDYING_SENTINEL,
       levels: [15],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Undying Sentinel",
+          nameFr: "Sentinelle immortelle",
+          actionTime: TimeUnit.SPECIAL,
+          shortDescriptionEn:
+            "When you are reduced to 0 hit points and are not killed outright, you can choose to drop to 1 hit point instead. Once you use this ability, you can't use it again until you finish a long rest.",
+          shortDescriptionFr:
+            "Lorsque vous êtes réduit à 0 point de vie sans être tué sur le coup, vous pouvez choisir de le réduire à 1 point de vie. Une fois cette capacité utilisée, vous ne pourrez plus la réutiliser avant d'avoir terminé un long repos.",
+          isGranted: true,
+        },
+      ],
       uses: {
         amount: 1,
         recharge: SlotRecharge.LONG_REST,
@@ -137,6 +180,19 @@ export const OATH_OF_THE_ANCIENTS: SubClass = {
     {
       name: SubClassFeatureName.ELDER_CHAMPION,
       levels: [20],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Elder Champion",
+          nameFr: "Champion ancestral",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "At 20th level, you can assume the form of an ancient force of nature, taking on an appearance you choose and gaining the power of the ancients.",
+          shortDescriptionFr:
+            "Au niveau 20, vous pouvez prendre la forme d'une force ancienne de la nature, adoptant l'apparence de votre choix et obtenant le pouvoir des anciens.",
+          isGranted: true,
+        },
+      ],
       uses: {
         amount: 1,
         recharge: SlotRecharge.LONG_REST,

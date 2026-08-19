@@ -1,7 +1,9 @@
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
+import { SharedResourceId } from "~dtos/enums/shared-resource-id";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
 import { SubClass } from "~dtos/types/character-class.type";
 
 export const CIRCLE_OF_THE_MOON: SubClass = {
@@ -15,6 +17,19 @@ export const CIRCLE_OF_THE_MOON: SubClass = {
     {
       name: SubClassFeatureName.COMBAT_WILD_SHAPE,
       levels: [2],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Combat Wild Shape",
+          nameFr: "Forme Sauvage de Combat",
+          actionTime: TimeUnit.BONUS_ACTION,
+          shortDescriptionEn:
+            "You can use your Wild Shape on your turn as a bonus action, rather than as an action. Additionally, while you are transformed by Wild Shape, you can use a bonus action to expend one spell slot to regain 1d8 hit points per level of the spell slot expended.",
+          shortDescriptionFr:
+            "Vous pouvez utiliser votre Forme Sauvage pendant votre tour en tant qu'action bonus, plutôt qu'en tant qu'action. De plus, lorsque vous êtes transformé par Forme Sauvage, vous pouvez utiliser une action bonus pour dépenser un emplacement de sort afin de récupérer 1d8 points de vie par niveau de l'emplacement de sort dépensé.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -85,6 +100,20 @@ export const CIRCLE_OF_THE_MOON: SubClass = {
     {
       name: SubClassFeatureName.ELEMENTAL_WILD_SHAPE,
       levels: [10],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Elemental Wild Shape",
+          nameFr: "Forme sauvage élémentaire",
+          actionTime: TimeUnit.BONUS_ACTION,
+          shortDescriptionEn:
+            "You can expend two uses of Wild Shape at the same time to transform into an air elemental, an earth elemental, a fire elemental, or a water elemental.",
+          shortDescriptionFr:
+            "Vous pouvez dépenser deux utilisations de Forme sauvage en même temps pour vous transformer en élémentaire d'air, élémentaire de terre, élémentaire de feu ou élémentaire d'eau.",
+          isGranted: true,
+          sharedResourceId: SharedResourceId.DRUID_WILD_SHAPE,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {

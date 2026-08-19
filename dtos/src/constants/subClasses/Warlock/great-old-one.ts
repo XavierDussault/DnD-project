@@ -4,6 +4,7 @@ import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
 import { SubClass } from "~dtos/types/character-class.type";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 
@@ -39,6 +40,19 @@ export const THE_GREAT_OLD_ONE: SubClass = {
     {
       name: SubClassFeatureName.AWAKENED_MIND,
       levels: [1],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Awakened Mind",
+          nameFr: "Esprit éveillé",
+          actionTime: TimeUnit.SPECIAL,
+          shortDescriptionEn:
+            "You can use this feature to communicate telepathically with any creature you can see within 30 feet of you. You don't need to share a language with the creature for it to understand your telepathic utterances, but the creature must be able to understand at least one language.",
+          shortDescriptionFr:
+            "Vous pouvez utiliser cette capacité pour communiquer par télépathie avec toute créature visible dans un rayon de 30 pieds. Vous n'avez pas besoin de parler la même langue que la créature pour qu'elle comprenne vos paroles télépathiques, mais elle doit en comprendre au moins une.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -61,6 +75,19 @@ export const THE_GREAT_OLD_ONE: SubClass = {
     {
       name: SubClassFeatureName.ENTROPIC_WARD,
       levels: [6],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Entropic Ward",
+          nameFr: "Projection entropique",
+          actionTime: TimeUnit.REACTION,
+          shortDescriptionEn:
+            "You can use your reaction to impose disadvantage on an attack roll made against you. If the attack misses, your next attack roll against the creature has advantage if you make it before the end of your next turn.",
+          shortDescriptionFr:
+            "Vous pouvez utiliser votre réaction pour infliger un désavantage à un jet d'attaque effectué contre vous. Si l'attaque échoue, votre prochain jet d'attaque contre la créature bénéficie d'un avantage si vous le réussissez avant la fin de votre prochain tour.",
+          isGranted: true,
+        },
+      ],
       uses: {
         amount: 1,
         recharge: SlotRecharge.SHORT_REST,
@@ -112,6 +139,19 @@ export const THE_GREAT_OLD_ONE: SubClass = {
     {
       name: SubClassFeatureName.CREATE_THRALL,
       levels: [14],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Create Thrall",
+          nameFr: "Asservissement",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "You can use your action to touch an incapacitated humanoid. That creature is then charmed by you until a Remove Curse spell is cast on it, the charmed condition is removed from it, or you use this feature again. You can communicate telepathically with the charmed creature as long as the two of you are on the same plane of existence.",
+          shortDescriptionFr:
+            "Vous pouvez utiliser votre action pour toucher un humanoïde neutralisé. Cette créature est alors charmée par vous jusqu'à ce qu'un sort de Lever une malédiction soit lancé sur elle, que l'état de charme soit levé ou que vous utilisiez à nouveau cette capacité. Vous pouvez communiquer par télépathie avec la créature charmée tant que vous êtes tous les deux sur le même plan d'existence.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {

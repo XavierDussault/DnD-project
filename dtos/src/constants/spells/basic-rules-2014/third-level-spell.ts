@@ -1,6 +1,8 @@
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import { Ability } from "~dtos/enums/ability";
 import { ClassName } from "~dtos/enums/class-name";
+import { DamageType } from "~dtos/enums/damage-type";
+import { ShapeName } from "~dtos/enums/shape-name";
 import { Source } from "~dtos/enums/source";
 import { SpellComponent } from "~dtos/enums/spells/spellComponents";
 import { TimeUnit } from "~dtos/enums/time-unit";
@@ -9,7 +11,6 @@ import {
   createDescriptionTable,
   createUnorderedListDescription,
 } from "~dtos/utils/descriptionsUtils";
-import { CONE, CUBE, CYLINDER, LINE, SPHERE } from "../area-shape";
 import {
   ABJURATION,
   CONJURATION,
@@ -75,7 +76,7 @@ export const AURA_OF_VITALITY: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: -1,
-  area: { distance: 30, type: SPHERE },
+  area: { distance: 30, type: ShapeName.SPHERE },
   components: {
     values: [SpellComponent.VERBAL],
   },
@@ -156,6 +157,7 @@ export const BESTOW_CURSE: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.BARD, ClassName.CLERIC, ClassName.WIZARD],
+  extraDamage: { type: DamageType.NECROTIC, value: { amount: 1, dieValue: 8 } },
   descriptionEn: {
     paragraphs: [
       {
@@ -208,6 +210,7 @@ export const BLINDING_SMITE: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.PALADIN],
+  damage: { type: DamageType.RADIANT, value: { amount: 3, dieValue: 8 } },
   descriptionEn: {
     paragraphs: [
       {
@@ -273,7 +276,7 @@ export const CALL_LIGHTNING: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: 120,
-  area: { distance: 60, type: CYLINDER },
+  area: { distance: 60, type: ShapeName.CYLINDER },
   components: {
     values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
   },
@@ -284,6 +287,16 @@ export const CALL_LIGHTNING: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.DRUID],
+  damage: { type: DamageType.LIGHTNING, value: { amount: 3, dieValue: 10 } },
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "damage",
+      startAt: 4,
+      every: 1,
+      increaseBy: { amount: 1, dieValue: 10 },
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -483,7 +496,7 @@ export const CONJURE_BARRAGE: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: -1,
-  area: { distance: 60, type: CONE },
+  area: { distance: 60, type: ShapeName.CONE },
   components: {
     values: [
       SpellComponent.VERBAL,
@@ -608,6 +621,7 @@ export const CRUSADERS_MANTLE: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.PALADIN],
+  damage: { type: DamageType.RADIANT, value: { amount: 1, dieValue: 4 } },
   descriptionEn: {
     paragraphs: [
       {
@@ -634,7 +648,7 @@ export const DAYLIGHT: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: 60,
-  area: { distance: 60, type: SPHERE },
+  area: { distance: 60, type: ShapeName.SPHERE },
   components: {
     values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
   },
@@ -736,6 +750,7 @@ export const ELEMENTAL_WEAPON: Spell = {
     ClassName.RANGER,
     ClassName.ARTIFICER,
   ],
+  extraDamage: { type: DamageType.NONE, value: { amount: 1, dieValue: 4 } },
   descriptionEn: {
     paragraphs: [
       {
@@ -766,7 +781,7 @@ export const FEAR: Spell = {
   range: -1,
   area: {
     distance: 30,
-    type: CONE,
+    type: ShapeName.CONE,
   },
   components: {
     values: [
@@ -871,7 +886,7 @@ export const FIREBALL: Spell = {
   range: 150,
   area: {
     distance: 20,
-    type: SPHERE,
+    type: ShapeName.SPHERE,
   },
   components: {
     values: [
@@ -891,6 +906,16 @@ export const FIREBALL: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WIZARD],
+  damage: { type: DamageType.FIRE, value: { amount: 8, dieValue: 6 } },
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "damage",
+      startAt: 4,
+      every: 1,
+      increaseBy: { amount: 1, dieValue: 6 },
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -1041,6 +1066,16 @@ export const GLYPH_OF_WARDING: Spell = {
     ClassName.WIZARD,
     ClassName.ARTIFICER,
   ],
+  damage: { type: DamageType.NONE, value: { amount: 5, dieValue: 8 } },
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "damage",
+      startAt: 4,
+      every: 1,
+      increaseBy: { amount: 1, dieValue: 8 },
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -1144,6 +1179,8 @@ export const HUNGER_OF_HADAR: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.WARLOCK],
+  damage: { type: DamageType.COLD, value: { amount: 2, dieValue: 6 } },
+  extraDamage: { type: DamageType.ACID, value: { amount: 2, dieValue: 6 } },
   descriptionEn: {
     paragraphs: [
       {
@@ -1172,7 +1209,7 @@ export const HYPNOTIC_PATTERN: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: 120,
-  area: { distance: 30, type: CUBE },
+  area: { distance: 30, type: ShapeName.CUBE },
   components: {
     values: [SpellComponent.SOMMATIC, SpellComponent.MATERIAL],
     material: {
@@ -1220,7 +1257,7 @@ export const LEOMUNDS_TINY_HUT: Spell = {
   castingTime: { value: 1, unit: TimeUnit.MINUTE },
   ritual: true,
   range: -1,
-  area: { distance: 10, type: SPHERE },
+  area: { distance: 10, type: ShapeName.SPHERE },
   components: {
     values: [
       SpellComponent.VERBAL,
@@ -1280,6 +1317,16 @@ export const LIGHTNING_ARROW: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.RANGER],
+  damage: { type: DamageType.LIGHTNING, value: { amount: 4, dieValue: 8 } },
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "damage",
+      startAt: 4,
+      every: 1,
+      increaseBy: { amount: 1, dieValue: 8 },
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -1312,7 +1359,7 @@ export const LIGHTNING_BOLT: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: -1,
-  area: { distance: 100, type: LINE },
+  area: { distance: 100, type: ShapeName.LINE },
   components: {
     values: [
       SpellComponent.VERBAL,
@@ -1331,6 +1378,16 @@ export const LIGHTNING_BOLT: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WIZARD],
+  damage: { type: DamageType.LIGHTNING, value: { amount: 8, dieValue: 6 } },
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "damage",
+      startAt: 4,
+      every: 1,
+      increaseBy: { amount: 1, dieValue: 6 },
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -1361,7 +1418,7 @@ export const MAGIC_CIRCLE: Spell = {
   castingTime: { value: 1, unit: TimeUnit.MINUTE },
   ritual: false,
   range: 10,
-  area: { distance: 10, type: CYLINDER },
+  area: { distance: 10, type: ShapeName.CYLINDER },
   components: {
     values: [
       SpellComponent.VERBAL,
@@ -1427,7 +1484,7 @@ export const MAJOR_IMAGE: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: 120,
-  area: { distance: 20, type: CUBE },
+  area: { distance: 20, type: ShapeName.CUBE },
   components: {
     values: [
       SpellComponent.VERBAL,
@@ -1491,6 +1548,17 @@ export const MASS_HEALING_WORD: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.CLERIC],
+  damage: { type: DamageType.HEALING, value: { amount: 1, dieValue: 4 } },
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "damage",
+      startAt: 4,
+      every: 1,
+      increaseBy: { amount: 1, dieValue: 4 },
+    },
+  ],
+  addModifier: true,
   descriptionEn: {
     paragraphs: [
       {
@@ -1850,7 +1918,7 @@ export const SLEET_STORM: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: 150,
-  area: { distance: 40, type: CYLINDER },
+  area: { distance: 40, type: ShapeName.CYLINDER },
   components: {
     values: [
       SpellComponent.VERBAL,
@@ -1899,7 +1967,7 @@ export const SLOW: Spell = {
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: true,
   range: 120,
-  area: { distance: 40, type: CUBE },
+  area: { distance: 40, type: ShapeName.CUBE },
   components: {
     values: [
       SpellComponent.VERBAL,
@@ -2040,7 +2108,7 @@ export const SPIRIT_GUARDIANS: Spell = {
   range: -1,
   area: {
     distance: 15,
-    type: SPHERE,
+    type: ShapeName.SPHERE,
   },
   components: {
     values: [
@@ -2060,6 +2128,16 @@ export const SPIRIT_GUARDIANS: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.CLERIC],
+  damage: { type: DamageType.NONE, value: { amount: 3, dieValue: 8 } },
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "damage",
+      startAt: 4,
+      every: 1,
+      increaseBy: { amount: 1, dieValue: 8 },
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -2092,7 +2170,7 @@ export const STINKING_CLOUD: Spell = {
   range: 90,
   area: {
     distance: 20,
-    type: SPHERE,
+    type: ShapeName.SPHERE,
   },
   components: {
     values: [
@@ -2197,6 +2275,16 @@ export const VAMPIRIC_TOUCH: Spell = {
   edition: 2014,
   attackRoll: true,
   available: [ClassName.WARLOCK, ClassName.WIZARD],
+  damage: { type: DamageType.NECROTIC, value: { amount: 3, dieValue: 6 } },
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "damage",
+      startAt: 4,
+      every: 1,
+      increaseBy: { amount: 1, dieValue: 6 },
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -2343,6 +2431,7 @@ export const WIND_WALL: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.DRUID, ClassName.RANGER],
+  damage: { type: DamageType.BLUDGEONING, value: { amount: 3, dieValue: 8 } },
   descriptionEn: {
     paragraphs: [
       {

@@ -1,14 +1,18 @@
 import { SUBCLASSCASTER_SPELL_SLOTS } from "~dtos/constants/classes/spellSlots";
+import { Ability } from "~dtos/enums/ability";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
-import { SlotRecharge } from "~dtos/enums/slot-recharge";
+import { ClassName } from "~dtos/enums/class-name";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
 import { SubClass } from "~dtos/types/character-class.type";
 
 export const ELDRITCH_KNIGHT: SubClass = {
   name: SubClassName.ELDRITCH_KNIGHT,
   source: Source.PLAYER_HANDBOOK,
+  spellCastingClass: ClassName.WIZARD,
+  spellCastingAbility: Ability.INTELLIGENCE,
   edition: 2014,
   table: {
     columns: [
@@ -35,11 +39,6 @@ export const ELDRITCH_KNIGHT: SubClass = {
     {
       name: ClassFeatureName.SPELLCASTING,
       levels: [3],
-      uses: {
-        amount: 0,
-        recharge: SlotRecharge.LONG_REST,
-        rechargeAmount: "all",
-      },
       descriptionEn: {
         paragraphs: [
           {
@@ -73,8 +72,8 @@ export const ELDRITCH_KNIGHT: SubClass = {
             title: "Spellcasting Ability",
             content: [
               "Intelligence is your spellcasting ability for your wizard spells, since you learn your spells through study and memorization. You use your Intelligence whenever a spell refers to your spellcasting ability. In addition, you use your Intelligence modifier when setting the saving throw DC for a wizard spell you cast and when making an attack roll with one.",
-              "<strong>Spell save DC</strong> = 8 + your proficiency bonus + your Intelligence  modifier",
-              "<strong>Spell attack modifier</strong> = your proficiency bonus + your Intelligence  modifier",
+              "<strong>Spell save DC</strong> = 8 + your proficiency bonus + your Intelligence modifier",
+              "<strong>Spell attack modifier</strong> = your proficiency bonus + your Intelligence modifier",
             ],
           },
         ],
@@ -122,6 +121,19 @@ export const ELDRITCH_KNIGHT: SubClass = {
     {
       name: SubClassFeatureName.WEAPON_BOND,
       levels: [3],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Create Weapon Bond",
+          nameFr: "Créer un lien d'arme",
+          actionTime: TimeUnit.SPECIAL,
+          shortDescriptionEn:
+            "You can perform a ritual to create a magical bond between yourself and one weapon.",
+          shortDescriptionFr:
+            "Vous pouvez effectuer un rituel pour créer un lien magique entre vous et une arme.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -148,6 +160,19 @@ export const ELDRITCH_KNIGHT: SubClass = {
     {
       name: SubClassFeatureName.WAR_MAGIC,
       levels: [7],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "War Magic",
+          nameFr: "Magie de guerre",
+          actionTime: TimeUnit.BONUS_ACTION,
+          shortDescriptionEn:
+            "When you use your action to cast a cantrip, you can make one weapon attack as a bonus action.",
+          shortDescriptionFr:
+            "Lorsque vous utilisez votre action pour lancer un tour de magie, vous pouvez effectuer une attaque d'arme comme action bonus.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -192,6 +217,19 @@ export const ELDRITCH_KNIGHT: SubClass = {
     {
       name: SubClassFeatureName.ARCANE_CHARGE,
       levels: [15],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Arcane Charge",
+          nameFr: "Charge arcanique",
+          actionTime: TimeUnit.SPECIAL,
+          shortDescriptionEn:
+            "When you use your Action Surge, you can teleport up to 30 feet to an unoccupied space you can see.",
+          shortDescriptionFr:
+            "Lorsque vous utilisez votre Sursaut d'activité, vous pouvez vous téléporter jusqu'à 30 pieds vers un espace libre visible.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -214,6 +252,19 @@ export const ELDRITCH_KNIGHT: SubClass = {
     {
       name: SubClassFeatureName.IMPROVED_WAR_MAGIC,
       levels: [18],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Improved War Magic",
+          nameFr: "Magie de guerre améliorée",
+          actionTime: TimeUnit.BONUS_ACTION,
+          shortDescriptionEn:
+            "When you use your action to cast a spell, you can make one weapon attack as a bonus action.",
+          shortDescriptionFr:
+            "Lorsque vous utilisez votre action pour lancer un sort, vous pouvez effectuer une attaque d'arme comme action bonus.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {

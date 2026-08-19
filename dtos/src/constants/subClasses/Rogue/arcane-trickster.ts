@@ -1,10 +1,13 @@
 import { SUBCLASSCASTER_SPELL_SLOTS } from "~dtos/constants/classes/spellSlots";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
+import { Ability } from "~dtos/enums/ability";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { ClassName } from "~dtos/enums/class-name";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
 import { SubClass } from "~dtos/types/character-class.type";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 
@@ -12,6 +15,8 @@ export const ARCANE_TRICKSTER: SubClass = {
   name: SubClassName.ARCANE_TRICKSTER,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  spellCastingClass: ClassName.WIZARD,
+  spellCastingAbility: Ability.INTELLIGENCE,
   spellsUpgrades: [
     { action: "learn", level: 3, spells: [SpellName.MAGE_HAND] },
   ],
@@ -40,11 +45,6 @@ export const ARCANE_TRICKSTER: SubClass = {
     {
       name: ClassFeatureName.SPELLCASTING,
       levels: [3],
-      uses: {
-        amount: 0,
-        recharge: SlotRecharge.LONG_REST,
-        rechargeAmount: "all",
-      },
       descriptionEn: {
         paragraphs: [
           {
@@ -78,8 +78,8 @@ export const ARCANE_TRICKSTER: SubClass = {
             title: "Spellcasting Ability",
             content: [
               "Intelligence is your spellcasting ability for your wizard spells, since you learn your spells through dedicated study and memorization. You use your Intelligence whenever a spell refers to your spellcasting ability. In addition, you use your Intelligence modifier when setting the saving throw DC for a wizard spell you cast and when making an attack roll with one.",
-              "<strong>Spell save DC</strong> = 8 + your proficiency bonus + your Intelligence  modifier",
-              "<strong>Spell attack modifier</strong> = your proficiency bonus + your Intelligence  modifier",
+              "<strong>Spell save DC</strong> = 8 + your proficiency bonus + your Intelligence modifier",
+              "<strong>Spell attack modifier</strong> = your proficiency bonus + your Intelligence modifier",
             ],
           },
         ],
@@ -184,6 +184,19 @@ export const ARCANE_TRICKSTER: SubClass = {
     },
     {
       name: SubClassFeatureName.VERSATILE_TRICKSTER,
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Versatile Trickster",
+          nameFr: "Arnaqueur polyvalent",
+          actionTime: TimeUnit.BONUS_ACTION,
+          shortDescriptionEn:
+            "You gain the ability to distract targets with your Mage Hand. As a bonus action on your turn, you can designate a creature within 5 feet of the spectral hand created by the spell. Doing so gives you advantage on attack rolls against that creature until the end of the turn.",
+          shortDescriptionFr:
+            "Vous obtenez la capacité de distraire vos cibles avec votre Main de Mage . Comme action bonus à votre tour, vous pouvez désigner une créature à 5 pieds ou moins de la main spectrale créée par le sort. Cela vous confère un avantage sur vos jets d'attaque contre cette créature jusqu'à la fin du tour.",
+          isGranted: true,
+        },
+      ],
       levels: [13],
       descriptionEn: {
         paragraphs: [
@@ -207,6 +220,19 @@ export const ARCANE_TRICKSTER: SubClass = {
     {
       name: SubClassFeatureName.SPELL_THIEF,
       levels: [17],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Spell Thief",
+          nameFr: "Voleur de sorts",
+          actionTime: TimeUnit.REACTION,
+          shortDescriptionEn:
+            "You gain the ability to magically steal the knowledge of how to cast a spell from another spellcaster. Immediately after a creature casts a spell that targets you or includes you in its area of effect, you can use your reaction to force the creature to make a saving throw with its spellcasting ability modifier. The DC equals your spell save DC. On a failed save, you negate the spell's effect against you, and you steal the knowledge of the spell if it is at least 1st level and of a level you can cast (it doesn't need to be a wizard spell). For the next 8 hours, you know the spell and can cast it using your spell slots. The creature can't cast that spell until the 8 hours have passed.",
+          shortDescriptionFr:
+            "Vous obtenez la capacité de voler par magie les connaissances nécessaires pour lancer un sort à un autre lanceur de sorts. Immédiatement après qu'une créature lance un sort qui vous cible ou vous inclut dans sa zone d'effet, vous pouvez utiliser votre réaction pour la forcer à effectuer un jet de sauvegarde avec son modificateur de caractéristique de lancement de sorts. Le DC est égal à votre DC de sauvegarde de sort. En cas d'échec, vous annulez l'effet du sort contre vous et vous volez la connaissance du sort s'il est au moins de niveau 1 et d'un niveau que vous pouvez lancer (il n'est pas nécessaire que ce soit un sort de magicien). Pendant les 8 heures qui suivent, vous connaissez le sort et pouvez le lancer en utilisant vos emplacements de sorts. La créature ne peut pas lancer ce sort avant la fin de ces 8 heures.",
+          isGranted: true,
+        },
+      ],
       uses: {
         amount: 1,
         recharge: SlotRecharge.LONG_REST,

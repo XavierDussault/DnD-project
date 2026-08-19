@@ -2,12 +2,15 @@ import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import { getChargesFromModifier } from "~dtos/constants/utils/classes-utils";
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
+import { DamageType } from "~dtos/enums/damage-type";
 import { WeaponCategory } from "~dtos/enums/equipment/weapon-classification";
+import { SharedResourceId } from "~dtos/enums/shared-resource-id";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { SpeedType } from "~dtos/enums/speed-type";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
 import { SubClass } from "~dtos/types/character-class.type";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 import { getDivineStrikeFeature } from "./clericHelper";
@@ -73,6 +76,19 @@ export const TEMPEST_DOMAIN: SubClass = {
     {
       name: SubClassFeatureName.WRATH_OF_THE_STORM,
       levels: [1],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Wrath of the Storm",
+          nameFr: "Fureur de l'ouragan",
+          actionTime: TimeUnit.REACTION,
+          shortDescriptionEn:
+            "When a creature within 5 feet of you hits you with an attack, you can use your reaction to force it to make a Dexterity saving throw.",
+          shortDescriptionFr:
+            "Lorsqu'une créature à moins de 5 pieds de vous vous touche avec une attaque, vous pouvez utiliser votre réaction pour lui imposer un jet de sauvegarde de Dextérité.",
+          isGranted: true,
+        },
+      ],
       uses: {
         amount: (character, equippedItems) =>
           getChargesFromModifier(character, Ability.WISDOM, equippedItems),
@@ -103,6 +119,20 @@ export const TEMPEST_DOMAIN: SubClass = {
     {
       name: SubClassFeatureName.DESTRUCTIVE_WRATH,
       levels: [2],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Channel Divinity: Destructive Wrath",
+          nameFr: "Canalisation d'énergie divine : Fureur destructrice",
+          actionTime: TimeUnit.BONUS_ACTION,
+          shortDescriptionEn:
+            "Starting at 2nd level, you can use your Channel Divinity to wield the power of the storm with unchecked ferocity. When you roll lightning or thunder damage, you can use your Channel Divinity to deal maximum damage, instead of rolling.",
+          shortDescriptionFr:
+            "À partir du niveau 2, vous pouvez utiliser votre Canalisation d'énergie divine pour exercer la puissance de la tempête avec une férocité incontrôlée. Lorsque vous obtenez des dégâts de foudre ou de tonnerre, vous pouvez utiliser votre Canalisation d'énergie divine pour infliger un maximum de dégâts, au lieu de lancer les dés.",
+          isGranted: true,
+          sharedResourceId: SharedResourceId.CLERIC_CHANNEL_DIVINITY,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -146,7 +176,11 @@ export const TEMPEST_DOMAIN: SubClass = {
         ],
       },
     },
-    getDivineStrikeFeature("thunder damage", "de foudre supplémentaires"),
+    getDivineStrikeFeature(
+      DamageType.THUNDER,
+      "thunder damage",
+      "de foudre supplémentaires",
+    ),
     {
       name: SubClassFeatureName.STORMBORN,
       levels: [17],

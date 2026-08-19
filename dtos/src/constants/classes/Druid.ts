@@ -11,8 +11,10 @@ import {
   WeaponType,
 } from "~dtos/enums/equipment/weapon-classification";
 import { DRUIDIC } from "~dtos/enums/languages/languages";
+import { SharedResourceId } from "~dtos/enums/shared-resource-id";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import { TimeUnit } from "~dtos/enums/time-unit";
 import { CharacterClass } from "~dtos/types/character-class.type";
 import {
   createDescriptionTable,
@@ -209,11 +211,6 @@ export const DRUID_2014: CharacterClass = {
     {
       name: ClassFeatureName.SPELLCASTING,
       levels: [1],
-      uses: {
-        amount: 0,
-        recharge: SlotRecharge.LONG_REST,
-        rechargeAmount: "all",
-      },
       descriptionEn: {
         paragraphs: [
           {
@@ -303,6 +300,20 @@ export const DRUID_2014: CharacterClass = {
     {
       name: ClassFeatureName.WILD_SHAPE,
       levels: [2],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Wild Shape",
+          nameFr: "Forme sauvage",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "Starting at 2nd level, you can use your action to magically assume the shape of a beast that you have seen before.",
+          shortDescriptionFr:
+            "À partir du niveau 2, vous pouvez utiliser votre action pour prendre comme par magie la forme d'une bête que vous avez déjà vue.",
+          isGranted: true,
+          sharedResourceId: SharedResourceId.DRUID_WILD_SHAPE,
+        },
+      ],
       uses: {
         amount: 2,
         recharge: SlotRecharge.SHORT_REST,

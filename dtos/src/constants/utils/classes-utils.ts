@@ -5,21 +5,27 @@ import {
 } from "~dtos/constants/fighting-style";
 import { SKILLS } from "~dtos/constants/skills";
 import { Character } from "~dtos/dto/character-dto";
+import { Damage } from "~dtos/dto/damage";
 import { Inventory } from "~dtos/dto/inventory";
 import { Ability } from "~dtos/enums/ability";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
+import { DamageType } from "~dtos/enums/damage-type";
+import { ELDRITCH_INVOCATIONS } from "~dtos/enums/eldritch-invocation/eldritch-invocation";
 import { Metamagic } from "~dtos/enums/metamagic";
 import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
+import { ActionGrant } from "~dtos/types/action-grant";
 import { ClassFeature } from "~dtos/types/character-class.type";
 import { Option, OptionGroup } from "~dtos/types/options.type";
 import { findReferenceClass } from "~dtos/utils/classNameUtils";
+import { getActionGrantsForChosenOptions } from "~dtos/utils/commonUtils";
 import { getAbilityScoreModifier } from "./abilities-utils";
 
 export function getAbilityScoresImprovementBaseOptions(): ClassFeature {
   return {
     name: ClassFeatureName.ABILITY_SCORE_IMPROVEMENT,
     levels: [],
+    isRepeatableChoice: true,
     options: [
       {
         section: "classSelection",
@@ -84,6 +90,14 @@ export function getFightingStyleOptionGroups(className: ClassName): {
   };
 }
 
+export const getFightingStyleActionGrants = (
+  availbleStyles: FightingStyle[],
+  choiceKey: string,
+): ActionGrant[] => getActionGrantsForChosenOptions(availbleStyles, choiceKey);
+
+export const getEldritchInvocationsActionGrants = (): ActionGrant[] =>
+  getActionGrantsForChosenOptions(ELDRITCH_INVOCATIONS, "eldritchInvocation");
+
 export function getFightingStyleInformations(
   className: ClassName,
 ): ClassFeature {
@@ -93,6 +107,10 @@ export function getFightingStyleInformations(
     name: ClassFeatureName.FIGHTING_STYLE,
     levels: [],
     options: optionGroups,
+    actionGrants: getFightingStyleActionGrants(
+      availbleStyles,
+      ClassFeatureName.FIGHTING_STYLE,
+    ),
     descriptionEn: {
       paragraphs: [
         {
@@ -151,8 +169,10 @@ export function mapMetamagic() {
   }));
 }
 
-const getClassLevel = (character: Character, className: ClassName): number =>
-  character.classes.find((c) => c.name === className)?.level ?? 0;
+export const getClassLevel = (
+  character: Character,
+  className: ClassName,
+): number => character.classes.find((c) => c.name === className)?.level ?? 0;
 
 const getChargesByLevel = (
   level: number,
@@ -186,7 +206,7 @@ export const getRageCharges = (character: Character) => {
     return 0;
   }
 
-  const barbarian = findReferenceClass(ClassName.BARBARIAN, level);
+  const barbarian = findReferenceClass(ClassName.BARBARIAN);
   const rageCharges = barbarian?.table?.columns?.find(
     (col) => col.key === "rages",
   )?.values;
@@ -194,9 +214,22 @@ export const getRageCharges = (character: Character) => {
   return (rageCharges?.at(level - 1) as number) ?? 0;
 };
 
+export const getBardicInspirationDie = (level: number) => {
+  if (level >= 15) {
+    return "1d12";
+  }
+  if (level >= 10) {
+    return "1d10";
+  }
+  if (level >= 5) {
+    return "1d8";
+  }
+  return "1d6";
+};
+
 export const getChannelDivinityCharges = (character: Character) =>
   getChargesByLevel(getClassLevel(character, ClassName.CLERIC), [
-    { minLevel: 19, charges: 3 },
+    { minLevel: 18, charges: 3 },
     { minLevel: 7, charges: 2 },
     { minLevel: 1, charges: 1 },
   ]);
@@ -205,6 +238,13 @@ export const getActionSurgeCharges = (character: Character) =>
   getChargesByLevel(getClassLevel(character, ClassName.FIGHTER), [
     { minLevel: 18, charges: 2 },
     { minLevel: 1, charges: 1 },
+  ]);
+
+export const getSuperiorityDice = (character: Character) =>
+  getChargesByLevel(getClassLevel(character, ClassName.FIGHTER), [
+    { minLevel: 15, charges: 6 },
+    { minLevel: 7, charges: 5 },
+    { minLevel: 3, charges: 4 },
   ]);
 
 export const getIndomitaleCharges = (character: Character) =>
@@ -220,15 +260,63 @@ export const getKiPointsCharges = (character: Character) => {
     return 0;
   }
 
-  const monk = findReferenceClass(ClassName.MONK, level);
+  const monk = findReferenceClass(ClassName.MONK);
   const kiPoints = monk?.table?.columns?.find((col) => col.key === "kiPoints")
     ?.values;
 
   return (kiPoints?.at(level - 1) as number) ?? 0;
 };
 
+export const getMartialArtsDie = (level: number): Damage => {
+  const monk = findReferenceClass(ClassName.MONK);
+  const damageDie = monk?.table?.columns?.find(
+    (col) => col.key === "martialArts",
+  )?.values;
+
+  const [amount, dieValue] = (damageDie?.at(level - 1) as string)?.split(
+    "d",
+  ) || ["0", "0"];
+  return {
+    type: DamageType.BLUDGEONING,
+    value: {
+      amount: Number.parseInt(amount, 10),
+      dieValue: Number.parseInt(dieValue, 10),
+    },
+  };
+};
+
 export const getLayOnHandPool = (character: Character) => {
   const level = getClassLevel(character, ClassName.PALADIN);
 
   return level * 5;
+};
+
+export const getSneakAttackDice = (level: number) => {
+  const rogue = findReferenceClass(ClassName.ROGUE);
+  const damageDie = rogue?.table?.columns?.find(
+    (col) => col.key === "sneakAttack",
+  )?.values;
+
+  const [amount, dieValue] = (damageDie?.at(level - 1) as string).split("d");
+  return {
+    type: DamageType.NONE,
+    value: {
+      amount: Number.parseInt(amount, 10),
+      dieValue: Number.parseInt(dieValue, 10),
+    },
+  };
+};
+
+export const getSorceryPointsAmount = (character: Character) => {
+  const sorcererLevel = getClassLevel(character, ClassName.SORCERER);
+  const sorcerer = findReferenceClass(
+    ClassName.SORCERER,
+    character.classes.find((c) => c.name === ClassName.SORCERER)?.edition,
+  );
+
+  const sorceryPoints = sorcerer?.table?.columns?.find(
+    (col) => col.key === "sorceryPoints",
+  )?.values;
+
+  return sorceryPoints?.at(sorcererLevel - 1) as number;
 };

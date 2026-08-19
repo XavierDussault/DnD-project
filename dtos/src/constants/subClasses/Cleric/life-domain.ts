@@ -1,8 +1,11 @@
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import { ArmorType } from "~dtos/enums/armor-type";
+import { DamageType } from "~dtos/enums/damage-type";
+import { SharedResourceId } from "~dtos/enums/shared-resource-id";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
 import { SubClass } from "~dtos/types/character-class.type";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 import { getDivineStrikeFeature } from "./clericHelper";
@@ -87,6 +90,20 @@ export const LIFE_DOMAIN: SubClass = {
     {
       name: SubClassFeatureName.PRESERVE_LIFE,
       levels: [2],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Channel Divinity: Preserve Life",
+          nameFr: "Canalisation d'énergie divine: Préserver la vie",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "As an action, you can use your Channel Divinity to heal the badly injured. As an action, you present your holy symbol and evoke healing energy that can restore a number of hit points equal to five times your cleric level. Choose any creatures within 30 feet of you, and divide those hit points among them. This feature can restore a creature to no more than half of its hit point maximum. You can't use this feature on an undead or a construct.",
+          shortDescriptionFr:
+            "Comme action, vous pouvez utiliser votre Canalisation d'énergie divine pour soigner les blessés graves. Comme action, vous présentez votre symbole sacré et invoquez une énergie curative qui peut restaurer un nombre de points de vie égal à cinq fois votre niveau de prêtre. Choisissez des créatures situées à moins de 30 pieds de vous, et répartissez ces points de vie entre elles. Cette capacité ne peut restaurer une créature qu'à la moitié de son maximum de points de vie. Vous ne pouvez pas l'utiliser sur un mort-vivant ou une créature artificielle.",
+          isGranted: true,
+          sharedResourceId: SharedResourceId.CLERIC_CHANNEL_DIVINITY,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -131,8 +148,9 @@ export const LIFE_DOMAIN: SubClass = {
       },
     },
     getDivineStrikeFeature(
-      "cold, fire, or lightning damage (your choice)",
-      "de froid, de feu ou de foudre supplémentaires (au choix)",
+      DamageType.RADIANT,
+      "radiant damage",
+      "radiant supplémentaires",
     ),
     {
       name: SubClassFeatureName.SUPREME_HEALING,

@@ -3,6 +3,9 @@ import {
   MASON_TOOLS,
   SMITH_TOOLS,
 } from "~dtos/constants/equipment/tool";
+import { Character } from "~dtos/dto/character-dto";
+import { Damage } from "~dtos/dto/damage";
+import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassName } from "~dtos/enums/class-name";
 import { Condition } from "~dtos/enums/conditions";
@@ -12,7 +15,13 @@ import { WeaponGroupName } from "~dtos/enums/equipment/weapon-classification";
 import { CHOOSABLE_LANGUAGES } from "~dtos/enums/languages/languages";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
+import { ActionGrant } from "~dtos/types/action-grant";
 import { SpeciesFeature } from "~dtos/types/species.type";
+import {
+  getActionGrantsForChosenOptions,
+  getChosenOptions,
+} from "~dtos/utils/commonUtils";
 import {
   createDescriptionTable,
   createUnorderedListDescription,
@@ -21,10 +30,57 @@ import {
   filterPreciseLevelsSpells,
   filterSpellClass,
 } from "~dtos/utils/spellsUtils";
+import { FEATS_2014 } from "../feats-2014";
 import { SKILLS as ALL_SKILLS, INTIMIDATION, PERCEPTION } from "../skills";
 import { SpellName } from "../spells/basic-rules-2014/spell-name";
 import { ALL_SPELLS } from "../spells/spell";
 import { getFeatOptions } from "../utils/common-choice-utils";
+
+const getDamageDiceByLevel = (
+  characterLevel: number,
+  damageType: DamageType,
+): Damage => {
+  let damageDie = "";
+  if (characterLevel >= 16) {
+    damageDie = "6d6";
+  } else if (characterLevel >= 11) {
+    damageDie = "5d6";
+  } else if (characterLevel >= 6) {
+    damageDie = "3d6";
+  } else {
+    damageDie = "2d6";
+  }
+  const [amount, dieValue] = damageDie.split("d");
+  return {
+    type: damageType,
+    value: {
+      amount: Number.parseInt(amount, 10),
+      dieValue: Number.parseInt(dieValue, 10),
+    },
+  };
+};
+
+const getDraconicAncestryActionGrants = (): ActionGrant[] =>
+  DRACONIC_ANCESTRIES.map((ancestry) => ({
+    kind: "save-effect" as const,
+    actionTime: TimeUnit.ACTION,
+    nameEn: `Breath Weapon (${ancestry.color})`,
+    nameFr: `Souffle (${ancestry.colorFr})`,
+    shortDescriptionEn: `You exhale destructive energy in a ${ancestry.breathWeapon.type} of ${ancestry.breathWeapon.distance} feet. Each creature in that area makes a ${ancestry.breathWeapon.save} saving throw, taking ${ancestry.damageType} damage on a failed save, or half as much on a success.`,
+    shortDescriptionFr: `Vous exhalez une énergie destructrice dans un(e) ${ancestry.breathWeapon.shapeNameFr} de ${ancestry.breathWeapon.distance} pieds. Chaque créature dans la zone effectue un jet de sauvegarde de ${ancestry.breathWeapon.saveFr}, subissant des dégâts ${ancestry.damageTypeFr} en cas d'échec, ou la moitié en cas de réussite.`,
+    saveEffect: {
+      saveAbility: ancestry.breathWeapon.save,
+      damageDice: (level: number) =>
+        getDamageDiceByLevel(level, ancestry.damageType),
+      areaShape: ancestry.breathWeapon.type,
+      areaSize: ancestry.breathWeapon.distance,
+      halfDamageOnSave: true,
+    },
+    isGranted: (character: Character) =>
+      getChosenOptions(character, SpeciesFeatureName.DRACONIC_ANCESTRY).has(
+        ancestry.color,
+      ),
+  }));
 
 export const DWARVEN_RESILIENCE: SpeciesFeature = {
   name: SpeciesFeatureName.DWARVEN_RESILIENCE,
@@ -362,6 +418,7 @@ export const CANTRIP: SpeciesFeature = {
     ).map((spell) => ({
       text: spell.name,
       value: spell.name,
+      className: ClassName.WIZARD,
       descriptionEn: spell.descriptionEn,
       descriptionFr: spell.descriptionFr,
     })),
@@ -473,6 +530,19 @@ export const FLEET_OF_FOOT: SpeciesFeature = {
 
 export const MASK_OF_THE_WILD: SpeciesFeature = {
   name: SpeciesFeatureName.MASK_OF_THE_WILD,
+  actionGrants: [
+    {
+      kind: "action",
+      nameEn: "Mask of the Wild",
+      nameFr: "Cachette naturelle",
+      actionTime: TimeUnit.SPECIAL,
+      shortDescriptionEn:
+        "You can attempt to hide even when you are only lightly obscured by foliage, heavy rain, falling snow, mist, and other natural phenomena.",
+      shortDescriptionFr:
+        "Vous pouvez tenter de vous cacher même lorsque vous êtes légèrement masqué par le feuillage, une forte pluie, de la neige, du brouillard ou d'autres phénomènes naturels.",
+      isGranted: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -521,7 +591,7 @@ export const BRAVE: SpeciesFeature = {
     {
       name: Condition.FRIGHTENED,
       en: "against being frightened",
-      fr: "contre la peur",
+      fr: "contre la terreur",
     },
   ],
   descriptionEn: {
@@ -568,6 +638,19 @@ export const HALFLING_NIMBLENESS: SpeciesFeature = {
 
 export const NATURALLY_STEALTHY: SpeciesFeature = {
   name: SpeciesFeatureName.NATURALLY_STEALTHY,
+  actionGrants: [
+    {
+      kind: "action",
+      nameEn: "Naturally Stealthy",
+      nameFr: "Discrétion naturelle",
+      actionTime: TimeUnit.SPECIAL,
+      shortDescriptionEn:
+        "You can attempt to hide even when you are only obscured by a creature that is at least one size larger than you.",
+      shortDescriptionFr:
+        "Vous pouvez tenter de vous cacher même si vous n'êtes masqué que par une créature d'au moins une taille plus grande que vous.",
+      isGranted: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -651,9 +734,11 @@ export const SKILLS: SpeciesFeature = {
 
 export const FEAT: SpeciesFeature = {
   name: SpeciesFeatureName.FEAT,
-  get options() {
-    return [getFeatOptions("species")];
-  },
+  options: [getFeatOptions("species")],
+  actionGrants: getActionGrantsForChosenOptions(
+    FEATS_2014,
+    SpeciesFeatureName.FEAT,
+  ),
   descriptionEn: {
     paragraphs: [
       {
@@ -736,6 +821,7 @@ export const DRACONIC_ANCESTRY: SpeciesFeature = {
 
 export const BREATH_WEAPON: SpeciesFeature = {
   name: SpeciesFeatureName.BREATH_WEAPON,
+  actionGrants: getDraconicAncestryActionGrants(),
   uses: { amount: 1, recharge: SlotRecharge.SHORT_REST, rechargeAmount: "all" },
   descriptionEn: {
     paragraphs: [
@@ -781,6 +867,23 @@ export const DAMAGE_RESISTANCE: SpeciesFeature = {
 
 export const GNOME_CUNNING: SpeciesFeature = {
   name: SpeciesFeatureName.GNOME_CUNNING,
+  savingThrowAdvantage: [
+    {
+      name: Ability.INTELLIGENCE,
+      en: "saves against magic",
+      fr: "jets de sauvegarde contre la magie",
+    },
+    {
+      name: Ability.WISDOM,
+      en: "saves against magic",
+      fr: "jets de sauvegarde contre la magie",
+    },
+    {
+      name: Ability.CHARISMA,
+      en: "saves against magic",
+      fr: "jets de sauvegarde contre la magie",
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -826,6 +929,19 @@ export const NATURAL_ILLUSIONIST: SpeciesFeature = {
 
 export const SPEAK_WITH_SMALL_BEASTS: SpeciesFeature = {
   name: SpeciesFeatureName.SPEAK_WITH_SMALL_BEASTS,
+  actionGrants: [
+    {
+      kind: "action",
+      nameEn: "Speak with Small Beasts",
+      nameFr: "Communication avec les petits animaux",
+      actionTime: TimeUnit.SPECIAL,
+      shortDescriptionEn:
+        "You can communicate simple ideas with Small or smaller beasts.",
+      shortDescriptionFr:
+        "Vous pouvez communiquer des idées simples avec des bêtes de taille Petite ou inférieure.",
+      isGranted: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -870,6 +986,19 @@ export const ARTIFICERS_LORE: SpeciesFeature = {
 
 export const TINKER: SpeciesFeature = {
   name: SpeciesFeatureName.TINKER,
+  actionGrants: [
+    {
+      kind: "action",
+      nameEn: "Tinker",
+      nameFr: "Bricoleur",
+      actionTime: TimeUnit.SPECIAL,
+      shortDescriptionEn:
+        "Using tinkers tools, you can spend 1 hour and 10 gp worth of materials to construct a Tiny clockwork device (AC 5, 1 hp). The device ceases to function after 24 hours (unless you spend 1 hour repairing it to keep the device functioning), or when you use your action to dismantle it; at that time, you can reclaim the materials used to create it. You can have up to three such devices active at a time.",
+      shortDescriptionFr:
+        "En utilisant les outils de bricoleur, vous pouvez dépenser 1 heure et 10 po de matériaux pour construire un mécanisme d'horlogerie miniature (CA 5, 1 pv). L'appareil cesse de fonctionner après 24 heures (sauf si vous consacrez 1 heure à le réparer pour le maintenir en état de marche), ou lorsque vous utilisez votre action pour le démonter ; vous pouvez alors récupérer les matériaux utilisés pour le créer. Vous pouvez avoir jusqu'à trois appareils de ce type actifs simultanément.",
+      isGranted: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {

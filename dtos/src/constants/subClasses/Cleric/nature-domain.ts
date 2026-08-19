@@ -2,14 +2,17 @@ import { ANIMAL_HANDLING, NATURE, SURVIVAL } from "~dtos/constants/skills";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import { ALL_SPELLS } from "~dtos/constants/spells/spell";
 import { ClassName } from "~dtos/enums/class-name";
+import { DamageType } from "~dtos/enums/damage-type";
+import { SharedResourceId } from "~dtos/enums/shared-resource-id";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
 import { SubClass } from "~dtos/types/character-class.type";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 import {
-    filterPreciseLevelsSpells,
-    filterSpellClass,
+  filterPreciseLevelsSpells,
+  filterSpellClass,
 } from "~dtos/utils/spellsUtils";
 import { getDivineStrikeFeature } from "./clericHelper";
 
@@ -60,6 +63,7 @@ export const NATURE_DOMAIN: SubClass = {
           ).map((spell) => ({
             text: spell.name,
             value: spell.name,
+            className: ClassName.CLERIC,
             descriptionEn: spell.descriptionEn,
             descriptionFr: spell.descriptionFr,
           })),
@@ -120,6 +124,21 @@ export const NATURE_DOMAIN: SubClass = {
     {
       name: SubClassFeatureName.CHARM_ANIMALS_AND_PLANTS,
       levels: [2],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Channel Divinity: Charm Animals and Plants",
+          nameFr:
+            "Canalisation d'énergie divine: Charmer les animaux et les plantes",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "Starting at 2nd level, you can use your Channel Divinity to charm animals and plants.",
+          shortDescriptionFr:
+            "À partir du niveau 2, vous pouvez utiliser votre Canalisation d'énergie divine pour charmer les animaux et les plantes.",
+          isGranted: true,
+          sharedResourceId: SharedResourceId.CLERIC_CHANNEL_DIVINITY,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -144,6 +163,19 @@ export const NATURE_DOMAIN: SubClass = {
     {
       name: SubClassFeatureName.DAMPEN_ELEMENTS,
       levels: [6],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Dampen Elements",
+          nameFr: "Atténuer les éléments",
+          actionTime: TimeUnit.REACTION,
+          shortDescriptionEn:
+            "Starting at 6th level, when you or a creature within 30 feet of you takes acid, cold, fire, lightning, or thunder damage, you can use your reaction to grant resistance to the creature against that instance of the damage.",
+          shortDescriptionFr:
+            "À partir du niveau 6, lorsque vous ou une créature à moins de 30 pieds de vous subissez des dégâts d'acide, de froid, de feu, de foudre ou de tonnerre, vous pouvez utiliser votre réaction pour accorder une résistance à la créature contre ce type de dégâts.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -164,12 +196,26 @@ export const NATURE_DOMAIN: SubClass = {
       },
     },
     getDivineStrikeFeature(
+      DamageType.NONE,
       "cold, fire, or lightning damage (your choice)",
       "de froid, de feu ou de foudre supplémentaires (au choix)",
     ),
     {
       name: SubClassFeatureName.MASTER_OF_NATURE,
       levels: [17],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Master of Nature",
+          nameFr: "Maître de la nature",
+          actionTime: TimeUnit.BONUS_ACTION,
+          shortDescriptionEn:
+            "While creatures are charmed by your Charm Animals and Plants feature, you can take a bonus action on your turn to verbally command what each of those creatures will do on its next turn.",
+          shortDescriptionFr:
+            "Tant que les créatures sont charmées par votre capacité Charmer les animaux et les plantes, vous pouvez effectuer une action bonus à votre tour pour commander verbalement ce que chacune de ces créatures fera lors de son prochain tour.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
