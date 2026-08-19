@@ -1,0 +1,175 @@
+import AttunementIcon from "@/assets/icons/Attunement.svg?react";
+import MeleeWeapon from "@/assets/icons/MeleeWeapon.svg?react";
+import RangedWeapon from "@/assets/icons/RangedWeapon.svg?react";
+import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
+import {
+  checkWeaponProficiency,
+  createUnownedEquipmentItem,
+  mapToCharacterEquipmentItem,
+} from "@/pages/dashboard/CharacterBuilder/components/Equipment/utils/equipmentUtils";
+import { getRarityClassName } from "@/pages/dashboard/Equipment/utils/equipment-utils";
+import { useMemo } from "react";
+import { Weapon } from "~dtos/constants/equipment/equipment";
+import { Character } from "~dtos/dto/character-dto";
+import { CharacterSheet } from "~dtos/dto/character-sheet";
+import { Inventory } from "~dtos/dto/inventory";
+import { Rarity } from "~dtos/enums/equipment/rarity";
+import {
+  WeaponProperty,
+  WeaponType,
+} from "~dtos/enums/equipment/weapon-classification";
+import useWeaponAttackModifier from "../../../hooks/useWeaponAttackModifier";
+import { getWeaponNotes } from "../../../utils/actionUtils";
+import {
+  formatDamage,
+  getVersatileDamage,
+} from "../../../utils/attackFormatUtils";
+import { useEquipmentSlideover } from "../../summary/slideovers/useEquipmentSlideover";
+import AttackRow, {
+  DistanceValue,
+  EmptyRangeValue,
+  MinMaxRangeValue,
+} from "./AttackRow";
+
+interface Props {
+  readonly character: Character;
+  readonly characterSheet: CharacterSheet;
+  readonly weapon: Weapon;
+  readonly equippedItems: Inventory["items"];
+  readonly text: CharacterSheetText["actions"];
+  readonly lang: string;
+}
+
+export default function WeaponAttack({
+  character,
+  characterSheet,
+  weapon,
+  equippedItems,
+  text,
+  lang,
+}: Props) {
+  const {
+    name,
+    weaponGroup,
+    reach,
+    range,
+    attackBonus,
+    damageBonus,
+    requireAttunement,
+  } = weapon;
+  const abilityModifier = useWeaponAttackModifier(character, weapon);
+
+  const equippedItem = useMemo(
+    () => equippedItems.find((item) => item.name === weapon.name),
+    [equippedItems, weapon.name],
+  );
+
+  const mappedItem = useMemo(() => {
+    if (!equippedItem) {
+      return createUnownedEquipmentItem(weapon);
+    }
+    return (
+      mapToCharacterEquipmentItem([equippedItem])[0] ??
+      createUnownedEquipmentItem(weapon)
+    );
+  }, [equippedItem, weapon]);
+
+  const openSlideover = useEquipmentSlideover(
+    character,
+    mappedItem,
+    lang,
+    text.equipments,
+  );
+
+  const notes = useMemo(
+    () =>
+      getWeaponNotes(
+        weapon,
+        equippedItem,
+        character,
+        equippedItems,
+        text,
+        lang,
+      ),
+    [weapon, equippedItem, character, equippedItems, text, lang],
+  );
+
+  const weaponAttackBonus = useMemo(() => {
+    const isProficient = checkWeaponProficiency(
+      weapon,
+      character,
+      characterSheet,
+    );
+    return (
+      abilityModifier +
+      (attackBonus ?? 0) +
+      (isProficient ? character.proficiencyBonus : 0)
+    );
+  }, [weapon, character, characterSheet, abilityModifier, attackBonus]);
+
+  const weaponDamageBonus = abilityModifier + (damageBonus ?? 0);
+
+  const icon =
+    weaponGroup.type === WeaponType.MELEE ? (
+      <MeleeWeapon className="inline-block size-4 align-top" />
+    ) : (
+      <RangedWeapon className="inline-block size-4 align-top" />
+    );
+
+  const rangeDisplay = reach ? (
+    <DistanceValue value={reach} unit={text.feet} />
+  ) : range ? (
+    <MinMaxRangeValue min={range.min} max={range.max} />
+  ) : (
+    <EmptyRangeValue />
+  );
+
+  const isVersatile = weapon.properties.includes(WeaponProperty.VERSATILE);
+  const versatileDamage = isVersatile
+    ? getVersatileDamage(weaponGroup.damage)
+    : undefined;
+
+  const damage = {
+    primary: {
+      label: formatDamage(weaponGroup.damage, weaponDamageBonus) ?? "--",
+      damageType: weaponGroup.damage.type,
+    },
+    secondary: versatileDamage
+      ? { label: formatDamage(versatileDamage, weaponDamageBonus) ?? "--" }
+      : undefined,
+  };
+
+  return (
+    <AttackRow
+      icon={icon}
+      name={
+        <span
+          className={
+            weapon.rarity === Rarity.COMMON
+              ? "text-[#242528]"
+              : `${getRarityClassName(weapon.rarity)} pr-0.75 italic`
+          }
+        >
+          {text.equipmentNames[name]}
+          {requireAttunement.needsAttunement && (
+            <AttunementIcon className="ml-0.75 inline-block size-3 align-top" />
+          )}
+        </span>
+      }
+      subtitle={
+        <span>
+          {weaponGroup.type === WeaponType.MELEE
+            ? text.meleeWeapon
+            : text.rangedWeapon}
+        </span>
+      }
+      range={rangeDisplay}
+      rangeCaption={reach ? text.reach : undefined}
+      bonus={{ mode: "attack", value: weaponAttackBonus }}
+      damage={damage}
+      notes={notes}
+      text={text}
+      onClick={openSlideover}
+    />
+  );
+}

@@ -13,10 +13,11 @@ import useCharacterSheet from "./hooks/useCharacterSheet";
 import useNavigationData from "./hooks/useNavigationData";
 import CharacterAbilities from "./partials/abilities/CharacterAbilities";
 import CharacterArmorClass from "./partials/armorClass/CharacterArmorClass";
-import CharacterHealth from "./partials/CharacterHealth";
 import CharacterSheetHeader from "./partials/CharacterSheetHeader";
 import CharacterStatuses from "./partials/CharacterStatuses";
+import CharacterSummary from "./partials/CharacterSummary";
 import CombatSection from "./partials/CombatSection";
+import CharacterHealth from "./partials/health/CharacterHealth";
 import HeroicInspiration from "./partials/heroicInspiration/HeroicInspiration";
 import CharacterInitiative from "./partials/initiative/CharacterInitiative";
 import PhoneSizeSheet from "./partials/PhoneSizeSheet";
@@ -112,8 +113,9 @@ function CharacterSheetContent({
                 />
                 <CharacterHealth
                   character={character}
-                  currentHp={5}
+                  characterSheet={characterSheet}
                   equippedItems={equippedItems}
+                  text={CHARACTER_SHEET_TEXT.hitPoints}
                 />
               </div>
               <div className="h-192.5 relative">
@@ -162,12 +164,19 @@ function CharacterSheetContent({
                       <CharacterStatuses
                         character={character}
                         characterSheet={characterSheet}
+                        equippedItems={equippedItems}
                         text={CHARACTER_SHEET_TEXT}
                       />
                     </div>
                   </div>
                 </div>
-                {/* <CharacterSummary /> */}
+                <CharacterSummary
+                  character={character}
+                  characterSheet={characterSheet}
+                  equippedItems={equippedItems}
+                  text={CHARACTER_SHEET_TEXT}
+                  lang={lang}
+                />
               </div>
             </>
           )}
