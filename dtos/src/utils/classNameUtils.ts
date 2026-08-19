@@ -1,9 +1,15 @@
 import { CLASSES } from "~dtos/constants/classes/character-class";
 import { SUBCLASSES } from "~dtos/constants/subClasses/subclasses";
+import { Choices, ClassLevel } from "~dtos/dto/character-dto";
 import { ClassName } from "~dtos/enums/class-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import {
+  CharacterClass,
+  ClassFeature,
+  SubClass,
+} from "~dtos/types/character-class.type";
 
-export function findReferenceClass(className: ClassName, edition: number) {
+export function findReferenceClass(className: ClassName, edition = 2014) {
   return CLASSES.find(
     (characterClass) =>
       characterClass.type === className && characterClass.edition === edition,
@@ -18,4 +24,69 @@ export function findReferenceSubClass(
     (subclass) =>
       subclass.name === subclassName && subclass.edition === edition,
   );
+}
+
+export function getClassesAndSubclasses({
+  classes,
+  choices,
+}: {
+  classes: ClassLevel[];
+  choices: Choices;
+}) {
+  const characterClasses: { characterClass: CharacterClass; level: number }[] =
+    classes
+      .map((characterClass) => ({
+        characterClass: findReferenceClass(
+          characterClass.name,
+          characterClass.edition,
+        ),
+        level: characterClass.level,
+      }))
+      .filter(
+        (entry): entry is { characterClass: CharacterClass; level: number } =>
+          entry.characterClass !== undefined,
+      );
+
+  const subClasses: { characterClass: SubClass; level: number }[] =
+    choices.classSelection
+      .filter((choice) => choice.id.includes("subclass."))
+      .map((choice) => {
+        const parentCharacterClass = characterClasses.find(
+          ({ characterClass }) =>
+            characterClass.subclasses.some(
+              (subclass) => subclass.name === choice.value,
+            ),
+        );
+
+        return {
+          characterClass: findReferenceSubClass(
+            choice.value as SubClassName,
+            parentCharacterClass?.characterClass?.edition,
+          ),
+          level: parentCharacterClass?.level,
+        };
+      })
+      .filter(
+        (entry): entry is { characterClass: SubClass; level: number } =>
+          entry.characterClass !== undefined && entry.level !== undefined,
+      );
+
+  return { characterClasses, subClasses };
+}
+
+export function expandFeatureByLevel(
+  feature: ClassFeature,
+  applicableLevel: number,
+): ClassFeature {
+  return {
+    ...feature,
+    options: feature.options?.map((choice) => ({
+      ...choice,
+      upgrades: {
+        level:
+          choice.upgrades.level === 0 ? applicableLevel : choice.upgrades.level,
+        times: choice.upgrades.times,
+      },
+    })),
+  };
 }

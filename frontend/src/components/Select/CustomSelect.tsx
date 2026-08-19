@@ -1,6 +1,6 @@
 import SectionText from "@/locales/interfaces/SourceCategoryText";
 import { useEffect, useRef, useState } from "react";
-import { Control, Controller, FieldValues } from "react-hook-form";
+import { Control, Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { twMerge } from "tailwind-merge";
 import { Option, SectionedOptions } from "~dtos/types/options.type";
@@ -14,7 +14,7 @@ interface Props {
   readonly label?: string;
   readonly description?: string;
   readonly options: Option[] | SectionedOptions[];
-  readonly control?: Control<FieldValues, unknown>;
+  readonly control?: Control<any, unknown>;
   readonly value?: string | null;
   readonly placeholder?: string;
   readonly className?: string;

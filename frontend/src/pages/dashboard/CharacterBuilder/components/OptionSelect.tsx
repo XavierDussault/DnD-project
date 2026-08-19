@@ -1,6 +1,6 @@
 import CustomSelect from "@/components/Select/CustomSelect";
+import { useFormContext } from "@/hooks/useFormContext";
 import FormsText from "@/locales/interfaces/FormsText";
-import { useFormContext } from "react-hook-form";
 import { Character } from "~dtos/dto/character-dto";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
 import { OptionGroup } from "~dtos/types/options.type";
@@ -52,12 +52,17 @@ export default function OptionSelect({
     type: string,
   ) => {
     if (onSelectionChange !== undefined) {
+      const chosenOption = optionGroup.options.find(
+        (option) => option.value === newValue,
+      );
+
       onSelectionChange({
         id,
         section,
         type,
         value: newValue,
         level: optionGroup.upgrades.level ?? null,
+        className: chosenOption?.className,
       });
     }
   };

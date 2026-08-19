@@ -16,6 +16,7 @@ import Species from "@/pages/dashboard/CharacterBuilder/components/Species";
 import AbiltyScores from "@/pages/dashboard/CharacterBuilder/components/AbilityScores";
 import Equipment from "@/pages/dashboard/CharacterBuilder/components/Equipment";
 import WhatsNext from "@/pages/dashboard/CharacterBuilder/components/WhatsNext";
+import CharacterSheet from "@/pages/dashboard/Characters/CharacterSheet";
 
 function Router() {
   const helpRoutes = BUILDER_ROUTES.map((route) => ({
@@ -43,6 +44,10 @@ function Router() {
             {
               path: "/characters",
               element: <Characters />,
+            },
+            {
+              path: "/characters/:characterId",
+              element: <CharacterSheet />,
             },
             {
               path: "/characters/builder/:characterId",

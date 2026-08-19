@@ -138,15 +138,27 @@ export function groupSavingThrowModifiers(
     }
   }
 
-  // Species features — conditionAdvantage
+  // Species features — conditionAdvantage/savingThrowAdvantage
   for (const feature of advantageSpeciesFeatures) {
-    for (const condition of feature.conditionAdvantage ?? []) {
-      const label = lang === "en" ? condition.en : condition.fr;
-      if (label) {
-        upsert(label, "advantage", {
-          name: text.speciesFeaturesNames?.[feature.name] ?? feature.name,
-          requiresAttunement: false,
-        });
+    if (feature.conditionAdvantage) {
+      for (const condition of feature.conditionAdvantage ?? []) {
+        const label = lang === "en" ? condition.en : condition.fr;
+        if (label) {
+          upsert(label, "advantage", {
+            name: text.speciesFeaturesNames?.[feature.name] ?? feature.name,
+            requiresAttunement: false,
+          });
+        }
+      }
+    } else {
+      for (const savingThrow of feature.savingThrowAdvantage ?? []) {
+        const label = lang === "en" ? savingThrow.en : savingThrow.fr;
+        if (label) {
+          upsert(label, "advantage", {
+            name: text.speciesFeaturesNames?.[feature.name] ?? feature.name,
+            requiresAttunement: false,
+          });
+        }
       }
     }
   }

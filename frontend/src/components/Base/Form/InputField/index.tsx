@@ -57,6 +57,7 @@ export function InputField({
           placeholder={placeholder}
           type={type}
           className={className}
+          autoComplete="off"
           {...rest}
         />
         {endContent && <InputGroup.Text>{endContent}</InputGroup.Text>}

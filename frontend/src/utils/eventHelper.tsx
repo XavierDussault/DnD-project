@@ -3,6 +3,7 @@ export function handleKeyboardEvent(
   action?: () => void,
 ) {
   if (e.key === "Enter" || e.key === " ") {
+    e.stopPropagation();
     e.preventDefault();
     if (action) {
       action();

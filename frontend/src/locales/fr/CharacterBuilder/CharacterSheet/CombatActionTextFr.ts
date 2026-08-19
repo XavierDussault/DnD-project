@@ -34,14 +34,14 @@ export const CombatActionTextFr: CombatActionText = {
     },
   },
   [CombatActionsKey.DISENGAGE]: {
-    title: "Se dégager",
+    title: "Se désengager",
     header:
       "Votre mouvement ne provoque pas d'Attaques d'Opportunité pour le reste du tour.",
     description: {
       paragraphs: [
         {
           content: [
-            "Si vous prenez l'action Se dégager, votre mouvement ne provoque pas d'attaques d'opportunité pour le reste du tour.",
+            "Si vous prenez l'action Se désengager, votre mouvement ne provoque pas d'attaques d'opportunité pour le reste du tour.",
           ],
         },
       ],

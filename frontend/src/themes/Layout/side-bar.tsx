@@ -154,7 +154,7 @@ function SideBar({
           <div className="size-8.5 flex items-center justify-center rounded-lg  ">
             <Icon className="size-full" aria-label="logo" role="img" />
           </div>
-          <div className="ml-3.5 text-xl font-medium transition-opacity group-[.side-menu--collapsed.side-menu--on-hover]:xl:opacity-100 group-[.side-menu--collapsed]:xl:opacity-0">
+          <div className="ml-3.5 text-xl font-medium transition-opacity group-[.side-menu--collapsed.side-menu--on-hover]:xl:inline-block group-[.side-menu--collapsed]:xl:hidden">
             D&D app
           </div>
         </button>

@@ -32,7 +32,7 @@ function Main() {
         >
           <div className="relative z-10 flex size-full flex-col justify-center py-2 lg:py-32">
             <div className="flex max-h-20 items-center">
-              <Icon className="h-full w-auto" aria-hidden="true" />
+              <Icon className="size-auto" aria-hidden="true" />
             </div>
             <div className="mt-10">
               <div className="text-2xl font-medium">{t("title")}</div>

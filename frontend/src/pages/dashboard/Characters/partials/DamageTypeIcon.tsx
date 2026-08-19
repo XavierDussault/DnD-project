@@ -3,6 +3,7 @@ import BludgeoningIcon from "@/assets/icons/damageTypes/Bludgeoning.svg?react";
 import ColdIcon from "@/assets/icons/damageTypes/Cold.svg?react";
 import FireIcon from "@/assets/icons/damageTypes/Fire.svg?react";
 import ForceIcon from "@/assets/icons/damageTypes/Force.svg?react";
+import HealingIcon from "@/assets/icons/damageTypes/Healing.svg?react";
 import LightningIcon from "@/assets/icons/damageTypes/Lightning.svg?react";
 import NecroticIcon from "@/assets/icons/damageTypes/Necrotic.svg?react";
 import PiercingIcon from "@/assets/icons/damageTypes/Piercing.svg?react";
@@ -31,6 +32,7 @@ const damageTypeIcons: Record<
   [DamageType.COLD]: ColdIcon,
   [DamageType.FIRE]: FireIcon,
   [DamageType.FORCE]: ForceIcon,
+  [DamageType.HEALING]: HealingIcon,
   [DamageType.LIGHTNING]: LightningIcon,
   [DamageType.NECROTIC]: NecroticIcon,
   [DamageType.PIERCING]: PiercingIcon,

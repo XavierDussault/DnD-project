@@ -1,18 +1,17 @@
-import { useForm } from "react-hook-form";
-import { useTranslation } from "react-i18next";
 import { FormProvider } from "@/components/Base/Form";
 import { InputField } from "@/components/Base/Form/InputField";
-import { CharacterUpdatable } from "~dtos/dto/character-dto";
+import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+import { Account } from "~dtos/dto/account-dto";
 
 interface ChooseUsernameProps {
   readonly setUserName: (userName: string) => void;
-  readonly userName: string;
 }
 
-function ChooseUsername({ setUserName, userName }: ChooseUsernameProps) {
+function ChooseUsername({ setUserName }: ChooseUsernameProps) {
   const { t } = useTranslation("onboarding", { keyPrefix: "chooseUsername" });
 
-  const formProps = useForm<CharacterUpdatable>();
+  const formProps = useForm<Account>();
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setUserName(e.target.value);

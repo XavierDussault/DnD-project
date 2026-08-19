@@ -63,6 +63,7 @@ function Main({ myAccount = undefined }: LayoutProps) {
           ])}
         >
           <button
+            type="button"
             onClick={(event) => {
               event.preventDefault();
               setActiveMobileMenu(false);
@@ -103,7 +104,7 @@ function Main({ myAccount = undefined }: LayoutProps) {
                 group-[.top-bar--active]:px-5"
             >
               {myAccount && (
-                <div className="flex items-center gap-1 xl:hidden">
+                <div className="pointer-events-auto flex items-center gap-1 xl:hidden">
                   <button
                     onClick={(event) => {
                       event.preventDefault();
