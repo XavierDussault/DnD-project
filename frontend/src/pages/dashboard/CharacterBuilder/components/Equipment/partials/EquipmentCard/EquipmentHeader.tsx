@@ -1,4 +1,3 @@
-import AttunementIcon from "@/assets/icons/attunement.svg?react";
 import useScreenSize from "@/hooks/useScreenSize";
 import { clsx } from "clsx";
 import Equipment, { Armor, Weapon } from "~dtos/constants/equipment/equipment";
@@ -10,6 +9,7 @@ import TogglableLayout, {
 } from "../../../TogglableLayout";
 import { EquipmentSectionIds } from "../../utils/equipment-section-ids";
 import { getEquipmentName, isLegacyItem } from "../../utils/equipmentUtils";
+import AttunementIcon from "../AttunementIcon";
 import { EquipmentCardProps } from "./EquipmentCard";
 
 interface Props extends EquipmentCardProps, TogglableLayoutProps {

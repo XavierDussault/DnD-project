@@ -1,5 +1,3 @@
-import Concentration from "@/assets/icons/Concentration.svg?react";
-import Ritual from "@/assets/icons/Ritual.svg?react";
 import useScreenSize from "@/hooks/useScreenSize";
 import SpellCardText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellCardText";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
@@ -7,6 +5,8 @@ import TogglableLayout, {
   TogglableLayoutProps,
 } from "../../../../TogglableLayout";
 import { SpellSectionIds } from "../../../utils/spell-section-ids";
+import ConcentrationIcon from "../ConcentrationIcon";
+import RitualIcon from "../RitualIcon";
 import { SpellCardProps } from "./SpellCard";
 
 interface Props extends SpellCardProps, TogglableLayoutProps {
@@ -139,13 +139,13 @@ export default function SpellHeader({
             {HEADER_TEXT.names[spell.name]}
             {spell.concentration && (
               <div className="ml-1 inline-flex">
-                <Concentration className="ml-1 size-4" aria-hidden="true" />
+                <ConcentrationIcon className="ml-1 size-3" aria-hidden="true" />
                 <div className="inline-flex"></div>
               </div>
             )}
             {spell.ritual && (
               <div className="ml-1 inline-flex">
-                <Ritual className="ml-1 size-4" aria-hidden="true" />
+                <RitualIcon className="ml-1 size-4" aria-hidden="true" />
                 <div className="inline-flex"></div>
               </div>
             )}

@@ -1,4 +1,4 @@
-import AttunementIcon from "@/assets/icons/attunement.svg?react";
+import AttunementIcon from "@/pages/dashboard/CharacterBuilder/components/Equipment/partials/AttunementIcon";
 import clsx from "clsx";
 import { ModifierEntry } from "../../utils/skillsUtils";
 import RollModifier from "../skillStatus/RollModifier";

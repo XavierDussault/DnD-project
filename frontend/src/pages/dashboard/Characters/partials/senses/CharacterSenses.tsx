@@ -125,7 +125,7 @@ export default function CharacterSenses({
         handleKeyboardEvent(e, openSensesDetails);
       }}
     >
-      <section className="py-3.25 lg:w-57.5 h-55 md:h-50  md:w-70.25 relative flex w-full flex-col px-5">
+      <section className="py-3.25 lg:w-55.5 h-55 md:h-50  md:w-70.25 relative flex w-full flex-col px-4">
         <div className="absolute inset-0 overflow-hidden">
           <MediumFrame className=" h-55 md:h-50  w-full" />
         </div>

@@ -7,7 +7,7 @@ import { filterWithLanguageQueryText } from "@/pages/dashboard/CharacterBuilder/
 import useCharacterSheet from "@/pages/dashboard/Characters/hooks/useCharacterSheet";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
 import clsx from "clsx";
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import Equipment from "~dtos/constants/equipment/equipment";
 import { Character } from "~dtos/dto/character-dto";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
@@ -113,7 +113,7 @@ export default function EquipmentFilters({
     );
   };
 
-  useMemo(() => {
+  useEffect(() => {
     let filteredEquipment = equipment;
 
     if (selectedTypes.length > 0) {
@@ -188,6 +188,7 @@ export default function EquipmentFilters({
                     key={filter.key}
                   >
                     <button
+                      type="button"
                       className={clsx([
                         "min-w-7.5 py-1.25 duration-250 m-0 box-border inline-flex w-full cursor-pointer items-center justify-center gap-1.5 text-nowrap rounded-sm border border-[#96bf6b] px-3 align-baseline font-roboto text-[8px] font-medium uppercase leading-[1.7333] no-underline transition-all xs:text-[11px]",
                         filter.values.every((type) =>

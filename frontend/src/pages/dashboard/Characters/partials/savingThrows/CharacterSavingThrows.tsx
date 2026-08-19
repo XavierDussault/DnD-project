@@ -52,8 +52,8 @@ export default function CharacterSavingThrows({
   );
 
   return (
-    <div className="w-full md:relative lg:absolute">
-      <section className="py-3.25 lg:w-57.5 h-55 md:h-50 md:w-70.25 relative flex w-full flex-col px-5">
+    <div className="md:relative lg:absolute">
+      <section className="py-3.25 lg:w-55.5 h-55 md:h-50 md:w-70.25 relative flex w-full flex-col px-4">
         <div className="absolute inset-0">
           <MediumFrame className="h-55 md:h-50 w-full" />
         </div>

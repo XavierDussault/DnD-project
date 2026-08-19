@@ -8,6 +8,7 @@ import { Character } from "~dtos/dto/character-dto";
 import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { Inventory } from "~dtos/dto/inventory";
 import { Ability } from "~dtos/enums/ability";
+import { displayModifier } from "~dtos/utils/commonUtils";
 import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
 import useCharacterClasses from "../../hooks/useCharacterClasses";
 import RollModifier from "../skillStatus/RollModifier";
@@ -65,7 +66,7 @@ export default function CharacterInitiative({
     character.abilityScores,
     equippedItems,
   );
-  const modifierSign = dexterityModifier >= 0 ? "+" : "-";
+  const modifierSign = displayModifier(dexterityModifier);
 
   const { hasAdvantage, hasDisadvantage } = computeAdvantageDisadvantage(
     character,

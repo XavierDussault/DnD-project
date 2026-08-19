@@ -10,6 +10,7 @@ import {
 import { Character } from "~dtos/dto/character-dto";
 import { Inventory } from "~dtos/dto/inventory";
 import { Ability } from "~dtos/enums/ability";
+import { displayModifier } from "~dtos/utils/commonUtils";
 import { useSlideoverManager } from "../slideover/useSlideoverManager";
 
 interface Props {
@@ -55,7 +56,7 @@ export default function CharacterAbility({
               {"("}
               <span className="inline-flex items-center align-middle text-[#12181c]">
                 <span className="mr-px text-sm text-[color-mix(in_srgb,#12181c_60%,transparent)]">
-                  {modifier >= 0 ? "+" : "-"}
+                  {displayModifier(modifier)}
                 </span>
                 <span>{Math.abs(modifier)}</span>
               </span>
@@ -84,17 +85,20 @@ export default function CharacterAbility({
         </div>
         <div className="relative pt-2">
           <span className="font-roboto-condensed text-[10px] font-bold uppercase text-[#75838b] lg:block lg:text-xs">
-            {isMediumSize ? ability : ability.slice(0, 3)}
+            {isMediumSize
+              ? text.abilityNames[ability]
+              : text.abilityNames[ability].slice(0, 3)}
           </span>
         </div>
         <div className="relative -top-0.5 text-[26px] font-medium text-[#242528] lg:text-[22px]">
           <button
+            type="button"
             aria-haspopup="menu"
             className="h-8.5 w-15 lg:h-6.5 relative box-border inline-flex cursor-pointer items-center justify-center rounded-sm border border-[#bfccd6] bg-transparent align-baseline font-roboto text-[100%] lg:w-12"
           >
             <span className="relative inline-flex items-center align-top text-[#12181c]">
               <span className="mr-px text-[1.25rem] text-[color-mix(in_srgb,#12181c_60%,transparent)]">
-                {modifier >= 0 ? "+" : "-"}
+                {displayModifier(modifier)}
               </span>
               <span>{Math.abs(modifier)}</span>
             </span>

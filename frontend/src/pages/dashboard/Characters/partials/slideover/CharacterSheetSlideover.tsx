@@ -218,10 +218,15 @@ export function CharacterSheetSlideoverProvider({ children }: Props) {
           >
             {/* highlight-end */}
             <div className="h-full">
-              <div>
+              <div className="pb-8">
                 {activeSlider?.title && (
                   <Slideover.Title>
                     <div className="flex items-center">
+                      {activeSlider.titlePreview && (
+                        <div className="min-w-0 self-start">
+                          {activeSlider.titlePreview}
+                        </div>
+                      )}
                       <h1 className="m-0 flex-1 font-roboto-condensed text-lg font-bold leading-[1.2]">
                         {activeSlider.title}
                       </h1>

@@ -1,11 +1,12 @@
-import AttunementIcon from "@/assets/icons/Attunement.svg?react";
 import { InputField } from "@/components/Base/Form/InputField";
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
+import AttunementIcon from "@/pages/dashboard/CharacterBuilder/components/Equipment/partials/AttunementIcon";
 import { getRarityClassName } from "@/pages/dashboard/Equipment/utils/equipment-utils";
 import clsx from "clsx";
 import { Character } from "~dtos/dto/character-dto";
 import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { Inventory } from "~dtos/dto/inventory";
+import { displayModifier } from "~dtos/utils/commonUtils";
 import useCharacterSheet from "../../hooks/useCharacterSheet";
 import {
   ArmorClassFactor,
@@ -121,7 +122,7 @@ export default function ArmorClassSlideoverContent({
                       className="mr-px text-xs"
                       aria-label={factor.value >= 0 ? "plus" : "minus"}
                     >
-                      {factor.value >= 0 ? "+" : "-"}
+                      {displayModifier(factor.value)}
                     </span>
                     <span>{Math.abs(factor.value)}</span>
                   </span>

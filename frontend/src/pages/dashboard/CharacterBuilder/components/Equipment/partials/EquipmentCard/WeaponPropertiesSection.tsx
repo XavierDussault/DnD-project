@@ -1,93 +1,85 @@
-import Tippy from "@/components/Base/Tippy";
 import EquipmentCardText from "@/locales/interfaces/CharacterBuilder/Equipment/EquipmentCardText";
+import useWeaponAttackModifier from "@/pages/dashboard/Characters/hooks/useWeaponAttackModifier";
+import DamageTypeIcon from "@/pages/dashboard/Characters/partials/DamageTypeIcon";
+import DetailRow from "@/pages/dashboard/Characters/partials/summary/slideovers/featuresAndTraits/DetailRow";
+import {
+  formatDamage,
+  getVersatileDamage,
+} from "@/pages/dashboard/Characters/utils/attackFormatUtils";
 import { Weapon } from "~dtos/constants/equipment/equipment";
-import { DAMAGE_TYPE_ICONS } from "../../utils/equipmentUtils";
+import { Character } from "~dtos/dto/character-dto";
+import { WeaponProperty } from "~dtos/enums/equipment/weapon-classification";
 
 interface Props {
   readonly weapon: Weapon;
   readonly text: EquipmentCardText["description"]["properties"];
+  readonly character: Character;
 }
 
-export default function WeaponPropertiesSection({ weapon, text }: Props) {
+function DistanceInFeet({ value }: { readonly value: number }) {
+  return (
+    <span className="text-[#12181c]">
+      <span>{value}</span>
+      <span className="ml-0.75 text-[10px] text-[#75838b]">ft.</span>
+    </span>
+  );
+}
+
+export default function WeaponPropertiesSection({
+  weapon,
+  text,
+  character,
+}: Props) {
+  const abilityModifier = useWeaponAttackModifier(character, weapon);
+  const isVersatile = weapon.properties.includes(WeaponProperty.VERSATILE);
+  const versatileDamage = isVersatile
+    ? getVersatileDamage(weapon.weaponGroup.damage)
+    : undefined;
+
   return (
     <>
-      <div className="my-1.5 flex " role="listitem">
-        <p className="mr-1.25 text-[13px] font-bold leading-[1.3] text-[#12181c] opacity-90">
-          {text.attackType}:
-        </p>
-        <p className="m-0 text-[13px] leading-[1.3] text-[#12181c] opacity-90">
-          {text.weaponType[weapon.weaponGroup.type]}
-        </p>
-      </div>
+      <DetailRow label={text.attackType}>
+        {text.weaponType[weapon.weaponGroup.type]}
+      </DetailRow>
+
       {weapon.reach && (
-        <div className="my-1.5 flex" role="listitem">
-          <p className="mr-1.25 text-[13px] font-bold leading-[1.3] text-[#12181c] opacity-90">
-            {text.reach}:
-          </p>
-          <p className="m-0 text-[13px] leading-[1.3] text-[#12181c] opacity-90">
-            <span className="text-[#12181c]">
-              <span>{weapon.reach}</span>
-              <span className="ml-0.75 text-[10px] text-[#75838b]">ft.</span>
-            </span>
-          </p>
-        </div>
-      )}
-      {weapon.range && (
-        <div className="my-1.5 flex" role="listitem">
-          <p className="mr-1.25 text-[13px] font-bold leading-[1.3] text-[#12181c] opacity-90">
-            {text.range}:
-          </p>
-          <p className="m-0 text-[13px] leading-[1.3] text-[#12181c] opacity-90">
-            <span className="text-[#12181c]">
-              <span>{weapon.range.min}</span>
-              <span className="ml-0.75 text-[10px] text-[#75838b]">ft.</span>
-            </span>
-            {" / "}
-            <span className="text-[#12181c]">
-              <span>{weapon.range.max}</span>
-              <span className="ml-0.75 text-[10px] text-[#75838b]">ft.</span>
-            </span>
-          </p>
-        </div>
+        <DetailRow label={text.reach}>
+          <DistanceInFeet value={weapon.reach} />
+        </DetailRow>
       )}
 
-      <div className="my-1.5 flex " role="listitem">
-        <p className="mr-1.25 text-[13px] font-bold leading-[1.3] text-[#12181c] opacity-90">
-          {text.damage}:
-        </p>
-        <p className="m-0 text-[13px] leading-[1.3] text-[#12181c] opacity-90">
-          {weapon.weaponGroup.damage.value.dieValue === 1
-            ? weapon.weaponGroup.damage.value.amount
-            : `${weapon.weaponGroup.damage.value.amount}d${weapon.weaponGroup.damage.value.dieValue}`}
-        </p>
-      </div>
-      <div className="my-1.5 flex " role="listitem">
-        <p className="mr-1.25 text-[13px] font-bold leading-[1.3] text-[#12181c] opacity-90">
-          {text.damageType}:
-        </p>
-        <p className="m-0 text-[13px] leading-[1.3] text-[#12181c] opacity-90">
-          <span className=" ddbc-damage-type-icon ddbc-damage-type-icon--slashing">
-            <Tippy content={text.damageTypes[weapon.weaponGroup.damage.type]}>
-              <img
-                src={DAMAGE_TYPE_ICONS[weapon.weaponGroup.damage.type]}
-                className="ml-0.75 mr-0 inline-block size-4 align-bottom"
-                alt={text.damageTypes[weapon.weaponGroup.damage.type]}
-              />
-            </Tippy>
-            {text.damageTypes[weapon.weaponGroup.damage.type]}
+      {weapon.range && (
+        <DetailRow label={text.range}>
+          <DistanceInFeet value={weapon.range.min} /> /{" "}
+          <DistanceInFeet value={weapon.range.max} />
+        </DetailRow>
+      )}
+
+      <DetailRow label={text.damage}>
+        {formatDamage(weapon.weaponGroup.damage, abilityModifier)}
+        {versatileDamage && (
+          <span className="ml-1.25 text-[#75838b]">
+            ({formatDamage(versatileDamage, abilityModifier)})
           </span>
-        </p>
-      </div>
-      <div className="my-1.5 flex " role="listitem">
-        <p className="mr-1.25 text-[13px] font-bold leading-[1.3] text-[#12181c] opacity-90">
-          {text.properties}:
-        </p>
-        <p className="m-0 text-[13px] leading-[1.3] text-[#12181c] opacity-90">
-          {weapon.weaponGroup.properties
-            .map((property) => text.weaponProperties[property])
-            .join(", ")}
-        </p>
-      </div>
+        )}
+      </DetailRow>
+
+      <DetailRow label={text.damageType}>
+        <span className="ddbc-damage-type-icon ddbc-damage-type-icon--slashing">
+          <DamageTypeIcon
+            damageType={weapon.weaponGroup.damage.type}
+            text={text.damageTypes}
+            className="ml-0.75 mr-0 inline-block size-4 align-bottom"
+          />
+          {text.damageTypes[weapon.weaponGroup.damage.type]}
+        </span>
+      </DetailRow>
+
+      <DetailRow label={text.properties}>
+        {weapon.weaponGroup.properties
+          .map((property) => text.weaponProperties[property])
+          .join(", ")}
+      </DetailRow>
     </>
   );
 }

@@ -1,7 +1,7 @@
-import AttunementIcon from "@/assets/icons/Attunement.svg?react";
 import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/AbiltyScores/BuilderAbilityScoresText";
 import { getRarityClassName } from "@/pages/dashboard/Equipment/utils/equipment-utils";
 import Equipment from "~dtos/constants/equipment/equipment";
+import AttunementIcon from "../Equipment/partials/AttunementIcon";
 import { getEquipmentName } from "../Equipment/utils/equipmentUtils";
 
 interface AbilityBonusSectionProps {

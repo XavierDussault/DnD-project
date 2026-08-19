@@ -6,6 +6,7 @@ import { useMemo } from "react";
 import { Character } from "~dtos/dto/character-dto";
 import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { Ability } from "~dtos/enums/ability";
+import { displayModifier } from "~dtos/utils/commonUtils";
 import useSavingThrowModifier from "../../hooks/useSavingThrowModifier";
 import ProficiencyLevelIndicator from "../ProficiencyLevelIndicator";
 import { useSlideoverManager } from "../slideover/useSlideoverManager";
@@ -29,7 +30,7 @@ export default function CharacterSavingThrow({
   const { modifier, proficiencyLevel, proficiencyLevelOverrided, overrided } =
     useSavingThrowModifier(character, characterSheet, ability);
 
-  const modifierSign = modifier >= 0 ? "+" : "-";
+  const modifierSign = displayModifier(modifier);
 
   const sliderTitle = useMemo(() => {
     return (

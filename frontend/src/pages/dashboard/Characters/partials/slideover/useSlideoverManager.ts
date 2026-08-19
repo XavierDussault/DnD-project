@@ -5,6 +5,7 @@ import { useSlideoverContent } from "./useSlideoverContent";
 
 interface SlideoverConfig {
   title: React.ReactNode;
+  titlePreview?: React.ReactNode;
   content: React.ReactNode;
   footer?: React.ReactNode;
   deps: React.DependencyList;
@@ -19,6 +20,7 @@ export function useSlideoverManager(
   useSlideoverContent(
     {
       title: config.title,
+      titlePreview: config.titlePreview,
       content: config.content,
       footer: config.footer,
       activeKey,
@@ -30,9 +32,10 @@ export function useSlideoverManager(
   return useCallback(() => {
     openSlider({
       title: config.title,
+      titlePreview: config.titlePreview,
       content: config.content,
       footer: config.footer,
       activeKey,
     });
-  }, [openSlider, config.title, config.content, config.footer, activeKey]);
+  }, [openSlider, config, activeKey]);
 }

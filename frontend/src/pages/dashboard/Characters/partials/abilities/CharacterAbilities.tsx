@@ -75,7 +75,7 @@ export default function CharacterAbilities({ character, text }: Props) {
   };
 
   return (
-    <section className="lg:w-115.75 flex flex-wrap justify-center md:justify-between">
+    <section className="lg:w-108.75 flex flex-wrap justify-center md:justify-between">
       {Object.entries(character.abilityScores).map(
         ([abilityName, _abilityScore]) => (
           <CharacterAbility

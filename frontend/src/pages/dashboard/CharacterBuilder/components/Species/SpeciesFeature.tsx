@@ -1,19 +1,18 @@
 import SpecieModalText from "@/locales/interfaces/CharacterBuilder/Species/SpecieModalText";
 import SpeciesNameText from "@/locales/interfaces/CharacterBuilder/Species/SpeciesNameText";
-import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
-import { useState } from "react";
+import { Character } from "~dtos/dto/character-dto";
 import { SpeciesName } from "~dtos/enums/species/species-name";
-import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
 import { OptionGroup } from "~dtos/types/options.type";
 import { SpeciesFeature as Feature } from "~dtos/types/species.type";
-import { translateOptionText } from "../../builder.utils";
-import OptionSelect from "../OptionSelect";
-import Paragraph from "../Paragraph";
+import { getIsMissingValue } from "../../builder.utils";
 import ToggableBody from "../ToggableBody";
+import { useFeatureCollapsible } from "../useFeatureCollapsible";
 import SpecieFeatureHeader from "./partials/SpecieFeature/SpecieFeatureHeader";
-import { useCharacterSpeciesContext } from "./partials/hooks/useCharacterSpeciesContext";
+import SpeciesFeatureDescription from "./SpeciesFeatureDescription";
+import { buildSpeciesOptionId } from "./utils/speciesOptionsUtils";
 
 interface Props {
+  readonly character: Character;
   readonly feature: Feature;
   readonly characterSpecies?: SpeciesName;
   readonly lang: string;
@@ -23,7 +22,8 @@ interface Props {
   readonly displaySpeciesName?: boolean;
 }
 
-function SpeciesFeature({
+export default function SpeciesFeature({
+  character,
   feature,
   characterSpecies = undefined,
   lang,
@@ -32,29 +32,19 @@ function SpeciesFeature({
   optionsGroup = [],
   displaySpeciesName = false,
 }: Props) {
-  const { character } = useCharacterSpeciesContext();
+  const { isOpen, onOpen } = useFeatureCollapsible();
 
-  const { updateChoice } = useCharacter(character?.id);
-
-  const [isOpen, setIsOpen] = useState(false);
-
-  const handleSelectChange = (updateChoiceRequest: UpdateChoiceRequest) => {
-    updateChoice(updateChoiceRequest);
-  };
-
-  const descriptions =
-    lang === "en" ? feature.descriptionEn : feature.descriptionFr;
-
-  const isMissingValue = optionsGroup.some((optionGroup, index) => {
-    return Array.from({ length: optionGroup.upgrades.times })
-      .fill(null)
-      .some((_, i) => {
-        const id = `${optionGroup?.type}.${characterSpecies}.${feature.name}.${index}.${i}`;
-        const selectedChoice = character?.choices.species.find(
-          (choice) => choice.id === id,
-        );
-        return !selectedChoice?.value;
-      });
+  const isMissingValue = getIsMissingValue({
+    optionsGroup,
+    selectedChoices: character?.choices.species,
+    buildId: (group, groupIndex, choiceIndex) =>
+      buildSpeciesOptionId(
+        group,
+        characterSpecies,
+        feature.name,
+        groupIndex,
+        choiceIndex,
+      ),
   });
 
   return (
@@ -65,61 +55,21 @@ function SpeciesFeature({
         optionsGroup={optionsGroup}
         speciesName={characterSpecies}
         speciesText={speciesText}
-        onOpen={(value) => setIsOpen(value)}
+        onOpen={onOpen}
         isOpen={isOpen}
         isMissingValue={isMissingValue}
         displaySpeciesName={displaySpeciesName}
       />
       <ToggableBody isOpen={isOpen}>
-        <>
-          <div>
-            <div>
-              {descriptions.paragraphs.map((paragraph, index) => (
-                <Paragraph
-                  key={`speciefeat-paragraph-${lang}-${index}`}
-                  paragraph={paragraph}
-                />
-              ))}
-            </div>
-          </div>
-          {optionsGroup.map((optionGroup, index) => (
-            <div key={`${optionGroup.section}-${optionGroup.type}.${index}`}>
-              {Array.from({ length: optionGroup.upgrades.times })
-                .fill(null)
-                .map((_, i) => (
-                  <OptionSelect
-                    id={`${optionGroup?.type}.${characterSpecies}.${feature.name}.${index}.${i}`}
-                    key={`${optionGroup.section}-${optionGroup.type}[${i}]`}
-                    lang={lang}
-                    optionGroup={{
-                      ...optionGroup,
-                      options: optionGroup.options.map((option) => ({
-                        value: option.value,
-                        text: translateOptionText(
-                          optionGroup.type,
-                          option.value,
-                          optionGroup.section,
-                        ),
-                        descriptionEn:
-                          "descriptionEn" in option
-                            ? option.descriptionEn
-                            : undefined,
-                        descriptionFr:
-                          "descriptionFr" in option
-                            ? option.descriptionFr
-                            : undefined,
-                      })),
-                    }}
-                    text={featuresText.select}
-                    character={character}
-                    onSelectionChange={(value) => handleSelectChange(value)}
-                  />
-                ))}
-            </div>
-          ))}
-        </>
+        <SpeciesFeatureDescription
+          character={character}
+          characterSpecies={characterSpecies}
+          feature={feature}
+          lang={lang}
+          featuresText={featuresText}
+          optionsGroup={optionsGroup}
+        />
       </ToggableBody>
     </div>
   );
 }
-export default SpeciesFeature;

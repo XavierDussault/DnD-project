@@ -12,7 +12,7 @@ import { mergeSpeciesDescriptions } from "../../utils/speciesUtils";
 import SpecieModalDescription from "./SpecieModalDescription";
 
 interface Props {
-  readonly character?: Character;
+  readonly character: Character;
   readonly characterSpecie?: SpecieCore | Specie;
   readonly showChooseSpecieModal: boolean;
   readonly setShowChooseSpecieModal: (val: boolean) => void;
@@ -24,7 +24,7 @@ interface Props {
 }
 
 function SpecieDetailModal({
-  character = undefined,
+  character,
   characterSpecie = undefined,
   showChooseSpecieModal,
   setShowChooseSpecieModal,

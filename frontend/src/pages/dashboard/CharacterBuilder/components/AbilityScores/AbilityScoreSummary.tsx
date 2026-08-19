@@ -7,6 +7,7 @@ import { ComponentType, SVGProps } from "react";
 import { useTranslation } from "react-i18next";
 import { Character } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
+import { displayModifier } from "~dtos/utils/commonUtils";
 import AbilityBonusSection from "./AbilityBonusSection";
 import { AbilityIncreaseRows } from "./AbilityIncreaseRows";
 
@@ -43,7 +44,7 @@ export default function AbilityScoreSummary({
     speciesIncreases,
   } = useCharacterAbilityScore(character, ability);
 
-  const modifierSign = modifier >= 0 ? "+" : "-";
+  const modifierSign = displayModifier(modifier);
   const modifierValue = Math.abs(modifier);
 
   const increaseRows = [

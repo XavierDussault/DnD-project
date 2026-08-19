@@ -18,7 +18,7 @@ interface Props {
 }
 
 function SpeciesFeaturesList({
-  character = undefined,
+  character,
   speciesFeatures = [],
   lang,
   modalText,
@@ -38,6 +38,7 @@ function SpeciesFeaturesList({
 
       return (
         <SpeciesFeature
+          character={character}
           key={speciesFeatures.indexOf(feat)}
           feature={feat}
           lang={lang}

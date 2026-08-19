@@ -1,10 +1,10 @@
-import { useTranslation } from "react-i18next";
 import SpellManagementText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellManagementText";
-import SpellSection from "./SpellSection";
 import { useState } from "react";
-import { useCharacterSpellContext } from "../hooks/useCharacterSpellContext";
-import { useSubClassSpells } from "../hooks/useSubClassSpells";
+import { useTranslation } from "react-i18next";
 import { SpellSectionIds } from "../../utils/spell-section-ids";
+import { computeSubClassSpells } from "../../utils/spellUtils";
+import { useCharacterSpellContext } from "../hooks/useCharacterSpellContext";
+import SpellSection from "./SpellSection";
 
 export default function SpellManagementTabBody() {
   const { t } = useTranslation("characterBuilder", {
@@ -18,7 +18,7 @@ export default function SpellManagementTabBody() {
   const { character, classLevel, subClass, isPreparedCaster, isSpellbookUser } =
     useCharacterSpellContext();
   const { learnedSpells, additionalCantrips, additionalSpells } =
-    useSubClassSpells(classLevel, subClass, character);
+    computeSubClassSpells(classLevel, subClass, character);
 
   const [openedSection, setOpenedSection] = useState<string>();
 

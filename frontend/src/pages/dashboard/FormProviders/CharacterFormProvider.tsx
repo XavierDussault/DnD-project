@@ -15,7 +15,7 @@ export default function CharacterFormProvider({
   children,
 }: Readonly<Props>) {
   const formProps = useForm<CharacterUpdatable>({
-    values: character
+    defaultValues: character
       ? {
           ...character,
         }

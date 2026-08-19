@@ -3,7 +3,7 @@ import { Character } from "~dtos/dto/character-dto";
 import { Specie, SpecieCore } from "~dtos/types/species.type";
 
 export interface CharacterSpeciesContextProps {
-  readonly character?: Character;
+  readonly character: Character;
   readonly referenceSpecies?: SpecieCore | null;
   readonly parentSpecies?: Specie | null;
 }

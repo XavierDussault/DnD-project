@@ -14,9 +14,30 @@ interface Props extends Omit<EquipmentCardProps, "sectionId"> {
   readonly onChargeUpdated: (chargeUsed: number) => void;
 }
 
+function getLocationText(
+  {
+    isContainer,
+    hasParentContainer,
+    parentName,
+  }: { isContainer: boolean; hasParentContainer: boolean; parentName?: string },
+  text: {
+    inInventory: string;
+    inContainer: (name: string) => string;
+    inEquipment: string;
+  },
+): string {
+  if (isContainer) {
+    return text.inInventory;
+  }
+  if (hasParentContainer && parentName) {
+    return text.inContainer(parentName);
+  }
+  return text.inEquipment;
+}
+
 export default function EquipmentDescription({
   item,
-  character = undefined,
+  character,
   lang,
   isReadonly = true,
   text,
@@ -27,25 +48,6 @@ export default function EquipmentDescription({
   onChargeUpdated,
 }: Props) {
   const DESCRIPTION_TEXT = text.description;
-
-  const getLocationText = ({
-    isContainer,
-    hasParentContainer,
-    parentName,
-  }: {
-    isContainer: boolean;
-    hasParentContainer: boolean;
-    parentName?: string;
-  }): string => {
-    if (isContainer) {
-      return "In inventory";
-    } else if (hasParentContainer) {
-      return `In ${parentName}`;
-    } else {
-      return "In Equipment";
-    }
-  };
-
   const description =
     lang === "en" ? item.equipment.descriptionEn : item.equipment.descriptionFr;
 
@@ -58,7 +60,9 @@ export default function EquipmentDescription({
           {DESCRIPTION_TEXT.rarity[item.equipment.rarity]}
         </div>
         {!isReadonly && (
-          <div className="pb-2.5 font-normal">{getLocationText(item)}</div>
+          <div className="pb-2.5 font-normal">
+            {getLocationText(item, DESCRIPTION_TEXT.location)}
+          </div>
         )}
         <div>
           {!isReadonly && item.equipment.uses?.amount && (
@@ -79,10 +83,12 @@ export default function EquipmentDescription({
         text={DESCRIPTION_TEXT.properties}
       />
       <div className="mt-2.5 border-t border-t-[#eaeaea] pt-2.5">
-        {description?.paragraphs.map((paragraph, index) => {
-          const key = `equipment-paragraph-${lang}${index}`;
-          return <Paragraph key={key} paragraph={paragraph} />;
-        })}
+        {description?.paragraphs.map((paragraph, index) => (
+          <Paragraph
+            key={`equipment-paragraph-${lang}${index}`}
+            paragraph={paragraph}
+          />
+        ))}
       </div>
       <EquipmentActionsSection
         item={item}

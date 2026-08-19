@@ -87,7 +87,7 @@ function SpeciesSelection() {
         <>
           <div className="mt-6">
             <h3 className="my-1.5 font-roboto-condensed text-base font-bold">
-              Current Species
+              {t("currentSpecies")}
             </h3>
             <div className="flex items-center gap-4">
               <img
@@ -101,10 +101,11 @@ function SpeciesSelection() {
                 {SPECIES_NAMES[referenceSpecies.name]}
               </p>
               <button
+                type="button"
                 className=" py-1.25 ml-auto inline-flex cursor-pointer items-center gap-1.5 rounded-sm border-none bg-[#1c9aef] px-2.5 font-roboto-condensed text-[.5rem] font-medium uppercase leading-none text-white transition-all duration-200 hover:border-none hover:bg-[color-mix(in_srgb,#1c9aef,#232b2f_20%)]"
                 onClick={handleNavigate}
               >
-                Keep Species
+                {t("keepSpecies")}
               </button>
             </div>
           </div>

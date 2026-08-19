@@ -1,6 +1,6 @@
-import AttunementIcon from "@/assets/icons/Attunement.svg?react";
 import Tippy from "@/components/Base/Tippy";
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
+import AttunementIcon from "@/pages/dashboard/CharacterBuilder/components/Equipment/partials/AttunementIcon";
 import clsx from "clsx";
 import { Condition } from "~dtos/enums/conditions";
 import { DamageType } from "~dtos/enums/damage-type";

@@ -1,8 +1,8 @@
 import { useState } from "react";
 
-import Paragraph from "../../../Paragraph";
 import Lucide from "@/components/Base/Lucide";
 import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
+import Paragraph from "../../../Paragraph";
 
 interface Props {
   readonly lang: string;
@@ -18,7 +18,7 @@ function OptionDescription({
   const [isDescriptionOpen, setIsDescriptionOpen] = useState(false);
 
   return (
-    <div className="mt-3.5">
+    <div className="mt-3.5 overflow-hidden">
       <div
         className="mb-3.5 flex cursor-pointer items-center bg-transparent p-0"
         onClick={() => setIsDescriptionOpen(!isDescriptionOpen)}

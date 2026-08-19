@@ -5,9 +5,7 @@ import { filterWithLanguageQueryText } from "@/pages/dashboard/CharacterBuilder/
 import { useEffect, useState } from "react";
 import { SpellCastingMethod } from "~dtos/types/character-class.type";
 import Spell from "~dtos/types/spell.type";
-import {
-  filterPreciseLevelsSpells
-} from "~dtos/utils/spellsUtils";
+import { filterPreciseLevelsSpells } from "~dtos/utils/spellsUtils";
 import FilterButtonLine from "./FilterButtonLine";
 
 interface Props {

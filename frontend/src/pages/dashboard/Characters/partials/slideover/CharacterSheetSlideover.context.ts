@@ -2,6 +2,7 @@ import { createContext, type ReactNode } from "react";
 
 export type CharacterSheetSlideoverState = {
   readonly title?: ReactNode;
+  readonly titlePreview?: ReactNode;
   readonly content: ReactNode;
   readonly footer?: ReactNode;
   readonly activeKey?: string | null;

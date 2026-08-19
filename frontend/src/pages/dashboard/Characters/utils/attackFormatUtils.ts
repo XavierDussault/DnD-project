@@ -24,7 +24,7 @@ export function formatDamage(
   }
   const displayBonus =
     bonus !== undefined && bonus !== 0
-      ? `${displayModifier(bonus)}${bonus}`
+      ? `${displayModifier(bonus)}${Math.abs(bonus)}`
       : "";
 
   return `${

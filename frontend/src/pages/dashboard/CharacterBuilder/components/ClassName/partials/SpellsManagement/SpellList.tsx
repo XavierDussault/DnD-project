@@ -6,8 +6,8 @@ import { SpellCastingMethod } from "~dtos/types/character-class.type";
 import Spell from "~dtos/types/spell.type";
 import { filterPreciseLevelsSpells } from "~dtos/utils/spellsUtils";
 import { SpellSectionIds } from "../../utils/spell-section-ids";
+import { computeSubClassSpells } from "../../utils/spellUtils";
 import { useCharacterClassContext } from "../hooks/useCharacterClassContext";
-import { useSubClassSpells } from "../hooks/useSubClassSpells";
 import SpellCard from "./SpellCard/SpellCard";
 
 interface Props {
@@ -38,21 +38,24 @@ export default function SpellList({
   const { learnSpell, removeSpell } = useCharacterClass(character?.id);
   const { classLevel, subClass } = useCharacterClassContext();
   const { learnedSpells, additionalCantrips, additionalSpells } =
-    useSubClassSpells(classLevel, subClass, character);
+    computeSubClassSpells(classLevel, subClass, character);
 
   const isSpellbookList =
-    sectionId === SpellSectionIds.ADD_SPELL && spellcastingMethod === "spellbook";
+    sectionId === SpellSectionIds.ADD_SPELL &&
+    spellcastingMethod === "spellbook";
   const addSpell = (spell: Spell) => {
     learnSpell({
       name: spell.name,
       edition: spell.edition,
       spellbook: isSpellbookList,
+      className: classLevel.name,
     });
   };
   const deleteSpell = (spell: Spell) => {
     removeSpell({
       name: spell.name,
       edition: spell.edition,
+      className: classLevel.name,
       spellbook: isSpellbookList,
     });
   };
@@ -65,7 +68,7 @@ export default function SpellList({
     spells.map((spell) => {
       const maxPossible = spell.level === 0 ? maxCantrips : maxSpells;
       const numberUnderThisLevel = characterSpells
-        ? characterSpells.filter((knownSpell) =>
+        ? characterSpells.filter(({ spell: knownSpell }) =>
             filterPreciseLevelsSpells(
               knownSpell,
               spell.level === 0
@@ -83,7 +86,13 @@ export default function SpellList({
           lang={lang}
           onLearnClicked={addSpell}
           onDeleteClicked={deleteSpell}
-          isAdded={[characterSpells ?? [], additionalSpells, additionalCantrips]
+          isAdded={[
+            characterSpells?.map(
+              ({ spell: characterSpell }) => characterSpell,
+            ) ?? [],
+            additionalSpells,
+            additionalCantrips,
+          ]
             .flat()
             ?.some((characterSpell) => characterSpell.name === spell.name)}
           spellcastingMethod={spellcastingMethod}

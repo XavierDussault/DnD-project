@@ -1,4 +1,5 @@
 import EquipmentCardText from "@/locales/interfaces/CharacterBuilder/Equipment/EquipmentCardText";
+import DetailRow from "@/pages/dashboard/Characters/partials/summary/slideovers/featuresAndTraits/DetailRow";
 import Equipment, { Armor, Weapon } from "~dtos/constants/equipment/equipment";
 import { Character } from "~dtos/dto/character-dto";
 import { ArmorType } from "~dtos/enums/armor-type";
@@ -8,96 +9,81 @@ import WeaponPropertiesSection from "./WeaponPropertiesSection";
 
 interface Props {
   readonly equipment: Equipment;
-  readonly character?: Character;
+  readonly character: Character;
   readonly text: EquipmentCardText["description"]["properties"];
+}
+
+function ArmorClassValue({ armor }: { readonly armor: Armor }) {
+  const totalAC = armor.armorCategory.armorClass + (armor.armorClassBonus ?? 0);
+  const isShield = armor.armorCategory.armorType === ArmorType.SHIELDS;
+
+  return (
+    <span className="inline-flex items-center align-top text-[#12181c]">
+      {isShield && (
+        <span className="mr-px text-xs text-[#75838b]" aria-label="plus">
+          +
+        </span>
+      )}
+      <span>{totalAC}</span>
+    </span>
+  );
+}
+
+function WeightValue({ weight }: { readonly weight: number }) {
+  if (!weight) {
+    return <span>--</span>;
+  }
+  return (
+    <span className="text-[#12181c]">
+      <span>{weight}</span>
+      <span className="ml-0.75 text-[10px] text-[#75838b]">lbs</span>
+    </span>
+  );
 }
 
 export default function EquipmentPropertiesSection({
   equipment,
-  character = undefined,
+  character,
   text,
 }: Props) {
   return (
-    <div className="mt-2.5 border-t border-t-[#eaeaea] pt-2.5" role="list">
-      <div className="my-1.5 flex" role="listitem">
-        <p className="mr-1.25 text-[13px] font-bold leading-[1.3] text-[#12181c] opacity-90">
-          {text.proficient}:
-        </p>
-        <p className="m-0 text-[13px] leading-[1.3] text-[#12181c] opacity-90">
-          {isProficientWith(equipment, character) ? text.yes : text.no}
-        </p>
-      </div>
+    <div
+      className="mt-2.5 flex flex-col gap-1.5 border-t border-t-[#eaeaea] pt-2.5"
+      role="list"
+    >
+      <DetailRow label={text.proficient}>
+        {isProficientWith(equipment, character) ? text.yes : text.no}
+      </DetailRow>
+
       {equipment.equipmentType === EquipmentType.ARMOR && (
-        <div className="my-1.5 flex " role="listitem">
-          <p className="mr-1.25 text-[13px] font-bold leading-[1.3] text-[#12181c] opacity-90">
-            {text.armorClass}:
-          </p>
-          <p className="m-0 text-[13px] leading-[1.3] text-[#12181c] opacity-90">
-            <span className="inline-flex items-center align-top text-[#12181c]">
-              {(equipment as Armor).armorCategory.armorType ===
-              ArmorType.SHIELDS ? (
-                <>
-                  <span
-                    className="mr-px text-xs text-[#75838b]"
-                    aria-label="plus"
-                  >
-                    +
-                  </span>
-                  <span>
-                    {(equipment as Armor).armorCategory.armorClass +
-                      (equipment.armorClassBonus ?? 0)}
-                  </span>
-                </>
-              ) : (
-                (equipment as Armor).armorCategory.armorClass +
-                (equipment.armorClassBonus ?? 0)
-              )}
-            </span>
-          </p>
-        </div>
+        <DetailRow label={text.armorClass}>
+          <ArmorClassValue armor={equipment as Armor} />
+        </DetailRow>
       )}
+
       {equipment.equipmentType === EquipmentType.WEAPON && (
-        <WeaponPropertiesSection weapon={equipment as Weapon} text={text} />
+        <WeaponPropertiesSection
+          weapon={equipment as Weapon}
+          text={text}
+          character={character}
+        />
       )}
-      <div className="my-1.5 flex" role="listitem">
-        <p className="mr-1.25 text-[13px] font-bold leading-[1.3] text-[#12181c] opacity-90">
-          {text.weight}:
-        </p>
-        <p className="m-0 text-[13px] leading-[1.3] text-[#12181c] opacity-90">
-          <span className="text-[#12181c]">
-            {equipment.weight ? (
-              <>
-                <span>{equipment.weight}</span>
-                <span className="ml-0.75 text-[10px] text-[#75838b]">lbs</span>
-              </>
-            ) : (
-              <span>--</span>
-            )}
-          </span>
-        </p>
-      </div>
-      <div className="my-1.5 flex" role="listitem">
-        <p className="mr-1.25 text-[13px] font-bold leading-[1.3] text-[#12181c] opacity-90">
-          {text.cost}:
-        </p>
-        <p className="m-0 text-[13px] leading-[1.3] text-[#12181c] opacity-90">
-          {equipment.cost
-            ? `${equipment.cost.value} ${
-                text.currencies[equipment.cost.currency]
-              }`
-            : "--"}
-        </p>
-      </div>
-      <div className="my-1.5 flex" role="listitem">
-        <p className="mr-1.25 text-[13px] font-bold leading-[1.3] text-[#12181c] opacity-90">
-          {text.source}:
-        </p>
-        <p className="m-0 text-[13px] leading-[1.3] text-[#12181c] opacity-90">
-          <p className="m-0 inline-block">
-            <span className="inline-block italic">{equipment.source}</span>
-          </p>
-        </p>
-      </div>
+
+      <DetailRow label={text.weight}>
+        <WeightValue weight={equipment.weight} />
+      </DetailRow>
+
+      <DetailRow label={text.cost}>
+        {equipment.cost
+          ? `${equipment.cost.value} ${
+              text.currencies[equipment.cost.currency]
+            }`
+          : "--"}
+      </DetailRow>
+
+      <DetailRow label={text.source}>
+        <span className="italic">{equipment.source}</span>
+      </DetailRow>
     </div>
   );
 }

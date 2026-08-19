@@ -5,6 +5,7 @@ import { Skill } from "~dtos/constants/skills";
 import { Character } from "~dtos/dto/character-dto";
 import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { Inventory } from "~dtos/dto/inventory";
+import { displayModifier } from "~dtos/utils/commonUtils";
 import useSkillAdvantageDisadvantage from "../../hooks/useSkillAdvantageDisadvantage";
 import useSkillModifier from "../../hooks/useSkillModifier";
 import ProficiencyLevelIndicator from "../ProficiencyLevelIndicator";
@@ -49,7 +50,7 @@ export default function CharacterSkill({
   const modifierAbbreviation = text.abilities[skillAbility]
     .substring(0, 3)
     .toUpperCase();
-  const modifierSign = modifier >= 0 ? "+" : "-";
+  const modifierSign = displayModifier(modifier);
 
   const sliderTitle = useMemo(() => {
     return (

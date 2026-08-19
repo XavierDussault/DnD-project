@@ -8,7 +8,11 @@ import EquipmentFilters from "./partials/EquipmentFilters";
 import EquipmentSectionBody from "./partials/EquipmentSectionBody";
 import EquipmentSectionHeader from "./partials/EquipmentSectionHeader";
 import { EquipmentSectionIds } from "./utils/equipment-section-ids";
-import { mapEquipmentToSortable, sortEquipment } from "./utils/equipmentUtils";
+import {
+  createUnownedEquipmentItem,
+  mapEquipmentToSortable,
+  sortEquipment,
+} from "./utils/equipmentUtils";
 
 interface Props {
   readonly character: Character;
@@ -73,12 +77,7 @@ export default function AddInventoryItemsSection({
         {visibleEquipment.map(({ equipment, nameLabel }, idx) => (
           <EquipmentCard
             key={`${nameLabel}-${idx}`}
-            item={{
-              equipment,
-              item: { id: "", isEquipped: false, quantity: 0, name: "" },
-              isContainer: false,
-              hasParentContainer: false,
-            }}
+            item={createUnownedEquipmentItem(equipment)}
             character={character}
             lang={lang}
             text={sectionText.equipmentCard}

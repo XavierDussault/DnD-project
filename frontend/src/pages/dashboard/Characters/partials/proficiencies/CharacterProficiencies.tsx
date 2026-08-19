@@ -49,7 +49,7 @@ export default function CharacterProficiencies({
       tabIndex={0}
       onKeyDown={(e) => handleKeyboardEvent(e, openProficienciesDetails)}
     >
-      <section className="md:w-69.5 lg:w-57 md:h-84.5 lg:h-82.5 mx-2.5 mt-0 flex flex-col px-2.5 pb-2.5 pt-0 md:relative md:m-0 md:p-5 md:pt-2.5 lg:py-1.5">
+      <section className="md:w-69.5 lg:w-55.5 md:h-84.5 lg:h-82.5 mx-2.5 mt-0 flex flex-col px-2.5 pb-2.5 pt-0 md:relative md:m-0 md:p-5 md:pt-2.5 lg:py-1.5">
         <div className="absolute inset-0 overflow-hidden">
           <RectangleFrame className="h-87.5 md:h-84.5 lg:h-82.5 w-full" />
         </div>
