@@ -15,7 +15,12 @@ import { TOOLS_2014 } from '~dtos/constants/equipment/tool';
 import { SKILLS } from '~dtos/constants/skills';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
 import { ALL_SPELLS } from '~dtos/constants/spells/spell';
-import { Characteristics, CharacterNotes } from '~dtos/dto/character-dto';
+import {
+  Characteristics,
+  CharacterNotes,
+  ResourceUsage,
+  SpellSlotUsage,
+} from '~dtos/dto/character-dto';
 import { Ability } from '~dtos/enums/ability';
 import { AbilityGenerationMethod } from '~dtos/enums/ability-generation-method';
 import { AdvancementType } from '~dtos/enums/advancement-type';
@@ -43,6 +48,7 @@ import Spell from '~dtos/types/spell.type';
 type DBSpell = {
   name: SpellName;
   edition: 2014 | 2024;
+  className: ClassName;
 };
 export type CharacterBaseData = {
   name: string;
@@ -76,6 +82,8 @@ export type CharacterBaseData = {
   damageResistance: DamageType[];
   damageImmunity: DamageType[];
   diceGroups: DiceGroup[];
+  actionUsages: ResourceUsage[];
+  spellSlotUsages: SpellSlotUsage[];
   sight: Sights;
   inventoryId: string;
   characterSheetId: string;
@@ -202,11 +210,14 @@ export abstract class BaseCharacterRepository<TDbModel>
   }
 
   private mapSpellToModel(spell) {
-    return ALL_SPELLS.find(
-      (referenceSpell) =>
-        referenceSpell.name === spell?.name &&
-        referenceSpell.edition === spell?.edition,
-    );
+    return {
+      spell: ALL_SPELLS.find(
+        (referenceSpell) =>
+          referenceSpell.name === spell?.name &&
+          referenceSpell.edition === spell?.edition,
+      ),
+      className: spell?.className,
+    };
   }
 
   private mapTools(tools: string[]) {
@@ -236,10 +247,14 @@ export abstract class BaseCharacterRepository<TDbModel>
     };
   }
 
-  private mapSpellModelToDatabaseObject(spell: Spell): DBSpell {
+  private mapSpellModelToDatabaseObject(
+    spell: Spell,
+    className: ClassName,
+  ): DBSpell {
     return {
       name: spell?.name,
       edition: spell?.edition,
+      className,
     };
   }
 
@@ -258,11 +273,11 @@ export abstract class BaseCharacterRepository<TDbModel>
       healthPoints: character.healthPoints,
       choices: character.choices,
       proficiencies: this.mapProficienciesToDB(character),
-      spells: character.spells.map((spell) =>
-        this.mapSpellModelToDatabaseObject(spell),
+      spells: character.spells.map(({ spell, className }) =>
+        this.mapSpellModelToDatabaseObject(spell, className),
       ),
-      spellbook: character.spellbook.map((spell) =>
-        this.mapSpellModelToDatabaseObject(spell),
+      spellbook: character.spellbook.map(({ spell, className }) =>
+        this.mapSpellModelToDatabaseObject(spell, className),
       ),
       abilityGenerationMethod: character.abilityGenerationMethod,
       abilityScores: character.abilityScores,
@@ -273,6 +288,8 @@ export abstract class BaseCharacterRepository<TDbModel>
       damageResistance: character.damageResistance,
       damageImmunity: character.damageImmunity,
       diceGroups: character.diceGroups,
+      actionUsages: character.actionUsages,
+      spellSlotUsages: character.spellSlotUsages,
       sight: character.sight,
       inventoryId: character.inventoryId,
       characterSheetId: character.characterSheetId,

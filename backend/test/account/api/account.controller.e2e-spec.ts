@@ -1,12 +1,12 @@
 import { HttpStatus, INestApplication } from '@nestjs/common';
 import { AccountModule } from 'src/account/account.module';
 import { AccountService } from 'src/account/application/account.service';
-import * as request from 'supertest';
-import { AccountRepository } from 'src/account/domain/account-repository';
 import { AccountAssembler } from 'src/account/application/assemblers/account.assembler';
-import { createAccountFixture } from '../domain/account.fixture';
-import { createAccountDto } from '../application/account-dto.fixture';
+import { AccountRepository } from 'src/account/domain/account-repository';
+import request from 'supertest';
 import { setupE2ETest } from 'test/setup-e2e';
+import { createAccountDto } from '../application/account-dto.fixture';
+import { createAccountFixture } from '../domain/account.fixture';
 
 describe('AccountController (e2e)', () => {
   let app: INestApplication;

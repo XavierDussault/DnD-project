@@ -28,13 +28,12 @@ export class ChoiceValidationService {
       ),
     };
 
-    const { matchingClass } = getReferenceClass(character, ClassName.MONK);
-
     this.clearFeatChoices(validationCharacter, 'classSelection');
     this.clearFeatChoices(validationCharacter, 'species');
 
     character.choices = validationCharacter.choices;
 
+    const { matchingClass } = getReferenceClass(character, ClassName.MONK);
     character.choices.classSelection = character.choices.classSelection.filter(
       (choice) => {
         return (
@@ -65,8 +64,8 @@ export class ChoiceValidationService {
     );
 
     return (
-      chosenInvocations.prerequisities === undefined ||
-      chosenInvocations.prerequisities({
+      chosenInvocations?.prerequisities === undefined ||
+      chosenInvocations?.prerequisities({
         ...character,
         name: character.name ?? '',
         hitDice: [],
@@ -88,7 +87,8 @@ export class ChoiceValidationService {
     );
 
     return (
-      chosenDiscipline.level === undefined || chosenDiscipline.level <= newLevel
+      chosenDiscipline?.level === undefined ||
+      chosenDiscipline.level <= newLevel
     );
   }
 
@@ -100,8 +100,8 @@ export class ChoiceValidationService {
     const referenceFeat = getReferenceFeat(choice.value);
 
     return (
-      !referenceFeat.prerequesite ||
-      referenceFeat.prerequesite.condition({
+      !referenceFeat?.prerequesite ||
+      referenceFeat?.prerequesite.condition({
         ...character,
         name: character.name ?? '',
         hitDice: [],

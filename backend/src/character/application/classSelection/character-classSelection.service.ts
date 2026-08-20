@@ -1,16 +1,16 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { XP_TABLE } from '~dtos/constants/xp-table';
 import { ClassName } from '~dtos/enums/class-name';
-import { CharacterClass } from "~dtos/types/character-class.type";
+import { CharacterClass } from '~dtos/types/character-class.type';
 import { findReferenceSpell } from '~dtos/utils/spellsUtils';
 import { SpellRequest } from '../../api/requests/spell-request';
 import { UpdateHpRequest } from '../../api/requests/update-hp-request';
 import { Character } from '../../domain/character';
+import { CharacterActionUsageService } from '../character-action-usage.service';
 import { CharacterProficiencyService } from '../character-proficiencies.service';
 import { getReferenceClass } from '../character.utils';
 import { CharacterChoiceService } from '../choice/character-choices.service';
 import { CharacterSpellService } from './spells/character-spells.service';
-;
 @Injectable()
 export class CharacterClassSelectionService {
   constructor(
@@ -20,6 +20,8 @@ export class CharacterClassSelectionService {
     private readonly proficiencyService: CharacterProficiencyService,
     @Inject(CharacterSpellService)
     private readonly spellService: CharacterSpellService,
+    @Inject(CharacterActionUsageService)
+    private readonly actionUsageService: CharacterActionUsageService,
   ) {}
 
   async addCharacterClass(
@@ -83,15 +85,24 @@ export class CharacterClassSelectionService {
         referenceClass,
         newLevel,
       );
-      this.removeHigherLevelAbilityScoreIncreases(character, referenceClass, newLevel);
+      this.removeHigherLevelAbilityScoreIncreases(
+        character,
+        referenceClass,
+        newLevel,
+      );
     } else {
       this.proficiencyService.addClassLevelProficiencies(
         character,
         referenceClass,
         newLevel,
       );
-      this.addHigherLevelAbilityScoreIncreases(character, referenceClass, newLevel);
+      this.addHigherLevelAbilityScoreIncreases(
+        character,
+        referenceClass,
+        newLevel,
+      );
     }
+    this.actionUsageService.reconcileCharacterActionUsages(character);
 
     const totalClassLevel = character.classes.reduce(
       (sum, classLevel) => sum + classLevel.level,
@@ -104,34 +115,34 @@ export class CharacterClassSelectionService {
   }
 
   addHigherLevelAbilityScoreIncreases(
-  character: Character,
-  referenceClass: CharacterClass,
-  newLevel: number,
-) {
-  referenceClass.features
-    .filter((feat) => feat.levels.some((lvl) => lvl <= newLevel))
-    .flatMap((feat) => feat.abilityIncrease ?? [])
-    .forEach((inc) => {
-      inc.abilities.forEach((ability) => {
-        character.abilityScores[ability].bonus += inc.score;
+    character: Character,
+    referenceClass: CharacterClass,
+    newLevel: number,
+  ) {
+    referenceClass.features
+      .filter((feat) => feat.levels.some((lvl) => lvl <= newLevel))
+      .flatMap((feat) => feat.abilityIncrease ?? [])
+      .forEach((inc) => {
+        inc.abilities.forEach((ability) => {
+          character.abilityScores[ability].bonus += inc.score;
+        });
       });
-    });
-}
+  }
 
-removeHigherLevelAbilityScoreIncreases(
-  character: Character,
-  referenceClass: CharacterClass,
-  newLevel: number,
-) {
-  referenceClass.features
-    .filter((feat) => feat.levels.some((lvl) => lvl > newLevel))
-    .flatMap((feat) => feat.abilityIncrease ?? [])
-    .forEach((inc) => {
-      inc.abilities.forEach((ability) => {
-        character.abilityScores[ability].bonus -= inc.score;
+  removeHigherLevelAbilityScoreIncreases(
+    character: Character,
+    referenceClass: CharacterClass,
+    newLevel: number,
+  ) {
+    referenceClass.features
+      .filter((feat) => feat.levels.some((lvl) => lvl > newLevel))
+      .flatMap((feat) => feat.abilityIncrease ?? [])
+      .forEach((inc) => {
+        inc.abilities.forEach((ability) => {
+          character.abilityScores[ability].bonus -= inc.score;
+        });
       });
-    });
-}
+  }
 
   async removeCharacterClass(character: Character, className: ClassName) {
     const { referenceClass } = getReferenceClass(character, className);
@@ -160,6 +171,7 @@ removeHigherLevelAbilityScoreIncreases(
     this.updateCharacterXp(character, XP_TABLE[totalClassLevel - 1] ?? 0);
 
     this.choiceService.removeInvalidChoices(character);
+    this.actionUsageService.reconcileResourceUsages(character);
   }
 
   async learnSpell(character: Character, request: SpellRequest) {
@@ -173,6 +185,7 @@ removeHigherLevelAbilityScoreIncreases(
       character.spellbook = this.spellService.addSpell(
         character.spellbook,
         request.name,
+        request.className,
       );
     }
 
@@ -180,6 +193,7 @@ removeHigherLevelAbilityScoreIncreases(
       character.spells = this.spellService.addSpell(
         character.spells,
         request.name,
+        request.className,
       );
     }
   }
@@ -189,11 +203,13 @@ removeHigherLevelAbilityScoreIncreases(
       character.spellbook = this.spellService.removeSpell(
         character.spellbook,
         request.name,
+        request.className,
       );
     }
     character.spells = this.spellService.removeSpell(
       character.spells,
       request.name,
+      request.className,
     );
 
     character.choices.classSelection = character.choices.classSelection.filter(

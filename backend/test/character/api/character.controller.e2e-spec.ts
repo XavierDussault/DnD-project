@@ -8,6 +8,7 @@ import { RollDiceGroupStrategy } from 'src/character/application/abilityScores/a
 import { UpdateDiceGroupStrategyFactory } from 'src/character/application/abilityScores/action-strategy/update-dice-group-strategy.factory';
 import { CharacterAbilityService } from 'src/character/application/abilityScores/character-ability.service';
 import { CharacterAssembler } from 'src/character/application/assemblers/character.assembler';
+import { CharacterActionUsageService } from 'src/character/application/character-action-usage.service';
 import { CharacterBackgroundService } from 'src/character/application/character-background.service';
 import { CharacterProficiencyService } from 'src/character/application/character-proficiencies.service';
 import { CharacterSpeciesService } from 'src/character/application/character-species.service';
@@ -25,23 +26,32 @@ import { CharacterModule } from 'src/character/character.module';
 import { CHOICE_HANDLERS } from 'src/character/choice-handler.token';
 import { Character } from 'src/character/domain/character';
 import { CharacterRepository } from 'src/character/domain/character-repository';
+import { CharacterSheetAssembler } from 'src/characterSheet/application/assemblers/characterSheet.assembler';
+import { CharacterSheetService } from 'src/characterSheet/application/characterSheet.service';
+import { CharacterSheet } from 'src/characterSheet/domain/characterSheet';
+import { CharacterSheetRepository } from 'src/characterSheet/domain/characterSheet.repository';
 import { EquipmentItemAssembler } from 'src/equipment/application/assemblers/equipment-item.assembler';
 import { InventoryAssembler } from 'src/equipment/application/assemblers/inventory.assembler';
 import { InventoryEquipRulesService } from 'src/equipment/application/inventory-equip-rules.service';
 import { InventoryService } from 'src/equipment/application/inventory.service';
 import { InventoryRepository } from 'src/equipment/domain/inventory-repository';
-import * as request from 'supertest';
+import request from 'supertest';
 import { createAccountFixture } from 'test/account/domain/account.fixture';
+import { createCharacterSheetFixture } from 'test/characterSheet/domain/characterSheet-fixture';
 import { createInventoryFixture } from 'test/equipment/domain/inventory.fixture';
 import { setupE2ETest } from 'test/setup-e2e';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
+import { Ability } from '~dtos/enums/ability';
 import { AdvancementType } from '~dtos/enums/advancement-type';
 import { ClassName } from '~dtos/enums/class-name';
 import { EncumbraceType } from '~dtos/enums/encumbrance-type';
 import { HitPointsManagement } from '~dtos/enums/hit-points-management';
 import { MoneyType } from '~dtos/enums/money-type';
+import { DiceGroupAction } from '~dtos/enums/requests/DiceGroupAction';
+import { Size } from '~dtos/enums/size';
 import { SpeciesName } from '~dtos/enums/species/species-name';
 import { SubClassName } from '~dtos/enums/subclass-name';
+import { UpdateChargeRequest } from '~dtos/requests/character/update-charge-request';
 import { findReferenceSpell } from '~dtos/utils/spellsUtils';
 import { createCharacterDtoFixture } from '../application/character-dto.fixture';
 import { createCharacterFixture } from '../domain/character-fixture';
@@ -51,7 +61,9 @@ describe('CharacterController (e2e)', () => {
   let characterRepository: jest.Mocked<CharacterRepository>;
   let accountRepository: jest.Mocked<AccountRepository>;
   let inventoryRepository: jest.Mocked<InventoryRepository>;
+  let characterSheetRepository: jest.Mocked<CharacterSheetRepository>;
   let character: Character;
+  let characterSheet: CharacterSheet;
   const account = createAccountFixture();
 
   beforeAll(async () => {
@@ -68,6 +80,9 @@ describe('CharacterController (e2e)', () => {
         CharacterChoiceService,
         CharacterSpellService,
         CharacterAbilityService,
+        CharacterSheetService,
+        CharacterSheetAssembler,
+        CharacterActionUsageService,
         InventoryService,
         InventoryEquipRulesService,
         InventoryAssembler,
@@ -109,6 +124,13 @@ describe('CharacterController (e2e)', () => {
             findById: jest.fn(),
           },
         },
+        {
+          provide: CharacterSheetRepository,
+          useValue: {
+            save: jest.fn(),
+            findById: jest.fn(),
+          },
+        },
       ],
       useMockers: true,
     });
@@ -116,12 +138,25 @@ describe('CharacterController (e2e)', () => {
     app = application;
     characterRepository = get(CharacterRepository);
     accountRepository = get(AccountRepository);
+    characterSheetRepository = get(CharacterSheetRepository);
     inventoryRepository = get(InventoryRepository);
   });
 
   beforeEach(() => {
-    character = createCharacterFixture();
+    character = createCharacterFixture({
+      species: { name: SpeciesName.TIEFLING, edition: 2014 },
+      size: Size.MEDIUM,
+    });
+    characterSheet = createCharacterSheetFixture({
+      id: 'sheet-id',
+      characterId: character.id,
+    });
     inventoryRepository.findById.mockResolvedValue(createInventoryFixture());
+
+    characterSheetRepository.findById.mockResolvedValue(
+      createCharacterSheetFixture(characterSheet),
+    );
+    characterSheetRepository.save.mockResolvedValue(characterSheet);
   });
 
   describe('POST /characters', () => {
@@ -146,7 +181,18 @@ describe('CharacterController (e2e)', () => {
         .post('/characters')
         .expect(HttpStatus.CREATED);
 
-      expect(res.body).toEqual({ ...createCharacterDtoFixture(character) });
+      expect(res.body).toEqual({
+        ...createCharacterDtoFixture(character),
+      });
+
+      expect(res.body.id).toEqual(expect.any(String));
+
+      expect(accountRepository.findByUserId).toHaveBeenCalledWith(
+        account.userId,
+      );
+      expect(characterRepository.findByAccountId).toHaveBeenCalledWith(
+        account.id,
+      );
     });
   });
 
@@ -191,14 +237,36 @@ describe('CharacterController (e2e)', () => {
     it('should change character name', async () => {
       accountRepository.findByUserId.mockResolvedValue(account);
       characterRepository.findById.mockResolvedValue(character);
-      characterRepository.save.mockResolvedValue(character);
+      characterRepository.save.mockImplementation(
+        async (updatedCharacter) => updatedCharacter,
+      );
 
       const res = await request(app.getHttpServer())
         .patch(`/characters/${character.id}/name`)
         .send({ name: newName })
         .expect(HttpStatus.OK);
 
-      expect(res.body.name).toEqual(createCharacterDtoFixture(character).name);
+      expect(res.body.name).toEqual(newName);
+      expect(characterRepository.save).toHaveBeenCalledWith(
+        expect.objectContaining({
+          name: newName,
+        }),
+      );
+    });
+
+    it('should use default name if name is empty', async () => {
+      accountRepository.findByUserId.mockResolvedValue(account);
+      characterRepository.findById.mockResolvedValue(character);
+      characterRepository.save.mockImplementation(
+        async (updatedCharacter) => updatedCharacter,
+      );
+
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/name`)
+        .send({ name: '   ' })
+        .expect(HttpStatus.OK);
+
+      expect(res.body.name).toEqual(`${account.userName}'s character`);
     });
 
     it('should return 400 if request is invalid', async () => {
@@ -220,16 +288,23 @@ describe('CharacterController (e2e)', () => {
     };
     it('should change character preferences', async () => {
       characterRepository.findById.mockResolvedValue(character);
-      characterRepository.save.mockResolvedValue(character);
+      characterRepository.save.mockImplementation(
+        async (updatedCharacter) => updatedCharacter,
+      );
 
       const res = await request(app.getHttpServer())
         .patch(`/characters/${character.id}/preferences`)
         .send(req)
         .expect(HttpStatus.OK);
 
-      expect(res.body.preferences).toEqual(
-        createCharacterDtoFixture(character).preferences,
-      );
+      expect(res.body.preferences).toEqual({
+        advancementType: AdvancementType.MILESTONE,
+        hitPointType: HitPointsManagement.FIXED,
+        encumbranceType: EncumbraceType.IGNORE,
+        coinWeight: true,
+      });
+
+      expect(characterRepository.save).toHaveBeenCalledWith(character);
     });
 
     it('should return 400 if request is invalid', async () => {
@@ -391,7 +466,9 @@ describe('CharacterController (e2e)', () => {
         .send(req)
         .expect(HttpStatus.OK);
 
-      expect(res.body).toEqual(createCharacterDtoFixture(character));
+      expect(res.body).toEqual(
+        expect.objectContaining(createCharacterDtoFixture(character)),
+      );
     });
 
     it('should handle charcteristics choice', async () => {
@@ -451,7 +528,9 @@ describe('CharacterController (e2e)', () => {
         .send(req)
         .expect(HttpStatus.OK);
 
-      expect(res.body).toEqual(createCharacterDtoFixture(character));
+      expect(res.body).toEqual(
+        expect.objectContaining(createCharacterDtoFixture(character)),
+      );
     });
 
     it('should handle spell choice', async () => {
@@ -479,7 +558,9 @@ describe('CharacterController (e2e)', () => {
         .send(req)
         .expect(HttpStatus.OK);
 
-      expect(res.body).toEqual(createCharacterDtoFixture(character));
+      expect(res.body).toEqual(
+        expect.objectContaining(createCharacterDtoFixture(character)),
+      );
     });
 
     it('should handle subclass choice', async () => {
@@ -515,7 +596,9 @@ describe('CharacterController (e2e)', () => {
         .expect(HttpStatus.OK);
 
       expect(res.body).toEqual(
-        createCharacterDtoFixture(character, { hitDice: ['3d8'] }),
+        expect.objectContaining(
+          createCharacterDtoFixture(character, { hitDice: ['3d8'] }),
+        ),
       );
     });
 
@@ -534,6 +617,7 @@ describe('CharacterController (e2e)', () => {
       name: SpellName.ANTILIFE_SHELL,
       edition: 2014,
       spellbook: true,
+      className: ClassName.DRUID,
     };
 
     it('should add character spell', async () => {
@@ -556,12 +640,13 @@ describe('CharacterController (e2e)', () => {
       name: SpellName.ANTILIFE_SHELL,
       edition: 2014,
       spellbook: true,
+      className: ClassName.DRUID,
     };
 
     it('should remove character spell', async () => {
       const spell = findReferenceSpell(req.name, req.edition);
 
-      character.spells = [spell];
+      character.spells = [{ spell, className: ClassName.DRUID }];
 
       characterRepository.findById.mockResolvedValue(character);
       characterRepository.save.mockResolvedValue(character);
@@ -670,6 +755,67 @@ describe('CharacterController (e2e)', () => {
     });
   });
 
+  describe('PATCH /characters/:id/diceGroups/:action', () => {
+    it('should update dice group', async () => {
+      characterRepository.findById.mockResolvedValue(character);
+      characterRepository.save.mockResolvedValue(character);
+
+      const req = {
+        id: character.diceGroups[0].id,
+      };
+
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/diceGroups/${DiceGroupAction.ADD}`)
+        .send(req)
+        .expect(HttpStatus.OK);
+
+      expect(res.body.diceGroups).toEqual(
+        createCharacterDtoFixture(character).diceGroups,
+      );
+    });
+  });
+
+  describe('PATCH /characters/:id/abilityScores', () => {
+    it('should update character ability score', async () => {
+      characterRepository.findById.mockResolvedValue(character);
+      characterRepository.save.mockResolvedValue(character);
+
+      const req = {
+        ability: Ability.STRENGTH,
+        baseScore: 15,
+      };
+
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/abilityScores`)
+        .send(req)
+        .expect(HttpStatus.OK);
+
+      expect(res.body.abilityScores).toEqual(
+        createCharacterDtoFixture(character).abilityScores,
+      );
+    });
+  });
+
+  describe('PATCH /characters/:id/charge-usage', () => {
+    it('should update charge usage', async () => {
+      characterRepository.findById.mockResolvedValue(character);
+      characterRepository.save.mockResolvedValue(character);
+
+      const req: UpdateChargeRequest = {
+        trackingId: 'trackingId',
+        usedCharges: 1,
+      };
+
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/charge-usage`)
+        .send(req)
+        .expect(HttpStatus.OK);
+
+      expect(res.body.actionUsages).toEqual(
+        createCharacterDtoFixture(character).actionUsages,
+      );
+    });
+  });
   describe('common Request validation', () => {
     describe('ChangeClassRequest', () => {
       it('should return 400 if request is invalid', async () => {

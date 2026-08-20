@@ -1,9 +1,9 @@
-import { InventoryEquipRulesService } from 'src/equipment/application/inventory-equip-rules.service';
 import { CharacterRepository } from 'src/character/domain/character-repository';
+import { InventoryEquipRulesService } from 'src/equipment/application/inventory-equip-rules.service';
 import { ArmorType } from '~dtos/enums/armor-type';
 import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
-import { FeatName } from '~dtos/enums/feat-name';
 import { WeaponProperty } from '~dtos/enums/equipment/weapon-classification';
+import { FeatName } from '~dtos/enums/feat-name';
 import { getReferenceEquipment } from '~dtos/utils/equipmentUtils';
 import { createInventoryFixture } from '../domain/inventory.fixture';
 
@@ -200,7 +200,9 @@ describe('InventoryEquipRulesService - weapon rules', () => {
 
     characterRepository.findById.mockResolvedValue({
       choices: {
-        classSelection: [{ id: 'feat-choice', value: FeatName.DUAL_WIELDER, level: 4 }],
+        classSelection: [
+          { id: 'feat-choice', value: FeatName.DUAL_WIELDER, level: 4 },
+        ],
         background: [],
         species: [],
         abilityScores: [],
@@ -306,6 +308,48 @@ describe('InventoryEquipRulesService - weapon rules', () => {
       false,
     );
     expect(inventory.items.find((i) => i.id === 'weapon-2')?.isEquipped).toBe(
+      true,
+    );
+  });
+
+  it('should prioritize the selected armor when it is after another equipped armor', async () => {
+    const inventory = createInventoryFixture();
+
+    inventory.items = [
+      {
+        id: 'armor-1',
+        name: 'Leather Armor',
+        quantity: 1,
+        isEquipped: true,
+      },
+      {
+        id: 'armor-2',
+        name: 'Chain Mail',
+        quantity: 1,
+        isEquipped: true,
+      },
+    ];
+
+    (getReferenceEquipment as jest.Mock).mockImplementation((item) => {
+      if (item.name === 'Leather Armor' || item.name === 'Chain Mail') {
+        return {
+          equipmentType: EquipmentType.ARMOR,
+          armorCategory: { armorType: ArmorType.LIGHT },
+        };
+      }
+
+      return { isContainer: false };
+    });
+
+    await service.normalizeEquippedItems(
+      inventory,
+      inventory.items[1], // Chain Mail = prioritizedItem
+    );
+
+    expect(inventory.items.find((i) => i.id === 'armor-1')?.isEquipped).toBe(
+      false,
+    );
+    expect(inventory.items.find((i) => i.id === 'armor-2')?.isEquipped).toBe(
       true,
     );
   });

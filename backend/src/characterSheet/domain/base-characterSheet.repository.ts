@@ -18,6 +18,20 @@ import {
   OverrideSpeed,
 } from './characterSheet';
 
+export type PrismaSkill = {
+  overrideScore: OverrideScore;
+  magicBonus: OverrideScore;
+  additionalBonus: OverrideScore;
+  proficiencyLevel: {
+    level?: string;
+    notes?: string;
+  };
+  statOverride: {
+    ability?: string;
+    notes?: string;
+  };
+};
+
 export type CharacterSheetBaseData = {
   id: string;
   characterId: string;
@@ -57,16 +71,7 @@ export type CharacterSheetBaseData = {
     passiveInvestigation: OverrideScore;
     passiveInsight: OverrideScore;
   } & Record<SightType, OverrideRange>;
-  skills: Record<
-    string,
-    {
-      overrideScore: OverrideScore;
-      magicBonus: OverrideScore;
-      additionalBonus: OverrideScore;
-      proficiencyLevel: { level?: string; notes?: string };
-      statOverride: { ability?: string; notes?: string };
-    }
-  >;
+  skills: Record<string, PrismaSkill>;
   proficiencies: {
     armor: { name: string; notes?: string }[];
     weapons: { name: string; notes?: string }[];

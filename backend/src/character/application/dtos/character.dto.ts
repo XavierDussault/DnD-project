@@ -9,8 +9,11 @@ import {
   HealthPoints,
   PreferenceOptions,
   Proficiencies,
+  ResourceUsage,
+  SpellSlotUsage,
 } from '~dtos/dto/character-dto';
 import { AbilityGenerationMethod } from '~dtos/enums/ability-generation-method';
+import { ClassName } from '~dtos/enums/class-name';
 import { Condition } from '~dtos/enums/conditions';
 import { DamageType } from '~dtos/enums/damage-type';
 import { Size } from '~dtos/enums/size';
@@ -35,8 +38,8 @@ export class CharacterDto implements Character {
     public hitDice: string[],
     public choices: Choices,
     public proficiencies: Proficiencies,
-    public spells: Spell[],
-    public spellbook: Spell[],
+    public spells: { spell: Spell; className: ClassName }[],
+    public spellbook: { spell: Spell; className: ClassName }[],
     public abilityScores: AbilityScores,
     public sight: Sights,
     public conditionAdvantage: Condition[],
@@ -45,6 +48,8 @@ export class CharacterDto implements Character {
     public damageImmunity: DamageType[],
     public speed: Speeds,
     public diceGroups: DiceGroup[],
+    public actionUsages: ResourceUsage[],
+    public spellSlotUsages: SpellSlotUsage[],
     public inventoryId: string,
     public characterSheetId: string,
     public abilityGenerationMethod?: AbilityGenerationMethod,

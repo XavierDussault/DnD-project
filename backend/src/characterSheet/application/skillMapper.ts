@@ -7,6 +7,7 @@ import { LanguageName } from '~dtos/enums/languages/language-name';
 import { ProficiencyLevel } from '~dtos/enums/Proficiency-level';
 import { SkillName } from '~dtos/enums/skill-name';
 import { SpeedType } from '~dtos/enums/speed-type';
+import { PrismaSkill } from '../domain/base-characterSheet.repository';
 import {
   CharacterProficiencies,
   OverrideSavingThrow,
@@ -26,7 +27,7 @@ const skillNameToPrismaKey = (skillName: SkillName): string => {
     [SkillName.INSIGHT]: 'Insight',
     [SkillName.INTIMIDATION]: 'Intimidation',
     [SkillName.INVESTIGATION]: 'Investigation',
-    [SkillName.MEDECINE]: 'Medicine',
+    [SkillName.MEDICINE]: 'Medicine',
     [SkillName.NATURE]: 'Nature',
     [SkillName.PERCEPTION]: 'Perception',
     [SkillName.PERFORMANCE]: 'Performance',
@@ -50,7 +51,7 @@ const prismaKeyToSkillName = (prismaKey: string): SkillName => {
     Insight: SkillName.INSIGHT,
     Intimidation: SkillName.INTIMIDATION,
     Investigation: SkillName.INVESTIGATION,
-    Medicine: SkillName.MEDECINE,
+    Medicine: SkillName.MEDICINE,
     Nature: SkillName.NATURE,
     Perception: SkillName.PERCEPTION,
     Performance: SkillName.PERFORMANCE,
@@ -65,8 +66,8 @@ const prismaKeyToSkillName = (prismaKey: string): SkillName => {
 
 export const transformSkillsToPrisma = (
   skills: Record<SkillName, OverrideSkill>,
-): Record<string, OverrideSkill> => {
-  const transformed: Record<string, OverrideSkill> = {};
+): Record<string, PrismaSkill> => {
+  const transformed: Record<string, PrismaSkill> = {};
   for (const [skillName, skillData] of Object.entries(skills)) {
     const prismaKey = skillNameToPrismaKey(skillName as SkillName);
     transformed[prismaKey] = skillData;

@@ -1,20 +1,36 @@
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
+import { ClassName } from '~dtos/enums/class-name';
 import Spell from '~dtos/types/spell.type';
 import { equalsSpell, findReferenceSpell } from '~dtos/utils/spellsUtils';
 import { addOrUpdateItem, removeItem } from '../../character.utils';
 
 export class CharacterSpellService {
-  addSpell(spellList: Spell[], spellName: SpellName) {
+  addSpell(
+    spellList: { spell: Spell; className: ClassName }[],
+    spellName: SpellName,
+    classsName: ClassName,
+  ) {
     return addOrUpdateItem(
       spellList,
-      (spell) => spell.name === spellName,
-      findReferenceSpell(spellName),
+      ({ spell, className }) =>
+        spell.name === spellName && className === classsName,
+      {
+        spell: findReferenceSpell(spellName),
+        className: classsName,
+      },
     );
   }
 
-  removeSpell(spellList: Spell[], spellName: SpellName) {
-    return removeItem(spellList, (spell) =>
-      equalsSpell(spell, findReferenceSpell(spellName)),
+  removeSpell(
+    spellList: { spell: Spell; className: ClassName }[],
+    spellName: SpellName,
+    characterClass: ClassName,
+  ) {
+    return removeItem(
+      spellList,
+      ({ spell, className }) =>
+        equalsSpell(spell, findReferenceSpell(spellName)) &&
+        className === characterClass,
     );
   }
 }

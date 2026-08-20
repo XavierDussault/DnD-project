@@ -1,18 +1,26 @@
 import { UpdateChoiceRequest } from 'src/character/api/requests/update-choice-request';
-import { CharacterChoiceService } from 'src/character/application/choice/character-choices.service';
+import { CharacterActionUsageService } from 'src/character/application/character-action-usage.service';
 import { CharacterProficiencyService } from 'src/character/application/character-proficiencies.service';
-import { Character } from 'src/character/domain/character';
-import { CharacterClass } from '~dtos/constants/classes/character-class';
-import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
-import { findReferenceSpell } from '~dtos/utils/spellsUtils';
+import { CharacterChoiceService } from 'src/character/application/choice/character-choices.service';
 import { ChoiceValidationService } from 'src/character/application/choice/choice-validation.service';
+import { Character } from 'src/character/domain/character';
+import { UnhandledActionException } from 'src/errors/domain/unhandled-action-exception';
 import { createCharacterFixture } from 'test/character/domain/character-fixture';
+import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
+import { ClassName } from '~dtos/enums/class-name';
+import { CharacterClass } from '~dtos/types/character-class.type';
+import { findReferenceSpell } from '~dtos/utils/spellsUtils';
 
 describe('CharacterChoiceService', () => {
   const proficiencyService = {
     findProficiencyKey: jest.fn(),
     updateProficiencies: jest.fn(),
   } as unknown as jest.Mocked<CharacterProficiencyService>;
+
+  const actionUsageService = {
+    reconcileCharacterActionUsages: jest.fn(),
+    reconcileResourceUsages: jest.fn(),
+  } as unknown as jest.Mocked<CharacterActionUsageService>;
 
   const mockHandler = {
     supports: jest.fn(),
@@ -27,6 +35,7 @@ describe('CharacterChoiceService', () => {
     [mockHandler],
     proficiencyService,
     validationService,
+    actionUsageService,
   );
 
   describe('updateCharacterChoice', () => {
@@ -60,7 +69,7 @@ describe('CharacterChoiceService', () => {
           background: [],
           species: [],
           abilityScores: [],
-          equipment:[],
+          equipment: [],
         },
       });
 
@@ -83,14 +92,14 @@ describe('CharacterChoiceService', () => {
       ]);
     });
 
-    it('should update an existing choice if it exists (non-Humanoid)', () => {
+    it('should update an existing choice if it exists', () => {
       const character: Character = createCharacterFixture({
         choices: {
           classSelection: [{ id: 'choice-1', value: 'OldValue', level: 1 }],
           background: [],
           species: [],
           abilityScores: [],
-          equipment:[],
+          equipment: [],
         },
       });
 
@@ -120,7 +129,7 @@ describe('CharacterChoiceService', () => {
           classSelection: [],
           background: [],
           abilityScores: [],
-          equipment:[],
+          equipment: [],
         },
       });
 
@@ -151,7 +160,7 @@ describe('CharacterChoiceService', () => {
           classSelection: [],
           species: [],
           abilityScores: [],
-          equipment:[],
+          equipment: [],
         },
       });
 
@@ -170,7 +179,95 @@ describe('CharacterChoiceService', () => {
       expect(character.choices.background).toHaveLength(1);
       expect(character.choices.background[0].id).toBe('bg2');
     });
+
+    describe('updateCharacterChoice - error handling', () => {
+      beforeEach(() => {
+        mockHandler.supports.mockReturnValue(true);
+      });
+
+      it('should rethrow an error that has a status property unchanged', () => {
+        const character: Character = createCharacterFixture();
+        const request: UpdateChoiceRequest = {
+          id: 'choice-1',
+          value: 'SomeValue',
+          section: 'classSelection',
+          level: 1,
+          type: 'test',
+        };
+
+        class HttpLikeError extends Error {
+          status = 404;
+        }
+        const originalError = new HttpLikeError('Not found');
+        mockHandler.handle.mockImplementation(() => {
+          throw originalError;
+        });
+
+        expect(() =>
+          choiceService.updateCharacterChoice(character, request),
+        ).toThrow(originalError);
+
+        expect(
+          actionUsageService.reconcileCharacterActionUsages,
+        ).not.toHaveBeenCalled();
+      });
+
+      it('should wrap an unexpected Error into UnhandledActionException, preserving it as the cause', () => {
+        const character: Character = createCharacterFixture();
+        const request: UpdateChoiceRequest = {
+          id: 'choice-1',
+          value: 'SomeValue',
+          section: 'classSelection',
+          level: 1,
+          type: 'test',
+        };
+
+        const originalError = new Error('Something broke');
+        mockHandler.handle.mockImplementation(() => {
+          throw originalError;
+        });
+
+        let thrown: unknown;
+        try {
+          choiceService.updateCharacterChoice(character, request);
+        } catch (e) {
+          thrown = e;
+        }
+
+        expect(thrown).toBeInstanceOf(UnhandledActionException);
+        expect((thrown as Error).cause).toBe(originalError);
+        expect(
+          actionUsageService.reconcileCharacterActionUsages,
+        ).not.toHaveBeenCalled();
+      });
+
+      it('should wrap a non-Error value thrown during handling into UnhandledActionException without a cause', () => {
+        const character: Character = createCharacterFixture();
+        const request: UpdateChoiceRequest = {
+          id: 'choice-1',
+          value: 'SomeValue',
+          section: 'classSelection',
+          level: 1,
+          type: 'test',
+        };
+
+        mockHandler.handle.mockImplementation(() => {
+          throw 'plain string error';
+        });
+
+        let thrown: unknown;
+        try {
+          choiceService.updateCharacterChoice(character, request);
+        } catch (e) {
+          thrown = e;
+        }
+
+        expect(thrown).toBeInstanceOf(UnhandledActionException);
+        expect((thrown as Error).cause).toBeUndefined();
+      });
+    });
   });
+
   describe('removeHigherLevelChoices', () => {
     it('should remove choices above level and update proficiencies', () => {
       const character: Character = createCharacterFixture({
@@ -183,9 +280,14 @@ describe('CharacterChoiceService', () => {
           background: [],
           species: [],
           abilityScores: [],
-          equipment:[],
+          equipment: [],
         },
-        spells: [findReferenceSpell(SpellName.FIREBALL, 2014)],
+        spells: [
+          {
+            spell: findReferenceSpell(SpellName.FIREBALL, 2014),
+            className: ClassName.WIZARD,
+          },
+        ],
       });
 
       proficiencyService.findProficiencyKey.mockReturnValue('skills');
@@ -214,9 +316,14 @@ describe('CharacterChoiceService', () => {
           classSelection: [{ id: 'cls', level: 0, value: 'X' }],
           species: [],
           abilityScores: [],
-          equipment:[],
+          equipment: [],
         },
-        spells: [findReferenceSpell(SpellName.FIREBALL, 2014)],
+        spells: [
+          {
+            spell: findReferenceSpell(SpellName.FIREBALL, 2014),
+            className: ClassName.WIZARD,
+          },
+        ],
       });
 
       choiceService.clearAllSectionChoices(character, 'background');

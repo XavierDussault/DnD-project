@@ -52,6 +52,8 @@ model Character {
   damageResistance        String[]
   damageImmunity          String[]
   diceGroups              DiceGroup[]
+  actionUsages            ResourceUsage[]
+  spellSlotUsages         SpellSlotUsage[]
   inventoryId             String?
   inventory               Inventory?          @relation(fields: [inventoryId], references: [id])
   characterSheetId        String
@@ -114,8 +116,9 @@ type Proficiencies {
 }
 
 type Spell {
-  name    String
-  edition Int
+  name      String
+  edition   Int
+  className String
 }
 
 type AbilityScores {
@@ -186,6 +189,19 @@ type DiceGroup {
 
 type Dice {
   dice Int[]
+}
+
+type ResourceUsage {
+  trackingId String
+  chargeUsed Int
+  recharge   String
+}
+
+type SpellSlotUsage {
+  poolType   String
+  spellLevel Int
+  slotsUsed  Int
+  recharge   String
 }
 
 type InventoryCurrency {

@@ -1,10 +1,6 @@
 import { ClassName } from '~dtos/enums/class-name';
-import { SubClassName } from '~dtos/enums/subclass-name';
-import { CharacterClass, Class } from "~dtos/types/character-class.type";
-import {
-  findReferenceClass,
-  findReferenceSubClass,
-} from '~dtos/utils/classNameUtils';
+import { CharacterClass } from '~dtos/types/character-class.type';
+import { findReferenceClass } from '~dtos/utils/classNameUtils';
 import { Character, ClassLevel } from '../domain/character';
 
 export function addOrUpdateItem<T>(
@@ -34,11 +30,10 @@ export function getReferenceClass(
   edition?: number,
 ): { matchingClass: ClassLevel; referenceClass: CharacterClass } {
   let referenceClass = findReferenceClass(className, edition);
+  const matchingClass = character.classes.find(
+    (classLevel) => classLevel.name === className,
+  );
   if (!referenceClass) {
-    const matchingClass = character.classes.find(
-      (classLevel) => classLevel.name === className,
-    );
-
     referenceClass = findReferenceClass(
       matchingClass?.name,
       matchingClass?.edition,
@@ -46,41 +41,5 @@ export function getReferenceClass(
     return { matchingClass, referenceClass };
   }
 
-  return { matchingClass: null, referenceClass };
-}
-
-export function getClassesAndSubclasses(character: Character) {
-  const characterClasses: {
-    characterClass: CharacterClass;
-    level: number;
-  }[] = character.classes.map((characterClass) => ({
-    characterClass: findReferenceClass(
-      characterClass.name,
-      characterClass.edition,
-    ),
-    level: characterClass.level,
-  }));
-
-  const subClasses: {
-    characterClass: Class;
-    level: number;
-  }[] = character.choices.classSelection
-    .filter((choice) => choice.id.includes('subclass.'))
-    .map((choice) => {
-      const parentCharacterClass = characterClasses.find((characterClass) =>
-        characterClass.characterClass.subclasses.some(
-          (subclass) => subclass.name === choice.value,
-        ),
-      );
-
-      return {
-        characterClass: findReferenceSubClass(
-          choice.value as SubClassName,
-          parentCharacterClass.characterClass.edition,
-        ),
-        level: parentCharacterClass.level,
-      };
-    });
-
-  return { characterClasses, subClasses };
+  return { matchingClass: matchingClass ?? null, referenceClass };
 }

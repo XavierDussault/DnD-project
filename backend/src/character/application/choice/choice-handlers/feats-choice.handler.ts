@@ -1,21 +1,24 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { ChoiceHandler } from './choice.handler';
 import { UpdateChoiceRequest } from 'src/character/api/requests/update-choice-request';
 import { Character, Choice, Choices } from 'src/character/domain/character';
-import { FeatName } from '~dtos/enums/feat-name';
-import { CharacterProficiencyService } from '../../character-proficiencies.service';
-import { SKILLS } from '~dtos/constants/skills';
 import { TOOLS_2014 } from '~dtos/constants/equipment/tool';
+import { SKILLS } from '~dtos/constants/skills';
 import { Ability } from '~dtos/enums/ability';
-import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
 import { ClassFeatureName } from '~dtos/enums/class-feature-name';
+import { FeatName } from '~dtos/enums/feat-name';
+import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
 import { getReferenceFeat } from '~dtos/utils/speciesUtils';
+import { CharacterActionUsageService } from '../../character-action-usage.service';
+import { CharacterProficiencyService } from '../../character-proficiencies.service';
+import { ChoiceHandler } from './choice.handler';
 
 @Injectable()
 export class FeatChoiceHandler extends ChoiceHandler {
   constructor(
     @Inject(CharacterProficiencyService)
     private readonly proficiencyService: CharacterProficiencyService,
+    @Inject(CharacterActionUsageService)
+    private readonly actionUsageService: CharacterActionUsageService,
   ) {
     super();
   }
@@ -37,6 +40,7 @@ export class FeatChoiceHandler extends ChoiceHandler {
     } else if (this.isFeatSubChoice(newChoice.id)) {
       this.handleSubFeatChange(character, newChoice, existingChoice);
     }
+    this.actionUsageService.reconcileResourceUsages(character);
   }
 
   private handleMainFeatChange(

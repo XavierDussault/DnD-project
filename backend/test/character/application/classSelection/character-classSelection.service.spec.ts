@@ -1,14 +1,15 @@
-import { ClassName } from '~dtos/enums/class-name';
-import { CharacterClassSelectionService } from 'src/character/application/classSelection/character-classSelection.service';
-import { CharacterChoiceService } from 'src/character/application/choice/character-choices.service';
+import { Test } from '@nestjs/testing';
+import { SpellRequest } from 'src/character/api/requests/spell-request';
+import { CharacterActionUsageService } from 'src/character/application/character-action-usage.service';
 import { CharacterProficiencyService } from 'src/character/application/character-proficiencies.service';
+import { CharacterChoiceService } from 'src/character/application/choice/character-choices.service';
+import { CharacterClassSelectionService } from 'src/character/application/classSelection/character-classSelection.service';
 import { CharacterSpellService } from 'src/character/application/classSelection/spells/character-spells.service';
 import { createCharacterFixture } from 'test/character/domain/character-fixture';
-import { SpellRequest } from 'src/character/api/requests/spell-request';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
-import { findReferenceSpell } from '~dtos/utils/spellsUtils';
-import { Test } from '@nestjs/testing';
 import { XP_TABLE } from '~dtos/constants/xp-table';
+import { ClassName } from '~dtos/enums/class-name';
+import { findReferenceSpell } from '~dtos/utils/spellsUtils';
 
 describe('CharacterClassSelectionService', () => {
   let classService: CharacterClassSelectionService;
@@ -25,6 +26,11 @@ describe('CharacterClassSelectionService', () => {
   };
   const spellService = { addSpell: jest.fn(), removeSpell: jest.fn() };
 
+  const actionUsageService = {
+    reconcileCharacterActionUsages: jest.fn(),
+    reconcileResourceUsages: jest.fn(),
+  };
+
   beforeEach(async () => {
     const moduleSetup = Test.createTestingModule({
       providers: [
@@ -34,6 +40,7 @@ describe('CharacterClassSelectionService', () => {
           useValue: choiceService,
         },
         { provide: CharacterProficiencyService, useValue: proficiencyService },
+        { provide: CharacterActionUsageService, useValue: actionUsageService },
         { provide: CharacterSpellService, useValue: spellService },
       ],
     });
@@ -177,8 +184,18 @@ describe('CharacterClassSelectionService', () => {
     it('should remove a class, clear proficiencies, choices and spells', async () => {
       const character = createCharacterFixture({
         classes: [{ name: ClassName.CLERIC, level: 2, edition: 2014 }],
-        spells: [findReferenceSpell(SpellName.CURE_WOUNDS, 2014)],
-        spellbook: [findReferenceSpell(SpellName.CURE_WOUNDS, 2014)],
+        spells: [
+          {
+            spell: findReferenceSpell(SpellName.CURE_WOUNDS, 2014),
+            className: ClassName.CLERIC,
+          },
+        ],
+        spellbook: [
+          {
+            spell: findReferenceSpell(SpellName.CURE_WOUNDS, 2014),
+            className: ClassName.CLERIC,
+          },
+        ],
       });
 
       await classService.removeCharacterClass(character, ClassName.CLERIC);
@@ -200,6 +217,7 @@ describe('CharacterClassSelectionService', () => {
         name: SpellName.FIRE_BOLT,
         edition: 2014,
         spellbook: false,
+        className: ClassName.WIZARD,
       };
 
       await classService.learnSpell(character, request);
@@ -212,6 +230,7 @@ describe('CharacterClassSelectionService', () => {
         name: SpellName.FIREBALL,
         edition: 2014,
         spellbook: false,
+        className: ClassName.WIZARD,
       };
 
       await classService.learnSpell(character, request);
@@ -224,6 +243,7 @@ describe('CharacterClassSelectionService', () => {
         name: SpellName.FIREBALL,
         edition: 2014,
         spellbook: true,
+        className: ClassName.WIZARD,
       };
 
       await classService.learnSpell(character, request);
@@ -238,16 +258,27 @@ describe('CharacterClassSelectionService', () => {
           species: [],
           background: [],
           abilityScores: [],
-          equipment:[],
+          equipment: [],
         },
-        spells: [findReferenceSpell(SpellName.FIREBALL, 2014)],
-        spellbook: [findReferenceSpell(SpellName.FIREBALL, 2014)],
+        spells: [
+          {
+            spell: findReferenceSpell(SpellName.FIREBALL, 2014),
+            className: ClassName.WIZARD,
+          },
+        ],
+        spellbook: [
+          {
+            spell: findReferenceSpell(SpellName.FIREBALL, 2014),
+            className: ClassName.WIZARD,
+          },
+        ],
       });
 
       const request: SpellRequest = {
         name: SpellName.FIREBALL,
         edition: 2014,
         spellbook: false,
+        className: ClassName.WIZARD,
       };
 
       await classService.removeSpell(character, request);
@@ -263,16 +294,27 @@ describe('CharacterClassSelectionService', () => {
           species: [],
           background: [],
           abilityScores: [],
-          equipment:[],
+          equipment: [],
         },
-        spells: [findReferenceSpell(SpellName.FIREBALL, 2014)],
-        spellbook: [findReferenceSpell(SpellName.FIREBALL, 2014)],
+        spells: [
+          {
+            spell: findReferenceSpell(SpellName.FIREBALL, 2014),
+            className: ClassName.WIZARD,
+          },
+        ],
+        spellbook: [
+          {
+            spell: findReferenceSpell(SpellName.FIREBALL, 2014),
+            className: ClassName.WIZARD,
+          },
+        ],
       });
 
       const request: SpellRequest = {
         name: SpellName.FIREBALL,
         edition: 2014,
         spellbook: true,
+        className: ClassName.WIZARD,
       };
 
       await classService.removeSpell(character, request);

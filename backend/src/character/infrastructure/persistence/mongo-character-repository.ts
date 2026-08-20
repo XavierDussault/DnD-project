@@ -65,7 +65,7 @@ export interface CharacterModel {
     savingThrows: string[];
     languages: string[];
   };
-  spells: Array<{ name: string; edition: number }>;
+  spells: Array<{ name: string; edition: number; className: string }>;
   spellbook: Array<{ name: string; edition: number }>;
   abilityGenerationMethod?: string | null;
   abilityScores: Record<
@@ -85,6 +85,17 @@ export interface CharacterModel {
   damageResistance: string[];
   damageImmunity: string[];
   diceGroups: Array<{ id: string; rolls: Array<{ dice: number[] }> }>;
+  actionUsages: Array<{
+    trackingId: string;
+    chargeUsed: number;
+    recharge: string;
+  }>;
+  spellSlotUsages: Array<{
+    poolType: string;
+    spellLevel: number;
+    slotsUsed: number;
+    recharge: string;
+  }>;
   inventoryId: string;
 }
 

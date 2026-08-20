@@ -1,13 +1,14 @@
 import { Inject, Injectable } from '@nestjs/common';
+import { UpdateChoiceRequest } from 'src/character/api/requests/update-choice-request';
 import { UnhandledActionException } from 'src/errors/domain/unhandled-action-exception';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
 import { Choices } from '~dtos/dto/character-dto';
 import { SubClassFeatureName } from '~dtos/enums/subclass-feature-name';
-import { UpdateChoiceRequest } from '~dtos/requests/character/update-choice-request';
-import { CharacterClass } from "~dtos/types/character-class.type";
+import { CharacterClass } from '~dtos/types/character-class.type';
 import { findMaxSpellLevel, findReferenceSpell } from '~dtos/utils/spellsUtils';
 import { CHOICE_HANDLERS } from '../../choice-handler.token';
 import { Character, Choice } from '../../domain/character';
+import { CharacterActionUsageService } from '../character-action-usage.service';
 import { CharacterProficiencyService } from '../character-proficiencies.service';
 import { ChoiceHandler } from './choice-handlers/choice.handler';
 import { ChoiceValidationService } from './choice-validation.service';
@@ -21,6 +22,8 @@ export class CharacterChoiceService {
     private readonly proficiencyService: CharacterProficiencyService,
     @Inject(ChoiceValidationService)
     private readonly validationService: ChoiceValidationService,
+    @Inject(CharacterActionUsageService)
+    private readonly actionUsageService: CharacterActionUsageService,
   ) {}
 
   updateCharacterChoice(character: Character, request: UpdateChoiceRequest) {
@@ -61,6 +64,8 @@ export class CharacterChoiceService {
         { cause: e instanceof Error ? e : undefined },
       );
     }
+
+    this.actionUsageService.reconcileCharacterActionUsages(character);
   }
 
   removeHigherLevelChoices(
@@ -89,7 +94,7 @@ export class CharacterChoiceService {
 
     this.removeInvalidChoices(character);
 
-    character.spells = character.spells.filter((spell) =>
+    character.spells = character.spells.filter(({ spell }) =>
       this.findHigherLevelSpells(
         referenceClass,
         newLevel,

@@ -3,6 +3,7 @@ import { AccountRepository } from 'src/account/domain/account-repository';
 import { ExternalAuthModule } from 'src/auth/external-auth.module';
 import { GoogleOAuth2 } from 'src/auth/infrastructure/google-oauth2';
 import { CharacterRepository } from 'src/character/domain/character-repository';
+import { CharacterSheetRepository } from 'src/characterSheet/domain/characterSheet.repository';
 import { BaseConfig } from 'src/config/base.config';
 import { InventoryRepository } from 'src/equipment/domain/inventory-repository';
 import { FirestoreService } from 'src/firebase/firestore.service';
@@ -65,7 +66,12 @@ export const overrideDb: ModuleFixture = (builder) => {
   builder.overrideProvider(InventoryRepository).useValue({
     save: jest.fn(),
     findById: jest.fn(),
+    deleteById: jest.fn(),
   } as jest.Mocked<InventoryRepository>);
+  builder.overrideProvider(CharacterSheetRepository).useValue({
+    save: jest.fn(),
+    findById: jest.fn(),
+  } as jest.Mocked<CharacterSheetRepository>);
   return (token) => {
     if (token === AccountRepository) {
       return {
@@ -87,7 +93,14 @@ export const overrideDb: ModuleFixture = (builder) => {
       return {
         save: jest.fn(),
         findById: jest.fn(),
+        deleteById: jest.fn(),
       } as jest.Mocked<InventoryRepository>;
+    }
+    if (token === CharacterSheetRepository) {
+      return {
+        save: jest.fn(),
+        findById: jest.fn(),
+      } as jest.Mocked<CharacterSheetRepository>;
     }
     if (token === PeopleRepository) {
       return {};

@@ -8,6 +8,7 @@ import { FeatName } from '~dtos/enums/feat-name';
 import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
 import { Class } from '~dtos/types/character-class.type';
 import DamageTypeDefense from '~dtos/types/damage-type-defense.type';
+import { getClassesAndSubclasses } from '~dtos/utils/classNameUtils';
 import {
   findGlobalSpecies,
   mergeSpeciesFeatures,
@@ -19,7 +20,6 @@ import {
   Choices,
   ClassLevel,
 } from '../domain/character';
-import { getClassesAndSubclasses } from './character.utils';
 
 @Injectable()
 export class CharacterStatsService {
@@ -152,13 +152,13 @@ export class CharacterStatsService {
   }
 
   private mapClassesToResistancesAndImmunities(
-    characterClasses: { characterClass: Class; level: number }[],
+    characterClasses: { characterClass?: Class; level?: number }[],
     attribute: 'conditionImmunity' | 'damageResistance' | 'damageImmunity',
   ): (DamageTypeDefense | Condition)[] {
     return characterClasses.flatMap(
       (characterClass) =>
-        characterClass.characterClass[attribute]
-          ?.filter((r) => r.level <= characterClass.level)
+        characterClass.characterClass?.[attribute]
+          ?.filter((r) => (characterClass.level ?? 0) >= r.level)
           .map((r) => r.types)
           .flat(),
     );

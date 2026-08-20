@@ -1,4 +1,5 @@
 import { Test } from '@nestjs/testing';
+import { CharacterActionUsageService } from 'src/character/application/character-action-usage.service';
 import { CharacterProficiencyService } from 'src/character/application/character-proficiencies.service';
 import { CharacterSpeciesService } from 'src/character/application/character-species.service';
 import { CharacterChoiceService } from 'src/character/application/choice/character-choices.service';
@@ -19,6 +20,7 @@ describe('CharacterSpeciesService', () => {
     clearAllSectionChoices: jest.fn(),
     removeInvalidChoices: jest.fn(),
   };
+  const actionUsageService = { reconcileResourceUsages: jest.fn() };
 
   let referenceSpecies: SpecieCore;
 
@@ -32,6 +34,7 @@ describe('CharacterSpeciesService', () => {
         },
         { provide: CharacterProficiencyService, useValue: proficiencyService },
         { provide: CharacterChoiceService, useValue: choiceService },
+        { provide: CharacterActionUsageService, useValue: actionUsageService },
       ],
     });
 
@@ -81,7 +84,13 @@ describe('CharacterSpeciesService', () => {
         referenceSpecies.edition,
       );
 
-      expect(character.speed).toEqual(30);
+      expect(character.speed).toEqual({
+        Burrowing: 0,
+        Climbing: 0,
+        Flying: 0,
+        Swimming: 0,
+        Walking: 30,
+      });
     });
 
     it('should assign greatest dakvision value', () => {
@@ -124,7 +133,7 @@ describe('CharacterSpeciesService', () => {
     });
 
     it('should reassign abilityScores with total modifiers', () => {
-      const character = createCharacterFixture();
+      const character = createCharacterFixture({ species: undefined });
 
       speciesService.changeSpecies(
         character,

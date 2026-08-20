@@ -1,17 +1,33 @@
-import { Ability } from '~dtos/enums/ability';
-import { CLASSES } from '~dtos/constants/classes/character-class';
-import { ClassName } from '~dtos/enums/class-name';
 import { CharacterStatsService } from 'src/character/application/character-stats.service';
-import { createCharacterFixture } from '../domain/character-fixture';
-import { SpeciesName } from '~dtos/enums/species/species-name';
-import { FeatName } from '~dtos/enums/feat-name';
 import { AbilityScores } from 'src/character/domain/character';
+import { CLASSES } from '~dtos/constants/classes/character-class';
+import { Ability } from '~dtos/enums/ability';
+import { ClassName } from '~dtos/enums/class-name';
+import { Condition } from '~dtos/enums/conditions';
+import { DamageType } from '~dtos/enums/damage-type';
+import { FeatName } from '~dtos/enums/feat-name';
+import { SpeciesName } from '~dtos/enums/species/species-name';
+import { getClassesAndSubclasses } from '~dtos/utils/classNameUtils';
+import { createCharacterFixture } from '../domain/character-fixture';
+
+jest.mock('~dtos/utils/classNameUtils', () => ({
+  getClassesAndSubclasses: jest.fn(),
+}));
 
 describe('CharacterStatsService', () => {
   let service: CharacterStatsService;
+  const mockedGetClassesAndSubclasses = getClassesAndSubclasses as jest.Mock;
 
   beforeEach(() => {
     service = new CharacterStatsService();
+    mockedGetClassesAndSubclasses.mockReturnValue({
+      characterClasses: [],
+      subClasses: [],
+    });
+  });
+
+  afterEach(() => {
+    jest.clearAllMocks();
   });
 
   describe('getHitDice', () => {
@@ -64,7 +80,7 @@ describe('CharacterStatsService', () => {
         classSelection: [],
         species: [],
         abilityScores: [],
-        equipment:[],
+        equipment: [],
       };
 
       const result = service.calculateAbilityScores(choices, abilityScores);
@@ -92,7 +108,7 @@ describe('CharacterStatsService', () => {
           { id: 'abilityScores.Wisdom', value: Ability.WISDOM, level: 1 },
         ],
         abilityScores: [],
-        equipment:[],
+        equipment: [],
       };
 
       const result = service.calculateAbilityScores(choices, abilityScores);
@@ -125,7 +141,7 @@ describe('CharacterStatsService', () => {
         classSelection: [],
         species: [],
         abilityScores: [],
-        equipment:[],
+        equipment: [],
       };
 
       const result = service.calculateAbilityScores(choices, abilityScores);
@@ -140,7 +156,13 @@ describe('CharacterStatsService', () => {
       });
 
       const result = service.calculateSpeed(character);
-      expect(result).toBe(30);
+      expect(result).toEqual({
+        Burrowing: 0,
+        Climbing: 0,
+        Flying: 0,
+        Swimming: 0,
+        Walking: 30,
+      });
     });
 
     it('should use Fleet of Foot speed if present', () => {
@@ -149,7 +171,13 @@ describe('CharacterStatsService', () => {
       });
 
       const result = service.calculateSpeed(character);
-      expect(result).toBe(35);
+      expect(result).toEqual({
+        Burrowing: 0,
+        Climbing: 0,
+        Flying: 0,
+        Swimming: 0,
+        Walking: 35,
+      });
     });
 
     it('should add +10 if Mobile feat is selected', () => {
@@ -162,12 +190,18 @@ describe('CharacterStatsService', () => {
           ],
           background: [],
           abilityScores: [],
-          equipment:[],
+          equipment: [],
         },
       });
 
       const result = service.calculateSpeed(character);
-      expect(result).toBe(40);
+      expect(result).toEqual({
+        Burrowing: 10,
+        Climbing: 10,
+        Flying: 10,
+        Swimming: 10,
+        Walking: 40,
+      });
     });
 
     it('should combine Fleet of Foot and Mobile feat', () => {
@@ -180,12 +214,216 @@ describe('CharacterStatsService', () => {
           species: [],
           background: [],
           abilityScores: [],
-          equipment:[],
+          equipment: [],
         },
       });
 
       const result = service.calculateSpeed(character);
-      expect(result).toBe(45);
+      expect(result).toEqual({
+        Burrowing: 10,
+        Climbing: 10,
+        Flying: 10,
+        Swimming: 10,
+        Walking: 45,
+      });
+    });
+  });
+
+  describe('getClassConditionModifiers', () => {
+    it('should include a condition immunity when the level requirement is met', () => {
+      mockedGetClassesAndSubclasses.mockReturnValue({
+        characterClasses: [
+          {
+            characterClass: {
+              conditionImmunity: [{ level: 5, types: [Condition.CHARMED] }],
+            },
+            level: 5,
+          },
+        ],
+        subClasses: [],
+      });
+
+      const character = createCharacterFixture();
+
+      const result = service.getClassConditionModifiers(character);
+
+      expect(result).toEqual([Condition.CHARMED]);
+    });
+
+    it('should exclude a condition immunity when the level requirement is not met', () => {
+      mockedGetClassesAndSubclasses.mockReturnValue({
+        characterClasses: [
+          {
+            characterClass: {
+              conditionImmunity: [{ level: 10, types: [Condition.POISONED] }],
+            },
+            level: 5,
+          },
+        ],
+        subClasses: [],
+      });
+
+      const character = createCharacterFixture();
+
+      const result = service.getClassConditionModifiers(character);
+
+      expect(result).toEqual([]);
+    });
+
+    it('should merge and deduplicate conditions coming from classes and subclasses', () => {
+      mockedGetClassesAndSubclasses.mockReturnValue({
+        characterClasses: [
+          {
+            characterClass: {
+              conditionImmunity: [
+                { level: 1, types: [Condition.CHARMED, Condition.FRIGHTENED] },
+              ],
+            },
+            level: 1,
+          },
+        ],
+        subClasses: [
+          {
+            characterClass: {
+              conditionImmunity: [{ level: 3, types: [Condition.FRIGHTENED] }],
+            },
+            level: 3,
+          },
+        ],
+      });
+
+      const character = createCharacterFixture();
+
+      const result = service.getClassConditionModifiers(character);
+
+      expect(result).toHaveLength(2);
+      expect(result).toEqual(
+        expect.arrayContaining([Condition.CHARMED, Condition.FRIGHTENED]),
+      );
+    });
+
+    it('should return an empty array when there are no character classes', () => {
+      const character = createCharacterFixture();
+
+      const result = service.getClassConditionModifiers(character);
+
+      expect(result).toEqual([]);
+    });
+
+    it('should ignore entries where characterClass is undefined', () => {
+      mockedGetClassesAndSubclasses.mockReturnValue({
+        characterClasses: [{ characterClass: undefined, level: 5 }],
+        subClasses: [],
+      });
+
+      const character = createCharacterFixture();
+
+      const result = service.getClassConditionModifiers(character);
+
+      expect(result).toEqual([]);
+    });
+  });
+
+  describe('getClassDamageTypeModifiers', () => {
+    it('should include a damage resistance when the level requirement is met', () => {
+      mockedGetClassesAndSubclasses.mockReturnValue({
+        characterClasses: [
+          {
+            characterClass: {
+              damageResistance: [
+                { level: 1, types: [{ type: DamageType.FIRE }] },
+              ],
+            },
+            level: 1,
+          },
+        ],
+        subClasses: [],
+      });
+
+      const character = createCharacterFixture();
+
+      const result = service.getClassDamageTypeModifiers(
+        character,
+        'damageResistance',
+      );
+
+      expect(result).toEqual([DamageType.FIRE]);
+    });
+
+    it('should exclude a damage immunity when the level requirement is not met', () => {
+      mockedGetClassesAndSubclasses.mockReturnValue({
+        characterClasses: [
+          {
+            characterClass: {
+              damageImmunity: [
+                { level: 14, types: [{ type: DamageType.POISON }] },
+              ],
+            },
+            level: 10,
+          },
+        ],
+        subClasses: [],
+      });
+
+      const character = createCharacterFixture();
+
+      const result = service.getClassDamageTypeModifiers(
+        character,
+        'damageImmunity',
+      );
+
+      expect(result).toEqual([]);
+    });
+
+    it('should merge and deduplicate damage types coming from classes and subclasses', () => {
+      mockedGetClassesAndSubclasses.mockReturnValue({
+        characterClasses: [
+          {
+            characterClass: {
+              damageResistance: [
+                {
+                  level: 1,
+                  types: [{ type: DamageType.FIRE }, { type: DamageType.COLD }],
+                },
+              ],
+            },
+            level: 1,
+          },
+        ],
+        subClasses: [
+          {
+            characterClass: {
+              damageResistance: [
+                { level: 3, types: [{ type: DamageType.COLD }] },
+              ],
+            },
+            level: 3,
+          },
+        ],
+      });
+
+      const character = createCharacterFixture();
+
+      const result = service.getClassDamageTypeModifiers(
+        character,
+        'damageResistance',
+      );
+
+      expect(result).toHaveLength(2);
+      expect(result).toEqual(
+        expect.arrayContaining([DamageType.FIRE, DamageType.COLD]),
+      );
+    });
+
+    it('should return an empty array when there are no character classes', () => {
+      const character = createCharacterFixture();
+
+      const result = service.getClassDamageTypeModifiers(
+        character,
+        'damageResistance',
+      );
+
+      expect(result).toEqual([]);
     });
   });
 });

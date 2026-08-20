@@ -15,8 +15,8 @@ import {
   CharacterClass,
   ProficienciesOptions,
   SubClass,
-} from "~dtos/types/character-class.type";
-import { Specie, SpecieCore } from "~dtos/types/species.type";
+} from '~dtos/types/character-class.type';
+import { Specie, SpecieCore } from '~dtos/types/species.type';
 import { Tool } from '~dtos/types/tool.type';
 import { findReferenceBackground } from '~dtos/utils/backgroundUtils';
 import {
@@ -135,7 +135,7 @@ export class CharacterProficiencyService {
       this.removeSubclassProficiencies(character, previousSubclass);
     }
     this.removeProficienciesFromSource(
-      referenceClass.proficiencies,
+      referenceClass?.proficiencies,
       character,
       'classSelection',
     );
@@ -149,7 +149,7 @@ export class CharacterProficiencyService {
     newLevel: number,
   ) {
     referenceClass.proficienciesUpgrades?.forEach((upgrade) => {
-      if (upgrade.level < newLevel) {
+      if (upgrade.level <= newLevel) {
         this.PROFICIENCY_KEYS.forEach((key) => {
           if (Array.isArray(upgrade.upgrades[key])) {
             upgrade.upgrades[key].forEach((prof) =>

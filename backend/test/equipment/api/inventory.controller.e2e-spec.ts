@@ -8,7 +8,7 @@ import { InventoryEquipRulesService } from 'src/equipment/application/inventory-
 import { InventoryService } from 'src/equipment/application/inventory.service';
 import { InventoryRepository } from 'src/equipment/domain/inventory-repository';
 import { InventoryModule } from 'src/equipment/inventory.module';
-import * as request from 'supertest';
+import request from 'supertest';
 import { createAccountFixture } from 'test/account/domain/account.fixture';
 import { setupE2ETest } from 'test/setup-e2e';
 import Equipment from '~dtos/constants/equipment/equipment';

@@ -15,7 +15,9 @@ import {
 import { HitPointsManagement } from '~dtos/enums/hit-points-management';
 import { Language } from '~dtos/enums/languages/languages';
 import { Size } from '~dtos/enums/size';
+import { SlotRecharge } from '~dtos/enums/slot-recharge';
 import { SpeciesName } from '~dtos/enums/species/species-name';
+import { SpellSlotPoolType } from '~dtos/enums/spell-slot-pool-type';
 import { Sights } from '~dtos/types/sights.type';
 import { Speeds } from '~dtos/types/speeds.type';
 import Spell from '~dtos/types/spell.type';
@@ -38,8 +40,8 @@ export interface Character {
   healthPoints: HeathPoints;
   choices: Choices;
   proficiencies: Proficiencies;
-  spells: Spell[];
-  spellbook: Spell[];
+  spells: { spell: Spell; className: ClassName }[];
+  spellbook: { spell: Spell; className: ClassName }[];
   abilityGenerationMethod?: AbilityGenerationMethod;
   abilityScores: AbilityScores;
   sight: Sights;
@@ -50,6 +52,8 @@ export interface Character {
   damageResistance: DamageType[];
   damageImmunity: DamageType[];
   diceGroups: DiceGroup[];
+  actionUsages: ResourceUsage[];
+  spellSlotUsages: SpellSlotUsage[];
   inventoryId: string;
   characterSheetId: string;
 }
@@ -121,3 +125,16 @@ export type DiceGroup = {
   id: string;
   rolls: { dice: number[] }[];
 };
+
+export interface ResourceUsage {
+  trackingId: string;
+  chargeUsed: number;
+  recharge: SlotRecharge;
+}
+
+export interface SpellSlotUsage {
+  poolType: SpellSlotPoolType;
+  spellLevel: number;
+  slotsUsed: number;
+  recharge: SlotRecharge;
+}

@@ -9,6 +9,7 @@ import { CharacterSpeciesService } from './application/character-species.service
 import { CharacterStatsService } from './application/character-stats.service';
 import { CharacterService } from './application/character.service';
 import { CharacterAbilityModule } from './character-ability.module';
+import { CharacterActionUsageModule } from './character-action-usage.module';
 import { CharacterChoiceModule } from './character-choice.module';
 import { CharacterClassModule } from './character-class.module';
 import { CharacterProficiencyModule } from './character-proficiency.module';
@@ -20,6 +21,7 @@ import { CharacterSpellFactoryModule } from './character-spell-factory.module';
     DatabaseModule.forRoot(),
     CharacterProficiencyModule,
     CharacterChoiceModule,
+    CharacterActionUsageModule,
     CharacterClassModule,
     CharacterAbilityModule,
     CharacterSpellFactoryModule,

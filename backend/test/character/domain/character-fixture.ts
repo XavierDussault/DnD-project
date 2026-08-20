@@ -10,6 +10,7 @@ export function createCharacterFixture(
     id: 'character-id',
     accountId: 'account-id',
     characterSheetId: 'character-sheet-id',
+    name: 'Character Name',
     xp: 0,
     maxLevel: 1,
     proficiencyBonus: 2,
@@ -50,7 +51,7 @@ export function createCharacterFixture(
       Wisdom: { bonus: 0 },
     },
     sight: {
-      Darkvision: 0,
+      Darkvision: 60,
       Blindsight: 0,
       Tremorsense: 0,
       Truesight: 0,
@@ -69,6 +70,8 @@ export function createCharacterFixture(
     ],
     inventoryId: 'inventory-id',
     speed: { Burrowing: 0, Climbing: 0, Flying: 0, Swimming: 0, Walking: 30 },
+    actionUsages: [],
+    spellSlotUsages: [],
     ...character,
   };
 }

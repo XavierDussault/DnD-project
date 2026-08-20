@@ -7,6 +7,7 @@ import {
   mergeSpeciesFeatures,
 } from '~dtos/utils/speciesUtils';
 import { Character } from '../domain/character';
+import { CharacterActionUsageService } from './character-action-usage.service';
 import { CharacterProficiencyService } from './character-proficiencies.service';
 import { CharacterChoiceService } from './choice/character-choices.service';
 @Injectable()
@@ -16,6 +17,8 @@ export class CharacterSpeciesService {
     private readonly proficiencyService: CharacterProficiencyService,
     @Inject(CharacterChoiceService)
     private readonly choiceService: CharacterChoiceService,
+    @Inject(CharacterActionUsageService)
+    private readonly actionUsageService: CharacterActionUsageService,
   ) {}
 
   async changeSpecies(
@@ -40,6 +43,7 @@ export class CharacterSpeciesService {
 
     this.choiceService.clearAllSectionChoices(character, 'species');
     this.choiceService.removeInvalidChoices(character);
+    this.actionUsageService.reconcileResourceUsages(character);
   }
 
   private updateSpeciesAttribute(

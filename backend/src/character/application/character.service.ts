@@ -19,6 +19,7 @@ import { RollDiceRequest } from '../api/requests/roll-dice-request';
 import { SpellRequest } from '../api/requests/spell-request';
 import { UpdateAbilityScoresRequest } from '../api/requests/update-ability-scores-request';
 import { UpdateCharacteristicsRequest } from '../api/requests/update-characteristics-request';
+import { UpdateChargeRequest } from '../api/requests/update-charge-request';
 import { UpdateChoiceRequest } from '../api/requests/update-choice-request';
 import { UpdateDiceGroupRequest } from '../api/requests/update-dice-group-request';
 import { UpdateHpRequest } from '../api/requests/update-hp-request';
@@ -31,6 +32,7 @@ import { TooMuchCharacterException } from '../domain/exceptions/too-much-charact
 import { UpdateDiceGroupStrategyFactory } from './abilityScores/action-strategy/update-dice-group-strategy.factory';
 import { CharacterAbilityService } from './abilityScores/character-ability.service';
 import { CharacterAssembler } from './assemblers/character.assembler';
+import { CharacterActionUsageService } from './character-action-usage.service';
 import { CharacterBackgroundService } from './character-background.service';
 import { CharacterSpeciesService } from './character-species.service';
 import { CharacterChoiceService } from './choice/character-choices.service';
@@ -65,6 +67,8 @@ export class CharacterService {
     private readonly inventoryService: InventoryService,
     @Inject(CharacterSheetService)
     private readonly characterSheetService: CharacterSheetService,
+    @Inject(CharacterActionUsageService)
+    private readonly actionUsageService: CharacterActionUsageService,
   ) {}
 
   async createCharacter(userId: string) {
@@ -170,19 +174,46 @@ export class CharacterService {
     className: ClassName,
     newLevel: number,
   ) {
-    return this.getAndUpdateCharacter(characterId, (character) =>
-      this.classService.updateCharacterClassLevel(
-        character,
-        className,
-        newLevel,
-      ),
+    const character = await this.getCharacter(characterId);
+
+    const hadDualWielder = character.choices.classSelection.some(
+      (choice) => choice.value === FeatName.DUAL_WIELDER,
     );
+
+    const characterDto = await this.getAndUpdateCharacter(characterId, (char) =>
+      this.classService.updateCharacterClassLevel(char, className, newLevel),
+    );
+    const hasDualWielder = characterDto.choices.classSelection.some(
+      (choice) => choice.value === FeatName.DUAL_WIELDER,
+    );
+
+    if (hasDualWielder !== hadDualWielder) {
+      await this.inventoryService.reconcileEquippedItems(character.inventoryId);
+    }
+
+    return characterDto;
   }
 
   async removeCharacterClass(characterId: string, className: ClassName) {
-    return this.getAndUpdateCharacter(characterId, (character) =>
-      this.classService.removeCharacterClass(character, className),
+    const character = await this.getCharacter(characterId);
+
+    const hadDualWielder = character.choices.classSelection.some(
+      (choice) => choice.value === FeatName.DUAL_WIELDER,
     );
+
+    const characterDto = await this.getAndUpdateCharacter(characterId, (char) =>
+      this.classService.removeCharacterClass(char, className),
+    );
+
+    const hasDualWielder = characterDto.choices.classSelection.some(
+      (choice) => choice.value === FeatName.DUAL_WIELDER,
+    );
+
+    if (hasDualWielder !== hadDualWielder) {
+      await this.inventoryService.reconcileEquippedItems(character.inventoryId);
+    }
+
+    return characterDto;
   }
 
   async updateCharacterChoice(
@@ -268,6 +299,12 @@ export class CharacterService {
     );
   }
 
+  async updateChargeUsage(characterId: string, request: UpdateChargeRequest) {
+    return this.getAndUpdateCharacter(characterId, (character) =>
+      this.actionUsageService.updateResourceUsage(character, request),
+    );
+  }
+
   private static createNewCharacter(
     account: Account,
     characterId: string,
@@ -339,6 +376,8 @@ export class CharacterService {
           })),
         },
       ],
+      actionUsages: [],
+      spellSlotUsages: [],
       species: null,
       abilityGenerationMethod: null,
       size: null,

@@ -9,25 +9,26 @@ import {
   Patch,
   Post,
 } from '@nestjs/common';
-import { CharacterService } from '../application/character.service';
 import { User } from 'src/auth/api/decorators/auth-user.decorator';
 import { AuthUser } from 'src/auth/domain/auth-user';
-import { UpdateNameRequest } from './requests/update-name-request';
-import { UpdatePreferencesRequest } from './requests/update-preferences-request';
-import { ChangeClassRequest } from './requests/change-class-request';
-import { UpdateXpRequest } from './requests/update-xp-request';
-import { UpdateHpRequest } from './requests/update-hp-request';
-import { UpdateClassLevelRequest } from './requests/update-class-level-request';
-import { UpdateChoiceRequest } from './requests/update-choice-request';
-import { SpellRequest } from './requests/spell-request';
-import { UpdateCharacteristicsRequest } from './requests/update-characteristics-request';
-import { UpdateNotesRequest } from './requests/update-notes-request';
-import { ChangeSpeciesRequest } from './requests/change-species-request';
-import { UpdateDiceGroupRequest } from './requests/update-dice-group-request';
-import { RollDiceRequest } from './requests/roll-dice-request';
-import { UpdateAbilityScoresRequest } from './requests/update-ability-scores-request';
 import { DiceGroupAction } from '~dtos/enums/requests/DiceGroupAction';
 import { SpellAction } from '~dtos/enums/requests/SpellAction';
+import { CharacterService } from '../application/character.service';
+import { ChangeClassRequest } from './requests/change-class-request';
+import { ChangeSpeciesRequest } from './requests/change-species-request';
+import { RollDiceRequest } from './requests/roll-dice-request';
+import { SpellRequest } from './requests/spell-request';
+import { UpdateAbilityScoresRequest } from './requests/update-ability-scores-request';
+import { UpdateCharacteristicsRequest } from './requests/update-characteristics-request';
+import { UpdateChargeRequest } from './requests/update-charge-request';
+import { UpdateChoiceRequest } from './requests/update-choice-request';
+import { UpdateClassLevelRequest } from './requests/update-class-level-request';
+import { UpdateDiceGroupRequest } from './requests/update-dice-group-request';
+import { UpdateHpRequest } from './requests/update-hp-request';
+import { UpdateNameRequest } from './requests/update-name-request';
+import { UpdateNotesRequest } from './requests/update-notes-request';
+import { UpdatePreferencesRequest } from './requests/update-preferences-request';
+import { UpdateXpRequest } from './requests/update-xp-request';
 
 @Controller('characters')
 export class CharacterController {
@@ -185,5 +186,13 @@ export class CharacterController {
     @Body() request: UpdateAbilityScoresRequest,
   ) {
     return this.characterService.applyAbilityScore(characterId, request);
+  }
+
+  @Patch(':characterId/charge-usage')
+  async updateChargeUsage(
+    @Param('characterId') characterId: string,
+    @Body() request: UpdateChargeRequest,
+  ) {
+    return this.characterService.updateChargeUsage(characterId, request);
   }
 }

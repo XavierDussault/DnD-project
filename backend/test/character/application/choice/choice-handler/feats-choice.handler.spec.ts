@@ -1,16 +1,17 @@
 import { Test } from '@nestjs/testing';
-import { CharacterProficiencyService } from 'src/character/application/character-proficiencies.service';
-import { createCharacterFixture } from 'test/character/domain/character-fixture';
 import { UpdateChoiceRequest } from 'src/character/api/requests/update-choice-request';
-import { FeatName } from '~dtos/enums/feat-name';
-import { Ability } from '~dtos/enums/ability';
+import { CharacterActionUsageService } from 'src/character/application/character-action-usage.service';
+import { CharacterProficiencyService } from 'src/character/application/character-proficiencies.service';
 import { FeatChoiceHandler } from 'src/character/application/choice/choice-handlers/feats-choice.handler';
-import { THIEVES_TOOLS } from '~dtos/constants/equipment/tool';
 import { AbilityScores } from 'src/character/domain/character';
+import { createCharacterFixture } from 'test/character/domain/character-fixture';
+import { THIEVES_TOOLS } from '~dtos/constants/equipment/tool';
+import { Ability } from '~dtos/enums/ability';
 import { ArmorType } from '~dtos/enums/armor-type';
-import { getReferenceFeat } from '~dtos/utils/speciesUtils';
-import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
 import { ClassFeatureName } from '~dtos/enums/class-feature-name';
+import { FeatName } from '~dtos/enums/feat-name';
+import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
+import { getReferenceFeat } from '~dtos/utils/speciesUtils';
 
 describe('FeatChoiceHandler', () => {
   let handler: FeatChoiceHandler;
@@ -19,6 +20,10 @@ describe('FeatChoiceHandler', () => {
     addProficiency: jest.fn(),
     clearFeatProficiencies: jest.fn(),
     clearFeatArmorProficiencies: jest.fn(),
+  };
+
+  const actionUsageService = {
+    reconcileResourceUsages: jest.fn(),
   };
 
   let defaultAbilityScores: AbilityScores;
@@ -35,6 +40,7 @@ describe('FeatChoiceHandler', () => {
       providers: [
         FeatChoiceHandler,
         { provide: CharacterProficiencyService, useValue: proficiencyService },
+        { provide: CharacterActionUsageService, useValue: actionUsageService },
       ],
     }).compile();
 
@@ -229,7 +235,7 @@ describe('FeatChoiceHandler', () => {
           background: [],
           species: [],
           abilityScores: [],
-          equipment:[],
+          equipment: [],
         },
       });
 
@@ -274,7 +280,7 @@ describe('FeatChoiceHandler', () => {
           background: [],
           species: [],
           abilityScores: [],
-          equipment:[],
+          equipment: [],
         },
       });
 

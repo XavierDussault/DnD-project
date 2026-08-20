@@ -3,11 +3,17 @@ import { randomUUID } from 'node:crypto';
 import { AccountRepository } from 'src/account/domain/account-repository';
 import { AccountNotFoundException } from 'src/account/domain/exceptions/account-not-found-exception';
 import { CharacterRepository } from 'src/character/domain/character-repository';
-import { AllEquipmentNames, EquipmentPack } from '~dtos/constants/equipment/equipment';
+import {
+  AllEquipmentNames,
+  EquipmentPack,
+} from '~dtos/constants/equipment/equipment';
 import { EquipmentItem, Inventory } from '~dtos/dto/inventory';
 import { EquipmentType } from '~dtos/enums/equipment/equipment-type';
 import { MoneyType } from '~dtos/enums/money-type';
-import { findReferenceEquipment, getReferenceEquipment } from '~dtos/utils/equipmentUtils';
+import {
+  findReferenceEquipment,
+  getReferenceEquipment,
+} from '~dtos/utils/equipmentUtils';
 import { AddItemRequest } from '../api/requests/add-item-request';
 import { AddStartingEquipmentRequest } from '../api/requests/add-starting-equipment-request';
 import { UpdateCurrencyRequest } from '../api/requests/update-currency-request';
@@ -264,7 +270,9 @@ export class InventoryService {
       'items' in referenceEquipment
     ) {
       (referenceEquipment as EquipmentPack).items.forEach((packItem) => {
-        const packContentEquipment = findReferenceEquipment(packItem.equipmentName);
+        const packContentEquipment = findReferenceEquipment(
+          packItem.equipmentName,
+        );
 
         this.applyAddItem(inventory, {
           ...request,
@@ -275,18 +283,17 @@ export class InventoryService {
           buff: packContentEquipment?.buff,
         });
       });
+    } else {
+      inventory.items.push({
+        id: randomUUID(),
+        name: request.name,
+        quantity: request.quantity,
+        isEquipped: false,
+        chargeUsed: request.hasUses ? 0 : undefined,
+        buff: request.buff,
+        content: request.isContainer ? [] : undefined,
+      });
     }
-    else{  inventory.items.push({
-      id: randomUUID(),
-      name: request.name,
-      quantity: request.quantity,
-      isEquipped: false,
-      chargeUsed: request.hasUses ? 0 : undefined,
-      buff: request.buff,
-      content: request.isContainer ? [] : undefined,
-    });}
-
-
   }
 
   private applyCurrencyUpdate(

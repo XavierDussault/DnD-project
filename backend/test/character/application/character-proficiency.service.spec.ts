@@ -1,8 +1,7 @@
 import { Test } from '@nestjs/testing';
 import { CharacterProficiencyService } from 'src/character/application/character-proficiencies.service';
 import { Character, Proficiencies } from 'src/character/domain/character';
-import { Background } from '~dtos/constants/background/background';
-import { CharacterClass } from '~dtos/constants/classes/character-class';
+
 import {
   COBBLER_TOOLS,
   THIEVES_TOOLS,
@@ -14,7 +13,6 @@ import {
   INSIGHT,
   PERCEPTION,
 } from '~dtos/constants/skills';
-import { Specie, SpecieCore } from '~dtos/constants/species/species';
 import { Ability } from '~dtos/enums/ability';
 import { ArmorType } from '~dtos/enums/armor-type';
 import { BackgroundName } from '~dtos/enums/background/background-name';
@@ -26,6 +24,9 @@ import {
 import { FeatName } from '~dtos/enums/feat-name';
 import { COMMON, DRACONIC, ELVISH, ORC } from '~dtos/enums/languages/languages';
 import { SpeciesName } from '~dtos/enums/species/species-name';
+import { Background } from '~dtos/types/background.type';
+import { CharacterClass } from '~dtos/types/character-class.type';
+import { Specie, SpecieCore } from '~dtos/types/species.type';
 import { createCharacterFixture } from '../domain/character-fixture';
 import {
   createCharacterClassFixture,
@@ -75,7 +76,7 @@ describe('CharacterProficiencyService', () => {
           ArmorType.SHIELDS,
           ArmorType.HEAVY,
         );
-        expect(character.proficiencies.armor.length).toEqual(1);
+        expect(character.proficiencies.armor).toHaveLength(1);
         expect(character.proficiencies.armor).toContain(ArmorType.HEAVY);
       });
       it('should replace value weapon with different value', () => {
@@ -86,7 +87,7 @@ describe('CharacterProficiencyService', () => {
           WeaponCategory.SIMPLE,
         );
 
-        expect(character.proficiencies.weapons.length).toEqual(2);
+        expect(character.proficiencies.weapons).toHaveLength(2);
         expect(character.proficiencies.weapons).toContain(
           WeaponCategory.SIMPLE,
         );
@@ -99,7 +100,7 @@ describe('CharacterProficiencyService', () => {
           TINKER_TOOLS.name,
         );
 
-        expect(character.proficiencies.tools.length).toEqual(1);
+        expect(character.proficiencies.tools).toHaveLength(1);
         expect(character.proficiencies.tools).toContain(TINKER_TOOLS);
       });
       it('should replace value language with different value', () => {
@@ -110,7 +111,7 @@ describe('CharacterProficiencyService', () => {
           ORC.name,
         );
 
-        expect(character.proficiencies.languages.length).toEqual(1);
+        expect(character.proficiencies.languages).toHaveLength(1);
         expect(character.proficiencies.languages).toContain(ORC);
       });
       it('should replace value savingThrow with different value', () => {
@@ -121,7 +122,7 @@ describe('CharacterProficiencyService', () => {
           Ability.STRENGTH,
         );
 
-        expect(character.proficiencies.savingThrows.length).toEqual(1);
+        expect(character.proficiencies.savingThrows).toHaveLength(1);
         expect(character.proficiencies.savingThrows).toContain(
           Ability.STRENGTH,
         );
@@ -134,7 +135,7 @@ describe('CharacterProficiencyService', () => {
           DECEPTION.name,
         );
 
-        expect(character.proficiencies.skills.length).toEqual(1);
+        expect(character.proficiencies.skills).toHaveLength(1);
         expect(character.proficiencies.skills).toContain(DECEPTION);
       });
     });
@@ -146,7 +147,7 @@ describe('CharacterProficiencyService', () => {
           ArmorType.SHIELDS,
         );
 
-        expect(character.proficiencies.armor.length).toEqual(0);
+        expect(character.proficiencies.armor).toHaveLength(0);
       });
       it('should remove weapon value when no new specified', () => {
         proficiencyService.updateProficiencies(
@@ -155,7 +156,7 @@ describe('CharacterProficiencyService', () => {
           WeaponCategory.MARTIAL,
         );
 
-        expect(character.proficiencies.weapons.length).toEqual(1);
+        expect(character.proficiencies.weapons).toHaveLength(1);
         expect(character.proficiencies.weapons).not.toContain(
           WeaponCategory.MARTIAL,
         );
@@ -167,7 +168,7 @@ describe('CharacterProficiencyService', () => {
           COBBLER_TOOLS.name,
         );
 
-        expect(character.proficiencies.tools.length).toEqual(0);
+        expect(character.proficiencies.tools).toHaveLength(0);
       });
       it('should remove language value when no new specified', () => {
         proficiencyService.updateProficiencies(
@@ -176,7 +177,7 @@ describe('CharacterProficiencyService', () => {
           DRACONIC.name,
         );
 
-        expect(character.proficiencies.languages.length).toEqual(0);
+        expect(character.proficiencies.languages).toHaveLength(0);
       });
       it('should remove savingThrow value when no new specified', () => {
         proficiencyService.updateProficiencies(
@@ -185,7 +186,7 @@ describe('CharacterProficiencyService', () => {
           Ability.DEXTERITY,
         );
 
-        expect(character.proficiencies.savingThrows.length).toEqual(0);
+        expect(character.proficiencies.savingThrows).toHaveLength(0);
       });
       it('should remove skill value when no new specified', () => {
         proficiencyService.updateProficiencies(
@@ -194,7 +195,7 @@ describe('CharacterProficiencyService', () => {
           ATHLETICS.name,
         );
 
-        expect(character.proficiencies.skills.length).toEqual(0);
+        expect(character.proficiencies.skills).toHaveLength(0);
       });
     });
   });
@@ -434,7 +435,7 @@ describe('CharacterProficiencyService', () => {
           ],
           species: [{ id: 'sp.tools', level: 0, value: THIEVES_TOOLS.name }],
           abilityScores: [],
-          equipment:[],
+          equipment: [],
         },
       });
 
@@ -449,6 +450,7 @@ describe('CharacterProficiencyService', () => {
 
     it('should remove proficiency from classSelection choices', () => {
       const character = createCharacterFixture({
+        species: undefined,
         proficiencies: characterProficiencies,
         choices: {
           classSelection: [
@@ -458,7 +460,7 @@ describe('CharacterProficiencyService', () => {
           background: [],
           species: [],
           abilityScores: [],
-          equipment:[],
+          equipment: [],
         },
       });
 
@@ -473,6 +475,7 @@ describe('CharacterProficiencyService', () => {
 
     it('should keep proficiencies from background', () => {
       const character = createCharacterFixture({
+        species: undefined,
         proficiencies: characterProficiencies,
         choices: {
           classSelection: [
@@ -482,7 +485,7 @@ describe('CharacterProficiencyService', () => {
           background: [],
           species: [],
           abilityScores: [],
-          equipment:[],
+          equipment: [],
         },
         background: {
           feature: BackgroundName.GUILD_ARTISAN,
@@ -510,7 +513,7 @@ describe('CharacterProficiencyService', () => {
           background: [],
           species: [],
           abilityScores: [],
-          equipment:[],
+          equipment: [],
         },
         species: { name: SpeciesName.HIGH_ELF, edition: 2014 },
       });
@@ -659,7 +662,7 @@ describe('CharacterProficiencyService', () => {
           ],
           species: [],
           abilityScores: [],
-          equipment:[],
+          equipment: [],
         },
       });
 
@@ -707,7 +710,7 @@ describe('CharacterProficiencyService', () => {
             { id: 'sp.skills', level: 0, value: INSIGHT.name },
           ],
           abilityScores: [],
-          equipment:[],
+          equipment: [],
         },
       });
 
@@ -749,7 +752,7 @@ describe('CharacterProficiencyService', () => {
             { id: 'sp.skills', level: 0, value: INSIGHT.name },
           ],
           abilityScores: [],
-          equipment:[],
+          equipment: [],
         },
         classes: [{ name: ClassName.RANGER, level: 1, edition: 2014 }],
       });
@@ -792,7 +795,7 @@ describe('CharacterProficiencyService', () => {
             { id: 'sp.skills', level: 0, value: INSIGHT.name },
           ],
           abilityScores: [],
-          equipment:[],
+          equipment: [],
         },
         background: {
           feature: BackgroundName.GUILD_ARTISAN,
@@ -1103,6 +1106,191 @@ describe('CharacterProficiencyService', () => {
       const before = JSON.stringify(character.proficiencies);
       proficiencyService.clearFeatProficiencies(character, section);
       expect(JSON.stringify(character.proficiencies)).toBe(before);
+    });
+  });
+
+  describe('addClassLevelProficiencies', () => {
+    let character: Character;
+    beforeEach(() => {
+      character = createCharacterFixture();
+    });
+
+    it('should add proficiencies from an upgrade whose level requirement is met', () => {
+      const referenceClass = createCharacterClassFixture({
+        proficienciesUpgrades: [
+          {
+            level: 5,
+            upgrades: {
+              armor: [ArmorType.HEAVY],
+              tools: [THIEVES_TOOLS.name],
+              weapons: [WeaponGroupName.BATTLEAXE],
+            },
+          },
+        ],
+      });
+
+      proficiencyService.addClassLevelProficiencies(
+        character,
+        referenceClass,
+        5,
+      );
+
+      expect(character.proficiencies.armor).toContain(ArmorType.HEAVY);
+      expect(character.proficiencies.tools).toContainEqual(THIEVES_TOOLS);
+      expect(character.proficiencies.weapons).toContain(
+        WeaponGroupName.BATTLEAXE,
+      );
+    });
+
+    it('should not add proficiencies from an upgrade whose level requirement is not yet met', () => {
+      const referenceClass = createCharacterClassFixture({
+        proficienciesUpgrades: [
+          { level: 10, upgrades: { armor: [ArmorType.HEAVY] } },
+        ],
+      });
+
+      proficiencyService.addClassLevelProficiencies(
+        character,
+        referenceClass,
+        5,
+      );
+
+      expect(character.proficiencies.armor).not.toContain(ArmorType.HEAVY);
+    });
+
+    it('should apply every upgrade whose level requirement is met', () => {
+      const referenceClass = createCharacterClassFixture({
+        proficienciesUpgrades: [
+          { level: 2, upgrades: { armor: [ArmorType.MEDIUM] } },
+          { level: 5, upgrades: { armor: [ArmorType.HEAVY] } },
+          { level: 10, upgrades: { armor: [ArmorType.SHIELDS] } },
+        ],
+      });
+
+      proficiencyService.addClassLevelProficiencies(
+        character,
+        referenceClass,
+        5,
+      );
+
+      expect(character.proficiencies.armor).toEqual(
+        expect.arrayContaining([ArmorType.MEDIUM, ArmorType.HEAVY]),
+      );
+      expect(character.proficiencies.armor).not.toContain(ArmorType.SHIELDS);
+    });
+
+    it('should not throw when the class has no proficienciesUpgrades', () => {
+      const referenceClass = createCharacterClassFixture();
+
+      expect(() =>
+        proficiencyService.addClassLevelProficiencies(
+          character,
+          referenceClass,
+          5,
+        ),
+      ).not.toThrow();
+    });
+  });
+
+  describe('removeHigherLevelProficiencies', () => {
+    it('should remove a proficiency granted by an upgrade above the new level', () => {
+      const referenceClass = createCharacterClassFixture({
+        proficienciesUpgrades: [
+          { level: 6, upgrades: { armor: [ArmorType.HEAVY] } },
+        ],
+      });
+      const character = createCharacterFixture({
+        proficiencies: {
+          armor: [ArmorType.LIGHT, ArmorType.HEAVY],
+          weapons: [],
+          savingThrows: [],
+          skills: [],
+          tools: [],
+          languages: [],
+        },
+      });
+
+      proficiencyService.removeHigherLevelProficiencies(
+        character,
+        referenceClass,
+        5,
+      );
+
+      expect(character.proficiencies.armor).toEqual([ArmorType.LIGHT]);
+    });
+
+    it('should keep a proficiency granted by an upgrade at or below the new level', () => {
+      const referenceClass = createCharacterClassFixture({
+        proficienciesUpgrades: [
+          { level: 5, upgrades: { armor: [ArmorType.HEAVY] } },
+        ],
+      });
+      const character = createCharacterFixture({
+        proficiencies: {
+          armor: [ArmorType.LIGHT, ArmorType.HEAVY],
+          weapons: [],
+          savingThrows: [],
+          skills: [],
+          tools: [],
+          languages: [],
+        },
+      });
+
+      proficiencyService.removeHigherLevelProficiencies(
+        character,
+        referenceClass,
+        5,
+      );
+
+      expect(character.proficiencies.armor).toEqual(
+        expect.arrayContaining([ArmorType.LIGHT, ArmorType.HEAVY]),
+      );
+    });
+
+    it('should preserve a proficiency also granted by background even if above the new level', () => {
+      const referenceClass = createCharacterClassFixture({
+        proficienciesUpgrades: [
+          { level: 6, upgrades: { armor: [ArmorType.HEAVY] } },
+        ],
+      });
+      const character = createCharacterFixture({
+        proficiencies: {
+          armor: [ArmorType.HEAVY],
+          weapons: [],
+          savingThrows: [],
+          skills: [],
+          tools: [],
+          languages: [],
+        },
+        choices: {
+          classSelection: [],
+          background: [{ id: 'bg.armor', value: ArmorType.HEAVY, level: 0 }],
+          species: [],
+          abilityScores: [],
+          equipment: [],
+        },
+      });
+
+      proficiencyService.removeHigherLevelProficiencies(
+        character,
+        referenceClass,
+        5,
+      );
+
+      expect(character.proficiencies.armor).toEqual([ArmorType.HEAVY]);
+    });
+
+    it('should not throw when the class has no proficienciesUpgrades', () => {
+      const referenceClass = createCharacterClassFixture();
+      const character = createCharacterFixture();
+
+      expect(() =>
+        proficiencyService.removeHigherLevelProficiencies(
+          character,
+          referenceClass,
+          5,
+        ),
+      ).not.toThrow();
     });
   });
 });
