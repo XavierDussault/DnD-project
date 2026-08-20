@@ -6,13 +6,11 @@ import {
   Inject,
 } from '@nestjs/common';
 import { BaseExceptionFilter } from '@nestjs/core';
-import * as createServerError from 'http-errors';
+import createServerError, { HttpError } from 'http-errors';
 import { RequestLogger } from 'src/logging';
+import ExpectedException from '~dtos/exceptions/expected-exception';
 import { DomainError, Status } from '../domain/domain-error';
 import { isExpectable } from '../domain/expectable-error';
-import ExpectedException from '~dtos/exceptions/expected-exception';
-
-type HttpError = createServerError.HttpError;
 
 const codeByStatus = {
   [Status.Invalid]: HttpStatus.BAD_REQUEST,
@@ -37,6 +35,7 @@ export class AppExceptionFilter extends BaseExceptionFilter<object> {
 
   override catch(exception: Error, host: ArgumentsHost): void {
     const status = codeByStatus[(exception as DomainError).status];
+
     if (status) {
       const httpException = isExpectable(exception)
         ? new HttpException(
@@ -48,7 +47,7 @@ export class AppExceptionFilter extends BaseExceptionFilter<object> {
           )
         : createServerError(status);
 
-      super.catch(httpException, host);
+      return super.catch(httpException, host);
     }
 
     super.catch(exception, host);
