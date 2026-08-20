@@ -53,7 +53,7 @@ export const SkillsTextFr: SkillsText = {
         "Intimidation vous permet de redouter ou d'effrayer quelqu'un pour qu'il fasse ce que vous voulez.",
       [SkillName.INVESTIGATION]:
         "Investigation vous permet de trouver des informations obscures dans les livres, ou de déduire comment quelque chose fonctionne.",
-      [SkillName.MEDECINE]:
+      [SkillName.MEDICINE]:
         "Médecine vous permet de diagnostiquer une maladie, ou de déterminer ce qui a tué les récemment tués.",
       [SkillName.NATURE]:
         "Nature vous permet de rappeler des connaissances sur le terrain, les plantes, les animaux, et le temps.",

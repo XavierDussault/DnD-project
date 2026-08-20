@@ -53,7 +53,7 @@ export const SkillsTextEn: SkillsText = {
         "Intimidation allows you to awe or threaten someone into doing what you want.",
       [SkillName.INVESTIGATION]:
         "Investigation allows you to find obscure information in books, or deduce how something works.",
-      [SkillName.MEDECINE]:
+      [SkillName.MEDICINE]:
         "Medicine allows you to diagnose an illness, or determine what killed the recently slain.",
       [SkillName.NATURE]:
         "Nature allows you to recall lore about terrain, plants, animals, and weather.",

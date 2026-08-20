@@ -1,11 +1,12 @@
+import { apiDelete, apiGet, apiPatch, apiPost } from "@/services/api-client";
 import { Character } from "~dtos/dto/character-dto";
+import { ChangeSpeciesRequest } from "~dtos/requests/character/change-species-request";
+import { UpdateChargeRequest } from "~dtos/requests/character/update-charge-request";
+import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
+import { UpdateHpRequest } from "~dtos/requests/character/update-hp-request";
 import { UpdateNameRequest } from "~dtos/requests/character/update-name-request";
 import { UpdatePreferencesRequest } from "~dtos/requests/character/update-preferences-request";
 import { UpdateXpRequest } from "~dtos/requests/character/update-xp-request";
-import { UpdateHpRequest } from "~dtos/requests/character/update-hp-request";
-import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
-import { ChangeSpeciesRequest } from "~dtos/requests/character/change-species-request";
-import { apiDelete, apiGet, apiPatch, apiPost } from "@/services/api-client";
 const API_ENDPOINT = "/characters";
 
 export const getCharacters = () => apiGet<Character[]>(API_ENDPOINT);
@@ -38,6 +39,15 @@ export const updateCharacterSpecies = (
 ) =>
   apiPatch<Character, ChangeSpeciesRequest>(
     `${API_ENDPOINT}/${id}/species`,
+    data,
+  );
+
+export const updateCharacterChargeUsage = (
+  id: string,
+  data: UpdateChargeRequest,
+) =>
+  apiPatch<Character, UpdateChargeRequest>(
+    `${API_ENDPOINT}/${id}/charge-usage`,
     data,
   );
 

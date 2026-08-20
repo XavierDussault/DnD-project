@@ -51,7 +51,7 @@ export const INVESTIGATION: Skill = {
 };
 
 export const MEDICINE: Skill = {
-  name: SkillName.MEDECINE,
+  name: SkillName.MEDICINE,
   modifier: Ability.WISDOM,
 };
 

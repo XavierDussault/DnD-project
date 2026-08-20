@@ -11,7 +11,7 @@ export const SkillNameTextEn: SkillNameText = {
   [SkillName.INSIGHT]: SkillName.INSIGHT,
   [SkillName.INTIMIDATION]: SkillName.INTIMIDATION,
   [SkillName.INVESTIGATION]: SkillName.INVESTIGATION,
-  [SkillName.MEDECINE]: SkillName.MEDECINE,
+  [SkillName.MEDICINE]: SkillName.MEDICINE,
   [SkillName.NATURE]: SkillName.NATURE,
   [SkillName.PERCEPTION]: SkillName.PERCEPTION,
   [SkillName.PERFORMANCE]: SkillName.PERFORMANCE,

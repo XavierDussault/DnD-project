@@ -1,3 +1,4 @@
+import { SUPERIOR_TECHNIQUE } from "~dtos/constants/fighting-style";
 import {
   ACROBATICS,
   ATHLETICS,
@@ -30,6 +31,42 @@ import {
   translateOptionText,
 } from "../../../builder.utils";
 import { recalculateFeatOptions } from "../../Species/utils/speciesOptionsUtils";
+
+export function buildClassOptionId(
+  optionGroup: OptionGroup,
+  characterClassName: ClassName | undefined,
+  featurePath: string,
+  groupIndex: number,
+  choiceIndex: number,
+) {
+  const upgradeLevel = optionGroup.upgrades.level ?? 0;
+  return `${optionGroup.type}.${characterClassName}.${featurePath}.lv${upgradeLevel}.${groupIndex}.${choiceIndex}`;
+}
+
+export function isClassGroupActive(
+  optionGroup: OptionGroup,
+  classLevel?: number,
+) {
+  return (optionGroup.upgrades.level ?? 0) <= (classLevel ?? 0);
+}
+function recalculateFightingStyleOptions(
+  character: Character,
+  options?: OptionGroup[],
+): OptionGroup[] | undefined {
+  const allSelectedValues = getSelectedChoices(character);
+  const superiorTechniqueChoice = character.choices?.classSelection.find(
+    (choice) => choice.value === "Superior Technique",
+  );
+
+  if (
+    options &&
+    allSelectedValues.has("fightingStyle:Superior Technique") &&
+    options[0]?.upgrades.level === superiorTechniqueChoice?.level
+  ) {
+    return [...options].concat(...(SUPERIOR_TECHNIQUE.options ?? []));
+  }
+  return options;
+}
 
 function recalculateFavoredEnemyOptions(
   character: Character,
@@ -127,6 +164,7 @@ function recalculateMagicalSecretsOptions(
             options: filteredSpells.map((spell) => ({
               text: translateOptionText("spell", spell.name, "className"),
               value: spell.name,
+              className: ClassName.BARD,
               descriptionEn: spell.descriptionEn,
               descriptionFr: spell.descriptionFr,
             })),
@@ -145,10 +183,10 @@ function recalculateSpellOptions(
   return options.map((optionGroup, index) => ({
     ...optionGroup,
     options: character.spells
-      .filter((spell) =>
+      .filter(({ spell }) =>
         filterPreciseLevelsSpells(spell, filterLevels ?? [index + 1]),
       )
-      .map((spell) => ({
+      .map(({ spell }) => ({
         text: translateOptionText("spell", spell.name, "className"),
         value: spell.name,
         descriptionEn: spell.descriptionEn,
@@ -234,7 +272,9 @@ function recalculateImprovedMinorIllusionOptions(
   options?: OptionGroup[],
 ): OptionGroup[] | undefined {
   if (
-    character.spellbook.some((spell) => spell.name === SpellName.MINOR_ILLUSION)
+    character.spellbook.some(
+      ({ spell }) => spell.name === SpellName.MINOR_ILLUSION,
+    )
   ) {
     return [
       ...(options ?? []),
@@ -249,6 +289,7 @@ function recalculateImprovedMinorIllusionOptions(
         ).map((spell) => ({
           text: translateOptionText("spell", spell.name, "className"),
           value: spell.name,
+          className: ClassName.WIZARD,
           descriptionEn: spell.descriptionEn,
           descriptionFr: spell.descriptionFr,
         })),
@@ -310,6 +351,8 @@ export function recalculateClassOptions(
         featureName,
         options,
       );
+    case ClassFeatureName.FIGHTING_STYLE:
+      return recalculateFightingStyleOptions(character, options);
     case ClassFeatureName.FAVORED_ENEMY:
       return recalculateFavoredEnemyOptions(character, options);
     case ClassFeatureName.ELDRITCH_INVOCATIONS:

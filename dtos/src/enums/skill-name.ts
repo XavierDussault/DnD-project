@@ -8,7 +8,7 @@ export enum SkillName {
   INSIGHT = "Insight",
   INTIMIDATION = "Intimidation",
   INVESTIGATION = "Investigation",
-  MEDECINE = "Medicine",
+  MEDICINE = "Medicine",
   NATURE = "Nature",
   PERCEPTION = "Perception",
   PERFORMANCE = "Performance",

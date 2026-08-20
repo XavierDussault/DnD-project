@@ -1,6 +1,6 @@
 import AbilityText from "@/locales/interfaces/Character/AbilityText";
 import CharacterClassText from "@/locales/interfaces/Character/CharacterClassText";
-import SkillsText from "@/locales/interfaces/Character/SkillsText";
+import SkillNameText from "@/locales/interfaces/Character/SkillNameText";
 import BuilderClassNameText from "@/locales/interfaces/CharacterBuilder/ClassName/BuilderClassNameText";
 import ArmorText from "@/locales/interfaces/CharacterBuilder/Equipment/ArmorText";
 import ToolsText from "@/locales/interfaces/CharacterBuilder/Equipment/ToolsText";
@@ -259,7 +259,7 @@ function formatSavingThrows(text: AbilityText, savingThrows: Ability[]) {
 }
 
 function formatSkills(
-  text: SkillsText,
+  text: SkillNameText,
   lang: string,
   skills: { types: Skill[]; maxOptions: number },
 ) {
