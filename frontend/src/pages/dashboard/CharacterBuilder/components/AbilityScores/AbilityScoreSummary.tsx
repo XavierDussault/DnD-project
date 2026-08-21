@@ -44,8 +44,9 @@ export default function AbilityScoreSummary({
     speciesIncreases,
   } = useCharacterAbilityScore(character, ability);
 
-  const modifierSign = displayModifier(modifier);
+  const modifierSign = displayModifier(modifier, false);
   const modifierValue = Math.abs(modifier);
+  console.log({ ability, modifierSign, modifierValue });
 
   const increaseRows = [
     ...classIncreases.map((inc) => ({
@@ -110,9 +111,9 @@ export default function AbilityScoreSummary({
           <div className="w-17.5 p-1.25 table-cell border-b border-l-2 bg-[#fefefe] text-center">
             <span className="inline-flex items-center align-top text-[#12181c]">
               <span className="text-[#75838b]" aria-label="plus">
-                +
+                {displayModifier(character.abilityScores[ability].bonus)}
               </span>
-              <span>{character.abilityScores[ability].bonus}</span>
+              <span>{Math.abs(character.abilityScores[ability].bonus)}</span>
             </span>
           </div>
         </div>

@@ -161,7 +161,7 @@ function getAvailableSpells(
   const spells = character?.spells ?? [];
 
   const isCharacterSpell = (option: Option) =>
-    spells.some((characterSpell) =>
+    spells.some(({ spell: characterSpell }) =>
       equalsSpell(characterSpell, { name: option.value }),
     );
 
@@ -359,4 +359,36 @@ export function filterWithLanguageQueryText(name: string, query: string) {
   }
 
   return false;
+}
+interface Choice {
+  id: string;
+  value?: unknown;
+}
+
+interface Params {
+  readonly optionsGroup: OptionGroup[];
+  readonly selectedChoices: Choice[] | undefined;
+  readonly buildId: (
+    optionGroup: OptionGroup,
+    groupIndex: number,
+    choiceIndex: number,
+  ) => string;
+  readonly isGroupActive?: (optionGroup: OptionGroup) => boolean;
+}
+
+export function getIsMissingValue({
+  optionsGroup,
+  selectedChoices,
+  buildId,
+  isGroupActive = () => true,
+}: Params): boolean {
+  return optionsGroup.some((optionGroup, groupIndex) => {
+    if (!isGroupActive(optionGroup)) {
+      return false;
+    }
+    return Array.from({ length: optionGroup.upgrades.times }).some((_, i) => {
+      const id = buildId(optionGroup, groupIndex, i);
+      return !selectedChoices?.find((choice) => choice.id === id)?.value;
+    });
+  });
 }

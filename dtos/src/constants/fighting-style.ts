@@ -1,8 +1,16 @@
+import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
 import { FightingStyleName } from "~dtos/enums/fighting-style-name";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import { TimeUnit } from "~dtos/enums/time-unit";
+import { ActionGrant } from "~dtos/types/action-grant";
 import { LimitedUse } from "~dtos/types/limited-use.type";
+import { OptionGroup } from "~dtos/types/options.type";
+import {
+  getManeuversActionGrants,
+  mapManeuver,
+} from "./subClasses/Fighter/fighterHelper";
 
 export interface FightingStyle {
   name: FightingStyleName;
@@ -10,7 +18,9 @@ export interface FightingStyle {
   source: Source;
   descriptionEn: { title: string; content: string[] };
   descriptionFr: { title: string; content: string[] };
+  actionGrants?: ActionGrant[];
   uses?: LimitedUse;
+  options?: OptionGroup[];
 }
 
 export const ARCHERY: FightingStyle = {
@@ -146,6 +156,19 @@ export const INTERCEPTION: FightingStyle = {
   name: FightingStyleName.INTERCEPTION,
   classes: [ClassName.FIGHTER, ClassName.PALADIN],
   source: Source.TASHAS_CAULDRON_OF_EVERYTHING,
+  actionGrants: [
+    {
+      kind: "action",
+      nameEn: "Interception",
+      nameFr: "Interception",
+      actionTime: TimeUnit.REACTION,
+      shortDescriptionEn:
+        "When a creature you can see hits a target, other than you, within 5 feet of you with an attack, you can use your reaction to reduce the damage the target takes by 1d10 + your proficiency bonus (to a minimum of 0 damage). You must be wielding a shield or a simple or martial weapon to use this reaction.",
+      shortDescriptionFr:
+        "Lorsqu'une créature que vous pouvez voir touche une cible autre que vous, à moins de 5 pieds de vous avec une attaque, vous pouvez utiliser votre réaction pour réduire les dégâts subis par la cible de 1d10 + votre bonus de maîtrise (jusqu'à un minimum de 0 dégâts) . Vous devez manier un bouclier ou une arme simple ou martiale pour utiliser cette réaction.",
+      isGranted: true,
+    },
+  ],
   descriptionEn: {
     title: "Interception",
     content: [
@@ -164,6 +187,19 @@ export const PROTECTION: FightingStyle = {
   name: FightingStyleName.PROTECTION,
   classes: [ClassName.FIGHTER, ClassName.PALADIN],
   source: Source.PLAYER_HANDBOOK,
+  actionGrants: [
+    {
+      kind: "action",
+      nameEn: "Protection",
+      nameFr: "Protection",
+      actionTime: TimeUnit.REACTION,
+      shortDescriptionEn:
+        "When a creature you can see attacks a target other than you that is within 5 feet of you, you can use your reaction to impose disadvantage on the attack roll. You must be wielding a shield.",
+      shortDescriptionFr:
+        "Lorsqu'une créature que vous pouvez voir attaque une cible autre que vous qui se trouve à moins de 5 pieds de vous, vous pouvez utiliser votre réaction pour imposer un désavantage au jet d'attaque. Vous devez manier un bouclier.",
+      isGranted: true,
+    },
+  ],
   descriptionEn: {
     title: "Protection",
     content: [
@@ -182,6 +218,18 @@ export const SUPERIOR_TECHNIQUE: FightingStyle = {
   name: FightingStyleName.SUPERIOR_TECHNIQUE,
   classes: [ClassName.FIGHTER],
   source: Source.TASHAS_CAULDRON_OF_EVERYTHING,
+  actionGrants: getManeuversActionGrants(
+    `${ClassName.FIGHTER}.${ClassFeatureName.FIGHTING_STYLE}`,
+  ),
+  options: [
+    {
+      section: "classSelection",
+      type: "maneuver",
+      isInfinite: false,
+      upgrades: { times: 1 },
+      options: mapManeuver(),
+    },
+  ],
   uses: {
     amount: 1,
     recharge: SlotRecharge.SHORT_REST,
@@ -208,7 +256,7 @@ export const THROWN_WEAPON_FIGHTING: FightingStyle = {
   descriptionEn: {
     title: "Thrown Weapon Fighting",
     content: [
-      "You can draw a weapon that has the thrown property as part of the attack you make with the weapon In addition, when you hit with a ranged attack using a thrown weapon, you gain a +2 bonus to the damage roll.",
+      "You can draw a weapon that has the thrown property as part of the attack you make with the weapon. In addition, when you hit with a ranged attack using a thrown weapon, you gain a +2 bonus to the damage roll.",
     ],
   },
   descriptionFr: {

@@ -1,9 +1,20 @@
 import { FEATS_2014 } from "~dtos/constants/feats-2014";
 import { Character, Choices } from "~dtos/dto/character-dto";
 import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
+import { SpeciesName } from "~dtos/enums/species/species-name";
 import { OptionGroup } from "~dtos/types/options.type";
 import { getReferenceFeat } from "~dtos/utils/speciesUtils";
 import { translateOptionText } from "../../../builder.utils";
+
+export function buildSpeciesOptionId(
+  optionGroup: OptionGroup,
+  characterSpecies: SpeciesName | undefined,
+  featurePath: string,
+  groupIndex: number,
+  choiceIndex: number,
+) {
+  return `${optionGroup.type}.${featurePath}.${characterSpecies}.${groupIndex}.${choiceIndex}`;
+}
 
 export function recalculateFeatOptions(
   character: Character,
@@ -64,4 +75,11 @@ export function recalculateSpeciesOptions(
     default:
       return options;
   }
+}
+
+export function sliceFeatOwnOptions(
+  baseOptionsLength: number,
+  fullOptions = [] as OptionGroup[],
+): OptionGroup[] {
+  return fullOptions.slice(baseOptionsLength);
 }

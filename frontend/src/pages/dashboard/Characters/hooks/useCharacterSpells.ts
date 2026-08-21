@@ -71,13 +71,6 @@ export default function useCharacterSpells(character: Character) {
       learnedSpells,
     ],
   );
-  console.log({
-    characterSpellSources,
-    additionalCantrips,
-    additionalSpells,
-    learnedSpells,
-    equipmentSpellSources,
-  });
 
   return { allSpellSources };
 }

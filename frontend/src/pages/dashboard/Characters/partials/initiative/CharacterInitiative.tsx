@@ -86,11 +86,11 @@ export default function CharacterInitiative({
         {text.label}
         <span className="ml-1.25 inline-flex align-middle font-roboto text-sm font-normal">
           {"("}
-          <span className="itens-center inline-flex align-middle">
+          <span className="inline-flex items-center align-middle">
             <span className="mr-px text-xs text-[color-mix(in_srgb,#12181c_60%,transparent)]">
               {modifierSign}
             </span>
-            <span>{dexterityModifier}</span>
+            <span>{Math.abs(dexterityModifier)}</span>
           </span>
           {")"}
         </span>

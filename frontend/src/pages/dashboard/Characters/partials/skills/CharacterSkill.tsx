@@ -159,7 +159,7 @@ export default function CharacterSkill({
               overrided ? "text-[#4b8ed7]" : "text-[#12181c]"
             }`}
           >
-            <span className="mr-px text-sm text-[color-mix(in_srgb,#12181c_60%,transparent)]">
+            <span className="pt-0.75 mr-px text-sm text-[color-mix(in_srgb,#12181c_60%,transparent)]">
               {modifierSign}
             </span>
             <span>{Math.abs(modifier)}</span>

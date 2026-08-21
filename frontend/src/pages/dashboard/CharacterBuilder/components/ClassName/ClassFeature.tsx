@@ -65,6 +65,7 @@ export default function ClassFeature({
           lang={lang}
           text={text}
           optionsGroup={optionsGroup}
+          isGroupVisible={(g) => isClassGroupActive(g, classLevel?.level)}
         />
       </ToggableBody>
     </div>

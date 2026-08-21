@@ -1,6 +1,7 @@
 import StartingEquipmentItem from "~dtos/constants/equipment/starting-equipment";
 import { Skill } from "~dtos/constants/skills";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
+import { Character } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
@@ -79,7 +80,7 @@ export interface BaseFeature extends DescriptionText, SpeedModifier, Sighted {
   isRepeatableChoice?: boolean;
   actionGrants?: ActionGrant[];
   sharedResourceId?: string;
-  uses?: LimitedUse;
+  uses?: LimitedUse | ((character: Character) => LimitedUse | undefined);
   spellSavingThrowAdvantage?: boolean;
   initiativeAdvantage?: boolean;
   skillAdvantage?: SkillAdvantage[];

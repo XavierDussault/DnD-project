@@ -18,7 +18,10 @@ import { ActionGrant } from "~dtos/types/action-grant";
 import { ClassFeature } from "~dtos/types/character-class.type";
 import { Option, OptionGroup } from "~dtos/types/options.type";
 import { findReferenceClass } from "~dtos/utils/classNameUtils";
-import { getActionGrantsForChosenOptions } from "~dtos/utils/commonUtils";
+import {
+  getActionGrantsForChosenOptions,
+  getChosenOptions,
+} from "~dtos/utils/commonUtils";
 import { getAbilityScoreModifier } from "./abilities-utils";
 
 export function getAbilityScoresImprovementBaseOptions(): ClassFeature {
@@ -111,6 +114,16 @@ export function getFightingStyleInformations(
       availbleStyles,
       ClassFeatureName.FIGHTING_STYLE,
     ),
+    uses: (character: Character) => {
+      const chosenStyleNames = getChosenOptions(
+        character,
+        ClassFeatureName.FIGHTING_STYLE,
+      );
+      const chosenStyle = availbleStyles.find((style) =>
+        chosenStyleNames.has(style.name),
+      );
+      return chosenStyle?.uses;
+    },
     descriptionEn: {
       paragraphs: [
         {

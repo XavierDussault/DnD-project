@@ -5,6 +5,7 @@ import { SpellSlotPoolType } from '~dtos/enums/spell-slot-pool-type';
 import { SubClassName } from '~dtos/enums/subclass-name';
 import { getAllFeatureOwners, getTrackingKey } from '~dtos/utils/actionsUtils';
 import { getClassesAndSubclasses } from '~dtos/utils/classNameUtils';
+import { resolve } from '~dtos/utils/commonUtils';
 import { UpdateChargeRequest } from '../api/requests/update-charge-request';
 import { Character, ResourceUsage, SpellSlotUsage } from '../domain/character';
 import { getReferenceClass } from './character.utils';
@@ -35,6 +36,7 @@ export class CharacterActionUsageService {
     );
 
     const validEntries = new Map<string, SlotRecharge>();
+
     for (const owner of usesOwners) {
       const grants = owner.feature.actionGrants ?? [];
       const keys =
@@ -43,7 +45,11 @@ export class CharacterActionUsageService {
           : [getTrackingKey(owner)];
 
       for (const key of keys) {
-        validEntries.set(key, owner.feature.uses.recharge);
+        validEntries.set(
+          key,
+          resolve(owner.feature.uses, { ...character, hitDice: [], name: '' })
+            ?.recharge,
+        );
       }
     }
 

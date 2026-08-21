@@ -3,6 +3,9 @@ import { UpdateChoiceRequest } from 'src/character/api/requests/update-choice-re
 import { UnhandledActionException } from 'src/errors/domain/unhandled-action-exception';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
 import { Choices } from '~dtos/dto/character-dto';
+import { ClassFeatureName } from '~dtos/enums/class-feature-name';
+import { ClassName } from '~dtos/enums/class-name';
+import { FightingStyleName } from '~dtos/enums/fighting-style-name';
 import { SubClassFeatureName } from '~dtos/enums/subclass-feature-name';
 import { CharacterClass } from '~dtos/types/character-class.type';
 import { findMaxSpellLevel, findReferenceSpell } from '~dtos/utils/spellsUtils';
@@ -122,6 +125,20 @@ export class CharacterChoiceService {
         (choice) =>
           !choice.id.includes('humanoid') ||
           (choice.id.includes('humanoid') && choice.id === id),
+      );
+    } else if (
+      id.includes(`${ClassName.FIGHTER}.${ClassFeatureName.FIGHTING_STYLE}`) &&
+      oldValue === FightingStyleName.SUPERIOR_TECHNIQUE
+    ) {
+      character.choices[section] = character.choices[section].filter(
+        (choice) =>
+          !choice.id.includes(
+            `${ClassName.FIGHTER}.${ClassFeatureName.FIGHTING_STYLE}`,
+          ) ||
+          (choice.id.includes(
+            `${ClassName.FIGHTER}.${ClassFeatureName.FIGHTING_STYLE}`,
+          ) &&
+            choice.id === id),
       );
     } else if (
       id.includes(SubClassFeatureName.ASPECT_OF_THE_BEAST) &&

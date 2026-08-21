@@ -26,7 +26,7 @@ export default function BonusDisplay({ bonus, text }: Props) {
           <span className="mr-px text-xs text-[color-mix(in_srgb,#12181c_60%,transparent)]">
             {displayModifier(bonus.value)}
           </span>
-          <span>{bonus.value}</span>
+          <span>{Math.abs(bonus.value)}</span>
         </span>
       </button>
     );

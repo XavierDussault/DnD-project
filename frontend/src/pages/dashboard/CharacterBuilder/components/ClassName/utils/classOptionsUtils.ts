@@ -49,6 +49,7 @@ export function isClassGroupActive(
 ) {
   return (optionGroup.upgrades.level ?? 0) <= (classLevel ?? 0);
 }
+
 function recalculateFightingStyleOptions(
   character: Character,
   options?: OptionGroup[],

@@ -18,6 +18,7 @@ interface Props {
     choiceIndex: number,
   ) => string;
   readonly onSelectionChange: (value: UpdateChoiceRequest) => void;
+  readonly displayFull?: boolean;
 }
 
 function FeatureOptionsList({
@@ -30,7 +31,10 @@ function FeatureOptionsList({
   buildKey,
   buildId,
   onSelectionChange,
+  displayFull = false,
 }: Props) {
+  console.log(optionsGroup);
+
   return (
     <>
       {optionsGroup.map((optionGroup, groupIndex) => {

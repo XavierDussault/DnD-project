@@ -6,10 +6,7 @@ import { BaseFeature } from "~dtos/types/character-class.type";
 import { OptionGroup } from "~dtos/types/options.type";
 import FeatureOptionsList from "../FeatureOptionsList";
 import FeatureParagraphs from "../FeatureParagraphs";
-import {
-  buildClassOptionId,
-  isClassGroupActive,
-} from "./utils/classOptionsUtils";
+import { buildClassOptionId } from "./utils/classOptionsUtils";
 
 interface Props {
   readonly character: Character;
@@ -19,6 +16,7 @@ interface Props {
   readonly lang: string;
   readonly text: ClassModalText["features"];
   readonly optionsGroup?: OptionGroup[];
+  readonly isGroupVisible?: (optionGroup: OptionGroup) => boolean;
 }
 // TODO it's not always the right amount of option
 // TODO buildClassOptionId works but currently not fully working because if choices are not in the right order, it will not work. Need to find a way to get the right index of the choice in the option group
@@ -30,6 +28,7 @@ export default function ClassFeatureDescription({
   lang,
   text,
   optionsGroup = [],
+  isGroupVisible = () => true,
 }: Props) {
   const { updateChoice } = useCharacter(character?.id);
   const descriptions =
@@ -47,7 +46,7 @@ export default function ClassFeatureDescription({
         lang={lang}
         text={text.select}
         character={character}
-        isGroupVisible={(g) => isClassGroupActive(g, classLevel?.level)}
+        isGroupVisible={isGroupVisible}
         buildKey={(g, i) =>
           `${g.section}-${g.type}.lv${g.upgrades.level ?? 0}.${i}`
         }
