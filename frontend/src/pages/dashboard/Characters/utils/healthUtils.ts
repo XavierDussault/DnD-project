@@ -3,6 +3,7 @@ import { Character } from "~dtos/dto/character-dto";
 import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { Inventory } from "~dtos/dto/inventory";
 import { Ability } from "~dtos/enums/ability";
+import { BuffName } from "~dtos/enums/buff-name";
 import { FeatName } from "~dtos/enums/feat-name";
 import { HitPointsManagement } from "~dtos/enums/hit-points-management";
 import { SpeciesName } from "~dtos/enums/species/species-name";
@@ -58,8 +59,15 @@ function getCommonHpValues(
     ? levelSum * 2
     : 0;
 
+  const berserkerAxeHp =
+    equippedItems.filter((item) => item.buff === BuffName.BERSERKER_AXE)
+      .length * levelSum;
+
   const optionnalModifiers =
-    dwarvenToughnessHp + toughFeatureHp + draconicBloodlineSubclassHp;
+    dwarvenToughnessHp +
+    toughFeatureHp +
+    draconicBloodlineSubclassHp +
+    berserkerAxeHp;
 
   return {
     baseClass,

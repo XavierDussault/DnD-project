@@ -374,13 +374,16 @@ export const BERSERKER_AXE_BUFF: EquipmentBuff = {
   en: (equipment: string) => `Berserker ${equipment}`,
   fr: (equipment: string) => `${equipment} dansante`,
   buff: {
+    attackBonus: 1,
+    damageBonus: 1,
     descriptionEn: {
       paragraphs: [
         {
           content: [
-            "You can take a Bonus Action to toss this magic weapon into the air. When you do so, the weapon begins to hover, flies up to 30 feet, and attacks one creature of your choice within 5 feet of itself. The weapon uses your attack roll and adds your ability modifier to damage rolls.",
-            "While the weapon hovers, you can take a Bonus Action to cause it to fly up to 30 feet to another spot within 30 feet of you. As part of the same Bonus Action, you can cause the weapon to attack one creature within 5 feet of the weapon.",
-            "After the hovering weapon attacks for the fourth time, it flies back to you and tries to return to your hand. If you have no hand free, the weapon falls to the ground in your space. If the weapon has no unobstructed path to you, it moves as close to you as it can and then falls to the ground. It also ceases to hover if you grasp it or are more than 30 feet away from it.",
+            "You gain a +1 bonus to attack rolls and damage rolls made with this magic weapon. In addition, while you are attuned to this weapon, your Hit Point maximum increases by 1 for each level you have attained.",
+            "<strong>Curse.</strong> This weapon is cursed, and becoming attuned to it extends the curse to you. As long as you remain cursed, you are unwilling to part with the weapon, keeping it within reach at all times. You also have Disadvantage on attack rolls with weapons other than this one.",
+            "Whenever another creature damages you while the weapon is in your possession, you must succeed on a DC 15 Wisdom saving throw or go berserk. This berserk state ends when you start your turn and there are no creatures within 60 feet of you that you can see or hear.",
+            "While berserk, you regard the creature nearest to you that you can see or hear as your enemy. If there are multiple possible creatures, choose one at random. On each of your turns, you must move as close to the creature as possible and take the Attack action, targeting the creature. If you’re unable to get close enough to the creature to attack it with the weapon, your turn ends after you’ve used up all your available movement. If the creature dies or can no longer be seen or heard by you, the next nearest creature that you can see or hear becomes your new target.",
           ],
         },
       ],
@@ -389,9 +392,10 @@ export const BERSERKER_AXE_BUFF: EquipmentBuff = {
       paragraphs: [
         {
           content: [
-            "Vous pouvez utiliser une action bonus pour lancer cette arme magique en l'air. L'arme se met alors à planer, parcourt une distance maximale de 30 pieds et attaque une créature de votre choix située à moins de 5 pieds. Les dégâts sont calculés à l'aide de votre jet d'attaque et de votre modificateur de caractéristique.",
-            "Pendant que l'arme plane, vous pouvez effectuer une action bonus pour la faire voler jusqu'à 30 pieds vers un autre endroit situé à moins de 30 pieds de vous. Toujours par cette action bonus, vous pouvez faire attaquer une créature située à moins de 5 pieds de l'arme.",
-            "Après sa quatrième attaque, l'arme en vol stationnaire revient vers vous et tente de se poser sur votre main. Si vous n'avez pas de main libre, elle tombe au sol dans votre espace. Si aucun obstacle ne l'empêche de vous atteindre, elle se rapproche au maximum avant de retomber. Elle cesse également de léviter si vous la saisissez ou si vous vous trouvez à plus de 30 pieds d'elle.",
+            "Vous bénéficiez d'un bonus de +1 aux jets d'attaque et de dégâts effectués avec cette arme magique. De plus, tant que vous êtes harmonisé à cette arme, votre maximum de points de vie augmente de 1 pour chaque niveau que vous avez atteint.",
+            "<strong>Malédiction.</strong> Cette arme est maudite, et s'y harmoniser étend la malédiction à vous. Tant que vous restez maudit, vous êtes réticent à vous séparer de l'arme, la gardant à portée de main en tout temps. Vous avez également un désavantage aux jets d'attaque avec des armes autres que celle-ci.",
+            "Chaque fois qu'une autre créature vous inflige des dégâts alors que l'arme est en votre possession, vous devez réussir un jet de sauvegarde de Sagesse DC 15 ou devenir berserk. Cet état de berserk se termine lorsque vous commencez votre tour et qu'il n'y a aucune créature à moins de 60 pieds de vous que vous pouvez voir ou entendre.",
+            "Tant que vous êtes en état de berserk, vous considérez la créature la plus proche que vous pouvez voir ou entendre comme votre ennemi. S'il y a plusieurs créatures possibles, choisissez-en une au hasard. À chacun de vos tours, vous devez vous rapprocher le plus possible de la créature et effectuer l'action Attaque, en ciblant la créature. Si vous ne pouvez pas vous rapprocher suffisamment de la créature pour l'attaquer avec l'arme, votre tour se termine après avoir utilisé tout votre mouvement disponible. Si la créature meurt ou n'est plus visible ou audible par vous, la prochaine créature la plus proche que vous pouvez voir ou entendre devient votre nouvelle cible.",
           ],
         },
       ],
@@ -947,6 +951,7 @@ export const BUFFS_2014_RULES: EquipmentBuff[] = [
   ...VULNERABILITY_BUFFS,
   ...BONUS_BUFFS,
   MITHRAL_BUFF,
+  BERSERKER_AXE_BUFF,
   DANCING_SWORD_BUFF,
   DEFENDER_SWORD_BUFF,
   DRAGON_SLAYER_BUFF,
