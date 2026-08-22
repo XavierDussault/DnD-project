@@ -1,4 +1,3 @@
-import { TOOLS_2014 } from "~dtos/constants/equipment/tool";
 import { Ability } from "~dtos/enums/ability";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
@@ -15,7 +14,6 @@ import { Source } from "~dtos/enums/source";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import { CharacterClass } from "~dtos/types/character-class.type";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
-import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
 import {
   ACROBATICS,
   ATHLETICS,
@@ -27,10 +25,14 @@ import {
 import { MONK_SUBCLASSES } from "../subClasses/Monk/monk-subclasses";
 import {
   getAbilityScoresImprovementBaseOptions,
+  getChargesByTable,
   getClassLevel,
-  getKiPointsCharges,
-  getMartialArtsDie,
+  getDamageDiceByTable,
 } from "../utils/classes-utils";
+import {
+  getToolsByCategory,
+  getWeaponsChoices,
+} from "../utils/common-choice-utils";
 
 export const MONK_2014: CharacterClass = {
   type: ClassName.MONK,
@@ -47,11 +49,11 @@ export const MONK_2014: CharacterClass = {
     armor: [],
     weapons: [WeaponCategory.SIMPLE, WeaponGroupName.SHORTSWORD],
     tools: {
-      types: TOOLS_2014.filter((tool) =>
-        [ToolCategory.INSTRUMENTS, ToolCategory.ARTISAN].includes(
-          tool.category,
-        ),
-      ),
+      types: getToolsByCategory([
+        ToolCategory.INSTRUMENTS,
+        ToolCategory.ARTISAN,
+      ]),
+
       maxOptions: 1,
     },
     skills: {
@@ -87,19 +89,9 @@ export const MONK_2014: CharacterClass = {
             requireProficiency: false,
             en: "any simple weapon",
             fr: "n'importe quelle arme courante",
-            choices: {
-              type: "weapons",
-              isInfinite: false,
-              section: "equipment",
-              options: BASE_WEAPONS_2014.filter(
-                (weapon) =>
-                  weapon.weaponGroup.category === WeaponCategory.SIMPLE,
-              ).map((weapon) => ({
-                text: weapon.name,
-                value: weapon.name,
-              })),
-              upgrades: { times: 1 },
-            },
+            choices: getWeaponsChoices("equipment", 1, {
+              categories: [WeaponCategory.SIMPLE],
+            }),
           },
         ],
         [
@@ -231,7 +223,13 @@ export const MONK_2014: CharacterClass = {
             "Une frappe à mains nues supplémentaire après une attaque à mains nues ou avec une arme de moine.",
           attack: {
             attackAbility: Ability.DEXTERITY,
-            damageDice: (level: number) => getMartialArtsDie(level),
+            damageDice: (level: number) =>
+              getDamageDiceByTable(
+                level,
+                "martialArts",
+                DamageType.BLUDGEONING,
+                MONK_2014.table,
+              ),
             reach: 5,
           },
           isGranted: () => true,
@@ -286,7 +284,13 @@ export const MONK_2014: CharacterClass = {
             "Après avoir effectué l'action Attaque à votre tour, vous pouvez dépenser 1 point de ki pour effectuer deux frappes à mains nues en guise d'action bonus.",
           attack: {
             attackAbility: Ability.DEXTERITY,
-            damageDice: (level: number) => getMartialArtsDie(level),
+            damageDice: (level: number) =>
+              getDamageDiceByTable(
+                level,
+                "martialArts",
+                DamageType.BLUDGEONING,
+                MONK_2014.table,
+              ),
             reach: 5,
           },
           isGranted: true,
@@ -318,7 +322,13 @@ export const MONK_2014: CharacterClass = {
         },
       ],
       uses: {
-        amount: getKiPointsCharges,
+        amount: (character) =>
+          getChargesByTable(
+            character,
+            ClassName.MONK,
+            "kiPoints",
+            MONK_2014.table,
+          ),
         recharge: SlotRecharge.SHORT_REST,
         rechargeAmount: "all",
       },
@@ -453,7 +463,13 @@ export const MONK_2014: CharacterClass = {
           attack: {
             range: { normal: 20, long: 60 },
             attackAbility: Ability.DEXTERITY,
-            damageDice: (level: number) => getMartialArtsDie(level),
+            damageDice: (level: number) =>
+              getDamageDiceByTable(
+                level,
+                "martialArts",
+                DamageType.BLUDGEONING,
+                MONK_2014.table,
+              ),
           },
         },
       ],

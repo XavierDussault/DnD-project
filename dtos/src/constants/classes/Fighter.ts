@@ -12,7 +12,6 @@ import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import { CharacterClass } from "~dtos/types/character-class.type";
-import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
 import {
   ACROBATICS,
   ANIMAL_HANDLING,
@@ -29,6 +28,7 @@ import {
   getFightingStyleInformations,
   getIndomitaleCharges,
 } from "../utils/classes-utils";
+import { getWeaponsChoices } from "../utils/common-choice-utils";
 
 export const FIGHTER_2014: CharacterClass = {
   type: ClassName.FIGHTER,
@@ -100,19 +100,9 @@ export const FIGHTER_2014: CharacterClass = {
             fr: "une arme de guerre et un bouclier",
             bundleItems: [
               {
-                choices: {
-                  type: "weapons",
-                  isInfinite: false,
-                  section: "equipment",
-                  options: BASE_WEAPONS_2014.filter(
-                    (weapon) =>
-                      weapon.weaponGroup.category === WeaponCategory.MARTIAL,
-                  ).map((weapon) => ({
-                    text: weapon.name,
-                    value: weapon.name,
-                  })),
-                  upgrades: { times: 1 },
-                },
+                choices: getWeaponsChoices("equipment", 1, {
+                  categories: [WeaponCategory.MARTIAL],
+                }),
               },
               { name: ArmorCategoryName.SHIELD, quantity: 1 },
             ],
@@ -122,16 +112,9 @@ export const FIGHTER_2014: CharacterClass = {
             requireProficiency: false,
             en: "two martial weapons",
             fr: "deux armes de guerre",
-            choices: {
-              type: "weapons",
-              isInfinite: false,
-              section: "equipment",
-              options: BASE_WEAPONS_2014.filter(
-                (weapon) =>
-                  weapon.weaponGroup.category === WeaponCategory.MARTIAL,
-              ).map((weapon) => ({ text: weapon.name, value: weapon.name })),
-              upgrades: { times: 2 },
-            },
+            choices: getWeaponsChoices("equipment", 2, {
+              categories: [WeaponCategory.MARTIAL],
+            }),
           },
         ],
         [

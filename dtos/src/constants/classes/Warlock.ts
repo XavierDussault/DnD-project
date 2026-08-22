@@ -18,7 +18,6 @@ import {
   filterSpellClass,
 } from "~dtos/utils/spellsUtils";
 import { ARCANE_FOCUSES_2014 } from "../equipment/2014_rules/arcane-focus-2014";
-import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
 import {
   ARCANA,
   DECEPTION,
@@ -34,6 +33,7 @@ import {
   getAbilityScoresImprovementBaseOptions,
   getEldritchInvocationsActionGrants,
 } from "../utils/classes-utils";
+import { getWeaponsChoices } from "../utils/common-choice-utils";
 
 export const WARLOCK_2014: CharacterClass = {
   type: ClassName.WARLOCK,
@@ -88,19 +88,9 @@ export const WARLOCK_2014: CharacterClass = {
             requireProficiency: false,
             en: "any simple weapon",
             fr: "n'importe quelle arme courante",
-            choices: {
-              type: "weapons",
-              isInfinite: false,
-              section: "equipment",
-              options: BASE_WEAPONS_2014.filter(
-                (weapon) =>
-                  weapon.weaponGroup.category === WeaponCategory.SIMPLE,
-              ).map((weapon) => ({
-                text: weapon.name,
-                value: weapon.name,
-              })),
-              upgrades: { times: 1 },
-            },
+            choices: getWeaponsChoices("equipment", 1, {
+              categories: [WeaponCategory.SIMPLE],
+            }),
           },
         ],
         [
@@ -153,19 +143,9 @@ export const WARLOCK_2014: CharacterClass = {
             bundleItems: [
               { name: ArmorCategoryName.LEATHER, quantity: 1 },
               {
-                choices: {
-                  type: "weapons",
-                  isInfinite: false,
-                  section: "equipment",
-                  options: BASE_WEAPONS_2014.filter(
-                    (weapon) =>
-                      weapon.weaponGroup.category === WeaponCategory.SIMPLE,
-                  ).map((weapon) => ({
-                    text: weapon.name,
-                    value: weapon.name,
-                  })),
-                  upgrades: { times: 1 },
-                },
+                choices: getWeaponsChoices("equipment", 1, {
+                  categories: [WeaponCategory.SIMPLE],
+                }),
               },
               { name: WeaponGroupName.DAGGER, quantity: 2 },
             ],

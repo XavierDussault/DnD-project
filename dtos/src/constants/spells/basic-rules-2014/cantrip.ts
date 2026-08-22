@@ -19,21 +19,25 @@ import {
   TRANSMUTATION,
 } from "../school-of-magic";
 
-export const ACID_SPLASH: Spell = {
-  name: SpellName.ACID_SPLASH,
+const BASIC_CANTRIP = {
   level: 0,
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
+  source: Source.PLAYER_HANDBOOK,
+  edition: 2014 as const,
+  concentration: false,
+};
+
+export const ACID_SPLASH: Spell = {
+  ...BASIC_CANTRIP,
+  name: SpellName.ACID_SPLASH,
   range: 60,
   components: {
     values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
   },
   duration: { value: 0 },
-  concentration: false,
   school: CONJURATION,
   save: Ability.DEXTERITY,
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
   available: [ClassName.SORCERER, ClassName.WIZARD, ClassName.ARTIFICER],
   damage: { type: DamageType.ACID, value: { amount: 1, dieValue: 6 } },
   scaling: [
@@ -68,19 +72,14 @@ export const ACID_SPLASH: Spell = {
 };
 
 export const BLADE_WARD: Spell = {
+  ...BASIC_CANTRIP,
   name: SpellName.BLADE_WARD,
-  level: 0,
-  castingTime: { value: 1, unit: TimeUnit.ACTION },
-  ritual: false,
   range: -1,
   components: {
     values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
   },
   duration: { value: 1, unit: TimeUnit.ROUND },
-  concentration: false,
   school: ABJURATION,
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
   available: [ClassName.BARD, ClassName.SORCERER, ClassName.WARLOCK],
   descriptionEn: {
     paragraphs: [
@@ -103,20 +102,15 @@ export const BLADE_WARD: Spell = {
 };
 
 export const CHILL_TOUCH: Spell = {
+  ...BASIC_CANTRIP,
   name: SpellName.CHILL_TOUCH,
-  level: 0,
-  castingTime: { value: 1, unit: TimeUnit.ACTION },
-  ritual: false,
   range: 120,
   components: {
     values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
   },
   duration: { value: 1, unit: TimeUnit.ROUND },
-  concentration: false,
   school: NECROMANCY,
-  source: Source.PLAYER_HANDBOOK,
   attackRoll: true,
-  edition: 2014,
   available: [ClassName.SORCERER, ClassName.WARLOCK, ClassName.WIZARD],
   damage: { type: DamageType.NECROTIC, value: { amount: 1, dieValue: 8 } },
   scaling: [
@@ -153,9 +147,8 @@ export const CHILL_TOUCH: Spell = {
 };
 
 export const DANCING_LIGHTS: Spell = {
+  ...BASIC_CANTRIP,
   name: SpellName.DANCING_LIGHTS,
-  level: 0,
-  castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
   range: 120,
   components: {
@@ -172,8 +165,6 @@ export const DANCING_LIGHTS: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: true,
   school: EVOCATION,
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
   available: [
     ClassName.BARD,
     ClassName.SORCERER,
@@ -203,19 +194,14 @@ export const DANCING_LIGHTS: Spell = {
 };
 
 export const DRUIDCRAFT: Spell = {
+  ...BASIC_CANTRIP,
   name: SpellName.DRUIDCRAFT,
-  level: 0,
-  castingTime: { value: 1, unit: TimeUnit.ACTION },
-  ritual: false,
   range: 30,
   components: {
     values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
   },
   duration: { value: 0 },
-  concentration: false,
   school: TRANSMUTATION,
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
   available: [ClassName.DRUID],
   descriptionEn: {
     paragraphs: [
@@ -250,20 +236,15 @@ export const DRUIDCRAFT: Spell = {
 };
 
 export const ELDRITCH_BLAST: Spell = {
+  ...BASIC_CANTRIP,
   name: SpellName.ELDRITCH_BLAST,
-  level: 0,
-  castingTime: { value: 1, unit: TimeUnit.ACTION },
-  ritual: false,
   range: 120,
   components: {
     values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
   },
   duration: { value: 0 },
-  concentration: false,
   school: EVOCATION,
-  source: Source.PLAYER_HANDBOOK,
   attackRoll: true,
-  edition: 2014,
   available: [ClassName.WARLOCK],
   baseCount: 1,
   damage: { type: DamageType.FORCE, value: { amount: 1, dieValue: 10 } },
@@ -300,10 +281,8 @@ export const ELDRITCH_BLAST: Spell = {
 };
 
 export const FRIENDS: Spell = {
+  ...BASIC_CANTRIP,
   name: SpellName.FRIENDS,
-  level: 0,
-  castingTime: { value: 1, unit: TimeUnit.ACTION },
-  ritual: false,
   range: -1,
   components: {
     values: [SpellComponent.SOMMATIC, SpellComponent.MATERIAL],
@@ -315,8 +294,6 @@ export const FRIENDS: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: true,
   school: ENCHANTMENT,
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
   available: [
     ClassName.BARD,
     ClassName.SORCERER,
@@ -344,20 +321,15 @@ export const FRIENDS: Spell = {
 };
 
 export const FIRE_BOLT: Spell = {
+  ...BASIC_CANTRIP,
   name: SpellName.FIRE_BOLT,
-  level: 0,
-  castingTime: { value: 1, unit: TimeUnit.ACTION },
-  ritual: false,
   range: 120,
   components: {
     values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
   },
   duration: { value: 0 },
-  concentration: false,
   school: EVOCATION,
-  source: Source.PLAYER_HANDBOOK,
   attackRoll: true,
-  edition: 2014,
   available: [ClassName.SORCERER, ClassName.WIZARD, ClassName.ARTIFICER],
   damage: { type: DamageType.FIRE, value: { amount: 1, dieValue: 10 } },
   scaling: [
@@ -392,10 +364,8 @@ export const FIRE_BOLT: Spell = {
 };
 
 export const GUIDANCE: Spell = {
+  ...BASIC_CANTRIP,
   name: SpellName.GUIDANCE,
-  level: 0,
-  castingTime: { value: 1, unit: TimeUnit.ACTION },
-  ritual: false,
   range: 0,
   components: {
     values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
@@ -403,8 +373,6 @@ export const GUIDANCE: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: true,
   school: DIVINATION,
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
   available: [ClassName.CLERIC, ClassName.DRUID, ClassName.ARTIFICER],
   descriptionEn: {
     paragraphs: [
@@ -427,10 +395,8 @@ export const GUIDANCE: Spell = {
 };
 
 export const LIGHT: Spell = {
+  ...BASIC_CANTRIP,
   name: SpellName.LIGHT,
-  level: 0,
-  castingTime: { value: 1, unit: TimeUnit.ACTION },
-  ritual: false,
   range: 0,
   area: { distance: 20, type: ShapeName.SPHERE },
   components: {
@@ -441,11 +407,8 @@ export const LIGHT: Spell = {
     },
   },
   duration: { value: 1, unit: TimeUnit.HOUR },
-  concentration: false,
   school: EVOCATION,
   save: Ability.DEXTERITY,
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
   available: [
     ClassName.BARD,
     ClassName.CLERIC,
@@ -476,19 +439,14 @@ export const LIGHT: Spell = {
 };
 
 export const MAGE_HAND: Spell = {
+  ...BASIC_CANTRIP,
   name: SpellName.MAGE_HAND,
-  level: 0,
-  castingTime: { value: 1, unit: TimeUnit.ACTION },
-  ritual: false,
   range: 30,
   components: {
     values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
   },
   duration: { value: 1, unit: TimeUnit.MINUTE },
-  concentration: false,
   school: CONJURATION,
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
   available: [
     ClassName.BARD,
     ClassName.SORCERER,
@@ -521,10 +479,9 @@ export const MAGE_HAND: Spell = {
 };
 
 export const MENDING: Spell = {
+  ...BASIC_CANTRIP,
   name: SpellName.MENDING,
-  level: 0,
   castingTime: { value: 1, unit: TimeUnit.MINUTE },
-  ritual: false,
   range: 0,
   components: {
     values: [
@@ -535,10 +492,7 @@ export const MENDING: Spell = {
     material: { en: "Two lodestones", fr: "Deux pierres d'aimant" },
   },
   duration: { value: 0 },
-  concentration: false,
   school: TRANSMUTATION,
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
   available: [
     ClassName.BARD,
     ClassName.CLERIC,
@@ -570,10 +524,8 @@ export const MENDING: Spell = {
 };
 
 export const MESSAGE: Spell = {
+  ...BASIC_CANTRIP,
   name: SpellName.MESSAGE,
-  level: 0,
-  castingTime: { value: 1, unit: TimeUnit.ACTION },
-  ritual: false,
   range: 120,
   components: {
     values: [
@@ -587,10 +539,7 @@ export const MESSAGE: Spell = {
     },
   },
   duration: { value: 1, unit: TimeUnit.ROUND },
-  concentration: false,
   school: TRANSMUTATION,
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
   available: [
     ClassName.BARD,
     ClassName.SORCERER,
@@ -620,10 +569,8 @@ export const MESSAGE: Spell = {
 };
 
 export const MINOR_ILLUSION: Spell = {
+  ...BASIC_CANTRIP,
   name: SpellName.MINOR_ILLUSION,
-  level: 0,
-  castingTime: { value: 1, unit: TimeUnit.ACTION },
-  ritual: false,
   range: 30,
   area: { distance: 5, type: ShapeName.CUBE },
   components: {
@@ -634,10 +581,7 @@ export const MINOR_ILLUSION: Spell = {
     },
   },
   duration: { value: 1, unit: TimeUnit.MINUTE },
-  concentration: false,
   school: ILLUSION,
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
   available: [
     ClassName.BARD,
     ClassName.SORCERER,
@@ -671,20 +615,15 @@ export const MINOR_ILLUSION: Spell = {
 };
 
 export const POISON_SPRAY: Spell = {
+  ...BASIC_CANTRIP,
   name: SpellName.POISON_SPRAY,
-  level: 0,
-  castingTime: { value: 1, unit: TimeUnit.ACTION },
-  ritual: false,
   range: 10,
   components: {
     values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
   },
   duration: { value: 0 },
-  concentration: false,
   school: CONJURATION,
   save: Ability.CONSTITUTION,
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
   available: [
     ClassName.DRUID,
     ClassName.SORCERER,
@@ -725,19 +664,14 @@ export const POISON_SPRAY: Spell = {
 };
 
 export const PRESTIGITATION: Spell = {
+  ...BASIC_CANTRIP,
   name: SpellName.PRESTIGITATION,
-  level: 0,
-  castingTime: { value: 1, unit: TimeUnit.ACTION },
-  ritual: false,
   range: 10,
   components: {
     values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
   },
   duration: { value: 1, unit: TimeUnit.HOUR },
-  concentration: false,
   school: TRANSMUTATION,
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
   available: [
     ClassName.BARD,
     ClassName.SORCERER,
@@ -784,20 +718,15 @@ export const PRESTIGITATION: Spell = {
 };
 
 export const PRODUCE_FLAME: Spell = {
+  ...BASIC_CANTRIP,
   name: SpellName.PRODUCE_FLAME,
-  level: 0,
-  castingTime: { value: 1, unit: TimeUnit.ACTION },
-  ritual: false,
   range: -1,
   components: {
     values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
   },
   duration: { value: 10, unit: TimeUnit.MINUTE },
-  concentration: false,
   school: CONJURATION,
-  source: Source.PLAYER_HANDBOOK,
   attackRoll: true,
-  edition: 2014,
   available: [ClassName.DRUID],
   damage: { type: DamageType.FIRE, value: { amount: 1, dieValue: 8 } },
   scaling: [
@@ -834,20 +763,15 @@ export const PRODUCE_FLAME: Spell = {
 };
 
 export const RAY_OF_FROST: Spell = {
+  ...BASIC_CANTRIP,
   name: SpellName.RAY_OF_FROST,
-  level: 0,
-  castingTime: { value: 1, unit: TimeUnit.ACTION },
-  ritual: false,
   range: 60,
   components: {
     values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
   },
   duration: { value: 0 },
-  concentration: false,
   school: EVOCATION,
-  source: Source.PLAYER_HANDBOOK,
   attackRoll: true,
-  edition: 2014,
   available: [ClassName.SORCERER, ClassName.WIZARD, ClassName.ARTIFICER],
   damage: { type: DamageType.COLD, value: { amount: 1, dieValue: 8 } },
   scaling: [
@@ -882,10 +806,8 @@ export const RAY_OF_FROST: Spell = {
 };
 
 export const RESISTANCE: Spell = {
+  ...BASIC_CANTRIP,
   name: SpellName.RESISTANCE,
-  level: 0,
-  castingTime: { value: 1, unit: TimeUnit.ACTION },
-  ritual: false,
   range: 0,
   components: {
     values: [
@@ -898,8 +820,6 @@ export const RESISTANCE: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: true,
   school: ABJURATION,
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
   available: [ClassName.CLERIC, ClassName.DRUID, ClassName.ARTIFICER],
   descriptionEn: {
     paragraphs: [
@@ -922,20 +842,15 @@ export const RESISTANCE: Spell = {
 };
 
 export const SACRED_FLAME: Spell = {
+  ...BASIC_CANTRIP,
   name: SpellName.SACRED_FLAME,
-  level: 0,
-  castingTime: { value: 1, unit: TimeUnit.ACTION },
-  ritual: false,
   range: 60,
   components: {
     values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
   },
   duration: { value: 0 },
-  concentration: false,
   school: EVOCATION,
   save: Ability.DEXTERITY,
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
   available: [ClassName.CLERIC],
   damage: { type: DamageType.RADIANT, value: { amount: 1, dieValue: 8 } },
   scaling: [
@@ -970,10 +885,9 @@ export const SACRED_FLAME: Spell = {
 };
 
 export const SHILLELAGH: Spell = {
+  ...BASIC_CANTRIP,
   name: SpellName.SHILLELAGH,
-  level: 0,
   castingTime: { value: 1, unit: TimeUnit.BONUS_ACTION },
-  ritual: false,
   range: 0,
   components: {
     values: [
@@ -987,11 +901,8 @@ export const SHILLELAGH: Spell = {
     },
   },
   duration: { value: 1, unit: TimeUnit.MINUTE },
-  concentration: false,
   school: TRANSMUTATION,
-  source: Source.PLAYER_HANDBOOK,
   attackRoll: true,
-  edition: 2014,
   available: [ClassName.DRUID],
   descriptionEn: {
     paragraphs: [
@@ -1014,20 +925,15 @@ export const SHILLELAGH: Spell = {
 };
 
 export const SHOCKING_GRASP: Spell = {
+  ...BASIC_CANTRIP,
   name: SpellName.SHOCKING_GRASP,
-  level: 0,
-  castingTime: { value: 1, unit: TimeUnit.ACTION },
-  ritual: false,
   range: 0,
   components: {
     values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
   },
   duration: { value: 0 },
-  concentration: false,
   school: EVOCATION,
-  source: Source.PLAYER_HANDBOOK,
   attackRoll: true,
-  edition: 2014,
   available: [ClassName.SORCERER, ClassName.WIZARD, ClassName.ARTIFICER],
   damage: { type: DamageType.LIGHTNING, value: { amount: 1, dieValue: 8 } },
   scaling: [
@@ -1062,19 +968,14 @@ export const SHOCKING_GRASP: Spell = {
 };
 
 export const SPARE_THE_DYING: Spell = {
+  ...BASIC_CANTRIP,
   name: SpellName.SPARE_THE_DYING,
-  level: 0,
-  castingTime: { value: 1, unit: TimeUnit.ACTION },
-  ritual: false,
   range: 0,
   components: {
     values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
   },
   duration: { value: 0 },
-  concentration: false,
   school: NECROMANCY,
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
   available: [ClassName.CLERIC, ClassName.ARTIFICER],
   descriptionEn: {
     paragraphs: [
@@ -1097,19 +998,14 @@ export const SPARE_THE_DYING: Spell = {
 };
 
 export const THAUMATURGY: Spell = {
+  ...BASIC_CANTRIP,
   name: SpellName.THAUMATURGY,
-  level: 0,
-  castingTime: { value: 1, unit: TimeUnit.ACTION },
-  ritual: false,
   range: 30,
   components: {
     values: [SpellComponent.VERBAL],
   },
   duration: { value: 1, unit: TimeUnit.MINUTE },
-  concentration: false,
   school: TRANSMUTATION,
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
   available: [ClassName.CLERIC],
   descriptionEn: {
     paragraphs: [
@@ -1150,10 +1046,8 @@ export const THAUMATURGY: Spell = {
 };
 
 export const THORN_WHIP: Spell = {
+  ...BASIC_CANTRIP,
   name: SpellName.THORN_WHIP,
-  level: 0,
-  castingTime: { value: 1, unit: TimeUnit.ACTION },
-  ritual: false,
   range: 30,
   components: {
     values: [
@@ -1167,11 +1061,8 @@ export const THORN_WHIP: Spell = {
     },
   },
   duration: { value: 0 },
-  concentration: false,
   school: TRANSMUTATION,
-  source: Source.PLAYER_HANDBOOK,
   attackRoll: true,
-  edition: 2014,
   available: [ClassName.DRUID, ClassName.ARTIFICER],
   damage: { type: DamageType.PIERCING, value: { amount: 1, dieValue: 6 } },
   scaling: [
@@ -1206,10 +1097,8 @@ export const THORN_WHIP: Spell = {
 };
 
 export const TRUE_STRIKE: Spell = {
+  ...BASIC_CANTRIP,
   name: SpellName.TRUE_STRIKE,
-  level: 0,
-  castingTime: { value: 1, unit: TimeUnit.ACTION },
-  ritual: false,
   range: 30,
   components: {
     values: [SpellComponent.SOMMATIC],
@@ -1217,8 +1106,6 @@ export const TRUE_STRIKE: Spell = {
   duration: { value: 1, unit: TimeUnit.ROUND },
   concentration: true,
   school: DIVINATION,
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
   available: [
     ClassName.BARD,
     ClassName.SORCERER,
@@ -1246,20 +1133,15 @@ export const TRUE_STRIKE: Spell = {
 };
 
 export const VICIOUS_MOCKERY: Spell = {
+  ...BASIC_CANTRIP,
   name: SpellName.VICIOUS_MOCKERY,
-  level: 0,
-  castingTime: { value: 1, unit: TimeUnit.ACTION },
-  ritual: false,
   range: 60,
   components: {
     values: [SpellComponent.VERBAL],
   },
   duration: { value: 0 },
-  concentration: false,
   school: ENCHANTMENT,
   save: Ability.WISDOM,
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
   available: [ClassName.BARD],
   damage: { type: DamageType.PSYCHIC, value: { amount: 1, dieValue: 4 } },
   scaling: [

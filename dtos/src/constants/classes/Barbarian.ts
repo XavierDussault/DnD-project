@@ -13,7 +13,6 @@ import { Source } from "~dtos/enums/source";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import { CharacterClass } from "~dtos/types/character-class.type";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
-import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
 import {
   ANIMAL_HANDLING,
   ATHLETICS,
@@ -25,8 +24,9 @@ import {
 import { BARBARIAN_SUBCLASSES } from "../subClasses/Barbarian/barbarian-subclasses";
 import {
   getAbilityScoresImprovementBaseOptions,
-  getRageCharges,
+  getChargesByTable,
 } from "../utils/classes-utils";
+import { getWeaponsChoices } from "../utils/common-choice-utils";
 
 export const BARBARIAN_2014: CharacterClass = {
   type: ClassName.BARBARIAN,
@@ -74,20 +74,10 @@ export const BARBARIAN_2014: CharacterClass = {
             requireProficiency: false,
             en: "any martial melee weapon",
             fr: "n'importe quelle arme de guerre de corps à corps",
-            choices: {
-              type: "weapons",
-              isInfinite: false,
-              section: "equipment",
-              options: BASE_WEAPONS_2014.filter(
-                (weapon) =>
-                  weapon.weaponGroup.category === WeaponCategory.MARTIAL &&
-                  weapon.weaponGroup.type === WeaponType.MELEE,
-              ).map((weapon) => ({
-                text: weapon.name,
-                value: weapon.name,
-              })),
-              upgrades: { times: 1 },
-            },
+            choices: getWeaponsChoices("equipment", 1, {
+              types: [WeaponType.MELEE],
+              categories: [WeaponCategory.MARTIAL],
+            }),
           },
         ],
         [
@@ -103,19 +93,9 @@ export const BARBARIAN_2014: CharacterClass = {
             requireProficiency: false,
             en: "any simple weapon",
             fr: "n'importe quelle arme courante",
-            choices: {
-              type: "weapons",
-              isInfinite: false,
-              section: "equipment",
-              options: BASE_WEAPONS_2014.filter(
-                (weapon) =>
-                  weapon.weaponGroup.category === WeaponCategory.SIMPLE,
-              ).map((weapon) => ({
-                text: weapon.name,
-                value: weapon.name,
-              })),
-              upgrades: { times: 1 },
-            },
+            choices: getWeaponsChoices("equipment", 1, {
+              categories: [WeaponCategory.SIMPLE],
+            }),
           },
         ],
         [
@@ -187,7 +167,13 @@ export const BARBARIAN_2014: CharacterClass = {
         },
       ],
       uses: {
-        amount: getRageCharges,
+        amount: (character) =>
+          getChargesByTable(
+            character,
+            ClassName.BARBARIAN,
+            "rages",
+            BARBARIAN_2014.table,
+          ),
         recharge: SlotRecharge.LONG_REST,
         rechargeAmount: "all",
       },

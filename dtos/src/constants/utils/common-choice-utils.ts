@@ -1,8 +1,13 @@
 import { TOOLS_2014 } from "~dtos/constants/equipment/tool";
 import { Choices } from "~dtos/dto/character-dto";
 import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
+import {
+  WeaponCategory,
+  WeaponType,
+} from "~dtos/enums/equipment/weapon-classification";
 import { CHOOSABLE_LANGUAGES } from "~dtos/enums/languages/languages";
 import { OptionGroup } from "~dtos/types/options.type";
+import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
 import { FEATS_2014 } from "../feats-2014";
 
 export function getLanguagesChoices(
@@ -21,6 +26,12 @@ export function getLanguagesChoices(
   };
 }
 
+export function getToolsByCategory(categories?: ToolCategory[]) {
+  return TOOLS_2014.filter(
+    (tool) => !categories || categories.includes(tool.category),
+  );
+}
+
 export function getToolsChoices(
   section: keyof Choices,
   times: number,
@@ -30,13 +41,43 @@ export function getToolsChoices(
     section,
     type: "tools",
     isInfinite: false,
-    options: TOOLS_2014.filter(
-      (tool) => !categories || categories.includes(tool.category),
-    ).map((tool) => ({
+    options: getToolsByCategory(categories).map((tool) => ({
       value: tool.name,
       text: tool.name,
     })),
-    upgrades: { level: 0, times },
+    upgrades: { times },
+  };
+}
+
+export function getWeaponsByTypeAndCategories(filters?: {
+  types?: WeaponType[];
+  categories?: WeaponCategory[];
+}) {
+  return BASE_WEAPONS_2014.filter(
+    (weapon) =>
+      (!filters?.types || filters.types.includes(weapon.weaponGroup.type)) &&
+      (!filters?.categories ||
+        filters.categories.includes(weapon.weaponGroup.category)),
+  );
+}
+
+export function getWeaponsChoices(
+  section: keyof Choices,
+  times: number,
+  filters?: {
+    types?: WeaponType[];
+    categories?: WeaponCategory[];
+  },
+): OptionGroup {
+  return {
+    section,
+    type: "weapons",
+    isInfinite: false,
+    options: getWeaponsByTypeAndCategories(filters).map((weapon) => ({
+      value: weapon.name,
+      text: weapon.name,
+    })),
+    upgrades: { times },
   };
 }
 

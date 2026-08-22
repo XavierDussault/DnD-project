@@ -15,7 +15,6 @@ import { TimeUnit } from "~dtos/enums/time-unit";
 import { CharacterClass } from "~dtos/types/character-class.type";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 import { ENEMY_CATEGORIES } from "../../enums/enemies/enemy-category";
-import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
 import {
   ANIMAL_HANDLING,
   ATHLETICS,
@@ -31,7 +30,10 @@ import {
   getAbilityScoresImprovementBaseOptions,
   getFightingStyleInformations,
 } from "../utils/classes-utils";
-import { getLanguagesChoices } from "../utils/common-choice-utils";
+import {
+  getLanguagesChoices,
+  getWeaponsChoices,
+} from "../utils/common-choice-utils";
 import { HALFCASTER_SPELL_SLOTS } from "./spellSlots";
 
 export const RANGER_2014: CharacterClass = {
@@ -101,19 +103,9 @@ export const RANGER_2014: CharacterClass = {
             requireProficiency: false,
             en: "any simple weapon",
             fr: "n'importe quelle arme courante",
-            choices: {
-              type: "weapons",
-              isInfinite: false,
-              section: "equipment",
-              options: BASE_WEAPONS_2014.filter(
-                (weapon) =>
-                  weapon.weaponGroup.category === WeaponCategory.SIMPLE,
-              ).map((weapon) => ({
-                text: weapon.name,
-                value: weapon.name,
-              })),
-              upgrades: { times: 2 },
-            },
+            choices: getWeaponsChoices("equipment", 2, {
+              categories: [WeaponCategory.SIMPLE],
+            }),
           },
         ],
         [

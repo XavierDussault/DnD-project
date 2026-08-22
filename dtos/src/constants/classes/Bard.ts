@@ -1,4 +1,3 @@
-import { TOOLS_2014 } from "~dtos/constants/equipment/tool";
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
@@ -16,7 +15,6 @@ import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import { CharacterClass } from "~dtos/types/character-class.type";
-import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
 import { SKILLS } from "../skills";
 import { BARD_SUBCLASSES } from "../subClasses/Bard/bard-subclasses";
 import {
@@ -26,6 +24,11 @@ import {
   getClassLevel,
   getExpertiseChoices,
 } from "../utils/classes-utils";
+import {
+  getToolsByCategory,
+  getToolsChoices,
+  getWeaponsChoices,
+} from "../utils/common-choice-utils";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
 export const BARD_2014: CharacterClass = {
   type: ClassName.BARD,
@@ -48,9 +51,7 @@ export const BARD_2014: CharacterClass = {
       WeaponGroupName.SHORTBOW,
     ],
     tools: {
-      types: TOOLS_2014.filter(
-        (tool) => tool.category === ToolCategory.INSTRUMENTS,
-      ),
+      types: getToolsByCategory([ToolCategory.INSTRUMENTS]),
       maxOptions: 3,
     },
     skills: {
@@ -87,19 +88,9 @@ export const BARD_2014: CharacterClass = {
             requireProficiency: false,
             en: "any simple weapon",
             fr: "n'importe quelle arme courante",
-            choices: {
-              type: "weapons",
-              isInfinite: false,
-              section: "equipment",
-              options: BASE_WEAPONS_2014.filter(
-                (weapon) =>
-                  weapon.weaponGroup.category === WeaponCategory.SIMPLE,
-              ).map((weapon) => ({
-                text: weapon.name,
-                value: weapon.name,
-              })),
-              upgrades: { times: 1 },
-            },
+            choices: getWeaponsChoices("equipment", 1, {
+              categories: [WeaponCategory.SIMPLE],
+            }),
           },
         ],
         [
@@ -131,18 +122,9 @@ export const BARD_2014: CharacterClass = {
             requireProficiency: false,
             en: "any other musical instrument",
             fr: "n'importe quel autre instrument de musique",
-            choices: {
-              type: "tools",
-              isInfinite: false,
-              section: "equipment",
-              options: TOOLS_2014.filter(
-                (tool) => tool.category === ToolCategory.INSTRUMENTS,
-              ).map((tool) => ({
-                text: tool.name,
-                value: tool.name,
-              })),
-              upgrades: { times: 1 },
-            },
+            choices: getToolsChoices("equipment", 1, [
+              ToolCategory.INSTRUMENTS,
+            ]),
           },
         ],
         [

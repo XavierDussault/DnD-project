@@ -16,7 +16,6 @@ import { ActionGrant } from "~dtos/types/action-grant";
 import { CharacterClass } from "~dtos/types/character-class.type";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 import { ARCANE_FOCUSES_2014 } from "../equipment/2014_rules/arcane-focus-2014";
-import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
 import {
   ARCANA,
   DECEPTION,
@@ -28,9 +27,10 @@ import {
 import { SORCERER_SUBCLASSES } from "../subClasses/Sorcerer/sorcerer-subclasses";
 import {
   getAbilityScoresImprovementBaseOptions,
-  getSorceryPointsAmount,
+  getChargesByTable,
   mapMetamagic,
 } from "../utils/classes-utils";
+import { getWeaponsChoices } from "../utils/common-choice-utils";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
 
 const getChosenMetamagics = (character: Character) =>
@@ -199,19 +199,9 @@ export const SORCERER_2014: CharacterClass = {
             requireProficiency: false,
             en: "any simple weapon",
             fr: "n'importe quelle arme courante",
-            choices: {
-              type: "weapons",
-              isInfinite: false,
-              section: "equipment",
-              options: BASE_WEAPONS_2014.filter(
-                (weapon) =>
-                  weapon.weaponGroup.category === WeaponCategory.SIMPLE,
-              ).map((weapon) => ({
-                text: weapon.name,
-                value: weapon.name,
-              })),
-              upgrades: { times: 1 },
-            },
+            choices: getWeaponsChoices("equipment", 1, {
+              categories: [WeaponCategory.SIMPLE],
+            }),
           },
         ],
         [
@@ -438,7 +428,13 @@ export const SORCERER_2014: CharacterClass = {
         },
       ],
       uses: {
-        amount: getSorceryPointsAmount,
+        amount: (character) =>
+          getChargesByTable(
+            character,
+            ClassName.SORCERER,
+            "sorceryPoints",
+            SORCERER_2014.table,
+          ),
         recharge: SlotRecharge.LONG_REST,
         rechargeAmount: "all",
       },

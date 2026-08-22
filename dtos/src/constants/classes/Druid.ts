@@ -21,7 +21,6 @@ import {
   createUnorderedListDescription,
 } from "~dtos/utils/descriptionsUtils";
 import { DRUIDIC_FOCUSES_2014 } from "../equipment/2014_rules/druidic-focus-2014";
-import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
 import {
   ANIMAL_HANDLING,
   ARCANA,
@@ -34,6 +33,7 @@ import {
 } from "../skills";
 import { DRUID_SUBCLASSES } from "../subClasses/Druid/druid-subclasses";
 import { getAbilityScoresImprovementBaseOptions } from "../utils/classes-utils";
+import { getWeaponsChoices } from "../utils/common-choice-utils";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
 
 export const DRUID_2014: CharacterClass = {
@@ -98,19 +98,9 @@ export const DRUID_2014: CharacterClass = {
             requireProficiency: false,
             en: "any simple weapon",
             fr: "n'importe quelle arme courante",
-            choices: {
-              type: "weapons",
-              isInfinite: false,
-              section: "equipment",
-              options: BASE_WEAPONS_2014.filter(
-                (weapon) =>
-                  weapon.weaponGroup.category === WeaponCategory.SIMPLE,
-              ).map((weapon) => ({
-                text: weapon.name,
-                value: weapon.name,
-              })),
-              upgrades: { times: 1 },
-            },
+            choices: getWeaponsChoices("equipment", 1, {
+              categories: [WeaponCategory.SIMPLE],
+            }),
           },
         ],
         [
@@ -126,20 +116,10 @@ export const DRUID_2014: CharacterClass = {
             requireProficiency: false,
             en: "any simple melee weapon",
             fr: "n'importe quelle arme courante de corps à corps",
-            choices: {
-              type: "weapons",
-              isInfinite: false,
-              section: "equipment",
-              options: BASE_WEAPONS_2014.filter(
-                (weapon) =>
-                  weapon.weaponGroup.category === WeaponCategory.SIMPLE &&
-                  weapon.weaponGroup.type === WeaponType.MELEE,
-              ).map((weapon) => ({
-                text: weapon.name,
-                value: weapon.name,
-              })),
-              upgrades: { times: 1 },
-            },
+            choices: getWeaponsChoices("equipment", 1, {
+              types: [WeaponType.MELEE],
+              categories: [WeaponCategory.SIMPLE],
+            }),
           },
         ],
         [

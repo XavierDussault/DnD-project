@@ -14,7 +14,6 @@ import { Source } from "~dtos/enums/source";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import { CharacterClass } from "~dtos/types/character-class.type";
 import { HOLY_SYMBOLS_2014 } from "../equipment/2014_rules/holy-symbol-2014";
-import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
 import {
   ATHLETICS,
   INSIGHT,
@@ -30,6 +29,7 @@ import {
   getFightingStyleInformations,
   getLayOnHandPool,
 } from "../utils/classes-utils";
+import { getWeaponsChoices } from "../utils/common-choice-utils";
 import { HALFCASTER_SPELL_SLOTS } from "./spellSlots";
 
 export const PALADIN_2014: CharacterClass = {
@@ -72,19 +72,9 @@ export const PALADIN_2014: CharacterClass = {
             fr: "une arme de guerre et un bouclier",
             bundleItems: [
               {
-                choices: {
-                  type: "weapons",
-                  isInfinite: false,
-                  section: "equipment",
-                  options: BASE_WEAPONS_2014.filter(
-                    (weapon) =>
-                      weapon.weaponGroup.category === WeaponCategory.MARTIAL,
-                  ).map((weapon) => ({
-                    text: weapon.name,
-                    value: weapon.name,
-                  })),
-                  upgrades: { times: 1 },
-                },
+                choices: getWeaponsChoices("equipment", 1, {
+                  categories: [WeaponCategory.MARTIAL],
+                }),
               },
               { name: ArmorCategoryName.SHIELD, quantity: 1 },
             ],
@@ -94,16 +84,9 @@ export const PALADIN_2014: CharacterClass = {
             requireProficiency: false,
             en: "two martial weapons",
             fr: "deux armes de guerre",
-            choices: {
-              type: "weapons",
-              isInfinite: false,
-              section: "equipment",
-              options: BASE_WEAPONS_2014.filter(
-                (weapon) =>
-                  weapon.weaponGroup.category === WeaponCategory.MARTIAL,
-              ).map((weapon) => ({ text: weapon.name, value: weapon.name })),
-              upgrades: { times: 2 },
-            },
+            choices: getWeaponsChoices("equipment", 2, {
+              categories: [WeaponCategory.MARTIAL],
+            }),
           },
         ],
         [
@@ -119,20 +102,10 @@ export const PALADIN_2014: CharacterClass = {
             requireProficiency: false,
             en: "any simple melee weapon",
             fr: "n'importe quelle arme courante de corps à corps",
-            choices: {
-              type: "weapons",
-              isInfinite: false,
-              section: "equipment",
-              options: BASE_WEAPONS_2014.filter(
-                (weapon) =>
-                  weapon.weaponGroup.category === WeaponCategory.SIMPLE &&
-                  weapon.weaponGroup.type === WeaponType.MELEE,
-              ).map((weapon) => ({
-                text: weapon.name,
-                value: weapon.name,
-              })),
-              upgrades: { times: 1 },
-            },
+            choices: getWeaponsChoices("equipment", 1, {
+              types: [WeaponType.MELEE],
+              categories: [WeaponCategory.SIMPLE],
+            }),
           },
         ],
         [

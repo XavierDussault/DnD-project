@@ -5,7 +5,6 @@ import {
 } from "~dtos/constants/fighting-style";
 import { SKILLS } from "~dtos/constants/skills";
 import { Character } from "~dtos/dto/character-dto";
-import { Damage } from "~dtos/dto/damage";
 import { Inventory } from "~dtos/dto/inventory";
 import { Ability } from "~dtos/enums/ability";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
@@ -15,9 +14,8 @@ import { ELDRITCH_INVOCATIONS } from "~dtos/enums/eldritch-invocation/eldritch-i
 import { Metamagic } from "~dtos/enums/metamagic";
 import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
 import { ActionGrant } from "~dtos/types/action-grant";
-import { ClassFeature } from "~dtos/types/character-class.type";
+import { ClassFeature, ClassTable } from "~dtos/types/character-class.type";
 import { Option, OptionGroup } from "~dtos/types/options.type";
-import { findReferenceClass } from "~dtos/utils/classNameUtils";
 import {
   getActionGrantsForChosenOptions,
   getChosenOptions,
@@ -213,20 +211,6 @@ export const getChargesFromModifier = (
   return Math.max(1, modifier + base);
 };
 
-export const getRageCharges = (character: Character) => {
-  const level = getClassLevel(character, ClassName.BARBARIAN);
-  if (level === 0) {
-    return 0;
-  }
-
-  const barbarian = findReferenceClass(ClassName.BARBARIAN);
-  const rageCharges = barbarian?.table?.columns?.find(
-    (col) => col.key === "rages",
-  )?.values;
-
-  return (rageCharges?.at(level - 1) as number) ?? 0;
-};
-
 export const getBardicInspirationDie = (level: number) => {
   if (level >= 15) {
     return "1d12";
@@ -267,69 +251,46 @@ export const getIndomitaleCharges = (character: Character) =>
     { minLevel: 1, charges: 1 },
   ]);
 
-export const getKiPointsCharges = (character: Character) => {
-  const level = getClassLevel(character, ClassName.MONK);
-  if (level === 0) {
-    return 0;
-  }
-
-  const monk = findReferenceClass(ClassName.MONK);
-  const kiPoints = monk?.table?.columns?.find((col) => col.key === "kiPoints")
-    ?.values;
-
-  return (kiPoints?.at(level - 1) as number) ?? 0;
-};
-
-export const getMartialArtsDie = (level: number): Damage => {
-  const monk = findReferenceClass(ClassName.MONK);
-  const damageDie = monk?.table?.columns?.find(
-    (col) => col.key === "martialArts",
-  )?.values;
-
-  const [amount, dieValue] = (damageDie?.at(level - 1) as string)?.split(
-    "d",
-  ) || ["0", "0"];
-  return {
-    type: DamageType.BLUDGEONING,
-    value: {
-      amount: Number.parseInt(amount, 10),
-      dieValue: Number.parseInt(dieValue, 10),
-    },
-  };
-};
-
 export const getLayOnHandPool = (character: Character) => {
   const level = getClassLevel(character, ClassName.PALADIN);
 
   return level * 5;
 };
 
-export const getSneakAttackDice = (level: number) => {
-  const rogue = findReferenceClass(ClassName.ROGUE);
-  const damageDie = rogue?.table?.columns?.find(
-    (col) => col.key === "sneakAttack",
-  )?.values;
+export const getChargesByTable = (
+  character: Character,
+  className: ClassName,
+  columnKey: string,
+  table?: ClassTable,
+): number => {
+  const level = getClassLevel(character, className);
+  if (level === 0 || !table) {
+    return 0;
+  }
+  const values = table.columns?.find((col) => col.key === columnKey)?.values;
+  return (values?.at(level - 1) as number) ?? 0;
+};
 
-  const [amount, dieValue] = (damageDie?.at(level - 1) as string).split("d");
+export const getDamageDiceByTable = (
+  level: number,
+  columnKey: string,
+  damageType: DamageType,
+  table?: ClassTable,
+) => {
+  if (!table) {
+    return { type: damageType, value: { amount: 0, dieValue: 0 } };
+  }
+  const values = table.columns?.find((col) => col.key === columnKey)?.values;
+  return parseDamageDiceString(damageType, values?.at(level - 1) as string);
+};
+
+const parseDamageDiceString = (type: DamageType, diceString?: string) => {
+  const [amount, dieValue] = (diceString ?? "0d0").split("d");
   return {
-    type: DamageType.NONE,
+    type,
     value: {
       amount: Number.parseInt(amount, 10),
       dieValue: Number.parseInt(dieValue, 10),
     },
   };
-};
-
-export const getSorceryPointsAmount = (character: Character) => {
-  const sorcererLevel = getClassLevel(character, ClassName.SORCERER);
-  const sorcerer = findReferenceClass(
-    ClassName.SORCERER,
-    character.classes.find((c) => c.name === ClassName.SORCERER)?.edition,
-  );
-
-  const sorceryPoints = sorcerer?.table?.columns?.find(
-    (col) => col.key === "sorceryPoints",
-  )?.values;
-
-  return sorceryPoints?.at(sorcererLevel - 1) as number;
 };

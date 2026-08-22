@@ -3,6 +3,7 @@ import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
+import { DamageType } from "~dtos/enums/damage-type";
 import { ArmorCategoryName } from "~dtos/enums/equipment/armor-category-name";
 import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
 import { ToolName } from "~dtos/enums/equipment/tools/tool-name";
@@ -32,8 +33,8 @@ import { ROGUE_SUBCLASSES } from "../subClasses/Rogue/rogue-subclasses";
 import {
   getAbilityScoresImprovementBaseOptions,
   getClassLevel,
+  getDamageDiceByTable,
   getExpertiseChoices,
-  getSneakAttackDice,
 } from "../utils/classes-utils";
 
 export const ROGUE_2014: CharacterClass = {
@@ -228,18 +229,33 @@ export const ROGUE_2014: CharacterClass = {
           nameEn: "Sneak Attack",
           nameFr: "Attaque sournoise",
           actionTime: TimeUnit.SPECIAL,
-          bonusDamage: (level) => getSneakAttackDice(level),
+          bonusDamage: (level) =>
+            getDamageDiceByTable(
+              level,
+              "sneakAttack",
+              DamageType.NONE,
+              ROGUE_2014.table,
+            ),
           appliesToAttackKind: "any",
           oncePerTurn: true,
           shortDescriptionEn: (character) => {
-            const { value: diceValue } = getSneakAttackDice(
-              getClassLevel(character, ClassName.ROGUE),
+            const level = getClassLevel(character, ClassName.ROGUE);
+            const { value: diceValue } = getDamageDiceByTable(
+              level,
+              "sneakAttack",
+              DamageType.NONE,
+              ROGUE_2014.table,
             );
+
             return `Once per turn, you can deal an extra <strong>${diceValue.amount}d${diceValue.dieValue}</strong> damage to one creature you hit with an attack if you have advantage on the attack roll. The attack must use a finesse or a ranged weapon.`;
           },
           shortDescriptionFr: (character) => {
-            const { value: diceValue } = getSneakAttackDice(
-              getClassLevel(character, ClassName.ROGUE),
+            const level = getClassLevel(character, ClassName.ROGUE);
+            const { value: diceValue } = getDamageDiceByTable(
+              level,
+              "sneakAttack",
+              DamageType.NONE,
+              ROGUE_2014.table,
             );
             return `Une fois par tour, vous pouvez infliger <strong>${diceValue.amount}d${diceValue.dieValue}</strong> dégâts supplémentaires à une créature que vous touchez avec une attaque si vous avez l'avantage au jet d'attaque. L'attaque doit utiliser une arme de finesse ou une arme à distance.`;
           },
