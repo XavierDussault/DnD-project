@@ -1,11 +1,7 @@
 import { InputField } from "@/components/Base/Form/InputField";
 import { useFormContext } from "@/hooks/useFormContext";
 import ManageHpModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ManageHpModalText";
-import useCharacterEquippedItems from "@/pages/dashboard/Characters/hooks/useCharacterEquippedItems";
-import {
-  getFixedHp,
-  getTotalPossibleRolledHp,
-} from "@/pages/dashboard/Characters/utils/healthUtils";
+import useCharacterHealth from "@/pages/dashboard/Characters/hooks/useCharacterHealth";
 import { Character } from "~dtos/dto/character-dto";
 import { HitPointsManagement } from "~dtos/enums/hit-points-management";
 
@@ -18,7 +14,7 @@ interface Props {
 function HpModalForm({ text, character, onValueChanged }: Props) {
   const { getValues, setValue } = useFormContext<Character>();
   const characterValues = getValues();
-  const { equippedItems } = useCharacterEquippedItems(character);
+  const { fixedHp, totalPossibleRolledHp } = useCharacterHealth(character);
 
   return (
     <div className="mx-auto mb-5 mt-0 flex">
@@ -28,9 +24,7 @@ function HpModalForm({ text, character, onValueChanged }: Props) {
             <div className=" mb-2 text-center font-bold leading-normal">
               {text.fixedHp}
             </div>
-            <div className="text-center text-[20px] leading-10">
-              {getFixedHp(character, equippedItems)}
-            </div>
+            <div className="text-center text-[20px] leading-10">{fixedHp}</div>
           </div>
         ) : (
           <div className="m-0">
@@ -43,13 +37,11 @@ function HpModalForm({ text, character, onValueChanged }: Props) {
                 const numericValue = value.length
                   ? Number.parseInt(value, 10)
                   : undefined;
-                const maxValue = getTotalPossibleRolledHp(
-                  character?.hitDice ?? [],
-                );
+
                 const cappedValue =
-                  numericValue && numericValue < maxValue
+                  numericValue && numericValue < totalPossibleRolledHp
                     ? numericValue
-                    : maxValue;
+                    : totalPossibleRolledHp;
                 setValue(
                   "healthPoints.rolledHp",
                   cappedValue > 0 ? cappedValue : 1,

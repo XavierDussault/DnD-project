@@ -7,8 +7,12 @@ import { FeatName } from "~dtos/enums/feat-name";
 import { HitPointsManagement } from "~dtos/enums/hit-points-management";
 import { SpeciesName } from "~dtos/enums/species/species-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
-import { findReferenceClass } from "~dtos/utils/classNameUtils";
 import { getAverageHitDieValue, getLevelSum } from "./utils";
+
+export interface ClassHitDieInfo {
+  level: number;
+  hitDie: number;
+}
 
 export const calculateNewHitPoints = (
   characterSheetHitpoints: CharacterSheet["hitPoints"],
@@ -22,23 +26,16 @@ export const calculateNewHitPoints = (
 function getCommonHpValues(
   character: Character,
   equippedItems: Inventory["items"],
+  classesHitDice: ClassHitDieInfo[],
 ) {
   const constitutionModifier = getAbilityScoreModifier(
     Ability.CONSTITUTION,
     character.abilityScores,
     equippedItems,
   );
-  const baseClass = character.classes[0];
-  let firstLevelHp = 0;
-  if (baseClass) {
-    const matchingBaseClass = findReferenceClass(
-      baseClass.name,
-      baseClass.edition,
-    );
 
-    const baseHitDie = matchingBaseClass ? matchingBaseClass.hitDie : 0;
-    firstLevelHp = matchingBaseClass ? baseHitDie + constitutionModifier : 0;
-  }
+  const baseClass = classesHitDice[0];
+  const firstLevelHp = baseClass ? baseClass.hitDie + constitutionModifier : 0;
 
   const levelSum = getLevelSum(character);
 
@@ -75,41 +72,30 @@ function getCommonHpValues(
 export function getFixedHp(
   character: Character,
   equippedItems: Inventory["items"],
+  classesHitDice: ClassHitDieInfo[],
 ) {
-  if (!character?.classes) {
+  if (!classesHitDice.length) {
     return 0;
   }
   const { baseClass, constitutionModifier, firstLevelHp, optionnalModifiers } =
-    getCommonHpValues(character, equippedItems);
-
-  const matchingBaseClass = baseClass
-    ? findReferenceClass(baseClass.name, baseClass.edition)
-    : undefined;
-  const baseHitDie = matchingBaseClass ? matchingBaseClass.hitDie : 0;
+    getCommonHpValues(character, equippedItems, classesHitDice);
 
   const firstClassBonusHp = baseClass
     ? (baseClass.level - 1) *
-      (Math.ceil(getAverageHitDieValue(baseHitDie)) + constitutionModifier)
+      (Math.ceil(getAverageHitDieValue(baseClass.hitDie)) +
+        constitutionModifier)
     : 0;
 
-  const multiclasses = character.classes.slice(1);
+  const multiclasses = classesHitDice.slice(1);
 
-  const multiclassBonusHps = multiclasses.map((classLevel) => {
-    const matchingClass = findReferenceClass(
-      classLevel.name,
-      classLevel.edition,
-    );
-    const hitDie = matchingClass ? matchingClass.hitDie : 0;
-    return (
-      (baseClass ? classLevel.level : 0) *
-      (Math.ceil(getAverageHitDieValue(hitDie)) + constitutionModifier)
-    );
-  });
-
-  let multiClassBonusHp = 0;
-  multiclassBonusHps.forEach((bonusHp) => {
-    multiClassBonusHp += bonusHp;
-  });
+  const multiClassBonusHp = multiclasses.reduce(
+    (total, classInfo) =>
+      total +
+      classInfo.level *
+        (Math.ceil(getAverageHitDieValue(classInfo.hitDie)) +
+          constitutionModifier),
+    0,
+  );
 
   return (
     firstLevelHp + firstClassBonusHp + multiClassBonusHp + optionnalModifiers
@@ -119,8 +105,9 @@ export function getFixedHp(
 function getRolledHp(
   character: Character,
   equippedItems: Inventory["items"],
+  classesHitDice: ClassHitDieInfo[],
 ): number {
-  if (!character?.classes) {
+  if (!classesHitDice.length) {
     return 0;
   }
   const levelSum = character.classes.reduce(
@@ -128,7 +115,8 @@ function getRolledHp(
     0,
   );
   const { baseClass, constitutionModifier, firstLevelHp, optionnalModifiers } =
-    getCommonHpValues(character, equippedItems);
+    getCommonHpValues(character, equippedItems, classesHitDice);
+
   if (baseClass) {
     return (
       (baseClass.level > 1
@@ -142,19 +130,21 @@ function getRolledHp(
 export function getMaxHitPoints(
   character: Character,
   equippedItems: Inventory["items"],
+  classesHitDice: ClassHitDieInfo[],
 ): number {
   const hpModifierValue = character?.healthPoints.hpModifier ?? 0;
 
   const maxValue =
     (character?.preferences.hitPointType === HitPointsManagement.MANUAL
-      ? getRolledHp(character, equippedItems)
-      : getFixedHp(character, equippedItems)) + hpModifierValue;
+      ? getRolledHp(character, equippedItems, classesHitDice)
+      : getFixedHp(character, equippedItems, classesHitDice)) + hpModifierValue;
   return maxValue > 0 ? maxValue : 1;
 }
 
 export function getTotalHitPoints(
   character: Character,
   equippedItems: Inventory["items"],
+  classesHitDice: ClassHitDieInfo[],
 ): number {
   if (character?.healthPoints.overrideHp) {
     return character?.healthPoints.overrideHp;
@@ -163,55 +153,43 @@ export function getTotalHitPoints(
 
   const maxValue =
     (character?.preferences.hitPointType === HitPointsManagement.MANUAL
-      ? getRolledHp(character, equippedItems)
-      : getFixedHp(character, equippedItems)) + hpModifierValue;
+      ? getRolledHp(character, equippedItems, classesHitDice)
+      : getFixedHp(character, equippedItems, classesHitDice)) + hpModifierValue;
   return maxValue > 0 ? maxValue : 1;
 }
 
 export function getTotalAverageHp(
   character: Character,
   equippedItems: Inventory["items"],
+  classesHitDice: ClassHitDieInfo[],
 ) {
   const { baseClass, constitutionModifier, firstLevelHp, optionnalModifiers } =
-    getCommonHpValues(character, equippedItems);
-
-  const matchingBaseClass = baseClass
-    ? findReferenceClass(baseClass.name, baseClass.edition)
-    : undefined;
-  const baseHitDie = matchingBaseClass ? matchingBaseClass.hitDie : 0;
+    getCommonHpValues(character, equippedItems, classesHitDice);
 
   const firstClassBonusHp = baseClass
     ? Math.floor(
         (baseClass.level - 1) *
-          (getAverageHitDieValue(baseHitDie) + constitutionModifier),
+          (getAverageHitDieValue(baseClass.hitDie) + constitutionModifier),
       )
     : 0;
 
-  const multiclasses = character.classes.slice(1);
+  const multiclasses = classesHitDice.slice(1);
 
-  const multiclassBonusHps = multiclasses.map((classLevel) => {
-    const matchingClass = findReferenceClass(
-      classLevel.name,
-      classLevel.edition,
-    );
-    const hitDie = matchingClass ? matchingClass.hitDie : 0;
-    return (
-      Math.floor(
-        (matchingClass ? classLevel.level : 0) * getAverageHitDieValue(hitDie),
-      ) + constitutionModifier
-    );
-  });
-
-  let multiClassBonusHp = 0;
-  multiclassBonusHps.forEach((bonusHp) => {
-    multiClassBonusHp += bonusHp;
-  });
+  const multiClassBonusHp = multiclasses.reduce(
+    (total, classInfo) =>
+      total +
+      Math.floor(classInfo.level * getAverageHitDieValue(classInfo.hitDie)) +
+      constitutionModifier,
+    0,
+  );
 
   return (
     firstLevelHp + firstClassBonusHp + multiClassBonusHp + optionnalModifiers
   );
 }
 
+// Inchangées : ne dépendent que de character.hitDice (déjà des strings sur
+// le personnage), aucun lookup de classe requis.
 function sumHitDice(
   hitDice: string[],
   transform: (count: number, die: number) => number,
@@ -224,17 +202,22 @@ function sumHitDice(
   }, 0);
 }
 
-export function getTotalPossibleRolledHp(hitDice: string[]) {
-  return sumHitDice(hitDice, (count, die) => count * die);
+export function getTotalPossibleRolledHp(hitDice: ClassHitDieInfo[]) {
+  return hitDice.reduce(
+    (total, { level, hitDie }) => total + level * hitDie,
+    0,
+  );
 }
 
 export function getTotalPossibleHp(
   character: Character,
   equippedItems: Inventory["items"],
+  classesHitDice: ClassHitDieInfo[],
 ) {
   const { constitutionModifier, optionnalModifiers } = getCommonHpValues(
     character,
     equippedItems,
+    classesHitDice,
   );
 
   return (

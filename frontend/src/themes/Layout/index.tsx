@@ -5,12 +5,13 @@ import Lucide from "@/components/Base/Lucide";
 import useSignOut from "@/hooks/auth/useSignOut";
 import { useAppSelector } from "@/stores/hooks";
 import clsx from "clsx";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Outlet } from "react-router-dom";
 import { selectCompactMenu } from "../../stores/compactMenuSlice";
 
 import Icon from "@/assets/images/favicon.svg?react";
+import Loading from "@/components/Loading";
 import SideBar from "@/themes/Layout/side-bar";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
 import { Account } from "~dtos/dto/account-dto";
@@ -106,6 +107,7 @@ function Main({ myAccount = undefined }: LayoutProps) {
               {myAccount && (
                 <div className="pointer-events-auto flex items-center gap-1 xl:hidden">
                   <button
+                    type="button"
                     onClick={(event) => {
                       event.preventDefault();
                       setActiveMobileMenu(true);
@@ -159,7 +161,9 @@ function Main({ myAccount = undefined }: LayoutProps) {
       >
         <div className="mt-16 px-5">
           <div className="container">
-            <Outlet />
+            <Suspense fallback={<Loading />}>
+              <Outlet />
+            </Suspense>
           </div>
         </div>
       </div>

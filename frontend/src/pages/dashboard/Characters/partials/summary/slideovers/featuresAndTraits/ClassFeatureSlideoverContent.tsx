@@ -33,8 +33,6 @@ export default function ClassFeatureSlideoverContent({
     feature.options,
   );
 
-  console.log(recalculatedOptions, classLevel);
-
   return (
     <div className="mt-2">
       <ClassFeatureDescription

@@ -2,11 +2,10 @@ import HealthFrame from "@/assets/frame/HealthFrame.svg?react";
 import useScreenSize from "@/hooks/useScreenSize";
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
-import { useMemo } from "react";
 import { Character } from "~dtos/dto/character-dto";
 import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { Inventory } from "~dtos/dto/inventory";
-import { getMaxHitPoints, getTotalHitPoints } from "../../utils/healthUtils";
+import useCharacterHealth from "../../hooks/useCharacterHealth";
 import { useSlideoverManager } from "../slideover/useSlideoverManager";
 import DeathIndicator from "./DeathIndicator";
 import HealthIndicator from "./HealthIndicator";
@@ -27,13 +26,7 @@ export default function CharacterHealth({
 }: Props) {
   const { isMediumSize } = useScreenSize();
 
-  const { totalHP, maxHP } = useMemo(
-    () => ({
-      totalHP: getTotalHitPoints(character, equippedItems),
-      maxHP: getMaxHitPoints(character, equippedItems),
-    }),
-    [character, equippedItems],
-  );
+  const { totalHitPoints, maxHitPoints } = useCharacterHealth(character);
 
   const openHealthDetails = useSlideoverManager(
     {
@@ -41,13 +34,13 @@ export default function CharacterHealth({
       content: (
         <HealthSlideoverContent
           character={character}
-          totalHP={totalHP}
-          maxHP={maxHP}
+          totalHP={totalHitPoints}
+          maxHP={maxHitPoints}
           characterSheet={characterSheet}
           text={text}
         />
       ),
-      deps: [character, characterSheet, totalHP, maxHP],
+      deps: [character, characterSheet, totalHitPoints, maxHitPoints],
     },
     "health",
   );
@@ -65,7 +58,7 @@ export default function CharacterHealth({
       ) : (
         <HealthIndicator
           characterSheet={characterSheet}
-          totalHP={totalHP}
+          totalHP={totalHitPoints}
           text={text}
         />
       )}
@@ -86,7 +79,7 @@ export default function CharacterHealth({
         ) : (
           <HealthIndicator
             characterSheet={characterSheet}
-            totalHP={totalHP}
+            totalHP={totalHitPoints}
             text={text}
           />
         )}

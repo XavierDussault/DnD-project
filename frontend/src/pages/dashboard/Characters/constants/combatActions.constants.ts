@@ -1,8 +1,9 @@
 // combatActions.constants.ts
+import { MONK_2014 } from "~dtos/constants/classes/Monk";
 import { getAbilityScoreModifier } from "~dtos/constants/utils/abilities-utils";
 import {
   getClassLevel,
-  getMartialArtsDie,
+  getDamageDiceByTable,
 } from "~dtos/constants/utils/classes-utils";
 import { Character } from "~dtos/dto/character-dto";
 import { Damage } from "~dtos/dto/damage";
@@ -74,9 +75,12 @@ function resolveUnarmedStrikeDamage(
 
   let dieValue = 0;
   if (monkLevel > 0) {
-    dieValue = (
-      getMartialArtsDie(monkLevel).value as { amount: number; dieValue: number }
-    ).dieValue;
+    dieValue = getDamageDiceByTable(
+      monkLevel,
+      "martialArts",
+      DamageType.BLUDGEONING,
+      MONK_2014.table,
+    ).value.dieValue;
   }
   if (hasTavernBrawler) {
     dieValue = Math.max(dieValue, 4);

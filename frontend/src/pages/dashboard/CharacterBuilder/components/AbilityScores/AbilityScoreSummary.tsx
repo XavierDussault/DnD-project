@@ -46,7 +46,6 @@ export default function AbilityScoreSummary({
 
   const modifierSign = displayModifier(modifier, false);
   const modifierValue = Math.abs(modifier);
-  console.log({ ability, modifierSign, modifierValue });
 
   const increaseRows = [
     ...classIncreases.map((inc) => ({

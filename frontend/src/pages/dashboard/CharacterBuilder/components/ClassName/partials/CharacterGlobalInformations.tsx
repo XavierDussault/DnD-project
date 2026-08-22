@@ -1,5 +1,4 @@
-import useCharacterEquippedItems from "@/pages/dashboard/Characters/hooks/useCharacterEquippedItems";
-import { getMaxHitPoints } from "@/pages/dashboard/Characters/utils/healthUtils";
+import useCharacterHealth from "@/pages/dashboard/Characters/hooks/useCharacterHealth";
 import { getLevelSum } from "@/pages/dashboard/Characters/utils/utils";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
 import clsx from "clsx";
@@ -29,7 +28,7 @@ export default function CharacterGlobalInformations({
 
   const levelDiff =
     (character && Math.abs(levelSum - character?.maxLevel)) ?? 0;
-  const { equippedItems } = useCharacterEquippedItems(character);
+  const { maxHitPoints } = useCharacterHealth(character);
 
   return (
     <div className="mb-5 border-b border-b-black pb-5 md:flex md:items-center">
@@ -86,7 +85,7 @@ export default function CharacterGlobalInformations({
               <span className="mr-1.75 font-roboto-condensed font-bold">
                 {t("maxHitPoints")}:
               </span>
-              <span>{getMaxHitPoints(character, equippedItems)}</span>
+              <span>{maxHitPoints}</span>
             </div>
             <div>
               <span className="mr-1.75 font-roboto-condensed font-bold">

@@ -1,7 +1,6 @@
 import CharacterClassText from "@/locales/interfaces/Character/CharacterClassText";
 import ManageHpModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ManageHpModalText";
-import useCharacterEquippedItems from "@/pages/dashboard/Characters/hooks/useCharacterEquippedItems";
-import { getMaxHitPoints } from "@/pages/dashboard/Characters/utils/healthUtils";
+import useCharacterHealth from "@/pages/dashboard/Characters/hooks/useCharacterHealth";
 import { useState } from "react";
 import { Character, HealthPoints } from "~dtos/dto/character-dto";
 import Modal from "../../../Modal";
@@ -32,7 +31,7 @@ function ManageHpModal({
     setCharacterValues(newCharacterValues);
   }
 
-  const { equippedItems } = useCharacterEquippedItems(character);
+  const { maxHitPoints } = useCharacterHealth(character);
 
   return (
     <Modal
@@ -51,7 +50,7 @@ function ManageHpModal({
               {text.maxHitPoints}
             </div>
             <div className="text-4xl font-bold leading-none">
-              {getMaxHitPoints(characterValues, equippedItems)}
+              {maxHitPoints}
             </div>
           </div>
           <HpModalForm

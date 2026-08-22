@@ -1,14 +1,14 @@
+import { GoogleOAuthProvider } from "@react-oauth/google";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { CookiesProvider } from "react-cookie";
 import ReactDOM from "react-dom/client";
 import { ErrorBoundary } from "react-error-boundary";
-import { CookiesProvider } from "react-cookie";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter } from "react-router-dom";
 import { Provider } from "react-redux";
-import { GoogleOAuthProvider } from "@react-oauth/google";
-import Fallback from "./Fallback";
-import { store } from "./stores/store";
-import Main from "./router";
+import { BrowserRouter } from "react-router-dom";
 import "./assets/css/app.css";
+import Fallback from "./Fallback";
+import Main from "./router";
+import { store } from "./stores/store";
 import "./utils/translator";
 
 const queryClient = new QueryClient();

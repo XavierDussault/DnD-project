@@ -80,8 +80,6 @@ export default function CharacterActions({
     [character],
   );
 
-  console.log(allResolvedActions);
-
   const equippedWeapons = useMemo(
     () =>
       equippedItems
