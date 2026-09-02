@@ -6,6 +6,7 @@ import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-requ
 import { UpdateHpRequest } from "~dtos/requests/character/update-hp-request";
 import { UpdateNameRequest } from "~dtos/requests/character/update-name-request";
 import { UpdatePreferencesRequest } from "~dtos/requests/character/update-preferences-request";
+import { UpdateSpellSlotsRequest } from "~dtos/requests/character/update-spell-slots-request";
 import { UpdateXpRequest } from "~dtos/requests/character/update-xp-request";
 const API_ENDPOINT = "/characters";
 
@@ -48,6 +49,15 @@ export const updateCharacterChargeUsage = (
 ) =>
   apiPatch<Character, UpdateChargeRequest>(
     `${API_ENDPOINT}/${id}/charge-usage`,
+    data,
+  );
+
+export const updateCharacterSpellSlotsUsage = (
+  id: string,
+  data: UpdateSpellSlotsRequest,
+) =>
+  apiPatch<Character, UpdateSpellSlotsRequest>(
+    `${API_ENDPOINT}/${id}/spell-slots-usage`,
     data,
   );
 

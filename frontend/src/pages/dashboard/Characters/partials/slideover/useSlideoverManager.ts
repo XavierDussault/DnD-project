@@ -37,5 +37,6 @@ export function useSlideoverManager(
       footer: config.footer,
       activeKey,
     });
-  }, [openSlider, config, activeKey]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openSlider, activeKey, ...config.deps]);
 }

@@ -78,6 +78,11 @@ export function getEquipmentSpellSources(
           return null;
         }
 
+        let targetLevel = entry.targetLevel;
+        if (!targetLevel && !entry.maxLevel) {
+          targetLevel = spell.level;
+        }
+
         return {
           spell,
           fixedAttack: {
@@ -86,6 +91,13 @@ export function getEquipmentSpellSources(
             useSpellcastingModifier: entry.useSpellcastingModifier,
           },
           sourceEquipment: reference,
+          equipmentSpellConfig: {
+            itemId: item.id,
+            targetLevel,
+            cost: entry.cost,
+            maxLevel: entry.maxLevel,
+            castingTime: entry.castingTime,
+          },
         };
       })
       .filter((source): source is SpellAttackSource => source !== null);

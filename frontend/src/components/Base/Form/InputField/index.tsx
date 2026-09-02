@@ -49,7 +49,11 @@ export function InputField({
         </FormLabel>
       )}
       <InputGroup>
-        {startContent && <InputGroup.Text>{startContent}</InputGroup.Text>}
+        {startContent && (
+          <InputGroup.Text className={className}>
+            {startContent}
+          </InputGroup.Text>
+        )}
         <FormInput
           name={name}
           rules={rules}
@@ -60,7 +64,9 @@ export function InputField({
           autoComplete="off"
           {...rest}
         />
-        {endContent && <InputGroup.Text>{endContent}</InputGroup.Text>}
+        {endContent && (
+          <InputGroup.Text className={className}>{endContent}</InputGroup.Text>
+        )}
       </InputGroup>
 
       {invalid && (
