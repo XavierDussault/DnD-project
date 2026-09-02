@@ -124,6 +124,10 @@ export const CHAIN_LIGHTNING: Spell = {
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WIZARD],
   damage: { type: DamageType.LIGHTNING, value: { amount: 10, dieValue: 8 } },
+  baseCount: 1,
+  scaling: [
+    { by: "spellSlot", kind: "targets", startAt: 7, every: 1, increaseBy: 1 },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -391,6 +395,10 @@ export const CREATE_UNDEAD: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.WIZARD],
+  baseCount: 3,
+  scaling: [
+    { by: "spellSlot", kind: "targets", startAt: 7, every: 1, increaseBy: 1 },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -897,6 +905,9 @@ export const HEAL: Spell = {
   edition: 2014,
   available: [ClassName.CLERIC, ClassName.DRUID],
   damage: { type: DamageType.HEALING, value: 70 },
+  scaling: [
+    { by: "spellSlot", kind: "damage", startAt: 7, every: 1, increaseBy: 10 },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -1044,6 +1055,16 @@ export const MASS_SUGGESTION: Spell = {
     ClassName.SORCERER,
     ClassName.WARLOCK,
     ClassName.WIZARD,
+  ],
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "duration",
+      startAt: 7,
+      every: 1,
+      increaseBy: 0,
+      extendsDuration: true,
+    },
   ],
   descriptionEn: {
     paragraphs: [
@@ -1487,7 +1508,7 @@ export const WALL_OF_ICE: Spell = {
     },
     {
       by: "spellSlot",
-      kind: "damage",
+      kind: "extraDamage",
       startAt: 7,
       every: 1,
       increaseBy: { amount: 1, dieValue: 6 },
@@ -1555,7 +1576,7 @@ export const WALL_OF_THORNS: Spell = {
     },
     {
       by: "spellSlot",
-      kind: "damage",
+      kind: "extraDamage",
       startAt: 7,
       every: 1,
       increaseBy: { amount: 1, dieValue: 8 },

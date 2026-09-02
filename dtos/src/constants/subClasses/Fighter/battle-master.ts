@@ -1,5 +1,5 @@
+import { getToolsChoices } from "~dtos/constants/equipment/tool";
 import { getSuperiorityDice } from "~dtos/constants/utils/classes-utils";
-import { getToolsChoices } from "~dtos/constants/utils/common-choice-utils";
 import { ClassName } from "~dtos/enums/class-name";
 import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";

@@ -1,6 +1,6 @@
 import { CLASSES } from "~dtos/constants/classes/character-class";
 import { SUBCLASSES } from "~dtos/constants/subClasses/subclasses";
-import { Choices, ClassLevel } from "~dtos/dto/character-dto";
+import { Character, Choices, ClassLevel } from "~dtos/dto/character-dto";
 import { ClassName } from "~dtos/enums/class-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
 import {
@@ -24,6 +24,29 @@ export function findReferenceSubClass(
     (subclass) =>
       subclass.name === subclassName && subclass.edition === edition,
   );
+}
+
+export function getReferenceClass(
+  character: Character,
+  className: ClassName,
+  edition?: number,
+): { matchingClass: ClassLevel | null; referenceClass: CharacterClass | null } {
+  let referenceClass = findReferenceClass(className, edition);
+  const matchingClass = character.classes.find(
+    (classLevel) => classLevel.name === className,
+  );
+  if (!referenceClass && matchingClass) {
+    referenceClass = findReferenceClass(
+      matchingClass?.name,
+      matchingClass?.edition,
+    );
+    return { matchingClass, referenceClass: referenceClass ?? null };
+  }
+
+  return {
+    matchingClass: matchingClass ?? null,
+    referenceClass: referenceClass ?? null,
+  };
 }
 
 export function getClassesAndSubclasses({

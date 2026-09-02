@@ -12,6 +12,7 @@ import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import { CharacterClass } from "~dtos/types/character-class.type";
+import { getWeaponsChoices } from "../equipment/2014_rules/weapons.options";
 import {
   ACROBATICS,
   ANIMAL_HANDLING,
@@ -28,7 +29,6 @@ import {
   getFightingStyleInformations,
   getIndomitaleCharges,
 } from "../utils/classes-utils";
-import { getWeaponsChoices } from "../utils/common-choice-utils";
 
 export const FIGHTER_2014: CharacterClass = {
   type: ClassName.FIGHTER,

@@ -21,6 +21,7 @@ import {
   createUnorderedListDescription,
 } from "~dtos/utils/descriptionsUtils";
 import { DRUIDIC_FOCUSES_2014 } from "../equipment/2014_rules/druidic-focus-2014";
+import { getWeaponsChoices } from "../equipment/2014_rules/weapons.options";
 import {
   ANIMAL_HANDLING,
   ARCANA,
@@ -33,7 +34,6 @@ import {
 } from "../skills";
 import { DRUID_SUBCLASSES } from "../subClasses/Druid/druid-subclasses";
 import { getAbilityScoresImprovementBaseOptions } from "../utils/classes-utils";
-import { getWeaponsChoices } from "../utils/common-choice-utils";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
 
 export const DRUID_2014: CharacterClass = {

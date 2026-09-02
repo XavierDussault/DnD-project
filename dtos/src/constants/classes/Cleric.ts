@@ -15,6 +15,7 @@ import { TimeUnit } from "~dtos/enums/time-unit";
 import { CharacterClass } from "~dtos/types/character-class.type";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 import { HOLY_SYMBOLS_2014 } from "../equipment/2014_rules/holy-symbol-2014";
+import { getWeaponsChoices } from "../equipment/2014_rules/weapons.options";
 import { HISTORY, INSIGHT, MEDICINE, PERSUASION, RELIGION } from "../skills";
 import { CLERIC_SUBLASSES } from "../subClasses/Cleric/cleric-subclasses";
 import {
@@ -22,7 +23,6 @@ import {
   getChannelDivinityCharges,
   getClassLevel,
 } from "../utils/classes-utils";
-import { getWeaponsChoices } from "../utils/common-choice-utils";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
 
 export const CLERIC_2014: CharacterClass = {

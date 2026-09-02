@@ -44,6 +44,10 @@ export const ANIMATE_DEAD: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.CLERIC, ClassName.WIZARD],
+  baseCount: 1,
+  scaling: [
+    { by: "spellSlot", kind: "targets", startAt: 4, every: 1, increaseBy: 2 },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -158,6 +162,16 @@ export const BESTOW_CURSE: Spell = {
   edition: 2014,
   available: [ClassName.BARD, ClassName.CLERIC, ClassName.WIZARD],
   extraDamage: { type: DamageType.NECROTIC, value: { amount: 1, dieValue: 8 } },
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "duration",
+      startAt: 4,
+      every: 1,
+      increaseBy: 0,
+      extendsDuration: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -968,6 +982,10 @@ export const FLY: Spell = {
     ClassName.WIZARD,
     ClassName.ARTIFICER,
   ],
+  baseCount: 1,
+  scaling: [
+    { by: "spellSlot", kind: "targets", startAt: 4, every: 1, increaseBy: 1 },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -1318,10 +1336,21 @@ export const LIGHTNING_ARROW: Spell = {
   edition: 2014,
   available: [ClassName.RANGER],
   damage: { type: DamageType.LIGHTNING, value: { amount: 4, dieValue: 8 } },
+  extraDamage: {
+    type: DamageType.LIGHTNING,
+    value: { amount: 2, dieValue: 8 },
+  },
   scaling: [
     {
       by: "spellSlot",
       kind: "damage",
+      startAt: 4,
+      every: 1,
+      increaseBy: { amount: 1, dieValue: 8 },
+    },
+    {
+      by: "spellSlot",
+      kind: "extraDamage",
       startAt: 4,
       every: 1,
       increaseBy: { amount: 1, dieValue: 8 },
@@ -1442,6 +1471,16 @@ export const MAGIC_CIRCLE: Spell = {
     ClassName.WARLOCK,
     ClassName.WIZARD,
   ],
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "duration",
+      startAt: 4,
+      every: 1,
+      increaseBy: 0,
+      extendsDuration: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -1506,6 +1545,16 @@ export const MAJOR_IMAGE: Spell = {
     ClassName.SORCERER,
     ClassName.WARLOCK,
     ClassName.WIZARD,
+  ],
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "duration",
+      startAt: 4,
+      every: 1,
+      increaseBy: 0,
+      extendsDuration: true,
+    },
   ],
   descriptionEn: {
     paragraphs: [

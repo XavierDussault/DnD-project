@@ -42,6 +42,16 @@ export const AID: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.CLERIC, ClassName.PALADIN, ClassName.ARTIFICER],
+  damage: { type: DamageType.HEALING, value: 5 },
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "damage",
+      startAt: 3,
+      every: 1,
+      increaseBy: 5,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -128,6 +138,16 @@ export const ANIMAL_MESSENGER: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.BARD, ClassName.DRUID, ClassName.RANGER],
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "duration",
+      startAt: 3,
+      every: 1,
+      increaseBy: 0,
+      extendsDuration: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -355,6 +375,16 @@ export const BLIDNESS_DEAFNESS: Spell = {
     ClassName.SORCERER,
     ClassName.WIZARD,
   ],
+  baseCount: 1,
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "targets",
+      startAt: 3,
+      every: 1,
+      increaseBy: 1,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -369,8 +399,8 @@ export const BLIDNESS_DEAFNESS: Spell = {
     paragraphs: [
       {
         content: [
-          "You can blind or deafen a foe. Choose one creature that you can see within range to make a Constitution saving throw. If it fails, the target is either blinded or deafened (your choice) for the duration. At the end of each of its turns, the target can make a Constitution saving throw. On a success, the spell ends.",
-          "<strong>At Higher Levels.</strong> When you cast this spell using a spell slot of 3rd level or higher, you can target one additional creature for each slot level above 2nd.",
+          "Vous pouvez aveugler ou rendre sourd un ennemi. Choisissez une créature que vous pouvez voir à portée pour effectuer un jet de sauvegarde de Constitution. Si elle échoue, la cible est soit aveuglée, soit rendue sourde (au choix) pendant la durée. À la fin de chacun de ses tours, la cible peut effectuer un jet de sauvegarde de Constitution. En cas de réussite, le sort prend fin.",
+          "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 3 ou supérieur, vous pouvez cibler une créature supplémentaire pour chaque niveau d'emplacement au-dessus du niveau 2.",
         ],
       },
     ],
@@ -881,6 +911,16 @@ export const ENHANCE_ABILITY: Spell = {
     ClassName.SORCERER,
     ClassName.ARTIFICER,
   ],
+  baseCount: 1,
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "targets",
+      startAt: 3,
+      every: 1,
+      increaseBy: 1,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -1387,6 +1427,16 @@ export const HOLD_PERSON: Spell = {
     ClassName.SORCERER,
     ClassName.WARLOCK,
   ],
+  baseCount: 1,
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "targets",
+      startAt: 3,
+      every: 1,
+      increaseBy: 1,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -1437,6 +1487,16 @@ export const INVISIBILITY: Spell = {
     ClassName.WARLOCK,
     ClassName.WIZARD,
     ClassName.ARTIFICER,
+  ],
+  baseCount: 1,
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "targets",
+      startAt: 3,
+      every: 1,
+      increaseBy: 1,
+    },
   ],
   descriptionEn: {
     paragraphs: [
@@ -1806,6 +1866,13 @@ export const MELFS_ACID_ARROW: Spell = {
       every: 1,
       increaseBy: { amount: 1, dieValue: 4 },
     },
+    {
+      by: "spellSlot",
+      kind: "extraDamage",
+      startAt: 3,
+      every: 1,
+      increaseBy: { amount: 1, dieValue: 4 },
+    },
   ],
   descriptionEn: {
     paragraphs: [
@@ -2139,7 +2206,7 @@ export const PRAYER_OF_HEALING: Spell = {
       increaseBy: { amount: 1, dieValue: 8 },
       startAt: 3,
       every: 1,
-      kind: "healing",
+      kind: "damage",
     },
   ],
   addModifier: true,

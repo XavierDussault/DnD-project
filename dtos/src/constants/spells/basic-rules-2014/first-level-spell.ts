@@ -89,6 +89,16 @@ export const ANIMAL_FRIENDSHIP: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.BARD, ClassName.DRUID, ClassName.RANGER],
+  baseCount: 1,
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "targets",
+      startAt: 2,
+      every: 1,
+      increaseBy: 1,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -134,11 +144,19 @@ export const ARMOR_OF_AGATHYS: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.WARLOCK],
-  damage: { type: DamageType.COLD, value: 5 },
+  damage: { type: DamageType.HEALING, value: 5 },
+  extraDamage: { type: DamageType.COLD, value: 5 },
   scaling: [
     {
       by: "spellSlot",
       kind: "damage",
+      startAt: 2,
+      every: 1,
+      increaseBy: 5,
+    },
+    {
+      by: "spellSlot",
+      kind: "extraDamage",
       startAt: 2,
       every: 1,
       increaseBy: 5,
@@ -149,7 +167,7 @@ export const ARMOR_OF_AGATHYS: Spell = {
       {
         content: [
           "A protective magical force surrounds you, manifesting as a spectral frost that covers you and your gear. You gain 5 temporary hit points for the duration. If a creature hits you with a melee attack while you have these hit points, the creature takes 5 cold damage.",
-          "<strong>At Higher Levels.</strong> When you cast this spell using a spell slot of 2nd level or higher, both the tem porary hit points and the cold damage increase by 5 for each slot level above 1st.",
+          "<strong>At Higher Levels.</strong> When you cast this spell using a spell slot of 2nd level or higher, both the temporary hit points and the cold damage increase by 5 for each slot level above 1st.",
         ],
       },
     ],
@@ -239,12 +257,22 @@ export const BANE: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.BARD, ClassName.CLERIC],
+  baseCount: 3,
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "targets",
+      startAt: 2,
+      every: 1,
+      increaseBy: 1,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
         content: [
-          "This spell lets you convince a beast that you mean it no harm. Choose a beast that you can see within range. It must see and hear you. If the beast's Intelligence is 4 or higher, the spell fails. Otherwise, the beast must succeed on a Wisdom saving throw or be charmed by you for the spell's duration. If you or one of your companions harms the target, the spell ends.",
-          "<strong>At Higher Levels.</strong> When you cast this spell using a spell slot of 2nd level or higher, you can affect one additional beast for each slot level above 1st.",
+          "Up to three creatures of your choice that you can see within range must make Charisma saving throws. Whenever a target that fails this saving throw makes an attack roll or a saving throw before the spell ends, the target must roll a d4 and subtract the number rolled from the attack roll or saving throw.",
+          "<strong>At Higher Levels.</strong> When you cast this spell using a spell slot of 2nd level or higher, you can target one additional creature for each slot level above 1st.",
         ],
       },
     ],
@@ -253,8 +281,8 @@ export const BANE: Spell = {
     paragraphs: [
       {
         content: [
-          "Ce sort vous permet de convaincre une bête que vous ne lui voulez aucun mal. Choisissez une bête que vous pouvez voir à portée. Elle doit vous voir et vous entendre. Si l'intelligence de la bête est de 4 ou plus, le sort échoue. Sinon, la bête doit réussir un jet de sauvegarde de Sagesse ou être charmée par vous pendant la durée du sort. Si vous ou l'un de vos compagnons blessez la cible, le sort prend fin.",
-          "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 2 ou plus, vous pouvez affecter une bête supplémentaire pour chaque niveau d'emplacement au-dessus du 1er.",
+          "Jusqu'à trois créatures de votre choix que vous pouvez voir à portée doivent effectuer des jets de sauvegarde de Charisme. Chaque fois qu'une cible qui échoue à ce jet de sauvegarde effectue un jet d'attaque ou un jet de sauvegarde avant la fin du sort, la cible doit lancer un d4 et soustraire le nombre obtenu au jet d'attaque ou au jet de sauvegarde.",
+          "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 2 ou supérieur, vous pouvez cibler une créature supplémentaire pour chaque niveau d'emplacement au-dessus du 1er.",
         ],
       },
     ],
@@ -284,6 +312,16 @@ export const BLESS: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.BARD, ClassName.CLERIC, ClassName.PALADIN],
+  baseCount: 3,
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "targets",
+      startAt: 2,
+      every: 1,
+      increaseBy: 1,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -379,6 +417,16 @@ export const CHARM_PERSON: Spell = {
     ClassName.WARLOCK,
     ClassName.WIZARD,
   ],
+  baseCount: 1,
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "targets",
+      startAt: 2,
+      every: 1,
+      increaseBy: 1,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -427,6 +475,15 @@ export const CHROMATIC_ORB: Spell = {
   attackRoll: true,
   available: [ClassName.SORCERER, ClassName.WIZARD],
   damage: { type: DamageType.NONE, value: { amount: 3, dieValue: 8 } },
+  scaling: [
+    {
+      by: "spellSlot",
+      every: 1,
+      increaseBy: { amount: 1, dieValue: 8 },
+      kind: "damage",
+      startAt: 2,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -513,6 +570,16 @@ export const COMMAND: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.CLERIC, ClassName.PALADIN],
+  baseCount: 1,
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "targets",
+      startAt: 2,
+      every: 1,
+      increaseBy: 1,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -714,7 +781,7 @@ export const CURE_WOUNDS: Spell = {
   scaling: [
     {
       by: "spellSlot",
-      kind: "healing",
+      kind: "damage",
       startAt: 2,
       every: 1,
       increaseBy: { amount: 1, dieValue: 8 },
@@ -1021,7 +1088,7 @@ export const ENSNARING_STRIKE: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.RANGER],
-  extraDamage: { type: DamageType.PIERCING, value: { amount: 1, dieValue: 6 } },
+  damage: { type: DamageType.PIERCING, value: { amount: 1, dieValue: 6 } },
   descriptionEn: {
     paragraphs: [
       {
@@ -1189,6 +1256,17 @@ export const FALSE_LIFE: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WIZARD, ClassName.ARTIFICER],
+  damage: { type: DamageType.HEALING, value: { amount: 1, dieValue: 4 } },
+  damageBonus: 4,
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "damageBonus",
+      startAt: 2,
+      every: 1,
+      increaseBy: 5,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -1332,6 +1410,15 @@ export const FOG_CLOUD: Spell = {
     ClassName.RANGER,
     ClassName.SORCERER,
     ClassName.WIZARD,
+  ],
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "area",
+      startAt: 2,
+      every: 1,
+      increaseBy: 20,
+    },
   ],
   descriptionEn: {
     paragraphs: [
@@ -1565,7 +1652,7 @@ export const HEALING_WORD: Spell = {
   scaling: [
     {
       by: "spellSlot",
-      kind: "healing",
+      kind: "damage",
       startAt: 2,
       every: 1,
       increaseBy: { amount: 1, dieValue: 4 },
@@ -1656,6 +1743,16 @@ export const HEROISM: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.BARD, ClassName.PALADIN],
+  baseCount: 1,
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "targets",
+      startAt: 2,
+      every: 1,
+      increaseBy: 1,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -1702,6 +1799,16 @@ export const HEX: Spell = {
   edition: 2014,
   available: [ClassName.WARLOCK],
   extraDamage: { value: { amount: 1, dieValue: 6 }, type: DamageType.NECROTIC },
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "duration",
+      startAt: 2,
+      every: 1,
+      increaseBy: 0,
+      extendsDuration: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -1744,6 +1851,16 @@ export const HUNTERS_MARK: Spell = {
   edition: 2014,
   available: [ClassName.RANGER],
   extraDamage: { value: { amount: 1, dieValue: 6 }, type: DamageType.NONE },
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "duration",
+      startAt: 2,
+      every: 1,
+      increaseBy: 0,
+      extendsDuration: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -1985,6 +2102,16 @@ export const LONGSTRIDER: Spell = {
     ClassName.RANGER,
     ClassName.WIZARD,
     ClassName.ARTIFICER,
+  ],
+  baseCount: 1,
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "targets",
+      startAt: 2,
+      every: 1,
+      increaseBy: 1,
+    },
   ],
   descriptionEn: {
     paragraphs: [

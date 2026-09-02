@@ -16,11 +16,19 @@ export interface SpellDuration {
 
 export interface SpellScaling {
   by: "characterLevel" | "spellSlot";
-  kind: "damage" | "healing" | "rays" | "targets";
+  kind:
+    | "damage"
+    | "damageBonus"
+    | "extraDamage"
+    | "rays"
+    | "targets"
+    | "area"
+    | "duration";
   startAt: number;
   every: number;
   increaseBy: Damage["value"];
   max?: Damage["value"];
+  extendsDuration?: boolean;
 }
 
 export default interface Spell extends DescriptionText, RuleReference {

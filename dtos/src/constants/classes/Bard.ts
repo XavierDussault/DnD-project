@@ -15,6 +15,8 @@ import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import { CharacterClass } from "~dtos/types/character-class.type";
+import { getWeaponsChoices } from "../equipment/2014_rules/weapons.options";
+import { getToolsByCategory, getToolsChoices } from "../equipment/tool";
 import { SKILLS } from "../skills";
 import { BARD_SUBCLASSES } from "../subClasses/Bard/bard-subclasses";
 import {
@@ -24,11 +26,6 @@ import {
   getClassLevel,
   getExpertiseChoices,
 } from "../utils/classes-utils";
-import {
-  getToolsByCategory,
-  getToolsChoices,
-  getWeaponsChoices,
-} from "../utils/common-choice-utils";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
 export const BARD_2014: CharacterClass = {
   type: ClassName.BARD,

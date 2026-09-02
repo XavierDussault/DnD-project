@@ -1,6 +1,7 @@
 import { TOOLS_2014 } from "~dtos/constants/equipment/tool";
 import { WEAPON_GROUPS } from "~dtos/constants/equipment/weapon-group";
-import { AbilityScores, Character } from "~dtos/dto/character-dto";
+import { getSpellsChoices } from "~dtos/constants/spells/spell.options";
+import { AbilityScores, Character, Choices } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassName } from "~dtos/enums/class-name";
@@ -14,14 +15,9 @@ import { Source } from "~dtos/enums/source";
 import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import { Feat } from "~dtos/types/feats.type";
-import { DescribedOption } from "~dtos/types/options.type";
+import { OptionGroup } from "~dtos/types/options.type";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
-import {
-  filterPreciseLevelsSpells,
-  filterSpellClass,
-} from "~dtos/utils/spellsUtils";
 import { SKILLS } from "./skills";
-import { ALL_SPELLS } from "./spells/spell";
 import {
   getManeuversActionGrants,
   mapManeuver,
@@ -988,43 +984,9 @@ const MAGIC_INITIATE_FEATS: Feat[] = [
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   options: [
+    getSpellsChoices("species", 2, { className, levels: [0] }),
     {
-      section: "species",
-      type: "spell",
-      isInfinite: false,
-      options: ALL_SPELLS.filter(
-        (spell) =>
-          filterPreciseLevelsSpells(spell, [0]) &&
-          filterSpellClass(spell, className),
-      ).map((spell) => ({
-        className,
-        text: spell.name,
-        value: spell.name,
-        descriptionEn: spell.descriptionEn,
-        descriptionFr: spell.descriptionFr,
-      })),
-      upgrades: {
-        times: 2,
-      },
-    },
-    {
-      section: "species",
-      type: "spell",
-      isInfinite: false,
-      options: ALL_SPELLS.filter(
-        (spell) =>
-          filterPreciseLevelsSpells(spell, [1]) &&
-          filterSpellClass(spell, className),
-      ).map((spell) => ({
-        className,
-        text: spell.name,
-        value: spell.name,
-        descriptionEn: spell.descriptionEn,
-        descriptionFr: spell.descriptionFr,
-      })),
-      upgrades: {
-        times: 1,
-      },
+      ...getSpellsChoices("species", 1, { className, levels: [1] }),
       uses: {
         amount: 1,
         recharge: SlotRecharge.LONG_REST,
@@ -1424,24 +1386,11 @@ const RITUAL_CASTER_FEATS: Feat[] = [
     condition: meetRitualCasterMinimum,
   },
   options: [
-    {
-      isInfinite: false,
-      section: "species",
-      type: "spell",
-      options: ALL_SPELLS.filter(
-        (spell) =>
-          filterPreciseLevelsSpells(spell, [1]) &&
-          filterSpellClass(spell, className) &&
-          spell.ritual,
-      ).map((spell) => ({
-        className,
-        text: spell.name,
-        value: spell.name,
-        descriptionEn: spell.descriptionEn,
-        descriptionFr: spell.descriptionFr,
-      })),
-      upgrades: { times: 2 },
-    },
+    getSpellsChoices("species", 2, {
+      className,
+      levels: [1],
+      otherFilters: (spell) => spell.ritual,
+    }),
   ],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
@@ -1759,27 +1708,11 @@ const SPELL_SNIPER_FEATS: Feat[] = [
   name: featName,
   prerequesite: canCastSpellPrerequiite,
   options: [
-    {
-      isInfinite: false,
-      section: "species",
-      type: "spell",
-      options: ALL_SPELLS.filter(
-        (spell) =>
-          filterPreciseLevelsSpells(spell, [0]) &&
-          filterSpellClass(spell, className) &&
-          spell.attackRoll,
-      ).map(
-        (spell) =>
-          ({
-            className: className,
-            text: spell.name,
-            value: spell.name,
-            descriptionEn: spell.descriptionEn,
-            descriptionFr: spell.descriptionFr,
-          }) satisfies DescribedOption,
-      ),
-      upgrades: { times: 1 },
-    },
+    getSpellsChoices("species", 1, {
+      className,
+      levels: [0],
+      otherFilters: (spell) => Boolean(spell.attackRoll),
+    }),
   ],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
@@ -2051,3 +1984,21 @@ export const FEATS_2014: Feat[] = [
   WAR_CASTER,
   WEAPON_MASTER,
 ];
+
+export function getFeatOptions(
+  section: keyof Choices,
+  level?: number,
+): OptionGroup {
+  return {
+    section,
+    isInfinite: false,
+    type: "feats",
+    options: FEATS_2014.map((feat) => ({
+      text: feat.name,
+      value: feat.name,
+      descriptionEn: feat.descriptionEn,
+      descriptionFr: feat.descriptionFr,
+    })),
+    upgrades: level === undefined ? { times: 1 } : { times: 1, level },
+  };
+}

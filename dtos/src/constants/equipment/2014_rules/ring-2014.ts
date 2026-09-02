@@ -10,6 +10,7 @@ import { rechargeChargesBasedOnDiceRoll } from "~dtos/utils/commonUtils";
 import { DamageType } from "~dtos/enums/damage-type";
 import { AQUAN, AURAN, IGNAN, TERRAN } from "~dtos/enums/languages/languages";
 import { SpeedType } from "~dtos/enums/speed-type";
+import { TimeUnit } from "~dtos/enums/time-unit";
 import {
   createDescriptionTable,
   createUnorderedListDescription,
@@ -312,6 +313,18 @@ export const RINGS_2014: Equipment[] = [
   },
   {
     ...base(
+      Rarity.LEGENDARY,
+      [
+        "While wearing this ring, you can turn invisible as an action. Anything you are wearing or carrying is invisible with you. You remain invisible until the ring is removed, until you attack or cast a spell, or until you use a bonus action to become visible again.",
+      ],
+      [
+        "Lorsque vous portez cet anneau, vous pouvez devenir invisible en utilisant une action. Tout ce que vous portez ou transportez est également invisible avec vous. Vous restez invisible jusqu'à ce que l'anneau soit retiré, jusqu'à ce que vous attaquer ou lancez un sort, ou jusqu'à ce que vous utilisiez une action bonus pour devenir visible à nouveau.",
+      ],
+    ),
+    name: EquipmentName.RING_OF_INVISIBILITY,
+  },
+  {
+    ...base(
       Rarity.UNCOMMON,
       [
         "While wearing this ring, you can cast the jump spell from it as a bonus action at will, but can target only yourself when you do so.",
@@ -320,8 +333,14 @@ export const RINGS_2014: Equipment[] = [
         "Lorsque vous portez cet anneau, vous pouvez lancer le sort de saut à partir de celle-ci comme une action bonus à volonté, mais vous ne pouvez cibler que vous-même lorsque vous le faites.",
       ],
     ),
-    name: EquipmentName.RING_OF_INVISIBILITY,
-    spells: [{ name: SpellName.JUMP, cost: 0 }],
+    name: EquipmentName.RING_OF_JUMPING,
+    spells: [
+      {
+        name: SpellName.JUMP,
+        cost: 0,
+        castingTime: { value: 1, unit: TimeUnit.BONUS_ACTION },
+      },
+    ],
   },
   {
     ...base(

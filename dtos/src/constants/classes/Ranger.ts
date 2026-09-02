@@ -8,6 +8,7 @@ import {
   WeaponCategory,
   WeaponGroupName,
 } from "~dtos/enums/equipment/weapon-classification";
+import { getLanguagesChoices } from "~dtos/enums/languages/languages.options";
 import { SkillName } from "~dtos/enums/skill-name";
 import { Source } from "~dtos/enums/source";
 import { Terrain } from "~dtos/enums/terrains";
@@ -15,6 +16,7 @@ import { TimeUnit } from "~dtos/enums/time-unit";
 import { CharacterClass } from "~dtos/types/character-class.type";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 import { ENEMY_CATEGORIES } from "../../enums/enemies/enemy-category";
+import { getWeaponsChoices } from "../equipment/2014_rules/weapons.options";
 import {
   ANIMAL_HANDLING,
   ATHLETICS,
@@ -30,10 +32,6 @@ import {
   getAbilityScoresImprovementBaseOptions,
   getFightingStyleInformations,
 } from "../utils/classes-utils";
-import {
-  getLanguagesChoices,
-  getWeaponsChoices,
-} from "../utils/common-choice-utils";
 import { HALFCASTER_SPELL_SLOTS } from "./spellSlots";
 
 export const RANGER_2014: CharacterClass = {

@@ -13,6 +13,7 @@ import { SkillName } from "~dtos/enums/skill-name";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { SpeedType } from "~dtos/enums/speed-type";
+import { TimeUnit } from "~dtos/enums/time-unit";
 import { rechargeChargesBasedOnDiceRoll } from "~dtos/utils/commonUtils";
 import {
   createDescriptionTable,
@@ -969,13 +970,55 @@ export const RARE_ITEMS: Equipment[] = [
     ),
     name: EquipmentName.NECKLACE_OF_PRAYER_BEADS,
     spells: [
-      { name: SpellName.BLESS, cost: 1, maxLevel: 1 },
-      { name: SpellName.CURE_WOUNDS, cost: 1, targetLevel: 2 },
-      { name: SpellName.LESSER_RESTORATION, cost: 1, maxLevel: 2 },
-      { name: SpellName.GREATER_RESTORATION, cost: 1, maxLevel: 5 },
-      { name: SpellName.BRANDING_SMITE, cost: 1, maxLevel: 2 },
-      { name: SpellName.PLANAR_ALLY, cost: 1, maxLevel: 6 },
-      { name: SpellName.WIND_WALK, cost: 1, maxLevel: 6 },
+      {
+        name: SpellName.BLESS,
+        cost: 1,
+        maxLevel: 1,
+        useSpellcastingModifier: true,
+        castingTime: { value: 1, unit: TimeUnit.BONUS_ACTION },
+      },
+      {
+        name: SpellName.CURE_WOUNDS,
+        cost: 1,
+        targetLevel: 2,
+        useSpellcastingModifier: true,
+        castingTime: { value: 1, unit: TimeUnit.BONUS_ACTION },
+      },
+      {
+        name: SpellName.LESSER_RESTORATION,
+        cost: 1,
+        maxLevel: 2,
+        useSpellcastingModifier: true,
+        castingTime: { value: 1, unit: TimeUnit.BONUS_ACTION },
+      },
+      {
+        name: SpellName.GREATER_RESTORATION,
+        cost: 1,
+        maxLevel: 5,
+        useSpellcastingModifier: true,
+        castingTime: { value: 1, unit: TimeUnit.BONUS_ACTION },
+      },
+      {
+        name: SpellName.BRANDING_SMITE,
+        cost: 1,
+        maxLevel: 2,
+        useSpellcastingModifier: true,
+        castingTime: { value: 1, unit: TimeUnit.BONUS_ACTION },
+      },
+      {
+        name: SpellName.PLANAR_ALLY,
+        cost: 1,
+        maxLevel: 6,
+        useSpellcastingModifier: true,
+        castingTime: { value: 1, unit: TimeUnit.BONUS_ACTION },
+      },
+      {
+        name: SpellName.WIND_WALK,
+        cost: 1,
+        maxLevel: 6,
+        useSpellcastingModifier: true,
+        castingTime: { value: 1, unit: TimeUnit.BONUS_ACTION },
+      },
     ],
   },
   {

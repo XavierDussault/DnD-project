@@ -13,11 +13,8 @@ import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import { CharacterClass } from "~dtos/types/character-class.type";
-import {
-  filterPreciseLevelsSpells,
-  filterSpellClass,
-} from "~dtos/utils/spellsUtils";
 import { ARCANE_FOCUSES_2014 } from "../equipment/2014_rules/arcane-focus-2014";
+import { getWeaponsChoices } from "../equipment/2014_rules/weapons.options";
 import {
   ARCANA,
   DECEPTION,
@@ -27,13 +24,12 @@ import {
   NATURE,
   RELIGION,
 } from "../skills";
-import { ALL_SPELLS } from "../spells/spell";
+import { getSpellsChoices } from "../spells/spell.options";
 import { WARLOCK_SUBCLASSES } from "../subClasses/Warlock/warlock-subclasses";
 import {
   getAbilityScoresImprovementBaseOptions,
   getEldritchInvocationsActionGrants,
 } from "../utils/classes-utils";
-import { getWeaponsChoices } from "../utils/common-choice-utils";
 
 export const WARLOCK_2014: CharacterClass = {
   type: ClassName.WARLOCK,
@@ -450,23 +446,10 @@ export const WARLOCK_2014: CharacterClass = {
         rechargeAmount: "all",
       },
       options: [
-        {
-          isInfinite: false,
-          section: "classSelection",
-          type: "spell",
-          options: ALL_SPELLS.filter(
-            (spell) =>
-              filterPreciseLevelsSpells(spell, [6]) &&
-              filterSpellClass(spell, ClassName.WARLOCK),
-          ).map((spell) => ({
-            text: spell.name,
-            value: spell.name,
-            className: ClassName.WARLOCK,
-            descriptionEn: spell.descriptionEn,
-            descriptionFr: spell.descriptionFr,
-          })),
-          upgrades: { level: 0, times: 1 },
-        },
+        getSpellsChoices("classSelection", 1, {
+          className: ClassName.WARLOCK,
+          levels: [6],
+        }),
       ],
       descriptionEn: {
         paragraphs: [
@@ -500,23 +483,10 @@ export const WARLOCK_2014: CharacterClass = {
         rechargeAmount: "all",
       },
       options: [
-        {
-          isInfinite: false,
-          section: "classSelection",
-          type: "spell",
-          options: ALL_SPELLS.filter(
-            (spell) =>
-              filterPreciseLevelsSpells(spell, [7]) &&
-              filterSpellClass(spell, ClassName.WARLOCK),
-          ).map((spell) => ({
-            text: spell.name,
-            value: spell.name,
-            className: ClassName.WARLOCK,
-            descriptionEn: spell.descriptionEn,
-            descriptionFr: spell.descriptionFr,
-          })),
-          upgrades: { level: 0, times: 1 },
-        },
+        getSpellsChoices("classSelection", 1, {
+          className: ClassName.WARLOCK,
+          levels: [7],
+        }),
       ],
       descriptionEn: {
         paragraphs: [
@@ -550,23 +520,10 @@ export const WARLOCK_2014: CharacterClass = {
         rechargeAmount: "all",
       },
       options: [
-        {
-          isInfinite: false,
-          section: "classSelection",
-          type: "spell",
-          options: ALL_SPELLS.filter(
-            (spell) =>
-              filterPreciseLevelsSpells(spell, [8]) &&
-              filterSpellClass(spell, ClassName.WARLOCK),
-          ).map((spell) => ({
-            text: spell.name,
-            value: spell.name,
-            className: ClassName.WARLOCK,
-            descriptionEn: spell.descriptionEn,
-            descriptionFr: spell.descriptionFr,
-          })),
-          upgrades: { level: 0, times: 1 },
-        },
+        getSpellsChoices("classSelection", 1, {
+          className: ClassName.WARLOCK,
+          levels: [8],
+        }),
       ],
       descriptionEn: {
         paragraphs: [
@@ -600,23 +557,10 @@ export const WARLOCK_2014: CharacterClass = {
         rechargeAmount: "all",
       },
       options: [
-        {
-          isInfinite: false,
-          section: "classSelection",
-          type: "spell",
-          options: ALL_SPELLS.filter(
-            (spell) =>
-              filterPreciseLevelsSpells(spell, [9]) &&
-              filterSpellClass(spell, ClassName.WARLOCK),
-          ).map((spell) => ({
-            text: spell.name,
-            value: spell.name,
-            className: ClassName.WARLOCK,
-            descriptionEn: spell.descriptionEn,
-            descriptionFr: spell.descriptionFr,
-          })),
-          upgrades: { level: 0, times: 1 },
-        },
+        getSpellsChoices("classSelection", 1, {
+          className: ClassName.WARLOCK,
+          levels: [9],
+        }),
       ],
       descriptionEn: {
         paragraphs: [

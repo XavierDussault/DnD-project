@@ -165,6 +165,16 @@ export const BANISHMENT: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.WIZARD, ClassName.ARTIFICER],
+  baseCount: 1,
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "targets",
+      startAt: 5,
+      every: 1,
+      increaseBy: 1,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -313,6 +323,15 @@ export const CONFUSION: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.BARD],
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "area",
+      startAt: 5,
+      every: 1,
+      increaseBy: 5,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -399,9 +418,8 @@ export const CONJURE_MINOR_ELEMENTALS: Spell = {
             "Eight elementals of challenge rating 1/4 or lower",
           ]),
           "An elemental summoned by this spell disappears when it drops to 0 hit points or when the spell ends.",
-          "The summoned creatures are friendly to you and your companions. Roll initiative for the summoned creatures as a group, which has its own turns. They obey any verbal commands that you issue to them (no action required by you). If you don't issue any commands to them, they defend themselves from hostile creatures, but otherwise take no actions.",
-          "The DM has the creatures' statistics.",
-          "<strong>At Higher Levels.</strong> When you cast this spell using a spell slot of 5th level or higher, the radius of the sphere increases by 5 feet for each slot level above 4th.",
+          "The summoned creatures are friendly to you and your companions. Roll initiative for the summoned creatures as a group, which has its own turns. They obey any verbal commands that you issue to them (no action required by you). If you don't issue any commands to them, they defend themselves from hostile creatures, but otherwise take no actions. The DM has the creatures' statistics.",
+          "<strong>At Higher Levels.</strong> When you cast this spell using certain higher-level spell slots, you choose one of the summoning options above, and more creatures appear: twice as many with a 6th-level slot and three times as many with an 8th-level slot.",
           "<strong>Sample Elementals</strong>",
           createDescriptionTable(
             ["CR", "Monster"],
@@ -427,9 +445,8 @@ export const CONJURE_MINOR_ELEMENTALS: Spell = {
             "Huit élémentaires de niveau de défi 1/4 ou moins",
           ]),
           "Un élémentaire invoqué par ce sort disparaît lorsqu'il tombe à 0 point de vie ou lorsque le sort se termine.",
-          "Les créatures invoquées sont amicales envers vous et vos compagnons. Lancez l'initiative pour les créatures invoquées en tant que groupe, qui a ses propres tours. Elles obéissent à tous les ordres verbaux que vous leur donnez (aucune action requise de votre part). Si vous ne leur donnez aucun ordre, elles se défendent contre les créatures hostiles, mais sinon, elles n'entreprennent aucune action.",
-          "Le DM a le statistiques des créatures.",
-          "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 5 ou supérieur, le rayon de la sphère augmente de 5 pieds pour chaque niveau d'emplacement au-dessus du niveau 4.",
+          "Les créatures invoquées sont amicales envers vous et vos compagnons. Lancez l'initiative pour les créatures invoquées en tant que groupe, qui a ses propres tours. Elles obéissent à tous les ordres verbaux que vous leur donnez (aucune action requise de votre part). Si vous ne leur donnez aucun ordre, elles se défendent contre les créatures hostiles, mais sinon, elles n'entreprennent aucune action. Le DM a le statistiques des créatures.",
+          "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant certains emplacements de sorts de niveau supérieur, vous choisissez l'une des options d'invocation ci-dessus, et davantage de créatures apparaissent : deux fois plus avec un emplacement de niveau 6 et trois fois plus avec un emplacement de niveau 8.",
           "<strong>Échantillons d'élémentaires</strong>",
           createDescriptionTable(
             ["CR", "Monstre"],
@@ -483,8 +500,7 @@ export const CONJURE_WOODLAND_BEINGS: Spell = {
             "Eight fey creatures of challenge rating 1/4 or lower",
           ]),
           "An elemental summoned by this spell disappears when it drops to 0 hit points or when the spell ends.",
-          "The summoned creatures are friendly to you and your companions. Roll initiative for the summoned creatures as a group, which has its own turns. They obey any verbal commands that you issue to them (no action required by you). If you don't issue any commands to them, they defend themselves from hostile creatures, but otherwise take no actions.",
-          "The DM has the creatures' statistics.",
+          "The summoned creatures are friendly to you and your companions. Roll initiative for the summoned creatures as a group, which has its own turns. They obey any verbal commands that you issue to them (no action required by you). If you don't issue any commands to them, they defend themselves from hostile creatures, but otherwise take no actions. The DM has the creatures' statistics.",
           "<strong>At Higher Levels.</strong> When you cast this spell using certain higher-level spell slots, you choose one of the summoning options above, and more creatures appear: twice as many with a 6th-level slot and three times as many with an 8th-level slot.",
           "<strong>Sample Creatures</strong>",
           createDescriptionTable(
@@ -512,8 +528,7 @@ export const CONJURE_WOODLAND_BEINGS: Spell = {
             "Huit créatures féeriques de niveau de défi 1/4 ou moins",
           ]),
           "Un élémentaire invoqué par ce sort disparaît lorsqu'il tombe à 0 point de vie ou lorsque le sort se termine.",
-          "Les créatures invoquées sont amicales envers vous et vos compagnons. Lancez l'initiative pour les créatures invoquées en tant que groupe, qui a ses propres tours. Elles obéissent à tous les ordres verbaux que vous leur donnez (aucune action requise de votre part). Si vous ne leur donnez aucun ordre, elles se défendent contre les créatures hostiles, mais ne font autrement aucune action.",
-          "Le DM a les statistiques des créatures.",
+          "Les créatures invoquées sont amicales envers vous et vos compagnons. Lancez l'initiative pour les créatures invoquées en tant que groupe, qui a ses propres tours. Elles obéissent à tous les ordres verbaux que vous leur donnez (aucune action requise de votre part). Si vous ne leur donnez aucun ordre, elles se défendent contre les créatures hostiles, mais ne font autrement aucune action. Le DM a les statistiques des créatures.",
           "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant certains emplacements de sorts de niveau supérieur, vous choisissez l'une des options d'invocation ci-dessus, et davantage de créatures apparaissent : deux fois plus avec un emplacement de niveau 6 et trois fois plus avec un emplacement de niveau 8.",
           "<strong>Échantillons de créatures</strong>",
           createDescriptionTable(
@@ -736,6 +751,16 @@ export const DOMINATE_BEAST: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.DRUID, ClassName.SORCERER],
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "duration",
+      startAt: 5,
+      every: 1,
+      increaseBy: 0,
+      extendsDuration: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -1392,6 +1417,9 @@ export const MORDENKAINENS_PRIVATE_SANCTUM: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.WIZARD],
+  scaling: [
+    { by: "spellSlot", kind: "area", startAt: 5, every: 1, increaseBy: 100 },
+  ],
   descriptionEn: {
     paragraphs: [
       {

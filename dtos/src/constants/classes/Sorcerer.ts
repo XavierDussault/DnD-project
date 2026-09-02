@@ -16,6 +16,7 @@ import { ActionGrant } from "~dtos/types/action-grant";
 import { CharacterClass } from "~dtos/types/character-class.type";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 import { ARCANE_FOCUSES_2014 } from "../equipment/2014_rules/arcane-focus-2014";
+import { getWeaponsChoices } from "../equipment/2014_rules/weapons.options";
 import {
   ARCANA,
   DECEPTION,
@@ -30,7 +31,6 @@ import {
   getChargesByTable,
   mapMetamagic,
 } from "../utils/classes-utils";
-import { getWeaponsChoices } from "../utils/common-choice-utils";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
 
 const getChosenMetamagics = (character: Character) =>

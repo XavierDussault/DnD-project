@@ -420,6 +420,16 @@ export const DOMINATE_MONSTER: Spell = {
     ClassName.WARLOCK,
     ClassName.WIZARD,
   ],
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "duration",
+      startAt: 9,
+      every: 1,
+      increaseBy: 0,
+      extendsDuration: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {

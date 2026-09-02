@@ -12,7 +12,7 @@ import { Condition } from "~dtos/enums/conditions";
 import { DamageType } from "~dtos/enums/damage-type";
 import { DRACONIC_ANCESTRIES } from "~dtos/enums/draconic-ancestry/draconicAncestry";
 import { WeaponGroupName } from "~dtos/enums/equipment/weapon-classification";
-import { CHOOSABLE_LANGUAGES } from "~dtos/enums/languages/languages";
+import { getLanguagesChoices } from "~dtos/enums/languages/languages.options";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
 import { TimeUnit } from "~dtos/enums/time-unit";
@@ -26,15 +26,10 @@ import {
   createDescriptionTable,
   createUnorderedListDescription,
 } from "~dtos/utils/descriptionsUtils";
-import {
-  filterPreciseLevelsSpells,
-  filterSpellClass,
-} from "~dtos/utils/spellsUtils";
-import { FEATS_2014 } from "../feats-2014";
+import { FEATS_2014, getFeatOptions } from "../feats-2014";
 import { SKILLS as ALL_SKILLS, INTIMIDATION, PERCEPTION } from "../skills";
 import { SpellName } from "../spells/basic-rules-2014/spell-name";
-import { ALL_SPELLS } from "../spells/spell";
-import { getFeatOptions } from "../utils/common-choice-utils";
+import { getSpellsChoices } from "../spells/spell.options";
 
 const getDamageDiceByLevel = (
   characterLevel: number,
@@ -407,23 +402,10 @@ export const DROW_WEAPON_TRAINING: SpeciesFeature = {
 
 export const CANTRIP: SpeciesFeature = {
   name: SpeciesFeatureName.CANTRIP,
-  spells: {
-    isInfinite: false,
-    section: "species",
-    type: "spell",
-    options: ALL_SPELLS.filter(
-      (spell) =>
-        filterPreciseLevelsSpells(spell, [0]) &&
-        filterSpellClass(spell, ClassName.WIZARD),
-    ).map((spell) => ({
-      text: spell.name,
-      value: spell.name,
-      className: ClassName.WIZARD,
-      descriptionEn: spell.descriptionEn,
-      descriptionFr: spell.descriptionFr,
-    })),
-    upgrades: { times: 1 },
-  },
+  spells: getSpellsChoices("species", 1, {
+    className: ClassName.WIZARD,
+    levels: [0],
+  }),
   descriptionEn: {
     paragraphs: [
       {
@@ -478,16 +460,7 @@ export const EXTRA_LANGUAGE: SpeciesFeature = {
   name: SpeciesFeatureName.EXTRA_LANGUAGE,
   languages: {
     proficiencie: [],
-    options: {
-      isInfinite: false,
-      section: "species",
-      type: "languages",
-      options: CHOOSABLE_LANGUAGES.map((language) => ({
-        text: language.name,
-        value: language.name,
-      })),
-      upgrades: { times: 1 },
-    },
+    options: getLanguagesChoices("species", 1),
   },
   descriptionEn: {
     paragraphs: [

@@ -36,6 +36,10 @@ export const ANIMATE_OBJECTS: Spell = {
   school: TRANSMUTATION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  baseCount: 10,
+  scaling: [
+    { by: "spellSlot", every: 1, increaseBy: 2, kind: "targets", startAt: 6 },
+  ],
   available: [
     ClassName.BARD,
     ClassName.SORCERER,
@@ -326,7 +330,8 @@ export const CIRCLE_OF_POWER: Spell = {
     paragraphs: [
       {
         content: [
-          "Divine energy radiates from you, distorting and diffusing magical energy within 30 feet of you. Until the spell ends, the sphere moves with you, centered on you. For the duration, each friendly creature in the area (including you) has advantage on saving throws against spells and other magical effects. Additionally, when an affected creature succeeds on a saving throw made against a spell or magical effect that allows it to make a saving throw to take only half damage, it instead takes no damage if it succeeds on the saving throws.",
+          "Divine energy radiates from you, distorting and diffusing magical energy within 30 feet of you. Until the spell ends, the sphere moves with you, centered on you. For the duration, each friendly creature in the area (including you) has advantage on saving throws against spells and other magical effects.",
+          "Additionally, when an affected creature succeeds on a saving throw made against a spell or magical effect that allows it to make a saving throw to take only half damage, it instead takes no damage if it succeeds on the saving throws.",
         ],
       },
     ],
@@ -335,10 +340,8 @@ export const CIRCLE_OF_POWER: Spell = {
     paragraphs: [
       {
         content: [
-          "Vous créez une sphère de 20 pieds de rayon de brouillard toxique jaune-vert centrée sur un point que vous choisissez à portée. Le brouillard se répand dans les coins. Il dure pendant toute la durée du sort ou jusqu'à ce qu'un vent fort le disperse, mettant fin au sort. Sa zone est fortement obscurcie.",
-          "Lorsqu'une créature entre dans la zone du sort pour la première fois au cours d'un tour ou commence son tour là-bas, cette créature doit effectuer un jet de sauvegarde de Constitution. La créature subit 5d8 dégâts de poison en cas d'échec, ou la moitié de ces dégâts en cas de réussite. Les créatures sont affectées même si elles retiennent leur souffle ou n'ont pas besoin de respirer.",
-          "Le brouillard s'éloigne de 10 pieds de vous au début de chacun de vos tours, roulant sur la surface du sol. Les vapeurs, plus lourdes que l'air, s'enfoncent jusqu'au niveau le plus bas du terrain, se déversant même dans les ouvertures.",
-          "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 6 ou supérieur, les dégâts augmentent de 1d8 pour chaque niveau d'emplacement supérieur au 5ème.",
+          "Une énergie divine rayonne de vous, déformant et diffusant l'énergie magique dans un rayon de 30 pieds autour de vous. Jusqu'à la fin du sort, la sphère se déplace avec vous, centrée sur vous. Pendant toute la durée, chaque créature amie dans la zone (y compris vous) a l'avantage sur les jets de sauvegarde contre les sorts et autres effets magiques.",
+          "De plus, lorsqu'une créature affectée réussit un jet de sauvegarde contre un sort ou un effet magique qui lui permet de faire un jet de sauvegarde pour ne subir que la moitié des dégâts, elle ne subit aucun dégât si elle réussit le jet de sauvegarde.",
         ],
       },
     ],
@@ -586,9 +589,8 @@ export const CONJURE_ELEMENTAL: Spell = {
         content: [
           "You call forth an elemental servant. Choose an area of air, earth, fire, or water that fills a 10-foot cube within range. An elemental of challenge rating 5 or lower appropriate to the area you chose appears in an unoccupied space within 10 feet of it. For example, a fire elemental emerges from a bonfire, and an earth elemental rises up from the ground. The elemental disappears when it drops to 0 hit points or when the spell ends.",
           "The summoned creatures are friendly to you and your companions. Roll initiative for the summoned creatures as a group, which has its own turns. They obey any verbal commands that you issue to them (no action required by you). If you don't issue any commands to them, they defend themselves from hostile creatures, but otherwise take no actions.",
-          "If your concentration is broken, the elemental doesn't disappear. Instead, you lose control of the elemental, it becomes hostile toward you and your companions, and it might attack. An uncontrolled elemental can't be dismissed by you, and it disappears 1 hour after you summoned it.",
-          "The DM has the creatures' statistics.",
-          "<strong>At Higher Levels.</strong> When you cast this spell using a spell slot of 5th level or higher, the radius of the sphere increases by 5 feet for each slot level above 4th.",
+          "If your concentration is broken, the elemental doesn't disappear. Instead, you lose control of the elemental, it becomes hostile toward you and your companions, and it might attack. An uncontrolled elemental can't be dismissed by you, and it disappears 1 hour after you summoned it. The DM has the creatures' statistics.",
+          "<strong>At Higher Levels.</strong> When you cast this spell using a spell slot of 6th level or higher, the challenge rating increases by 1 for each slot level above 5th.",
           "<strong>Sample Elementals</strong>",
           createDescriptionTable(
             ["CR", "Monster"],
@@ -613,9 +615,8 @@ export const CONJURE_ELEMENTAL: Spell = {
         content: [
           "Vous invoquez un serviteur élémentaire. Choisissez une zone d'air, de terre, de feu ou d'eau qui remplit un cube de 10 pieds à portée. Un élémentaire de niveau de défi 5 ou moins approprié à la zone que vous avez choisie apparaît dans un espace inoccupé à moins de 10 pieds de celui-ci. Par exemple, un élémentaire de feu émerge d'un feu de joie et un élémentaire de terre s'élève du sol. L'élémentaire disparaît lorsqu'il tombe à 0 point de vie ou lorsque le sort se termine.",
           "Les créatures invoquées sont amicales envers vous et vos compagnons. Lancez l'initiative pour les créatures invoquées en tant que groupe, qui a ses propres tours. Elles obéissent à tous les ordres verbaux que vous leur donnez (aucune action requise de votre part). Si vous ne leur donnez aucun ordre, elles se défendent contre les créatures hostiles, mais ne font autrement aucune action.",
-          "Si votre concentration est brisée, l'élémentaire ne disparaît pas. Au lieu de cela, vous perdez le contrôle de l'élémentaire, il devient hostile envers vous et vos compagnons, et il peut attaquer. Un élémentaire incontrôlé ne peut pas être renvoyé par vous, et il disparaît 1 heure après que vous l'ayez invoqué.",
-          "Le DM a les statistiques des créatures.",
-          "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 5 ou supérieur, le rayon de la sphère augmente de 5 pieds pour chaque niveau d'emplacement au-dessus du 4.",
+          "Si votre concentration est brisée, l'élémentaire ne disparaît pas. Au lieu de cela, vous perdez le contrôle de l'élémentaire, il devient hostile envers vous et vos compagnons, et il peut attaquer. Un élémentaire incontrôlé ne peut pas être renvoyé par vous, et il disparaît 1 heure après que vous l'ayez invoqué. Le DM a les statistiques des créatures.",
+          "<strong>Aux niveaux supérieurs.</strong> Lorsque vous lancez ce sort en utilisant un emplacement de sort de niveau 6 ou supérieur, le niveau de défi augmente de 1 pour chaque niveau d'emplacement supérieur au 5ème.",
           "<strong>Échantillons d'élémentaires</strong>",
           createDescriptionTable(
             ["CR", "Monstre"],
@@ -801,6 +802,9 @@ export const CREATION: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.SORCERER, ClassName.WIZARD, ClassName.ARTIFICER],
+  scaling: [
+    { by: "spellSlot", kind: "area", startAt: 6, every: 1, increaseBy: 5 },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -955,6 +959,16 @@ export const DOMINATE_PERSON: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.BARD, ClassName.SORCERER, ClassName.WIZARD],
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "duration",
+      startAt: 6,
+      every: 1,
+      increaseBy: 0,
+      extendsDuration: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -1112,6 +1126,16 @@ export const GEAS: Spell = {
     ClassName.DRUID,
     ClassName.PALADIN,
     ClassName.WIZARD,
+  ],
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "duration",
+      startAt: 6,
+      every: 1,
+      increaseBy: 0,
+      extendsDuration: true,
+    },
   ],
   descriptionEn: {
     paragraphs: [
@@ -1297,6 +1321,16 @@ export const HOLD_MONSTER: Spell = {
     ClassName.WARLOCK,
     ClassName.WIZARD,
   ],
+  baseCount: 1,
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "targets",
+      startAt: 6,
+      every: 1,
+      increaseBy: 1,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -1345,6 +1379,15 @@ export const INSECT_PLAGUE: Spell = {
   edition: 2014,
   available: [ClassName.CLERIC, ClassName.DRUID, ClassName.SORCERER],
   damage: { type: DamageType.PIERCING, value: { amount: 4, dieValue: 10 } },
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "damage",
+      startAt: 6,
+      every: 1,
+      increaseBy: { amount: 1, dieValue: 10 },
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -1431,6 +1474,15 @@ export const MASS_CURE_WOUNDS: Spell = {
   edition: 2014,
   available: [ClassName.BARD, ClassName.CLERIC, ClassName.DRUID],
   damage: { type: DamageType.HEALING, value: { amount: 3, dieValue: 8 } },
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "damage",
+      startAt: 6,
+      every: 1,
+      increaseBy: { amount: 1, dieValue: 8 },
+    },
+  ],
   addModifier: true,
   descriptionEn: {
     paragraphs: [
@@ -1509,6 +1561,16 @@ export const MODIFY_MEMORY: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.BARD, ClassName.WIZARD],
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "duration",
+      startAt: 6,
+      every: 1,
+      increaseBy: 0,
+      extendsDuration: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -1612,6 +1674,16 @@ export const PLANAR_BINDING: Spell = {
     ClassName.CLERIC,
     ClassName.DRUID,
     ClassName.WIZARD,
+  ],
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "duration",
+      startAt: 6,
+      every: 1,
+      increaseBy: 0,
+      extendsDuration: true,
+    },
   ],
   descriptionEn: {
     paragraphs: [
@@ -1830,7 +1902,7 @@ export const REINCARNATE: Spell = {
               ],
 
               [
-                "Drakéïde",
+                "Sang-dragon",
                 "Nain, colline",
                 "Nain, montagne",
                 "Elfe, sombre",

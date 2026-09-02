@@ -1,6 +1,7 @@
 import {
   DISGUISE_KIT,
   FORGERY_KIT,
+  getToolsChoices,
   HERBALISM_KIT,
   NAVIGATOR_TOOLS,
   THIEVES_TOOLS,
@@ -12,6 +13,7 @@ import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
 import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
 import { ToolName } from "~dtos/enums/equipment/tools/tool-name";
 import { WeaponGroupName } from "~dtos/enums/equipment/weapon-classification";
+import { getLanguagesChoices } from "~dtos/enums/languages/languages.options";
 import { Source } from "~dtos/enums/source";
 import { Background } from "~dtos/types/background.type";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
@@ -35,10 +37,6 @@ import {
   STEALTH,
   SURVIVAL,
 } from "../skills";
-import {
-  getLanguagesChoices,
-  getToolsChoices,
-} from "../utils/common-choice-utils";
 import {
   ACOLYTE_CHARACTERISTICS,
   CHARLATAN_CHARACTERISTICS,

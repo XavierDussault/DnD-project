@@ -340,6 +340,7 @@ export const STAFFS_2014: Equipment[] = [
       [
         "Le bâton récupère 1d6 + 4 charges dépensées chaque jour à l'aube. Si vous dépensez la dernière charge, lancez un d20. Sur un 1, un essaim d'insectes dévore et détruit le bâton, puis se disperse.",
         "<strong>Sorts.</strong> Lorsque vous tenez le bâton, vous pouvez utiliser une action pour dépenser certaines de ses charges afin de lancer l'un des sorts suivants, en utilisant votre DC de sauvegarde de sort: Insecte géant (4 charges) ou Fléau d'insectes (5 charges).",
+        "<strong>Nuage d'insectes.</strong> Lorsque vous tenez le bâton, vous pouvez utiliser une action et dépenser 1 charge pour provoquer la propagation d'un essaim d'insectes volants inoffensifs dans un rayon de 30 pieds autour de vous. Les insectes restent pendant 10 minutes, rendant la zone fortement obscurcie pour les créatures autres que vous. L'essaim se déplace avec vous, restant centré sur vous. Un vent d'au moins 10 miles par heure disperse l'essaim et met fin à l'effet.",
       ],
       {
         condition: (character) =>

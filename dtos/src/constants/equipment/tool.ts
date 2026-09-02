@@ -1,6 +1,8 @@
+import { Choices } from "~dtos/dto/character-dto";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
 import { Source } from "~dtos/enums/source";
+import { OptionGroup } from "~dtos/types/options.type";
 import { Tool } from "~dtos/types/tool.type";
 import { ToolCategory } from "../../enums/equipment/tools/tool-category";
 import { ToolName } from "../../enums/equipment/tools/tool-name";
@@ -34,8 +36,9 @@ const descriptionFr = (category: ToolCategory, textFr?: string) => {
 
 const base = (category: ToolCategory, textEn?: string, textFr?: string) => ({
   category,
-  image:"https://www.dndbeyond.com/content/1-1-108-0/skins/waterdeep/images/icons/equipment/tool.jpg",
-  canStack:true,
+  image:
+    "https://www.dndbeyond.com/content/1-1-108-0/skins/waterdeep/images/icons/equipment/tool.jpg",
+  canStack: true,
   equipmentType: EquipmentType.TOOL,
   rarity: Rarity.COMMON,
   isContainer: false,
@@ -401,3 +404,26 @@ export const TOOLS_2014: Tool[] = [
   VEHICLES_WATER,
   VEHICLES_AIR,
 ];
+
+export function getToolsByCategory(categories?: ToolCategory[]) {
+  return TOOLS_2014.filter(
+    (tool) => !categories || categories.includes(tool.category),
+  );
+}
+
+export function getToolsChoices(
+  section: keyof Choices,
+  times: number,
+  categories?: ToolCategory[],
+): OptionGroup {
+  return {
+    section,
+    type: "tools",
+    isInfinite: false,
+    options: getToolsByCategory(categories).map((tool) => ({
+      value: tool.name,
+      text: tool.name,
+    })),
+    upgrades: { times },
+  };
+}

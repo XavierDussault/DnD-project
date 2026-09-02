@@ -1,6 +1,6 @@
 import { ANIMAL_HANDLING, NATURE, SURVIVAL } from "~dtos/constants/skills";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
-import { ALL_SPELLS } from "~dtos/constants/spells/spell";
+import { getSpellsChoices } from "~dtos/constants/spells/spell.options";
 import { ClassName } from "~dtos/enums/class-name";
 import { DamageType } from "~dtos/enums/damage-type";
 import { SharedResourceId } from "~dtos/enums/shared-resource-id";
@@ -10,10 +10,6 @@ import { SubClassName } from "~dtos/enums/subclass-name";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import { SubClass } from "~dtos/types/character-class.type";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
-import {
-  filterPreciseLevelsSpells,
-  filterSpellClass,
-} from "~dtos/utils/spellsUtils";
 import { getDivineStrikeFeature } from "./clericHelper";
 
 export const NATURE_DOMAIN: SubClass = {
@@ -52,23 +48,10 @@ export const NATURE_DOMAIN: SubClass = {
       name: SubClassFeatureName.ACOLYTE_OF_NATURE,
       levels: [1],
       options: [
-        {
-          isInfinite: false,
-          section: "classSelection",
-          type: "spell",
-          options: ALL_SPELLS.filter(
-            (spell) =>
-              filterPreciseLevelsSpells(spell, [0]) &&
-              filterSpellClass(spell, ClassName.DRUID),
-          ).map((spell) => ({
-            text: spell.name,
-            value: spell.name,
-            className: ClassName.CLERIC,
-            descriptionEn: spell.descriptionEn,
-            descriptionFr: spell.descriptionFr,
-          })),
-          upgrades: { level: 0, times: 1 },
-        },
+        getSpellsChoices("classSelection", 1, {
+          className: ClassName.DRUID,
+          levels: [0],
+        }),
         {
           isInfinite: false,
           section: "classSelection",

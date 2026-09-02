@@ -14,6 +14,7 @@ import { Source } from "~dtos/enums/source";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import { CharacterClass } from "~dtos/types/character-class.type";
 import { HOLY_SYMBOLS_2014 } from "../equipment/2014_rules/holy-symbol-2014";
+import { getWeaponsChoices } from "../equipment/2014_rules/weapons.options";
 import {
   ATHLETICS,
   INSIGHT,
@@ -29,7 +30,6 @@ import {
   getFightingStyleInformations,
   getLayOnHandPool,
 } from "../utils/classes-utils";
-import { getWeaponsChoices } from "../utils/common-choice-utils";
 import { HALFCASTER_SPELL_SLOTS } from "./spellSlots";
 
 export const PALADIN_2014: CharacterClass = {

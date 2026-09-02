@@ -31,19 +31,27 @@ export function findMaxSpellLevel(
   return 0;
 }
 
-export const filterHigherLevels = (spell: Spell, maxLevel: number): boolean =>
-  spell.level <= maxLevel;
+export function filterHigherLevels(spell: Spell, maxLevel?: number): boolean {
+  return !maxLevel || spell.level <= maxLevel;
+}
 
-export const filterPreciseLevelsSpells = (spell: Spell, levels: number[]) =>
-  levels.includes(spell.level);
+export function filterPreciseLevelsSpells(
+  spell: Spell,
+  levels?: number[],
+): boolean {
+  return !levels || levels.includes(spell.level);
+}
 
-export const filterSpellClass = (spell: Spell, className: ClassName) =>
-  spell.available.includes(className);
+export function filterSpellClass(spell: Spell, className?: ClassName): boolean {
+  return !className || spell.available.includes(className);
+}
 
-export const equalsSpell = (
+export function equalsSpell(
   a: Spell,
   b: Spell | { name: string; edition?: number },
-) => a.name === b.name && a.edition === (b.edition ?? 2014);
+): boolean {
+  return a.name === b.name && a.edition === (b.edition ?? 2014);
+}
 
 export function sortSpells(
   spells: Spell[],

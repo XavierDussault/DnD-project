@@ -14,6 +14,8 @@ import { Source } from "~dtos/enums/source";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import { CharacterClass } from "~dtos/types/character-class.type";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
+import { getWeaponsChoices } from "../equipment/2014_rules/weapons.options";
+import { getToolsByCategory } from "../equipment/tool";
 import {
   ACROBATICS,
   ATHLETICS,
@@ -29,10 +31,6 @@ import {
   getClassLevel,
   getDamageDiceByTable,
 } from "../utils/classes-utils";
-import {
-  getToolsByCategory,
-  getWeaponsChoices,
-} from "../utils/common-choice-utils";
 
 export const MONK_2014: CharacterClass = {
   type: ClassName.MONK,

@@ -13,6 +13,7 @@ import { Source } from "~dtos/enums/source";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import { CharacterClass } from "~dtos/types/character-class.type";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
+import { getWeaponsChoices } from "../equipment/2014_rules/weapons.options";
 import {
   ANIMAL_HANDLING,
   ATHLETICS,
@@ -26,7 +27,6 @@ import {
   getAbilityScoresImprovementBaseOptions,
   getChargesByTable,
 } from "../utils/classes-utils";
-import { getWeaponsChoices } from "../utils/common-choice-utils";
 
 export const BARBARIAN_2014: CharacterClass = {
   type: ClassName.BARBARIAN,

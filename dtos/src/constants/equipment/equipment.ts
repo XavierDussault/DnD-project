@@ -21,6 +21,7 @@ import RuleReference from "~dtos/types/rule-reference.type";
 import { Sighted } from "~dtos/types/sighted.type";
 import SkillAdvantage from "~dtos/types/skill-advantage.type";
 import { SpeedModifier } from "~dtos/types/speed-modifier.type";
+import { SpellDuration } from "~dtos/types/spell.type";
 import { WeaponGroup } from "~dtos/types/weapon-group.type";
 import DescriptionText from "~dtos/utils/DescriptionText";
 import { SpellName } from "../spells/basic-rules-2014/spell-name";
@@ -59,6 +60,7 @@ export default interface Equipment
     useSpellcastingModifier?: boolean;
     toHitBonus?: number;
     dc?: number;
+    castingTime?: SpellDuration;
   }[];
   skillAdvantage?: SkillAdvantage[];
   skillDisadvantage?: SkillAdvantage[];
