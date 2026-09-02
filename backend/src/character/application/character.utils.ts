@@ -1,8 +1,3 @@
-import { ClassName } from '~dtos/enums/class-name';
-import { CharacterClass } from '~dtos/types/character-class.type';
-import { findReferenceClass } from '~dtos/utils/classNameUtils';
-import { Character, ClassLevel } from '../domain/character';
-
 export function addOrUpdateItem<T>(
   array: T[],
   predicate: (item: T) => boolean,
@@ -22,24 +17,4 @@ export function removeItem<T>(
   predicate: (item: T) => boolean,
 ): T[] {
   return array.filter((item) => !predicate(item));
-}
-
-export function getReferenceClass(
-  character: Character,
-  className: ClassName,
-  edition?: number,
-): { matchingClass: ClassLevel; referenceClass: CharacterClass } {
-  let referenceClass = findReferenceClass(className, edition);
-  const matchingClass = character.classes.find(
-    (classLevel) => classLevel.name === className,
-  );
-  if (!referenceClass) {
-    referenceClass = findReferenceClass(
-      matchingClass?.name,
-      matchingClass?.edition,
-    );
-    return { matchingClass, referenceClass };
-  }
-
-  return { matchingClass: matchingClass ?? null, referenceClass };
 }

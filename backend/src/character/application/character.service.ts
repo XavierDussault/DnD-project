@@ -15,6 +15,7 @@ import { HitPointsManagement } from '~dtos/enums/hit-points-management';
 import { DiceGroupAction } from '~dtos/enums/requests/DiceGroupAction';
 import { SpellAction } from '~dtos/enums/requests/SpellAction';
 import { SpeciesName } from '~dtos/enums/species/species-name';
+import { UpdateSpellSlotsRequest } from '~dtos/requests/character/update-spell-slots-request';
 import { RollDiceRequest } from '../api/requests/roll-dice-request';
 import { SpellRequest } from '../api/requests/spell-request';
 import { UpdateAbilityScoresRequest } from '../api/requests/update-ability-scores-request';
@@ -183,6 +184,7 @@ export class CharacterService {
     const characterDto = await this.getAndUpdateCharacter(characterId, (char) =>
       this.classService.updateCharacterClassLevel(char, className, newLevel),
     );
+
     const hasDualWielder = characterDto.choices.classSelection.some(
       (choice) => choice.value === FeatName.DUAL_WIELDER,
     );
@@ -302,6 +304,15 @@ export class CharacterService {
   async updateChargeUsage(characterId: string, request: UpdateChargeRequest) {
     return this.getAndUpdateCharacter(characterId, (character) =>
       this.actionUsageService.updateResourceUsage(character, request),
+    );
+  }
+
+  async updateSpellSlotsUsage(
+    characterId: string,
+    request: UpdateSpellSlotsRequest,
+  ) {
+    return this.getAndUpdateCharacter(characterId, (character) =>
+      this.actionUsageService.updateSpellSlotsUsage(character, request),
     );
   }
 

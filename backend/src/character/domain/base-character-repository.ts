@@ -14,7 +14,6 @@ import { CharacterNotFoundException } from 'src/character/domain/exceptions/char
 import { TOOLS_2014 } from '~dtos/constants/equipment/tool';
 import { SKILLS } from '~dtos/constants/skills';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
-import { ALL_SPELLS } from '~dtos/constants/spells/spell';
 import {
   Characteristics,
   CharacterNotes,
@@ -44,6 +43,7 @@ import { SpeciesName } from '~dtos/enums/species/species-name';
 import { Sights } from '~dtos/types/sights.type';
 import { Speeds } from '~dtos/types/speeds.type';
 import Spell from '~dtos/types/spell.type';
+import { findReferenceSpell } from '~dtos/utils/spellsUtils';
 
 type DBSpell = {
   name: SpellName;
@@ -211,11 +211,7 @@ export abstract class BaseCharacterRepository<TDbModel>
 
   private mapSpellToModel(spell) {
     return {
-      spell: ALL_SPELLS.find(
-        (referenceSpell) =>
-          referenceSpell.name === spell?.name &&
-          referenceSpell.edition === spell?.edition,
-      ),
+      spell: findReferenceSpell(spell.name, spell.edition),
       className: spell?.className,
     };
   }

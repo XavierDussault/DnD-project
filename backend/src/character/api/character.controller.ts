@@ -28,6 +28,7 @@ import { UpdateHpRequest } from './requests/update-hp-request';
 import { UpdateNameRequest } from './requests/update-name-request';
 import { UpdateNotesRequest } from './requests/update-notes-request';
 import { UpdatePreferencesRequest } from './requests/update-preferences-request';
+import { UpdateSpellSlotsRequest } from './requests/update-spell-slots-request';
 import { UpdateXpRequest } from './requests/update-xp-request';
 
 @Controller('characters')
@@ -194,5 +195,13 @@ export class CharacterController {
     @Body() request: UpdateChargeRequest,
   ) {
     return this.characterService.updateChargeUsage(characterId, request);
+  }
+
+  @Patch(':characterId/spell-slots-usage')
+  async updateSpellSlotsUsage(
+    @Param('characterId') characterId: string,
+    @Body() request: UpdateSpellSlotsRequest,
+  ) {
+    return this.characterService.updateSpellSlotsUsage(characterId, request);
   }
 }

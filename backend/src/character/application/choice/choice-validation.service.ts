@@ -5,9 +5,9 @@ import { ClassName } from '~dtos/enums/class-name';
 import { ELDRITCH_INVOCATIONS } from '~dtos/enums/eldritch-invocation/eldritch-invocation';
 import { ELEMENT_DISCIPLINES } from '~dtos/enums/four-elements-disciplines/four-elements-disciplines';
 import { SubClassFeatureName } from '~dtos/enums/subclass-feature-name';
+import { getReferenceClass } from '~dtos/utils/classNameUtils';
 import { getReferenceFeat } from '~dtos/utils/speciesUtils';
 import { CharacterStatsService } from '../character-stats.service';
-import { getReferenceClass } from '../character.utils';
 import { FeatChoiceHandler } from './choice-handlers/feats-choice.handler';
 
 @Injectable()
@@ -33,7 +33,10 @@ export class ChoiceValidationService {
 
     character.choices = validationCharacter.choices;
 
-    const { matchingClass } = getReferenceClass(character, ClassName.MONK);
+    const { matchingClass } = getReferenceClass(
+      { ...character, hitDice: [], name: '' },
+      ClassName.MONK,
+    );
     character.choices.classSelection = character.choices.classSelection.filter(
       (choice) => {
         return (

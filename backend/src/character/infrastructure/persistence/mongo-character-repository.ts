@@ -107,7 +107,7 @@ export class MongoCharacterRepository extends BaseCharacterRepository<CharacterM
 
   async saveToDb(character: Character, baseData: CharacterBaseData) {
     try {
-      return this.prisma.character.upsert({
+      return await this.prisma.character.upsert({
         where: { id: character.id },
         update: baseData,
         create: {

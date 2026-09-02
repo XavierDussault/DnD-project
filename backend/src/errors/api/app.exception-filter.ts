@@ -47,10 +47,10 @@ export class AppExceptionFilter extends BaseExceptionFilter<object> {
           )
         : createServerError(status);
 
-      return super.catch(httpException, host);
+      super.catch(httpException, host);
     }
 
-    super.catch(exception, host);
+    return super.catch(exception, host);
   }
 
   override isExceptionObject(_error: Error): _error is Error {

@@ -2,13 +2,13 @@ import { Inject, Injectable } from '@nestjs/common';
 import { XP_TABLE } from '~dtos/constants/xp-table';
 import { ClassName } from '~dtos/enums/class-name';
 import { CharacterClass } from '~dtos/types/character-class.type';
+import { getReferenceClass } from '~dtos/utils/classNameUtils';
 import { findReferenceSpell } from '~dtos/utils/spellsUtils';
 import { SpellRequest } from '../../api/requests/spell-request';
 import { UpdateHpRequest } from '../../api/requests/update-hp-request';
 import { Character } from '../../domain/character';
 import { CharacterActionUsageService } from '../character-action-usage.service';
 import { CharacterProficiencyService } from '../character-proficiencies.service';
-import { getReferenceClass } from '../character.utils';
 import { CharacterChoiceService } from '../choice/character-choices.service';
 import { CharacterSpellService } from './spells/character-spells.service';
 @Injectable()
@@ -29,7 +29,11 @@ export class CharacterClassSelectionService {
     className: ClassName,
     edition: number,
   ) {
-    const { referenceClass } = getReferenceClass(character, className, edition);
+    const { referenceClass } = getReferenceClass(
+      { ...character, hitDice: [], name: '' },
+      className,
+      edition,
+    );
     character.classes = [
       ...character.classes,
       { name: className, level: 1, edition },
@@ -42,6 +46,7 @@ export class CharacterClassSelectionService {
       0,
     );
     this.updateCharacterXp(character, XP_TABLE[totalClassLevel - 1]);
+    this.actionUsageService.reconcileCharacterActionUsages(character);
   }
 
   async updateCharacterXp(character: Character, xp: number) {
@@ -64,7 +69,7 @@ export class CharacterClassSelectionService {
     newLevel: number,
   ) {
     const { matchingClass, referenceClass } = getReferenceClass(
-      character,
+      { ...character, hitDice: [], name: '' },
       className,
     );
 
@@ -145,7 +150,10 @@ export class CharacterClassSelectionService {
   }
 
   async removeCharacterClass(character: Character, className: ClassName) {
-    const { referenceClass } = getReferenceClass(character, className);
+    const { referenceClass } = getReferenceClass(
+      { ...character, hitDice: [], name: '' },
+      className,
+    );
 
     character.classes = character.classes.filter(
       (characterClass) => characterClass.name !== className,
