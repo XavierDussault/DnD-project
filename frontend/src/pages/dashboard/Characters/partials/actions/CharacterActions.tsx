@@ -204,38 +204,40 @@ export default function CharacterActions({
           <BigFrame className="size-full" />
         </div>
       )}
-      {isMediumSize && (
-        <div className="py-2.5 text-center font-roboto-condensed text-sm font-bold uppercase">
-          <span className="relative">{text.actions}</span>
-        </div>
-      )}
-      <ActionsFilters
-        buttons={actionFiltersButtons}
-        activeButtonKey={activeButtonKey}
-        onButtonClick={setActiveButtonKey}
-      />
-      {sections
-        .filter(
-          ({ data }) =>
-            data.attackSources.length > 0 ||
-            data.combatActions.length > 0 ||
-            data.actions.length > 0,
-        )
-        .map(({ title, data }) => (
-          <ActionsSection
-            key={title}
-            title={title}
-            character={character}
-            characterSheet={characterSheet}
-            equippedItems={equippedItems}
-            attackSources={data.attackSources}
-            combatActions={data.combatActions}
-            spells={data.spells}
-            actions={data.actions}
-            lang={lang}
-            text={text}
-          />
-        ))}
+      <div className="relative">
+        {isMediumSize && (
+          <div className="py-2.5 text-center font-roboto-condensed text-sm font-bold uppercase">
+            <span className="relative">{text.actions}</span>
+          </div>
+        )}
+        <ActionsFilters
+          buttons={actionFiltersButtons}
+          activeButtonKey={activeButtonKey}
+          onButtonClick={setActiveButtonKey}
+        />
+        {sections
+          .filter(
+            ({ data }) =>
+              data.attackSources.length > 0 ||
+              data.combatActions.length > 0 ||
+              data.actions.length > 0,
+          )
+          .map(({ title, data }) => (
+            <ActionsSection
+              key={title}
+              title={title}
+              character={character}
+              characterSheet={characterSheet}
+              equippedItems={equippedItems}
+              attackSources={data.attackSources}
+              combatActions={data.combatActions}
+              spells={data.spells}
+              actions={data.actions}
+              lang={lang}
+              text={text}
+            />
+          ))}
+      </div>
     </div>
   );
 }

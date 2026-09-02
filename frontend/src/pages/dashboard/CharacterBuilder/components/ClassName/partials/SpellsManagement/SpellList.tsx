@@ -21,6 +21,7 @@ interface Props {
   readonly maxSpellLevel: number;
   readonly spellcastingMethod: SpellCastingMethod;
   readonly sectionId: SpellSectionIds;
+  readonly mode?: "regular" | "compact";
 }
 
 export default function SpellList({
@@ -34,6 +35,7 @@ export default function SpellList({
   maxSpellLevel,
   spellcastingMethod,
   sectionId,
+  mode = "regular",
 }: Props) {
   const { learnSpell, removeSpell } = useCharacterClass(character?.id);
   const { classLevel, subClass } = useCharacterClassContext();
@@ -101,6 +103,7 @@ export default function SpellList({
           alwaysReady={[...learnedSpells, ...additionalCantrips].includes(
             spell,
           )}
+          mode={mode}
         />
       );
     })

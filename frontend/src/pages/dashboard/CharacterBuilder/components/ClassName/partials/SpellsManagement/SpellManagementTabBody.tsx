@@ -6,7 +6,11 @@ import { computeSubClassSpells } from "../../utils/spellUtils";
 import { useCharacterSpellContext } from "../hooks/useCharacterSpellContext";
 import SpellSection from "./SpellSection";
 
-export default function SpellManagementTabBody() {
+export default function SpellManagementTabBody({
+  mode = "regular",
+}: Readonly<{
+  mode?: "regular" | "compact";
+}>) {
   const { t } = useTranslation("characterBuilder", {
     keyPrefix: "className",
   });
@@ -33,50 +37,50 @@ export default function SpellManagementTabBody() {
   };
 
   return (
-    character && (
-      <div>
+    <div>
+      <SpellSection
+        sectionId={SpellSectionIds.KNOWN_SPELLS}
+        headerText={
+          isPreparedCaster || isSpellbookUser
+            ? TEXT.sections.preparedSpells
+            : TEXT.sections.knownSpells
+        }
+        headerExtra={`(${
+          character.spells.filter((s) => s.className === classLevel.name)
+            .length +
+          learnedSpells.length +
+          additionalSpells.length
+        })`}
+        handleEvent={handleEvent}
+        isOpen={isOpenedSection(SpellSectionIds.KNOWN_SPELLS)}
+        hasFilters={false}
+        mode={mode}
+      />
+
+      {isSpellbookUser && (
         <SpellSection
-          sectionId={SpellSectionIds.KNOWN_SPELLS}
-          headerText={
-            isPreparedCaster || isSpellbookUser
-              ? TEXT.sections.preparedSpells
-              : TEXT.sections.knownSpells
-          }
+          sectionId={SpellSectionIds.SPELLBOOK}
+          headerText={TEXT.sections.spellbook}
           headerExtra={`(${
-            character.spells.length +
+            character.spellbook.length +
             learnedSpells.length +
-            additionalSpells.length
+            additionalCantrips.length
           })`}
           handleEvent={handleEvent}
-          isOpen={isOpenedSection(SpellSectionIds.KNOWN_SPELLS)}
-          hasFilters={false}
+          isOpen={isOpenedSection(SpellSectionIds.SPELLBOOK)}
+          mode={mode}
         />
+      )}
 
-        {isSpellbookUser && (
-          <SpellSection
-            sectionId={SpellSectionIds.SPELLBOOK}
-            headerText={TEXT.sections.spellbook}
-            headerExtra={`(${
-              character.spellbook.length +
-              learnedSpells.length +
-              additionalCantrips.length
-            })`}
-            handleEvent={handleEvent}
-            isOpen={isOpenedSection(SpellSectionIds.SPELLBOOK)}
-          />
-        )}
-
-        <SpellSection
-          sectionId={SpellSectionIds.ADD_SPELL}
-          headerText={
-            isPreparedCaster
-              ? TEXT.sections.knownSpells
-              : TEXT.sections.addSpells
-          }
-          handleEvent={handleEvent}
-          isOpen={isOpenedSection(SpellSectionIds.ADD_SPELL)}
-        />
-      </div>
-    )
+      <SpellSection
+        sectionId={SpellSectionIds.ADD_SPELL}
+        headerText={
+          isPreparedCaster ? TEXT.sections.knownSpells : TEXT.sections.addSpells
+        }
+        handleEvent={handleEvent}
+        isOpen={isOpenedSection(SpellSectionIds.ADD_SPELL)}
+        mode={mode}
+      />
+    </div>
   );
 }

@@ -8,6 +8,7 @@ import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-requ
 import { UpdateHpRequest } from "~dtos/requests/character/update-hp-request";
 import { UpdateNameRequest } from "~dtos/requests/character/update-name-request";
 import { UpdatePreferencesRequest } from "~dtos/requests/character/update-preferences-request";
+import { UpdateSpellSlotsRequest } from "~dtos/requests/character/update-spell-slots-request";
 import { UpdateXpRequest } from "~dtos/requests/character/update-xp-request";
 import {
   getCharacter,
@@ -17,6 +18,7 @@ import {
   updateCharacterName,
   updateCharacterPreferences,
   updateCharacterSpecies,
+  updateCharacterSpellSlotsUsage,
   updateCharacterXp,
 } from "../services/character-service";
 import { useCharacterMutationFactory } from "./useCharacterMutationFactory";
@@ -84,6 +86,11 @@ function useCharacter(characterId = "") {
     updateCharacterChargeUsage(characterId, data),
   );
 
+  const updateSpellSlotsUsage = useGenericMutation(
+    (data: UpdateSpellSlotsRequest) =>
+      updateCharacterSpellSlotsUsage(characterId, data),
+  );
+
   const isPending = [
     fetchCharacterPending,
     updateName.isPending,
@@ -93,6 +100,7 @@ function useCharacter(characterId = "") {
     updateChoice.isPending,
     changeSpecies.isPending,
     updateChargeUsage.isPending,
+    updateSpellSlotsUsage.isPending,
   ].some(Boolean);
 
   const error = [
@@ -104,6 +112,7 @@ function useCharacter(characterId = "") {
     updateChoice.error,
     changeSpecies.error,
     updateChargeUsage.error,
+    updateSpellSlotsUsage.error,
   ].find((err) => err !== null && err !== undefined);
 
   return {
@@ -114,6 +123,7 @@ function useCharacter(characterId = "") {
     updateChoice: updateChoice.mutate,
     changeSpecies: changeSpecies.mutate,
     updateChargeUsage: updateChargeUsage.mutate,
+    updateSpellSlotsUsage: updateSpellSlotsUsage.mutate,
     character,
     isPending,
     error,

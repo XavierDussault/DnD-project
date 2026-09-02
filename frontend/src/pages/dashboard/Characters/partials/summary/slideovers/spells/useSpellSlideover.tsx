@@ -3,27 +3,43 @@ import { useMemo } from "react";
 import SpellCardText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellCardText";
 import ConcentrationIcon from "@/pages/dashboard/CharacterBuilder/components/ClassName/partials/SpellsManagement/ConcentrationIcon";
 import RitualIcon from "@/pages/dashboard/CharacterBuilder/components/ClassName/partials/SpellsManagement/RitualIcon";
-import { SpellAttackSource } from "../../actions/attackTable/SpellAttack";
-import { useSlideoverManager } from "../../slideover/useSlideoverManager";
+import { Character } from "~dtos/dto/character-dto";
+import { Inventory } from "~dtos/dto/inventory";
+import { SpellAttackSource } from "../../../actions/attackTable/SpellAttack";
+import { useSlideoverManager } from "../../../slideover/useSlideoverManager";
 import SpellSlideoverContent from "./SpellSlideoverContent";
 
 export function useSpellSlideover(
+  character: Character,
+  equippedItems: Inventory["items"],
   spellSource: SpellAttackSource,
   lang: string,
   text: SpellCardText,
+  spellLevel?: number,
 ) {
   const { spell, fixedAttack } = spellSource;
 
   const slideoverContent = useMemo(
     () => (
       <SpellSlideoverContent
-        spell={spell}
+        character={character}
+        equippedItems={equippedItems}
+        spell={spellSource}
         lang={lang}
         text={text.description}
         extraInfo={{ dc: fixedAttack?.dc }}
+        spellLevel={spellLevel}
       />
     ),
-    [fixedAttack?.dc, lang, spell, text.description],
+    [
+      character,
+      equippedItems,
+      fixedAttack?.dc,
+      lang,
+      spellLevel,
+      spellSource,
+      text.description,
+    ],
   );
 
   return useSlideoverManager(

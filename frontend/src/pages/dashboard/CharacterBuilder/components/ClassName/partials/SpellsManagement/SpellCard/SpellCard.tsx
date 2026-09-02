@@ -18,6 +18,7 @@ export interface SpellCardProps {
   readonly onDeleteClicked: (spell: Spell) => void;
   readonly sectionId: SpellSectionIds;
   readonly alwaysReady: boolean;
+  readonly mode?: "regular" | "compact";
 }
 export default function SpellCard({
   spell,
@@ -30,6 +31,7 @@ export default function SpellCard({
   onDeleteClicked,
   sectionId,
   alwaysReady,
+  mode = "regular",
 }: SpellCardProps) {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -48,8 +50,9 @@ export default function SpellCard({
         onDeleteClicked={() => onDeleteClicked(spell)}
         sectionId={sectionId}
         alwaysReady={alwaysReady}
+        mode={mode}
       />
-      <ToggableBody isOpen={isOpen}>
+      <ToggableBody isOpen={isOpen} mode={mode}>
         <SpellDescription spell={spell} lang={lang} text={text.description} />
       </ToggableBody>
     </div>

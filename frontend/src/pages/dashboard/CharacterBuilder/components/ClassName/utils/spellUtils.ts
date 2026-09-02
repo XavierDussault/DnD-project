@@ -1,5 +1,6 @@
+import { SpellAttackSource } from "@/pages/dashboard/Characters/partials/actions/attackTable/SpellAttack";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
-import { ALL_SPELLS } from "~dtos/constants/spells/spell";
+import { getFilteredSpells } from "~dtos/constants/spells/spell.options";
 import { getAbilityScoreModifier } from "~dtos/constants/utils/abilities-utils";
 import {
   AbilityScores,
@@ -17,8 +18,6 @@ import Spell from "~dtos/types/spell.type";
 import { findReferenceClass } from "~dtos/utils/classNameUtils";
 import {
   equalsSpell,
-  filterHigherLevels,
-  filterSpellClass,
   findMaxSpellLevel,
   findReferenceSpell,
 } from "~dtos/utils/spellsUtils";
@@ -215,11 +214,10 @@ export function computeSubClassSpells(
       ? findMaxSpellLevel(subClass, classLevel.level, true)
       : -1;
 
-    subClassSpells = ALL_SPELLS.filter(
-      (spell) =>
-        filterHigherLevels(spell, maxSpellLevel) &&
-        filterSpellClass(spell, subClass.spellCastingClass ?? classLevel.name),
-    );
+    subClassSpells = getFilteredSpells({
+      className: subClass.spellCastingClass ?? classLevel.name,
+      maxLevel: maxSpellLevel,
+    });
   }
 
   return {
@@ -248,4 +246,13 @@ export function resolveClassSpellCastingModifier(
     getSpellCastingModifier(abilityScores, equippedItems, referenceSubClass);
 
   return spellCastingModifier ?? 0;
+}
+
+export function sortSpellSourcesByName(
+  spellSources: SpellAttackSource[],
+  spellNames: Record<SpellName, string>,
+) {
+  return [...spellSources].sort((a, b) =>
+    spellNames[a.spell.name].localeCompare(spellNames[b.spell.name]),
+  );
 }

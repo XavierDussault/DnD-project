@@ -9,6 +9,7 @@ import CharacterProficiencies from "./proficiencies/CharacterProficiencies";
 import CharacterSavingThrows from "./savingThrows/CharacterSavingThrows";
 import CharacterSenses from "./senses/CharacterSenses";
 import CharacterSkills from "./skills/CharacterSkills";
+import CharacterSpells from "./spells/CharacterSpells";
 
 interface Props {
   readonly character: Character;
@@ -86,6 +87,17 @@ export default function PhoneSizeSheet({
           characterSheet={characterSheet}
           equippedItems={equippedItems}
           text={text.actions}
+          lang={lang}
+        />
+      ),
+    },
+    {
+      key: "spells",
+      content: (
+        <CharacterSpells
+          character={character}
+          equippedItems={equippedItems}
+          text={text.spells}
           lang={lang}
         />
       ),

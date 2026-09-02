@@ -1,3 +1,4 @@
+import { getFeatOptions } from "~dtos/constants/feats-2014";
 import { SUPERIOR_TECHNIQUE } from "~dtos/constants/fighting-style";
 import {
   ACROBATICS,
@@ -6,8 +7,10 @@ import {
   SURVIVAL,
 } from "~dtos/constants/skills";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
-import { ALL_SPELLS } from "~dtos/constants/spells/spell";
-import { getFeatOptions } from "~dtos/constants/utils/common-choice-utils";
+import {
+  getFilteredSpells,
+  getSpellsChoices,
+} from "~dtos/constants/spells/spell.options";
 import { Character, ClassLevel } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
@@ -21,9 +24,7 @@ import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { OptionGroup } from "~dtos/types/options.type";
 import { findReferenceClass } from "~dtos/utils/classNameUtils";
 import {
-  filterHigherLevels,
   filterPreciseLevelsSpells,
-  filterSpellClass,
   findMaxSpellLevel,
 } from "~dtos/utils/spellsUtils";
 import {
@@ -154,9 +155,9 @@ function recalculateMagicalSecretsOptions(
       bardClass?.level ?? 1,
     );
 
-    const filteredSpells = ALL_SPELLS.filter((spell) =>
-      filterHigherLevels(spell, maxSpellLevelAvailable),
-    );
+    const filteredSpells = getFilteredSpells({
+      maxLevel: maxSpellLevelAvailable,
+    });
 
     return options
       ? [
@@ -280,20 +281,10 @@ function recalculateImprovedMinorIllusionOptions(
     return [
       ...(options ?? []),
       {
-        isInfinite: false,
-        section: "classSelection",
-        type: "spell",
-        options: ALL_SPELLS.filter(
-          (spell) =>
-            filterPreciseLevelsSpells(spell, [0]) &&
-            filterSpellClass(spell, ClassName.WIZARD),
-        ).map((spell) => ({
-          text: translateOptionText("spell", spell.name, "className"),
-          value: spell.name,
+        ...getSpellsChoices("classSelection", 1, {
           className: ClassName.WIZARD,
-          descriptionEn: spell.descriptionEn,
-          descriptionFr: spell.descriptionFr,
-        })),
+          levels: [0],
+        }),
         upgrades: { level: 2, times: 1 },
       },
     ];

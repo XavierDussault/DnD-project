@@ -2,19 +2,24 @@ import MeleeSpell from "@/assets/icons/MeleeSpell.svg?react";
 import RangedSpell from "@/assets/icons/RangedSpell.svg?react";
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
 import RitualIcon from "@/pages/dashboard/CharacterBuilder/components/ClassName/partials/SpellsManagement/RitualIcon";
-import { resolveClassSpellCastingModifier } from "@/pages/dashboard/CharacterBuilder/components/ClassName/utils/spellUtils";
-import { getEquipmentName } from "@/pages/dashboard/CharacterBuilder/components/Equipment/utils/equipmentUtils";
-import { getRarityClassName } from "@/pages/dashboard/Equipment/utils/equipment-utils";
 import { useMemo } from "react";
 import Equipment from "~dtos/constants/equipment/equipment";
 import { Character } from "~dtos/dto/character-dto";
 import { Inventory } from "~dtos/dto/inventory";
 import { ClassName } from "~dtos/enums/class-name";
-import Spell from "~dtos/types/spell.type";
+import Spell, { SpellDuration } from "~dtos/types/spell.type";
 import { formatDamage } from "../../../utils/attackFormatUtils";
-import SpellNotes from "../../SpellNotes";
-import { useSpellSlideover } from "../../summary/slideovers/useSpellSlideover";
-import AttackRow, { DistanceValue, EmptyRangeValue } from "./AttackRow";
+import {
+  getDisplayedCharges,
+  resolveSpellDamageBonus,
+} from "../../../utils/spellsUtils";
+import { useSpellEquipmentAvailability } from "../../spells/hooks/useSpellAvailability";
+import { useSpellCastingModifier } from "../../spells/hooks/useSpellCastingModifier";
+import { DistanceValue } from "../../summary/DistanceValue";
+import SpellNotes from "../../summary/SpellNotes";
+import SpellSourceLabel from "../../summary/SpellSourceLabel";
+import { useSpellSlideover } from "../../summary/slideovers/spells/useSpellSlideover";
+import AttackRow from "./AttackRow";
 
 export interface SpellAttackSource {
   spell: Spell;
@@ -25,6 +30,13 @@ export interface SpellAttackSource {
     useSpellcastingModifier?: boolean;
   };
   sourceEquipment?: Equipment;
+  equipmentSpellConfig?: {
+    itemId: string;
+    cost: number;
+    maxLevel?: number;
+    targetLevel?: number;
+    castingTime?: SpellDuration;
+  };
 }
 
 interface Props {
@@ -42,36 +54,30 @@ export default function SpellAttack({
   text,
   lang,
 }: Props) {
-  const { spell, className, fixedAttack, sourceEquipment } = spellAttack;
+  const {
+    spell,
+    className,
+    fixedAttack,
+    sourceEquipment,
+    equipmentSpellConfig,
+  } = spellAttack;
 
-  const spellCastingModifier = useMemo(() => {
-    if (fixedAttack && !className) {
-      return Math.max(
-        ...character.classes.map((c) =>
-          resolveClassSpellCastingModifier(
-            c.name,
-            character.choices,
-            character.abilityScores,
-            equippedItems,
-            spell.edition,
-          ),
-        ),
-      );
-    }
-    if (className) {
-      return resolveClassSpellCastingModifier(
-        className,
-        character.choices,
-        character.abilityScores,
-        equippedItems,
-        spell.edition,
-      );
-    }
-    return 0;
-  }, [fixedAttack, className, character, equippedItems, spell.edition]);
+  const spellAvailability = useSpellEquipmentAvailability(
+    spellAttack,
+    character,
+    equippedItems,
+  );
 
-  const openSlideover = useSpellSlideover(
-    {
+  const spellCastingModifier = useSpellCastingModifier(
+    character,
+    equippedItems,
+    className,
+    fixedAttack,
+    spell.edition,
+  );
+
+  const slideoverSpellSource = useMemo(
+    () => ({
       ...spellAttack,
       fixedAttack: {
         ...fixedAttack,
@@ -79,7 +85,19 @@ export default function SpellAttack({
           fixedAttack?.dc ??
           8 + character.proficiencyBonus + spellCastingModifier,
       },
-    },
+    }),
+    [
+      spellAttack,
+      fixedAttack,
+      character.proficiencyBonus,
+      spellCastingModifier,
+    ],
+  );
+
+  const openSlideover = useSpellSlideover(
+    character,
+    equippedItems,
+    slideoverSpellSource,
     lang,
     text.spells,
   );
@@ -93,16 +111,11 @@ export default function SpellAttack({
     }
     return {
       mode: "attack" as const,
-      value: (spellCastingModifier ?? 0) + character.proficiencyBonus,
+      value: spellCastingModifier + character.proficiencyBonus,
     };
   }, [fixedAttack, spellCastingModifier, character.proficiencyBonus]);
 
-  const spellDamageBonus = useMemo(() => {
-    if (spell.addModifier) {
-      return spellCastingModifier;
-    }
-    return spell.damageBonus;
-  }, [spell.addModifier, spell.damageBonus, spellCastingModifier]);
+  const spellDamageBonus = resolveSpellDamageBonus(spell, spellCastingModifier);
 
   const damage = spell.damage
     ? {
@@ -114,21 +127,9 @@ export default function SpellAttack({
       }
     : undefined;
 
-  let referenceSource;
-  if (className) {
-    referenceSource = text.classNames[className];
-  } else if (sourceEquipment) {
-    referenceSource = (
-      <span className={getRarityClassName(sourceEquipment?.rarity)}>
-        {getEquipmentName(sourceEquipment, lang, text.equipmentNames)}
-      </span>
-    );
-  }
-
-  const subtitle = (
-    <>
-      {referenceSource} • {text.spells.description.level(spell.level)}
-    </>
+  const { remainingCharges, maxCharges } = getDisplayedCharges(
+    equipmentSpellConfig,
+    spellAvailability,
   );
 
   return (
@@ -148,12 +149,26 @@ export default function SpellAttack({
           )}
         </span>
       }
-      subtitle={<span>{subtitle}</span>}
+      subtitle={
+        <span>
+          <SpellSourceLabel
+            className={className}
+            sourceEquipment={sourceEquipment}
+            classNames={text.classNames}
+            equipmentNames={text.equipmentNames}
+            lang={lang}
+          />
+          {" • "}
+          {text.spells.description.level(spell.level)}
+        </span>
+      }
       range={
         spell.range > 0 ? (
           <DistanceValue value={spell.range} unit={text.feet} />
         ) : (
-          <EmptyRangeValue />
+          <span className="text-[#12181c]">
+            {text.spells.description.values.range(spell.range)}
+          </span>
         )
       }
       bonus={bonus}
@@ -161,8 +176,10 @@ export default function SpellAttack({
       notes={
         <SpellNotes
           spell={spell}
+          spellLevel={equipmentSpellConfig?.targetLevel ?? spell.level}
           characterLevel={character.maxLevel}
-          spellLevel={spell.level}
+          remainingCharges={remainingCharges}
+          maxCharges={maxCharges}
           text={text}
           lang={lang}
         />

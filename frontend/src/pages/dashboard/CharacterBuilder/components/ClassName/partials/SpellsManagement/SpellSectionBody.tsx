@@ -2,11 +2,9 @@ import SpellManagementText from "@/locales/interfaces/CharacterBuilder/ClassName
 import useCharacterEquippedItems from "@/pages/dashboard/Characters/hooks/useCharacterEquippedItems";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ALL_SPELLS } from "~dtos/constants/spells/spell";
+import { getFilteredSpells } from "~dtos/constants/spells/spell.options";
 import {
   equalsSpell,
-  filterHigherLevels,
-  filterSpellClass,
   findMaxSpellLevel,
   sortSpells,
 } from "~dtos/utils/spellsUtils";
@@ -22,9 +20,14 @@ import SpellList from "./SpellList";
 interface Props {
   readonly hasFilters: boolean;
   readonly sectionId: SpellSectionIds;
+  readonly mode?: "regular" | "compact";
 }
 
-export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
+export default function SpellSectionBody({
+  hasFilters,
+  sectionId,
+  mode = "regular",
+}: Props) {
   const {
     character,
     classLevel,
@@ -65,11 +68,7 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
   );
 
   const learnableSpells = sortSpells(
-    ALL_SPELLS.filter(
-      (spell) =>
-        filterHigherLevels(spell, maxSpellLevel) &&
-        filterSpellClass(spell, classLevel.name),
-    ),
+    getFilteredSpells({ className: classLevel.name, maxLevel: maxSpellLevel }),
     TEXT.card.header.names,
     character?.spells.map(({ spell }) => spell) ?? [],
   );
@@ -94,7 +93,9 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
         return character?.spellbook.map(({ spell }) => spell) ?? [];
       default:
         return [
-          character?.spells.map(({ spell }) => spell) ?? [],
+          character?.spells
+            .filter((s) => s.className === classLevel.name)
+            .map(({ spell }) => spell) ?? [],
           learnedSpells,
           additionalSpells,
         ].flat();
@@ -155,6 +156,7 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
           maxSpells={maxSpells}
           maxSpellLevel={maxSpellLevel}
           spellcastingMethod={spellCastingMethod}
+          mode={mode}
         />
       )}
 
@@ -177,6 +179,7 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
         }
         maxSpellLevel={maxSpellLevel}
         spellcastingMethod={spellCastingMethod}
+        mode={mode}
       />
     </div>
   );

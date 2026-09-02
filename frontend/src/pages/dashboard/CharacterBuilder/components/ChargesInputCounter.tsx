@@ -22,11 +22,11 @@ export default function ChargesInputCounter({
   return (
     <div className="relative inline-flex items-center">
       <div className="flex items-center">
-        <div className="text-black">
+        <div>
           <button
             type="button"
             className={clsx([
-              "duration-50 ddbc-button min-h-5.5 inline-block cursor-pointer rounded-[3px] border border-transparent bg-theme-1 p-1 font-roboto text-[8px] uppercase text-white transition-all",
+              "duration-50 min-h-5.5 inline-block cursor-pointer rounded-[3px] border border-transparent bg-theme-1 p-1 font-roboto text-[8px] uppercase text-white transition-all",
               "opacity-100 disabled:bg-[#eaeaea] disabled:text-[#777]",
               "before:bg-size-[auto_12px] before:bg-position-[-13px_0] before:block before:size-3 before:bg-plus-minus-white before:bg-no-repeat",
             ])}
@@ -53,7 +53,7 @@ export default function ChargesInputCounter({
           <button
             type="button"
             className={clsx([
-              "duration-50 ddbc-button min-h-5.5 inline-block cursor-pointer rounded-[3px] border border-transparent bg-theme-1 p-1 font-roboto text-[8px] uppercase text-white transition-all",
+              "duration-50 min-h-5.5 inline-block cursor-pointer rounded-[3px] border border-transparent bg-theme-1 p-1 font-roboto text-[8px] uppercase text-white transition-all",
               "opacity-100 disabled:bg-[#eaeaea] disabled:text-[#777]",
               "before:bg-size-[auto_12px] before:bg-position-[0_0] before:block before:size-3 before:bg-plus-minus-white before:bg-no-repeat",
             ])}

@@ -33,9 +33,14 @@ export default function useCharacterSpells(character: Character) {
           spell,
           className,
           fixedAttack: {
-            dc: 8 + character.proficiencyBonus + spellCastingModifier,
+            dc: spell.save
+              ? 8 + character.proficiencyBonus + spellCastingModifier
+              : undefined,
+            toHitBonus: spell.attackRoll
+              ? character.proficiencyBonus + spellCastingModifier
+              : undefined,
           },
-        };
+        } as SpellAttackSource;
       }),
     [
       character.abilityScores,
@@ -72,5 +77,5 @@ export default function useCharacterSpells(character: Character) {
     ],
   );
 
-  return { allSpellSources };
+  return { allSpellSources, equipmentSpellSources };
 }

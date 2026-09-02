@@ -24,12 +24,10 @@ import {
   formatDamage,
   getVersatileDamage,
 } from "../../../utils/attackFormatUtils";
+import { DamageEntry } from "../../summary/DamageButton";
+import { DistanceValue, EmptyRangeValue } from "../../summary/DistanceValue";
 import { useEquipmentSlideover } from "../../summary/slideovers/useEquipmentSlideover";
-import AttackRow, {
-  DistanceValue,
-  EmptyRangeValue,
-  MinMaxRangeValue,
-} from "./AttackRow";
+import AttackRow, { MinMaxRangeValue } from "./AttackRow";
 
 interface Props {
   readonly character: Character;
@@ -128,14 +126,18 @@ export default function WeaponAttack({
   const versatileDamage = isVersatile
     ? getVersatileDamage(weaponGroup.damage)
     : undefined;
+  const damageType = versatileDamage?.type ?? weaponGroup.damage.type;
 
-  const damage = {
+  const damage: { primary: DamageEntry; secondary?: DamageEntry } = {
     primary: {
       label: formatDamage(weaponGroup.damage, weaponDamageBonus) ?? "--",
-      damageType: weaponGroup.damage.type,
+      damageType,
     },
     secondary: versatileDamage
-      ? { label: formatDamage(versatileDamage, weaponDamageBonus) ?? "--" }
+      ? {
+          label: formatDamage(versatileDamage, weaponDamageBonus) ?? "--",
+          damageType,
+        }
       : undefined,
   };
 

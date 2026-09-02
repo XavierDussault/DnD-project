@@ -8,6 +8,7 @@ import { Character } from "~dtos/dto/character-dto";
 import { Inventory } from "~dtos/dto/inventory";
 import { Ability } from "~dtos/enums/ability";
 
+import { DamageType } from "~dtos/enums/damage-type";
 import useCharacterAbilityScore from "../../../hooks/useCharacterAbilityScore";
 import {
   formatDamage,
@@ -15,8 +16,9 @@ import {
   getGrantDamage,
   resolveAttackValue,
 } from "../../../utils/attackFormatUtils";
+import { DistanceValue, EmptyRangeValue } from "../../summary/DistanceValue";
 import { useFeatureAndTraitsSlideover } from "../../summary/slideovers/featuresAndTraits/useFeatureAndTraitsSlideover";
-import AttackRow, { DistanceValue, EmptyRangeValue } from "./AttackRow";
+import AttackRow from "./AttackRow";
 import { SupportedResolvedAction } from "./AttackTable";
 
 interface Props {
@@ -164,7 +166,7 @@ export default function ActionAttack({
           damageType:
             typeof resolvedDamage === "object"
               ? resolvedDamage.type
-              : undefined,
+              : DamageType.NONE,
         },
       }}
       notes={

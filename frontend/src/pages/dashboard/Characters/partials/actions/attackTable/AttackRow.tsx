@@ -1,29 +1,10 @@
 import useScreenSize from "@/hooks/useScreenSize";
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
-import clsx from "clsx";
 import { ReactNode } from "react";
 import { Ability } from "~dtos/enums/ability";
-import { DamageType } from "~dtos/enums/damage-type";
-import DamageTypeIcon from "../../DamageTypeIcon";
-import BonusDisplay from "./BonusDisplay";
-
-export function DistanceValue({
-  value,
-  unit = "ft.",
-}: {
-  readonly value: number;
-  readonly unit?: string;
-}) {
-  return (
-    <span className="text-[#12181c]">
-      <span>{value}</span>
-      <span className="ml-0.75 text-[10px] text-[color-mix(in_srgb,#12181c_60%,transparent)]">
-        {unit}
-      </span>
-    </span>
-  );
-}
+import BonusDisplay from "../../summary/BonusDisplay";
+import DamageButton, { DamageEntry } from "../../summary/DamageButton";
 
 export function MinMaxRangeValue({
   min,
@@ -38,15 +19,6 @@ export function MinMaxRangeValue({
       <span className="ml-0.75 font-roboto-condensed text-[10px] text-[#75838b]">{`(${max})`}</span>
     </>
   );
-}
-
-export function EmptyRangeValue() {
-  return <span className="text-sm font-bold text-black">--</span>;
-}
-
-interface DamageEntry {
-  label: string;
-  damageType?: DamageType;
 }
 
 interface AttackRowProps {
@@ -104,49 +76,35 @@ export default function AttackRow({
         )}
       </div>
       <div className="w-13.75">
-        <div className="text-base">
-          <BonusDisplay bonus={bonus} text={text} />
-        </div>
+        <BonusDisplay bonus={bonus} text={text.abilityNames} />
       </div>
       <div className="w-20">
         <div className="flex flex-col justify-center">
           {damage && (
-            <button
-              type="button"
-              className={clsx(
-                "max-w-19 p-0.75 box-border inline-flex min-h-9 cursor-pointer select-none items-center justify-center rounded-sm border border-[#bfccd6] bg-transparent text-[#394b59]",
-                damage.secondary && "not-last:h-5.5! not-last:mb-0.75",
-              )}
-            >
-              <span>{damage.primary.label}</span>
-              {damage.primary.damageType && (
-                <DamageTypeIcon
-                  damageType={damage.primary.damageType}
-                  text={text.damageTypes}
-                  className={`ml-0.75 inline-block size-4 ${
-                    damage.primary.damageType === DamageType.NONE && "hidden!"
-                  }  `}
-                />
-              )}
-            </button>
+            <DamageButton
+              damage={damage.primary}
+              text={text.damageTypes}
+              className={`${
+                damage.secondary ? "not-last:h-5.5! not-last:mb-0.75" : ""
+              }`}
+              iconClassName="size-4"
+            />
           )}
           {damage?.secondary && (
-            <button
-              type="button"
-              className="max-w-19 p-0.75 h-5.5 box-border inline-flex min-h-9 cursor-pointer select-none items-center justify-center rounded-sm border border-[#bfccd6] bg-transparent text-[#394b59]"
-            >
-              <span className="flex text-xs text-[#75838b]">
-                {damage.secondary.label}
-              </span>
-            </button>
+            <DamageButton
+              damage={damage.secondary}
+              text={text.damageTypes}
+              className={`${
+                damage.secondary && "not-last:h-5.5! not-last:mb-0.75"
+              }`}
+              textClassName="flex text-xs text-[#75838b]"
+            />
           )}
         </div>
       </div>
       {!isSmallSize && (
         <div className="flex-1 font-roboto-condensed text-xs text-[#75838b]">
-          <div>
-            <div>{notes}</div>
-          </div>
+          {notes}
         </div>
       )}
     </div>

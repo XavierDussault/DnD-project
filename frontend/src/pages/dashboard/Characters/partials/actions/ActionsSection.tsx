@@ -71,7 +71,13 @@ export default function ActionsSection({
           <ActionsInCombat actions={combatActions} text={text} lang={lang} />
         )}
         {spells.length > 0 && (
-          <ActionsSpells spells={spells} text={text} lang={lang} />
+          <ActionsSpells
+            character={character}
+            equippedItems={equippedItems}
+            spells={spells}
+            text={text}
+            lang={lang}
+          />
         )}
         {actions.map((action) => (
           <CharacterAction

@@ -5,6 +5,7 @@ import { Character } from "~dtos/dto/character-dto";
 import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { Inventory } from "~dtos/dto/inventory";
 import CharacterActions from "./actions/CharacterActions";
+import CharacterSpells from "./spells/CharacterSpells";
 import CharacterSheetSummaryNavigation from "./summary/CharacterSheetSummaryNavigation";
 
 const getMenuItems = (
@@ -30,7 +31,14 @@ const getMenuItems = (
   {
     key: "spells",
     label: text.summary.spells,
-    content: <></>,
+    content: (
+      <CharacterSpells
+        character={character}
+        equippedItems={equippedItems}
+        text={text.spells}
+        lang={lang}
+      />
+    ),
   },
   {
     key: "inventory",

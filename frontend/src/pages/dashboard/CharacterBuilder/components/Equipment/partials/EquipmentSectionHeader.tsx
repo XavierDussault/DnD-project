@@ -1,4 +1,4 @@
-import EquipmentSectionLayout from "./EquipmentSectionLayout";
+import CollapsibleSectionHeader from "../../CollapsibleSectionHeader";
 
 interface Props {
   readonly title: string;
@@ -7,26 +7,23 @@ interface Props {
   readonly onOpen: (value: boolean) => void;
 }
 
-function EquipmentSectionHeader({
+export default function EquipmentSectionHeader({
   title,
-  endContent = undefined,
+  endContent,
   isOpen,
   onOpen,
 }: Props) {
   return (
-    <EquipmentSectionLayout isOpen={isOpen} onOpen={onOpen}>
-      <div className="flex min-w-0 flex-1 items-center text-[15px]">
-        <div className="min-w-0 flex-1 font-bold">
-          <div className="flex items-center">{title}</div>
-        </div>
-        {endContent && (
-          <div className="ml-1.25">
-            <div className="font-roboto-condensed">{endContent}</div>
-          </div>
-        )}
-      </div>
-    </EquipmentSectionLayout>
+    <CollapsibleSectionHeader
+      isOpen={isOpen}
+      onOpen={onOpen}
+      icon="chevron"
+      title={title}
+      extra={
+        endContent ? (
+          <div className="font-roboto-condensed">{endContent}</div>
+        ) : undefined
+      }
+    />
   );
 }
-
-export default EquipmentSectionHeader;

@@ -1,6 +1,7 @@
 import useScreenSize from "@/hooks/useScreenSize";
 import SpellCardText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellCardText";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
+import clsx from "clsx";
 import TogglableLayout, {
   TogglableLayoutProps,
 } from "../../../../TogglableLayout";
@@ -11,6 +12,246 @@ import { SpellCardProps } from "./SpellCard";
 
 interface Props extends SpellCardProps, TogglableLayoutProps {
   readonly text: SpellCardText;
+}
+
+type Mode = NonNullable<TogglableLayoutProps["mode"]>;
+
+const DISABLED_BUTTON_CLASS =
+  "disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] disabled:hover:shadow-none";
+
+function getLearnButtonClass(mode: Mode) {
+  if (mode === "compact") {
+    return clsx(
+      "min-w-10.75 min-h-5.5 p-1.25 duration-50 inline-block rounded-[3px] border border-theme-1 bg-white text-[8px] uppercase text-theme-1 transition-all hover:bg-white hover:text-theme-1 hover:shadow-[inset_0_0_4px_2px_#e6e6e6]",
+      DISABLED_BUTTON_CLASS,
+    );
+  }
+  return clsx(
+    "min-w-10.75 min-[22px] p-1.25 duration-50 inline-block rounded-[3px] border border-[#96bf6b] bg-white text-[8px] uppercase text-[#96bf6b] transition-all hover:bg-white hover:text-[#96bf6b] hover:shadow-[inset_0_0_4px_2px_#e6e6e6]",
+    DISABLED_BUTTON_CLASS,
+  );
+}
+
+function getTogglePrepareButtonClass(mode: Mode, isAdded: boolean) {
+  const base = clsx(
+    "min-w-10.75 min-h-5.5 p-1.25 duration-50 inline-block rounded-[3px] border text-[8px] uppercase transition-all",
+    DISABLED_BUTTON_CLASS,
+  );
+
+  if (mode === "compact") {
+    return clsx(
+      base,
+      "border-theme-1 hover:shadow-[inset_0_0_4px_2px_#e6e6e6]",
+      isAdded
+        ? "bg-theme-1 text-white hover:bg-[#9c2727] hover:text-white hover:shadow-[inset_0_0_10px_2px_#731d1d]"
+        : "bg-white text-theme-1 hover:bg-white hover:text-theme-1",
+    );
+  }
+
+  return clsx(
+    base,
+    "border-[#96bf6b] hover:shadow-[inset_0_0_4px_2px_#e6e6e6]",
+    isAdded
+      ? "bg-[#96bf6b] text-white hover:bg-[#96bf6b] hover:text-white"
+      : "bg-white text-[#96bf6b] hover:bg-white hover:text-[#96bf6b]",
+  );
+}
+
+function getDeleteButtonClass(mode: Mode) {
+  if (mode === "compact") {
+    return clsx(
+      "min-w-10.75 min-h-5.5 p-1.25 duration-50 inline-block rounded-[3px] border border-theme-1 bg-theme-1 text-[8px] uppercase text-white transition-all hover:bg-[#9c2727] hover:text-white hover:shadow-[inset_0_0_10px_2px_#731d1d]",
+      DISABLED_BUTTON_CLASS,
+    );
+  }
+  return "before:bg-size-[50px_14px] relative size-6 cursor-pointer before:absolute before:-ml-5 before:block before:size-3.5 before:bg-charsheet-atlas-red before:content-[''] before:[background-position-x:-34px]";
+}
+
+// Pure, top-level: no longer counted against SpellHeader's complexity.
+function getActionButtonText(
+  spellcastingMethod: Props["spellcastingMethod"],
+  spell: Props["spell"],
+  sectionId: Props["sectionId"],
+  headerText: SpellCardText["header"],
+): string | null {
+  if (spellcastingMethod === "learned") {
+    return headerText.learn;
+  }
+  if (spellcastingMethod === "prepared") {
+    return spell.level === 0 ? headerText.learn : headerText.prepare;
+  }
+  if (spellcastingMethod === "spellbook") {
+    if (sectionId === SpellSectionIds.ADD_SPELL) {
+      return headerText.learn;
+    }
+    if (
+      sectionId === SpellSectionIds.SPELLBOOK ||
+      sectionId === SpellSectionIds.KNOWN_SPELLS
+    ) {
+      return spell.level === 0 ? null : headerText.prepare;
+    }
+  }
+  return null;
+}
+
+interface SpellActionButtonProps {
+  readonly spell: Props["spell"];
+  readonly headerText: SpellCardText["header"];
+  readonly isAdded: boolean;
+  readonly canLearn: Props["canLearn"];
+  readonly spellcastingMethod: Props["spellcastingMethod"];
+  readonly onLearnClicked: Props["onLearnClicked"];
+  readonly onDeleteClicked: Props["onDeleteClicked"];
+  readonly sectionId: Props["sectionId"];
+  readonly alwaysReady: Props["alwaysReady"];
+  readonly mode: Mode;
+}
+
+// All the button-variant branching lives here now — its own complexity budget.
+function SpellActionButton({
+  spell,
+  headerText,
+  isAdded,
+  canLearn,
+  spellcastingMethod,
+  onLearnClicked,
+  onDeleteClicked,
+  sectionId,
+  alwaysReady,
+  mode,
+}: SpellActionButtonProps) {
+  const buttonText = getActionButtonText(
+    spellcastingMethod,
+    spell,
+    sectionId,
+    headerText,
+  );
+
+  if ((!buttonText && sectionId !== SpellSectionIds.ADD_SPELL) || alwaysReady) {
+    return null;
+  }
+
+  const handleDeleteClick = (e: { stopPropagation: () => void }) => {
+    e.stopPropagation();
+    onDeleteClicked(spell);
+  };
+
+  if (
+    spellcastingMethod === "spellbook" &&
+    sectionId !== SpellSectionIds.ADD_SPELL
+  ) {
+    return (
+      <button
+        type="button"
+        className={getTogglePrepareButtonClass(mode, isAdded)}
+        onClick={(e) => {
+          e.stopPropagation();
+          isAdded ? onDeleteClicked(spell) : onLearnClicked(spell);
+        }}
+        disabled={!canLearn && !isAdded}
+      >
+        {isAdded ? headerText.unprepare : buttonText}
+      </button>
+    );
+  }
+
+  if (isAdded) {
+    return (
+      <span
+        className={getDeleteButtonClass(mode)}
+        onClick={handleDeleteClick}
+        onKeyDown={(e) => handleKeyboardEvent(e, () => handleDeleteClick(e))}
+        tabIndex={0}
+        role="button"
+      >
+        {headerText.remove}
+      </span>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      className={getLearnButtonClass(mode)}
+      onClick={(e) => {
+        e.stopPropagation();
+        onLearnClicked(spell);
+      }}
+      disabled={!canLearn}
+    >
+      {buttonText ?? headerText.learn}
+    </button>
+  );
+}
+
+interface SpellNameBadgesProps {
+  readonly spell: Props["spell"];
+  readonly mode: Mode;
+}
+
+// The concentration/ritual icon markup only differs in spacing/size by mode.
+function SpellNameBadges({ spell, mode }: SpellNameBadgesProps) {
+  const wrapperClass =
+    mode === "compact" ? "ml-0.75 inline-flex" : "ml-1 inline-flex";
+  const iconClass = mode === "compact" ? "size-2.5" : "size-3";
+
+  return (
+    <>
+      {spell.concentration && (
+        <div className={wrapperClass}>
+          <ConcentrationIcon className={iconClass} aria-hidden="true" />
+          <div className="inline-flex"></div>
+        </div>
+      )}
+      {spell.ritual && (
+        <div className={wrapperClass}>
+          <RitualIcon className={iconClass} aria-hidden="true" />
+          <div className="inline-flex"></div>
+        </div>
+      )}
+    </>
+  );
+}
+
+interface SpellMetaProps {
+  readonly spell: Props["spell"];
+  readonly headerText: SpellCardText["header"];
+  readonly mode: Mode;
+}
+
+function SpellMeta({ spell, headerText, mode }: SpellMetaProps) {
+  if (mode === "compact") {
+    return (
+      <>
+        <span className="text-[color-mix(in_srgb,#12181c_60%,transparent)]">
+          {" "}
+          {`(${headerText.level(spell.level)})`}
+        </span>
+        {spell.edition === 2014 && (
+          <span className="text-[#75838b]">{` • ${headerText.legacy}`}</span>
+        )}
+      </>
+    );
+  }
+
+  return (
+    <>
+      {spell.edition === 2014 && (
+        <span className="rounded-xs relative ml-1 inline-flex flex-row items-center bg-[#dcdfe1] px-2 py-0 text-xs leading-none text-[#12181c] xs:leading-tight">
+          {headerText.legacy}
+        </span>
+      )}
+      <div className="inline-block"></div>
+      <div className="hidden flex-wrap overflow-hidden text-ellipsis text-xs font-normal leading-4 text-[#75838b] sm:flex">
+        <div> {headerText.level(spell.level)}</div>
+        {spell.concentration && (
+          <div className="before:p-1.5 before:content-['•']">
+            {headerText.concentration}
+          </div>
+        )}
+      </div>
+    </>
+  );
 }
 
 export default function SpellHeader({
@@ -25,106 +266,15 @@ export default function SpellHeader({
   onDeleteClicked,
   sectionId,
   alwaysReady,
+  mode = "regular",
 }: Props) {
   const HEADER_TEXT = text.header;
-
   const { isXSmallSize } = useScreenSize();
-
-  const getButtonText = (): string | null => {
-    if (spellcastingMethod === "learned") {
-      return HEADER_TEXT.learn;
-    }
-    if (spellcastingMethod === "prepared") {
-      return spell.level === 0 ? HEADER_TEXT.learn : HEADER_TEXT.prepare;
-    }
-    if (spellcastingMethod === "spellbook") {
-      if (sectionId === SpellSectionIds.ADD_SPELL) {
-        return HEADER_TEXT.learn;
-      }
-      if (
-        sectionId === SpellSectionIds.SPELLBOOK ||
-        sectionId === SpellSectionIds.KNOWN_SPELLS
-      ) {
-        return spell.level === 0 ? null : HEADER_TEXT.prepare;
-      }
-    }
-    return null;
-  };
-
-  const renderDeleteButton = () => (
-    <span
-      className="before:bg-size-[50px_14px] relative size-6 cursor-pointer before:absolute before:-ml-5 before:block before:size-3.5 before:bg-charsheet-atlas-red before:content-[''] before:[background-position-x:-34px]"
-      onClick={(e) => {
-        e.stopPropagation();
-        onDeleteClicked(spell);
-      }}
-      onKeyDown={(e) =>
-        handleKeyboardEvent(e, () => {
-          e.stopPropagation();
-          onDeleteClicked(spell);
-        })
-      }
-      tabIndex={0}
-      role="button"
-    >
-      {HEADER_TEXT.remove}
-    </span>
-  );
-
-  const renderLearnButton = (buttonText: string | null) => (
-    <button
-      className={`min-w-10.75 min-[22px] p-1.25 duration-50 inline-block rounded-[3px] border border-[#96bf6b] bg-white text-[8px] uppercase text-[#96bf6b] transition-all hover:bg-white hover:text-[#96bf6b] hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] disabled:hover:shadow-none`}
-      onClick={(e) => {
-        e.stopPropagation();
-        onLearnClicked(spell);
-      }}
-      disabled={!canLearn}
-    >
-      {buttonText ?? HEADER_TEXT.learn}
-    </button>
-  );
-
-  const renderTogglePrepareButton = (buttonText: string | null) => (
-    <button
-      className={`min-w-10.75 min-h-5.5 p-1.25 duration-50 inline-block rounded-[3px] border border-[#96bf6b] text-[8px] uppercase transition-all hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] disabled:hover:shadow-none
-        ${
-          isAdded
-            ? "bg-[#96bf6b] text-white hover:bg-[#96bf6b] hover:text-white"
-            : "bg-white text-[#96bf6b] hover:bg-white hover:text-[#96bf6b]"
-        }`}
-      onClick={(e) => {
-        e.stopPropagation();
-        isAdded ? onDeleteClicked(spell) : onLearnClicked(spell);
-      }}
-      disabled={!canLearn && !isAdded}
-    >
-      {isAdded ? HEADER_TEXT.unprepare : buttonText}
-    </button>
-  );
-
-  const renderSpellActionButton = () => {
-    const buttonText = getButtonText();
-
-    if (
-      (!buttonText && sectionId !== SpellSectionIds.ADD_SPELL) ||
-      alwaysReady
-    ) {
-      return null;
-    }
-
-    if (
-      spellcastingMethod === "spellbook" &&
-      sectionId !== SpellSectionIds.ADD_SPELL
-    ) {
-      return renderTogglePrepareButton(buttonText);
-    }
-
-    return isAdded ? renderDeleteButton() : renderLearnButton(buttonText);
-  };
+  const showSchoolIcon = mode === "regular" && !isXSmallSize;
 
   return (
-    <TogglableLayout onOpen={onOpen} isOpen={isOpen}>
-      {isXSmallSize ? null : (
+    <TogglableLayout onOpen={onOpen} isOpen={isOpen} mode={mode}>
+      {showSchoolIcon && (
         <img
           className="mr-2 block h-auto"
           src={spell.school.imageUrl}
@@ -132,42 +282,43 @@ export default function SpellHeader({
           width="32"
         />
       )}
-
-      <div className="flex w-full items-center gap-2 leading-normal">
+      <div
+        className={clsx(
+          "flex w-full items-center leading-normal",
+          mode === "compact" ? "gap-1.25" : "gap-2",
+        )}
+      >
         <div>
-          <span className="text-[13px] leading-none text-[#12181c] xs:text-[15px] xs:leading-tight">
+          <span
+            className={clsx(
+              "leading-none text-[#12181c]",
+              mode === "compact"
+                ? "text-[13px]"
+                : "text-[13px] xs:text-[15px] xs:leading-tight",
+            )}
+          >
             {HEADER_TEXT.names[spell.name]}
-            {spell.concentration && (
-              <div className="ml-1 inline-flex">
-                <ConcentrationIcon className="ml-1 size-3" aria-hidden="true" />
-                <div className="inline-flex"></div>
-              </div>
-            )}
-            {spell.ritual && (
-              <div className="ml-1 inline-flex">
-                <RitualIcon className="ml-1 size-4" aria-hidden="true" />
-                <div className="inline-flex"></div>
-              </div>
-            )}
+            <SpellNameBadges spell={spell} mode={mode} />
           </span>
-          {spell.edition === 2014 && (
-            <span className="rounded-xs relative ml-1 inline-flex flex-row items-center bg-[#dcdfe1] px-2 py-0 text-xs leading-none text-[#12181c] xs:leading-tight">
-              {HEADER_TEXT.legacy}
-            </span>
-          )}
 
-          <div className="inline-block"></div>
-          <div className="hidden flex-wrap overflow-hidden text-ellipsis text-xs font-normal leading-4 text-[#75838b] sm:flex">
-            <div> {HEADER_TEXT.level(spell.level)}</div>
-            {spell.concentration && (
-              <div className="before:p-1.5 before:content-['•']">
-                {HEADER_TEXT.concentration}
-              </div>
-            )}
-          </div>
+          <SpellMeta spell={spell} headerText={HEADER_TEXT} mode={mode} />
         </div>
+
         <div className="ml-auto">
-          <div className="text-xs">{renderSpellActionButton()}</div>
+          <div className="text-xs">
+            <SpellActionButton
+              spell={spell}
+              headerText={HEADER_TEXT}
+              isAdded={isAdded}
+              canLearn={canLearn}
+              spellcastingMethod={spellcastingMethod}
+              onLearnClicked={onLearnClicked}
+              onDeleteClicked={onDeleteClicked}
+              sectionId={sectionId}
+              alwaysReady={alwaysReady}
+              mode={mode}
+            />
+          </div>
         </div>
       </div>
     </TogglableLayout>

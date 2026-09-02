@@ -12,7 +12,7 @@ export default function ActionsFilters({
   onButtonClick,
 }: Props) {
   return (
-    <div className="mb-4 flex flex-wrap justify-center gap-1">
+    <div className="mb-4 flex flex-wrap justify-center gap-1 lg:lg:justify-start">
       {buttons.map((button) => (
         <button
           type="button"

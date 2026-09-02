@@ -153,8 +153,6 @@ export const getEquipmentName = (
 ) => {
   if (equipment.buff) {
     const referenceBuff = getReferenceBuff(equipment.buff);
-    console.log(referenceBuff);
-
     if (referenceBuff) {
       return lang === "en"
         ? referenceBuff.en(equipmentNames[equipment.name])
