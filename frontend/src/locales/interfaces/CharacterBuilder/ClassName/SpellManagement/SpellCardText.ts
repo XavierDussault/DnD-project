@@ -1,8 +1,10 @@
 import AbilityText from "@/locales/interfaces/Character/AbilityText";
+import DamageTypeText from "@/locales/interfaces/Character/DamageTypeText";
 import MagicSchoolText from "@/locales/interfaces/Character/MagicSchoolText";
 import SpellText from "@/locales/interfaces/Character/SpellText";
 import { Source } from "~dtos/enums/source";
 import { SpellDuration } from "~dtos/types/spell.type";
+import SlotRechargeText from "../../CharacterSheet/SlotRechargeText";
 
 export default interface SpellCardText {
   header: {
@@ -34,6 +36,28 @@ export default interface SpellCardText {
       duration: (duration: SpellDuration, concentration: boolean) => string;
       attackAndSave: AbilityText;
       source: (source: Source, edition?: number) => string;
+    };
+    spellCasting: {
+      levelLabel: string;
+      cast: string;
+      level: (level: number) => string;
+      spells: string;
+      pact: string;
+      atWill: string;
+      charges: string;
+      charge: string;
+      recharge: string;
+      extendedDuration: string;
+      extendedArea: string;
+      rays: string;
+      targets: string;
+      additionnalRays: string;
+      additionnalTargetss: string;
+      damage: string;
+      extraDamage: string;
+      feet: string;
+      damageTypes: DamageTypeText;
+      slotRecharge: SlotRechargeText;
     };
   };
 }

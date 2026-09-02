@@ -21,7 +21,7 @@ export default interface SpellManagementText {
     preparedSpells: string;
     buttonsLabel: string;
     spellNames: SpellText;
-    searchLabel:string;
+    searchLabel: string;
     searchPlaceholder: string;
   };
 }

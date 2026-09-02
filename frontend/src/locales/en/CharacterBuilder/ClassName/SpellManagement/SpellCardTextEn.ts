@@ -1,10 +1,12 @@
 import { AbilityTextEn } from "@/locales/en/Character/AbilityTextEn";
+import { DamageTypeTextEn } from "@/locales/en/Character/DamageTypeTextEn";
 import { MagicSchoolTextEn } from "@/locales/en/Character/MagicSchoolTextEn";
 import { SpellTextEn } from "@/locales/en/Character/SpellTextEn";
 import { TimeUnitTextEn } from "@/locales/en/Character/TimeUnitTextEn";
 import SpellCardText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellCardText";
 import { Source } from "~dtos/enums/source";
 import { SpellDuration } from "~dtos/types/spell.type";
+import { SlotRechargeTextEn } from "../../CharacterSheet/SlotRechargeTextEn";
 
 const legacyText = "Legacy";
 const feetText = "ft.";
@@ -24,6 +26,23 @@ const levelTranslation = (level: number) => {
   }
 
   return `${level}th Level`;
+};
+
+const levelAbrTranslation = (level: number) => {
+  if (level === 0) {
+    return "Cantrip";
+  }
+  if (level === 1) {
+    return `${level}st`;
+  }
+  if (level === 2) {
+    return `${level}nd`;
+  }
+  if (level === 3) {
+    return `${level}rd`;
+  }
+
+  return `${level}th`;
 };
 
 const castingTimeTranslation = (duration: SpellDuration) =>
@@ -101,6 +120,28 @@ export const SpellCardTextEn: SpellCardText = {
       duration: durationTranslation,
       attackAndSave: AbilityTextEn,
       source: sourceTranslation,
+    },
+    spellCasting: {
+      levelLabel: "Level",
+      cast: "Cast",
+      level: levelAbrTranslation,
+      spells: "Spells",
+      pact: "Pact",
+      atWill: "At Will",
+      charges: "Charges",
+      charge: "Charge",
+      recharge: "Recharge",
+      extendedDuration: "Extended Duration: (See Desciption)",
+      extendedArea: "Extended Area",
+      rays: "rays",
+      targets: "targets",
+      additionnalRays: "Additional Rays",
+      additionnalTargetss: "Additional Targets",
+      damage: "Damage",
+      extraDamage: "Extra Damage",
+      feet: "feet",
+      damageTypes: DamageTypeTextEn,
+      slotRecharge: SlotRechargeTextEn,
     },
   },
 };

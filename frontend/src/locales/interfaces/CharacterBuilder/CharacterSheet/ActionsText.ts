@@ -41,6 +41,9 @@ export default interface ActionsText {
   reach: string;
   feet: string;
   count: string;
+  targets: string;
+  extendedDuration: string;
+  charges: string;
   level: string;
   choices: string;
   spellsSection: string;
