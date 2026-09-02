@@ -9,6 +9,7 @@ import { UpdateDiceGroupRequest } from 'src/character/api/requests/update-dice-g
 import { UpdateHpRequest } from 'src/character/api/requests/update-hp-request';
 import { UpdateNotesRequest } from 'src/character/api/requests/update-notes-request';
 import { UpdatePreferencesRequest } from 'src/character/api/requests/update-preferences-request';
+import { UpdateSpellSlotsRequest } from 'src/character/api/requests/update-spell-slots-request';
 import { UpdateDiceGroupStrategyFactory } from 'src/character/application/abilityScores/action-strategy/update-dice-group-strategy.factory';
 import { CharacterAbilityService } from 'src/character/application/abilityScores/character-ability.service';
 import { CharacterAssembler } from 'src/character/application/assemblers/character.assembler';
@@ -35,6 +36,7 @@ import { HitPointsManagement } from '~dtos/enums/hit-points-management';
 import { DiceGroupAction } from '~dtos/enums/requests/DiceGroupAction';
 import { SpellAction } from '~dtos/enums/requests/SpellAction';
 import { SpeciesName } from '~dtos/enums/species/species-name';
+import { SpellSlotPoolType } from '~dtos/enums/spell-slot-pool-type';
 import { UpdateCharacteristicsRequest } from '~dtos/requests/character/update-characteristics-request';
 import { createCharacterFixture } from '../domain/character-fixture';
 
@@ -94,6 +96,7 @@ describe('CharacterService', () => {
 
   const actionUsageService = {
     updateResourceUsage: jest.fn(),
+    updateSpellSlotsUsage: jest.fn(),
   };
 
   const updateSpellStrategy = {
@@ -942,6 +945,27 @@ describe('CharacterService', () => {
       await service.updateChargeUsage(character.id, request);
 
       expect(actionUsageService.updateResourceUsage).toHaveBeenCalledWith(
+        character,
+        request,
+      );
+
+      expect(characterRepository.save).toHaveBeenCalledWith(character);
+    });
+  });
+
+  describe('updateSpellSlotsUsage', () => {
+    it('should delegate to CharacterActionUsageService', async () => {
+      const request = {
+        poolType: SpellSlotPoolType.SPELLCASTING,
+        spellLevel: 3,
+        usedSlots: 1,
+      } as UpdateSpellSlotsRequest;
+
+      characterRepository.findById.mockResolvedValue(character);
+
+      await service.updateSpellSlotsUsage(character.id, request);
+
+      expect(actionUsageService.updateSpellSlotsUsage).toHaveBeenCalledWith(
         character,
         request,
       );

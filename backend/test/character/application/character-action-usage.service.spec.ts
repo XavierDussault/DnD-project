@@ -74,6 +74,100 @@ describe('CharacterActionUsageService', () => {
     });
   });
 
+  describe('updateSpellSlotsUsage', () => {
+    it('should update the usage matching the pool type and spell level', () => {
+      const character = createCharacterFixture({
+        spellSlotUsages: [
+          {
+            poolType: SpellSlotPoolType.SPELLCASTING,
+            spellLevel: 1,
+            slotsUsed: 0,
+            recharge: SlotRecharge.LONG_REST,
+          },
+          {
+            poolType: SpellSlotPoolType.SPELLCASTING,
+            spellLevel: 2,
+            slotsUsed: 1,
+            recharge: SlotRecharge.LONG_REST,
+          },
+          {
+            poolType: SpellSlotPoolType.PACT_MAGIC,
+            spellLevel: 2,
+            slotsUsed: 0,
+            recharge: SlotRecharge.SHORT_REST,
+          },
+        ],
+      });
+
+      service.updateSpellSlotsUsage(character, {
+        poolType: SpellSlotPoolType.SPELLCASTING,
+        spellLevel: 2,
+        usedSlots: 3,
+      });
+
+      expect(character.spellSlotUsages).toEqual([
+        {
+          poolType: SpellSlotPoolType.SPELLCASTING,
+          spellLevel: 1,
+          slotsUsed: 0,
+          recharge: SlotRecharge.LONG_REST,
+        },
+        {
+          poolType: SpellSlotPoolType.SPELLCASTING,
+          spellLevel: 2,
+          slotsUsed: 3,
+          recharge: SlotRecharge.LONG_REST,
+        },
+        {
+          poolType: SpellSlotPoolType.PACT_MAGIC,
+          spellLevel: 2,
+          slotsUsed: 0,
+          recharge: SlotRecharge.SHORT_REST,
+        },
+      ]);
+    });
+
+    it('should not modify usages with another pool type or spell level', () => {
+      const character = createCharacterFixture({
+        spellSlotUsages: [
+          {
+            poolType: SpellSlotPoolType.SPELLCASTING,
+            spellLevel: 1,
+            slotsUsed: 1,
+            recharge: SlotRecharge.LONG_REST,
+          },
+          {
+            poolType: SpellSlotPoolType.PACT_MAGIC,
+            spellLevel: 1,
+            slotsUsed: 1,
+            recharge: SlotRecharge.SHORT_REST,
+          },
+        ],
+      });
+
+      service.updateSpellSlotsUsage(character, {
+        poolType: SpellSlotPoolType.SPELLCASTING,
+        spellLevel: 2,
+        usedSlots: 3,
+      });
+
+      expect(character.spellSlotUsages).toEqual([
+        {
+          poolType: SpellSlotPoolType.SPELLCASTING,
+          spellLevel: 1,
+          slotsUsed: 1,
+          recharge: SlotRecharge.LONG_REST,
+        },
+        {
+          poolType: SpellSlotPoolType.PACT_MAGIC,
+          spellLevel: 1,
+          slotsUsed: 1,
+          recharge: SlotRecharge.SHORT_REST,
+        },
+      ]);
+    });
+  });
+
   describe('reconcileResourceUsages', () => {
     it('should create resource usages from character features', () => {
       const character = createCharacterFixture({

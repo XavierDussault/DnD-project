@@ -1,5 +1,6 @@
 import { HttpStatus, INestApplication } from '@nestjs/common';
 import { AccountRepository } from 'src/account/domain/account-repository';
+import { UpdateSpellSlotsRequest } from 'src/character/api/requests/update-spell-slots-request';
 import { AddDiceGroupStrategy } from 'src/character/application/abilityScores/action-strategy/add-dice-group.strategy';
 import { ApplyDiceGroupStrategy } from 'src/character/application/abilityScores/action-strategy/apply-dice-group.strategy';
 import { RemoveDiceGroupStrategy } from 'src/character/application/abilityScores/action-strategy/remove-dice-group.strategy';
@@ -50,6 +51,7 @@ import { MoneyType } from '~dtos/enums/money-type';
 import { DiceGroupAction } from '~dtos/enums/requests/DiceGroupAction';
 import { Size } from '~dtos/enums/size';
 import { SpeciesName } from '~dtos/enums/species/species-name';
+import { SpellSlotPoolType } from '~dtos/enums/spell-slot-pool-type';
 import { SubClassName } from '~dtos/enums/subclass-name';
 import { UpdateChargeRequest } from '~dtos/requests/character/update-charge-request';
 import { findReferenceSpell } from '~dtos/utils/spellsUtils';
@@ -816,6 +818,29 @@ describe('CharacterController (e2e)', () => {
       );
     });
   });
+
+  describe('PATCH /characters/:id/spell-slots-usage', () => {
+    it('should update charge usage', async () => {
+      characterRepository.findById.mockResolvedValue(character);
+      characterRepository.save.mockResolvedValue(character);
+
+      const req: UpdateSpellSlotsRequest = {
+        poolType: SpellSlotPoolType.PACT_MAGIC,
+        spellLevel: 1,
+        usedSlots: 1,
+      };
+
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/spell-slots-usage`)
+        .send(req)
+        .expect(HttpStatus.OK);
+
+      expect(res.body.actionUsages).toEqual(
+        createCharacterDtoFixture(character).actionUsages,
+      );
+    });
+  });
+
   describe('common Request validation', () => {
     describe('ChangeClassRequest', () => {
       it('should return 400 if request is invalid', async () => {
