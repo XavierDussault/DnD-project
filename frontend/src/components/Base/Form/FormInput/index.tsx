@@ -144,6 +144,7 @@ const FormInput = forwardRef((props: FormInputProps, _ref) => {
       onBlur={handleBlur}
       onChange={handleChange}
       type={type}
+      autoComplete="off"
       {...computedProps}
     />
   );
