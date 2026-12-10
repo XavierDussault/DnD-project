@@ -8,6 +8,7 @@ export class EquipmentItemDto implements EquipmentItem {
     public name: EquipmentName | string,
     public quantity: number,
     public isEquipped: boolean,
+    public isAttuned: boolean,
     public chargeUsed?: number,
     public buff?: BuffName,
   ) {}

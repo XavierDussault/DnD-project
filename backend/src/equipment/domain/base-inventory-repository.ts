@@ -10,6 +10,7 @@ type InventoryDbContentItem = {
   buff: string | null;
   quantity: number;
   isEquipped: boolean;
+  isAttuned: boolean;
   chargeUsed: number | null;
 };
 
@@ -19,6 +20,7 @@ type InventoryDbItem = {
   buff: string | null;
   quantity: number;
   isEquipped: boolean;
+  isAttuned: boolean;
   chargeUsed: number | null;
   content: InventoryDbContentItem[];
 };
@@ -85,6 +87,7 @@ export abstract class BaseInventoryRepository<TDbModel extends InventoryDbModel>
         buff: item.buff ?? null,
         quantity: item.quantity,
         isEquipped: item.isEquipped,
+        isAttuned: item.isAttuned,
         chargeUsed: item.chargeUsed ?? null,
         content: (item.content ?? []).map((contentItem) => ({
           id: contentItem.id,
@@ -92,6 +95,7 @@ export abstract class BaseInventoryRepository<TDbModel extends InventoryDbModel>
           buff: contentItem.buff ?? null,
           quantity: contentItem.quantity,
           isEquipped: contentItem.isEquipped,
+          isAttuned: contentItem.isAttuned,
           chargeUsed: contentItem.chargeUsed ?? null,
         })),
       })),
@@ -109,25 +113,29 @@ export abstract class BaseInventoryRepository<TDbModel extends InventoryDbModel>
         [MoneyType.GOLD]: result.currency.GP,
         [MoneyType.PLATINUM]: result.currency.PP,
       },
-      items: result.items.map((item) => ({
-        id: item.id,
-        name: item.name,
-        buff: (item.buff as BuffName | null) ?? undefined,
-        quantity: item.quantity,
-        isEquipped: item.isEquipped,
-        chargeUsed: item.chargeUsed ?? undefined,
-        content:
-          item.content.length > 0
-            ? item.content.map((contentItem) => ({
-                id: contentItem.id,
-                name: contentItem.name,
-                buff: (contentItem.buff as BuffName | null) ?? undefined,
-                quantity: contentItem.quantity,
-                isEquipped: contentItem.isEquipped,
-                chargeUsed: contentItem.chargeUsed ?? undefined,
-              }))
-            : undefined,
-      })),
+      items: result.items.map((item) => {
+        return {
+          id: item.id,
+          name: item.name,
+          buff: (item.buff as BuffName | null) ?? undefined,
+          quantity: item.quantity,
+          isEquipped: item.isEquipped,
+          isAttuned: item.isAttuned,
+          chargeUsed: item.chargeUsed ?? undefined,
+          content:
+            item.content.length > 0
+              ? item.content.map((contentItem) => ({
+                  id: contentItem.id,
+                  name: contentItem.name,
+                  buff: (contentItem.buff as BuffName | null) ?? undefined,
+                  quantity: contentItem.quantity,
+                  isEquipped: contentItem.isEquipped,
+                  isAttuned: contentItem.isAttuned,
+                  chargeUsed: contentItem.chargeUsed ?? undefined,
+                }))
+              : undefined,
+        };
+      }),
       possessions: result.possessions ?? undefined,
     };
   }

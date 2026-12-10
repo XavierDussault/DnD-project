@@ -10,6 +10,7 @@ export class EquipmentItemAssembler {
       item.name,
       item.quantity,
       item.isEquipped,
+      item.isAttuned,
       item.chargeUsed,
       item.buff,
     );

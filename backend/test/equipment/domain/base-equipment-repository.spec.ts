@@ -35,6 +35,7 @@ describe('BaseInventoryRepository', () => {
         buff: null,
         quantity: 1,
         isEquipped: true,
+        isAttuned: false,
         chargeUsed: null,
         content: [
           {
@@ -43,6 +44,7 @@ describe('BaseInventoryRepository', () => {
             buff: BuffName.ADAMANTINE,
             quantity: 3,
             isEquipped: false,
+            isAttuned: false,
             chargeUsed: 2,
           },
         ],
@@ -53,6 +55,7 @@ describe('BaseInventoryRepository', () => {
         buff: BuffName.ADAMANTINE,
         quantity: 2,
         isEquipped: false,
+        isAttuned: false,
         chargeUsed: 1,
         content: [],
       },
@@ -77,6 +80,7 @@ describe('BaseInventoryRepository', () => {
         buff: undefined,
         quantity: 1,
         isEquipped: true,
+        isAttuned: false,
         chargeUsed: undefined,
         content: [
           {
@@ -85,6 +89,7 @@ describe('BaseInventoryRepository', () => {
             buff: BuffName.ADAMANTINE,
             quantity: 3,
             isEquipped: false,
+            isAttuned: false,
             chargeUsed: 2,
           },
         ],
@@ -95,6 +100,7 @@ describe('BaseInventoryRepository', () => {
         buff: BuffName.ADAMANTINE,
         quantity: 2,
         isEquipped: false,
+        isAttuned: false,
         chargeUsed: 1,
         content: undefined,
       },
@@ -132,6 +138,7 @@ describe('BaseInventoryRepository', () => {
               buff: null,
               quantity: 1,
               isEquipped: true,
+              isAttuned: false,
               chargeUsed: null,
               content: [
                 {
@@ -140,6 +147,7 @@ describe('BaseInventoryRepository', () => {
                   buff: BuffName.ADAMANTINE,
                   quantity: 3,
                   isEquipped: false,
+                  isAttuned: false,
                   chargeUsed: 2,
                 },
               ],
@@ -150,6 +158,7 @@ describe('BaseInventoryRepository', () => {
               buff: BuffName.ADAMANTINE,
               quantity: 2,
               isEquipped: false,
+              isAttuned: false,
               chargeUsed: 1,
               content: [],
             },
@@ -178,6 +187,7 @@ describe('BaseInventoryRepository', () => {
             buff: undefined,
             quantity: 1,
             isEquipped: false,
+            isAttuned: false,
             chargeUsed: undefined,
             content: [
               {
@@ -186,6 +196,7 @@ describe('BaseInventoryRepository', () => {
                 buff: undefined,
                 quantity: 1,
                 isEquipped: false,
+                isAttuned: false,
                 chargeUsed: undefined,
               },
             ],

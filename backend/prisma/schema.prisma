@@ -218,6 +218,7 @@ type InventoryItem {
   buff       String?
   quantity   Int
   isEquipped Boolean
+  isAttuned  Boolean
   chargeUsed Int?
   content    InventoryContentItem[]
 }
@@ -228,6 +229,7 @@ type InventoryContentItem {
   buff       String?
   quantity   Int
   isEquipped Boolean
+  isAttuned  Boolean
   chargeUsed Int?
 }
 

@@ -17,6 +17,10 @@ export class UpdateInventoryRequest implements Request {
   isEquipped?: boolean;
 
   @IsOptional()
+  @IsBoolean()
+  isAttuned?: boolean;
+
+  @IsOptional()
   @IsNumber()
   chargeUsed?: number;
 

@@ -3,6 +3,7 @@ export interface UpdateInventoryRequest {
   itemId: string;
   quantity?: number;
   isEquipped?: boolean;
+  isAttuned?: boolean;
   chargeUsed?: number;
   newParentId?: string;
 }

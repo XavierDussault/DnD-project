@@ -22,6 +22,7 @@ import { UpdatePossessionsRequest } from '../api/requests/update-possessions-req
 import { CannotUpdateItemException } from '../domain/exceptions/cannot-update-item-exception';
 import { InventoryNotFoundException } from '../domain/exceptions/inventory-not-found-exception';
 import { NeedQuantityToAddException } from '../domain/exceptions/need-quantity-to-add-exception';
+import { TooManyAttunedItemsException } from '../domain/exceptions/too-many-attuned-items-exception';
 import { InventoryRepository } from '../domain/inventory-repository';
 import { InventoryAssembler } from './assemblers/inventory.assembler';
 import { InventoryEquipRulesService } from './inventory-equip-rules.service';
@@ -108,7 +109,17 @@ export class InventoryService {
           );
         }
       }
+      if (request.isAttuned !== undefined) {
+        if (
+          inventory.items.filter((i) => i.isAttuned).length >= 3 &&
+          request.isAttuned
+        ) {
+          throw new TooManyAttunedItemsException();
+        }
+        item.isAttuned = request.isAttuned;
+      }
       item.chargeUsed = request.chargeUsed ?? item.chargeUsed;
+
       if (request.newParentId) {
         if (request.newParentId === inventoryId) {
           this.removeItemFromContainer(inventory, item);
@@ -289,6 +300,7 @@ export class InventoryService {
         name: request.name,
         quantity: request.quantity,
         isEquipped: false,
+        isAttuned: false,
         chargeUsed: request.hasUses ? 0 : undefined,
         buff: request.buff,
         content: request.isContainer ? [] : undefined,

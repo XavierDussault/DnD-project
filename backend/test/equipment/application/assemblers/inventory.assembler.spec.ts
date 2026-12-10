@@ -21,7 +21,13 @@ describe('InventoryAssembler', () => {
         [MoneyType.PLATINUM]: 0,
       },
       items: [
-        { id: 'i1', name: 'Sword', quantity: 1, isEquipped: false },
+        {
+          id: 'i1',
+          name: 'Sword',
+          quantity: 1,
+          isEquipped: false,
+          isAttuned: false,
+        },
       ],
       possessions: 'notes',
     };
@@ -51,7 +57,16 @@ describe('InventoryAssembler', () => {
           name: 'Bag',
           quantity: 1,
           isEquipped: false,
-          content: [{ id: 'child', name: 'Gem', quantity: 1, isEquipped: false }],
+          isAttuned: false,
+          content: [
+            {
+              id: 'child',
+              name: 'Gem',
+              quantity: 1,
+              isEquipped: false,
+              isAttuned: false,
+            },
+          ],
         },
       ],
     };
@@ -60,5 +75,6 @@ describe('InventoryAssembler', () => {
 
     expect(dto.items).toHaveLength(2);
     expect(dto.items[0].id).toBe('parent');
-    expect(dto.items[1].id).toBe('child');});
+    expect(dto.items[1].id).toBe('child');
+  });
 });
