@@ -30,7 +30,7 @@ function SpecieModalDescription({
       <div className="float-right mb-2.5 ml-2.5">
         <div>
           <img
-            className="size-25 rounded-[3px]"
+            className="size-25 rounded-sm"
             src={characterSpecie?.image ?? ""}
             alt={characterSpecie?.name}
           />

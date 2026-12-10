@@ -90,7 +90,7 @@ export default function AddInventoryItemsSection({
           <div className="mt-3 text-center">
             <button
               onClick={loadMore}
-              className={`py-2.25 px-3.75 duration-50 m-0 block w-full rounded-[3px] border border-[#96bf6b] bg-[#96bf6b] align-baseline font-roboto-condensed text-[10px] uppercase text-white transition-all hover:bg-[#96bf6b] hover:text-white hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] disabled:hover:shadow-none`}
+              className={`py-2.25 px-3.75 duration-50 m-0 block w-full rounded-sm border border-[#96bf6b] bg-[#96bf6b] align-baseline font-roboto-condensed text-[10px] uppercase text-white transition-all hover:bg-[#96bf6b] hover:text-white hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] disabled:hover:shadow-none`}
             >
               {sectionText.loadMore}
             </button>

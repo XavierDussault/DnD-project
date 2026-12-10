@@ -50,7 +50,7 @@ export default function CharacterSpellsFilters({
         />
         <div className="order-1 mb-2.5 w-full pl-0 text-center md:order-2 md:m-0 md:w-[unset] md:pl-2.5">
           <button
-            className="duration-50 min-h-5.5 p-1.25 ml-1.25 inline-block cursor-pointer rounded-[3px] border border-theme-1 font-roboto text-[8px] uppercase text-theme-1 transition-all hover:bg-white hover:shadow-[0_0_2px_#e6e6e6]"
+            className="duration-50 min-h-5.5 p-1.25 ml-1.25 inline-block cursor-pointer rounded-sm border border-theme-1 font-roboto text-[8px] uppercase text-theme-1 transition-all hover:bg-white hover:shadow-[0_0_2px_#e6e6e6]"
             type="button"
             onClick={openManageSpells}
           >

@@ -44,7 +44,7 @@ export default function DiceRoll({
 
       {topSum === 0 ? (
         <button
-          className="px-3.75 duration-50 inline-block w-full rounded-[3px] border-2 border-transparent bg-[#96bf6b] py-2.5 font-roboto-condensed text-[10px] uppercase leading-none text-white transition-all active:bg-[#7dac4b] active:shadow-[inset_0_0_10px_2px_#7dac4b]"
+          className="px-3.75 duration-50 inline-block w-full rounded-sm border-2 border-transparent bg-[#96bf6b] py-2.5 font-roboto-condensed text-[10px] uppercase leading-none text-white transition-all active:bg-[#7dac4b] active:shadow-[inset_0_0_10px_2px_#7dac4b]"
           type="button"
           onClick={onRoll}
         >

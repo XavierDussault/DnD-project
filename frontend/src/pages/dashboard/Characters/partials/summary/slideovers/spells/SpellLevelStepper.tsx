@@ -2,7 +2,7 @@ import SpellCardText from "@/locales/interfaces/CharacterBuilder/ClassName/Spell
 import clsx from "clsx";
 
 const STEPPER_BUTTON_CLASS = clsx(
-  "duration-50 min-h-5.5 inline-block cursor-pointer rounded-[3px] border border-transparent bg-theme-1 p-1 font-roboto text-[8px] uppercase text-white transition-all",
+  "duration-50 min-h-5.5 inline-block cursor-pointer rounded-sm border border-transparent bg-theme-1 p-1 font-roboto text-[8px] uppercase text-white transition-all",
   "opacity-100 disabled:bg-[#eaeaea] disabled:text-[#777]",
 );
 

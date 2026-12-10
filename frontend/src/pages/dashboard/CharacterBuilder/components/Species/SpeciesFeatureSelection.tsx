@@ -62,7 +62,7 @@ function SpeciesFeatureSelection() {
               <div className="float-right mb-2.5 ml-2.5 box-border">
                 <div className="flex justify-center">
                   <img
-                    className="size-25 rounded-[3px]"
+                    className="size-25 rounded-sm"
                     src={referenceSpecies?.image}
                     alt=""
                   />

@@ -67,7 +67,7 @@ export default function CompactCurrencyAction({
         <div className="mx-1.25">
           <button
             type="button"
-            className="min-w-15 inline-block rounded-[3px] border border-transparent bg-[#40d250] px-2.5 py-1.5 font-roboto-condensed text-[10px] uppercase text-white transition-all duration-200 hover:bg-[#2bb43a] hover:shadow-[inset_0_0_10px_2px_#218b2c]"
+            className="min-w-15 inline-block rounded-sm border border-transparent bg-[#40d250] px-2.5 py-1.5 font-roboto-condensed text-[10px] uppercase text-white transition-all duration-200 hover:bg-[#2bb43a] hover:shadow-[inset_0_0_10px_2px_#218b2c]"
             onClick={() => handleCurrencyChange(1)}
           >
             <span className="flex items-center">
@@ -85,7 +85,7 @@ export default function CompactCurrencyAction({
         <div className="mx-1.25">
           <button
             type="button"
-            className="min-w-15 inline-block rounded-[3px] border border-transparent bg-[#d24040] px-2.5 py-1.5 font-roboto-condensed text-[10px] uppercase text-white transition-all duration-200 hover:bg-[#b42b2b] hover:shadow-[inset_0_0_10px_2px_#8b2121]"
+            className="min-w-15 inline-block rounded-sm border border-transparent bg-[#d24040] px-2.5 py-1.5 font-roboto-condensed text-[10px] uppercase text-white transition-all duration-200 hover:bg-[#b42b2b] hover:shadow-[inset_0_0_10px_2px_#8b2121]"
             onClick={() => handleCurrencyChange(-1)}
           >
             <span className="flex items-center">
@@ -103,7 +103,7 @@ export default function CompactCurrencyAction({
         <div className="mx-1.25">
           <button
             type="button"
-            className="min-w-15 inline-block rounded-[3px] border border-theme-1 bg-white px-2.5 py-1.5 font-roboto-condensed text-[10px] uppercase text-theme-1 transition-all duration-200 hover:shadow-[0_0_2px_#e6e6e6]"
+            className="min-w-15 inline-block rounded-sm border border-theme-1 bg-white px-2.5 py-1.5 font-roboto-condensed text-[10px] uppercase text-theme-1 transition-all duration-200 hover:shadow-[0_0_2px_#e6e6e6]"
             onClick={resetFormValues}
           >
             <span className="flex items-center">

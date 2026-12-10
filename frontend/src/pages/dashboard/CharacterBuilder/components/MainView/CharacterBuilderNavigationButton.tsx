@@ -23,7 +23,7 @@ export default function CharacterBuilderNavigationButton({
       }}
     >
       <div
-        className={`top-61.25 absolute hidden cursor-pointer items-center rounded-[3px] bg-[#1c9aef] text-white opacity-40 transition-all duration-200 hover:opacity-100 ${
+        className={`top-61.25 absolute hidden cursor-pointer items-center rounded-sm bg-[#1c9aef] text-white opacity-40 transition-all duration-200 hover:opacity-100 ${
           isPrevious
             ? "md:left-[calc(5%-2.5rem)] lg:left-[calc(12.5%-5rem)]"
             : "md:right-[calc(5%-2.5rem)] lg:right-[calc(12.5%-5rem)]"

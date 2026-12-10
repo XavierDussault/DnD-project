@@ -15,7 +15,7 @@ export default function ClassSpellManagement({ text }: Props) {
         <div className="mb-2.5 flex items-center">
           <div className="mr-1.25">
             <img
-              className="size-6 rounded-[3px]"
+              className="size-6 rounded-sm"
               alt=""
               src={referenceClass?.imageUrl}
             />

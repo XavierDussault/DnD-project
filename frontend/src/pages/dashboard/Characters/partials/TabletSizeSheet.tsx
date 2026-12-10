@@ -1,23 +1,13 @@
-import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
 import useEmblaCarousel from "embla-carousel-react";
-import { Character } from "~dtos/dto/character-dto";
-import { CharacterSheet } from "~dtos/dto/character-sheet";
-import { Inventory } from "~dtos/dto/inventory";
+import { CharacterSheetContentProps } from "../CharacterSheet";
 import CharacterAbilities from "./abilities/CharacterAbilities";
 import CharacterActions from "./actions/CharacterActions";
+import CharacterInventory from "./inventory/CharacterInventory";
 import CharacterProficiencies from "./proficiencies/CharacterProficiencies";
 import CharacterSavingThrows from "./savingThrows/CharacterSavingThrows";
 import CharacterSenses from "./senses/CharacterSenses";
 import CharacterSkills from "./skills/CharacterSkills";
 import CharacterSpells from "./spells/CharacterSpells";
-
-interface Props {
-  readonly character: Character;
-  readonly characterSheet: CharacterSheet;
-  readonly equippedItems: Inventory["items"];
-  readonly text: CharacterSheetText;
-  readonly lang: string;
-}
 
 export default function TabletSizeSheet({
   character,
@@ -25,7 +15,8 @@ export default function TabletSizeSheet({
   equippedItems,
   text,
   lang,
-}: Props) {
+  inventory,
+}: CharacterSheetContentProps) {
   const [emblaRef] = useEmblaCarousel({
     align: "start",
     slidesToScroll: 1,
@@ -96,6 +87,17 @@ export default function TabletSizeSheet({
           text={text.spells}
           lang={lang}
         />
+      ),
+    },
+    {
+      key: "inventory",
+      content: (
+        <CharacterInventory
+          character={character}
+          inventory={inventory}
+          text={text.inventory}
+          lang={lang}
+        ></CharacterInventory>
       ),
     },
   ];

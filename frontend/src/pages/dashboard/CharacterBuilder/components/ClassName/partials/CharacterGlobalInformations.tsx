@@ -79,7 +79,7 @@ export default function CharacterGlobalInformations({
         </div>
       </div>
       <div className="md:max-w-[60%]">
-        <div className="flex md:m-0 md:items-center md:rounded-[3px] md:border md:border-[#e1e1e1] md:bg-white md:p-2.5 ">
+        <div className="flex md:m-0 md:items-center md:rounded-sm md:border md:border-[#e1e1e1] md:bg-white md:p-2.5 ">
           <div className="mr-3.75 flex-1">
             <div>
               <span className="mr-1.75 font-roboto-condensed font-bold">
@@ -96,7 +96,7 @@ export default function CharacterGlobalInformations({
           </div>
           <div>
             <button
-              className="px-3.75 py-2.25 duration-50 m-0 inline-block cursor-pointer rounded-[3px] border border-transparent  bg-[#1c9aef] align-baseline font-roboto-condensed text-[10px] uppercase leading-normal text-white transition-all"
+              className="px-3.75 py-2.25 duration-50 m-0 inline-block cursor-pointer rounded-sm border border-transparent  bg-[#1c9aef] align-baseline font-roboto-condensed text-[10px] uppercase leading-normal text-white transition-all"
               type="button"
               onClick={() => setShowManageHpModal(true)}
             >

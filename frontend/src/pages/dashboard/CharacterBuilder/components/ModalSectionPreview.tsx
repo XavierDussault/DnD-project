@@ -26,7 +26,7 @@ export default function ModalSectionPreview({
         </h3>
         <button
           type="button"
-          className="min-h-5.5 min-w-10.75 p-1.25 duration-50 inline-block rounded-[3px] border border-transparent bg-[#96bf6b] text-[8px] font-normal uppercase text-white transition-all hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] "
+          className="min-h-5.5 min-w-10.75 p-1.25 duration-50 inline-block rounded-sm border border-transparent bg-[#96bf6b] text-[8px] font-normal uppercase text-white transition-all hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] "
           onClick={() => setShowCharacteristicModal(true)}
         >
           {section ? text.edit : text.add}

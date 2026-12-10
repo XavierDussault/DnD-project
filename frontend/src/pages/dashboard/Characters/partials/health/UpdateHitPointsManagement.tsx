@@ -118,7 +118,7 @@ export default function UpdateHitPointsManagement({
     <div className="flex w-full flex-col items-center justify-center gap-4 border-b border-theme-1/60 pb-5">
       <div className="flex flex-row items-center justify-center gap-4">
         <div className="max-w-30 flex flex-col gap-4">
-          <div className="px-1.25 w-30 relative mx-auto my-0 rounded-[3px] border border-[#40d250] py-0.5 text-center font-roboto-condensed">
+          <div className="px-1.25 w-30 relative mx-auto my-0 rounded-sm border border-[#40d250] py-0.5 text-center font-roboto-condensed">
             <span className="cursor-default text-[10px] font-bold uppercase text-[#40d250]">
               {text.healing}
             </span>
@@ -170,7 +170,7 @@ export default function UpdateHitPointsManagement({
               </div>
             )}
           </div>
-          <div className="px-1.25 w-30 relative mx-auto my-0 rounded-[3px] border border-[#d24040] py-0.5 text-center font-roboto-condensed">
+          <div className="px-1.25 w-30 relative mx-auto my-0 rounded-sm border border-[#d24040] py-0.5 text-center font-roboto-condensed">
             <span className="cursor-default text-[10px] font-bold uppercase text-[#d24040]">
               {text.damage}
             </span>

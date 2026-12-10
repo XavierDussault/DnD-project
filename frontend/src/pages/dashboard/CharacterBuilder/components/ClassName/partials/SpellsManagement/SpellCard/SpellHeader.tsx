@@ -21,19 +21,19 @@ const DISABLED_BUTTON_CLASS =
 function getLearnButtonClass(mode: DisplayMode) {
   if (mode === DisplayMode.COMPACT) {
     return clsx(
-      "min-w-10.75 min-h-5.5 p-1.25 duration-50 inline-block rounded-[3px] border border-theme-1 bg-white text-[8px] uppercase text-theme-1 transition-all hover:bg-white hover:text-theme-1 hover:shadow-[inset_0_0_4px_2px_#e6e6e6]",
+      "min-w-10.75 min-h-5.5 p-1.25 duration-50 inline-block rounded-sm border border-theme-1 bg-white text-[8px] uppercase text-theme-1 transition-all hover:bg-white hover:text-theme-1 hover:shadow-[inset_0_0_4px_2px_#e6e6e6]",
       DISABLED_BUTTON_CLASS,
     );
   }
   return clsx(
-    "min-w-10.75 min-[22px] p-1.25 duration-50 inline-block rounded-[3px] border border-[#96bf6b] bg-white text-[8px] uppercase text-[#96bf6b] transition-all hover:bg-white hover:text-[#96bf6b] hover:shadow-[inset_0_0_4px_2px_#e6e6e6]",
+    "min-w-10.75 min-[22px] p-1.25 duration-50 inline-block rounded-sm border border-[#96bf6b] bg-white text-[8px] uppercase text-[#96bf6b] transition-all hover:bg-white hover:text-[#96bf6b] hover:shadow-[inset_0_0_4px_2px_#e6e6e6]",
     DISABLED_BUTTON_CLASS,
   );
 }
 
 function getTogglePrepareButtonClass(mode: DisplayMode, isAdded: boolean) {
   const base = clsx(
-    "min-w-10.75 min-h-5.5 p-1.25 duration-50 inline-block rounded-[3px] border text-[8px] uppercase transition-all",
+    "min-w-10.75 min-h-5.5 p-1.25 duration-50 inline-block rounded-sm border text-[8px] uppercase transition-all",
     DISABLED_BUTTON_CLASS,
   );
 
@@ -59,7 +59,7 @@ function getTogglePrepareButtonClass(mode: DisplayMode, isAdded: boolean) {
 function getDeleteButtonClass(mode: DisplayMode) {
   if (mode === DisplayMode.COMPACT) {
     return clsx(
-      "min-w-10.75 min-h-5.5 p-1.25 duration-50 inline-block rounded-[3px] border border-theme-1 bg-theme-1 text-[8px] uppercase text-white transition-all hover:bg-[#9c2727] hover:text-white hover:shadow-[inset_0_0_10px_2px_#731d1d]",
+      "min-w-10.75 min-h-5.5 p-1.25 duration-50 inline-block rounded-sm border border-theme-1 bg-theme-1 text-[8px] uppercase text-white transition-all hover:bg-[#9c2727] hover:text-white hover:shadow-[inset_0_0_10px_2px_#731d1d]",
       DISABLED_BUTTON_CLASS,
     );
   }

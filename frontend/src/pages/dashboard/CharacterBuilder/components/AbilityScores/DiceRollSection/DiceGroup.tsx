@@ -103,7 +103,7 @@ export default function DiceGroup({
             disabled={character.choices.abilityScores.every(
               (choice) => !choice.id.includes(diceGroup.id),
             )}
-            className="min-h-5.5 duration-50 relative ml-2 mt-5 inline-block rounded-[3px] border-2 border-transparent bg-[#96bf6b] px-2.5 py-1.5 font-roboto-condensed text-[10px] uppercase leading-none text-white transition-all hover:bg-[#7dac4b] focus:bg-[#7dac4b] active:bg-[#7dac4b] active:shadow-[inset_0_0_10px_2px_#7dac4b] disabled:border-transparent disabled:bg-[#eaeaea] disabled:text-[#777777] disabled:shadow-none "
+            className="min-h-5.5 duration-50 relative ml-2 mt-5 inline-block rounded-sm border-2 border-transparent bg-[#96bf6b] px-2.5 py-1.5 font-roboto-condensed text-[10px] uppercase leading-none text-white transition-all hover:bg-[#7dac4b] focus:bg-[#7dac4b] active:bg-[#7dac4b] active:shadow-[inset_0_0_10px_2px_#7dac4b] disabled:border-transparent disabled:bg-[#eaeaea] disabled:text-[#777777] disabled:shadow-none "
             type="button"
             onClick={() => handleApplyRolls({ diceGroupId: diceGroup.id })}
           >

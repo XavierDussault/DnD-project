@@ -16,14 +16,14 @@ import {
 
 interface Props {
   readonly character: Character;
-  readonly inventory?: Inventory;
+  readonly inventory: Inventory;
   readonly sectionText: BuilderEquipmentText["currentInventory"];
   readonly lang: string;
 }
 
 export default function CurrentInventorySection({
   character,
-  inventory = undefined,
+  inventory,
   sectionText,
   lang,
 }: Props) {
@@ -56,6 +56,8 @@ export default function CurrentInventorySection({
         })`}
         endContent={`${sectionText.totalWeight}: ${getTotalWeight(
           mappedEquipmentItems,
+          character.preferences.coinWeight,
+          inventory.currency,
         )} lb`}
         isOpen={isOpen}
         onOpen={setIsOpen}

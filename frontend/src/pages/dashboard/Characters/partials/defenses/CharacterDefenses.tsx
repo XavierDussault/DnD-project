@@ -59,7 +59,7 @@ export default function CharacterDefenses({
       tabIndex={0}
       onKeyDown={(e) => handleKeyboardEvent(e, openDefenseDetails)}
     >
-      <div className="leading-3.5 py-1.25 md:p-1.25 md:leading-4.5 cursor-pointer rounded-[3px] border border-theme-1 bg-[#333] px-2 text-center font-roboto-condensed text-[10px] font-bold uppercase md:bg-white md:text-[13px] md:text-black">
+      <div className="leading-3.5 py-1.25 md:p-1.25 md:leading-4.5 cursor-pointer rounded-sm border border-theme-1 bg-[#333] px-2 text-center font-roboto-condensed text-[10px] font-bold uppercase md:bg-white md:text-[13px] md:text-black">
         {text.defenses}
       </div>
     </div>

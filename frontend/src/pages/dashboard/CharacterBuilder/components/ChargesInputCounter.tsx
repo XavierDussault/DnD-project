@@ -26,7 +26,7 @@ export default function ChargesInputCounter({
           <button
             type="button"
             className={clsx([
-              "duration-50 min-h-5.5 inline-block cursor-pointer rounded-[3px] border border-transparent bg-theme-1 p-1 font-roboto text-[8px] uppercase text-white transition-all",
+              "duration-50 min-h-5.5 inline-block cursor-pointer rounded-sm border border-transparent bg-theme-1 p-1 font-roboto text-[8px] uppercase text-white transition-all",
               "opacity-100 disabled:bg-[#eaeaea] disabled:text-[#777]",
               "before:bg-size-[auto_12px] before:bg-position-[-13px_0] before:block before:size-3 before:bg-plus-minus-white before:bg-no-repeat",
             ])}
@@ -53,7 +53,7 @@ export default function ChargesInputCounter({
           <button
             type="button"
             className={clsx([
-              "duration-50 min-h-5.5 inline-block cursor-pointer rounded-[3px] border border-transparent bg-theme-1 p-1 font-roboto text-[8px] uppercase text-white transition-all",
+              "duration-50 min-h-5.5 inline-block cursor-pointer rounded-sm border border-transparent bg-theme-1 p-1 font-roboto text-[8px] uppercase text-white transition-all",
               "opacity-100 disabled:bg-[#eaeaea] disabled:text-[#777]",
               "before:bg-size-[auto_12px] before:bg-position-[0_0] before:block before:size-3 before:bg-plus-minus-white before:bg-no-repeat",
             ])}
@@ -81,7 +81,7 @@ export default function ChargesInputCounter({
           <div className="ml-2.5">
             <button
               type="button"
-              className="min-h-5.5 p-1.25 duration-50 inline-block cursor-pointer rounded-[3px] border border-transparent bg-theme-1 font-roboto text-[8px] uppercase text-white transition-all hover:bg-[#9c2727] hover:shadow-[inset_0_0_10px_2px_#731d1d] focus:shadow-[0_0_0.3125rem_rgba(0,0,0,0.2)]"
+              className="min-h-5.5 p-1.25 duration-50 inline-block cursor-pointer rounded-sm border border-transparent bg-theme-1 font-roboto text-[8px] uppercase text-white transition-all hover:bg-[#9c2727] hover:shadow-[inset_0_0_10px_2px_#731d1d] focus:shadow-[0_0_0.3125rem_rgba(0,0,0,0.2)]"
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
@@ -93,7 +93,7 @@ export default function ChargesInputCounter({
             </button>
             <button
               type="button"
-              className="duration-50 min-h-5.5 p-1.25 ml-1.25 inline-block cursor-pointer rounded-[3px] border border-theme-1 font-roboto text-[8px] uppercase text-theme-1 transition-all hover:bg-white hover:shadow-[0_0_2px_#e6e6e6]"
+              className="duration-50 min-h-5.5 p-1.25 ml-1.25 inline-block cursor-pointer rounded-sm border border-theme-1 font-roboto text-[8px] uppercase text-theme-1 transition-all hover:bg-white hover:shadow-[0_0_2px_#e6e6e6]"
               onClick={() => setUseDiff(0)}
             >
               <span>{text.clear}</span>

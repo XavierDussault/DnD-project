@@ -6,6 +6,7 @@ import { Weapon } from "~dtos/constants/equipment/equipment";
 import { Character } from "~dtos/dto/character-dto";
 import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { Inventory } from "~dtos/dto/inventory";
+import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import {
@@ -17,6 +18,7 @@ import {
   COMBAT_ACTIONS,
   UNARMED_STRIKE_RESOLVED_ACTION,
 } from "../../constants/combatActions.constants";
+import useCharacterClasses from "../../hooks/useCharacterClasses";
 import useCharacterSpells from "../../hooks/useCharacterSpells";
 import ActionsFilters from "./ActionsFilters";
 import ActionsSection from "./ActionsSection";
@@ -59,6 +61,16 @@ export default function CharacterActions({
 }: Props) {
   const { isMediumSize } = useScreenSize();
   const { allSpellSources } = useCharacterSpells(character);
+  const classes = useCharacterClasses(character);
+
+  const extraAttacks = Math.max(
+    ...classes.map(
+      (c) =>
+        c.unlockedFeatures.filter(
+          (feature) => feature.name === ClassFeatureName.EXTRA_ATTACK,
+        ).length,
+    ),
+  );
 
   const [activeButtonKey, setActiveButtonKey] = useState("all");
 
@@ -164,13 +176,24 @@ export default function CharacterActions({
     };
   }, [allResolvedActions]);
 
-  const sections = useMemo(() => {
+  const sections: {
+    title: string;
+    data: ReturnType<typeof buildSectionData>;
+    extraInfos?: string;
+  }[] = useMemo(() => {
     if (activeButtonKey === "all") {
       return TIME_UNIT_SECTION_KEYS.map((key) => {
         const timeUnit = FILTER_KEY_TO_TIME_UNIT[key];
         const buttonLabel =
           actionFiltersButtons.find((btn) => btn.key === key)?.label ?? key;
-        return { title: buttonLabel, data: buildSectionData(timeUnit) };
+        return {
+          title: buttonLabel,
+          extraInfos:
+            timeUnit === TimeUnit.ACTION
+              ? `${text.attackPerAction}: ${1 + extraAttacks}`
+              : undefined,
+          data: buildSectionData(timeUnit),
+        };
       });
     }
 
@@ -178,7 +201,12 @@ export default function CharacterActions({
       const buttonLabel =
         actionFiltersButtons.find((btn) => btn.key === "limitedUse")?.label ??
         "";
-      return [{ title: buttonLabel, data: limitedUseSectionData }];
+      return [
+        {
+          title: buttonLabel,
+          data: limitedUseSectionData,
+        },
+      ];
     }
 
     const targetUnit = FILTER_KEY_TO_TIME_UNIT[activeButtonKey];
@@ -186,14 +214,26 @@ export default function CharacterActions({
       actionFiltersButtons.find((btn) => btn.key === activeButtonKey)?.label ??
       text.all;
     if (!targetUnit) {
-      return [{ title: label, data: buildSectionData(TimeUnit.ACTION) }];
+      return [
+        {
+          title: label,
+          data: buildSectionData(TimeUnit.ACTION),
+        },
+      ];
     }
-    return [{ title: label, data: buildSectionData(targetUnit) }];
+    return [
+      {
+        title: label,
+        data: buildSectionData(targetUnit),
+      },
+    ];
   }, [
     activeButtonKey,
     actionFiltersButtons,
     text.all,
+    text.attackPerAction,
     buildSectionData,
+    extraAttacks,
     limitedUseSectionData,
   ]);
 
@@ -222,10 +262,11 @@ export default function CharacterActions({
               data.combatActions.length > 0 ||
               data.actions.length > 0,
           )
-          .map(({ title, data }) => (
+          .map(({ title, data, extraInfos }) => (
             <ActionsSection
               key={title}
               title={title}
+              extraInfos={extraInfos}
               character={character}
               characterSheet={characterSheet}
               equippedItems={equippedItems}

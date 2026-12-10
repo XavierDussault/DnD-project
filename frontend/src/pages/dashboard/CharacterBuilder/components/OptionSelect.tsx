@@ -19,6 +19,7 @@ interface Props {
     updateChoiceRequest: UpdateChoiceRequest,
   ) => void;
   readonly compactDisplay?: boolean;
+  readonly sortOptions?: boolean;
 }
 
 export default function OptionSelect({
@@ -30,6 +31,7 @@ export default function OptionSelect({
   character = undefined,
   onSelectionChange = undefined,
   compactDisplay = false,
+  sortOptions = true,
 }: Props) {
   const { equippedItems } = useCharacterEquippedItems(character);
   const { getValues, control } = useFormContext<Character>();
@@ -106,6 +108,7 @@ export default function OptionSelect({
           equippedItems,
           currentValue,
         )}
+        sortOptions={sortOptions}
         className="mt-2.5"
         allowEmpty
         value={currentValue}

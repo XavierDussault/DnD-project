@@ -18,7 +18,7 @@ export default function DiceRollSectionBody({
       <div className="mt-5 flex">
         {diceGroups.length < 3 && (
           <button
-            className="min-h-5.5 p-1.25 duration-50 inline-block rounded-[3px] border border-transparent bg-[#96bf6b] font-roboto-condensed text-[8px] uppercase leading-none text-white transition-all active:bg-[#7dac4b] active:shadow-[inset_0_0_10px_2px_#63893b] "
+            className="min-h-5.5 p-1.25 duration-50 inline-block rounded-sm border border-transparent bg-[#96bf6b] font-roboto-condensed text-[8px] uppercase leading-none text-white transition-all active:bg-[#7dac4b] active:shadow-[inset_0_0_10px_2px_#63893b] "
             type="button"
             onClick={addDiceGroup}
           >

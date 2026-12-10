@@ -56,7 +56,7 @@ export default function SpellCastControl({
 
   if (spellLevel === 0 || equipmentSpellConfig?.cost === 0) {
     return (
-      <span className="mx-0.5 block rounded-[3px] text-center text-[8px] uppercase text-[#75838b]">
+      <span className="mx-0.5 block rounded-sm text-center text-[8px] uppercase text-[#75838b]">
         {text.atWill}
       </span>
     );
@@ -98,7 +98,7 @@ export default function SpellCastControl({
       <button
         type="button"
         disabled={!canCast}
-        className="min-h-5.5 duration-50 inline-block w-full rounded-[3px] border border-transparent bg-theme-1 text-[8px] font-normal uppercase text-white transition-all hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa]"
+        className="min-h-5.5 duration-50 inline-block w-full rounded-sm border border-transparent bg-theme-1 text-[8px] font-normal uppercase text-white transition-all hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa]"
         onClick={handleCastButtonClick}
       >
         <span>
@@ -124,7 +124,7 @@ export default function SpellCastControl({
           <button
             type="button"
             disabled={!spellcasting.canCast}
-            className="min-h-5.5 p-1.25 duration-50 inline-block w-full rounded-[3px] border border-transparent bg-theme-1 text-[8px] font-normal uppercase text-white transition-all hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa]"
+            className="min-h-5.5 p-1.25 duration-50 inline-block w-full rounded-sm border border-transparent bg-theme-1 text-[8px] font-normal uppercase text-white transition-all hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa]"
             onClick={(e) => {
               handleCastFromPool(
                 e,
@@ -138,7 +138,7 @@ export default function SpellCastControl({
           <button
             type="button"
             disabled={!pactMagic.canCast}
-            className="min-h-5.5 p-1.25 duration-50 inline-block w-full rounded-[3px] border border-transparent bg-theme-1 text-[8px] font-normal uppercase text-white transition-all hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa]"
+            className="min-h-5.5 p-1.25 duration-50 inline-block w-full rounded-sm border border-transparent bg-theme-1 text-[8px] font-normal uppercase text-white transition-all hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa]"
             onClick={(e) => {
               handleCastFromPool(e, SpellSlotPoolType.PACT_MAGIC, pactMagic);
             }}

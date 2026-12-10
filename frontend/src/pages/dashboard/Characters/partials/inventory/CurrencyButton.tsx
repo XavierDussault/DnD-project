@@ -14,7 +14,7 @@ export default function CurrencyButton({ currency, onClick, text }: Props) {
   return (
     <div
       role="button"
-      className="rounded-[3px] text-black"
+      className="rounded-sm text-black"
       onClick={onClick}
       tabIndex={0}
       onKeyDown={(e) => handleKeyboardEvent(e, onClick)}

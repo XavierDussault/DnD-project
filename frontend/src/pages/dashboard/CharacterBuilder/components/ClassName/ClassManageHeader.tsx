@@ -40,7 +40,7 @@ function ClassManageHeader({
     <div className="flex items-center">
       <div className="float-left mr-2.5">
         <img
-          className="size-10 rounded-[3px]"
+          className="size-10 rounded-sm"
           src={characterClass?.imageUrl}
           alt=""
         />
