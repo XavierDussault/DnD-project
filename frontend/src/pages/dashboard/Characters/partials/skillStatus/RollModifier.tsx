@@ -8,6 +8,7 @@ interface Props {
   readonly hasDisadvantage: boolean;
   readonly bonus?: number;
   readonly className?: string;
+  readonly lang: string;
 }
 
 export default function RollModifier({
@@ -15,6 +16,7 @@ export default function RollModifier({
   hasDisadvantage,
   bonus,
   className,
+  lang,
 }: Props) {
   const renderBonusModifier = () => (
     <RollBonus className={className} bonus={bonus} />
@@ -24,13 +26,13 @@ export default function RollModifier({
     return (
       <>
         {hasDisadvantage && hasAdvantage && (
-          <AdvantageDisadvantage className={className} />
+          <AdvantageDisadvantage className={className} lang={lang} />
         )}
         {!hasDisadvantage && hasAdvantage && (
-          <Advantage className={className} />
+          <Advantage className={className} lang={lang} />
         )}
         {hasDisadvantage && !hasAdvantage && (
-          <Disadvantage className={className} />
+          <Disadvantage className={className} lang={lang} />
         )}
       </>
     );

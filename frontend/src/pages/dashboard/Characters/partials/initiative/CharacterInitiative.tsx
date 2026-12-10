@@ -3,6 +3,7 @@ import useScreenSize from "@/hooks/useScreenSize";
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
 import { isAbilityWithEquipmentDisadvantage } from "@/pages/dashboard/Equipment/utils/equipment-utils";
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { getAbilityScoreModifier } from "~dtos/constants/utils/abilities-utils";
 import { Character } from "~dtos/dto/character-dto";
 import { CharacterSheet } from "~dtos/dto/character-sheet";
@@ -59,6 +60,8 @@ export default function CharacterInitiative({
   text,
   equippedItems,
 }: Props) {
+  const { i18n } = useTranslation();
+  const lang = i18n.language;
   const { isSmallSize } = useScreenSize();
   const characterClasses = useCharacterClasses(character);
   const dexterityModifier = getAbilityScoreModifier(
@@ -82,6 +85,7 @@ export default function CharacterInitiative({
           hasAdvantage={hasAdvantage}
           hasDisadvantage={hasDisadvantage}
           className="mr-1.25"
+          lang={lang}
         />
         {text.label}
         <span className="ml-1.25 inline-flex align-middle font-roboto text-sm font-normal">
@@ -100,6 +104,7 @@ export default function CharacterInitiative({
     dexterityModifier,
     hasAdvantage,
     hasDisadvantage,
+    lang,
     modifierSign,
     text.label,
   ]);
@@ -127,6 +132,7 @@ export default function CharacterInitiative({
   const renderInitiativeButton = () => {
     return (
       <button
+        type="button"
         aria-haspopup="menu"
         className="md:h-8.5 box-border inline-flex cursor-pointer items-center justify-center rounded-sm border border-[#bfccd6] bg-transparent px-1.5 py-px text-white md:relative md:w-12 md:text-[#394b59]"
       >
@@ -155,6 +161,7 @@ export default function CharacterInitiative({
         <RollModifier
           hasAdvantage={hasAdvantage}
           hasDisadvantage={hasDisadvantage}
+          lang={lang}
         />
       </div>
       <div className="font-roboto-condensed text-[11px] font-bold uppercase">
@@ -183,6 +190,7 @@ export default function CharacterInitiative({
           <RollModifier
             hasAdvantage={hasAdvantage}
             hasDisadvantage={hasDisadvantage}
+            lang={lang}
           />
         </div>
       </section>

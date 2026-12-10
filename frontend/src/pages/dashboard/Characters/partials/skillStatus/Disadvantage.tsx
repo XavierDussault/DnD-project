@@ -4,12 +4,13 @@ import clsx from "clsx";
 
 interface Props {
   readonly className?: string;
+  readonly lang: string;
 }
 
-export default function Disadvantage({ className }: Props) {
+export default function Disadvantage({ className, lang }: Props) {
   return (
     <Tippy
-      content="Disadvantage"
+      content={lang === "en" ? "Disadvantage" : "Désavantage"}
       className={clsx("size-4.25 inline-block align-top", className)}
     >
       <DisadvantageIcon className="size-full" />

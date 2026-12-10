@@ -3,11 +3,13 @@ import RollModifier from "./RollModifier";
 interface AdjustmentsProps {
   readonly hasAdvantage: boolean;
   readonly hasDisadvantage: boolean;
+  readonly lang: string;
 }
 
 export default function SkillAdjustment({
   hasAdvantage,
   hasDisadvantage,
+  lang,
 }: AdjustmentsProps) {
   if (!hasAdvantage && !hasDisadvantage) {
     return null;
@@ -18,6 +20,7 @@ export default function SkillAdjustment({
       <RollModifier
         hasAdvantage={hasAdvantage}
         hasDisadvantage={hasDisadvantage}
+        lang={lang}
       />
     </div>
   );
