@@ -19,14 +19,14 @@ import {
   WeaponType,
 } from "~dtos/enums/equipment/weapon-classification";
 import useWeaponAttackModifier from "../../../hooks/useWeaponAttackModifier";
-import { getWeaponNotes } from "../../../utils/actionUtils";
 import {
   formatDamage,
   getVersatileDamage,
 } from "../../../utils/attackFormatUtils";
 import { DamageEntry } from "../../summary/DamageButton";
 import { DistanceValue, EmptyRangeValue } from "../../summary/DistanceValue";
-import { useEquipmentSlideover } from "../../summary/slideovers/useEquipmentSlideover";
+import { useEquipmentSlideover } from "../../summary/slideovers/inventory/useEquipmentSlideover";
+import WeaponNotes from "../../summary/WeaponNotes";
 import AttackRow, { MinMaxRangeValue } from "./AttackRow";
 
 interface Props {
@@ -77,19 +77,6 @@ export default function WeaponAttack({
     mappedItem,
     lang,
     text.equipments,
-  );
-
-  const notes = useMemo(
-    () =>
-      getWeaponNotes(
-        weapon,
-        equippedItem,
-        character,
-        equippedItems,
-        text,
-        lang,
-      ),
-    [weapon, equippedItem, character, equippedItems, text, lang],
   );
 
   const weaponAttackBonus = useMemo(() => {
@@ -169,7 +156,15 @@ export default function WeaponAttack({
       rangeCaption={reach ? text.reach : undefined}
       bonus={{ mode: "attack", value: weaponAttackBonus }}
       damage={damage}
-      notes={notes}
+      notes={
+        <WeaponNotes
+          weapon={weapon}
+          character={character}
+          equippedItems={equippedItems}
+          text={text}
+          lang={lang}
+        />
+      }
       text={text}
       onClick={openSlideover}
     />

@@ -1,20 +1,16 @@
 import Tippy from "@/components/Base/Tippy";
-import { ReactNode } from "react";
+import SpellCardText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellCardText";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import Spell from "~dtos/types/spell.type";
 import {
   getExtendsDuration,
   getScaledNumericWithDiff,
   hasScalingRule,
-} from "../../utils/spellsUtils";
-import AreaShapeIcon from "../AreaShapeIcon";
+} from "../../../utils/spellsUtils";
+import AreaShapeIcon from "../../AreaShapeIcon";
+import { buildChargesNote, NotePart } from "./notesUtils";
 
-export const SCALED_COLOR = "text-[#1c9aef]";
-
-export interface NotePart {
-  key: string;
-  node: ReactNode;
-}
+const SCALED_COLOR = "text-[#1c9aef]";
 
 const DURATION_UNIT_LABELS: Partial<Record<TimeUnit, string>> = {
   [TimeUnit.ROUND]: "Rnd",
@@ -22,7 +18,7 @@ const DURATION_UNIT_LABELS: Partial<Record<TimeUnit, string>> = {
   [TimeUnit.HOUR]: "h",
 };
 
-export function buildCountNote(
+function buildCountNote(
   kind: "rays" | "targets",
   baseCount: number | undefined,
   scaling: Spell["scaling"],
@@ -50,7 +46,7 @@ export function buildCountNote(
   };
 }
 
-export function buildDurationNote(
+function buildDurationNote(
   duration: Spell["duration"],
   concentration: boolean,
   lang: string,
@@ -118,7 +114,7 @@ export function buildAreaNote(
   };
 }
 
-export function buildExtendedDurationNote(
+function buildExtendedDurationNote(
   scaling: Spell["scaling"],
   characterLevel: number,
   spellLevel: number,
@@ -134,7 +130,7 @@ export function buildExtendedDurationNote(
   };
 }
 
-export function buildComponentsNote(
+function buildComponentsNote(
   components: Spell["components"]["values"],
 ): NotePart | null {
   if (components.length === 0) {
@@ -156,17 +152,59 @@ export function buildComponentsNote(
   };
 }
 
-export function buildChargesNote(
-  remainingCharges: number | undefined,
-  maxCharges: number | undefined,
-  label: string,
-): NotePart | null {
-  if (maxCharges === undefined || remainingCharges === undefined) {
-    return null;
-  }
-
-  return {
-    key: "charges",
-    node: <span>{`${label}: ${remainingCharges}/${maxCharges}`}</span>,
-  };
+export function getSpellNotesParts(
+  spell: Spell,
+  characterLevel: number,
+  spellLevel: number,
+  text: {
+    count: string;
+    targets: string;
+    extendedDuration: string;
+    charges: string;
+    spells: SpellCardText;
+  },
+  lang: string,
+  remainingCharges?: number,
+  maxCharges?: number,
+) {
+  return [
+    buildExtendedDurationNote(
+      spell.scaling,
+      characterLevel,
+      spellLevel,
+      text.extendedDuration,
+    ),
+    buildChargesNote(text.charges, remainingCharges, maxCharges),
+    buildCountNote(
+      "rays",
+      spell.baseCount,
+      spell.scaling,
+      text.count,
+      characterLevel,
+      spellLevel,
+    ),
+    buildCountNote(
+      "targets",
+      spell.baseCount,
+      spell.scaling,
+      text.targets,
+      characterLevel,
+      spellLevel,
+    ),
+    spell.duration &&
+      buildDurationNote(
+        spell.duration,
+        spell.concentration,
+        lang,
+        text.spells.description.values.duration,
+      ),
+    buildAreaNote(
+      spell.area,
+      spell.scaling,
+      characterLevel,
+      spellLevel,
+      text.spells.description.values.feet,
+    ),
+    buildComponentsNote(spell.components.values),
+  ].filter((part): part is NotePart => Boolean(part));
 }

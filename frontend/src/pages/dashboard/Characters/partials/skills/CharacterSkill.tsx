@@ -141,6 +141,7 @@ export default function CharacterSkill({
         <SkillAdjustment
           hasAdvantage={hasAdvantage}
           hasDisadvantage={hasDisadvantage}
+          lang={lang}
         />
       )}
 

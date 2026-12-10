@@ -196,31 +196,31 @@ export default function SensesSlideoverContent({
         </div>
       </CustomizableSection>
       <div>
-        <p className="mb-3.75 mx-0 mt-0">
+        <p>
           <b>{text.passiveChecks}</b>
           <br />
           {text.passiveChecksDescription}
         </p>
-        <p className="mb-3.75 mx-0 mt-0">{text.specialSenses}</p>
-        <p className="mb-3.75 mx-0 mt-0">
+        <p>{text.specialSenses}</p>
+        <p>
           <b>{text.sightsTypes.Blindsight}</b>
           <br />
           {text.blindsightDescription}
         </p>
-        <p className="mb-3.75 mx-0 mt-0">{text.eyelessCreatures}</p>
-        <p className="mb-3.75 mx-0 mt-0">{text.naturallyBlindMonster}</p>
-        <p className="mb-3.75 mx-0 mt-0">
+        <p>{text.eyelessCreatures}</p>
+        <p>{text.naturallyBlindMonster}</p>
+        <p>
           <b>{text.sightsTypes.Darkvision}</b>
           <br />
           {text.darkvisionDescription}{" "}
         </p>
-        <p className="mb-3.75 mx-0 mt-0">
+        <p>
           <b>{text.sightsTypes.Tremorsense}</b>
           <br />
           {text.tremorsenseDescription}
         </p>
-        <p className="mb-3.75 mx-0 mt-0">{text.tremorsenseUsage}</p>
-        <p className="mb-3.75 mx-0 mt-0">
+        <p>{text.tremorsenseUsage}</p>
+        <p>
           <b>{text.sightsTypes.Truesight}</b>
           <br />
           {text.truesightDescription}{" "}
