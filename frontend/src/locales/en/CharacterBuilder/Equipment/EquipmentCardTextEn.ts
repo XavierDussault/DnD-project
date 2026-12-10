@@ -68,7 +68,7 @@ export const EquipmentCardTextEn: EquipmentCardText = {
     charges: {
       charges: "Charges",
       confirm: ActionTextEn.confirm,
-      clear: "Clear",
+      clear: ActionTextEn.clear,
     },
     spells: {
       legacy,

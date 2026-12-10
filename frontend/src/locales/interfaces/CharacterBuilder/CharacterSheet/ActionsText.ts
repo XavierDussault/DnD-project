@@ -17,6 +17,7 @@ import SlotRechargeText from "./SlotRechargeText";
 
 export default interface ActionsText {
   actions: string;
+  attackPerAction: string;
   all: string;
   action: string;
   bonusAction: string;

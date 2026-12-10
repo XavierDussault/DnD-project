@@ -1,3 +1,4 @@
+import { ActionTextFr } from "@/locales/fr/ActionTextFr";
 import { AbilityTextFr } from "@/locales/fr/Character/AbilityTextFr";
 import { DamageTypeTextFr } from "@/locales/fr/Character/DamageTypeTextFr";
 import { MagicSchoolTextFr } from "@/locales/fr/Character/MagicSchoolTextFr";
@@ -84,7 +85,7 @@ export const SpellCardTextFr: SpellCardText = {
     learn: "Apprendre",
     prepare: "Préparer",
     unprepare: "Retirer",
-    remove: "Retirer",
+    remove: ActionTextFr.remove,
   },
   description: {
     legacy: legacyText,

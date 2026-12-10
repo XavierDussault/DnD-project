@@ -1,9 +1,9 @@
 import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
 import CharacterClassText from "../../Character/CharacterClassText";
-import MoneyTypeText from "../../Character/MoneyTypeShortText";
 import FormsText from "../../FormsText";
 import ModalPreviewText from "../../Modals/ModalPreviewText";
 import BackgroundNameText from "../Background/BackgroundNameText";
+import CurrencySectionText from "./CurrencySectionText";
 import EquipmentCardText from "./EquipmentCardText";
 
 export default interface BuilderEquipmentText {
@@ -70,13 +70,6 @@ export default interface BuilderEquipmentText {
       container: string;
     };
   };
-  currency: {
-    tabTitle: string;
-    totalInGPShort: string;
-    totalInGPLong: string;
-    currencyShort: MoneyTypeText;
-    currencyLong: MoneyTypeText;
-    currencyUpdated: string;
-  };
+  currency: CurrencySectionText;
   explanations: ExplanationSectionText[];
 }

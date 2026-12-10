@@ -1,10 +1,10 @@
 import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/Equipment/BuilderEquipmentText";
 import { ActionTextFr } from "../../ActionTextFr";
 import { CharacterClassTextFr } from "../../Character/CharacterClassTextFr";
-import { MoneyTypeTextLongFr } from "../../Character/MoneyTypeTextLongFr";
 import { MoneyTypeTextShortFr } from "../../Character/MoneyTypeTextShortFr";
 import { FormsTextFr } from "../../FormsTextFr";
 import { BackgroundNameTextFr } from "../Background/BackgroundNameTextFr";
+import { CurrencySectionTextFr } from "./CurrencySectionTextFr";
 import { EquipmentCardTextFr } from "./EquipmentCardTextFr";
 
 export const BuilderEquipmentTextFr: BuilderEquipmentText = {
@@ -80,14 +80,7 @@ export const BuilderEquipmentTextFr: BuilderEquipmentText = {
       container: "Conteneur",
     },
   },
-  currency: {
-    tabTitle: "Monnaie",
-    totalInGPShort: "Total en PO",
-    totalInGPLong: "Total de monnaie en PO",
-    currencyShort: MoneyTypeTextShortFr,
-    currencyLong: MoneyTypeTextLongFr,
-    currencyUpdated: "Monnaie mise à jour",
-  },
+  currency: CurrencySectionTextFr,
   explanations: [
     {
       title: "Choisir l’équipement",

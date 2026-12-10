@@ -7,4 +7,6 @@ export default interface ActionText {
   confirm: string;
   add: string;
   random: string;
+  clear: string;
+  remove: string;
 }

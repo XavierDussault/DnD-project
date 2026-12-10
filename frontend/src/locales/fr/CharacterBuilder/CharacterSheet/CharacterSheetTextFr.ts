@@ -2,6 +2,7 @@ import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterS
 import { AbilitiesTextFr } from "./AbilitiesTextFr";
 import { ActionsTextFr } from "./ActionsTextFr";
 import { ArmorClassTextFr } from "./ArmorClassTextFr";
+import { CharacterInventoryTextFr } from "./CharacterInventoryTextFr";
 import { CharacterSpellsTextFr } from "./CharacterSpellsTextFr";
 import { ConditionEntriesFr } from "./ConditionEntriesFr";
 import { ConditionsTextFr } from "./ConditionsTextFr";
@@ -40,4 +41,5 @@ export const CharacterSheetTextFr: CharacterSheetText = {
   },
   actions: ActionsTextFr,
   spells: CharacterSpellsTextFr,
+  inventory: CharacterInventoryTextFr,
 };
