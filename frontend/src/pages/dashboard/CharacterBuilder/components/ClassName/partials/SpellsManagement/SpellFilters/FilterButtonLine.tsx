@@ -1,5 +1,6 @@
 import FormLabel from "@/components/Base/Form/FormLabel";
 import Lucide from "@/components/Base/Lucide";
+import { DisplayMode } from "@/pages/dashboard/Characters/utils/enum/displayMode";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
 import clsx from "clsx";
 import { useState } from "react";
@@ -9,14 +10,14 @@ interface Props {
   readonly labelText: string;
   readonly buttonTexts: string[];
   readonly onClick: (value: string) => void;
-  readonly mode?: "regular" | "compact";
+  readonly mode?: DisplayMode;
 }
 
 export default function FilterButtonLine({
   labelText,
   buttonTexts,
   onClick,
-  mode = "regular",
+  mode = DisplayMode.REGULAR,
 }: Props) {
   const [isOpen, setIsOpen] = useState(true);
   const handleEvents = () => setIsOpen(!isOpen);
@@ -30,7 +31,7 @@ export default function FilterButtonLine({
           aria-checked={isOpen}
           className={clsx(
             "flex w-full cursor-pointer select-none list-none items-center gap-2 border-transparent bg-transparent text-left text-sm",
-            mode === "regular" && "font-medium xs:text-[15px]",
+            mode === DisplayMode.REGULAR && "font-medium xs:text-[15px]",
           )}
           onClick={handleEvents}
           onKeyDown={(e) => handleKeyboardEvent(e, handleEvents)}
@@ -47,7 +48,7 @@ export default function FilterButtonLine({
                 "m-0 cursor-pointer transition-all duration-300",
                 isOpen ? "" : "rotate-180",
               )}
-              size={mode === "regular" ? 24 : 18}
+              size={mode === DisplayMode.REGULAR ? 24 : 18}
               color="#a2acb2"
             />
           </div>

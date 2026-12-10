@@ -1,14 +1,16 @@
 import useScreenSize from "@/hooks/useScreenSize";
 import { clsx } from "clsx";
-import Equipment, { Armor, Weapon } from "~dtos/constants/equipment/equipment";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
-import { formatArmor } from "../../../ClassName/utils/classUtils";
 import TogglableLayout, {
   TogglableLayoutProps,
 } from "../../../TogglableLayout";
 import { EquipmentSectionIds } from "../../utils/equipment-section-ids";
-import { getEquipmentName, isLegacyItem } from "../../utils/equipmentUtils";
+import {
+  getEquipmentName,
+  getSubEquipmentInfos,
+  isLegacyItem,
+} from "../../utils/equipmentUtils";
 import AttunementIcon from "../AttunementIcon";
 import { EquipmentCardProps } from "./EquipmentCard";
 
@@ -84,47 +86,9 @@ export default function EquipmentHeader({
     return null;
   };
 
-  const getSubEquipmentInfos = (equipment: Equipment): string[] => {
-    const baseType = HEADER_TEXT.equipmentTypes[equipment.equipmentType];
-    const gearTypes = new Set<EquipmentType>([
-      EquipmentType.AMMUNITION,
-      EquipmentType.GEMSTONE,
-      EquipmentType.MOUNT,
-      EquipmentType.POISON,
-      EquipmentType.ARCANE_FOCUS,
-      EquipmentType.DRUIDIC_FOCUS,
-      EquipmentType.HOLY_SYMBOL,
-      EquipmentType.TOOL,
-      EquipmentType.VEHICLE_WATER,
-      EquipmentType.VEHICLE_LAND,
-      EquipmentType.VEHICLE_AIR,
-    ]);
-
-    if (equipment.equipmentType === EquipmentType.ARMOR) {
-      return [
-        HEADER_TEXT.armorCategories[(equipment as Armor).armorCategory.name],
-        formatArmor(HEADER_TEXT.armorTypes, lang, [
-          (equipment as Armor).armorCategory.armorType,
-        ]),
-      ];
-    }
-
-    if (equipment.equipmentType === EquipmentType.WEAPON) {
-      return [
-        baseType,
-        HEADER_TEXT.weaponGroups[(equipment as Weapon).weaponGroup.name],
-      ];
-    }
-
-    if (gearTypes.has(equipment.equipmentType)) {
-      return [HEADER_TEXT.gear, baseType];
-    }
-
-    return [baseType];
-  };
-
   const renderAddButton = (buttonText: string | null) => (
     <button
+      type="button"
       className={`min-w-10.75 min-[22px] p-1.25 duration-50 inline-block rounded-[3px] border border-[#96bf6b] bg-[#96bf6b] text-[8px] uppercase text-white transition-all hover:bg-[#96bf6b] hover:text-white hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] disabled:hover:shadow-none`}
       onClick={(e) => {
         e.stopPropagation();
@@ -137,6 +101,7 @@ export default function EquipmentHeader({
 
   const renderToggleEquipButton = (buttonText: string | null) => (
     <button
+      type="button"
       className={`min-w-10.75  min-h-5.5 p-1.25 duration-50 inline-block rounded-[3px] border border-[#96bf6b] text-[8px] uppercase transition-all hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] disabled:hover:shadow-none
         ${
           item.item.isEquipped
@@ -214,7 +179,11 @@ export default function EquipmentHeader({
 
           <div className="inline-block"></div>
           <div className="hidden flex-wrap overflow-hidden text-ellipsis text-xs font-normal leading-4 text-[#75838b] sm:flex">
-            <div> {getSubEquipmentInfos(item.equipment).join(" • ")}</div>
+            <div>
+              {getSubEquipmentInfos(item.equipment, lang, HEADER_TEXT).join(
+                " • ",
+              )}
+            </div>
           </div>
         </div>
         <div className="ml-auto">

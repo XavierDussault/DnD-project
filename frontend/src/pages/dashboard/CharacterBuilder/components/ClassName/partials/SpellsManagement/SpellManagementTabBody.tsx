@@ -1,4 +1,5 @@
 import SpellManagementText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellManagementText";
+import { DisplayMode } from "@/pages/dashboard/Characters/utils/enum/displayMode";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { SpellSectionIds } from "../../utils/spell-section-ids";
@@ -7,9 +8,9 @@ import { useCharacterSpellContext } from "../hooks/useCharacterSpellContext";
 import SpellSection from "./SpellSection";
 
 export default function SpellManagementTabBody({
-  mode = "regular",
+  mode = DisplayMode.REGULAR,
 }: Readonly<{
-  mode?: "regular" | "compact";
+  mode?: DisplayMode;
 }>) {
   const { t } = useTranslation("characterBuilder", {
     keyPrefix: "className",

@@ -2,6 +2,7 @@ import { InputField } from "@/components/Base/Form/InputField";
 import Lucide from "@/components/Base/Lucide";
 import SpellManagementText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellManagementText";
 import { filterWithLanguageQueryText } from "@/pages/dashboard/CharacterBuilder/builder.utils";
+import { DisplayMode } from "@/pages/dashboard/Characters/utils/enum/displayMode";
 import { useEffect, useState } from "react";
 import { SpellCastingMethod } from "~dtos/types/character-class.type";
 import Spell from "~dtos/types/spell.type";
@@ -17,7 +18,7 @@ interface Props {
   readonly maxSpells: number;
   readonly maxSpellLevel: number;
   readonly spellcastingMethod: SpellCastingMethod;
-  readonly mode?: "regular" | "compact";
+  readonly mode?: DisplayMode;
 }
 
 export default function SpellFilters({
@@ -29,7 +30,7 @@ export default function SpellFilters({
   maxSpells,
   maxSpellLevel,
   spellcastingMethod,
-  mode = "regular",
+  mode = DisplayMode.REGULAR,
 }: Props) {
   const [selectedLevels, setSelectedLevels] = useState<number[]>([]);
   const [queryFilter, setQueryFilter] = useState<string>("");
@@ -93,7 +94,7 @@ export default function SpellFilters({
           startContent={<Lucide icon="Search" />}
           placeholder={text.searchPlaceholder}
           onChange={(e) => setQueryFilter(e.target.value.trim())}
-          className={mode === "compact" ? "p-1.5" : undefined}
+          className={mode === DisplayMode.COMPACT ? "p-1.5" : undefined}
         />
       </div>
       <FilterButtonLine

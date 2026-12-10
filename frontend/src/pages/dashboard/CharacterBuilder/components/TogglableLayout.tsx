@@ -4,13 +4,14 @@ import useScreenSize from "@/hooks/useScreenSize";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
 import clsx from "clsx";
 import type { ReactNode } from "react";
+import { DisplayMode } from "../../Characters/utils/enum/displayMode";
 
 export interface TogglableLayoutProps {
   readonly onOpen: (value: boolean) => void;
   readonly isOpen: boolean;
   readonly isMissingValue?: boolean;
   readonly children?: ReactNode | null;
-  readonly mode?: "regular" | "compact";
+  readonly mode?: DisplayMode;
 }
 
 interface ModeStyles {
@@ -19,12 +20,12 @@ interface ModeStyles {
 }
 
 function getModeStyles(
-  mode: "regular" | "compact",
+  mode: DisplayMode,
   isOpen: boolean,
   isMissingValue: boolean,
   isXSmallSize: boolean,
 ): ModeStyles {
-  if (mode === "compact") {
+  if (mode === DisplayMode.COMPACT) {
     return {
       containerClass: "flex cursor-pointer items-center",
       chevronSize: 20,
@@ -47,7 +48,7 @@ export default function TogglableLayout({
   isOpen,
   isMissingValue = false,
   children = null,
-  mode = "regular",
+  mode = DisplayMode.REGULAR,
 }: TogglableLayoutProps) {
   const { isXSmallSize } = useScreenSize();
   const handleEvents = () => onOpen(!isOpen);

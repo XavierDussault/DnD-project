@@ -1,6 +1,7 @@
 import EmptyDataComponent from "@/components/EmptyDataComponent";
 import SpellCardText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellCardText";
 import useCharacterClass from "@/pages/dashboard/Characters/hooks/useCharacterClass";
+import { DisplayMode } from "@/pages/dashboard/Characters/utils/enum/displayMode";
 import { Character } from "~dtos/dto/character-dto";
 import { SpellCastingMethod } from "~dtos/types/character-class.type";
 import Spell from "~dtos/types/spell.type";
@@ -21,7 +22,7 @@ interface Props {
   readonly maxSpellLevel: number;
   readonly spellcastingMethod: SpellCastingMethod;
   readonly sectionId: SpellSectionIds;
-  readonly mode?: "regular" | "compact";
+  readonly mode?: DisplayMode;
 }
 
 export default function SpellList({
@@ -35,7 +36,7 @@ export default function SpellList({
   maxSpellLevel,
   spellcastingMethod,
   sectionId,
-  mode = "regular",
+  mode = DisplayMode.REGULAR,
 }: Props) {
   const { learnSpell, removeSpell } = useCharacterClass(character?.id);
   const { classLevel, subClass } = useCharacterClassContext();

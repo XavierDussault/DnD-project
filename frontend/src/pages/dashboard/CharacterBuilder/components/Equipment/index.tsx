@@ -31,48 +31,46 @@ function Main() {
     returnObjects: true,
   }) as BuilderEquipmentText;
 
-  if (isPending || inventoryPending) {
+  if (isPending || inventoryPending || !character || !inventory) {
     return <Loading />;
   }
 
   return (
     <div>
-      {character && (
-        <div>
-          <div className="mb-2.5 text-center text-2xl md:text-left">
-            {EQUIPMENT_PAGE_TEXT.title}
-          </div>
-          <InventoryFormProvider inventory={inventory}>
-            <div className="flex flex-col gap-2">
-              <StartingEquipmentSection
-                character={character}
-                inventory={inventory}
-                sectionText={EQUIPMENT_PAGE_TEXT.startingEquipment}
-                lang={lang}
-              />
-              <CurrentInventorySection
-                character={character}
-                inventory={inventory}
-                sectionText={EQUIPMENT_PAGE_TEXT.currentInventory}
-                lang={lang}
-              />
-              <OtherPossessionsSection
-                inventory={inventory}
-                sectionText={EQUIPMENT_PAGE_TEXT.otherPossessions}
-              />
-              <AddInventoryItemsSection
-                character={character}
-                sectionText={EQUIPMENT_PAGE_TEXT.addItems}
-                lang={lang}
-              />
-              <CurrencySection
-                inventory={inventory}
-                sectionText={EQUIPMENT_PAGE_TEXT.currency}
-              />
-            </div>
-          </InventoryFormProvider>
+      <div>
+        <div className="mb-2.5 text-center text-2xl md:text-left">
+          {EQUIPMENT_PAGE_TEXT.title}
         </div>
-      )}
+        <InventoryFormProvider inventory={inventory}>
+          <div className="flex flex-col gap-2">
+            <StartingEquipmentSection
+              character={character}
+              inventory={inventory}
+              sectionText={EQUIPMENT_PAGE_TEXT.startingEquipment}
+              lang={lang}
+            />
+            <CurrentInventorySection
+              character={character}
+              inventory={inventory}
+              sectionText={EQUIPMENT_PAGE_TEXT.currentInventory}
+              lang={lang}
+            />
+            <OtherPossessionsSection
+              inventory={inventory}
+              sectionText={EQUIPMENT_PAGE_TEXT.otherPossessions}
+            />
+            <AddInventoryItemsSection
+              character={character}
+              sectionText={EQUIPMENT_PAGE_TEXT.addItems}
+              lang={lang}
+            />
+            <CurrencySection
+              inventory={inventory}
+              sectionText={EQUIPMENT_PAGE_TEXT.currency}
+            />
+          </div>
+        </InventoryFormProvider>
+      </div>
     </div>
   );
 }

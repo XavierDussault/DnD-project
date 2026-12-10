@@ -1,3 +1,4 @@
+import { DisplayMode } from "@/pages/dashboard/Characters/utils/enum/displayMode";
 import { SpellSectionIds } from "../../utils/spell-section-ids";
 import SpellSectionBody from "./SpellSectionBody";
 import SpellSectionHeader from "./SpellSectionHeader";
@@ -9,7 +10,7 @@ interface Props {
   readonly handleEvent: (sectionId: string) => void;
   readonly isOpen: boolean;
   readonly hasFilters?: boolean;
-  readonly mode?: "regular" | "compact";
+  readonly mode?: DisplayMode;
 }
 
 export default function SpellSection({
@@ -19,7 +20,7 @@ export default function SpellSection({
   handleEvent,
   isOpen,
   hasFilters = true,
-  mode = "regular",
+  mode = DisplayMode.REGULAR,
 }: Props) {
   return (
     <div className="mt-1.5">

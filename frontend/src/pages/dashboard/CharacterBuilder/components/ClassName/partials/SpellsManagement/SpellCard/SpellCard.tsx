@@ -1,4 +1,5 @@
 import SpellCardText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellCardText";
+import { DisplayMode } from "@/pages/dashboard/Characters/utils/enum/displayMode";
 import { useState } from "react";
 import { SpellCastingMethod } from "~dtos/types/character-class.type";
 import Spell from "~dtos/types/spell.type";
@@ -18,7 +19,7 @@ export interface SpellCardProps {
   readonly onDeleteClicked: (spell: Spell) => void;
   readonly sectionId: SpellSectionIds;
   readonly alwaysReady: boolean;
-  readonly mode?: "regular" | "compact";
+  readonly mode?: DisplayMode;
 }
 export default function SpellCard({
   spell,
@@ -31,7 +32,7 @@ export default function SpellCard({
   onDeleteClicked,
   sectionId,
   alwaysReady,
-  mode = "regular",
+  mode = DisplayMode.REGULAR,
 }: SpellCardProps) {
   const [isOpen, setIsOpen] = useState(false);
 

@@ -1,5 +1,6 @@
 import useScreenSize from "@/hooks/useScreenSize";
 import SpellCardText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellCardText";
+import { DisplayMode } from "@/pages/dashboard/Characters/utils/enum/displayMode";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
 import clsx from "clsx";
 import TogglableLayout, {
@@ -14,13 +15,11 @@ interface Props extends SpellCardProps, TogglableLayoutProps {
   readonly text: SpellCardText;
 }
 
-type Mode = NonNullable<TogglableLayoutProps["mode"]>;
-
 const DISABLED_BUTTON_CLASS =
   "disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] disabled:hover:shadow-none";
 
-function getLearnButtonClass(mode: Mode) {
-  if (mode === "compact") {
+function getLearnButtonClass(mode: DisplayMode) {
+  if (mode === DisplayMode.COMPACT) {
     return clsx(
       "min-w-10.75 min-h-5.5 p-1.25 duration-50 inline-block rounded-[3px] border border-theme-1 bg-white text-[8px] uppercase text-theme-1 transition-all hover:bg-white hover:text-theme-1 hover:shadow-[inset_0_0_4px_2px_#e6e6e6]",
       DISABLED_BUTTON_CLASS,
@@ -32,13 +31,13 @@ function getLearnButtonClass(mode: Mode) {
   );
 }
 
-function getTogglePrepareButtonClass(mode: Mode, isAdded: boolean) {
+function getTogglePrepareButtonClass(mode: DisplayMode, isAdded: boolean) {
   const base = clsx(
     "min-w-10.75 min-h-5.5 p-1.25 duration-50 inline-block rounded-[3px] border text-[8px] uppercase transition-all",
     DISABLED_BUTTON_CLASS,
   );
 
-  if (mode === "compact") {
+  if (mode === DisplayMode.COMPACT) {
     return clsx(
       base,
       "border-theme-1 hover:shadow-[inset_0_0_4px_2px_#e6e6e6]",
@@ -57,8 +56,8 @@ function getTogglePrepareButtonClass(mode: Mode, isAdded: boolean) {
   );
 }
 
-function getDeleteButtonClass(mode: Mode) {
-  if (mode === "compact") {
+function getDeleteButtonClass(mode: DisplayMode) {
+  if (mode === DisplayMode.COMPACT) {
     return clsx(
       "min-w-10.75 min-h-5.5 p-1.25 duration-50 inline-block rounded-[3px] border border-theme-1 bg-theme-1 text-[8px] uppercase text-white transition-all hover:bg-[#9c2727] hover:text-white hover:shadow-[inset_0_0_10px_2px_#731d1d]",
       DISABLED_BUTTON_CLASS,
@@ -104,7 +103,7 @@ interface SpellActionButtonProps {
   readonly onDeleteClicked: Props["onDeleteClicked"];
   readonly sectionId: Props["sectionId"];
   readonly alwaysReady: Props["alwaysReady"];
-  readonly mode: Mode;
+  readonly mode: DisplayMode;
 }
 
 // All the button-variant branching lives here now — its own complexity budget.
@@ -186,14 +185,14 @@ function SpellActionButton({
 
 interface SpellNameBadgesProps {
   readonly spell: Props["spell"];
-  readonly mode: Mode;
+  readonly mode: DisplayMode;
 }
 
 // The concentration/ritual icon markup only differs in spacing/size by mode.
 function SpellNameBadges({ spell, mode }: SpellNameBadgesProps) {
   const wrapperClass =
-    mode === "compact" ? "ml-0.75 inline-flex" : "ml-1 inline-flex";
-  const iconClass = mode === "compact" ? "size-2.5" : "size-3";
+    mode === DisplayMode.COMPACT ? "ml-0.75 inline-flex" : "ml-1 inline-flex";
+  const iconClass = mode === DisplayMode.COMPACT ? "size-2.5" : "size-3";
 
   return (
     <>
@@ -216,11 +215,11 @@ function SpellNameBadges({ spell, mode }: SpellNameBadgesProps) {
 interface SpellMetaProps {
   readonly spell: Props["spell"];
   readonly headerText: SpellCardText["header"];
-  readonly mode: Mode;
+  readonly mode: DisplayMode;
 }
 
 function SpellMeta({ spell, headerText, mode }: SpellMetaProps) {
-  if (mode === "compact") {
+  if (mode === DisplayMode.COMPACT) {
     return (
       <>
         <span className="text-[color-mix(in_srgb,#12181c_60%,transparent)]">
@@ -266,11 +265,11 @@ export default function SpellHeader({
   onDeleteClicked,
   sectionId,
   alwaysReady,
-  mode = "regular",
+  mode = DisplayMode.REGULAR,
 }: Props) {
   const HEADER_TEXT = text.header;
   const { isXSmallSize } = useScreenSize();
-  const showSchoolIcon = mode === "regular" && !isXSmallSize;
+  const showSchoolIcon = mode === DisplayMode.REGULAR && !isXSmallSize;
 
   return (
     <TogglableLayout onOpen={onOpen} isOpen={isOpen} mode={mode}>
@@ -285,14 +284,14 @@ export default function SpellHeader({
       <div
         className={clsx(
           "flex w-full items-center leading-normal",
-          mode === "compact" ? "gap-1.25" : "gap-2",
+          mode === DisplayMode.COMPACT ? "gap-1.25" : "gap-2",
         )}
       >
         <div>
           <span
             className={clsx(
               "leading-none text-[#12181c]",
-              mode === "compact"
+              mode === DisplayMode.COMPACT
                 ? "text-[13px]"
                 : "text-[13px] xs:text-[15px] xs:leading-tight",
             )}

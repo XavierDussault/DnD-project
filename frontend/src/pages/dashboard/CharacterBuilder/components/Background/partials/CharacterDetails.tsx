@@ -1,10 +1,12 @@
 import { InputField } from "@/components/Base/Form/InputField";
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
-import { translateOptionText } from "@/pages/dashboard/CharacterBuilder/builder.utils";
+import {
+  formatCurrency,
+  translateOptionText,
+} from "@/pages/dashboard/CharacterBuilder/builder.utils";
 import { useState } from "react";
 import { LIFESTYLES } from "~dtos/constants/lifestyle";
 import { Character } from "~dtos/dto/character-dto";
-import Money from "~dtos/dto/money";
 import { Alignment } from "~dtos/enums/alignment";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
 import OptionSelect from "../../OptionSelect";
@@ -28,15 +30,6 @@ function CharacterDetails({
 }: Props) {
   const [isOpen, setIsOpen] = useState(false);
 
-  const formatCurrency = (cost: Money) => {
-    if (cost.value === 0) {
-      return "";
-    }
-
-    const moreValue = cost.value >= 10 ? "minimum" : "";
-    return `(${cost.value} ${cost.currency} ${moreValue})`;
-  };
-
   return (
     <div>
       <ToggableHeader
@@ -58,6 +51,7 @@ function CharacterDetails({
             lang={lang}
             label={text.characteristics.alignment}
             text={text.select}
+            sortOptions={false}
             optionGroup={{
               section: "background",
               type: "alignment",

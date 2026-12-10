@@ -1,10 +1,13 @@
+import { DisplayMode } from "@/pages/dashboard/Characters/utils/enum/displayMode";
+import { ReactNode } from "react";
 import CollapsibleSectionHeader from "../../CollapsibleSectionHeader";
 
 interface Props {
   readonly title: string;
-  readonly endContent?: string;
+  readonly endContent?: ReactNode;
   readonly isOpen: boolean;
   readonly onOpen: (value: boolean) => void;
+  readonly mode?: DisplayMode;
 }
 
 export default function EquipmentSectionHeader({
@@ -12,6 +15,7 @@ export default function EquipmentSectionHeader({
   endContent,
   isOpen,
   onOpen,
+  mode = DisplayMode.REGULAR,
 }: Props) {
   return (
     <CollapsibleSectionHeader
@@ -24,6 +28,7 @@ export default function EquipmentSectionHeader({
           <div className="font-roboto-condensed">{endContent}</div>
         ) : undefined
       }
+      mode={mode}
     />
   );
 }

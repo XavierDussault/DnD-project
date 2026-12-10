@@ -3,6 +3,7 @@ import useScreenSize from "@/hooks/useScreenSize";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
 import clsx from "clsx";
 import type { ReactNode } from "react";
+import { DisplayMode } from "../../Characters/utils/enum/displayMode";
 
 export interface SectionHeaderProps {
   readonly isOpen: boolean;
@@ -10,7 +11,7 @@ export interface SectionHeaderProps {
   readonly title: ReactNode;
   readonly extra?: ReactNode;
   readonly icon?: "chevron" | "atlas";
-  readonly mode?: "regular" | "compact";
+  readonly mode?: DisplayMode;
 }
 
 interface ModeStyles {
@@ -21,11 +22,11 @@ interface ModeStyles {
 }
 
 function getModeStyles(
-  mode: "regular" | "compact",
+  mode: DisplayMode,
   isOpen: boolean,
   isXSmallSize: boolean,
 ): ModeStyles {
-  if (mode === "compact") {
+  if (mode === DisplayMode.COMPACT) {
     return {
       borderClass: "border-l-[3px] border-l-theme-1",
       titleTextSize: "text-[13px]",
@@ -48,12 +49,12 @@ export default function CollapsibleSectionHeader({
   title,
   extra,
   icon = "chevron",
-  mode = "regular",
+  mode = DisplayMode.REGULAR,
 }: SectionHeaderProps) {
   const { isXSmallSize } = useScreenSize();
   const toggle = () => onOpen(!isOpen);
   const styles = getModeStyles(mode, isOpen, isXSmallSize);
-  const showAtlasIcon = mode === "regular" && icon === "atlas";
+  const showAtlasIcon = mode === DisplayMode.REGULAR && icon === "atlas";
 
   return (
     <div

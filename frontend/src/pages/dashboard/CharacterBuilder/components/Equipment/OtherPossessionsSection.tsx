@@ -6,12 +6,12 @@ import EquipmentSectionBody from "./partials/EquipmentSectionBody";
 import EquipmentSectionHeader from "./partials/EquipmentSectionHeader";
 import PossessionsModal from "./partials/PossessionsModal";
 interface Props {
-  readonly inventory?: Inventory;
+  readonly inventory: Inventory;
   readonly sectionText: BuilderEquipmentText["otherPossessions"];
 }
 
 export default function OtherPossessionsSection({
-  inventory = undefined,
+  inventory,
   sectionText,
 }: Props) {
   const [isOpen, setIsOpen] = useState(false);

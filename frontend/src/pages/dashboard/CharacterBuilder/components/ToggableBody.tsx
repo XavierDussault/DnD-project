@@ -1,10 +1,11 @@
 import clsx from "clsx";
 import type { ReactNode } from "react";
+import { DisplayMode } from "../../Characters/utils/enum/displayMode";
 
 interface Props {
   readonly isOpen: boolean;
   readonly children?: ReactNode | null;
-  readonly mode?: "regular" | "compact";
+  readonly mode?: DisplayMode;
 }
 
 interface ModeStyles {
@@ -14,8 +15,8 @@ interface ModeStyles {
   openContentClass: string;
 }
 
-function getModeStyles(mode: "regular" | "compact"): ModeStyles {
-  if (mode === "compact") {
+function getModeStyles(mode: DisplayMode): ModeStyles {
+  if (mode === DisplayMode.COMPACT) {
     return {
       containerClass:
         "mt-1.25 group relative mb-4 border border-[#white] bg-[#f9f9f9] p-2.5 text-sm transition-all duration-200",
@@ -41,7 +42,7 @@ function getModeStyles(mode: "regular" | "compact"): ModeStyles {
 export default function ToggableBody({
   isOpen,
   children = null,
-  mode = "regular",
+  mode = DisplayMode.REGULAR,
 }: Props) {
   const styles = getModeStyles(mode);
 

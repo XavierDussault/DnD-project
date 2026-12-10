@@ -1,5 +1,6 @@
 import SpellManagementText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellManagementText";
 import useCharacterEquippedItems from "@/pages/dashboard/Characters/hooks/useCharacterEquippedItems";
+import { DisplayMode } from "@/pages/dashboard/Characters/utils/enum/displayMode";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { getFilteredSpells } from "~dtos/constants/spells/spell.options";
@@ -20,13 +21,13 @@ import SpellList from "./SpellList";
 interface Props {
   readonly hasFilters: boolean;
   readonly sectionId: SpellSectionIds;
-  readonly mode?: "regular" | "compact";
+  readonly mode?: DisplayMode;
 }
 
 export default function SpellSectionBody({
   hasFilters,
   sectionId,
-  mode = "regular",
+  mode = DisplayMode.REGULAR,
 }: Props) {
   const {
     character,

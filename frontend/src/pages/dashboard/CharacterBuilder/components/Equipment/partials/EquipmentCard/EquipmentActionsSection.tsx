@@ -3,8 +3,10 @@ import { useFormContext } from "@/hooks/useFormContext";
 import EquipmentCardText from "@/locales/interfaces/CharacterBuilder/Equipment/EquipmentCardText";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
 import clsx from "clsx";
-import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
-import { CharacterEquipmentItem } from "../../utils/equipmentUtils";
+import {
+  canEquipItem,
+  CharacterEquipmentItem,
+} from "../../utils/equipmentUtils";
 
 interface Props {
   readonly item: CharacterEquipmentItem;
@@ -49,23 +51,9 @@ export default function EquipmentActionsSection({
 
   const maxValue = isReadonly ? 10 : 100000;
 
-  const equipableItemTypes = new Set([
-    EquipmentType.ARMOR,
-    EquipmentType.WEAPON,
-    EquipmentType.AMMUNITION,
-    EquipmentType.ROD,
-    EquipmentType.STAFF,
-    EquipmentType.WAND,
-    EquipmentType.WONDROUS_ITEM,
-    EquipmentType.RING,
-    EquipmentType.MOUNT,
-    EquipmentType.VEHICLE_AIR,
-    EquipmentType.VEHICLE_LAND,
-    EquipmentType.VEHICLE_WATER,
-  ]);
-
   const renderToggleEquipButton = () => (
     <button
+      type="button"
       className={`min-w-10.75 min-h-5.5 p-1.25 duration-50 inline-block rounded-[3px] border border-[#96bf6b] text-[8px] uppercase transition-all hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] disabled:hover:shadow-none
         ${
           isEquipped
@@ -92,6 +80,7 @@ export default function EquipmentActionsSection({
             <div className="flex items-center">
               <div>
                 <button
+                  type="button"
                   className={clsx([
                     "duration-50 m-0 inline-block rounded-[3px] border border-transparent bg-[#96bf6b] px-2 py-1.5 align-baseline font-roboto-condensed text-[10px] uppercase text-white transition-all ",
                     "opacity-100 disabled:bg-[#eaeaea] disabled:text-[#777]",
@@ -124,6 +113,7 @@ export default function EquipmentActionsSection({
               </div>
               <div>
                 <button
+                  type="button"
                   className={clsx([
                     "duration-50 m-0 inline-block rounded-[3px] border border-transparent bg-[#96bf6b] px-2 py-1.5 align-baseline font-roboto-condensed text-[10px] uppercase text-white transition-all ",
                     "opacity-100 disabled:bg-[#eaeaea] disabled:text-[#777]",
@@ -143,6 +133,7 @@ export default function EquipmentActionsSection({
 
           <div>
             <button
+              type="button"
               className="py-2.25 px-3.75 duration-50 inline-block rounded-[3px] border border-[#96bf6b] bg-[#96bf6b] text-[10px] uppercase text-white transition-all hover:bg-[#96bf6b] hover:text-white hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] disabled:hover:shadow-none"
               onClick={(e) => {
                 e.stopPropagation();
@@ -158,8 +149,7 @@ export default function EquipmentActionsSection({
       )}
       {!isReadonly && (
         <>
-          {equipableItemTypes.has(item.equipment.equipmentType) &&
-            renderToggleEquipButton()}
+          {canEquipItem(item) && renderToggleEquipButton()}
           <div
             className="flex cursor-pointer items-center text-xs"
             onClick={onRemoveClicked}

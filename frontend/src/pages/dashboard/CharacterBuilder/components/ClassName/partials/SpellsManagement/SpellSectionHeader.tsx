@@ -1,3 +1,4 @@
+import { DisplayMode } from "@/pages/dashboard/Characters/utils/enum/displayMode";
 import CollapsibleSectionHeader from "../../../CollapsibleSectionHeader";
 
 interface Props {
@@ -5,7 +6,7 @@ interface Props {
   readonly handleEvent: () => void;
   readonly text: string;
   readonly extra?: string;
-  readonly mode?: "regular" | "compact";
+  readonly mode?: DisplayMode;
 }
 
 export default function SpellSectionHeader({
@@ -13,7 +14,7 @@ export default function SpellSectionHeader({
   handleEvent,
   text,
   extra = "",
-  mode = "regular",
+  mode = DisplayMode.REGULAR,
 }: Props) {
   return (
     <CollapsibleSectionHeader

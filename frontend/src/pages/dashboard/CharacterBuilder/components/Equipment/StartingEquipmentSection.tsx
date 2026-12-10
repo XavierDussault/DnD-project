@@ -15,14 +15,14 @@ import StartingGold from "./partials/StartingGold";
 
 interface Props {
   readonly character: Character;
-  readonly inventory?: Inventory;
+  readonly inventory: Inventory;
   readonly sectionText: BuilderEquipmentText["startingEquipment"];
   readonly lang: string;
 }
 
 export default function StartingEquipmentSection({
   character,
-  inventory = undefined,
+  inventory,
   sectionText,
   lang,
 }: Props) {
