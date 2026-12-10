@@ -64,9 +64,7 @@ export default function ExtraProficienciesSection({
           section.display.length > 0 && (
             <div key={section.key}>
               <div>
-                <h2 className="my-2.5 font-roboto-condensed text-xl font-bold uppercase">
-                  {section.title}
-                </h2>
+                <h2>{section.title}</h2>
               </div>
               <div className="mb-7.5 ml-2.5">
                 {section.display.map((proficiency, index) => (

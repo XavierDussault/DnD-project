@@ -20,9 +20,7 @@ export default function InitiativeSlideoverContent({
   return (
     <>
       <div className="my-2.5 border-y border-theme-1/60 py-2.5">
-        <p className="mb-3.75 mx-0 mt-0">
-          {text.slideover.scoreCalculationDescription}
-        </p>
+        <p>{text.slideover.scoreCalculationDescription}</p>
         <div>
           <span className="text-[#75838b]">
             {text.slideover.initiativeScore}:{" "}
@@ -65,12 +63,12 @@ export default function InitiativeSlideoverContent({
         </div>
       </div>
       <div>
-        <p className="mb-3.75 mx-0 mt-0">{text.slideover.objective}</p>
-        <p className="mb-3.75 mx-0 mt-0">{parse(text.slideover.surprise)}</p>
-        <p className="mb-3.75 mx-0 mt-0">{parse(text.slideover.order)}</p>
-        <p className="mb-3.75 mx-0 mt-0">{parse(text.slideover.ties)}</p>
+        <p>{text.slideover.objective}</p>
+        <p>{parse(text.slideover.surprise)}</p>
+        <p>{parse(text.slideover.order)}</p>
+        <p>{parse(text.slideover.ties)}</p>
         <hr />
-        <p className="mb-3.75 mx-0 mt-0">{text.slideover.replacementRule}</p>
+        <p>{text.slideover.replacementRule}</p>
       </div>
     </>
   );

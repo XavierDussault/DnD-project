@@ -162,12 +162,12 @@ export default function SavingThrowAbilitySlideoverContent({
         </div>
       </CustomizableSection>
       <div className="mt-2.5">
-        <p className="mb-3.75 mx-0 mt-0">{text.slideover.description}</p>
-        <p className="mb-3.75 mx-0 mt-0">{text.slideover.howToRoll}</p>
-        <p className="mb-3.75 mx-0 mt-0">{text.slideover.modifiers}</p>
-        <p className="mb-3.75 mx-0 mt-0">{text.slideover.proficiencies}</p>
-        <p className="mb-3.75 mx-0 mt-0">{text.slideover.difficultyClass}</p>
-        <p className="mb-3.75 mx-0 mt-0">{text.slideover.resultOutcome}</p>
+        <p>{text.slideover.description}</p>
+        <p>{text.slideover.howToRoll}</p>
+        <p>{text.slideover.modifiers}</p>
+        <p>{text.slideover.proficiencies}</p>
+        <p>{text.slideover.difficultyClass}</p>
+        <p>{text.slideover.resultOutcome}</p>
       </div>
     </>
   );

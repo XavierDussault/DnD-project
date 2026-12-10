@@ -11,7 +11,7 @@ export default function DeathSavingThrowRules({ text }: Props) {
       <h2 className="my-2.5 font-roboto-condensed text-lg font-bold uppercase">
         {text.deathSavingThrowsRules.title}
       </h2>
-      <div className="[&_p]:mb-3.75">
+      <div>
         <p>{parse(text.deathSavingThrowsRules.description)}</p>
         <hr />
         <p>{text.deathSavingThrowsRules.whenToRoll}</p>

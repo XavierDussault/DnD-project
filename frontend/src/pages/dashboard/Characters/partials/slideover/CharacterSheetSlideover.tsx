@@ -234,7 +234,7 @@ export function CharacterSheetSlideoverProvider({ children }: Props) {
                   </Slideover.Title>
                 )}
 
-                <Slideover.Description>
+                <Slideover.Description className="[&_p]:mb-3.75 [&_h2]:my-2.5 [&_h2]:font-roboto-condensed [&_h2]:text-xl [&_h2]:font-bold [&_h2]:uppercase [&_p]:mx-0 [&_p]:mt-0">
                   {activeSlider?.content}
                 </Slideover.Description>
 

@@ -1,4 +1,3 @@
-// useSlideoverManager.ts
 import { useCallback } from "react";
 import { useCharacterSheetSlideover } from "./useCharacterSheetSlideover";
 import { useSlideoverContent } from "./useSlideoverContent";

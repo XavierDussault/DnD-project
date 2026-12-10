@@ -8,15 +8,13 @@ interface Props {
 export default function ProficiencyBonusSlideoverContent({ text }: Props) {
   return (
     <div>
-      <p className="mb-3.75 mx-0 mt-0">{text.slideover.characterBonus}</p>
-
+      <p>{text.slideover.characterBonus}</p>
       {parse(text.slideover.scalingTable)}
-
-      <p className="mb-3.75 mx-0 mt-0">{text.slideover.monsterBonus}</p>
-      <p className="mb-3.75 mx-0 mt-0">{text.slideover.usesLimit}</p>
-      <p className="mb-3.75 mx-0 mt-0">{text.slideover.bonusFactor}</p>
-      <p className="mb-3.75 mx-0 mt-0">{text.slideover.otherFactors}</p>
-      <p className="mb-3.75 mx-0 mt-0">{text.slideover.generalRules}</p>
+      <p>{text.slideover.monsterBonus}</p>
+      <p>{text.slideover.usesLimit}</p>
+      <p>{text.slideover.bonusFactor}</p>
+      <p>{text.slideover.otherFactors}</p>
+      <p>{text.slideover.generalRules}</p>
     </div>
   );
 }

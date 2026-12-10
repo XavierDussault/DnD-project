@@ -1,6 +1,7 @@
 import CharacterClassText from "@/locales/interfaces/Character/CharacterClassText";
 import { useCharacterSpellContext } from "@/pages/dashboard/CharacterBuilder/components/ClassName/partials/hooks/useCharacterSpellContext";
 import SpellManagementTabBody from "@/pages/dashboard/CharacterBuilder/components/ClassName/partials/SpellsManagement/SpellManagementTabBody";
+import { DisplayMode } from "@/pages/dashboard/Characters/utils/enum/displayMode";
 
 interface Props {
   readonly text: CharacterClassText;
@@ -24,7 +25,7 @@ export default function ClassSpellManagement({ text }: Props) {
           </div>
         </div>
       </div>
-      <SpellManagementTabBody mode="compact" />
+      <SpellManagementTabBody mode={DisplayMode.COMPACT} />
     </>
   );
 }

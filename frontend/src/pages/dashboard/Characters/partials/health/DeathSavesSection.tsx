@@ -37,9 +37,7 @@ export default function DeathSavesSection({ characterSheet, text }: Props) {
   return (
     <div className="mt-2.5 flex flex-col border-b border-theme-1/60 pb-5">
       <div className="flex flex-row items-center justify-between">
-        <h2 className="my-2.5 font-roboto-condensed text-xl font-bold uppercase">
-          {text.deathSaves}
-        </h2>
+        <h2>{text.deathSaves}</h2>
       </div>
       <div className="mt-1.25 flex flex-row items-center justify-between">
         <div className="flex flex-col">

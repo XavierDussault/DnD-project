@@ -1,5 +1,6 @@
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
 import CollapsibleSectionHeader from "@/pages/dashboard/CharacterBuilder/components/CollapsibleSectionHeader";
+import { DisplayMode } from "@/pages/dashboard/Characters/utils/enum/displayMode";
 
 interface Props {
   readonly spellSlots: Record<number, number>;
@@ -21,7 +22,7 @@ export default function SpellSlotsManagementHeader({
       isOpen={isOpen}
       onOpen={onOpen}
       title={title}
-      mode="compact"
+      mode={DisplayMode.COMPACT}
       extra={
         <div className="pr-1.25 test-center flex">
           {Object.entries(spellSlots).map(([level, count]) => (

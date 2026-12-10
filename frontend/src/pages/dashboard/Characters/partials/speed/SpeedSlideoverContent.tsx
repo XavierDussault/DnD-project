@@ -123,9 +123,7 @@ export default function SpeedSlideoverContent({
         </div>
       </div>
       <CustomizableSection title={text.slideover.customizationTitle}>
-        <h2 className="my-2.5 font-roboto-condensed text-xl font-bold uppercase">
-          {text.slideover.overrideSpeeds}
-        </h2>
+        <h2>{text.slideover.overrideSpeeds}</h2>
         <div className="mt-1.25 mb-2.5 border border-[#eaeaea] bg-[#f9f9f9] p-2.5">
           <div className="flex flex-col gap-2">
             {Object.entries(characterSheet.speeds)
@@ -172,9 +170,7 @@ export default function SpeedSlideoverContent({
                 </div>
               ))}
           </div>
-          <h2 className="my-2.5 font-roboto-condensed text-xl font-bold uppercase">
-            {text.slideover.setMovementDisplay}
-          </h2>
+          <h2>{text.slideover.setMovementDisplay}</h2>
           <CustomSelect
             id={`speeds.display`}
             options={getSpeedTypesOptions(text.speedTypes)}
@@ -194,16 +190,14 @@ export default function SpeedSlideoverContent({
         </div>
       </CustomizableSection>
       <div>
-        <p className="mb-3.75 mx-0 mt-0">{text.slideover.description}</p>
-        <p className="mb-3.75 mx-0 mt-0">
-          {text.slideover.otherSpeedDescription}
-        </p>
-        <p className="mb-3.75 mx-0 mt-0">{text.slideover.usingStrength}</p>
-        <p className="mb-3.75 mx-0 mt-0">{parse(text.slideover.longJump)}</p>
-        <p className="mb-3.75 mx-0 mt-0">{text.slideover.jumpingRule}</p>
-        <p className="mb-3.75 mx-0 mt-0">{text.slideover.jumpLanding}</p>
-        <p className="mb-3.75 mx-0 mt-0">{parse(text.slideover.highJump)}</p>
-        <p className="mb-3.75 mx-0 mt-0">{text.slideover.reach}</p>
+        <p>{text.slideover.description}</p>
+        <p>{text.slideover.otherSpeedDescription}</p>
+        <p>{text.slideover.usingStrength}</p>
+        <p>{parse(text.slideover.longJump)}</p>
+        <p>{text.slideover.jumpingRule}</p>
+        <p>{text.slideover.jumpLanding}</p>
+        <p>{parse(text.slideover.highJump)}</p>
+        <p>{text.slideover.reach}</p>
       </div>
     </>
   );

@@ -31,9 +31,7 @@ export default function SavingThrowsSlideoverContent({
       </div>
       {modifierEntries.length > 0 && (
         <div className="gap-y-1.25 my-2.5 flex flex-col border-b border-theme-1/60 pb-2.5">
-          <h2 className="my-2.5 font-roboto-condensed text-xl font-bold uppercase">
-            {text.slideover.savingThrowModifiers}
-          </h2>
+          <h2>{text.slideover.savingThrowModifiers}</h2>
           <div className="gap-1.25 flex flex-col">
             {modifierEntries.map((entry, i) => (
               <ModifierEntryRow

@@ -44,9 +44,7 @@ export default function ProficienciesSlideoverContent({
   return (
     <>
       <ExtraProficienciesSection characterSheet={characterSheet} text={text} />
-      <h2 className="my-2.5 font-roboto-condensed text-xl font-bold uppercase">
-        {text.slideover.addNewProficiencies}
-      </h2>
+      <h2>{text.slideover.addNewProficiencies}</h2>
       <NewProficiencySelector
         proficiencies={characterSheet.proficiencies}
         text={text}
