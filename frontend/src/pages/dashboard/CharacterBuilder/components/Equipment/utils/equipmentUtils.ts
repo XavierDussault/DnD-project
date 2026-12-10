@@ -1,5 +1,8 @@
+import ArmorCategoryText from "@/locales/interfaces/CharacterBuilder/Equipment/ArmorCategoryText";
+import ArmorText from "@/locales/interfaces/CharacterBuilder/Equipment/ArmorText";
 import { AllEquipmentNamesText } from "@/locales/interfaces/CharacterBuilder/Equipment/EquipmentCardText";
 import EquipmentTypeText from "@/locales/interfaces/CharacterBuilder/Equipment/EquipmentTypeText";
+import WeaponsText from "@/locales/interfaces/CharacterBuilder/Equipment/WeaponsText";
 import Equipment, { Armor, Weapon } from "~dtos/constants/equipment/equipment";
 import { Character } from "~dtos/dto/character-dto";
 import { CharacterSheet } from "~dtos/dto/character-sheet";
@@ -10,13 +13,42 @@ import { MoneyType } from "~dtos/enums/money-type";
 import { Vehicle } from "~dtos/types/tool.type";
 import { getReferenceBuff } from "~dtos/utils/buffsUtils";
 import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
+import { formatArmor } from "../../ClassName/utils/classUtils";
+
+export const ROOT_CONTAINER_ID = "ROOT";
+
+const EQUIPABLE_ITEM_TYPES = new Set([
+  EquipmentType.ARMOR,
+  EquipmentType.WEAPON,
+  EquipmentType.AMMUNITION,
+  EquipmentType.ROD,
+  EquipmentType.STAFF,
+  EquipmentType.WAND,
+  EquipmentType.WONDROUS_ITEM,
+  EquipmentType.RING,
+  EquipmentType.MOUNT,
+  EquipmentType.VEHICLE_AIR,
+  EquipmentType.VEHICLE_LAND,
+  EquipmentType.VEHICLE_WATER,
+]);
 
 export type CharacterEquipmentItem = {
   item: EquipmentItem;
   equipment: Equipment;
   hasParentContainer: boolean;
   isContainer: boolean;
-  parentName?: string;
+  parentId: string;
+  parentName: string;
+};
+
+export type ContainerGroup = {
+  id: string;
+  name: string;
+  equipment?: Equipment;
+  items: CharacterEquipmentItem[];
+  quantity: number;
+  weight: number;
+  capacity?: number;
 };
 
 const RARITY_ORDER: Record<Rarity, number> = {
@@ -28,22 +60,61 @@ const RARITY_ORDER: Record<Rarity, number> = {
   [Rarity.ARTIFACT]: 5,
 };
 
+export function canEquipItem(item: CharacterEquipmentItem) {
+  return EQUIPABLE_ITEM_TYPES.has(item.equipment.equipmentType);
+}
+
 export function isLegacyItem(equipment: Equipment): boolean {
   return equipment.edition === 2014;
 }
 
-export function getTotalInGoldPieces(currency?: Record<MoneyType, number>) {
-  if (!currency) {
-    return 0;
+export function getSubEquipmentInfos(
+  equipment: Equipment,
+  lang: string,
+  text: {
+    equipmentTypes: EquipmentTypeText;
+    armorCategories: ArmorCategoryText;
+    armorTypes: ArmorText;
+    weaponGroups: WeaponsText;
+    gear: string;
+  },
+): string[] {
+  const baseType = text.equipmentTypes[equipment.equipmentType];
+  const gearTypes = new Set<EquipmentType>([
+    EquipmentType.AMMUNITION,
+    EquipmentType.GEMSTONE,
+    EquipmentType.MOUNT,
+    EquipmentType.POISON,
+    EquipmentType.ARCANE_FOCUS,
+    EquipmentType.DRUIDIC_FOCUS,
+    EquipmentType.HOLY_SYMBOL,
+    EquipmentType.TOOL,
+    EquipmentType.VEHICLE_WATER,
+    EquipmentType.VEHICLE_LAND,
+    EquipmentType.VEHICLE_AIR,
+  ]);
+
+  if (equipment.equipmentType === EquipmentType.ARMOR) {
+    return [
+      text.armorCategories[(equipment as Armor).armorCategory.name],
+      formatArmor(text.armorTypes, lang, [
+        (equipment as Armor).armorCategory.armorType,
+      ]),
+    ];
   }
 
-  const cp = currency[MoneyType.COPPER] ?? 0;
-  const sp = currency[MoneyType.SILVER] ?? 0;
-  const ep = currency[MoneyType.ELECTRUM] ?? 0;
-  const gp = currency[MoneyType.GOLD] ?? 0;
-  const pp = currency[MoneyType.PLATINUM] ?? 0;
+  if (equipment.equipmentType === EquipmentType.WEAPON) {
+    return [
+      baseType,
+      text.weaponGroups[(equipment as Weapon).weaponGroup.name],
+    ];
+  }
 
-  return Math.floor(gp + cp / 100 + sp / 10 + ep / 2 + pp * 10);
+  if (gearTypes.has(equipment.equipmentType)) {
+    return [text.gear, baseType];
+  }
+
+  return [baseType];
 }
 
 export function createUnownedEquipmentItem(
@@ -51,9 +122,17 @@ export function createUnownedEquipmentItem(
 ): CharacterEquipmentItem {
   return {
     equipment,
-    item: { id: "", isEquipped: false, quantity: 0, name: "" },
+    item: {
+      id: "",
+      isEquipped: false,
+      quantity: 0,
+      name: "",
+      isAttuned: false,
+    },
     isContainer: false,
     hasParentContainer: false,
+    parentId: ROOT_CONTAINER_ID,
+    parentName: ROOT_CONTAINER_ID,
   };
 }
 
@@ -67,7 +146,8 @@ export const mapToCharacterEquipmentItem = (
     equipment: Equipment,
     hasParentContainer: boolean,
     isContainer: boolean,
-    parentName?: string,
+    parentId: string,
+    parentName: string,
   ) => {
     for (let i = 0; i < (item.quantity ?? 1); i += 1) {
       result.push({
@@ -75,6 +155,7 @@ export const mapToCharacterEquipmentItem = (
         equipment,
         hasParentContainer,
         isContainer,
+        parentId,
         parentName,
       });
     }
@@ -83,11 +164,12 @@ export const mapToCharacterEquipmentItem = (
   const handleItem = (
     item: EquipmentItem & { content?: EquipmentItem[] },
     equipment: Equipment,
-    containerKey: string,
+    containerName: string,
+    containerId: string,
     hasParentContainer: boolean,
   ) => {
     if (item.content?.length) {
-      processItems(item.content, String(item.name), true);
+      processItems(item.content, item.name, item.id, true);
     }
 
     if (equipment.canStack) {
@@ -95,23 +177,26 @@ export const mapToCharacterEquipmentItem = (
         item,
         equipment,
         hasParentContainer,
-        isContainer: !!item.content?.length,
-        parentName: hasParentContainer ? containerKey : undefined,
+        isContainer: equipment.isContainer,
+        parentName: containerName,
+        parentId: containerId,
       });
     } else {
       pushNonStackable(
         item,
         equipment,
         hasParentContainer,
-        !!item.content?.length,
-        hasParentContainer ? containerKey : undefined,
+        equipment.isContainer,
+        containerName,
+        containerId,
       );
     }
   };
 
   const processItems = (
     items: EquipmentItem[],
-    containerKey: string,
+    containerName: string,
+    containerId: string,
     hasParentContainer: boolean,
   ) => {
     items.forEach((item) => {
@@ -120,13 +205,29 @@ export const mapToCharacterEquipmentItem = (
         return;
       }
 
-      handleItem(item, equipment, containerKey, hasParentContainer);
+      handleItem(
+        item,
+        equipment,
+        containerName,
+        containerId,
+        hasParentContainer,
+      );
     });
   };
 
-  processItems(inventoryItems, "ROOT", false);
+  processItems(inventoryItems, ROOT_CONTAINER_ID, ROOT_CONTAINER_ID, false);
   return result;
 };
+
+export function getCoinWeight(
+  currency: Record<MoneyType, number>,
+  ignoreCoinWeight: boolean,
+) {
+  if (ignoreCoinWeight) {
+    return 0;
+  }
+  return Object.values(currency).reduce((sum, value) => sum + value, 0) * 0.02;
+}
 
 export function getTotalWeight(
   items: {
@@ -135,14 +236,17 @@ export function getTotalWeight(
     isContainer: boolean;
     hasParentContainer: boolean;
   }[],
+  ignoreCoinWeight: boolean,
+  currency: Record<MoneyType, number>,
 ) {
+  const currencyWeight = getCoinWeight(currency, ignoreCoinWeight);
   return items.reduce(
     (totalWeight, item) =>
       totalWeight +
       (item.item.isEquipped || (!item.hasParentContainer && !item.isContainer)
         ? item.equipment.weight * item.item.quantity
         : 0),
-    0,
+    currencyWeight,
   );
 }
 
@@ -301,4 +405,65 @@ export function isProficientWith(
     isTool && checkToolProficiency(equipment, character, characterSheet);
 
   return isProficientArmor || isProficientWeapon || isProficientTool;
+}
+
+export function groupItemsByContainer(
+  allItems: CharacterEquipmentItem[],
+): ContainerGroup[] {
+  const containerEntries = allItems.filter((i) => i.isContainer);
+
+  const buckets = new Map<string, CharacterEquipmentItem[]>([
+    [ROOT_CONTAINER_ID, []],
+    ...containerEntries.map((c): [string, CharacterEquipmentItem[]] => [
+      c.item.id,
+      [],
+    ]),
+  ]);
+
+  allItems
+    .filter((i) => !i.isContainer)
+    .forEach((item) => {
+      buckets.get(item.parentId)?.push(item);
+    });
+
+  const toGroup = (
+    id: string,
+    name: string,
+    equipment?: Equipment,
+  ): ContainerGroup => {
+    const items = buckets.get(id) ?? [];
+    return {
+      id,
+      name,
+      equipment,
+      items,
+      quantity: getContainerItemCount(items),
+      weight: getContainerWeight(items, equipment?.weight ?? 0),
+      capacity: equipment?.capacity,
+    };
+  };
+
+  return [
+    toGroup(ROOT_CONTAINER_ID, ROOT_CONTAINER_ID),
+    ...containerEntries.map((c) =>
+      toGroup(c.item.id, c.item.name, c.equipment),
+    ),
+  ];
+}
+
+function getContainerItemCount(items: CharacterEquipmentItem[]): number {
+  return items.reduce(
+    (sum, i) => sum + (i.equipment.canStack ? i.item.quantity ?? 1 : 1),
+    0,
+  );
+}
+
+function getContainerWeight(
+  items: CharacterEquipmentItem[],
+  containerWeight: number,
+): number {
+  return items.reduce((sum, i) => {
+    const qty = i.equipment.canStack ? i.item.quantity ?? 1 : 1;
+    return sum + (i.equipment.weight ?? 0) * qty;
+  }, containerWeight);
 }

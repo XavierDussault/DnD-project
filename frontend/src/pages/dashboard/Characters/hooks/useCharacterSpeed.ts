@@ -15,12 +15,10 @@ import { SpeedType } from "~dtos/enums/speed-type";
 import { SpeedModifier } from "~dtos/types/speed-modifier.type";
 import { CharacterSpeeds, Speeds } from "~dtos/types/speeds.type";
 import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
-import {
-  getTotalWeight,
-  mapToCharacterEquipmentItem,
-} from "../../CharacterBuilder/components/Equipment/utils/equipmentUtils";
+import { EncumbranceState } from "../utils/encumbranceUtils";
 import useCharacterClasses from "./useCharacterClasses";
 import useCharacterConditions from "./useCharacterConditions";
+import useCharacterEncumbrance from "./useCharacterEncumbrance";
 import useCharacterEquippedItems from "./useCharacterEquippedItems";
 import useCharacterSpecies from "./useCharacterSpecies";
 
@@ -33,14 +31,6 @@ type SpeedContext = {
 type ArmorState = {
   wearingHeavy: Armor | undefined;
   wearingArmour: boolean;
-};
-
-type EncumbranceState = {
-  carriedWeight: number;
-  encumberedThreshold: number;
-  heavilyEncThreshold: number;
-  immobileThreshold: number;
-  encumbranceType: EncumbraceType;
 };
 
 // ─── Speed helpers ────────────────────────────────────────────────────────────
@@ -286,7 +276,9 @@ export default function useCharacterSpeed(
 
   const { parentSpecies, speciesFeatures } = useCharacterSpecies(character);
 
-  const { inventory, equippedItems } = useCharacterEquippedItems(character);
+  const { equippedItems } = useCharacterEquippedItems(character);
+
+  const encumbrance = useCharacterEncumbrance(character);
 
   const referenceEquippedItems = useMemo(
     () =>
@@ -353,18 +345,6 @@ export default function useCharacterSpeed(
         ) || equippedArmor.length > 0,
     };
 
-    // ── Encumbrance state ─────────────────────────────────────────────────────
-
-    const encumbrance: EncumbranceState = {
-      carriedWeight: getTotalWeight(
-        mapToCharacterEquipmentItem(inventory?.items ?? []),
-      ),
-      encumberedThreshold: 5 * strengthScore,
-      heavilyEncThreshold: 10 * strengthScore,
-      immobileThreshold: 15 * strengthScore,
-      encumbranceType: character.preferences.encumbranceType,
-    };
-
     // ── Phase 1 — Base speed ──────────────────────────────────────────────────
     let speeds = getBaseSpeed(speciesFeatures, parentSpecies);
 
@@ -410,15 +390,14 @@ export default function useCharacterSpeed(
   }, [
     referenceEquippedItems,
     classFeatures,
-    inventory?.items,
-    strengthScore,
-    character.preferences.encumbranceType,
-    character.choices.classSelection,
-    character.choices.species,
     speciesFeatures,
     parentSpecies,
     classes,
+    encumbrance,
+    strengthScore,
     activeConditions,
     exhaustionLevel,
+    character.choices.classSelection,
+    character.choices.species,
   ]);
 }
