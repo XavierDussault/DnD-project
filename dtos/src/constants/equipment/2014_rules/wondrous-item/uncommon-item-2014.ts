@@ -1223,7 +1223,6 @@ export const UNCOMMON_ITEMS: Equipment[] = [
     name: EquipmentName.QUIVER_OF_EHLONNA,
     weight: 2,
     isContainer: true,
-    capacity: 0,
   },
   {
     ...base(
@@ -1319,7 +1318,6 @@ export const UNCOMMON_ITEMS: Equipment[] = [
     ),
     name: EquipmentName.ROBE_OF_USEFUL_ITEMS,
     isContainer: true,
-    capacity: 0,
   },
   {
     ...base(

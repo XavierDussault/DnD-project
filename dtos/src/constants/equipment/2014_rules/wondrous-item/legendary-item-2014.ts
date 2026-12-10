@@ -63,7 +63,6 @@ export const LEGENDARY_ITEMS: Equipment[] = [
     name: EquipmentName.APPARATUS_OF_KWALISH,
     weight: 500,
     isContainer: true,
-    capacity: 0,
     descriptionEn: {
       paragraphs: [
         {

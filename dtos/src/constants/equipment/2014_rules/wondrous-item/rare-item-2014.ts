@@ -512,7 +512,6 @@ export const RARE_ITEMS: Equipment[] = [
     ),
     name: EquipmentName.DAERNS_INSTANT_FORTRESS,
     isContainer: true,
-    capacity: 0,
   },
   {
     ...base(
@@ -547,7 +546,6 @@ export const RARE_ITEMS: Equipment[] = [
     name: EquipmentName.FOLDING_BOAT,
     weight: 4,
     isContainer: true,
-    capacity: 0,
   },
   {
     ...base(
@@ -1055,7 +1053,6 @@ export const RARE_ITEMS: Equipment[] = [
     ),
     name: EquipmentName.PORTABLE_HOLE,
     isContainer: true,
-    capacity: 0,
   },
   ...[
     {

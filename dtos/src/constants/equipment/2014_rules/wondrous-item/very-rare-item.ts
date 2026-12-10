@@ -83,7 +83,6 @@ export const VERY_RARE_ITEMS: Equipment[] = [
     ),
     name: EquipmentName.BAG_OF_DEVOURING,
     isContainer: true,
-    capacity: 0,
   },
   {
     ...base(
