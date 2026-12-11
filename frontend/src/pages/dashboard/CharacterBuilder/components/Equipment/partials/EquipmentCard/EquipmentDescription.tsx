@@ -1,4 +1,6 @@
 import Paragraph from "@/pages/dashboard/CharacterBuilder/components/Paragraph";
+import { useEquipmentInventoryActions } from "@/pages/dashboard/Characters/hooks/useEquipmentInventoryActions";
+import { DisplayMode } from "@/pages/dashboard/Characters/utils/enum/displayMode";
 import { isLegacyItem } from "../../utils/equipmentUtils";
 import EquipmentActionsSection from "./EquipmentActionsSection";
 import { EquipmentCardProps } from "./EquipmentCard";
@@ -6,13 +8,7 @@ import EquipmentChargesSection from "./EquipmentChargesSection";
 import EquipmentPropertiesSection from "./EquipmentPropertiesSection";
 import EquipmentSpellSection from "./EquipmentSpellSection";
 
-interface Props extends Omit<EquipmentCardProps, "sectionId"> {
-  readonly onAddClicked: (amountToAdd: number) => void;
-  readonly onRemoveClicked: () => void;
-  readonly onEquipClicked: () => void;
-  readonly onUnequipClicked: () => void;
-  readonly onChargeUpdated: (chargeUsed: number) => void;
-}
+interface Props extends Omit<EquipmentCardProps, "sectionId"> {}
 
 function getLocationText(
   {
@@ -41,15 +37,17 @@ export default function EquipmentDescription({
   lang,
   isReadonly = true,
   text,
-  onAddClicked,
-  onRemoveClicked,
-  onEquipClicked,
-  onUnequipClicked,
-  onChargeUpdated,
+  mode = DisplayMode.REGULAR,
 }: Props) {
   const DESCRIPTION_TEXT = text.description;
   const description =
     lang === "en" ? item.equipment.descriptionEn : item.equipment.descriptionFr;
+
+  const { onChargeUpdated } = useEquipmentInventoryActions(
+    character,
+    item,
+    text,
+  );
 
   return (
     <>
@@ -91,13 +89,11 @@ export default function EquipmentDescription({
         ))}
       </div>
       <EquipmentActionsSection
+        character={character}
         item={item}
-        text={DESCRIPTION_TEXT.actions}
+        text={text}
         isReadonly={isReadonly}
-        onAddClicked={onAddClicked}
-        onRemoveClicked={onRemoveClicked}
-        onEquipClicked={onEquipClicked}
-        onUnequipClicked={onUnequipClicked}
+        mode={mode}
       />
     </>
   );

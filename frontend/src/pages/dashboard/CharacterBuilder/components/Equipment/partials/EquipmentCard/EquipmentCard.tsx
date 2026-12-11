@@ -1,5 +1,6 @@
 import EquipmentCardText from "@/locales/interfaces/CharacterBuilder/Equipment/EquipmentCardText";
 import { useEquipmentInventoryActions } from "@/pages/dashboard/Characters/hooks/useEquipmentInventoryActions";
+import { DisplayMode } from "@/pages/dashboard/Characters/utils/enum/displayMode";
 import { useState } from "react";
 import { Character } from "~dtos/dto/character-dto";
 import ToggableBody from "../../../ToggableBody";
@@ -15,6 +16,7 @@ export interface EquipmentCardProps {
   readonly text: EquipmentCardText;
   readonly lang: string;
   readonly sectionId: EquipmentSectionIds;
+  readonly mode?: DisplayMode;
 }
 
 export default function EquipmentCard({
@@ -24,15 +26,11 @@ export default function EquipmentCard({
   text,
   lang,
   sectionId,
+  mode = DisplayMode.REGULAR,
 }: EquipmentCardProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const {
-    onAddClicked,
-    onRemoveClicked,
-    onEquipClicked,
-    onUnequipClicked,
-    onChargeUpdated,
-  } = useEquipmentInventoryActions(character, item, text);
+  const { onAddClicked, onEquipClicked, onUnequipClicked } =
+    useEquipmentInventoryActions(character, item, text);
 
   return (
     <div className="my-2.5">
@@ -56,11 +54,7 @@ export default function EquipmentCard({
           lang={lang}
           isReadonly={isReadonly}
           text={text}
-          onAddClicked={(amountToAdd) => onAddClicked(amountToAdd)}
-          onRemoveClicked={onRemoveClicked}
-          onEquipClicked={onEquipClicked}
-          onUnequipClicked={onUnequipClicked}
-          onChargeUpdated={onChargeUpdated}
+          mode={mode}
         />
       </ToggableBody>
     </div>

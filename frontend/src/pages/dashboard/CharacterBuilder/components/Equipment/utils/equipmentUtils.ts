@@ -128,6 +128,7 @@ export function createUnownedEquipmentItem(
       quantity: 0,
       name: "",
       isAttuned: false,
+      isContainer: false,
     },
     isContainer: false,
     hasParentContainer: false,
@@ -141,14 +142,21 @@ export const mapToCharacterEquipmentItem = (
 ) => {
   const result: CharacterEquipmentItem[] = [];
 
-  const pushNonStackable = (
-    item: EquipmentItem,
-    equipment: Equipment,
-    hasParentContainer: boolean,
-    isContainer: boolean,
-    parentId: string,
-    parentName: string,
-  ) => {
+  const pushNonStackable = ({
+    item,
+    equipment,
+    hasParentContainer,
+    isContainer,
+    parentId,
+    parentName,
+  }: {
+    item: EquipmentItem;
+    equipment: Equipment;
+    hasParentContainer: boolean;
+    isContainer: boolean;
+    parentId: string;
+    parentName: string;
+  }) => {
     for (let i = 0; i < (item.quantity ?? 1); i += 1) {
       result.push({
         item,
@@ -168,7 +176,7 @@ export const mapToCharacterEquipmentItem = (
     containerId: string,
     hasParentContainer: boolean,
   ) => {
-    if (item.content?.length) {
+    if (item.content) {
       processItems(item.content, item.name, item.id, true);
     }
 
@@ -182,14 +190,14 @@ export const mapToCharacterEquipmentItem = (
         parentId: containerId,
       });
     } else {
-      pushNonStackable(
+      pushNonStackable({
         item,
         equipment,
         hasParentContainer,
-        equipment.isContainer,
-        containerName,
-        containerId,
-      );
+        isContainer: equipment.isContainer,
+        parentId: containerId,
+        parentName: containerName,
+      });
     }
   };
 
