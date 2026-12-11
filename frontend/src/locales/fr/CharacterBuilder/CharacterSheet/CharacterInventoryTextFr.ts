@@ -5,6 +5,7 @@ import { CharacteristicsTextFr } from "../Background/CharacteristicsTextFr";
 import { ArmorCategoryTextFr } from "../Equipment/ArmorCategoryTextFr";
 import { ArmorTextFr } from "../Equipment/ArmorTextFr";
 import { CurrencySectionTextFr } from "../Equipment/CurrencySectionTextFr";
+import { EquipmentCardTextFr } from "../Equipment/EquipmentCardTextFr";
 import { EquipmentNameTextFr } from "../Equipment/EquipmentNameTextFr";
 import { EquipmentTypeTextFr } from "../Equipment/EquipmentTypeTextFr";
 import { ToolsTextFr } from "../Equipment/ToolsTextFr";
@@ -79,6 +80,7 @@ export const CharacterInventoryTextFr: CharacterInventoryText = {
   noItemsToAttune:
     "Les objets auxquels vous pouvez vous harmoniser s'afficheront ici lorsque vous les activerrez.",
   chooseItem: "Choisissez un item de la liste à droite",
+  equipmentCard: EquipmentCardTextFr,
   otherPossessions: "Autres possessions",
   enterNotes: "Entrez toutes les notes ici!",
   possessionsUpdated: "Possessions mises à jour",

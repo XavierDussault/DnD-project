@@ -52,7 +52,8 @@ export default function CurrentInventorySection({
     <>
       <EquipmentSectionHeader
         title={`${sectionText.tabTitle} (${
-          inventory?.items.flat().length ?? 0
+          inventory?.items.length +
+          inventory?.items.flatMap((item) => item.content?.flat()).length
         })`}
         endContent={`${sectionText.totalWeight}: ${getTotalWeight(
           mappedEquipmentItems,

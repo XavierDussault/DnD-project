@@ -61,8 +61,13 @@ export default interface EquipmentCardText {
     actions: {
       equip: string;
       unequip: string;
+      attune: string;
+      unattune: string;
       addItem: string;
       save: string;
+      delete: string;
+      move: string;
+      moveToContainer: string;
       removeItem: string;
       amountToAdd: string;
       totalQuantity: string;

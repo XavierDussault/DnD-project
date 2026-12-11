@@ -5,7 +5,9 @@ import CharacteristicsText from "../Background/CharacteristicsText";
 import ArmorCategoryText from "../Equipment/ArmorCategoryText";
 import ArmorText from "../Equipment/ArmorText";
 import CurrencySectionText from "../Equipment/CurrencySectionText";
-import { AllEquipmentNamesText } from "../Equipment/EquipmentCardText";
+import EquipmentCardText, {
+  AllEquipmentNamesText,
+} from "../Equipment/EquipmentCardText";
 import EquipmentTypeText from "../Equipment/EquipmentTypeText";
 import WeaponPropertiesText from "../Equipment/WeaponPropertiesText";
 import WeaponsText from "../Equipment/WeaponsText";
@@ -54,6 +56,7 @@ export default interface CharacterInventoryText {
   itemsRequiringAttunement: string;
   noItemsToAttune: string;
   chooseItem: string;
+  equipmentCard: EquipmentCardText;
   otherPossessions: string;
   emptyPossessions: string;
   possessionsUpdated: string;

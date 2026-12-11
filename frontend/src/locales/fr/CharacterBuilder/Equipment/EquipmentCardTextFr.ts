@@ -72,8 +72,13 @@ export const EquipmentCardTextFr: EquipmentCardText = {
     actions: {
       equip: "Équiper",
       unequip: "Déséquiper",
+      attune: "Harmoniser",
+      unattune: "Déharmoniser",
       addItem: "Ajouter un objet",
       save: ActionTextFr.save,
+      delete: ActionTextFr.delete,
+      move: "Déplacer",
+      moveToContainer: "Déplacer vers",
       removeItem: "Retirer un objet",
       amountToAdd: "Quantité à ajouter",
       totalQuantity: "Quantité totale",

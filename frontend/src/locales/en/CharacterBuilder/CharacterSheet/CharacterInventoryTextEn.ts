@@ -5,6 +5,7 @@ import { CharacteristicsTextEn } from "../Background/CharacteristicsTextEn";
 import { ArmorCategoryTextEn } from "../Equipment/ArmorCategoryTextEn";
 import { ArmorTextEn } from "../Equipment/ArmorTextEn";
 import { CurrencySectionTextEn } from "../Equipment/CurrencySectionTextEn";
+import { EquipmentCardTextEn } from "../Equipment/EquipmentCardTextEn";
 import { EquipmentNameTextEn } from "../Equipment/EquipmentNameTextEn";
 import { EquipmentTypeTextEn } from "../Equipment/EquipmentTypeTextEn";
 import { ToolsTextEn } from "../Equipment/ToolsTextEn";
@@ -79,6 +80,7 @@ export const CharacterInventoryTextEn: CharacterInventoryText = {
   noItemsToAttune:
     "Items that you can attune to will display here as you make them active.",
   chooseItem: "Choose an item from the Right",
+  equipmentCard: EquipmentCardTextEn,
   otherPossessions: "Other Possessions",
   enterNotes: "Enter any notes here!",
   possessionsUpdated: "Possessions updated",

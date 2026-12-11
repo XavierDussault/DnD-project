@@ -6,6 +6,7 @@ import { Skill } from "~dtos/constants/skills";
 import { getTotalAbilityScore } from "~dtos/constants/utils/abilities-utils";
 import { Character } from "~dtos/dto/character-dto";
 import { Inventory } from "~dtos/dto/inventory";
+import Money from "~dtos/dto/money";
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { BackgroundName } from "~dtos/enums/background/background-name";
@@ -391,4 +392,13 @@ export function getIsMissingValue({
       return !selectedChoices?.find((choice) => choice.id === id)?.value;
     });
   });
+}
+
+export function formatCurrency(cost: Money) {
+  if (cost.value === 0) {
+    return "";
+  }
+
+  const moreValue = cost.value >= 10 ? "minimum" : "";
+  return `(${cost.value} ${cost.currency} ${moreValue})`;
 }
