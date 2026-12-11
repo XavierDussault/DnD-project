@@ -37,6 +37,7 @@ describe('BaseInventoryRepository', () => {
         isEquipped: true,
         isAttuned: false,
         chargeUsed: null,
+        isContainer: true,
         content: [
           {
             id: 'content-1',
@@ -46,6 +47,7 @@ describe('BaseInventoryRepository', () => {
             isEquipped: false,
             isAttuned: false,
             chargeUsed: 2,
+            isContainer: false,
           },
         ],
       },
@@ -58,6 +60,7 @@ describe('BaseInventoryRepository', () => {
         isAttuned: false,
         chargeUsed: 1,
         content: [],
+        isContainer: false,
       },
     ],
     possessions: 'A small wooden house key',
@@ -82,6 +85,7 @@ describe('BaseInventoryRepository', () => {
         isEquipped: true,
         isAttuned: false,
         chargeUsed: undefined,
+        isContainer: true,
         content: [
           {
             id: 'content-1',
@@ -91,6 +95,7 @@ describe('BaseInventoryRepository', () => {
             isEquipped: false,
             isAttuned: false,
             chargeUsed: 2,
+            isContainer: false,
           },
         ],
       },
@@ -102,7 +107,8 @@ describe('BaseInventoryRepository', () => {
         isEquipped: false,
         isAttuned: false,
         chargeUsed: 1,
-        content: undefined,
+        content: [],
+        isContainer: false,
       },
     ],
     possessions: 'A small wooden house key',
@@ -140,6 +146,7 @@ describe('BaseInventoryRepository', () => {
               isEquipped: true,
               isAttuned: false,
               chargeUsed: null,
+              isContainer: true,
               content: [
                 {
                   id: 'content-1',
@@ -149,6 +156,7 @@ describe('BaseInventoryRepository', () => {
                   isEquipped: false,
                   isAttuned: false,
                   chargeUsed: 2,
+                  isContainer: false,
                 },
               ],
             },
@@ -161,6 +169,7 @@ describe('BaseInventoryRepository', () => {
               isAttuned: false,
               chargeUsed: 1,
               content: [],
+              isContainer: false,
             },
           ],
         }),
@@ -189,6 +198,7 @@ describe('BaseInventoryRepository', () => {
             isEquipped: false,
             isAttuned: false,
             chargeUsed: undefined,
+            isContainer: true,
             content: [
               {
                 id: 'content-1',
@@ -198,6 +208,7 @@ describe('BaseInventoryRepository', () => {
                 isEquipped: false,
                 isAttuned: false,
                 chargeUsed: undefined,
+                isContainer: false,
               },
             ],
           },
@@ -213,6 +224,13 @@ describe('BaseInventoryRepository', () => {
         inventoryWithoutOptionalValues,
         expect.objectContaining({
           characterId: null,
+          currency: {
+            [MoneyType.COPPER]: 10,
+            [MoneyType.SILVER]: 20,
+            [MoneyType.ELECTRUM]: 30,
+            [MoneyType.GOLD]: 40,
+            [MoneyType.PLATINUM]: 50,
+          },
           possessions: null,
           items: [
             {
@@ -221,7 +239,9 @@ describe('BaseInventoryRepository', () => {
               buff: null,
               quantity: 1,
               isEquipped: false,
+              isAttuned: false,
               chargeUsed: null,
+              isContainer: true,
               content: [
                 {
                   id: 'content-1',
@@ -229,7 +249,9 @@ describe('BaseInventoryRepository', () => {
                   buff: null,
                   quantity: 1,
                   isEquipped: false,
+                  isAttuned: false,
                   chargeUsed: null,
+                  isContainer: false,
                 },
               ],
             },
@@ -331,25 +353,9 @@ describe('BaseInventoryRepository', () => {
           quantity: 1,
           isEquipped: false,
           chargeUsed: undefined,
-          content: undefined,
+          content: [],
         },
       ]);
-    });
-
-    it('should map an empty content array to undefined', async () => {
-      repository.findOneFromDbById.mockResolvedValue({
-        ...rawDbInventory,
-        items: [
-          {
-            ...rawDbInventory.items[0],
-            content: [],
-          },
-        ],
-      });
-
-      const result = await repository.findById('inventory-1');
-
-      expect(result.items[0].content).toBeUndefined();
     });
 
     it('should map nested content items', async () => {
@@ -366,6 +372,8 @@ describe('BaseInventoryRepository', () => {
                 quantity: 3,
                 isEquipped: true,
                 chargeUsed: 2,
+                isAttuned: undefined,
+                isContainer: false,
               },
             ],
           },
@@ -382,6 +390,8 @@ describe('BaseInventoryRepository', () => {
           quantity: 3,
           isEquipped: true,
           chargeUsed: 2,
+          isAttuned: undefined,
+          isContainer: false,
         },
       ]);
     });

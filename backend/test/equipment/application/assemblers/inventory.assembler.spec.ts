@@ -27,6 +27,7 @@ describe('InventoryAssembler', () => {
           quantity: 1,
           isEquipped: false,
           isAttuned: false,
+          isContainer: false,
         },
       ],
       possessions: 'notes',
@@ -58,6 +59,7 @@ describe('InventoryAssembler', () => {
           quantity: 1,
           isEquipped: false,
           isAttuned: false,
+          isContainer: true,
           content: [
             {
               id: 'child',
@@ -65,6 +67,7 @@ describe('InventoryAssembler', () => {
               quantity: 1,
               isEquipped: false,
               isAttuned: false,
+              isContainer: false,
             },
           ],
         },
@@ -73,8 +76,9 @@ describe('InventoryAssembler', () => {
 
     const dto = assembler.toDto(inventory);
 
-    expect(dto.items).toHaveLength(2);
+    expect(dto.items).toHaveLength(1);
     expect(dto.items[0].id).toBe('parent');
-    expect(dto.items[1].id).toBe('child');
+    expect(dto.items[0].content).toHaveLength(1);
+    expect(dto.items[0].content[0].id).toBe('child');
   });
 });

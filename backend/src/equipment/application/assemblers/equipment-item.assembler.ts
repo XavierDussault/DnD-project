@@ -11,6 +11,7 @@ export class EquipmentItemAssembler {
       item.quantity,
       item.isEquipped,
       item.isAttuned,
+      item.isContainer,
       item.chargeUsed,
       item.buff,
     );

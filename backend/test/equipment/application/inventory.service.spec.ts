@@ -249,6 +249,7 @@ describe('InventoryService', () => {
           quantity: 1,
           isEquipped: false,
           isAttuned: false,
+          isContainer: true,
           content: [
             {
               id: 'generated-item-id',
@@ -256,6 +257,7 @@ describe('InventoryService', () => {
               quantity: 2,
               isEquipped: false,
               isAttuned: false,
+              isContainer: false,
             },
           ],
         },
@@ -283,6 +285,7 @@ describe('InventoryService', () => {
           quantity: 1,
           isEquipped: false,
           isAttuned: false,
+          isContainer: true,
           content: [
             {
               id: 'child-id',
@@ -290,6 +293,7 @@ describe('InventoryService', () => {
               quantity: 1,
               isEquipped: false,
               isAttuned: false,
+              isContainer: false,
             },
             {
               id: 'generated-item-id',
@@ -297,6 +301,7 @@ describe('InventoryService', () => {
               quantity: 2,
               isEquipped: false,
               isAttuned: false,
+              isContainer: false,
             },
           ],
         },
@@ -312,8 +317,8 @@ describe('InventoryService', () => {
         'child-id',
       );
 
-      expect(result.items).toHaveLength(2);
-      expect(inventory.items[0].content).toHaveLength(1);
+      expect(result.items).toHaveLength(1);
+      expect(result.items[0].content).toHaveLength(1);
     });
   });
 
@@ -340,6 +345,7 @@ describe('InventoryService', () => {
           isEquipped: false,
           isAttuned: false,
           chargeUsed: 0,
+          isContainer: false,
         },
       ];
       inventoryRepository.findById.mockResolvedValue(inventory);
@@ -371,6 +377,7 @@ describe('InventoryService', () => {
         quantity: 1,
         isEquipped: false,
         isAttuned: false,
+        isContainer: false,
       };
       const parent = {
         id: 'new-parent-id',
@@ -379,6 +386,7 @@ describe('InventoryService', () => {
         isEquipped: false,
         isAttuned: false,
         content: [],
+        isContainer: true,
       };
 
       const inventory = createInventoryFixture();
@@ -402,6 +410,7 @@ describe('InventoryService', () => {
         quantity: 1,
         isEquipped: false,
         isAttuned: false,
+        isContainer: false,
       };
       const parent = {
         id: 'old-parent-id',
@@ -410,6 +419,7 @@ describe('InventoryService', () => {
         isEquipped: false,
         isAttuned: false,
         content: [item],
+        isContainer: true,
       };
 
       const inventory = createInventoryFixture();
@@ -439,6 +449,7 @@ describe('InventoryService', () => {
           quantity: 1,
           isEquipped: false,
           isAttuned: false,
+          isContainer: false,
         },
       ];
       inventoryRepository.findById.mockResolvedValue(inventory);
@@ -543,6 +554,7 @@ describe('InventoryService', () => {
           quantity: 1,
           isEquipped: false,
           isAttuned: false,
+          isContainer: false,
         },
       ];
       inventoryRepository.findById.mockResolvedValue(inventory);
@@ -563,6 +575,7 @@ describe('InventoryService', () => {
         quantity: 1,
         isEquipped: true,
         isAttuned: false,
+        isContainer: false,
       };
       const equippedWeapon = {
         id: 'weapon-1',
@@ -570,6 +583,7 @@ describe('InventoryService', () => {
         quantity: 1,
         isEquipped: true,
         isAttuned: false,
+        isContainer: false,
       };
       inventory.items = [equippedArmor, equippedWeapon];
       inventoryRepository.findById.mockResolvedValue(inventory);

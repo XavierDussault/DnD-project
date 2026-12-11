@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
+import { Inventory } from 'src/equipment/domain/inventory';
 import { InventoryDto } from '../dtos/inventory-dtos';
 import { EquipmentItemAssembler } from './equipment-item.assembler';
-import { Inventory } from 'src/equipment/domain/inventory';
 
 @Injectable()
 export class InventoryAssembler {
@@ -11,12 +11,13 @@ export class InventoryAssembler {
   ) {}
 
   toDto(inventory: Inventory) {
-    const items = inventory.items.flatMap((item) => [
-      this.equipmentItemAssembler.toDto(item),
-      ...(item.content
-        ? item.content.map((c) => this.equipmentItemAssembler.toDto(c))
-        : []),
-    ]);
+    const items = inventory.items.map((item) => ({
+      ...item,
+      content:
+        item.content?.map((contentItem) =>
+          this.equipmentItemAssembler.toDto(contentItem),
+        ) ?? null,
+    }));
 
     return new InventoryDto(
       inventory.id,

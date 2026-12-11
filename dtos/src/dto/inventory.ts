@@ -18,4 +18,5 @@ export interface EquipmentItem {
   isEquipped: boolean;
   isAttuned: boolean;
   chargeUsed?: number;
+  isContainer: boolean;
 }

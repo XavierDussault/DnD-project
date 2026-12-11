@@ -43,7 +43,6 @@ export class InventoryService {
 
   async findInventory(uid: string, inventoryId: string) {
     const inventory = await this.getInventory(uid, inventoryId);
-
     return this.inventoryAssembler.toDto(inventory);
   }
 
@@ -131,7 +130,7 @@ export class InventoryService {
           if (!newParent?.content) {
             throw new CannotUpdateItemException();
           }
-          this.removeItemFromInventory(inventory, item.id);
+          this.removeItemFromContainer(inventory, item);
           newParent.content = [...newParent.content, item];
         }
       }
@@ -268,44 +267,100 @@ export class InventoryService {
     inventory.items = inventory.items.filter((i) => i.id !== itemId);
   }
 
-  private applyAddItem(inventory: Inventory, request: AddItemRequest) {
+  private applyAddItem(
+    inventory: Inventory,
+    request: AddItemRequest,
+    targetItems: Inventory['items'] = inventory.items,
+  ) {
     if (request.quantity === 0) {
       throw new NeedQuantityToAddException();
     }
 
-    const referenceEquipment = findReferenceEquipment(
-      request.name as AllEquipmentNames,
-    );
-    if (
-      referenceEquipment?.equipmentType === EquipmentType.EQUIPMENT_PACK &&
-      'items' in referenceEquipment
-    ) {
-      (referenceEquipment as EquipmentPack).items.forEach((packItem) => {
-        const packContentEquipment = findReferenceEquipment(
-          packItem.equipmentName,
-        );
+    const equipment = findReferenceEquipment(request.name as AllEquipmentNames);
 
-        this.applyAddItem(inventory, {
+    if (
+      equipment?.equipmentType === EquipmentType.EQUIPMENT_PACK &&
+      'items' in equipment
+    ) {
+      this.applyAddEquipmentPack(
+        inventory,
+        request,
+        equipment as EquipmentPack,
+      );
+      return;
+    }
+
+    this.createInventoryItem(targetItems, request);
+  }
+
+  private applyAddEquipmentPack(
+    inventory: Inventory,
+    request: AddItemRequest,
+    pack: EquipmentPack,
+  ) {
+    const packItems = pack.items.map((packItem) => {
+      const equipment = findReferenceEquipment(packItem.equipmentName);
+
+      return {
+        request: {
           ...request,
           name: packItem.equipmentName,
           quantity: packItem.quantity * request.quantity,
-          hasUses: !!packContentEquipment?.uses,
-          isContainer: !!packContentEquipment?.isContainer,
-          buff: packContentEquipment?.buff,
-        });
-      });
-    } else {
-      inventory.items.push({
-        id: randomUUID(),
-        name: request.name,
-        quantity: request.quantity,
-        isEquipped: false,
-        isAttuned: false,
-        chargeUsed: request.hasUses ? 0 : undefined,
-        buff: request.buff,
-        content: request.isContainer ? [] : undefined,
-      });
-    }
+          hasUses: !!equipment?.uses,
+          isContainer: !!equipment?.isContainer,
+          buff: equipment?.buff,
+        },
+        isContainer: !!equipment?.isContainer,
+      };
+    });
+
+    const containers = packItems.filter((item) => item.isContainer);
+    const otherItems = packItems.filter((item) => !item.isContainer);
+
+    // Ajouter les containers à la racine.
+    const createdContainers = containers.map(({ request: itemRequest }) =>
+      this.createInventoryItem(inventory.items, itemRequest),
+    );
+
+    const referenceContainers = createdContainers.map((c) =>
+      findReferenceEquipment(c.name as AllEquipmentNames),
+    );
+    const largestContainerIndex = referenceContainers.reduce(
+      (largestIndex, current, index) =>
+        current.capacity > referenceContainers[largestIndex].capacity
+          ? index
+          : largestIndex,
+      0,
+    );
+
+    const largestContainer = createdContainers[largestContainerIndex];
+
+    const targetItems = largestContainer?.content ?? inventory.items;
+
+    otherItems.forEach(({ request: itemRequest }) => {
+      this.applyAddItem(inventory, itemRequest, targetItems);
+    });
+  }
+
+  private createInventoryItem(
+    targetItems: Inventory['items'],
+    request: AddItemRequest,
+  ) {
+    const item = {
+      id: randomUUID(),
+      name: request.name,
+      quantity: request.quantity,
+      isEquipped: false,
+      isAttuned: false,
+      chargeUsed: request.hasUses ? 0 : undefined,
+      buff: request.buff,
+      isContainer: request.isContainer,
+      content: request.isContainer ? [] : null,
+    };
+
+    targetItems.push(item);
+
+    return item;
   }
 
   private applyCurrencyUpdate(

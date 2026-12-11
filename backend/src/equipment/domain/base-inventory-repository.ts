@@ -12,6 +12,7 @@ type InventoryDbContentItem = {
   isEquipped: boolean;
   isAttuned: boolean;
   chargeUsed: number | null;
+  isContainer: boolean;
 };
 
 type InventoryDbItem = {
@@ -22,7 +23,8 @@ type InventoryDbItem = {
   isEquipped: boolean;
   isAttuned: boolean;
   chargeUsed: number | null;
-  content: InventoryDbContentItem[];
+  isContainer: boolean;
+  content: InventoryDbContentItem[] | null;
 };
 
 export type InventoryDbModel = {
@@ -89,6 +91,7 @@ export abstract class BaseInventoryRepository<TDbModel extends InventoryDbModel>
         isEquipped: item.isEquipped,
         isAttuned: item.isAttuned,
         chargeUsed: item.chargeUsed ?? null,
+        isContainer: item.isContainer,
         content: (item.content ?? []).map((contentItem) => ({
           id: contentItem.id,
           name: contentItem.name,
@@ -97,6 +100,7 @@ export abstract class BaseInventoryRepository<TDbModel extends InventoryDbModel>
           isEquipped: contentItem.isEquipped,
           isAttuned: contentItem.isAttuned,
           chargeUsed: contentItem.chargeUsed ?? null,
+          isContainer: false,
         })),
       })),
     };
@@ -122,8 +126,9 @@ export abstract class BaseInventoryRepository<TDbModel extends InventoryDbModel>
           isEquipped: item.isEquipped,
           isAttuned: item.isAttuned,
           chargeUsed: item.chargeUsed ?? undefined,
+          isContainer: item.isContainer,
           content:
-            item.content.length > 0
+            item.content !== null
               ? item.content.map((contentItem) => ({
                   id: contentItem.id,
                   name: contentItem.name,
@@ -131,9 +136,10 @@ export abstract class BaseInventoryRepository<TDbModel extends InventoryDbModel>
                   quantity: contentItem.quantity,
                   isEquipped: contentItem.isEquipped,
                   isAttuned: contentItem.isAttuned,
-                  chargeUsed: contentItem.chargeUsed ?? undefined,
+                  chargeUsed: contentItem.chargeUsed ?? null,
+                  isContainer: false,
                 }))
-              : undefined,
+              : null,
         };
       }),
       possessions: result.possessions ?? undefined,

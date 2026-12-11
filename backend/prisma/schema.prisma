@@ -213,24 +213,26 @@ type InventoryCurrency {
 }
 
 type InventoryItem {
-  id         String
-  name       String
-  buff       String?
-  quantity   Int
-  isEquipped Boolean
-  isAttuned  Boolean
-  chargeUsed Int?
-  content    InventoryContentItem[]
+  id          String
+  name        String
+  buff        String?
+  quantity    Int
+  isEquipped  Boolean
+  isAttuned   Boolean
+  chargeUsed  Int?
+  isContainer Boolean
+  content     InventoryContentItem[]
 }
 
 type InventoryContentItem {
-  id         String
-  name       String
-  buff       String?
-  quantity   Int
-  isEquipped Boolean
-  isAttuned  Boolean
-  chargeUsed Int?
+  id          String
+  name        String
+  buff        String?
+  quantity    Int
+  isEquipped  Boolean
+  isAttuned   Boolean
+  chargeUsed  Int?
+  isContainer Boolean
 }
 
 model CharacterSheet {
