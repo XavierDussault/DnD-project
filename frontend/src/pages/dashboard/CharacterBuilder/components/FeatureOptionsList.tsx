@@ -8,7 +8,7 @@ interface Props {
   readonly optionsGroup: OptionGroup[];
   readonly lang: string;
   readonly text: FormsText;
-  readonly character: Character | undefined;
+  readonly character: Character;
   readonly isGroupVisible?: (optionGroup: OptionGroup) => boolean;
   readonly transformGroup?: (optionGroup: OptionGroup) => OptionGroup;
   readonly buildKey: (optionGroup: OptionGroup, groupIndex: number) => string;

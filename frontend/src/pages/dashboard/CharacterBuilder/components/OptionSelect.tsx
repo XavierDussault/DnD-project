@@ -14,7 +14,7 @@ interface Props {
   readonly label?: string;
   readonly text: FormsText;
   readonly optionGroup: OptionGroup;
-  readonly character?: Character;
+  readonly character: Character;
   readonly onSelectionChange?: (
     updateChoiceRequest: UpdateChoiceRequest,
   ) => void;
@@ -28,7 +28,7 @@ export default function OptionSelect({
   label,
   text,
   optionGroup,
-  character = undefined,
+  character,
   onSelectionChange = undefined,
   compactDisplay = false,
   sortOptions = true,

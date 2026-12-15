@@ -19,10 +19,10 @@ function getModeStyles(mode: DisplayMode): ModeStyles {
   if (mode === DisplayMode.COMPACT) {
     return {
       containerClass:
-        "mt-1.25 group relative mb-4 border border-[#white] bg-[#f9f9f9] p-2.5 text-sm transition-all duration-200",
+        "mt-1.25 group relative mb-4 border border-white bg-[#f9f9f9] p-2.5 text-sm transition-all duration-200",
       openContainerClass: "overflow-visible",
       closedContainerClass:
-        "max-h-0 overflow-hidden border-none py-0 shadow-none",
+        "max-h-0 overflow-hidden border-none py-0 shadow-none hidden",
       openContentClass: "max-h-125 overflow-y-auto overflow-x-hidden",
     };
   }

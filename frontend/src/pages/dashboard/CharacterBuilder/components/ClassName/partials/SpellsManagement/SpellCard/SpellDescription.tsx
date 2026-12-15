@@ -1,6 +1,7 @@
 import SpellCardText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellCardText";
 import AreaShapeIcon from "@/pages/dashboard/Characters/partials/AreaShapeIcon";
 import DetailRow from "@/pages/dashboard/Characters/partials/summary/slideovers/featuresAndTraits/DetailRow";
+import { DisplayMode } from "@/pages/dashboard/Characters/utils/enum/displayMode";
 import { ReactNode } from "react";
 import Spell from "~dtos/types/spell.type";
 import Paragraph from "../../../../Paragraph";
@@ -11,6 +12,7 @@ interface Props {
   readonly text: SpellCardText["description"];
   readonly extraInfo?: { dc?: number };
   readonly castingSection?: ReactNode;
+  readonly mode?: DisplayMode;
 }
 
 export default function SpellDescription({
@@ -19,11 +21,12 @@ export default function SpellDescription({
   text,
   extraInfo,
   castingSection,
+  mode = DisplayMode.REGULAR,
 }: Props) {
   const description = lang === "en" ? spell.descriptionEn : spell.descriptionFr;
 
   return (
-    <div>
+    <div className={`${mode === DisplayMode.COMPACT ? "text-[13px]" : ""}`}>
       <div className="italic">
         {spell.edition === 2014 && <span>{text.legacy} • </span>}
         <span>{text.level(spell.level)}</span>
@@ -33,11 +36,11 @@ export default function SpellDescription({
       {castingSection}
 
       <div className="mt-2.5 flex flex-col gap-1.5 border-t border-t-[#eaeaea] pt-2.5">
-        <DetailRow label={text.labels.castingTime}>
+        <DetailRow label={text.labels.castingTime} mode={mode}>
           {text.values.castingTime(spell.castingTime)}
         </DetailRow>
 
-        <DetailRow label={text.labels.rangeAndArea}>
+        <DetailRow label={text.labels.rangeAndArea} mode={mode}>
           <span>{text.values.range(spell.range)}</span>
           {spell.area && (
             <span>
@@ -49,7 +52,7 @@ export default function SpellDescription({
           )}
         </DetailRow>
 
-        <DetailRow label={text.labels.components}>
+        <DetailRow label={text.labels.components} mode={mode}>
           {spell.components.values.map((component, index) => (
             <span key={component} className="cursor-default">
               {component.charAt(0).toLocaleUpperCase()}
@@ -67,12 +70,12 @@ export default function SpellDescription({
           )}
         </DetailRow>
 
-        <DetailRow label={text.labels.duration}>
+        <DetailRow label={text.labels.duration} mode={mode}>
           {text.values.duration(spell.duration, spell.concentration)}
         </DetailRow>
 
         {spell.save && (
-          <DetailRow label={text.labels.attackAndSave}>
+          <DetailRow label={text.labels.attackAndSave} mode={mode}>
             <span className="uppercase">
               {text.values.attackAndSave[spell.save].slice(0, 3)}
               {extraInfo?.dc ? ` ${extraInfo.dc}` : ""}
@@ -80,7 +83,7 @@ export default function SpellDescription({
           </DetailRow>
         )}
 
-        <DetailRow label={text.labels.source}>
+        <DetailRow label={text.labels.source} mode={mode}>
           <span className="italic">
             {text.values.source(spell.source, spell.edition)}
           </span>

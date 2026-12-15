@@ -59,7 +59,6 @@ export default function ClassFeature({
       <ToggableBody isOpen={isOpen}>
         <ClassFeatureDescription
           character={character}
-          classLevel={classLevel}
           feature={feature}
           characterClassName={characterClassName}
           lang={lang}

@@ -1,6 +1,6 @@
 import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
 import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
-import { Character, ClassLevel } from "~dtos/dto/character-dto";
+import { Character } from "~dtos/dto/character-dto";
 import { ClassName } from "~dtos/enums/class-name";
 import { BaseFeature } from "~dtos/types/character-class.type";
 import { OptionGroup } from "~dtos/types/options.type";
@@ -10,7 +10,6 @@ import { buildClassOptionId } from "./utils/classOptionsUtils";
 
 interface Props {
   readonly character: Character;
-  readonly classLevel: ClassLevel;
   readonly feature: BaseFeature;
   readonly characterClassName?: ClassName;
   readonly lang: string;
@@ -22,7 +21,6 @@ interface Props {
 // TODO buildClassOptionId works but currently not fully working because if choices are not in the right order, it will not work. Need to find a way to get the right index of the choice in the option group
 export default function ClassFeatureDescription({
   character,
-  classLevel,
   feature,
   characterClassName,
   lang,

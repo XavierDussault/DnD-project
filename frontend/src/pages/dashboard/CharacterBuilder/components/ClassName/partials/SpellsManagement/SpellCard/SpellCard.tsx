@@ -54,7 +54,12 @@ export default function SpellCard({
         mode={mode}
       />
       <ToggableBody isOpen={isOpen} mode={mode}>
-        <SpellDescription spell={spell} lang={lang} text={text.description} />
+        <SpellDescription
+          spell={spell}
+          lang={lang}
+          text={text.description}
+          mode={mode}
+        />
       </ToggableBody>
     </div>
   );
