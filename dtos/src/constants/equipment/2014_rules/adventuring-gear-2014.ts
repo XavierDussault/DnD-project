@@ -75,6 +75,7 @@ export const ADVENTURING_GEARS_2014: Equipment[] = [
     name: EquipmentName.ALMS_BOX,
     weight: 0,
     isContainer: true,
+    canStack: false,
   },
   {
     ...base(
@@ -105,6 +106,7 @@ export const ADVENTURING_GEARS_2014: Equipment[] = [
     weight: 5,
     cost: { value: 2, currency: MoneyType.GOLD },
     isContainer: true,
+    canStack: false,
     capacity: 30,
   },
   {
@@ -242,6 +244,7 @@ export const ADVENTURING_GEARS_2014: Equipment[] = [
     weight: 70,
     cost: { value: 2, currency: MoneyType.GOLD },
     isContainer: true,
+    canStack: false,
   },
   {
     ...base(
@@ -253,6 +256,7 @@ export const ADVENTURING_GEARS_2014: Equipment[] = [
     weight: 2,
     cost: { value: 4, currency: MoneyType.SILVER },
     isContainer: true,
+    canStack: false,
     capacity: 40,
   },
   {
@@ -379,6 +383,7 @@ export const ADVENTURING_GEARS_2014: Equipment[] = [
     weight: 2,
     cost: { value: 5, currency: MoneyType.COPPER },
     isContainer: true,
+    canStack: false,
   },
   {
     ...base(
@@ -415,6 +420,7 @@ export const ADVENTURING_GEARS_2014: Equipment[] = [
     name: EquipmentName.CASE_CROSSBOW_BOLTS,
     weight: 1,
     isContainer: true,
+    canStack: false,
   },
   {
     ...base(
@@ -430,6 +436,7 @@ export const ADVENTURING_GEARS_2014: Equipment[] = [
     weight: 1,
     cost: { value: 1, currency: MoneyType.GOLD },
     isContainer: true,
+    canStack: false,
   },
   {
     ...base(
@@ -473,6 +480,8 @@ export const ADVENTURING_GEARS_2014: Equipment[] = [
     weight: 25,
     cost: { value: 5, currency: MoneyType.GOLD },
     isContainer: true,
+    canStack: false,
+
     capacity: 25,
   },
   {
@@ -554,6 +563,7 @@ export const ADVENTURING_GEARS_2014: Equipment[] = [
     weight: 2,
     cost: { value: 25, currency: MoneyType.GOLD },
     isContainer: true,
+    canStack: false,
   },
   {
     ...base(
@@ -1042,6 +1052,7 @@ export const ADVENTURING_GEARS_2014: Equipment[] = [
     weight: 1,
     cost: { value: 5, currency: MoneyType.SILVER },
     isContainer: true,
+    canStack: false,
     capacity: 6,
   },
   {
@@ -1054,6 +1065,7 @@ export const ADVENTURING_GEARS_2014: Equipment[] = [
     weight: 1,
     cost: { value: 1, currency: MoneyType.GOLD },
     isContainer: true,
+    canStack: false,
   },
   {
     ...base(
@@ -1119,6 +1131,7 @@ export const ADVENTURING_GEARS_2014: Equipment[] = [
     weight: 0.5,
     cost: { value: 1, currency: MoneyType.COPPER },
     isContainer: true,
+    canStack: false,
     capacity: 30,
   },
   {
@@ -1173,6 +1186,7 @@ export const ADVENTURING_GEARS_2014: Equipment[] = [
     weight: 8,
     cost: { value: 4, currency: MoneyType.GOLD },
     isContainer: true,
+    canStack: false,
   },
   {
     ...base(
