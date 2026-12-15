@@ -1,4 +1,4 @@
-import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
+import CharacterInventoryText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterInventoryText";
 import InventoryFormProvider from "@/pages/dashboard/FormProviders/InventoryFormProvider";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
 import { Inventory } from "~dtos/dto/inventory";
@@ -8,7 +8,7 @@ import InventorySection from "./InventorySection";
 
 interface Props {
   readonly inventory: Inventory;
-  readonly text: CharacterSheetText["inventory"];
+  readonly text: CharacterInventoryText;
 }
 
 export default function PossessionsSection({ inventory, text }: Props) {

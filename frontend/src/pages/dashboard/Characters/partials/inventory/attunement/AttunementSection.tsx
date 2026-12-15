@@ -1,4 +1,4 @@
-import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
+import CharacterInventoryText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterInventoryText";
 import { CharacterEquipmentItem } from "@/pages/dashboard/CharacterBuilder/components/Equipment/utils/equipmentUtils";
 import useInventory from "@/pages/dashboard/Equipment/hooks/useInventory";
 import { useMemo } from "react";
@@ -12,7 +12,7 @@ interface Props {
   readonly character: Character;
   readonly allInventoryItems: CharacterEquipmentItem[];
   readonly inventoryId: string;
-  readonly text: CharacterSheetText["inventory"];
+  readonly text: CharacterInventoryText;
   readonly lang: string;
 }
 
@@ -39,7 +39,7 @@ export default function AttunementSection({
 
   return (
     <InventorySection title={text.tabs.attunement}>
-      <div className="flex">
+      <div className="flex gap-2">
         <AttunedItems
           character={character}
           attunedItems={attunedItems}

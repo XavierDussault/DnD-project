@@ -1,5 +1,5 @@
 import AttunementFrame from "@/assets/frame/AttunementFrame.svg?react";
-import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
+import CharacterInventoryText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterInventoryText";
 import {
   CharacterEquipmentItem,
   getEquipmentName,
@@ -14,7 +14,7 @@ import { useEquipmentSlideover } from "../../summary/slideovers/inventory/useEqu
 interface Props {
   readonly character: Character;
   readonly item?: CharacterEquipmentItem;
-  readonly text: CharacterSheetText["inventory"];
+  readonly text: CharacterInventoryText;
   readonly lang: string;
 }
 

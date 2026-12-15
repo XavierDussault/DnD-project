@@ -1,6 +1,6 @@
 import { TextArea } from "@/components/Base/Form/TextArea";
 import { useFormContext } from "@/hooks/useFormContext";
-import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
+import CharacterInventoryText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterInventoryText";
 import useInventory from "@/pages/dashboard/Equipment/hooks/useInventory";
 import { toastSuccess } from "@/utils/notification";
 import { useCallback } from "react";
@@ -9,7 +9,7 @@ import { Inventory } from "~dtos/dto/inventory";
 interface Props {
   readonly placeHolder: string;
   readonly inventoryId: string;
-  readonly text: CharacterSheetText["inventory"];
+  readonly text: CharacterInventoryText;
 }
 
 export default function PossessionsSlideoverContent({

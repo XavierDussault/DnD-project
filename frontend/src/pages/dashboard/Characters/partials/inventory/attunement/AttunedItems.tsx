@@ -1,4 +1,4 @@
-import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
+import CharacterInventoryText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterInventoryText";
 import { CharacterEquipmentItem } from "@/pages/dashboard/CharacterBuilder/components/Equipment/utils/equipmentUtils";
 import { Character } from "~dtos/dto/character-dto";
 import AttunedItem from "./AttunedItem";
@@ -6,7 +6,7 @@ import AttunedItem from "./AttunedItem";
 interface Props {
   readonly character: Character;
   readonly attunedItems: CharacterEquipmentItem[];
-  readonly text: CharacterSheetText["inventory"];
+  readonly text: CharacterInventoryText;
   readonly lang: string;
 }
 

@@ -1,4 +1,4 @@
-import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
+import CharacterInventoryText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterInventoryText";
 import ChargeCheckbox from "@/pages/dashboard/CharacterBuilder/components/ChargeCheckbox";
 import AttunementIcon from "@/pages/dashboard/CharacterBuilder/components/Equipment/partials/AttunementIcon";
 import {
@@ -17,7 +17,7 @@ interface Props {
   readonly item: CharacterEquipmentItem;
   readonly canAttune: boolean;
   readonly onAttunedChange: (isAttuned: boolean) => void;
-  readonly text: CharacterSheetText["inventory"];
+  readonly text: CharacterInventoryText;
   readonly lang: string;
 }
 
