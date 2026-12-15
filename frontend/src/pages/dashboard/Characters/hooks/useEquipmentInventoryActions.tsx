@@ -4,23 +4,41 @@ import { toastSuccess } from "@/utils/notification";
 import { Character } from "~dtos/dto/character-dto";
 import { CharacterEquipmentItem } from "../../CharacterBuilder/components/Equipment/utils/equipmentUtils";
 
+function actionOnItem(
+  item?: CharacterEquipmentItem,
+  action?: (itemId: string) => void,
+) {
+  if (!item) {
+    return;
+  }
+
+  if (action) {
+    action(item.item.id);
+  }
+}
+
 export function useEquipmentInventoryActions(
   character: Character,
-  item: CharacterEquipmentItem,
+  item: CharacterEquipmentItem | undefined,
   text: Pick<EquipmentCardText, "itemUpdated" | "itemsAdded">,
 ) {
   const { addItem, removeItem, updateItem } = useInventory(
     character?.inventoryId,
   );
-  const { id: itemId } = item.item;
+
   const inventoryId = character?.inventoryId ?? "";
 
   const onAddClicked = (amountToAdd: number) => {
+    const itemId = item?.item?.id;
     if (itemId) {
       updateItem(
         { itemId, inventoryId, quantity: amountToAdd },
         { onSuccess: () => toastSuccess(text.itemUpdated) },
       );
+      return;
+    }
+
+    if (!item) {
       return;
     }
 
@@ -38,19 +56,43 @@ export function useEquipmentInventoryActions(
   };
 
   const onRemoveClicked = () => {
-    removeItem(itemId);
+    actionOnItem(item, (itemId) => removeItem(itemId));
   };
 
   const onEquipClicked = () => {
-    updateItem({ itemId, inventoryId, isEquipped: true });
+    actionOnItem(item, (itemId) =>
+      updateItem({ itemId, inventoryId, isEquipped: true }),
+    );
   };
 
   const onUnequipClicked = () => {
-    updateItem({ itemId, inventoryId, isEquipped: false });
+    actionOnItem(item, (itemId) =>
+      updateItem({ itemId, inventoryId, isEquipped: false }),
+    );
+  };
+
+  const onAttuneClicked = () => {
+    actionOnItem(item, (itemId) =>
+      updateItem({ itemId, inventoryId, isAttuned: true }),
+    );
+  };
+
+  const onUnattuneClicked = () => {
+    actionOnItem(item, (itemId) =>
+      updateItem({ itemId, inventoryId, isAttuned: false }),
+    );
   };
 
   const onChargeUpdated = (chargeUsed: number) => {
-    updateItem({ itemId, chargeUsed, inventoryId });
+    actionOnItem(item, (itemId) =>
+      updateItem({ itemId, chargeUsed, inventoryId }),
+    );
+  };
+
+  const onMoveToContainerClicked = (containerId: string) => {
+    actionOnItem(item, (itemId) =>
+      updateItem({ itemId, inventoryId, newParentId: containerId }),
+    );
   };
 
   return {
@@ -58,6 +100,9 @@ export function useEquipmentInventoryActions(
     onRemoveClicked,
     onEquipClicked,
     onUnequipClicked,
+    onAttuneClicked,
+    onUnattuneClicked,
     onChargeUpdated,
+    onMoveToContainerClicked,
   };
 }

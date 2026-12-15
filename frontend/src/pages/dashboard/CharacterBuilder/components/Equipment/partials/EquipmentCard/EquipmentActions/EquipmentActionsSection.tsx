@@ -2,7 +2,7 @@ import EquipmentCardText from "@/locales/interfaces/CharacterBuilder/Equipment/E
 import { useEquipmentInventoryActions } from "@/pages/dashboard/Characters/hooks/useEquipmentInventoryActions";
 import { DisplayMode } from "@/pages/dashboard/Characters/utils/enum/displayMode";
 import { Character } from "~dtos/dto/character-dto";
-import { CharacterEquipmentItem } from "../../utils/equipmentUtils";
+import { CharacterEquipmentItem } from "../../../utils/equipmentUtils";
 import EquipmentActionsCompactSection from "./EquipmentActionsCompactSection";
 import EquipmentActionsRegularSection from "./EquipmentActionsRegularSection";
 
@@ -22,25 +22,14 @@ export default function EquipmentActionsSection({
 
   mode = DisplayMode.REGULAR,
 }: Props) {
-  const {
-    onAddClicked,
-    onRemoveClicked,
-    onEquipClicked,
-    onUnequipClicked,
-    onAttuneClicked,
-    onUnattuneClicked,
-    onMoveToContainerClicked,
-  } = useEquipmentInventoryActions(character, item, text);
+  const actions = useEquipmentInventoryActions(character, item, text);
 
   return mode === DisplayMode.REGULAR ? (
     <EquipmentActionsRegularSection
       item={item}
       isReadonly={isReadonly}
       text={text.description.actions}
-      onAddClicked={onAddClicked}
-      onRemoveClicked={onRemoveClicked}
-      onEquipClicked={onEquipClicked}
-      onUnequipClicked={onUnequipClicked}
+      actions={actions}
     />
   ) : (
     <EquipmentActionsCompactSection
@@ -48,12 +37,7 @@ export default function EquipmentActionsSection({
       item={item}
       isReadonly={isReadonly}
       text={text.description.actions}
-      onAttuneClicked={onAttuneClicked}
-      onUnattuneClicked={onUnattuneClicked}
-      onRemoveClicked={onRemoveClicked}
-      onEquipClicked={onEquipClicked}
-      onUnequipClicked={onUnequipClicked}
-      onMoveToContainerClicked={onMoveToContainerClicked}
+      actions={actions}
     />
   );
 }
