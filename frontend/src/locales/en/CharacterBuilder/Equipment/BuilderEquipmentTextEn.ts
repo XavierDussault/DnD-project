@@ -4,6 +4,7 @@ import { CharacterClassTextEn } from "../../Character/CharacterClassTextEn";
 import { MoneyTypeTextShortEn } from "../../Character/MoneyTypeTextShortEn";
 import { FormsTextEn } from "../../FormsTextEn";
 import { BackgroundNameTextEn } from "../Background/BackgroundNameTextEn";
+import { AddItemsTextEn } from "./AddItemsTextEn";
 import { CurrencySectionTextEn } from "./CurrencySectionTextEn";
 import { EquipmentCardTextEn } from "./EquipmentCardTextEn";
 
@@ -57,30 +58,7 @@ export const BuilderEquipmentTextEn: BuilderEquipmentText = {
       `Add ${value.toLocaleLowerCase("en")} here...`,
     possessionsUpdated: "Possessions updated",
   },
-  addItems: {
-    tabTitle: "Add Items",
-    equipmentCard: EquipmentCardTextEn,
-    loadMore: "Load More",
-    filters: {
-      armor: "Armor",
-      potion: "Potion",
-      ring: "Ring",
-      rod: "Rod",
-      scroll: "Scroll",
-      staff: "Staff",
-      wand: "Wand",
-      weapon: "Weapon",
-      wondrous: "Wondrous Item",
-      otherGear: "Other Gear",
-      filterByType: "Filter by Type",
-      searchLabel: "Search",
-      searchPlaceholder: "Search equipment...",
-      proficient: "Proficient",
-      common: "Common",
-      isMagical: "Magical",
-      container: "Container",
-    },
-  },
+  addItems: AddItemsTextEn,
   currency: CurrencySectionTextEn,
   explanations: [
     {

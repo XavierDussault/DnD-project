@@ -3,6 +3,7 @@ import CharacterClassText from "../../Character/CharacterClassText";
 import FormsText from "../../FormsText";
 import ModalPreviewText from "../../Modals/ModalPreviewText";
 import BackgroundNameText from "../Background/BackgroundNameText";
+import AddItemsText from "./AddItemsText";
 import CurrencySectionText from "./CurrencySectionText";
 import EquipmentCardText from "./EquipmentCardText";
 
@@ -46,30 +47,7 @@ export default interface BuilderEquipmentText {
     textAreaPlaceHolder: (value: string) => string;
     possessionsUpdated: string;
   };
-  addItems: {
-    tabTitle: string;
-    equipmentCard: EquipmentCardText;
-    loadMore: string;
-    filters: {
-      armor: string;
-      potion: string;
-      ring: string;
-      rod: string;
-      scroll: string;
-      staff: string;
-      wand: string;
-      weapon: string;
-      wondrous: string;
-      otherGear: string;
-      filterByType: string;
-      searchLabel: string;
-      searchPlaceholder: string;
-      proficient: string;
-      common: string;
-      isMagical: string;
-      container: string;
-    };
-  };
+  addItems: AddItemsText;
   currency: CurrencySectionText;
   explanations: ExplanationSectionText[];
 }

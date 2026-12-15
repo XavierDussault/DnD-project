@@ -2,6 +2,7 @@ import { EncumbraceType } from "~dtos/enums/encumbrance-type";
 import MoneyTypeText from "../../Character/MoneyTypeShortText";
 import FormsText from "../../FormsText";
 import CharacteristicsText from "../Background/CharacteristicsText";
+import AddItemsText from "../Equipment/AddItemsText";
 import ArmorCategoryText from "../Equipment/ArmorCategoryText";
 import ArmorText from "../Equipment/ArmorText";
 import CurrencySectionText from "../Equipment/CurrencySectionText";
@@ -50,6 +51,19 @@ export default interface CharacterInventoryText {
     items: string;
     coins: string;
   } & Record<EncumbraceType, { title: string; description: string[] }>;
+  slideover: {
+    itemDescription: string;
+    contents: string;
+    noContents: string;
+    addItems: AddItemsText;
+    manageInventory: string;
+    myInventory: string;
+    containerDetails: string;
+    equipment: string;
+  };
+  addItemsToContainer: string;
+  showContents: string;
+  hideContents: string;
   manageCoins: string;
   myCoins: string;
   attunedItems: string;

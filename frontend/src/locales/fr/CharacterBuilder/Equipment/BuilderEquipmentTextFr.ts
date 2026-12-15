@@ -4,6 +4,7 @@ import { CharacterClassTextFr } from "../../Character/CharacterClassTextFr";
 import { MoneyTypeTextShortFr } from "../../Character/MoneyTypeTextShortFr";
 import { FormsTextFr } from "../../FormsTextFr";
 import { BackgroundNameTextFr } from "../Background/BackgroundNameTextFr";
+import { AddItemsTextFr } from "./AddItemsTextFr";
 import { CurrencySectionTextFr } from "./CurrencySectionTextFr";
 import { EquipmentCardTextFr } from "./EquipmentCardTextFr";
 
@@ -56,30 +57,7 @@ export const BuilderEquipmentTextFr: BuilderEquipmentText = {
     textAreaPlaceHolder: (value: string) => `${value} ici...`,
     possessionsUpdated: "Possessions mises à jour",
   },
-  addItems: {
-    tabTitle: "Ajouter des items",
-    equipmentCard: EquipmentCardTextFr,
-    loadMore: "Charger plus",
-    filters: {
-      armor: "Armure",
-      potion: "Potion",
-      ring: "Anneau",
-      rod: "Sceptre",
-      scroll: "Parchemin",
-      staff: "Bâton",
-      wand: "Baguette",
-      weapon: "Arme",
-      wondrous: "Objet merveilleux",
-      otherGear: "Autre",
-      filterByType: "Filtrer par type",
-      searchLabel: "Rechercher",
-      searchPlaceholder: "Rechercher un équipement...",
-      proficient: "Maîtrise",
-      common: "Commun",
-      isMagical: "Magique",
-      container: "Conteneur",
-    },
-  },
+  addItems: AddItemsTextFr,
   currency: CurrencySectionTextFr,
   explanations: [
     {

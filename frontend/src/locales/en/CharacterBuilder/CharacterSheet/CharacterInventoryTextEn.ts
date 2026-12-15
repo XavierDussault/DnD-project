@@ -2,6 +2,7 @@ import CharacterInventoryText from "@/locales/interfaces/CharacterBuilder/Charac
 import { MoneyTypeTextLongEn } from "../../Character/MoneyTypeTextLongEn";
 import { FormsTextEn } from "../../FormsTextEn";
 import { CharacteristicsTextEn } from "../Background/CharacteristicsTextEn";
+import { AddItemsTextEn } from "../Equipment/AddItemsTextEn";
 import { ArmorCategoryTextEn } from "../Equipment/ArmorCategoryTextEn";
 import { ArmorTextEn } from "../Equipment/ArmorTextEn";
 import { CurrencySectionTextEn } from "../Equipment/CurrencySectionTextEn";
@@ -73,6 +74,19 @@ export const CharacterInventoryTextEn: CharacterInventoryText = {
       ],
     },
   },
+  slideover: {
+    itemDescription: "Item Description",
+    contents: "Contents",
+    noContents: "There are no items in your",
+    addItems: AddItemsTextEn,
+    manageInventory: "Manage Inventory",
+    myInventory: "My Inventory",
+    containerDetails: "Container Details",
+    equipment: "Equipment",
+  },
+  addItemsToContainer: "Add Items to Your",
+  showContents: "Show Contents",
+  hideContents: "Hide Contents",
   manageCoins: "Manage Coins",
   myCoins: "My Coins",
   attunedItems: "Attuned Items",
