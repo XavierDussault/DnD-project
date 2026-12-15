@@ -1,10 +1,10 @@
 import EquipmentCardText from "@/locales/interfaces/CharacterBuilder/Equipment/EquipmentCardText";
 import EquipmentDescription from "@/pages/dashboard/CharacterBuilder/components/Equipment/partials/EquipmentCard/EquipmentDescription";
 import { CharacterEquipmentItem } from "@/pages/dashboard/CharacterBuilder/components/Equipment/utils/equipmentUtils";
+import { DisplayMode } from "@/pages/dashboard/Characters/utils/enum/displayMode";
 import useInventory from "@/pages/dashboard/Equipment/hooks/useInventory";
 import { useMemo } from "react";
 import { Character } from "~dtos/dto/character-dto";
-import { useEquipmentInventoryActions } from "../../../hooks/useEquipmentInventoryActions";
 
 interface Props {
   readonly character: Character;
@@ -31,14 +31,6 @@ export default function EquipmentSlideoverContent({
     return freshInventoryItem ? { ...item, item: freshInventoryItem } : item;
   }, [item, inventory]);
 
-  const {
-    onAddClicked,
-    onRemoveClicked,
-    onEquipClicked,
-    onUnequipClicked,
-    onChargeUpdated,
-  } = useEquipmentInventoryActions(character, liveItem, text);
-
   return (
     <div className="mt-2">
       <EquipmentDescription
@@ -47,11 +39,7 @@ export default function EquipmentSlideoverContent({
         lang={lang}
         isReadonly={false}
         text={text}
-        onAddClicked={onAddClicked}
-        onRemoveClicked={onRemoveClicked}
-        onEquipClicked={onEquipClicked}
-        onUnequipClicked={onUnequipClicked}
-        onChargeUpdated={onChargeUpdated}
+        mode={DisplayMode.COMPACT}
       />
     </div>
   );

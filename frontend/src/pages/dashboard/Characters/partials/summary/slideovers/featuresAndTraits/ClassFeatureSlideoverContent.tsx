@@ -37,7 +37,6 @@ export default function ClassFeatureSlideoverContent({
     <div className="mt-2">
       <ClassFeatureDescription
         character={character}
-        classLevel={classLevel}
         feature={feature}
         characterClassName={characterClassName}
         lang={lang}

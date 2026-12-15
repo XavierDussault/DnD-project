@@ -1,4 +1,5 @@
-import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/Equipment/BuilderEquipmentText";
+import AddItemsText from "@/locales/interfaces/CharacterBuilder/Equipment/AddItemsText";
+import { DisplayMode } from "@/pages/dashboard/Characters/utils/enum/displayMode";
 import { useCallback, useMemo, useState } from "react";
 import { EQUIPMENT_2014 } from "~dtos/constants/equipment/2014_rules/equipment-2014";
 import Equipment from "~dtos/constants/equipment/equipment";
@@ -16,14 +17,16 @@ import {
 
 interface Props {
   readonly character: Character;
-  readonly sectionText: BuilderEquipmentText["addItems"];
+  readonly sectionText: AddItemsText;
   readonly lang: string;
+  readonly mode?: DisplayMode;
 }
 
 export default function AddInventoryItemsSection({
   character,
   sectionText,
   lang,
+  mode = DisplayMode.REGULAR,
 }: Props) {
   const [isOpen, setIsOpen] = useState(false);
   const [filteredEquipment, setFilteredEquipment] =
@@ -64,6 +67,7 @@ export default function AddInventoryItemsSection({
         title={sectionText.tabTitle}
         isOpen={isOpen}
         onOpen={setIsOpen}
+        mode={mode}
       />
       <EquipmentSectionBody isOpen={isOpen}>
         <EquipmentFilters
@@ -73,6 +77,7 @@ export default function AddInventoryItemsSection({
           equipmentNames={sectionText.equipmentCard.header.names}
           text={sectionText.filters}
           setFilteredEquipment={handleSetFiltered}
+          mode={mode}
         />
         {visibleEquipment.map(({ equipment, nameLabel }, idx) => (
           <EquipmentCard
@@ -83,6 +88,7 @@ export default function AddInventoryItemsSection({
             text={sectionText.equipmentCard}
             sectionId={EquipmentSectionIds.ADD_ITEMS}
             isReadonly={true}
+            mode={mode}
           />
         ))}
 
@@ -90,7 +96,12 @@ export default function AddInventoryItemsSection({
           <div className="mt-3 text-center">
             <button
               onClick={loadMore}
-              className={`py-2.25 px-3.75 duration-50 m-0 block w-full rounded-sm border border-[#96bf6b] bg-[#96bf6b] align-baseline font-roboto-condensed text-[10px] uppercase text-white transition-all hover:bg-[#96bf6b] hover:text-white hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] disabled:hover:shadow-none`}
+              className={`py-2.25 px-3.75 duration-50 m-0 block w-full rounded-sm border align-baseline font-roboto-condensed text-[10px] uppercase text-white transition-all hover:text-white disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] disabled:hover:shadow-none
+                ${
+                  mode === DisplayMode.REGULAR
+                    ? "border-[#96bf6b] bg-[#96bf6b] hover:bg-[#96bf6b] hover:shadow-[inset_0_0_4px_2px_#e6e6e6]"
+                    : "border-theme-1 bg-theme-1 hover:bg-[#9c2727] hover:shadow-[inset_0_0_10px_2px_#731d1d]"
+                }`}
             >
               {sectionText.loadMore}
             </button>

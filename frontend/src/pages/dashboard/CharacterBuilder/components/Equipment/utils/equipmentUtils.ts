@@ -46,9 +46,9 @@ export type ContainerGroup = {
   name: string;
   equipment?: Equipment;
   items: CharacterEquipmentItem[];
-  quantity: number;
   weight: number;
   capacity?: number;
+  item?: CharacterEquipmentItem;
 };
 
 const RARITY_ORDER: Record<Rarity, number> = {
@@ -61,7 +61,9 @@ const RARITY_ORDER: Record<Rarity, number> = {
 };
 
 export function canEquipItem(item: CharacterEquipmentItem) {
-  return EQUIPABLE_ITEM_TYPES.has(item.equipment.equipmentType);
+  return (
+    EQUIPABLE_ITEM_TYPES.has(item.equipment.equipmentType) || item.isContainer
+  );
 }
 
 export function isLegacyItem(equipment: Equipment): boolean {
@@ -243,19 +245,28 @@ export function getTotalWeight(
     item: EquipmentItem;
     isContainer: boolean;
     hasParentContainer: boolean;
+    parentId: string;
   }[],
   ignoreCoinWeight: boolean,
   currency: Record<MoneyType, number>,
 ) {
   const currencyWeight = getCoinWeight(currency, ignoreCoinWeight);
-  return items.reduce(
-    (totalWeight, item) =>
-      totalWeight +
-      (item.item.isEquipped || (!item.hasParentContainer && !item.isContainer)
-        ? item.equipment.weight * item.item.quantity
-        : 0),
-    currencyWeight,
+  const equippedContainerIds = new Set(
+    items
+      .filter(({ isContainer, item }) => isContainer && item.isEquipped)
+      .map(({ item }) => item.id),
   );
+
+  return items.reduce((totalWeight, item) => {
+    const isWeightIncluded =
+      item.item.isEquipped ||
+      equippedContainerIds.has(item.parentId) ||
+      (!item.hasParentContainer && !item.isContainer);
+
+    return isWeightIncluded
+      ? totalWeight + item.equipment.weight * item.item.quantity
+      : totalWeight;
+  }, currencyWeight);
 }
 
 export const getEquipmentName = (
@@ -445,9 +456,9 @@ export function groupItemsByContainer(
       name,
       equipment,
       items,
-      quantity: getContainerItemCount(items),
       weight: getContainerWeight(items, equipment?.weight ?? 0),
       capacity: equipment?.capacity,
+      item: allItems.find((i) => i.item.id === id),
     };
   };
 
@@ -457,13 +468,6 @@ export function groupItemsByContainer(
       toGroup(c.item.id, c.item.name, c.equipment),
     ),
   ];
-}
-
-function getContainerItemCount(items: CharacterEquipmentItem[]): number {
-  return items.reduce(
-    (sum, i) => sum + (i.equipment.canStack ? i.item.quantity ?? 1 : 1),
-    0,
-  );
 }
 
 function getContainerWeight(

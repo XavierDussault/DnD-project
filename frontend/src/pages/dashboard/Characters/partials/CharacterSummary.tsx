@@ -4,13 +4,16 @@ import { useState } from "react";
 import { Character } from "~dtos/dto/character-dto";
 import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { Inventory } from "~dtos/dto/inventory";
+import { CharacterSheetContentProps } from "../CharacterSheet";
 import CharacterActions from "./actions/CharacterActions";
+import CharacterInventory from "./inventory/CharacterInventory";
 import CharacterSpells from "./spells/CharacterSpells";
 import CharacterSheetSummaryNavigation from "./summary/CharacterSheetSummaryNavigation";
 
 const getMenuItems = (
   character: Character,
   characterSheet: CharacterSheet,
+  inventory: Inventory,
   equippedItems: Inventory["items"],
   text: CharacterSheetText,
   lang: string,
@@ -43,7 +46,14 @@ const getMenuItems = (
   {
     key: "inventory",
     label: text.summary.inventory,
-    content: <></>,
+    content: (
+      <CharacterInventory
+        character={character}
+        inventory={inventory}
+        text={text.inventory}
+        lang={lang}
+      ></CharacterInventory>
+    ),
   },
   {
     key: "features",
@@ -62,24 +72,18 @@ const getMenuItems = (
   },
 ];
 
-interface Props {
-  readonly character: Character;
-  readonly characterSheet: CharacterSheet;
-  readonly equippedItems: Inventory["items"];
-  readonly text: CharacterSheetText;
-  readonly lang: string;
-}
-
 export default function CharacterSummary({
   character,
   characterSheet,
   equippedItems,
   text,
   lang,
-}: Props) {
+  inventory,
+}: CharacterSheetContentProps) {
   const menuItems = getMenuItems(
     character,
     characterSheet,
+    inventory,
     equippedItems,
     text,
     lang,

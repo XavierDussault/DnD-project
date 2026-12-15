@@ -33,7 +33,7 @@ export default function EquipmentCard({
     useEquipmentInventoryActions(character, item, text);
 
   return (
-    <div className="my-2.5">
+    <div className={mode === DisplayMode.REGULAR ? "my-2.5" : "my-1.5"}>
       <EquipmentHeader
         character={character}
         item={item}
@@ -46,8 +46,9 @@ export default function EquipmentCard({
         onEquipClicked={onEquipClicked}
         onUnequipClicked={onUnequipClicked}
         sectionId={sectionId}
+        mode={mode}
       />
-      <ToggableBody isOpen={isOpen}>
+      <ToggableBody isOpen={isOpen} mode={mode}>
         <EquipmentDescription
           item={item}
           character={character}
