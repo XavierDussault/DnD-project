@@ -4,12 +4,12 @@ import { useForm } from "react-hook-form";
 import { Inventory } from "~dtos/dto/inventory";
 
 interface Props {
-  readonly inventory?: Inventory;
+  readonly inventory: Inventory;
   readonly children: ReactNode;
 }
 
 export default function InventoryFormProvider({
-  inventory = undefined,
+  inventory,
   children,
 }: Readonly<Props>) {
   const formProps = useForm<Inventory>({

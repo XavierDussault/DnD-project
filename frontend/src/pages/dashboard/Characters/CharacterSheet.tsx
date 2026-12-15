@@ -5,7 +5,7 @@ import { useErrorBoundary } from "react-error-boundary";
 import { useTranslation } from "react-i18next";
 import type { Character } from "~dtos/dto/character-dto";
 import type { CharacterSheet } from "~dtos/dto/character-sheet";
-import type { Inventory } from "~dtos/dto/inventory";
+import { Inventory } from "~dtos/dto/inventory";
 import CharacterSheetFormProvider from "../FormProviders/CharacterSheetFormProvider";
 import useCharacter from "./hooks/useCharacter";
 import useCharacterEquippedItems from "./hooks/useCharacterEquippedItems";
@@ -30,23 +30,30 @@ import { CharacterSheetSlideoverProvider } from "./partials/slideover/CharacterS
 import CharacterSpeed from "./partials/speed/CharacterSpeed";
 import TabletSizeSheet from "./partials/TabletSizeSheet";
 
-type CharacterSheetContentProps = {
+type CharacterSheetProps = {
   readonly character: Character;
   readonly characterSheet: CharacterSheet;
-  readonly equippedItems: Inventory["items"];
-  readonly isSmallSize: boolean;
-  readonly isTabletSize: boolean;
-  readonly isDesktopSize: boolean;
 };
+
+export interface CharacterSheetContentProps {
+  readonly character: Character;
+  readonly characterSheet: CharacterSheet;
+  readonly inventory: Inventory;
+  readonly equippedItems: Inventory["items"];
+  readonly text: CharacterSheetText;
+  readonly lang: string;
+}
 
 function CharacterSheetContent({
   character,
   characterSheet,
-  equippedItems,
-  isSmallSize,
-  isTabletSize,
-  isDesktopSize,
-}: CharacterSheetContentProps) {
+}: CharacterSheetProps) {
+  const { isSmallSize, isTabletSize, isDesktopSize } = useScreenSize();
+
+  const { showBoundary } = useErrorBoundary();
+
+  const { inventory, equippedItems, isInventoryPending, inventoryError } =
+    useCharacterEquippedItems(character);
   const { t, i18n } = useTranslation("characterBuilder");
 
   const CHARACTER_SHEET_TEXT: CharacterSheetText = t("characterSheet", {
@@ -54,6 +61,14 @@ function CharacterSheetContent({
   }) as CharacterSheetText;
 
   const lang = i18n.language;
+
+  if (isInventoryPending || !inventory) {
+    return <Loading />;
+  }
+
+  if (inventoryError) {
+    showBoundary(inventoryError);
+  }
 
   return (
     <div className="md:before:h-26 border-t border-[#333] md:border-t-0 md:before:absolute md:before:inset-x-0 md:before:top-px md:before:block md:before:bg-[#2b2b2a] lg:flex lg:justify-center lg:pt-2.5 xl:before:ml-5 xl:before:pr-5">
@@ -69,6 +84,7 @@ function CharacterSheetContent({
             <PhoneSizeSheet
               character={character}
               characterSheet={characterSheet}
+              inventory={inventory}
               equippedItems={equippedItems}
               text={CHARACTER_SHEET_TEXT}
               lang={lang}
@@ -85,6 +101,7 @@ function CharacterSheetContent({
               <TabletSizeSheet
                 character={character}
                 characterSheet={characterSheet}
+                inventory={inventory}
                 equippedItems={equippedItems}
                 text={CHARACTER_SHEET_TEXT}
                 lang={lang}
@@ -173,6 +190,7 @@ function CharacterSheetContent({
                 <CharacterSummary
                   character={character}
                   characterSheet={characterSheet}
+                  inventory={inventory}
                   equippedItems={equippedItems}
                   text={CHARACTER_SHEET_TEXT}
                   lang={lang}
@@ -194,7 +212,6 @@ function CharacterSheetPage() {
   const { characterId } = useNavigationData();
   const { showBoundary } = useErrorBoundary();
   const { character, isPending, error } = useCharacter(characterId);
-  const { isSmallSize, isTabletSize, isDesktopSize } = useScreenSize();
 
   const {
     characterSheet,
@@ -202,27 +219,19 @@ function CharacterSheetPage() {
     error: characterSheetError,
   } = useCharacterSheet(character?.characterSheetId);
 
-  const { inventory, equippedItems, isInventoryPending, inventoryError } =
-    useCharacterEquippedItems(character);
-
-  const firstError = getFirstDefinedError(
-    error,
-    characterSheetError,
-    inventoryError,
-  );
+  const firstError = getFirstDefinedError(error, characterSheetError);
 
   if (firstError) {
     showBoundary(firstError);
   }
 
-  const isFetchingData =
-    isPending || isCharacterSheetPending || isInventoryPending;
+  const isFetchingData = isPending || isCharacterSheetPending;
 
   if (isFetchingData) {
     return <Loading />;
   }
 
-  if (!character || !characterSheet || !inventory) {
+  if (!character || !characterSheet) {
     return <Loading />;
   }
 
@@ -232,10 +241,6 @@ function CharacterSheetPage() {
         <CharacterSheetContent
           character={character}
           characterSheet={characterSheet}
-          equippedItems={equippedItems}
-          isSmallSize={isSmallSize}
-          isTabletSize={isTabletSize}
-          isDesktopSize={isDesktopSize}
         />
       </CharacterSheetSlideoverProvider>
     </CharacterSheetFormProvider>
