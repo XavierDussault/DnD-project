@@ -5,7 +5,7 @@ import { ContainerGroup } from "@/pages/dashboard/CharacterBuilder/components/Eq
 import { DisplayMode } from "@/pages/dashboard/Characters/utils/enum/displayMode";
 import { useState } from "react";
 import { Character } from "~dtos/dto/character-dto";
-import InventoryContainerDetails from "./InventoyContainerDetails";
+import InventoryContainerDetails from "./InventoryContainerDetails";
 
 interface Props {
   readonly character: Character;

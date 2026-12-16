@@ -1,6 +1,7 @@
 import { TextArea } from "@/components/Base/Form/TextArea";
 import { useFormContext } from "@/hooks/useFormContext";
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
+import NoteText from "@/locales/interfaces/CharacterBuilder/Background/NoteText";
 import useCharacterBackground from "@/pages/dashboard/Characters/hooks/useCharacterBackground";
 import { toastSuccess } from "@/utils/notification";
 import { Character, CharacterUpdatable } from "~dtos/dto/character-dto";
@@ -8,19 +9,14 @@ import Modal from "../../Modal";
 
 interface Props {
   readonly title: string;
-  readonly sectionKey:
-    | "organizations"
-    | "allies"
-    | "enemies"
-    | "backstory"
-    | "other";
+  readonly sectionKey: keyof NoteText;
   readonly text: BuilderBackgroundText;
   readonly character: Character;
   readonly showNotesModal: boolean;
   readonly setNotesModal: (val: boolean) => void;
 }
 
-function NotesModal({
+export default function NotesModal({
   title,
   sectionKey,
   text,
@@ -64,4 +60,3 @@ function NotesModal({
     </Modal>
   );
 }
-export default NotesModal;

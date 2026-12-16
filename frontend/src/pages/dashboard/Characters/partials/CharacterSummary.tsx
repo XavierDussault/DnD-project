@@ -7,6 +7,7 @@ import { Inventory } from "~dtos/dto/inventory";
 import { CharacterSheetContentProps } from "../CharacterSheet";
 import CharacterActions from "./actions/CharacterActions";
 import CharacterInventory from "./inventory/CharacterInventory";
+import CharacterNotes from "./notes/CharacterNotes";
 import CharacterSpells from "./spells/CharacterSpells";
 import CharacterSheetSummaryNavigation from "./summary/CharacterSheetSummaryNavigation";
 
@@ -28,7 +29,7 @@ const getMenuItems = (
         equippedItems={equippedItems}
         text={text.actions}
         lang={lang}
-      ></CharacterActions>
+      />
     ),
   },
   {
@@ -52,7 +53,7 @@ const getMenuItems = (
         inventory={inventory}
         text={text.inventory}
         lang={lang}
-      ></CharacterInventory>
+      />
     ),
   },
   {
@@ -68,7 +69,7 @@ const getMenuItems = (
   {
     key: "notes",
     label: text.summary.notes,
-    content: <></>,
+    content: <CharacterNotes character={character} text={text.notes} />,
   },
 ];
 

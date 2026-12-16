@@ -1,4 +1,5 @@
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
+import NoteText from "@/locales/interfaces/CharacterBuilder/Background/NoteText";
 import { useState } from "react";
 import { Character } from "~dtos/dto/character-dto";
 import ModalSectionPreview from "../../ModalSectionPreview";
@@ -6,12 +7,7 @@ import NotesModal from "./NotesModal";
 
 interface Props {
   readonly text: BuilderBackgroundText;
-  readonly sectionKey:
-    | "organizations"
-    | "allies"
-    | "enemies"
-    | "backstory"
-    | "other";
+  readonly sectionKey: keyof NoteText;
   readonly character: Character;
 }
 

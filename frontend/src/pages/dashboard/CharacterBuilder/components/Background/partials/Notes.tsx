@@ -1,4 +1,5 @@
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
+import NoteText from "@/locales/interfaces/CharacterBuilder/Background/NoteText";
 import { useState } from "react";
 import { Character } from "~dtos/dto/character-dto";
 import ToggableBody from "../../ToggableBody";
@@ -32,14 +33,7 @@ function Notes({ text, character }: Props) {
           <NotesSection
             text={text}
             key={key}
-            sectionKey={
-              key as
-                | "organizations"
-                | "allies"
-                | "enemies"
-                | "backstory"
-                | "other"
-            }
+            sectionKey={key as keyof NoteText}
             character={character}
           />
         ))}
