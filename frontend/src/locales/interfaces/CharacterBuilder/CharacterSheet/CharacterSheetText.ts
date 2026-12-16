@@ -3,6 +3,7 @@ import AbilitiesText from "./AbilitiesText";
 import ActionsText from "./ActionsText";
 import ArmorClassText from "./ArmorClassText";
 import CharacterInventoryText from "./CharacterInventoryText";
+import CharacterNotesText from "./CharacterNotesText";
 import CharacterSpellsText from "./CharacterSpellsText";
 import ConditionEntries from "./ConditionEntries";
 import ConditionsText from "./ConditionsText";
@@ -41,4 +42,5 @@ export default interface CharacterSheetText {
   actions: ActionsText;
   spells: CharacterSpellsText;
   inventory: CharacterInventoryText;
+  notes: CharacterNotesText;
 }

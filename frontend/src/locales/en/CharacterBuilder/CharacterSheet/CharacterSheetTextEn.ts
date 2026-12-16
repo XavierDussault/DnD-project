@@ -3,6 +3,7 @@ import { AbilitiesTextEn } from "./AbilitiesTextEn";
 import { ActionsTextEn } from "./ActionsTextEn";
 import { ArmorClassTextEn } from "./ArmorClassTextEn";
 import { CharacterInventoryTextEn } from "./CharacterInventoryTextEn";
+import { CharacterNotesTextEn } from "./CharacterNotesTextEn";
 import { CharacterSpellsTextEn } from "./CharacterSpellsTextEn";
 import { ConditionEntriesEn } from "./ConditionEntriesEn";
 import { ConditionsTextEn } from "./ConditionsTextEn";
@@ -42,4 +43,5 @@ export const CharacterSheetTextEn: CharacterSheetText = {
   actions: ActionsTextEn,
   spells: CharacterSpellsTextEn,
   inventory: CharacterInventoryTextEn,
+  notes: CharacterNotesTextEn,
 };
