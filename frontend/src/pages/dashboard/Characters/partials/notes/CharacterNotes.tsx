@@ -39,7 +39,7 @@ export default function CharacterNotes({ character, text }: Props) {
             (noteSection) =>
               (selectedTab === "all" || selectedTab === noteSection) && (
                 <CharacterNotesSection
-                  characterId={character.id}
+                  character={character}
                   key={noteSection}
                   noteSection={noteSection as keyof Notes}
                   notes={character.notes}
