@@ -11,6 +11,7 @@ import { BackgroundNameTextEn } from "./BackgroundNameTextEn";
 import { CharacteristicsTextEn } from "./CharacteristicsTextEn";
 import { NoteDescriptionTextEn } from "./NoteDescriptionTextEn";
 import { NoteTextEn } from "./NoteTextEn";
+import { TraitDescriptionEn } from "./TraitDescriptionTextEn";
 
 export const BuilderBackgroundTextEn: BuilderBackgroundText = {
   title: "Choose Origin: Background",
@@ -46,16 +47,7 @@ export const BuilderBackgroundTextEn: BuilderBackgroundText = {
   },
   textAreaPlaceHolder: (value: string) =>
     `Add ${value.toLocaleLowerCase("en")} here...`,
-  characteristicDescriptions: {
-    personality:
-      "What is your character like? How do their Ability Scores, like Wisdom or Charisma, contribute to their personality?",
-    ideals:
-      "What drives and motivates your character? What values do they hold most important? What are they fighting for?",
-    bonds:
-      "Whom does your character care most about? To what place do they feel a special connection? What is their most treasured possession?",
-    flaws:
-      "What are your character's vices or weaknesses? What do other people not like about them? What traits do they not like about themself? You can also consider their Ability Scores here.",
-  },
+  characteristicDescriptions: TraitDescriptionEn,
   notesDescriptions: NoteDescriptionTextEn,
   suggestions: "Suggestions",
   explanations: [

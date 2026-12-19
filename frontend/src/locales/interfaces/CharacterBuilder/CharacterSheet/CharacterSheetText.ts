@@ -2,6 +2,7 @@ import SkillsText from "../SkillsText";
 import AbilitiesText from "./AbilitiesText";
 import ActionsText from "./ActionsText";
 import ArmorClassText from "./ArmorClassText";
+import CharacterBackgroundText from "./CharacterBackgroundText";
 import CharacterInventoryText from "./CharacterInventoryText";
 import CharacterNotesText from "./CharacterNotesText";
 import CharacterSpellsText from "./CharacterSpellsText";
@@ -42,5 +43,6 @@ export default interface CharacterSheetText {
   actions: ActionsText;
   spells: CharacterSpellsText;
   inventory: CharacterInventoryText;
+  background: CharacterBackgroundText;
   notes: CharacterNotesText;
 }

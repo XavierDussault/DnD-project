@@ -10,6 +10,7 @@ import BackgroundFeatureNameText from "./BackgroundFeatureNameText";
 import BackgroundNameText from "./BackgroundNameText";
 import CharacteristicsText from "./CharacteristicsText";
 import NoteText from "./NoteText";
+import TraitText from "./TraitText";
 
 export default interface BuilderBackgroundText extends ModalPreviewText {
   title: string;
@@ -36,12 +37,7 @@ export default interface BuilderBackgroundText extends ModalPreviewText {
   lifestyle: LifestyleText;
   buttons: { cancelButton: string; confirmButton: string };
   textAreaPlaceHolder: (value: string) => string;
-  characteristicDescriptions: {
-    personality: string;
-    ideals: string;
-    bonds: string;
-    flaws: string;
-  };
+  characteristicDescriptions: TraitText;
   notesDescriptions: NoteText;
   suggestions: string;
   characteristicsUpdated: string;

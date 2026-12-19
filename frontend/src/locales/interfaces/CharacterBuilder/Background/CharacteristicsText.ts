@@ -1,8 +1,6 @@
-export default interface CharacteristicsText {
-  personality: string;
-  ideals: string;
-  bonds: string;
-  flaws: string;
+import TraitText from "./TraitText";
+
+export default interface CharacteristicsText extends TraitText {
   alignment: string;
   faith: string;
   lifestyle: string;
