@@ -1,6 +1,8 @@
+import { UpdateAppearanceRequest } from "~dtos/requests/character/update-appearance-request";
 import { UpdateCharacteristicsRequest } from "~dtos/requests/character/update-characteristics-request";
 import { UpdateNotesRequest } from "~dtos/requests/character/update-notes-request";
 import {
+  updateCharacterAppearance,
   updateCharacterCharacteristics,
   updateCharacterNotes,
 } from "../services/character-background-service";
@@ -17,18 +19,26 @@ function useCharacterBackground(characterId = "") {
     updateCharacterNotes(characterId, data),
   );
 
+  const updateAppearance = useGenericMutation((data: UpdateAppearanceRequest) =>
+    updateCharacterAppearance(characterId, data),
+  );
+
   const isPending = [
     updateCharacteristics.isPending,
+    updateAppearance.isPending,
     updateNotes.isPending,
   ].some(Boolean);
 
-  const error = [updateCharacteristics.error, updateNotes.error].find(
-    (err) => err !== null && err !== undefined,
-  );
+  const error = [
+    updateCharacteristics.error,
+    updateAppearance.error,
+    updateNotes.error,
+  ].find((err) => err !== null && err !== undefined);
 
   return {
     updateCharacteristics: updateCharacteristics.mutate,
     updateNotes: updateNotes.mutate,
+    updateAppearance: updateAppearance.mutate,
     isPending,
     error,
   };

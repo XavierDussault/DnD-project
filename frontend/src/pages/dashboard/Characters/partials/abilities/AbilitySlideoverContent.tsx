@@ -40,10 +40,6 @@ export default function AbilitySlideoverContent({
           "pt-2.5 prose-headings:font-roboto-condensed prose-headings:text-sm prose-headings:text-[#12181c]",
           "prose-headings:font-bold prose-p:mx-0 prose-p:mt-0 prose-p:text-[#12181c]",
           "prose-ul:mx-3 prose-ul:list-disc prose-ul:pl-5 prose-ul:text-[#12181c] prose-ul:marker:text-[#12181c]",
-          "prose-blockquote:mx-0.5 prose-blockquote:my-2 prose-blockquote:mb-1 prose-blockquote:border-x prose-blockquote:border-y-4",
-          "prose-blockquote:border-x-[#f0f0f0] prose-blockquote:bg-[#fafafb] prose-blockquote:px-3.5 prose-blockquote:pb-0.5 prose-blockquote:pt-3 prose-blockquote:text-[0.8125rem] prose-blockquote:font-normal prose-blockquote:not-italic",
-          "*:prose-blockquote:border-y-[hsla(206,7%,57%,.451)]",
-          "[&_blockquote_p:first-of-type]:before:content-none [&_blockquote_p:first-of-type]:after:content-none",
         ])}
       >
         {children}

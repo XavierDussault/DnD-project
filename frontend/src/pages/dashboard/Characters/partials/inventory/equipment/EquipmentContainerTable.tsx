@@ -56,7 +56,7 @@ export default function EquipmentContainerTable({
   };
 
   return (
-    <div className="[&+&]:mt-7.5">
+    <div>
       <EquipmentTableHeader
         item={container.item}
         onEquippedChange={onEquippedChange}

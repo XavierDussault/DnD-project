@@ -2,6 +2,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import { CharacterSheetContentProps } from "../CharacterSheet";
 import CharacterAbilities from "./abilities/CharacterAbilities";
 import CharacterActions from "./actions/CharacterActions";
+import CharacterBackground from "./background/CharacterBackground";
 import CharacterInventory from "./inventory/CharacterInventory";
 import CharacterNotes from "./notes/CharacterNotes";
 import CharacterProficiencies from "./proficiencies/CharacterProficiencies";
@@ -99,6 +100,16 @@ export default function TabletSizeSheet({
           text={text.inventory}
           lang={lang}
         ></CharacterInventory>
+      ),
+    },
+    {
+      key: "background",
+      content: (
+        <CharacterBackground
+          character={character}
+          text={text.background}
+          lang={lang}
+        />
       ),
     },
     {

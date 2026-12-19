@@ -1,4 +1,5 @@
 import Slideover from "@/components/Base/Headless/Slideover";
+import clsx from "clsx";
 import {
   type MouseEvent as ReactMouseEvent,
   type ReactNode,
@@ -234,7 +235,16 @@ export function CharacterSheetSlideoverProvider({ children }: Props) {
                   </Slideover.Title>
                 )}
 
-                <Slideover.Description className="[&_p]:mb-3.75 [&_h2]:my-2.5 [&_h2]:font-roboto-condensed [&_h2]:text-xl [&_h2]:font-bold [&_h2]:uppercase [&_p]:mx-0 [&_p]:mt-0">
+                <Slideover.Description
+                  className={clsx(
+                    "[&_p]:mb-3.75 [&_h2]:my-2.5 [&_h2]:font-roboto-condensed [&_h2]:text-xl [&_h2]:font-bold [&_h2]:uppercase [&_p]:mx-0 [&_p]:mt-0",
+                    "prose-blockquote:mx-0.5 prose-blockquote:my-2 prose-blockquote:mb-1 prose-blockquote:border-x prose-blockquote:border-y-4",
+                    "prose-blockquote:border-x-[#f0f0f0] prose-blockquote:bg-[#fafafb] prose-blockquote:px-3.5 prose-blockquote:pb-0.5 prose-blockquote:pt-3 prose-blockquote:text-[0.8125rem] prose-blockquote:font-normal prose-blockquote:not-italic",
+                    "*:prose-blockquote:border-y-[hsla(206,7%,57%,.451)]",
+                    "[&_blockquote_p:first-of-type]:before:content-none [&_blockquote_p:first-of-type]:after:content-none",
+                    "[&_h5]:my-4 [&_h5]:font-roboto-condensed [&_h5]:text-sm [&_h5]:font-bold",
+                  )}
+                >
                   {activeSlider?.content}
                 </Slideover.Description>
 

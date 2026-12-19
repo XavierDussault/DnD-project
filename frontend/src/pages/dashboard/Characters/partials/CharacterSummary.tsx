@@ -6,6 +6,7 @@ import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { Inventory } from "~dtos/dto/inventory";
 import { CharacterSheetContentProps } from "../CharacterSheet";
 import CharacterActions from "./actions/CharacterActions";
+import CharacterBackground from "./background/CharacterBackground";
 import CharacterInventory from "./inventory/CharacterInventory";
 import CharacterNotes from "./notes/CharacterNotes";
 import CharacterSpells from "./spells/CharacterSpells";
@@ -64,7 +65,13 @@ const getMenuItems = (
   {
     key: "background",
     label: text.summary.background,
-    content: <></>,
+    content: (
+      <CharacterBackground
+        character={character}
+        text={text.background}
+        lang={lang}
+      />
+    ),
   },
   {
     key: "notes",

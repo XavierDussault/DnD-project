@@ -43,6 +43,7 @@ export default function CharacterFormProvider({
           spells: [],
           spellbook: [],
           characteristics: {},
+          appearance: null,
           notes: {},
           abilityScores: {
             Charisma: { bonus: 0 },
