@@ -5,6 +5,7 @@ import { ContainerGroup } from "@/pages/dashboard/CharacterBuilder/components/Eq
 import { DisplayMode } from "@/pages/dashboard/Characters/utils/enum/displayMode";
 import { useState } from "react";
 import { Character } from "~dtos/dto/character-dto";
+import InventoryContainerContent from "./InventoryContainerContent";
 import InventoryContainerDetails from "./InventoryContainerDetails";
 
 interface Props {
@@ -39,12 +40,17 @@ export default function InventoryContainer({
             <InventoryContainerDetails
               character={character}
               item={containerGroup.item}
-              items={containerGroup.items}
-              name={name}
               text={text}
               lang={lang}
             />
           )}
+          <InventoryContainerContent
+            character={character}
+            items={containerGroup.items}
+            name={name}
+            text={text}
+            lang={lang}
+          />
         </div>
       </EquipmentSectionBody>
     </div>

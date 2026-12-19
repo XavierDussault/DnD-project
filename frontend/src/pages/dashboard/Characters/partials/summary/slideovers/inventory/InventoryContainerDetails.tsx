@@ -10,13 +10,10 @@ import { handleKeyboardEvent } from "@/utils/eventHelper";
 import clsx from "clsx";
 import { useState } from "react";
 import { Character } from "~dtos/dto/character-dto";
-import ContainerContentItem from "./container/ContainerContentItem";
 
 interface Props {
   readonly character: Character;
   readonly item: CharacterEquipmentItem;
-  readonly items: CharacterEquipmentItem[];
-  readonly name: string;
   readonly text: CharacterInventoryText["slideover"];
   readonly lang: string;
 }
@@ -24,8 +21,6 @@ interface Props {
 export default function InventoryContainerDetails({
   character,
   item,
-  items,
-  name,
   text,
   lang,
 }: Props) {
@@ -91,24 +86,6 @@ export default function InventoryContainerDetails({
           isReadonly={false}
         />
       )}
-      <div>
-        {items ? (
-          items.map((containerItem) => (
-            <ContainerContentItem
-              key={containerItem.item.id}
-              character={character}
-              item={containerItem}
-              lang={lang}
-              text={text.addItems.equipmentCard}
-              enableMoveAction
-            />
-          ))
-        ) : (
-          <div className="mt-2 text-center text-xs italic">
-            {` ${text.noContents} ${name}.`}
-          </div>
-        )}
-      </div>
     </>
   );
 }
