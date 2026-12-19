@@ -14,7 +14,7 @@ interface Props {
   readonly lang: string;
 }
 
-function SuggestedCharacteristics({
+export default function SuggestedCharacteristics({
   text,
   character,
   characteristics = undefined,
@@ -84,4 +84,3 @@ function SuggestedCharacteristics({
     </div>
   );
 }
-export default SuggestedCharacteristics;

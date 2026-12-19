@@ -14,7 +14,8 @@ interface Props {
   readonly lang: string;
   readonly onSelectionChange: (value: UpdateChoiceRequest) => void;
 }
-function BackgroundProficiencies({
+
+export default function BackgroundProficiencies({
   character,
   referenceBackground = undefined,
   text,
@@ -120,4 +121,3 @@ function BackgroundProficiencies({
     </>
   );
 }
-export default BackgroundProficiencies;

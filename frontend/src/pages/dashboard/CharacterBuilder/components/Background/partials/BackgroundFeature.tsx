@@ -12,7 +12,11 @@ interface Props {
   readonly lang: string;
 }
 
-function BackgroundFeature({ text, feature = undefined, lang }: Props) {
+export default function BackgroundFeature({
+  text,
+  feature = undefined,
+  lang,
+}: Props) {
   const [isOpen, setIsOpen] = useState(false);
 
   let description: ExplanationSectionText = {
@@ -41,4 +45,3 @@ function BackgroundFeature({ text, feature = undefined, lang }: Props) {
     </div>
   );
 }
-export default BackgroundFeature;

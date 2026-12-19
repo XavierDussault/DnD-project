@@ -2,6 +2,7 @@ import { TextArea } from "@/components/Base/Form/TextArea";
 import { useFormContext } from "@/hooks/useFormContext";
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
 import useCharacterBackground from "@/pages/dashboard/Characters/hooks/useCharacterBackground";
+import { CharacterTraitType } from "@/pages/dashboard/Characters/utils/enum/character-trait-type";
 import { toastSuccess } from "@/utils/notification";
 import { Character, CharacterUpdatable } from "~dtos/dto/character-dto";
 import { ShortDescription } from "~dtos/utils/DescriptionText";
@@ -10,7 +11,7 @@ import CharacteristicTable from "./CharacteristicTable";
 
 interface Props {
   readonly title: string;
-  readonly sectionKey: "personality" | "ideals" | "bonds" | "flaws";
+  readonly sectionKey: CharacterTraitType;
   readonly text: BuilderBackgroundText;
   readonly character: Character;
   readonly characteristics?: ShortDescription[];
@@ -19,7 +20,7 @@ interface Props {
   readonly setShowCharacteristicsModal: (val: boolean) => void;
 }
 
-function CharacteristicsModal({
+export default function CharacteristicsModal({
   title,
   sectionKey,
   text,
@@ -84,4 +85,3 @@ function CharacteristicsModal({
     </Modal>
   );
 }
-export default CharacteristicsModal;

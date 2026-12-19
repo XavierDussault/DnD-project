@@ -11,7 +11,7 @@ interface Props {
   readonly character: Character;
 }
 
-function Notes({ text, character }: Props) {
+export default function Notes({ text, character }: Props) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -41,4 +41,3 @@ function Notes({ text, character }: Props) {
     </div>
   );
 }
-export default Notes;

@@ -1,4 +1,5 @@
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
+import { CharacterTraitType } from "@/pages/dashboard/Characters/utils/enum/character-trait-type";
 import { useState } from "react";
 import { Character } from "~dtos/dto/character-dto";
 import { ShortDescription } from "~dtos/utils/DescriptionText";
@@ -7,13 +8,13 @@ import CharacteristicsModal from "./CharacteristicsModal";
 
 interface Props {
   readonly text: BuilderBackgroundText;
-  readonly sectionKey: "personality" | "ideals" | "bonds" | "flaws";
+  readonly sectionKey: CharacterTraitType;
   readonly character: Character;
   readonly characteristic?: ShortDescription[];
   readonly lang: string;
 }
 
-function PersonalCharacteristicsSection({
+export default function PersonalCharacteristicsSection({
   text,
   sectionKey,
   character,
@@ -44,4 +45,3 @@ function PersonalCharacteristicsSection({
     </ModalSectionPreview>
   );
 }
-export default PersonalCharacteristicsSection;

@@ -1,15 +1,9 @@
-import { InputField } from "@/components/Base/Form/InputField";
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
-import {
-  formatCurrency,
-  translateOptionText,
-} from "@/pages/dashboard/CharacterBuilder/builder.utils";
 import { useState } from "react";
-import { LIFESTYLES } from "~dtos/constants/lifestyle";
 import { Character } from "~dtos/dto/character-dto";
-import { Alignment } from "~dtos/enums/alignment";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
-import OptionSelect from "../../OptionSelect";
+import BackgroundCharacteristicSelect from "./BackgroundCharacteristicSelect";
+import CharacteristicInput from "./CharacteristicInput";
 import ToggableBody from "../../ToggableBody";
 import ToggableHeader from "../../ToggableHeader";
 
@@ -21,7 +15,7 @@ interface Props {
   readonly onSelectionChange: (value: UpdateChoiceRequest) => void;
 }
 
-function CharacterDetails({
+export default function CharacterDetails({
   character,
   text,
   lang,
@@ -44,57 +38,33 @@ function CharacterDetails({
       />
       <ToggableBody isOpen={isOpen}>
         <>
-          <OptionSelect
-            id={"characteristics.alignment"}
+          <BackgroundCharacteristicSelect
+            type="alignment"
             character={character}
             onSelectionChange={onSelectionChange}
             lang={lang}
             label={text.characteristics.alignment}
             text={text.select}
             sortOptions={false}
-            optionGroup={{
-              section: "background",
-              type: "alignment",
-              isInfinite: false,
-              options: Object.values(Alignment).map((alignment) => ({
-                text: translateOptionText("alignment", alignment, "background"),
-                value: alignment,
-              })),
-              upgrades: { times: 1 },
-            }}
           />
 
-          <InputField
+          <CharacteristicInput
             label={text.characteristics.faith}
-            name="characteristics.faith"
+            name="faith"
             onBlur={onHandleChange}
           />
 
-          <OptionSelect
-            id={"characteristics.lifestyle"}
+          <BackgroundCharacteristicSelect
+            type="lifestyle"
             character={character}
             lang={lang}
             label={text.characteristics.lifestyle}
             onSelectionChange={onSelectionChange}
             text={text.select}
-            optionGroup={{
-              section: "background",
-              type: "lifestyle",
-              isInfinite: false,
-              options: Object.values(LIFESTYLES).map((lifestyle) => ({
-                text: `${translateOptionText(
-                  "lifestyle",
-                  lifestyle.name,
-                  "background",
-                )} ${formatCurrency(lifestyle.cost)}`,
-                value: lifestyle.name,
-              })),
-              upgrades: { times: 1 },
-            }}
+            sortOptions={false}
           />
         </>
       </ToggableBody>
     </div>
   );
 }
-export default CharacterDetails;

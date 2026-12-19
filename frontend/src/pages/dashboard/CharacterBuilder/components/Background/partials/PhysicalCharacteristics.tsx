@@ -1,6 +1,6 @@
-import { InputField } from "@/components/Base/Form/InputField";
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
 import { useState } from "react";
+import CharacteristicInput from "./CharacteristicInput";
 import ToggableBody from "../../ToggableBody";
 import ToggableHeader from "../../ToggableHeader";
 
@@ -9,7 +9,10 @@ interface Props {
   readonly onHandleChange: () => void;
 }
 
-function PhysicalCharacteristics({ text, onHandleChange }: Props) {
+export default function PhysicalCharacteristics({
+  text,
+  onHandleChange,
+}: Props) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -30,51 +33,45 @@ function PhysicalCharacteristics({ text, onHandleChange }: Props) {
       />
       <ToggableBody isOpen={isOpen}>
         <>
-          <InputField
+          <CharacteristicInput
             label={text.characteristics.hair}
-            name="characteristics.hair"
+            name="hair"
             onBlur={onHandleChange}
           />
 
-          <InputField
+          <CharacteristicInput
             label={text.characteristics.skin}
-            name="characteristics.skin"
+            name="skin"
             onBlur={onHandleChange}
           />
 
-          <InputField
+          <CharacteristicInput
             label={text.characteristics.eyes}
-            name="characteristics.eyes"
+            name="eyes"
             onBlur={onHandleChange}
           />
 
-          <InputField
+          <CharacteristicInput
             label={text.characteristics.height}
-            name="characteristics.height"
+            name="height"
             onBlur={onHandleChange}
           />
 
-          <InputField
+          <CharacteristicInput
             label={`${text.characteristics.weight} (lbs)`}
-            name="characteristics.weight"
+            name="weight"
             onBlur={onHandleChange}
-            type="number"
-            step={1}
-            min={0}
           />
 
-          <InputField
+          <CharacteristicInput
             label={text.characteristics.age}
-            name="characteristics.age"
+            name="age"
             onBlur={onHandleChange}
-            type="number"
-            step={1}
-            min={0}
           />
 
-          <InputField
+          <CharacteristicInput
             label={text.characteristics.gender}
-            name="characteristics.gender"
+            name="gender"
             onBlur={onHandleChange}
           />
         </>
@@ -82,4 +79,3 @@ function PhysicalCharacteristics({ text, onHandleChange }: Props) {
     </div>
   );
 }
-export default PhysicalCharacteristics;
