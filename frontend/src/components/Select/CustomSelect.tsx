@@ -135,13 +135,13 @@ function CustomSelect({
           <div
             className={`flex rounded-md normal-case ${
               openDirection === "up" ? "flex-col-reverse" : "flex-col"
-            } ${isOpen && "border-primary/40  ring-4 ring-primary/20 "}`}
+            } ${isOpen ? "border-primary/40  ring-4 ring-primary/20 " : ""}`}
           >
             <button
               type="button"
               className={`inline-flex w-full justify-between gap-0.5 rounded-md border bg-white px-3 py-2.5 text-left ${
                 hasRequiredValue && (!value || value === "")
-                  ? " border-[#1c9aef]"
+                  ? "border-[#1c9aef]"
                   : ""
               }`}
               onClick={toggleDropdown}
