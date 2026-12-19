@@ -11,6 +11,7 @@ import {
 } from "~dtos/dto/character-dto";
 import useCharacterBackground from "../../hooks/useCharacterBackground";
 import { useSlideoverManager } from "../slideover/useSlideoverManager";
+import SummarySubSection from "../summary/SummarySubSection";
 
 interface Props {
   readonly character: Character;
@@ -67,12 +68,7 @@ export default function CharacterNotesSection({
   );
 
   return (
-    <div className="[&+&]:mt-7.5">
-      <div className="mb-2.5 flex items-center border-b border-[#eaeaea]">
-        <div className="min-w-0 flex-1 font-roboto-condensed font-bold uppercase text-theme-1">
-          {text.noteSections[noteSection]}
-        </div>
-      </div>
+    <SummarySubSection sectionTitle={text.noteSections[noteSection]}>
       <div>
         <div
           className={`cursor-pointer whitespace-pre-wrap text-xs ${
@@ -86,6 +82,6 @@ export default function CharacterNotesSection({
           {note || `${text.add} ${text.noteSections[noteSection]}`}
         </div>
       </div>
-    </div>
+    </SummarySubSection>
   );
 }

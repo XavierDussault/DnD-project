@@ -4,7 +4,7 @@ import useInventory from "@/pages/dashboard/Equipment/hooks/useInventory";
 import { useMemo } from "react";
 import { Character } from "~dtos/dto/character-dto";
 import useCharacterEquippedItems from "../../../hooks/useCharacterEquippedItems";
-import InventorySection from "../InventorySection";
+import SummarySubSection from "../../summary/SummarySubSection";
 import AttunedItems from "./AttunedItems";
 import ItemsToAttune from "./ItemsToAttune";
 
@@ -38,7 +38,7 @@ export default function AttunementSection({
   );
 
   return (
-    <InventorySection title={text.tabs.attunement}>
+    <SummarySubSection sectionTitle={text.tabs.attunement}>
       <div className="flex gap-2">
         <AttunedItems
           character={character}
@@ -61,6 +61,6 @@ export default function AttunementSection({
           }
         />
       </div>
-    </InventorySection>
+    </SummarySubSection>
   );
 }

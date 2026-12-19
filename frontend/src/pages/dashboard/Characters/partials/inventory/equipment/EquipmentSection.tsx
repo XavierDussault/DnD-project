@@ -6,7 +6,7 @@ import {
 import useInventory from "@/pages/dashboard/Equipment/hooks/useInventory";
 import { Character } from "~dtos/dto/character-dto";
 import { Inventory } from "~dtos/dto/inventory";
-import InventorySection from "../InventorySection";
+import SummarySubSection from "../../summary/SummarySubSection";
 import EquipmentContainerTable from "./EquipmentContainerTable";
 
 interface Props {
@@ -29,7 +29,7 @@ export default function EquipmentSection({
   const { updateItem } = useInventory(inventoryId);
 
   return (
-    <InventorySection title={text.tabs.equipment}>
+    <SummarySubSection sectionTitle={text.tabs.equipment}>
       {visibleContainerGroups.map((container) => (
         <EquipmentContainerTable
           key={container.id}
@@ -52,6 +52,6 @@ export default function EquipmentSection({
           }
         />
       ))}
-    </InventorySection>
+    </SummarySubSection>
   );
 }

@@ -6,6 +6,7 @@ import { Inventory } from "~dtos/dto/inventory";
 import { ActionGrant } from "~dtos/types/action-grant";
 import { ResolvedAction } from "~dtos/utils/actionsUtils";
 import { CombatActionsKey } from "../../utils/enum/combat-actions-keys";
+import SummarySubSection from "../summary/SummarySubSection";
 import ActionsInCombat from "./actionsInCombat/ActionsInCombat";
 import AttackTable, {
   SupportedResolvedAction,
@@ -48,15 +49,14 @@ export default function ActionsSection({
   text,
 }: Props) {
   return (
-    <div className="mb-2 last-of-type:mb-0">
-      <div className="mb-2.5 border-b border-[#eaeaea] pb-0 font-roboto-condensed font-bold text-theme-1">
-        <div className="uppercase">
-          {title}
-          {extraInfos && (
-            <span className="font-normal text-black">{`• ${extraInfos}`}</span>
-          )}
-        </div>
-      </div>
+    <SummarySubSection
+      sectionTitle={title}
+      titleChildren={
+        extraInfos && (
+          <span className="font-normal text-black">{extraInfos}</span>
+        )
+      }
+    >
       <div>
         {attackSources.length > 0 && (
           <AttackTable
@@ -90,6 +90,6 @@ export default function ActionsSection({
           />
         ))}
       </div>
-    </div>
+    </SummarySubSection>
   );
 }

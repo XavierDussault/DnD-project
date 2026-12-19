@@ -1,5 +1,3 @@
-import BigFrame from "@/assets/frame/BigFrame.svg?react";
-import useScreenSize from "@/hooks/useScreenSize";
 import CharacterInventoryText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterInventoryText";
 import { useMemo, useState } from "react";
 import { Character } from "~dtos/dto/character-dto";
@@ -17,6 +15,8 @@ import { useSlideoverManager } from "../slideover/useSlideoverManager";
 import CurrencySlideoverContent from "../summary/slideovers/inventory/CurrencySlideoverContent";
 import EncumbranceSlideoverContent from "../summary/slideovers/inventory/EncumbranceSlideoverContent";
 import { useManageInventorySlideover } from "../summary/slideovers/inventory/useManageInventorySlideover";
+import SummarySection from "../summary/SummarySection";
+import SummarySubSectionContainer from "../summary/SummarySubSectionContainer";
 import AttunementSection from "./attunement/AttunementSection";
 import CharacterInventoryFilters from "./CharacterInventoryFilters";
 import CharacterInventoryTabs from "./CharacterInventoryTabs";
@@ -44,7 +44,6 @@ export default function CharacterInventory({
   const { equippedItems, allInventoryItems } =
     useCharacterEquippedItems(character);
 
-  const { isMediumSize } = useScreenSize();
   const encumbrance = useCharacterEncumbrance(character);
   const encumbranceLabel = text[getEncumbranceTextKey(encumbrance.level)];
 
@@ -104,97 +103,86 @@ export default function CharacterInventory({
   );
 
   return (
-    <div className="flex min-h-0 flex-col bg-transparent p-3 md:p-5 lg:p-0">
-      {isMediumSize && (
-        <div className="absolute inset-0 overflow-hidden">
-          <BigFrame className="size-full" />
-        </div>
-      )}
-      <div className="relative">
-        {isMediumSize && (
-          <div className="py-2.5 text-center font-roboto-condensed text-sm font-bold uppercase">
-            <span className="relative">{text.inventory}</span>
-          </div>
-        )}
-        {allInventoryItems ? (
-          <>
-            <InventoryHeader
-              currency={inventory.currency}
-              text={text.moneyTypeNames}
-              onInfosButtonClick={openEncumbranceSlideover}
-              onCurrencyButtonClick={openCurrencySlideover}
-              infosButtonChildren={
-                <div className="flex w-max flex-col items-start gap-0.5">
-                  <span>
-                    {text.weightCarried}:{" "}
-                    <span className="text[#12181c]">
-                      <span>
-                        {getTotalWeight(
-                          allInventoryItems,
-                          character.preferences.coinWeight,
-                          inventory.currency,
-                        )}
-                      </span>
-                      <span className="text-10px ml-0.75 text-[color-mix(in_srgb,#12181c,transparent_60%)]">
-                        lbs.
-                      </span>
+    <SummarySection title={text.inventory}>
+      {" "}
+      {allInventoryItems ? (
+        <>
+          <InventoryHeader
+            currency={inventory.currency}
+            text={text.moneyTypeNames}
+            onInfosButtonClick={openEncumbranceSlideover}
+            onCurrencyButtonClick={openCurrencySlideover}
+            infosButtonChildren={
+              <div className="flex w-max flex-col items-start gap-0.5">
+                <span>
+                  {text.weightCarried}:{" "}
+                  <span className="text[#12181c]">
+                    <span>
+                      {getTotalWeight(
+                        allInventoryItems,
+                        character.preferences.coinWeight,
+                        inventory.currency,
+                      )}
+                    </span>
+                    <span className="text-10px ml-0.75 text-[color-mix(in_srgb,#12181c,transparent_60%)]">
+                      lbs.
                     </span>
                   </span>
-                  <span className="text-10px font-normal text-[#75838b]">
-                    {encumbranceLabel}
-                  </span>
-                </div>
-              }
-            />
-            <CharacterInventoryFilters
-              text={text}
-              allInventoryItems={allInventoryItems}
-              setFilteredItems={setFilteredItems}
-              lang={lang}
-              openManageInventorySlideover={openManageInventorySlideover}
-            />
-            <div>
-              <div className="flex min-h-0 flex-col p-0">
-                <CharacterInventoryTabs
-                  containers={containerGroups.map(({ id, equipment }) => ({
-                    name: !equipment
-                      ? text.equipment
-                      : getEquipmentName(equipment, lang, text.equipmentNames),
-                    id,
-                  }))}
-                  otherFiltersButtonText={text.tabs}
-                  selectedTab={selectedTab}
-                  setSelectedTab={setSelectedTab}
-                />
-                <div>
-                  {showEquipmentSection && (
-                    <EquipmentSection
-                      character={character}
-                      inventoryId={inventory.id}
-                      equippedItems={equippedItems}
-                      visibleContainerGroups={visibleContainerGroups}
-                      text={text}
-                      lang={lang}
-                    />
-                  )}
-                  {showAttunementSection && (
-                    <AttunementSection
-                      character={character}
-                      allInventoryItems={allInventoryItems}
-                      text={text}
-                      lang={lang}
-                      inventoryId={inventory.id}
-                    />
-                  )}
-                  {showPossessionsSection && (
-                    <PossessionsSection inventory={inventory} text={text} />
-                  )}
-                </div>
+                </span>
+                <span className="text-10px font-normal text-[#75838b]">
+                  {encumbranceLabel}
+                </span>
               </div>
+            }
+          />
+          <CharacterInventoryFilters
+            text={text}
+            allInventoryItems={allInventoryItems}
+            setFilteredItems={setFilteredItems}
+            lang={lang}
+            openManageInventorySlideover={openManageInventorySlideover}
+          />
+          <div>
+            <div className="flex min-h-0 flex-col p-0">
+              <CharacterInventoryTabs
+                containers={containerGroups.map(({ id, equipment }) => ({
+                  name: !equipment
+                    ? text.equipment
+                    : getEquipmentName(equipment, lang, text.equipmentNames),
+                  id,
+                }))}
+                otherFiltersButtonText={text.tabs}
+                selectedTab={selectedTab}
+                setSelectedTab={setSelectedTab}
+              />
+              <SummarySubSectionContainer>
+                {showEquipmentSection && (
+                  <EquipmentSection
+                    character={character}
+                    inventoryId={inventory.id}
+                    equippedItems={equippedItems}
+                    visibleContainerGroups={visibleContainerGroups}
+                    text={text}
+                    lang={lang}
+                  />
+                )}
+                {showAttunementSection && (
+                  <AttunementSection
+                    character={character}
+                    allInventoryItems={allInventoryItems}
+                    text={text}
+                    lang={lang}
+                    inventoryId={inventory.id}
+                  />
+                )}
+                {showPossessionsSection && (
+                  <PossessionsSection inventory={inventory} text={text} />
+                )}
+              </SummarySubSectionContainer>
             </div>
-          </>
-        ) : null}
-      </div>
-    </div>
+          </div>
+        </>
+      ) : null}
+    </SummarySection>
   );
 }

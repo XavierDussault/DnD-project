@@ -11,7 +11,7 @@ interface Props {
   readonly character: Character;
 }
 
-function NotesSection({ text, sectionKey, character }: Props) {
+export default function NotesSection({ text, sectionKey, character }: Props) {
   const [showNotesModal, setShowNotesModal] = useState(false);
 
   return (
@@ -32,4 +32,3 @@ function NotesSection({ text, sectionKey, character }: Props) {
     </ModalSectionPreview>
   );
 }
-export default NotesSection;

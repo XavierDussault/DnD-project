@@ -1,6 +1,4 @@
-import BigFrame from "@/assets/frame/BigFrame.svg?react";
 import EmptyDataComponent from "@/components/EmptyDataComponent";
-import useScreenSize from "@/hooks/useScreenSize";
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
 import { sortSpellSourcesByName } from "@/pages/dashboard/CharacterBuilder/components/ClassName/utils/spellUtils";
 import { useCallback, useMemo, useState } from "react";
@@ -10,6 +8,8 @@ import useCharacterClasses from "../../hooks/useCharacterClasses";
 import useCharacterSpells from "../../hooks/useCharacterSpells";
 import { useSubClassSpells } from "../../hooks/useSubClassSpells";
 import { SpellAttackSource } from "../actions/attackTable/SpellAttack";
+import SummarySection from "../summary/SummarySection";
+import SummarySubSectionContainer from "../summary/SummarySubSectionContainer";
 import CharacterSpellsFilters from "./CharacterSpellsFilters";
 import CharacterSpellsTabs from "./CharacterSpellsTabs";
 import SpellCastingHeader from "./SpellCastingHeader";
@@ -72,8 +72,6 @@ export default function CharacterSpells({
     classesInfos.map(({ classLevel, subClass }) => ({ classLevel, subClass })),
     character,
   );
-
-  const { isMediumSize } = useScreenSize();
 
   const spellNames = text.spellCard.header.names;
 
@@ -169,73 +167,61 @@ export default function CharacterSpells({
     (hasRegularSlots && visibleSpellLevels.length) || learnedSpells.length > 0;
 
   return (
-    <div className="flex min-h-0 flex-col bg-transparent p-3 md:p-5 lg:p-0">
-      {isMediumSize && (
-        <div className="absolute inset-0 overflow-hidden">
-          <BigFrame className="size-full" />
-        </div>
-      )}
-      <div className="relative">
-        {isMediumSize && (
-          <div className="py-2.5 text-center font-roboto-condensed text-sm font-bold uppercase">
-            <span className="relative">{text.spells}</span>
-          </div>
-        )}
-        {canCastSpells ? (
-          <>
-            <SpellCastingHeader
-              character={character}
-              equippedItems={equippedItems}
-              text={text}
-            />
-            <CharacterSpellsFilters
-              character={character}
-              text={text}
-              allSpellSources={allSpellSources}
-              setFilteredSpells={setFilteredSpells}
-            />
-            <div>
-              <div className="flex min-h-0 flex-col p-0">
-                <CharacterSpellsTabs
-                  spellLevels={visibleSpellLevels}
-                  hasConcentrationSpells={allSpellSources.some(
-                    (source) => source.spell.concentration,
-                  )}
-                  hasRitualSpells={allSpellSources.some(
-                    (source) => source.spell.ritual,
-                  )}
-                  allSpellsButtonText={text.all}
-                  selectedTab={selectedTab}
-                  setSelectedTab={setSelectedTab}
-                />
-                <div className="gap-7.5 flex flex-col">
-                  {sections.map(({ data, spellLevel }) => {
-                    const title = text.spellCard.header.level(spellLevel);
-                    return (
-                      <SpellCastingSection
-                        key={title}
-                        character={character}
-                        equippedItems={equippedItems}
-                        sectionTitle={title}
-                        spells={data}
-                        spellLevel={spellLevel}
-                        text={text}
-                        lang={lang}
-                      />
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          </>
-        ) : (
-          <EmptyDataComponent
-            title={text.emptyData.title}
-            description={text.emptyData.description}
-            iconName="Sparkles"
+    <SummarySection title={text.spells}>
+      {canCastSpells ? (
+        <>
+          <SpellCastingHeader
+            character={character}
+            equippedItems={equippedItems}
+            text={text}
           />
-        )}
-      </div>
-    </div>
+          <CharacterSpellsFilters
+            character={character}
+            text={text}
+            allSpellSources={allSpellSources}
+            setFilteredSpells={setFilteredSpells}
+          />
+          <div>
+            <div className="flex min-h-0 flex-col p-0">
+              <CharacterSpellsTabs
+                spellLevels={visibleSpellLevels}
+                hasConcentrationSpells={allSpellSources.some(
+                  (source) => source.spell.concentration,
+                )}
+                hasRitualSpells={allSpellSources.some(
+                  (source) => source.spell.ritual,
+                )}
+                allSpellsButtonText={text.all}
+                selectedTab={selectedTab}
+                setSelectedTab={setSelectedTab}
+              />
+              <SummarySubSectionContainer>
+                {sections.map(({ data, spellLevel }) => {
+                  const title = text.spellCard.header.level(spellLevel);
+                  return (
+                    <SpellCastingSection
+                      key={title}
+                      character={character}
+                      equippedItems={equippedItems}
+                      sectionTitle={title}
+                      spells={data}
+                      spellLevel={spellLevel}
+                      text={text}
+                      lang={lang}
+                    />
+                  );
+                })}
+              </SummarySubSectionContainer>
+            </div>
+          </div>
+        </>
+      ) : (
+        <EmptyDataComponent
+          title={text.emptyData.title}
+          description={text.emptyData.description}
+          iconName="Sparkles"
+        />
+      )}
+    </SummarySection>
   );
 }

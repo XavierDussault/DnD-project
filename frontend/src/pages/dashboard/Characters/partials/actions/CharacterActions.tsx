@@ -1,5 +1,3 @@
-import BigFrame from "@/assets/frame/BigFrame.svg?react";
-import useScreenSize from "@/hooks/useScreenSize";
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
 import { useCallback, useMemo, useState } from "react";
 import { Weapon } from "~dtos/constants/equipment/equipment";
@@ -20,6 +18,8 @@ import {
 } from "../../constants/combatActions.constants";
 import useCharacterClasses from "../../hooks/useCharacterClasses";
 import useCharacterSpells from "../../hooks/useCharacterSpells";
+import SummarySection from "../summary/SummarySection";
+import SummarySubSectionContainer from "../summary/SummarySubSectionContainer";
 import ActionsFilters from "./ActionsFilters";
 import ActionsSection from "./ActionsSection";
 import { SupportedResolvedAction } from "./attackTable/AttackTable";
@@ -59,7 +59,6 @@ export default function CharacterActions({
   text,
   lang,
 }: Props) {
-  const { isMediumSize } = useScreenSize();
   const { allSpellSources } = useCharacterSpells(character);
   const classes = useCharacterClasses(character);
 
@@ -238,47 +237,39 @@ export default function CharacterActions({
   ]);
 
   return (
-    <div className="flex min-h-0 flex-col bg-transparent p-3 md:p-5 lg:p-0">
-      {isMediumSize && (
-        <div className="absolute inset-0 overflow-hidden">
-          <BigFrame className="size-full" />
-        </div>
-      )}
-      <div className="relative">
-        {isMediumSize && (
-          <div className="py-2.5 text-center font-roboto-condensed text-sm font-bold uppercase">
-            <span className="relative">{text.actions}</span>
-          </div>
-        )}
+    <SummarySection title={text.actions}>
+      <>
         <ActionsFilters
           buttons={actionFiltersButtons}
           activeButtonKey={activeButtonKey}
           onButtonClick={setActiveButtonKey}
         />
-        {sections
-          .filter(
-            ({ data }) =>
-              data.attackSources.length > 0 ||
-              data.combatActions.length > 0 ||
-              data.actions.length > 0,
-          )
-          .map(({ title, data, extraInfos }) => (
-            <ActionsSection
-              key={title}
-              title={title}
-              extraInfos={extraInfos}
-              character={character}
-              characterSheet={characterSheet}
-              equippedItems={equippedItems}
-              attackSources={data.attackSources}
-              combatActions={data.combatActions}
-              spells={data.spells}
-              actions={data.actions}
-              lang={lang}
-              text={text}
-            />
-          ))}
-      </div>
-    </div>
+        <SummarySubSectionContainer>
+          {sections
+            .filter(
+              ({ data }) =>
+                data.attackSources.length > 0 ||
+                data.combatActions.length > 0 ||
+                data.actions.length > 0,
+            )
+            .map(({ title, data, extraInfos }) => (
+              <ActionsSection
+                key={title}
+                title={title}
+                extraInfos={extraInfos}
+                character={character}
+                characterSheet={characterSheet}
+                equippedItems={equippedItems}
+                attackSources={data.attackSources}
+                combatActions={data.combatActions}
+                spells={data.spells}
+                actions={data.actions}
+                lang={lang}
+                text={text}
+              />
+            ))}
+        </SummarySubSectionContainer>
+      </>
+    </SummarySection>
   );
 }

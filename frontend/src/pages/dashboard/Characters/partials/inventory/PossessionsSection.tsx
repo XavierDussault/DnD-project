@@ -4,7 +4,7 @@ import { handleKeyboardEvent } from "@/utils/eventHelper";
 import { Inventory } from "~dtos/dto/inventory";
 import { useSlideoverManager } from "../slideover/useSlideoverManager";
 import PossessionsSlideoverContent from "../summary/slideovers/inventory/PossessionsSlideoverContent";
-import InventorySection from "./InventorySection";
+import SummarySubSection from "../summary/SummarySubSection";
 
 interface Props {
   readonly inventory: Inventory;
@@ -30,7 +30,7 @@ export default function PossessionsSection({ inventory, text }: Props) {
   );
 
   return (
-    <InventorySection title={text.tabs.possessions}>
+    <SummarySubSection sectionTitle={text.tabs.possessions}>
       <div
         className="cursor-pointer whitespace-pre-wrap text-xs"
         onClick={openSlideover}
@@ -44,6 +44,6 @@ export default function PossessionsSection({ inventory, text }: Props) {
           <div className="text-[#75838b]">{text.emptyPossessions}</div>
         )}
       </div>
-    </InventorySection>
+    </SummarySubSection>
   );
 }

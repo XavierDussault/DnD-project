@@ -4,6 +4,7 @@ import { Character } from "~dtos/dto/character-dto";
 import { Inventory } from "~dtos/dto/inventory";
 import { SpellSlotPoolType } from "~dtos/enums/spell-slot-pool-type";
 import { SpellAttackSource } from "../actions/attackTable/SpellAttack";
+import SummarySubSection from "../summary/SummarySubSection";
 import SpellTable from "./SpellTable";
 import { useCastFromPool } from "./hooks/useCastFromPool";
 import { useSpellSlotAvailability } from "./hooks/useSpellAvailability";
@@ -42,11 +43,9 @@ export default function SpellCastingSection({
     (pactMagic.maxCharges ?? 0) - (pactMagic.remainingCharges ?? 0);
 
   return (
-    <div>
-      <div className="mb-2.5 flex items-center border-b border-[#eaeaea] pb-0">
-        <div className="min-w-0 flex-1 font-roboto font-bold uppercase text-theme-1">
-          {sectionTitle}
-        </div>
+    <SummarySubSection
+      sectionTitle={sectionTitle}
+      titleChildren={
         <div className="flex">
           {pactSlots?.slotLevel === spellLevel && pactSlots.slotCount > 0 && (
             <div className="flex items-center">
@@ -79,7 +78,8 @@ export default function SpellCastingSection({
             </div>
           )}
         </div>
-      </div>
+      }
+    >
       <SpellTable
         character={character}
         equippedItems={equippedItems}
@@ -91,6 +91,6 @@ export default function SpellCastingSection({
         text={text}
         lang={lang}
       />
-    </div>
+    </SummarySubSection>
   );
 }
