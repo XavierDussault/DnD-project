@@ -55,5 +55,6 @@ export class CharacterDto implements Character {
     public abilityGenerationMethod?: AbilityGenerationMethod,
     public species?: CharacterSpecie,
     public size?: Size,
+    public appearance?: string,
   ) {}
 }

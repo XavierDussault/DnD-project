@@ -34,6 +34,7 @@ export interface Character {
   classes: ClassLevel[];
   background: CharacterBackground;
   characteristics: Characteristics;
+  appearance?: string;
   notes: CharacterNotes;
   species?: CharacterSpecie;
   preferences: PreferencesOptions;

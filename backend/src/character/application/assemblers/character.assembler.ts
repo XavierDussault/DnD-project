@@ -61,6 +61,7 @@ export class CharacterAssembler {
       character.abilityGenerationMethod,
       character.species,
       character.size,
+      character.appearance,
     );
   }
 

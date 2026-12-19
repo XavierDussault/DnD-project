@@ -19,6 +19,7 @@ import { UpdateSpellSlotsRequest } from '~dtos/requests/character/update-spell-s
 import { RollDiceRequest } from '../api/requests/roll-dice-request';
 import { SpellRequest } from '../api/requests/spell-request';
 import { UpdateAbilityScoresRequest } from '../api/requests/update-ability-scores-request';
+import { UpdateAppearanceRequest } from '../api/requests/update-appearance-request';
 import { UpdateCharacteristicsRequest } from '../api/requests/update-characteristics-request';
 import { UpdateChargeRequest } from '../api/requests/update-charge-request';
 import { UpdateChoiceRequest } from '../api/requests/update-choice-request';
@@ -271,6 +272,15 @@ export class CharacterService {
     );
   }
 
+  async updateAppearance(
+    characterId: string,
+    request: UpdateAppearanceRequest,
+  ) {
+    return this.getAndUpdateCharacter(characterId, (character) =>
+      this.backgroundService.updateAppearance(character, request),
+    );
+  }
+
   async changeSpecies(
     characterId: string,
     speciesName: SpeciesName,
@@ -342,6 +352,7 @@ export class CharacterService {
         characteristics: null,
       },
       characteristics: {},
+      appearance: null,
       notes: {
         allies: null,
         backstory: null,

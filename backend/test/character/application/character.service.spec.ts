@@ -7,6 +7,7 @@ import { UpdateChargeRequest } from 'src/character/api/requests/update-charge-re
 import { UpdateChoiceRequest } from 'src/character/api/requests/update-choice-request';
 import { UpdateDiceGroupRequest } from 'src/character/api/requests/update-dice-group-request';
 import { UpdateHpRequest } from 'src/character/api/requests/update-hp-request';
+import { UpdateAppearanceRequest } from 'src/character/api/requests/update-appearance-request';
 import { UpdateNotesRequest } from 'src/character/api/requests/update-notes-request';
 import { UpdatePreferencesRequest } from 'src/character/api/requests/update-preferences-request';
 import { UpdateSpellSlotsRequest } from 'src/character/api/requests/update-spell-slots-request';
@@ -84,6 +85,7 @@ describe('CharacterService', () => {
   const backgroundService = {
     updateCharacteristics: jest.fn(),
     updateNotes: jest.fn(),
+    updateAppearance: jest.fn(),
   };
 
   const speciesService = {
@@ -853,6 +855,24 @@ describe('CharacterService', () => {
         request,
       );
 
+      expect(characterRepository.save).toHaveBeenCalledWith(character);
+    });
+  });
+
+  describe('updateAppearance', () => {
+    it('should delegate to CharacterBackgroundService and save the character', async () => {
+      const request: UpdateAppearanceRequest = {
+        appearance: 'Silver hair and bright green eyes',
+      };
+
+      characterRepository.findById.mockResolvedValue(character);
+
+      await service.updateAppearance(character.id, request);
+
+      expect(backgroundService.updateAppearance).toHaveBeenCalledWith(
+        character,
+        request,
+      );
       expect(characterRepository.save).toHaveBeenCalledWith(character);
     });
   });

@@ -722,6 +722,33 @@ describe('CharacterController (e2e)', () => {
     });
   });
 
+  describe('PATCH /characters/:id/appearance', () => {
+    const req = {
+      appearance: 'Silver hair and bright green eyes',
+    };
+
+    it('should update character appearance', async () => {
+      characterRepository.findById.mockResolvedValue(character);
+      characterRepository.save.mockResolvedValue(character);
+
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/appearance`)
+        .send(req)
+        .expect(HttpStatus.OK);
+
+      expect(res.body.appearance).toEqual(req.appearance);
+    });
+
+    it('should return 400 if request is invalid', async () => {
+      const res = await request(app.getHttpServer())
+        .patch(`/characters/${character.id}/appearance`)
+        .send({ appearance: true })
+        .expect(HttpStatus.BAD_REQUEST);
+
+      expect(res.body.message).toContain('appearance must be a string');
+    });
+  });
+
   describe('PATCH /characters/:id/species', () => {
     const req = {
       speciesName: SpeciesName.HILL_DWARF,

@@ -34,6 +34,7 @@ export interface CharacterUpdatable {
   spells: { spell: Spell; className: ClassName }[];
   spellbook: { spell: Spell; className: ClassName }[];
   characteristics: Characteristics;
+  appearance?: string | null;
   notes: CharacterNotes;
   diceGroups: DiceGroup[];
 }

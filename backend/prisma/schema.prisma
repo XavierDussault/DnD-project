@@ -34,6 +34,7 @@ model Character {
   classes                 ClassLevel[]
   background              CharacterBackground
   characteristics         Characteristics
+  appearance              String?
   notes                   Notes
   species                 CharacterSpecie?
   preferences             Preferences

@@ -56,6 +56,7 @@ export type CharacterBaseData = {
   classes: ClassLevel[];
   background: CharacterBackground;
   characteristics: Characteristics;
+  appearance?: string;
   notes: CharacterNotes;
   species: CharacterSpecie;
   maxLevel: number;
@@ -261,6 +262,7 @@ export abstract class BaseCharacterRepository<TDbModel>
       classes: character.classes,
       background: character.background,
       characteristics: character.characteristics,
+      appearance: character.appearance,
       notes: character.notes,
       species: character.species,
       maxLevel: character.maxLevel,

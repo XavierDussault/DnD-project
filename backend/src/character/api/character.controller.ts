@@ -19,6 +19,7 @@ import { ChangeSpeciesRequest } from './requests/change-species-request';
 import { RollDiceRequest } from './requests/roll-dice-request';
 import { SpellRequest } from './requests/spell-request';
 import { UpdateAbilityScoresRequest } from './requests/update-ability-scores-request';
+import { UpdateAppearanceRequest } from './requests/update-appearance-request';
 import { UpdateCharacteristicsRequest } from './requests/update-characteristics-request';
 import { UpdateChargeRequest } from './requests/update-charge-request';
 import { UpdateChoiceRequest } from './requests/update-choice-request';
@@ -158,6 +159,14 @@ export class CharacterController {
     @Body() request: UpdateNotesRequest,
   ) {
     return this.characterService.updateNotes(characterId, request);
+  }
+
+  @Patch(':characterId/appearance')
+  async updateAppearance(
+    @Param('characterId') characterId: string,
+    @Body() request: UpdateAppearanceRequest,
+  ) {
+    return this.characterService.updateAppearance(characterId, request);
   }
 
   @Patch(':characterId/species')

@@ -82,6 +82,7 @@ describe('BaseCharacterRepository', () => {
       characteristics: BackgroundName.SOLDIER,
     },
     characteristics: { personality: 'brave' },
+    appearance: 'Silver hair and bright green eyes',
     notes: { backstory: 'A long story' },
     accountId: 'acc-1',
     inventoryId: 'inv-1',
@@ -165,6 +166,7 @@ describe('BaseCharacterRepository', () => {
           xp: 6500,
           inventoryId: 'inv-1',
           characterSheetId: 'sheet-1',
+          appearance: 'Silver hair and bright green eyes',
           proficiencies: expect.objectContaining({
             tools: [THIEVES_TOOLS.name],
             skills: [STEALTH.name],
