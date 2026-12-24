@@ -13,7 +13,7 @@ import { ToolsTextFr } from "../Equipment/ToolsTextFr";
 
 export const CharacterBackgroundTextFr: CharacterBackgroundText = {
   background: "Historique",
-  all: "Tous",
+  all: "Tout",
   sections: {
     background: "Historique",
     characteristics: "Caractéristiques",

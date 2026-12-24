@@ -12,7 +12,7 @@ import { WeaponsTextFr } from "../Equipment/WeaponsTextFr";
 
 export const CharacterSpellsTextFr: CharacterSpellsText = {
   spells: "Sorts",
-  all: "Tous",
+  all: "Tout",
   slots: "Emplacements",
   pact: "Pacte",
   spellSlots: "Emplacements de sorts",

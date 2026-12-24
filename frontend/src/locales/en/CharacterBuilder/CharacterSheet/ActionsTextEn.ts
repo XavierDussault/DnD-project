@@ -39,6 +39,7 @@ export const ActionsTextEn: ActionsText = {
   damage: "Damage",
   notes: "Notes",
   limitedUse: "Limited Use",
+  uses: "Uses",
   slotRecharge: SlotRechargeTextEn,
   current: "Current",
   confirm: ActionTextEn.confirm,

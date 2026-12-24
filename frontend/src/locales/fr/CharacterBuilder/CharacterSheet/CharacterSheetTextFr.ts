@@ -3,6 +3,7 @@ import { AbilitiesTextFr } from "./AbilitiesTextFr";
 import { ActionsTextFr } from "./ActionsTextFr";
 import { ArmorClassTextFr } from "./ArmorClassTextFr";
 import { CharacterBackgroundTextFr } from "./CharacterBackgroundTextFr";
+import { CharacterFeaturesTextFr } from "./CharacterFeaturesTextFr";
 import { CharacterInventoryTextFr } from "./CharacterInventoryTextFr";
 import { CharacterNotesTextFr } from "./CharacterNotesTextFr";
 import { CharacterSpellsTextFr } from "./CharacterSpellsTextFr";
@@ -44,6 +45,7 @@ export const CharacterSheetTextFr: CharacterSheetText = {
   actions: ActionsTextFr,
   spells: CharacterSpellsTextFr,
   inventory: CharacterInventoryTextFr,
+  featuresAndTraits: CharacterFeaturesTextFr,
   background: CharacterBackgroundTextFr,
   notes: CharacterNotesTextFr,
 };

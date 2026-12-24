@@ -30,6 +30,7 @@ export default interface ActionsText {
   damage: string;
   notes: string;
   limitedUse: string;
+  uses: string;
   current: string;
   confirm: string;
   clear: string;
