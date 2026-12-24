@@ -8,7 +8,7 @@ import { Character } from "~dtos/dto/character-dto";
 import { Inventory } from "~dtos/dto/inventory";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { ResolvedAction } from "~dtos/utils/actionsUtils";
-import useCharacter from "../../hooks/useCharacter";
+import useLimitedUse from "../../hooks/useLimitedUse";
 import { useFeatureAndTraitsSlideover } from "../summary/slideovers/featuresAndTraits/useFeatureAndTraitsSlideover";
 
 interface Props {
@@ -36,27 +36,12 @@ export default function CharacterAction({
     text,
   });
 
-  const { updateChargeUsage } = useCharacter(character.id);
-
-  const chargeUsed = useMemo(
-    () =>
-      character.actionUsages.find((u) => u.trackingId === trackingId)
-        ?.chargeUsed ?? 0,
-    [character.actionUsages, trackingId],
-  );
-
-  const onChargeUpdated = (newChargeUsed: number) => {
-    updateChargeUsage({ trackingId, usedCharges: newChargeUsed });
-  };
-
-  const numberOfUses = useMemo(() => {
-    if (!limitedUse) {
-      return 0;
-    }
-    return typeof limitedUse.amount === "function"
-      ? limitedUse.amount(character, equippedItems)
-      : limitedUse.amount;
-  }, [character, equippedItems, limitedUse]);
+  const { chargeUsed, onChargeUpdated, numberOfUses } = useLimitedUse({
+    character,
+    equippedItems,
+    trackingId,
+    limitedUse,
+  });
 
   const actionDescription = useMemo(() => {
     const description =
@@ -85,7 +70,7 @@ export default function CharacterAction({
         {limitedUse && (
           <div className="gap-1.25 flex items-center">
             <div className="aligh-center flex items-center font-bold">
-              {numberOfUses >= 10 ? (
+              {numberOfUses < 10 ? (
                 numberOfUses
               ) : (
                 <ChargesCheckboxCounter

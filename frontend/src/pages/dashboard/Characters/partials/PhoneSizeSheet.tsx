@@ -3,6 +3,7 @@ import { CharacterSheetContentProps } from "../CharacterSheet";
 import CharacterAbilities from "./abilities/CharacterAbilities";
 import CharacterActions from "./actions/CharacterActions";
 import CharacterBackground from "./background/CharacterBackground";
+import CharacterFeatures from "./featuresAndTraits/CharacterFeatures";
 import CharacterInventory from "./inventory/CharacterInventory";
 import CharacterNotes from "./notes/CharacterNotes";
 import CharacterProficiencies from "./proficiencies/CharacterProficiencies";
@@ -30,7 +31,7 @@ export default function PhoneSizeSheet({
     {
       key: "abilities",
       content: (
-        <div className="flex flex-col gap-y-1.5">
+        <div className="mx-auto flex max-w-screen-xs flex-col gap-y-1.5">
           <CharacterAbilities character={character} text={text.abilities} />
           <CharacterSavingThrows
             character={character}
@@ -107,6 +108,19 @@ export default function PhoneSizeSheet({
       ),
     },
     {
+      key: "features",
+      label: text.summary.features,
+      content: (
+        <CharacterFeatures
+          character={character}
+          equippedItems={equippedItems}
+          text={text.featuresAndTraits}
+          actionsText={text.actions}
+          lang={lang}
+        />
+      ),
+    },
+    {
       key: "background",
       content: (
         <CharacterBackground
@@ -124,10 +138,10 @@ export default function PhoneSizeSheet({
 
   return (
     <div
-      className="relative mx-auto mt-2 max-w-screen-xs overflow-hidden"
+      className="relative mx-auto mt-2 max-w-screen-sm overflow-hidden"
       ref={emblaRef}
     >
-      <div className="flex w-full">
+      <div className="flex w-full gap-2">
         {subPages.map((subPage) => (
           <div key={subPage.key} className="relative min-w-0 flex-[0_0_100%]">
             {subPage.content}

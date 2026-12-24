@@ -3,6 +3,7 @@ import { CharacterSheetContentProps } from "../CharacterSheet";
 import CharacterAbilities from "./abilities/CharacterAbilities";
 import CharacterActions from "./actions/CharacterActions";
 import CharacterBackground from "./background/CharacterBackground";
+import CharacterFeatures from "./featuresAndTraits/CharacterFeatures";
 import CharacterInventory from "./inventory/CharacterInventory";
 import CharacterNotes from "./notes/CharacterNotes";
 import CharacterProficiencies from "./proficiencies/CharacterProficiencies";
@@ -100,6 +101,19 @@ export default function TabletSizeSheet({
           text={text.inventory}
           lang={lang}
         ></CharacterInventory>
+      ),
+    },
+    {
+      key: "features",
+      label: text.summary.features,
+      content: (
+        <CharacterFeatures
+          character={character}
+          equippedItems={equippedItems}
+          text={text.featuresAndTraits}
+          actionsText={text.actions}
+          lang={lang}
+        />
       ),
     },
     {

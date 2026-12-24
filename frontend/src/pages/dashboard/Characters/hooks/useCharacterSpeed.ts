@@ -300,17 +300,13 @@ export default function useCharacterSpeed(
   );
 
   return useMemo(() => {
-    // ── Context ──────────────────────────────────────────────────────────────
-
     const ctx: SpeedContext = {
       hasFeat: (n) =>
+        character.additionalFeats.includes(n) ||
         [character.choices.classSelection, character.choices.species]
           .flat()
           .some((c) => c.value.includes(n)),
     };
-
-    // ── SpeedModifiers agrégés ────────────────────────────────────────────────
-    // Buffs des équipements + features de classe — source unique pour les 4 phases génériques
 
     const itemModifiers: SpeedModifier[] = referenceEquippedItems.filter(
       (eq): eq is typeof eq & Required<SpeedModifier> =>
@@ -330,8 +326,6 @@ export default function useCharacterSpeed(
 
     const modifiers: SpeedModifier[] = [...itemModifiers, ...featureModifiers];
 
-    // ── Armor state ───────────────────────────────────────────────────────────
-
     const equippedArmor = referenceEquippedItems.filter(
       (eq) => eq?.equipmentType === EquipmentType.ARMOR,
     );
@@ -345,13 +339,10 @@ export default function useCharacterSpeed(
         ) || equippedArmor.length > 0,
     };
 
-    // ── Phase 1 — Base speed ──────────────────────────────────────────────────
     let speeds = getBaseSpeed(speciesFeatures, parentSpecies);
 
-    // ── Phase 2 — Vitesses fixes accordées (grantsSpeedType) ─────────────────
     speeds = applyGrantedSpeeds(speeds, modifiers);
 
-    // ── Phase 3 — Modificateurs additifs (speedBoost) + armure + encombrement
     const monkSpeedBonus = getMonkSpeedBonus(classes);
     speeds = applySpeedBoosts(speeds, modifiers);
     speeds = applyArmorAndEncumbrancePenalties(
@@ -364,12 +355,10 @@ export default function useCharacterSpeed(
     );
     speeds = clampSpeeds(speeds);
 
-    // ── Phase 4 — Miroirs (mirrorWalkSpeed) ───────────────────────────────────
     speeds = applyMirrorSpeeds(speeds, modifiers);
 
     const baseBeforeConditions = { ...speeds };
 
-    // ── Phase 5 — Conditions & exhaustion ────────────────────────────────────
     const afterConditions = applyConditionsAndExhaustion(
       speeds,
       activeConditions,
@@ -381,7 +370,6 @@ export default function useCharacterSpeed(
     }
     speeds = afterConditions;
 
-    // ── Phase 6 — Minimums garantis (minWalkSpeed) ───────────────────────────
     speeds = applyMinSpeeds(speeds, modifiers);
 
     const finalSpeeds = clampSpeeds(speeds);
@@ -397,6 +385,7 @@ export default function useCharacterSpeed(
     strengthScore,
     activeConditions,
     exhaustionLevel,
+    character.additionalFeats,
     character.choices.classSelection,
     character.choices.species,
   ]);

@@ -43,7 +43,7 @@ export default function CharacterProficiencies({
 
   return (
     <div
-      className="pb-17.5 lg:top-104.25 mx-0 pt-2.5 md:relative md:mt-3.5 md:py-0 lg:absolute lg:left-0"
+      className="px-6.5 pb-17.5 lg:top-104.25 mx-0 pt-2.5 md:relative md:mt-3.5 md:p-0 lg:absolute lg:left-0"
       onClick={openProficienciesDetails}
       role="button"
       tabIndex={0}
