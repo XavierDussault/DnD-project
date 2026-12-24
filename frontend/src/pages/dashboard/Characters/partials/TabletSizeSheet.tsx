@@ -1,11 +1,11 @@
 import { CharacterSheetContentProps } from "../CharacterSheet";
 import CharacterAbilities from "./abilities/CharacterAbilities";
+import CharacterSheetCarousel from "./CharacterSheetCarousel";
+import getCharacterSheetPages from "./CharacterSheetPages";
 import CharacterProficiencies from "./proficiencies/CharacterProficiencies";
 import CharacterSavingThrows from "./savingThrows/CharacterSavingThrows";
 import CharacterSenses from "./senses/CharacterSenses";
 import CharacterSkills from "./skills/CharacterSkills";
-import CharacterSheetCarousel from "./CharacterSheetCarousel";
-import getCharacterSheetPages from "./CharacterSheetPages";
 
 export default function TabletSizeSheet({
   character,
@@ -70,8 +70,11 @@ export default function TabletSizeSheet({
   return (
     <CharacterSheetCarousel
       pages={pages}
-      className="relative mt-2 overflow-hidden"
+      className="relative  mx-0 mt-2 overflow-hidden"
       gapClassName="gap-4"
+      pageClassName="h-full overflow-x-hidden overflow-y-auto"
+      firstPageClassName="max-h-full"
+      fitHeightToFirstPage
     />
   );
 }

@@ -1,11 +1,11 @@
 import { CharacterSheetContentProps } from "../CharacterSheet";
 import CharacterAbilities from "./abilities/CharacterAbilities";
+import CharacterSheetCarousel from "./CharacterSheetCarousel";
+import getCharacterSheetPages from "./CharacterSheetPages";
 import CharacterProficiencies from "./proficiencies/CharacterProficiencies";
 import CharacterSavingThrows from "./savingThrows/CharacterSavingThrows";
 import CharacterSenses from "./senses/CharacterSenses";
 import CharacterSkills from "./skills/CharacterSkills";
-import CharacterSheetCarousel from "./CharacterSheetCarousel";
-import getCharacterSheetPages from "./CharacterSheetPages";
 
 export default function PhoneSizeSheet({
   character,
@@ -74,8 +74,12 @@ export default function PhoneSizeSheet({
   return (
     <CharacterSheetCarousel
       pages={subPages}
-      className="relative mx-auto mt-2 max-w-screen-sm overflow-hidden"
+      className="relative mx-0 mt-2 w-screen max-w-none flex-none overflow-hidden"
       gapClassName="gap-2"
+      pageClassName="h-full overflow-x-hidden overflow-y-auto"
+      firstPageClassName="max-h-[85dvh]"
+      fitHeightToFirstPage
+      fullViewportWidth
     />
   );
 }
