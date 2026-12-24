@@ -25,7 +25,9 @@ export class FeatChoiceHandler extends ChoiceHandler {
 
   supports(request: UpdateChoiceRequest): boolean {
     return (
-      this.isMainFeatChoice(request.id) || this.isFeatSubChoice(request.id)
+      this.isMainFeatChoice(request.id) ||
+      this.isCharacterFeatChoice(request.id) ||
+      this.isFeatSubChoice(request.id)
     );
   }
 
@@ -37,6 +39,8 @@ export class FeatChoiceHandler extends ChoiceHandler {
   ): void {
     if (this.isMainFeatChoice(newChoice.id)) {
       this.handleMainFeatChange(character, section, newChoice, existingChoice);
+    } else if (this.isCharacterFeatChoice(newChoice.id)) {
+      this.handleSubFeatChange(character, newChoice, existingChoice);
     } else if (this.isFeatSubChoice(newChoice.id)) {
       this.handleSubFeatChange(character, newChoice, existingChoice);
     }
@@ -157,6 +161,10 @@ export class FeatChoiceHandler extends ChoiceHandler {
 
   private isMainFeatChoice(id: string): boolean {
     return id.includes('feats.');
+  }
+
+  private isCharacterFeatChoice(id: string): boolean {
+    return id.includes('.characterFeat.');
   }
 
   private isSameFeatParent(id1: string, id2: string): boolean {

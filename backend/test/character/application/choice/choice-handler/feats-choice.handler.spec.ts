@@ -104,6 +104,17 @@ describe('FeatChoiceHandler', () => {
       expect(handler.supports(request)).toBe(true);
     });
 
+    it('returns true for additional feat option choices in the first slot', () => {
+      const request: UpdateChoiceRequest = {
+        id: 'Skilled.characterFeat.0.0',
+        value: 'Acrobatics',
+        type: 'Skilled',
+        section: 'species',
+      };
+
+      expect(handler.supports(request)).toBe(true);
+    });
+
     it('returns false for Species feat subchoices when last two numbers are 0', () => {
       const request: UpdateChoiceRequest = {
         id: `${SpeciesFeatureName.FEAT}.0.0`,
@@ -170,6 +181,21 @@ describe('FeatChoiceHandler', () => {
         character,
         'skills',
         'Stealth',
+      );
+    });
+
+    it('adds proficiency for the first additional SKILLED choice', () => {
+      const character = createCharacterFixture();
+      handler.handle(character, 'species', {
+        id: 'Skilled.characterFeat.0.0',
+        value: 'Acrobatics',
+        level: 0,
+      });
+
+      expect(proficiencyService.addProficiency).toHaveBeenCalledWith(
+        character,
+        'skills',
+        'Acrobatics',
       );
     });
 

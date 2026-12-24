@@ -1,8 +1,10 @@
 import { BadRequestException, Inject, Injectable } from '@nestjs/common';
+import { UpdateChoiceRequest } from 'src/character/api/requests/update-choice-request';
 import { Character } from 'src/character/domain/character';
 import { UpdateFeatRequest } from '~dtos/requests/character/update-feat-request';
 import { getReferenceFeat } from '~dtos/utils/speciesUtils';
 import { CharacterActionUsageService } from './character-action-usage.service';
+import { CharacterChoiceService } from './choice/character-choices.service';
 import { CharacterProficiencyService } from './character-proficiencies.service';
 
 @Injectable()
@@ -12,6 +14,8 @@ export class CharacterFeatService {
     private readonly proficiencyService: CharacterProficiencyService,
     @Inject(CharacterActionUsageService)
     private readonly actionUsageService: CharacterActionUsageService,
+    @Inject(CharacterChoiceService)
+    private readonly choiceService: CharacterChoiceService,
   ) {}
 
   updateCharacterFeat(character: Character, request: UpdateFeatRequest) {
@@ -44,6 +48,7 @@ export class CharacterFeatService {
         throw new BadRequestException('Feat prerequisites are not met');
       }
 
+      this.clearFeatOptionChoices(character, feat);
       character.additionalFeats.push(feat.name);
       feat.abilityIncrease?.forEach((increase) => {
         increase.abilities.forEach((ability) => {
@@ -59,6 +64,7 @@ export class CharacterFeatService {
         throw new BadRequestException('Only manually added feats can be removed');
       }
 
+      this.clearFeatOptionChoices(character, feat);
       character.additionalFeats.splice(featIndex, 1);
       feat.abilityIncrease?.forEach((increase) => {
         increase.abilities.forEach((ability) => {
@@ -75,5 +81,33 @@ export class CharacterFeatService {
     }
 
     this.actionUsageService.reconcileResourceUsages(character);
+  }
+
+  private clearFeatOptionChoices(
+    character: Character,
+    feat: NonNullable<ReturnType<typeof getReferenceFeat>>,
+  ) {
+    feat.options?.forEach((optionGroup, groupIndex) => {
+      Array.from({ length: optionGroup.upgrades.times }).forEach(
+        (_, choiceIndex) => {
+          const id = `${optionGroup.type}.characterFeat.${groupIndex}.${choiceIndex}`;
+          const hasChoice = character.choices[optionGroup.section].some(
+            (choice) => choice.id === id,
+          );
+          if (!hasChoice) {
+            return;
+          }
+
+          const request: UpdateChoiceRequest = {
+            id,
+            section: optionGroup.section,
+            type: optionGroup.type,
+            value: '',
+            level: optionGroup.upgrades.level ?? null,
+          };
+          this.choiceService.updateCharacterChoice(character, request);
+        },
+      );
+    });
   }
 }
