@@ -215,6 +215,9 @@ export class InventoryEquipRulesService {
     const character = await this.characterRepository.findById(characterId);
     const allChoices = Object.values(character.choices ?? {}).flat();
 
-    return allChoices.some((choice) => choice?.value === featName);
+    return (
+      character.additionalFeats.includes(featName) ||
+      allChoices.some((choice) => choice?.value === featName)
+    );
   }
 }

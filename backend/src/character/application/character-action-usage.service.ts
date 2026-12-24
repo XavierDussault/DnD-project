@@ -1,7 +1,11 @@
 import { SlotRecharge } from '~dtos/enums/slot-recharge';
 import { SpellSlotPoolType } from '~dtos/enums/spell-slot-pool-type';
 import { UpdateSpellSlotsRequest } from '~dtos/requests/character/update-spell-slots-request';
-import { getAllFeatureOwners, getTrackingKey } from '~dtos/utils/actionsUtils';
+import {
+  getAllFeatureOwners,
+  getOwnerFeature,
+  getTrackingKey,
+} from '~dtos/utils/actionsUtils';
 import { resolve } from '~dtos/utils/commonUtils';
 import {
   getPactMagicSlots,
@@ -25,9 +29,10 @@ export class CharacterActionUsageService {
     const validEntries = new Map<string, SlotRecharge>();
 
     for (const owner of owners) {
-      const resolvedUses = resolve(owner.feature.uses, characterDto);
+      const feature = getOwnerFeature(owner);
+      const resolvedUses = resolve(feature.uses, characterDto);
       if (resolvedUses) {
-        const grants = owner.feature.actionGrants ?? [];
+        const grants = feature.actionGrants ?? [];
 
         const keys =
           grants.length > 0

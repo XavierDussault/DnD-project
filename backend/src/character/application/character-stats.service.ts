@@ -75,7 +75,8 @@ export class CharacterStatsService {
       character.choices.species,
     ]
       .flat()
-      .some((choice) => choice.value.includes(FeatName.MOBILE));
+      .some((choice) => choice.value.includes(FeatName.MOBILE)) ||
+      character.additionalFeats.includes(FeatName.MOBILE);
 
     if (hasMobileFeat) {
       baseSpeed = {

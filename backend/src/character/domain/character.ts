@@ -8,6 +8,7 @@ import { ClassName } from '~dtos/enums/class-name';
 import { Condition } from '~dtos/enums/conditions';
 import { DamageType } from '~dtos/enums/damage-type';
 import { EncumbraceType } from '~dtos/enums/encumbrance-type';
+import { FeatName } from '~dtos/enums/feat-name';
 import {
   WeaponCategory,
   WeaponGroupName,
@@ -40,6 +41,7 @@ export interface Character {
   preferences: PreferencesOptions;
   healthPoints: HeathPoints;
   choices: Choices;
+  additionalFeats: FeatName[];
   proficiencies: Proficiencies;
   spells: { spell: Spell; className: ClassName }[];
   spellbook: { spell: Spell; className: ClassName }[];

@@ -31,6 +31,7 @@ import { UpdateNotesRequest } from './requests/update-notes-request';
 import { UpdatePreferencesRequest } from './requests/update-preferences-request';
 import { UpdateSpellSlotsRequest } from './requests/update-spell-slots-request';
 import { UpdateXpRequest } from './requests/update-xp-request';
+import { UpdateFeatRequest } from '~dtos/requests/character/update-feat-request';
 
 @Controller('characters')
 export class CharacterController {
@@ -135,6 +136,14 @@ export class CharacterController {
     @Body() request: UpdateChoiceRequest,
   ) {
     return this.characterService.updateCharacterChoice(characterId, request);
+  }
+
+  @Patch(':characterId/feats')
+  async updateCharacterFeat(
+    @Param('characterId') characterId: string,
+    @Body() request: UpdateFeatRequest,
+  ) {
+    return this.characterService.updateCharacterFeat(characterId, request);
   }
 
   @Patch(':characterId/spells/:action')

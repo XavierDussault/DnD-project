@@ -25,6 +25,7 @@ import {
 } from '~dtos/utils/classNameUtils';
 import {
   findGlobalSpecies,
+  getReferenceFeat,
   mergeSpeciesFeatures,
 } from '~dtos/utils/speciesUtils';
 import { Character, Choices, Proficiencies } from '../domain/character';
@@ -285,7 +286,7 @@ export class CharacterProficiencyService {
 
   clearFeatArmorProficiencies(
     character: Character,
-    section: keyof Choices,
+    section: keyof Choices | undefined,
     armor: ArmorType[],
   ) {
     const key: ProficiencyKey = 'armor';
@@ -413,12 +414,20 @@ export class CharacterProficiencyService {
       ? speciesFeatures.flatMap((feat) => feat[key]?.proficiencie ?? [])
       : [];
 
+    const fromAdditionalFeats =
+      key === 'armor'
+        ? character.additionalFeats.flatMap(
+            (featName) => getReferenceFeat(featName)?.armor ?? [],
+          )
+        : [];
+
     const all = [
       fromChoices,
       fromClasses,
       fromBackground,
       fromSpecies,
       fromSpeciesFeatures,
+      fromAdditionalFeats,
     ].flat();
 
     return new Set(all.map((item) => this.getProficiencyValue(item)));

@@ -14,6 +14,7 @@ import {
 } from '~dtos/dto/character-dto';
 import { AbilityGenerationMethod } from '~dtos/enums/ability-generation-method';
 import { ClassName } from '~dtos/enums/class-name';
+import { FeatName } from '~dtos/enums/feat-name';
 import { Condition } from '~dtos/enums/conditions';
 import { DamageType } from '~dtos/enums/damage-type';
 import { Size } from '~dtos/enums/size';
@@ -52,6 +53,7 @@ export class CharacterDto implements Character {
     public spellSlotUsages: SpellSlotUsage[],
     public inventoryId: string,
     public characterSheetId: string,
+    public additionalFeats: FeatName[],
     public abilityGenerationMethod?: AbilityGenerationMethod,
     public species?: CharacterSpecie,
     public size?: Size,

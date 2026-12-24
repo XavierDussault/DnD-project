@@ -16,6 +16,7 @@ import { CharacterAbilityService } from 'src/character/application/abilityScores
 import { CharacterAssembler } from 'src/character/application/assemblers/character.assembler';
 import { CharacterActionUsageService } from 'src/character/application/character-action-usage.service';
 import { CharacterBackgroundService } from 'src/character/application/character-background.service';
+import { CharacterFeatService } from 'src/character/application/character-feat.service';
 import { CharacterSpeciesService } from 'src/character/application/character-species.service';
 import { CharacterService } from 'src/character/application/character.service';
 import { CharacterChoiceService } from 'src/character/application/choice/character-choices.service';
@@ -39,6 +40,7 @@ import { SpellAction } from '~dtos/enums/requests/SpellAction';
 import { SpeciesName } from '~dtos/enums/species/species-name';
 import { SpellSlotPoolType } from '~dtos/enums/spell-slot-pool-type';
 import { UpdateCharacteristicsRequest } from '~dtos/requests/character/update-characteristics-request';
+import { UpdateFeatRequest } from '~dtos/requests/character/update-feat-request';
 import { createCharacterFixture } from '../domain/character-fixture';
 
 describe('CharacterService', () => {
@@ -101,6 +103,10 @@ describe('CharacterService', () => {
     updateSpellSlotsUsage: jest.fn(),
   };
 
+  const featService = {
+    updateCharacterFeat: jest.fn(),
+  };
+
   const updateSpellStrategy = {
     execute: jest.fn(),
   };
@@ -139,6 +145,10 @@ describe('CharacterService', () => {
         {
           provide: CharacterActionUsageService,
           useValue: actionUsageService,
+        },
+        {
+          provide: CharacterFeatService,
+          useValue: featService,
         },
         {
           provide: CharacterBackgroundService,
@@ -793,6 +803,53 @@ describe('CharacterService', () => {
       await service.updateCharacterChoice(character.id, request);
 
       expect(inventoryService.reconcileEquippedItems).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('updateCharacterFeat', () => {
+    it('should reconcile inventory when Dual Wielder is added manually', async () => {
+      const request: UpdateFeatRequest = {
+        action: 'add',
+        featName: FeatName.DUAL_WIELDER,
+      };
+      characterRepository.findById.mockResolvedValue(character);
+      featService.updateCharacterFeat.mockImplementation(
+        (char: Character) => char.additionalFeats.push(FeatName.DUAL_WIELDER),
+      );
+
+      await service.updateCharacterFeat(character.id, request);
+
+      expect(featService.updateCharacterFeat).toHaveBeenCalledWith(
+        character,
+        request,
+      );
+      expect(inventoryService.reconcileEquippedItems).toHaveBeenCalledWith(
+        character.inventoryId,
+      );
+    });
+
+    it('should reconcile inventory when Dual Wielder is removed manually', async () => {
+      const characterWithFeat = createCharacterFixture({
+        additionalFeats: [FeatName.DUAL_WIELDER],
+      });
+      const request: UpdateFeatRequest = {
+        action: 'remove',
+        featName: FeatName.DUAL_WIELDER,
+      };
+      characterRepository.findById.mockResolvedValue(characterWithFeat);
+      featService.updateCharacterFeat.mockImplementation(
+        (char: Character) => char.additionalFeats.splice(0, 1),
+      );
+
+      await service.updateCharacterFeat(characterWithFeat.id, request);
+
+      expect(featService.updateCharacterFeat).toHaveBeenCalledWith(
+        characterWithFeat,
+        request,
+      );
+      expect(inventoryService.reconcileEquippedItems).toHaveBeenCalledWith(
+        characterWithFeat.inventoryId,
+      );
     });
   });
 

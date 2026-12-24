@@ -5,6 +5,7 @@ import { InventoryModule } from 'src/equipment/inventory.module';
 import { CharacterController } from './api/character.controller';
 import { CharacterAssembler } from './application/assemblers/character.assembler';
 import { CharacterBackgroundService } from './application/character-background.service';
+import { CharacterFeatService } from './application/character-feat.service';
 import { CharacterSpeciesService } from './application/character-species.service';
 import { CharacterStatsService } from './application/character-stats.service';
 import { CharacterService } from './application/character.service';
@@ -33,6 +34,7 @@ import { CharacterSpellFactoryModule } from './character-spell-factory.module';
     CharacterStatsService,
     CharacterService,
     CharacterBackgroundService,
+    CharacterFeatService,
     CharacterSpeciesService,
   ],
   exports: [],

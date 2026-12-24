@@ -58,6 +58,7 @@ export class CharacterAssembler {
       character.spellSlotUsages,
       character.inventoryId,
       character.characterSheetId,
+      character.additionalFeats,
       character.abilityGenerationMethod,
       character.species,
       character.size,

@@ -5,6 +5,7 @@ import { CharacterAbilityService } from 'src/character/application/abilityScores
 import { CharacterAssembler } from 'src/character/application/assemblers/character.assembler';
 import { CharacterActionUsageService } from 'src/character/application/character-action-usage.service';
 import { CharacterBackgroundService } from 'src/character/application/character-background.service';
+import { CharacterFeatService } from 'src/character/application/character-feat.service';
 import { CharacterSpeciesService } from 'src/character/application/character-species.service';
 import { CharacterService } from 'src/character/application/character.service';
 import { CharacterChoiceService } from 'src/character/application/choice/character-choices.service';
@@ -44,6 +45,9 @@ describe('CharacterService - updateCharacterChoice', () => {
   const choiceService = {
     updateCharacterChoice: jest.fn(),
   };
+  const featService = {
+    updateCharacterFeat: jest.fn(),
+  };
   const assembler = { toDto: jest.fn(), toDtos: jest.fn() };
 
   beforeEach(async () => {
@@ -61,6 +65,7 @@ describe('CharacterService - updateCharacterChoice', () => {
         { provide: CharacterSpeciesService, useValue: {} },
         { provide: CharacterChoiceService, useValue: choiceService },
         { provide: CharacterActionUsageService, useValue: {} },
+        { provide: CharacterFeatService, useValue: featService },
         { provide: CharacterAbilityService, useValue: {} },
         { provide: UpdateSpellStrategyFactory, useValue: {} },
         { provide: UpdateDiceGroupStrategyFactory, useValue: {} },

@@ -29,6 +29,7 @@ import { ClassName } from '~dtos/enums/class-name';
 import { Condition } from '~dtos/enums/conditions';
 import { DamageType } from '~dtos/enums/damage-type';
 import { EncumbraceType } from '~dtos/enums/encumbrance-type';
+import { FeatName } from '~dtos/enums/feat-name';
 import { ToolName } from '~dtos/enums/equipment/tools/tool-name';
 import {
   WeaponCategory,
@@ -64,6 +65,7 @@ export type CharacterBaseData = {
   xp: number;
   healthPoints: HeathPoints;
   choices: Choices;
+  additionalFeats: FeatName[];
   proficiencies: {
     tools: ToolName[];
     skills: SkillName[];
@@ -127,6 +129,10 @@ export abstract class BaseCharacterRepository<TDbModel>
   private mapToCharacter(character): Character {
     return {
       ...character,
+      additionalFeats: (character.additionalFeats ?? []).filter(
+        (feat): feat is FeatName =>
+          Object.values(FeatName).includes(feat as FeatName),
+      ),
       choices: {
         classSelection: character.choices?.classSelection ?? [],
         background: character.choices?.background ?? [],
@@ -270,6 +276,7 @@ export abstract class BaseCharacterRepository<TDbModel>
       xp: character.xp,
       healthPoints: character.healthPoints,
       choices: character.choices,
+      additionalFeats: character.additionalFeats,
       proficiencies: this.mapProficienciesToDB(character),
       spells: character.spells.map(({ spell, className }) =>
         this.mapSpellModelToDatabaseObject(spell, className),

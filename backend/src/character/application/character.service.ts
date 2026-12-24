@@ -15,6 +15,7 @@ import { HitPointsManagement } from '~dtos/enums/hit-points-management';
 import { DiceGroupAction } from '~dtos/enums/requests/DiceGroupAction';
 import { SpellAction } from '~dtos/enums/requests/SpellAction';
 import { SpeciesName } from '~dtos/enums/species/species-name';
+import { UpdateFeatRequest } from '~dtos/requests/character/update-feat-request';
 import { UpdateSpellSlotsRequest } from '~dtos/requests/character/update-spell-slots-request';
 import { RollDiceRequest } from '../api/requests/roll-dice-request';
 import { SpellRequest } from '../api/requests/spell-request';
@@ -36,6 +37,7 @@ import { CharacterAbilityService } from './abilityScores/character-ability.servi
 import { CharacterAssembler } from './assemblers/character.assembler';
 import { CharacterActionUsageService } from './character-action-usage.service';
 import { CharacterBackgroundService } from './character-background.service';
+import { CharacterFeatService } from './character-feat.service';
 import { CharacterSpeciesService } from './character-species.service';
 import { CharacterChoiceService } from './choice/character-choices.service';
 import { CharacterClassSelectionService } from './classSelection/character-classSelection.service';
@@ -71,6 +73,8 @@ export class CharacterService {
     private readonly characterSheetService: CharacterSheetService,
     @Inject(CharacterActionUsageService)
     private readonly actionUsageService: CharacterActionUsageService,
+    @Inject(CharacterFeatService)
+    private readonly featService: CharacterFeatService,
   ) {}
 
   async createCharacter(userId: string) {
@@ -178,17 +182,13 @@ export class CharacterService {
   ) {
     const character = await this.getCharacter(characterId);
 
-    const hadDualWielder = character.choices.classSelection.some(
-      (choice) => choice.value === FeatName.DUAL_WIELDER,
-    );
+    const hadDualWielder = this.verifyClassDualWielder(character);
 
     const characterDto = await this.getAndUpdateCharacter(characterId, (char) =>
       this.classService.updateCharacterClassLevel(char, className, newLevel),
     );
 
-    const hasDualWielder = characterDto.choices.classSelection.some(
-      (choice) => choice.value === FeatName.DUAL_WIELDER,
-    );
+    const hasDualWielder = this.verifyClassDualWielder(characterDto);
 
     if (hasDualWielder !== hadDualWielder) {
       await this.inventoryService.reconcileEquippedItems(character.inventoryId);
@@ -200,17 +200,13 @@ export class CharacterService {
   async removeCharacterClass(characterId: string, className: ClassName) {
     const character = await this.getCharacter(characterId);
 
-    const hadDualWielder = character.choices.classSelection.some(
-      (choice) => choice.value === FeatName.DUAL_WIELDER,
-    );
+    const hadDualWielder = this.verifyClassDualWielder(character);
 
     const characterDto = await this.getAndUpdateCharacter(characterId, (char) =>
       this.classService.removeCharacterClass(char, className),
     );
 
-    const hasDualWielder = characterDto.choices.classSelection.some(
-      (choice) => choice.value === FeatName.DUAL_WIELDER,
-    );
+    const hasDualWielder = this.verifyClassDualWielder(characterDto);
 
     if (hasDualWielder !== hadDualWielder) {
       await this.inventoryService.reconcileEquippedItems(character.inventoryId);
@@ -240,6 +236,27 @@ export class CharacterService {
     const isFeatChoice = request.id.includes('feats.');
 
     if (isFeatChoice && hadDualWielder) {
+      await this.inventoryService.reconcileEquippedItems(character.inventoryId);
+    }
+
+    return characterDto;
+  }
+
+  async updateCharacterFeat(characterId: string, request: UpdateFeatRequest) {
+    const character = await this.getCharacter(characterId);
+    const hadDualWielder =
+      this.verifyClassDualWielder(character) ||
+      this.verifySpeciesDualWielder(character);
+
+    const characterDto = await this.getAndUpdateCharacter(characterId, (char) =>
+      this.featService.updateCharacterFeat(char, request),
+    );
+
+    const hasDualWielder =
+      this.verifyClassDualWielder(characterDto) ||
+      this.verifySpeciesDualWielder(characterDto);
+
+    if (hadDualWielder !== hasDualWielder) {
       await this.inventoryService.reconcileEquippedItems(character.inventoryId);
     }
 
@@ -367,6 +384,7 @@ export class CharacterService {
         abilityScores: [],
         equipment: [],
       },
+      additionalFeats: [],
       proficiencies: {
         armor: [],
         weapons: [],
@@ -437,5 +455,23 @@ export class CharacterService {
     const updatedCharacter = await this.characterRepository.save(character);
 
     return this.characterAssembler.toDto(updatedCharacter);
+  }
+
+  private verifyClassDualWielder(character: Character | CharacterDto): boolean {
+    return (
+      character.choices.classSelection.some(
+        (choice) => choice.value === FeatName.DUAL_WIELDER,
+      ) || character.additionalFeats.includes(FeatName.DUAL_WIELDER)
+    );
+  }
+
+  private verifySpeciesDualWielder(
+    character: Character | CharacterDto,
+  ): boolean {
+    return (
+      character.choices.species.some(
+        (choice) => choice.value === FeatName.DUAL_WIELDER,
+      ) || character.additionalFeats.includes(FeatName.DUAL_WIELDER)
+    );
   }
 }
