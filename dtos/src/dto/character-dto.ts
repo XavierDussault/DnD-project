@@ -8,6 +8,7 @@ import { ClassName } from "~dtos/enums/class-name";
 import { Condition } from "~dtos/enums/conditions";
 import { DamageType } from "~dtos/enums/damage-type";
 import { EncumbraceType } from "~dtos/enums/encumbrance-type";
+import { FeatName } from "~dtos/enums/feat-name";
 import {
   WeaponCategory,
   WeaponGroupName,
@@ -29,6 +30,7 @@ export interface CharacterUpdatable {
   preferences: PreferenceOptions;
   healthPoints: HealthPoints;
   choices: Choices;
+  additionalFeats: FeatName[];
   abilityGenerationMethod?: AbilityGenerationMethod;
   abilityScores: AbilityScores;
   spells: { spell: Spell; className: ClassName }[];

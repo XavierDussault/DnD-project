@@ -47,6 +47,10 @@ export type FeatureOwner =
       feature: SpeciesFeature;
       characterSpecies?: SpeciesName;
     }
+  | {
+      kind: "characterFeat";
+      feat: Feat;
+    }
   | ({
       kind: "constant";
       titleEn: string;
@@ -62,7 +66,11 @@ export interface ResolvedAction<TGrant extends ActionGrant = ActionGrant> {
   limitedUse?: LimitedUse;
 }
 
-function getOwnerFeature(
+export interface ResolvedFeatureUse extends Omit<ResolvedAction, "grant"> {
+  grant?: ActionGrant;
+}
+
+export function getOwnerFeature(
   owner: BackendFeatureOwner,
 ): Feat | BaseFeature | SpeciesFeature {
   switch (owner.kind) {
@@ -71,6 +79,7 @@ function getOwnerFeature(
       return owner.feature;
     case "classFeat":
     case "speciesFeat":
+    case "characterFeat":
       return owner.feat;
   }
 }
@@ -85,7 +94,7 @@ export function getTrackingKey(
   return getOwnerFeature(owner)?.name;
 }
 
-function parseChoiceId(id: string) {
+function parseClassChoiceId(id: string) {
   const [type, ownerTag, featureName] = id.split(".");
   return { type, ownerTag, featureName };
 }
@@ -118,10 +127,12 @@ export function getAllFeatureOwners({
   classes,
   choices,
   species,
+  additionalFeats = [],
 }: {
   classes: ClassLevel[];
   choices: Choices;
   species?: CharacterSpecie;
+  additionalFeats?: Character["additionalFeats"];
 }): BackendFeatureOwner[] {
   const { characterClasses, subClasses } = getClassesAndSubclasses({
     classes,
@@ -191,7 +202,7 @@ export function getAllFeatureOwners({
         if (!feat) {
           return undefined;
         }
-        const { featureName } = parseChoiceId(choice.id);
+        const { featureName } = parseClassChoiceId(choice.id);
         const parentOwner = classFeatureOwners.find(
           (owner) => owner.feature.name === featureName,
         );
@@ -218,7 +229,7 @@ export function getAllFeatureOwners({
         if (!feat) {
           return undefined;
         }
-        const { featureName } = parseChoiceId(choice.id);
+        const [, featureName] = choice.id.split(".");
         const parentOwner = speciesFeatureOwners.find(
           (owner) => owner.feature.name === featureName,
         );
@@ -234,12 +245,21 @@ export function getAllFeatureOwners({
       })
       .filter((owner) => owner !== undefined);
 
+  const characterFeatOwners: Extract<
+    FeatureOwner,
+    { kind: "characterFeat" }
+  >[] = additionalFeats
+    .map((featName) => getReferenceFeat(featName))
+    .filter((feat): feat is Feat => feat !== undefined)
+    .map((feat) => ({ feat, kind: "characterFeat" }));
+
   return [
     classFeatureOwners,
     subClassFeatureOwners,
     speciesFeatureOwners,
     chosenClassFeats,
     chosenSpeciesFeats,
+    characterFeatOwners,
   ].flat();
 }
 
@@ -264,7 +284,63 @@ function isFeatSubChoice(id: string) {
 
 export function getAllResolvedActions(character: Character): ResolvedAction[] {
   const owners = getAllFeatureOwners(character);
+  const combinedUsesByTrackingId = getCombinedUsesByTrackingId(
+    character,
+    owners,
+  );
+  return owners.flatMap((owner) => {
+    const feature = getOwnerFeature(owner);
+    return (feature?.actionGrants ?? [])
+      .filter((grant) => resolve(grant.isGranted, character))
+      .map((grant) => {
+        const trackingId = getTrackingKey(owner, grant);
+        return {
+          owner,
+          grant,
+          trackingId,
+          limitedUse: combinedUsesByTrackingId.get(trackingId),
+        };
+      });
+  });
+}
 
+export function getResolvedFeatureUses(
+  character: Character,
+  owner: BackendFeatureOwner,
+): ResolvedFeatureUse[] {
+  const feature = getOwnerFeature(owner);
+  if (!feature?.uses) {
+    return [];
+  }
+
+  const owners = getAllFeatureOwners(character);
+  const combinedUsesByTrackingId = getCombinedUsesByTrackingId(
+    character,
+    owners,
+  );
+  const grants = (feature.actionGrants ?? []).filter((grant) =>
+    resolve(grant.isGranted, character),
+  );
+  const featureGrants = feature.actionGrants ?? [];
+  const featureUses = featureGrants.length
+    ? grants.map((grant) => ({
+        grant,
+        trackingId: getTrackingKey(owner, grant),
+      }))
+    : [{ grant: undefined, trackingId: getFeatureTrackingKey(owner) }];
+
+  return featureUses.map(({ grant, trackingId }) => ({
+    owner,
+    grant,
+    trackingId,
+    limitedUse: combinedUsesByTrackingId.get(trackingId),
+  }));
+}
+
+function getCombinedUsesByTrackingId(
+  character: Character,
+  owners: BackendFeatureOwner[],
+): Map<string, LimitedUse> {
   const usesByTrackingId = new Map<string, LimitedUse[]>();
   for (const owner of owners) {
     const feature = getOwnerFeature(owner);
@@ -272,12 +348,8 @@ export function getAllResolvedActions(character: Character): ResolvedAction[] {
       const grants = feature.actionGrants ?? [];
       const keys = new Set(
         grants.length > 0
-          ? grants.map((g) => getTrackingKey(owner, g))
-          : [
-              "sharedResourceId" in feature && feature.sharedResourceId
-                ? feature.sharedResourceId
-                : feature.name,
-            ],
+          ? grants.map((grant) => getTrackingKey(owner, grant))
+          : [getFeatureTrackingKey(owner)],
       );
       for (const key of keys) {
         const existing = usesByTrackingId.get(key) ?? [];
@@ -293,27 +365,19 @@ export function getAllResolvedActions(character: Character): ResolvedAction[] {
     }
   }
 
-  const combinedUsesByTrackingId = new Map<string, LimitedUse>();
-  for (const [key, usesList] of usesByTrackingId) {
-    combinedUsesByTrackingId.set(
+  return new Map(
+    [...usesByTrackingId].map(([key, usesList]) => [
       key,
       usesList.length === 1 ? usesList[0] : combineLimitedUses(usesList),
-    );
-  }
-  return owners.flatMap((owner) => {
-    const feature = getOwnerFeature(owner);
-    return (feature?.actionGrants ?? [])
-      .filter((grant) => resolve(grant.isGranted, character))
-      .map((grant) => {
-        const trackingId = getTrackingKey(owner, grant);
-        return {
-          owner,
-          grant,
-          trackingId,
-          limitedUse: combinedUsesByTrackingId.get(trackingId),
-        };
-      });
-  });
+    ]),
+  );
+}
+
+function getFeatureTrackingKey(owner: BackendFeatureOwner): string {
+  const feature = getOwnerFeature(owner);
+  return "sharedResourceId" in feature && feature.sharedResourceId
+    ? feature.sharedResourceId
+    : feature.name;
 }
 
 function combineLimitedUses(usesList: LimitedUse[]): LimitedUse {
