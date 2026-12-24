@@ -8,10 +8,12 @@ const slideoverContext = createContext<{
   open: boolean;
   zoom: boolean;
   size: Size;
+  showBackdrop: boolean;
 }>({
   open: false,
   zoom: false,
   size: "md",
+  showBackdrop: true,
 });
 
 function Slideover({
@@ -22,10 +24,12 @@ function Slideover({
   onClose,
   staticBackdrop,
   size = "md",
+  showBackdrop = true,
   ...props
 }: ExtractProps<typeof HeadlessDialog> & {
   size?: Size;
   staticBackdrop?: boolean;
+  showBackdrop?: boolean;
 }) {
   const focusElement = useRef<HTMLElement | null>(null);
   const [zoom, setZoom] = useState(false);
@@ -36,6 +40,7 @@ function Slideover({
         open,
         zoom,
         size,
+        showBackdrop,
       }}
     >
       <Transition appear as={Fragment} show={open}>
@@ -72,17 +77,19 @@ Slideover.Panel = function ({
   const slideover = useContext(slideoverContext);
   return (
     <>
-      <TransitionChild
-        as="div"
-        enter="ease-in-out duration-500"
-        enterFrom="opacity-0"
-        enterTo="opacity-100"
-        leave="ease-in-out duration-[400ms]"
-        leaveFrom="opacity-100"
-        leaveTo="opacity-0"
-        className="bg-linear-to-b backdrop-blur-xs fixed inset-0 from-theme-1/50 to-black/50"
-        aria-hidden="true"
-      />
+      {slideover.showBackdrop && (
+        <TransitionChild
+          as="div"
+          enter="ease-in-out duration-500"
+          enterFrom="opacity-0"
+          enterTo="opacity-100"
+          leave="ease-in-out duration-[400ms]"
+          leaveFrom="opacity-100"
+          leaveTo="opacity-0"
+          className="bg-linear-to-b backdrop-blur-xs fixed inset-0 from-theme-1/50 to-black/50"
+          aria-hidden="true"
+        />
+      )}
       <TransitionChild
         as="div"
         enter="ease-in-out duration-500"

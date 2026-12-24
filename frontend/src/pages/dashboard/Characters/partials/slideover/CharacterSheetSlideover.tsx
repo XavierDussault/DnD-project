@@ -192,6 +192,7 @@ export function CharacterSheetSlideoverProvider({ children }: Props) {
         open={Boolean(activeSlider)}
         onClose={closeSlider}
         size="md"
+        showBackdrop={false}
         className="xs:w-85 flex w-80"
       >
         <Slideover.Panel
