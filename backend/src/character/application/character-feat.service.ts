@@ -29,10 +29,7 @@ export class CharacterFeatService {
         ...character.choices.classSelection,
         ...character.choices.species,
       ].some((choice) => choice.value === feat.name);
-      if (
-        character.additionalFeats.includes(feat.name) ||
-        alreadyChosen
-      ) {
+      if (character.additionalFeats.includes(feat.name) || alreadyChosen) {
         throw new BadRequestException('Feat is already owned');
       }
 
@@ -61,7 +58,9 @@ export class CharacterFeatService {
     } else if (request.action === 'remove') {
       const featIndex = character.additionalFeats.indexOf(feat.name);
       if (featIndex < 0) {
-        throw new BadRequestException('Only manually added feats can be removed');
+        throw new BadRequestException(
+          'Only manually added feats can be removed',
+        );
       }
 
       this.clearFeatOptionChoices(character, feat);

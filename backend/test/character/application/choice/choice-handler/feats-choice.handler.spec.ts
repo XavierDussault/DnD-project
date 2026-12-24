@@ -199,6 +199,30 @@ describe('FeatChoiceHandler', () => {
       );
     });
 
+    it('removes proficiency for the first additional SKILLED choice', () => {
+      const character = createCharacterFixture();
+      handler.handle(
+        character,
+        'species',
+        {
+          id: 'Skilled.characterFeat.0.0',
+          value: '',
+          level: 0,
+        },
+        {
+          id: 'Skilled.characterFeat.0.0',
+          value: 'Acrobatics',
+          level: 0,
+        },
+      );
+
+      expect(proficiencyService.updateProficiencies).toHaveBeenCalledWith(
+        character,
+        'skills',
+        'Acrobatics',
+      );
+    });
+
     it('adds tool proficiency for SKILLED feat', () => {
       const character = createCharacterFixture();
       handler.handle(character, 'classSelection', {

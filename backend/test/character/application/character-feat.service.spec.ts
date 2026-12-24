@@ -64,9 +64,11 @@ describe('CharacterFeatService', () => {
 
     expect(character.additionalFeats).not.toContain(FeatName.ACTOR);
     expect(character.abilityScores[Ability.CHARISMA].bonus).toBe(0);
-    expect(
-      proficiencyService.clearFeatArmorProficiencies,
-    ).toHaveBeenCalledWith(character, undefined, []);
+    expect(proficiencyService.clearFeatArmorProficiencies).toHaveBeenCalledWith(
+      character,
+      undefined,
+      [],
+    );
   });
 
   it('rejects an extra feat when its prerequisites are not met', () => {
