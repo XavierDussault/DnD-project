@@ -3,6 +3,7 @@ import { Character } from "~dtos/dto/character-dto";
 import { ChangeSpeciesRequest } from "~dtos/requests/character/change-species-request";
 import { UpdateChargeRequest } from "~dtos/requests/character/update-charge-request";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
+import { UpdateFeatRequest } from "~dtos/requests/character/update-feat-request";
 import { UpdateHpRequest } from "~dtos/requests/character/update-hp-request";
 import { UpdateNameRequest } from "~dtos/requests/character/update-name-request";
 import { UpdatePreferencesRequest } from "~dtos/requests/character/update-preferences-request";
@@ -34,6 +35,8 @@ export const updateCharacterChoice = (id: string, data: UpdateChoiceRequest) =>
     `${API_ENDPOINT}/${id}/choice`,
     data,
   );
+export const updateCharacterFeat = (id: string, data: UpdateFeatRequest) =>
+  apiPatch<Character, UpdateFeatRequest>(`${API_ENDPOINT}/${id}/feats`, data);
 export const updateCharacterSpecies = (
   id: string,
   data: ChangeSpeciesRequest,

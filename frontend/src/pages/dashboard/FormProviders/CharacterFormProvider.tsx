@@ -40,6 +40,7 @@ export default function CharacterFormProvider({
             abilityScores: [],
             equipment: [],
           },
+          additionalFeats: [],
           spells: [],
           spellbook: [],
           characteristics: {},

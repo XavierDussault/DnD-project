@@ -4,14 +4,14 @@ import CharacterFormProvider from "@/pages/dashboard/FormProviders/CharacterForm
 import { useMemo } from "react";
 import { Character } from "~dtos/dto/character-dto";
 import { Inventory } from "~dtos/dto/inventory";
-import { FeatureOwner, ResolvedAction } from "~dtos/utils/actionsUtils";
+import { FeatureOwner, ResolvedFeatureUse } from "~dtos/utils/actionsUtils";
 import { useSlideoverManager } from "../../../slideover/useSlideoverManager";
 import ActionGrantDetails from "./ActionGrantDetails";
 import LimitedUseSection from "./LimitedUseSection";
 import OwnerDescription from "./OwnerDescription";
 
 interface UseFeatureAndTraitsSlideoverParams {
-  readonly action: ResolvedAction;
+  readonly action: ResolvedFeatureUse;
   readonly character: Character;
   readonly equippedItems: Inventory["items"];
   readonly lang: string;
@@ -34,6 +34,7 @@ function getOwnerTitle(
       return text.speciesFeatureNames[owner.feature.name];
     case "classFeat":
     case "speciesFeat":
+    case "characterFeat":
       return text.featNames[owner.feat.name];
     case "constant":
       return lang === "en" ? owner.titleEn : owner.titleFr;
@@ -43,13 +44,17 @@ function getOwnerTitle(
 }
 
 function getOwnerKey(
-  owner: ResolvedAction["owner"],
+  owner: ResolvedFeatureUse["owner"],
   trackingId?: string,
 ): string {
   if (!owner) {
     return trackingId ?? "unknown";
   }
-  if (owner.kind === "classFeat" || owner.kind === "speciesFeat") {
+  if (
+    owner.kind === "classFeat" ||
+    owner.kind === "speciesFeat" ||
+    owner.kind === "characterFeat"
+  ) {
     return owner.feat.name;
   }
   if (owner.kind === "classFeature" || owner.kind === "speciesFeature") {

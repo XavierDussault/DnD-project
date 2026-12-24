@@ -3,7 +3,7 @@ import { ReactNode } from "react";
 import CollapsibleSectionHeader from "../../CollapsibleSectionHeader";
 
 interface Props {
-  readonly title: string;
+  readonly title: ReactNode;
   readonly endContent?: ReactNode;
   readonly isOpen: boolean;
   readonly onOpen: (value: boolean) => void;

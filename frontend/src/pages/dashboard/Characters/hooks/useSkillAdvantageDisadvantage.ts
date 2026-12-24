@@ -63,10 +63,14 @@ export default function useSkillAdvantageDisadvantage(
       character.choices.species,
     ]
       .flat()
-      .filter((choice) => choice.id.includes("feats."));
+      .filter((choice) => choice.id.includes("feats."))
+      .map((choice) => choice.value);
 
-    const resolvedFeats = featChoices
-      .map((choice) => getReferenceFeat(choice.value))
+    const resolvedFeats = [
+      ...character.additionalFeats,
+      ...featChoices,
+    ]
+      .map((featName) => getReferenceFeat(featName))
       .filter((feat) => feat !== undefined);
 
     const advantageFeats = resolvedFeats.filter(

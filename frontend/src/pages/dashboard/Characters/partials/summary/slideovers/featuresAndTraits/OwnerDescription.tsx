@@ -2,6 +2,7 @@ import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterS
 import Paragraph from "@/pages/dashboard/CharacterBuilder/components/Paragraph";
 import { Character } from "~dtos/dto/character-dto";
 import { ResolvedAction } from "~dtos/utils/actionsUtils";
+import CharacterFeatSlideoverContent from "./CharacterFeatSlideoverContent";
 import ClassFeatSlideoverContent from "./ClassFeatSlideoverContent";
 import ClassFeatureSlideoverContent from "./ClassFeatureSlideoverContent";
 import SpeciesFeatSlideoverContent from "./SpeciesFeatSlideoverContent";
@@ -70,6 +71,15 @@ export default function OwnerDescription({
           parentFeature={owner.feature}
           feat={owner.feat}
           characterSpecies={owner.characterSpecies}
+          lang={lang}
+          text={text.select}
+        />
+      );
+    case "characterFeat":
+      return (
+        <CharacterFeatSlideoverContent
+          character={character}
+          feat={owner.feat}
           lang={lang}
           text={text.select}
         />

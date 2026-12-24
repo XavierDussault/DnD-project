@@ -55,7 +55,11 @@ function getCommonHpValues(
     character?.choices.species,
   ]
     .flat()
-    .some((choice) => choice?.value.includes(FeatName.TOUGH))
+    .some(
+      (choice) =>
+        choice?.value.includes(FeatName.TOUGH) ||
+        character.additionalFeats.includes(FeatName.TOUGH),
+    )
     ? levelSum * 2
     : 0;
 

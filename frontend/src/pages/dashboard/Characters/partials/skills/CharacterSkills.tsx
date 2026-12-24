@@ -22,7 +22,7 @@ export default function CharacterSkills({
   lang,
 }: Props) {
   return (
-    <div className="py-2.5 md:relative md:py-0 lg:absolute lg:-top-px lg:left-56">
+    <div className="px-6.5 py-2.5 md:relative md:p-0 lg:absolute lg:-top-px lg:left-56">
       <section className="md:-mr-1.25 md:w-90.25 md:h-191.25 md:py-3.25 lg:w-67 flex flex-col md:px-5 lg:py-0">
         <div className="absolute inset-0 overflow-hidden">
           <LongFrame className="size-full" />

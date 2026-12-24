@@ -21,8 +21,6 @@ export default function ManageInventorySlideoverContent({
   lang,
   text,
 }: Props) {
-  console.log(containerGroups);
-
   return (
     <div className="mt-2 flex flex-col gap-1">
       <AddInventoryItemsSection

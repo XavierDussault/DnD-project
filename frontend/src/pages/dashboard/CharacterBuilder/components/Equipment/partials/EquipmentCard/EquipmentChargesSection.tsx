@@ -1,7 +1,6 @@
 import EquipmentCardText from "@/locales/interfaces/CharacterBuilder/Equipment/EquipmentCardText";
 import { useMemo } from "react";
-import ChargesCheckboxCounter from "../../../ChargesCheckboxCounter";
-import ChargesInputCounter from "../../../ChargesInputCounter";
+import ChargesCounter from "../../../ChargesCounter";
 import { CharacterEquipmentItem } from "../../utils/equipmentUtils";
 
 interface Props {
@@ -25,21 +24,13 @@ export default function EquipmentChargesSection({
     <div className="mt-2.5 flex items-center border-t border-[#edeae8] pt-2.5">
       <div className="mr-1.25 font-roboto font-bold">{text.charges}</div>
       <div>
-        {chargesAmount >= 10 ? (
-          <ChargesInputCounter
-            chargesAmount={chargesAmount}
-            chargeUsed={chargeUsed ?? 0}
-            onChargeUpdated={onChargeUpdated}
-            text={text}
-          />
-        ) : (
-          <ChargesCheckboxCounter
-            chargesAmount={chargesAmount}
-            chargeUsed={chargeUsed ?? 0}
-            onChargeUpdated={onChargeUpdated}
-            checkboxKeyPrefix={item.equipment.name}
-          />
-        )}
+        <ChargesCounter
+          chargesAmount={chargesAmount}
+          chargeUsed={chargeUsed ?? 0}
+          onChargeUpdated={onChargeUpdated}
+          checkboxKeyPrefix={item.equipment.name}
+          text={text}
+        />
       </div>
     </div>
   );

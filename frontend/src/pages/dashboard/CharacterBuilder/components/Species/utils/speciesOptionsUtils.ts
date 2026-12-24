@@ -22,8 +22,11 @@ export function recalculateFeatOptions(
   section: keyof Choices,
   level?: number,
 ): OptionGroup[] {
+  const addedFeats = new Set(character.additionalFeats);
   const availableFeats = FEATS_2014.filter(
-    (feat) => feat.prerequesite?.condition(character) || !feat.prerequesite,
+    (feat) =>
+      !addedFeats.has(feat.name) &&
+      (feat.prerequesite?.condition(character) || !feat.prerequesite),
   ).map((feat) => ({
     text: translateOptionText("feats", feat.name, "species"),
     value: feat.name,
@@ -69,12 +72,11 @@ export function recalculateSpeciesOptions(
   featureName: SpeciesFeatureName,
   options: OptionGroup[] = [],
 ): OptionGroup[] | undefined {
-  switch (featureName) {
-    case SpeciesFeatureName.FEAT:
-      return recalculateFeatOptions(character, options, "species");
-    default:
-      return options;
+  if (featureName === SpeciesFeatureName.FEAT) {
+    return recalculateFeatOptions(character, options, "species");
   }
+
+  return options;
 }
 
 export function sliceFeatOwnOptions(

@@ -26,7 +26,7 @@ import {
 } from "~dtos/types/options.type";
 import { Tool } from "~dtos/types/tool.type";
 import { equalsSpell } from "~dtos/utils/spellsUtils";
-import { mapSourceToSourceCategory } from "./components/Background/utils/backgroundUtils";
+import { mapSourceToSourceCategory } from "../Characters/utils/sourceUtils";
 
 export function getSelectedChoices(character: Character): Set<string> {
   const selectedOptions = character.choices;

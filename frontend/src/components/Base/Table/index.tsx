@@ -32,7 +32,7 @@ function Table({
   striped,
   sm,
   ...props
-}: TableProps) {
+}: Readonly<TableProps>) {
   return (
     <tableContext.Provider
       value={{
@@ -144,7 +144,6 @@ type TdProps = React.PropsWithChildren & React.ComponentPropsWithoutRef<"td">;
 
 Table.Td = function ({ className, ...props }: TdProps) {
   const table = useContext(tableContext);
-  console.log(table.sm);
 
   return (
     <td

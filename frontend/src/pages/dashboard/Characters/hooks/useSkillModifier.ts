@@ -42,7 +42,7 @@ export default function useSkillModifier(
   );
 
   const isProficient = useMemo(
-    () => character.proficiencies.skills.includes(skill),
+    () => character.proficiencies.skills.some((s) => s.name === skill.name),
     [character.proficiencies.skills, skill],
   );
 

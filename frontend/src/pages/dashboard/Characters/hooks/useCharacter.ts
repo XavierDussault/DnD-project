@@ -5,6 +5,7 @@ import { AxiosError } from "axios";
 import { ChangeSpeciesRequest } from "~dtos/requests/character/change-species-request";
 import { UpdateChargeRequest } from "~dtos/requests/character/update-charge-request";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
+import { UpdateFeatRequest } from "~dtos/requests/character/update-feat-request";
 import { UpdateHpRequest } from "~dtos/requests/character/update-hp-request";
 import { UpdateNameRequest } from "~dtos/requests/character/update-name-request";
 import { UpdatePreferencesRequest } from "~dtos/requests/character/update-preferences-request";
@@ -14,6 +15,7 @@ import {
   getCharacter,
   updateCharacterChargeUsage,
   updateCharacterChoice,
+  updateCharacterFeat,
   updateCharacterHp,
   updateCharacterName,
   updateCharacterPreferences,
@@ -78,6 +80,10 @@ function useCharacter(characterId = "") {
     },
   );
 
+  const updateFeat = useGenericMutation((data: UpdateFeatRequest) =>
+    updateCharacterFeat(characterId, data),
+  );
+
   const changeSpecies = useGenericMutation((data: ChangeSpeciesRequest) =>
     updateCharacterSpecies(characterId, data),
   );
@@ -98,6 +104,7 @@ function useCharacter(characterId = "") {
     updateXp.isPending,
     updateHp.isPending,
     updateChoice.isPending,
+    updateFeat.isPending,
     changeSpecies.isPending,
     updateChargeUsage.isPending,
     updateSpellSlotsUsage.isPending,
@@ -110,6 +117,7 @@ function useCharacter(characterId = "") {
     updateXp.error,
     updateHp.error,
     updateChoice.error,
+    updateFeat.error,
     changeSpecies.error,
     updateChargeUsage.error,
     updateSpellSlotsUsage.error,
@@ -121,6 +129,7 @@ function useCharacter(characterId = "") {
     updateXp: updateXp.mutate,
     updateHp: updateHp.mutate,
     updateChoice: updateChoice.mutate,
+    updateFeat: updateFeat.mutate,
     changeSpecies: changeSpecies.mutate,
     updateChargeUsage: updateChargeUsage.mutate,
     updateSpellSlotsUsage: updateSpellSlotsUsage.mutate,
