@@ -70,6 +70,15 @@ function CharacterSheetContent({
     showBoundary(inventoryError);
   }
 
+  const characterSheetContentProps = {
+    character,
+    characterSheet,
+    inventory,
+    equippedItems,
+    lang,
+    text: CHARACTER_SHEET_TEXT,
+  };
+
   return (
     <div className="md:before:h-26 border-t border-[#333] md:border-t-0 md:before:absolute md:before:inset-x-0 md:before:top-px md:before:block md:before:bg-[#2b2b2a] lg:flex lg:justify-center lg:pt-2.5 xl:before:ml-5 xl:before:pr-5">
       <CharacterSheetHeader
@@ -80,16 +89,7 @@ function CharacterSheetContent({
       />
       <div className="max-w-300 mx-auto my-0 transition-all duration-150 lg:translate-x-0">
         <div className="pt-27 flex justify-center md:block md:p-0 lg:mx-auto lg:my-0 lg:p-0">
-          {isSmallSize && (
-            <PhoneSizeSheet
-              character={character}
-              characterSheet={characterSheet}
-              inventory={inventory}
-              equippedItems={equippedItems}
-              text={CHARACTER_SHEET_TEXT}
-              lang={lang}
-            />
-          )}
+          {isSmallSize && <PhoneSizeSheet {...characterSheetContentProps} />}
           {isTabletSize && (
             <>
               <CombatSection
@@ -98,14 +98,7 @@ function CharacterSheetContent({
                 equippedItems={equippedItems}
                 text={CHARACTER_SHEET_TEXT}
               />
-              <TabletSizeSheet
-                character={character}
-                characterSheet={characterSheet}
-                inventory={inventory}
-                equippedItems={equippedItems}
-                text={CHARACTER_SHEET_TEXT}
-                lang={lang}
-              />
+              <TabletSizeSheet {...characterSheetContentProps} />
             </>
           )}
           {isDesktopSize && (
@@ -187,14 +180,7 @@ function CharacterSheetContent({
                     </div>
                   </div>
                 </div>
-                <CharacterSummary
-                  character={character}
-                  characterSheet={characterSheet}
-                  inventory={inventory}
-                  equippedItems={equippedItems}
-                  text={CHARACTER_SHEET_TEXT}
-                  lang={lang}
-                />
+                <CharacterSummary {...characterSheetContentProps} />
               </div>
             </>
           )}

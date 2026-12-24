@@ -1,16 +1,11 @@
-import useEmblaCarousel from "embla-carousel-react";
 import { CharacterSheetContentProps } from "../CharacterSheet";
 import CharacterAbilities from "./abilities/CharacterAbilities";
-import CharacterActions from "./actions/CharacterActions";
-import CharacterBackground from "./background/CharacterBackground";
-import CharacterFeatures from "./featuresAndTraits/CharacterFeatures";
-import CharacterInventory from "./inventory/CharacterInventory";
-import CharacterNotes from "./notes/CharacterNotes";
 import CharacterProficiencies from "./proficiencies/CharacterProficiencies";
 import CharacterSavingThrows from "./savingThrows/CharacterSavingThrows";
 import CharacterSenses from "./senses/CharacterSenses";
 import CharacterSkills from "./skills/CharacterSkills";
-import CharacterSpells from "./spells/CharacterSpells";
+import CharacterSheetCarousel from "./CharacterSheetCarousel";
+import getCharacterSheetPages from "./CharacterSheetPages";
 
 export default function PhoneSizeSheet({
   character,
@@ -20,13 +15,6 @@ export default function PhoneSizeSheet({
   text,
   lang,
 }: CharacterSheetContentProps) {
-  const [emblaRef] = useEmblaCarousel({
-    align: "start",
-    slidesToScroll: 1,
-    containScroll: "trimSnaps",
-    loop: true,
-  });
-
   const subPages = [
     {
       key: "abilities",
@@ -73,81 +61,21 @@ export default function PhoneSizeSheet({
         />
       ),
     },
-    {
-      key: "actions",
-      content: (
-        <CharacterActions
-          character={character}
-          characterSheet={characterSheet}
-          equippedItems={equippedItems}
-          text={text.actions}
-          lang={lang}
-        />
-      ),
-    },
-    {
-      key: "spells",
-      content: (
-        <CharacterSpells
-          character={character}
-          equippedItems={equippedItems}
-          text={text.spells}
-          lang={lang}
-        />
-      ),
-    },
-    {
-      key: "inventory",
-      content: (
-        <CharacterInventory
-          character={character}
-          inventory={inventory}
-          text={text.inventory}
-          lang={lang}
-        ></CharacterInventory>
-      ),
-    },
-    {
-      key: "features",
-      label: text.summary.features,
-      content: (
-        <CharacterFeatures
-          character={character}
-          equippedItems={equippedItems}
-          text={text.featuresAndTraits}
-          actionsText={text.actions}
-          lang={lang}
-        />
-      ),
-    },
-    {
-      key: "background",
-      content: (
-        <CharacterBackground
-          character={character}
-          text={text.background}
-          lang={lang}
-        />
-      ),
-    },
-    {
-      key: "notes",
-      content: <CharacterNotes character={character} text={text.notes} />,
-    },
+    ...getCharacterSheetPages({
+      character,
+      characterSheet,
+      inventory,
+      equippedItems,
+      text,
+      lang,
+    }),
   ];
 
   return (
-    <div
+    <CharacterSheetCarousel
+      pages={subPages}
       className="relative mx-auto mt-2 max-w-screen-sm overflow-hidden"
-      ref={emblaRef}
-    >
-      <div className="flex w-full gap-2">
-        {subPages.map((subPage) => (
-          <div key={subPage.key} className="relative min-w-0 flex-[0_0_100%]">
-            {subPage.content}
-          </div>
-        ))}
-      </div>
-    </div>
+      gapClassName="gap-2"
+    />
   );
 }
