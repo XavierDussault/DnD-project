@@ -59,7 +59,7 @@ interface LucideProps extends React.ComponentPropsWithoutRef<"svg"> {
   size?: number;
 }
 
-function Lucide(props: LucideProps) {
+function Lucide(props: Readonly<LucideProps>) {
   const { icon, className, ...computedProps } = props;
   const Component = icons[icon];
 
