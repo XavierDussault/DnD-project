@@ -9,6 +9,8 @@ import { UpdateNameRequest } from "~dtos/requests/character/update-name-request"
 import { UpdatePreferencesRequest } from "~dtos/requests/character/update-preferences-request";
 import { UpdateSpellSlotsRequest } from "~dtos/requests/character/update-spell-slots-request";
 import { UpdateXpRequest } from "~dtos/requests/character/update-xp-request";
+import { TakeRestRequest } from "~dtos/requests/character/take-rest-request";
+import { TakeRestResponse } from "~dtos/dto/take-rest-response";
 const API_ENDPOINT = "/characters";
 
 export const getCharacters = () => apiGet<Character[]>(API_ENDPOINT);
@@ -61,6 +63,12 @@ export const updateCharacterSpellSlotsUsage = (
 ) =>
   apiPatch<Character, UpdateSpellSlotsRequest>(
     `${API_ENDPOINT}/${id}/spell-slots-usage`,
+    data,
+  );
+
+export const takeCharacterRest = (id: string, data: TakeRestRequest) =>
+  apiPost<TakeRestResponse, TakeRestRequest>(
+    `${API_ENDPOINT}/${id}/rest`,
     data,
   );
 

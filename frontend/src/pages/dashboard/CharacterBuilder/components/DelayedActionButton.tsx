@@ -65,7 +65,7 @@ export default function DelayedActionButton({
           className,
           "min-h-5.5 p-1.25 relative inline-block rounded-sm border border-[#c42e2d] text-[8px] leading-none text-[#c42e2d] hover:shadow-[inset_0_0_4px_2px_#e6e6e6] focus:shadow-[inset_0_0_4px_2px_#e6e6e6] active:shadow-[inset_0_0_4px_2px_#e6e6e6]",
           {
-            "bg-[#267000]": !disabled && phase !== "idle",
+            "bg-[#267000]!": !disabled && phase !== "idle",
             "bg-white": !disabled && phase === "idle",
             "border-transparent bg-[#eaeaea] text-[#777777] shadow-none":
               disabled,
