@@ -167,8 +167,7 @@ function recalculateMagicalSecretsOptions(
               text: translateOptionText("spell", spell.name, "className"),
               value: spell.name,
               className: ClassName.BARD,
-              descriptionEn: spell.descriptionEn,
-              descriptionFr: spell.descriptionFr,
+              spellName: spell.name,
             })),
           })),
         ]
@@ -191,8 +190,7 @@ function recalculateSpellOptions(
       .map(({ spell }) => ({
         text: translateOptionText("spell", spell.name, "className"),
         value: spell.name,
-        descriptionEn: spell.descriptionEn,
-        descriptionFr: spell.descriptionFr,
+        spellName: spell.name,
       })),
   }));
 }

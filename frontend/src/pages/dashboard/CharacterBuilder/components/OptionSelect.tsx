@@ -80,6 +80,11 @@ export default function OptionSelect({
 
   const optionDescription = isDescribed ? description : undefined;
 
+  const spellName =
+    selectedOption && "spellName" in selectedOption
+      ? selectedOption.spellName
+      : undefined;
+
   const placeholdersValues =
     optionGroup.type in text.placeholdersValues
       ? optionGroup.type
@@ -116,10 +121,11 @@ export default function OptionSelect({
           handleSelectChange(newValue, optionGroup.section, optionGroup.type)
         }
       />
-      {optionDescription && (
+      {(optionDescription ?? spellName) && (
         <OptionDescription
           lang={lang}
           description={optionDescription}
+          spellName={spellName}
           detailText={text.details}
         />
       )}

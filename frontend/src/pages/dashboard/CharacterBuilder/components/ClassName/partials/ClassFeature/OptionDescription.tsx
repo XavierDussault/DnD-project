@@ -2,18 +2,22 @@ import { useState } from "react";
 
 import Lucide from "@/components/Base/Lucide";
 import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
+import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import Paragraph from "../../../Paragraph";
+import SpellParagraphs from "../SpellsManagement/SpellCard/SpellParagraphs";
 
 interface Props {
   readonly lang: string;
   readonly detailText: string;
   readonly description?: ExplanationSectionText;
+  readonly spellName?: SpellName;
 }
 
 function OptionDescription({
   lang,
   detailText,
   description = undefined,
+  spellName = undefined,
 }: Props) {
   const [isDescriptionOpen, setIsDescriptionOpen] = useState(false);
 
@@ -50,6 +54,9 @@ function OptionDescription({
         </div>
       </div>
 
+      {isDescriptionOpen && spellName && (
+        <SpellParagraphs spellName={spellName} lang={lang} />
+      )}
       {isDescriptionOpen &&
         description?.paragraphs.map((paragraph, index) => {
           const key = `feat-description-paragraph-${lang}${index}`;

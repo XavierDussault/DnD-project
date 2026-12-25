@@ -41,8 +41,7 @@ export function getSpellsChoices(
       className: filters?.className,
       value: spell.name,
       text: spell.name,
-      descriptionEn: spell.descriptionEn,
-      descriptionFr: spell.descriptionFr,
+      spellName: spell.name,
     })),
     upgrades: { times },
   };

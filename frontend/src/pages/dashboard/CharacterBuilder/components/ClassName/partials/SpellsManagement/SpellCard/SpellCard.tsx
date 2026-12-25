@@ -35,13 +35,19 @@ export default function SpellCard({
   mode = DisplayMode.REGULAR,
 }: SpellCardProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [wasOpened, setWasOpened] = useState(false);
+
+  const handleOpen = (value: boolean) => {
+    setIsOpen(value);
+    setWasOpened(true);
+  };
 
   return (
     <div className="my-2.5">
       <SpellHeader
         spell={spell}
         isOpen={isOpen}
-        onOpen={(value: boolean) => setIsOpen(value)}
+        onOpen={handleOpen}
         text={text}
         isAdded={isAdded}
         lang={lang}
@@ -54,12 +60,14 @@ export default function SpellCard({
         mode={mode}
       />
       <ToggableBody isOpen={isOpen} mode={mode}>
-        <SpellDescription
-          spell={spell}
-          lang={lang}
-          text={text.description}
-          mode={mode}
-        />
+        {wasOpened && (
+          <SpellDescription
+            spell={spell}
+            lang={lang}
+            text={text.description}
+            mode={mode}
+          />
+        )}
       </ToggableBody>
     </div>
   );
