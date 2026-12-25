@@ -13,6 +13,7 @@ export function createCharacterDtoFixture(
     proficiencyBonus: 2,
     background: { ...character.background },
     characteristics: { ...character.characteristics },
+    additionalFeats: character.additionalFeats,
     appearance: character.appearance,
     notes: { ...character.notes },
     preferences: { ...character.preferences },

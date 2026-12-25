@@ -33,6 +33,7 @@ export function createCharacterFixture(
       equipment: [],
     },
     additionalFeats: [],
+    appearance: '',
     proficiencies: {
       armor: [],
       languages: [],

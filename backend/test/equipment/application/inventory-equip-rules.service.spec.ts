@@ -16,6 +16,7 @@ const createCharacterRepositoryMock = () =>
     save: jest.fn(),
     findByAccountId: jest.fn(),
     findById: jest.fn().mockResolvedValue({
+      additionalFeats: [],
       choices: {
         classSelection: [],
         background: [],
@@ -271,6 +272,7 @@ describe('InventoryEquipRulesService - weapon rules', () => {
     ];
 
     characterRepository.findById.mockResolvedValue({
+      additionalFeats: [],
       choices: {
         classSelection: [
           { id: 'feat-choice', value: FeatName.DUAL_WIELDER, level: 4 },
@@ -322,6 +324,7 @@ describe('InventoryEquipRulesService - weapon rules', () => {
     ];
 
     characterRepository.findById.mockResolvedValue({
+      additionalFeats: [],
       choices: {
         classSelection: [
           { id: 'feat-choice', value: FeatName.DUAL_WIELDER, level: 4 },

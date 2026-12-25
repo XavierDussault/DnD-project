@@ -11,7 +11,9 @@ import { CharacterAbilityService } from 'src/character/application/abilityScores
 import { CharacterAssembler } from 'src/character/application/assemblers/character.assembler';
 import { CharacterActionUsageService } from 'src/character/application/character-action-usage.service';
 import { CharacterBackgroundService } from 'src/character/application/character-background.service';
+import { CharacterFeatService } from 'src/character/application/character-feat.service';
 import { CharacterProficiencyService } from 'src/character/application/character-proficiencies.service';
+import { CharacterRestService } from 'src/character/application/character-rest.service';
 import { CharacterSpeciesService } from 'src/character/application/character-species.service';
 import { CharacterStatsService } from 'src/character/application/character-stats.service';
 import { CharacterService } from 'src/character/application/character.service';
@@ -77,6 +79,8 @@ describe('CharacterController (e2e)', () => {
         CharacterService,
         CharacterClassSelectionService,
         CharacterBackgroundService,
+        CharacterFeatService,
+        CharacterRestService,
         CharacterSpeciesService,
         CharacterProficiencyService,
         CharacterChoiceService,
