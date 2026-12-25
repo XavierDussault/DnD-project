@@ -15,7 +15,14 @@ export default function SpellParagraphs({ spellName, lang }: Props) {
     return <Skeleton />;
   }
 
-  return description?.paragraphs.map((paragraph, index) => (
-    <Paragraph key={`spell-paragraph-${lang}${index}`} paragraph={paragraph} />
-  ));
+  return (
+    <>
+      {description?.paragraphs.map((paragraph, index) => (
+        <Paragraph
+          key={`spell-paragraph-${lang}${index}`}
+          paragraph={paragraph}
+        />
+      ))}
+    </>
+  );
 }
