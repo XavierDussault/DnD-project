@@ -15,10 +15,10 @@ import HitPointsText from "./HitPointsText ";
 import InitiativeText from "./InitiativeText";
 import ProficienciesText from "./ProficienciesText";
 import ProficiencyBonusText from "./ProficiencyBonusText";
+import RestText from "./RestText";
 import SavingThrowsText from "./SavingThrowsText";
 import SensesText from "./SensesText";
 import SpeedText from "./SpeedText";
-import RestText from "./RestText";
 
 export default interface CharacterSheetText {
   hitPoints: HitPointsText;

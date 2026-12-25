@@ -15,11 +15,11 @@ import { HitPointsTextFr } from "./HitPointsTextFr";
 import { InitiativeTextFr } from "./InitiativeTextFr";
 import { ProficiencyBonusTextFr } from "./ProficiencyBonusTextFr";
 import { ProficienciesTextFr } from "./ProficientiesTexFr";
+import { RestTextFr } from "./RestTextFr";
 import { SavingThrowsTextFr } from "./SavingThrowsTextFr";
 import { SensesTextFr } from "./SensesTextFr";
 import { SkillsTextFr } from "./SkillsTextFr";
 import { SpeedTextFr } from "./SpeedTextFr";
-import { RestTextFr } from "./RestTextFr";
 
 export const CharacterSheetTextFr: CharacterSheetText = {
   hitPoints: HitPointsTextFr,

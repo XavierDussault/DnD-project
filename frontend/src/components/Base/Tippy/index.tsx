@@ -1,12 +1,12 @@
 import "@/assets/css/vendors/tippy.css";
+import clsx from "clsx";
 import { createRef, useEffect } from "react";
 import tippy, {
+  animateFill as animateFillPlugin,
   PopperElement,
   Props,
   roundArrow,
-  animateFill as animateFillPlugin,
 } from "tippy.js";
-import clsx from "clsx";
 
 type TippyProps<C extends React.ElementType> = PolymorphicComponentPropWithRef<
   C,
@@ -44,11 +44,11 @@ const init = <C extends React.ElementType>(
 
 function Tippy<C extends React.ElementType = "span">(props: TippyProps<C>) {
   const tippyRef = createRef<PopperElement>();
-  const Component = props.as || "span";
+  const Component = props.as ?? "span";
 
   useEffect(() => {
     if (props.getRef) {
-      props.getRef && props.getRef(tippyRef.current);
+      props.getRef?.(tippyRef.current);
     }
 
     if (tippyRef.current !== null) {

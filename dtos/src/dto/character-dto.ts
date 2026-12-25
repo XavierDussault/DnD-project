@@ -48,6 +48,7 @@ export interface Character extends CharacterUpdatable {
   proficiencyBonus: number;
   classes: ClassLevel[];
   hitDice: string[];
+  hitDiceUsed: HitDiceUsage[];
   proficiencies: Proficiencies;
   background: CharacterBackground;
   sight: Sights;
@@ -167,4 +168,9 @@ export interface SpellSlotUsage {
   spellLevel: number;
   slotsUsed: number;
   recharge: SlotRecharge;
+}
+
+export interface HitDiceUsage {
+  className: ClassName;
+  count: number;
 }
