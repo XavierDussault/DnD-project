@@ -4,7 +4,7 @@ import { Inventory } from "~dtos/dto/inventory";
 import { SightType } from "~dtos/enums/sight-type";
 import { Sighted } from "~dtos/types/sighted.type";
 import { Sights } from "~dtos/types/sights.type";
-import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
+import { getActiveEquipment } from "~dtos/utils/equipmentUtils";
 import useCharacterClasses from "./useCharacterClasses";
 
 // ─── Constantes & helpers ─────────────────────────────────────────────────────
@@ -43,7 +43,7 @@ export default function useCharacterSights(
   const referenceEquippedItems = useMemo(
     () =>
       equippedItems
-        .map((item) => getReferenceEquipment(item))
+        .map((item) => getActiveEquipment(item))
         .filter((equipment) => equipment !== null),
     [equippedItems],
   );

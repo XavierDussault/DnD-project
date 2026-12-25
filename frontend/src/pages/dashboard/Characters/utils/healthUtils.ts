@@ -64,8 +64,9 @@ function getCommonHpValues(
     : 0;
 
   const berserkerAxeHp =
-    equippedItems.filter((item) => item.buff === BuffName.BERSERKER_AXE)
-      .length * levelSum;
+    equippedItems.filter(
+      (item) => item.buff === BuffName.BERSERKER_AXE && item.isAttuned,
+    ).length * levelSum;
 
   const optionnalModifiers =
     dwarvenToughnessHp +

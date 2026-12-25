@@ -296,6 +296,10 @@ export const WEAPONS_2014: Weapon[] = [
       true,
     ),
     name: EquipmentName.HAMMER_OF_THUNDERBOLTS,
+    requireAttunement: {
+      needsAttunement: true,
+      effectsWithoutAttunement: ["attackBonus", "damageBonus"],
+    },
     attackBonus: 1,
     damageBonus: 1,
     stackingBonus: { ability: Ability.STRENGTH, score: 4 },

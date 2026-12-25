@@ -6,7 +6,7 @@ import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { Inventory } from "~dtos/dto/inventory";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ProficiencyLevel } from "~dtos/enums/Proficiency-level";
-import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
+import { getActiveEquipment } from "~dtos/utils/equipmentUtils";
 import useCharacterClasses from "./useCharacterClasses";
 import useProficiencyLevelModifier from "./useProficiencyLevelModifier";
 import useSkillAdvantageDisadvantage from "./useSkillAdvantageDisadvantage";
@@ -77,11 +77,12 @@ export default function useSkillModifier(
   const proficiencyBonus = useProficiencyLevelModifier(
     proficiencyLevel,
     character,
+    equippedItems,
   );
 
   const equipmentItemsBonus = useMemo(() => {
     return equippedItems.reduce((totalBonus, item) => {
-      const equipment = getReferenceEquipment(item);
+      const equipment = getActiveEquipment(item);
       const skillBonus = equipment?.abilitiesBonus?.find(
         (bonus) => bonus.ability === skillAbility,
       )?.bonus;

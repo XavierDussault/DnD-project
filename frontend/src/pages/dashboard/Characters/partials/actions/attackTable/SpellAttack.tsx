@@ -11,6 +11,8 @@ import Spell, { SpellDuration } from "~dtos/types/spell.type";
 import { formatDamage } from "../../../utils/attackFormatUtils";
 import {
   getDisplayedCharges,
+  getSpellAttackBonus,
+  getSpellSaveDc,
   resolveSpellDamageBonus,
 } from "../../../utils/spellsUtils";
 import { useSpellEquipmentAvailability } from "../../spells/hooks/useSpellAvailability";
@@ -83,15 +85,10 @@ export default function SpellAttack({
         ...fixedAttack,
         dc:
           fixedAttack?.dc ??
-          8 + character.proficiencyBonus + spellCastingModifier,
+          getSpellSaveDc(character, equippedItems, spellCastingModifier),
       },
     }),
-    [
-      spellAttack,
-      fixedAttack,
-      character.proficiencyBonus,
-      spellCastingModifier,
-    ],
+    [spellAttack, fixedAttack, character, equippedItems, spellCastingModifier],
   );
 
   const openSlideover = useSpellSlideover(
@@ -111,9 +108,13 @@ export default function SpellAttack({
     }
     return {
       mode: "attack" as const,
-      value: spellCastingModifier + character.proficiencyBonus,
+      value: getSpellAttackBonus(
+        character,
+        equippedItems,
+        spellCastingModifier,
+      ),
     };
-  }, [fixedAttack, spellCastingModifier, character.proficiencyBonus]);
+  }, [fixedAttack, spellCastingModifier, character, equippedItems]);
 
   const spellDamageBonus = resolveSpellDamageBonus(spell, spellCastingModifier);
 

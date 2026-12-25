@@ -6,6 +6,7 @@ import { Inventory } from "~dtos/dto/inventory";
 import { ClassName } from "~dtos/enums/class-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
 import useCharacterClasses from "../../hooks/useCharacterClasses";
+import { getSpellAttackBonus, getSpellSaveDc } from "../../utils/spellsUtils";
 import SpellCastingInfoGroup from "./SpellCastingInfoGroup";
 
 interface Props {
@@ -80,14 +81,14 @@ export default function SpellCastingHeader({
   const attackData = modifierGroups.map(
     ({ characterClasses: classes, modifier }) => ({
       characterClasses: classes,
-      value: character.proficiencyBonus + modifier,
+      value: getSpellAttackBonus(character, equippedItems, modifier),
     }),
   );
 
   const saveDcData = modifierGroups.map(
     ({ characterClasses: classes, modifier }) => ({
       characterClasses: classes,
-      value: 8 + character.proficiencyBonus + modifier,
+      value: getSpellSaveDc(character, equippedItems, modifier),
     }),
   );
 

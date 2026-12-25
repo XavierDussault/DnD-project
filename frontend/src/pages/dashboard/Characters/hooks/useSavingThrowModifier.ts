@@ -4,6 +4,7 @@ import { Character } from "~dtos/dto/character-dto";
 import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { Ability } from "~dtos/enums/ability";
 import { ProficiencyLevel } from "~dtos/enums/Proficiency-level";
+import { getTotalEquipmentBonus } from "~dtos/utils/equipmentUtils";
 import useCharacterEquippedItems from "./useCharacterEquippedItems";
 import useProficiencyLevelModifier from "./useProficiencyLevelModifier";
 
@@ -47,6 +48,12 @@ export default function useSavingThrowModifier(
   const proficiencyBonus = useProficiencyLevelModifier(
     proficiencyLevel,
     character,
+    equippedItems,
+  );
+
+  const equipmentBonus = useMemo(
+    () => getTotalEquipmentBonus(equippedItems, "savingThrowBonus"),
+    [equippedItems],
   );
 
   return useMemo(() => {
@@ -69,12 +76,14 @@ export default function useSavingThrowModifier(
       modifier:
         abilityModifier +
         proficiencyBonus +
+        equipmentBonus +
         (magicBonus.score ?? 0) +
         (additionalBonus.score ?? 0),
     };
   }, [
     abilityModifier,
     proficiencyBonus,
+    equipmentBonus,
     proficiencyLevel,
     magicBonus.score,
     additionalBonus.score,

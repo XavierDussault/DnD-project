@@ -3,7 +3,7 @@ import { useMemo } from "react";
 import { Character } from "~dtos/dto/character-dto";
 import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { Inventory } from "~dtos/dto/inventory";
-import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
+import { getActiveEquipment } from "~dtos/utils/equipmentUtils";
 import { groupCharacterDefenses } from "../utils/defenseUtils";
 import useCharacterClasses from "./useCharacterClasses";
 import useCharacterSpecies from "./useCharacterSpecies";
@@ -26,7 +26,7 @@ export default function useCharacterDefenses(
   const mappedEquipment = useMemo(
     () =>
       equippedItems
-        .map((item) => getReferenceEquipment(item))
+        .map((item) => getActiveEquipment(item))
         .filter((equipment) => equipment !== null),
     [equippedItems],
   );

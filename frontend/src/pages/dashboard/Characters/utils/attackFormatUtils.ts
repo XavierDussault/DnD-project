@@ -8,7 +8,7 @@ import {
   LevelOrCharacterResolvable,
 } from "~dtos/types/action-grant";
 import { displayModifier } from "~dtos/utils/commonUtils";
-import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
+import { getActiveEquipment } from "~dtos/utils/equipmentUtils";
 import { findReferenceSpell } from "~dtos/utils/spellsUtils";
 import { SpellAttackSource } from "../partials/actions/attackTable/SpellAttack";
 
@@ -66,7 +66,7 @@ export function getEquipmentSpellSources(
   equippedItems: Inventory["items"],
 ): SpellAttackSource[] {
   return equippedItems.flatMap((item) => {
-    const reference = getReferenceEquipment(item);
+    const reference = getActiveEquipment(item);
     if (!reference?.spells) {
       return [];
     }

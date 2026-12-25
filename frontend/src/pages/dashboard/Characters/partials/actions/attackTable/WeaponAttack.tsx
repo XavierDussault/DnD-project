@@ -18,6 +18,7 @@ import {
   WeaponProperty,
   WeaponType,
 } from "~dtos/enums/equipment/weapon-classification";
+import { getTotalProficiencyBonus } from "~dtos/utils/equipmentUtils";
 import useWeaponAttackModifier from "../../../hooks/useWeaponAttackModifier";
 import {
   formatDamage,
@@ -88,9 +89,16 @@ export default function WeaponAttack({
     return (
       abilityModifier +
       (attackBonus ?? 0) +
-      (isProficient ? character.proficiencyBonus : 0)
+      (isProficient ? getTotalProficiencyBonus(character, equippedItems) : 0)
     );
-  }, [weapon, character, characterSheet, abilityModifier, attackBonus]);
+  }, [
+    weapon,
+    character,
+    characterSheet,
+    equippedItems,
+    abilityModifier,
+    attackBonus,
+  ]);
 
   const weaponDamageBonus = abilityModifier + (damageBonus ?? 0);
 

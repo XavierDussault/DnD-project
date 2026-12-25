@@ -10,7 +10,7 @@ import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { Inventory } from "~dtos/dto/inventory";
 import { Ability } from "~dtos/enums/ability";
 import { displayModifier } from "~dtos/utils/commonUtils";
-import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
+import { getActiveEquipment } from "~dtos/utils/equipmentUtils";
 import useCharacterClasses from "../../hooks/useCharacterClasses";
 import RollModifier from "../skillStatus/RollModifier";
 import { useSlideoverManager } from "../slideover/useSlideoverManager";
@@ -31,7 +31,7 @@ function computeAdvantageDisadvantage(
 ): { hasAdvantage: boolean; hasDisadvantage: boolean } {
   const hasAdvantage =
     equippedItems.some((item) => {
-      const equipment = getReferenceEquipment(item);
+      const equipment = getActiveEquipment(item);
       return equipment?.initiativeAdvantage;
     }) ||
     characterClasses.some(
@@ -42,7 +42,7 @@ function computeAdvantageDisadvantage(
     );
 
   const hasDisadvantage = equippedItems.some((item) => {
-    const equipment = getReferenceEquipment(item);
+    const equipment = getActiveEquipment(item);
     return isAbilityWithEquipmentDisadvantage(
       character,
       characterSheet,
