@@ -26,7 +26,6 @@ export interface SectionedOptions {
 
 export interface DescribedOption extends Option, DescriptionText {}
 
-// Its description is loaded on demand from the spell name.
 export interface SpellOption extends Option {
   spellName: SpellName;
 }

@@ -35,7 +35,6 @@ export default function SpellCard({
   mode = DisplayMode.REGULAR,
 }: SpellCardProps) {
   const [isOpen, setIsOpen] = useState(false);
-  // Mounting the description downloads the spell texts: wait for the first open.
   const [wasOpened, setWasOpened] = useState(false);
 
   const handleOpen = (value: boolean) => {

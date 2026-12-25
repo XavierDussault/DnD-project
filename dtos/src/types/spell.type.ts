@@ -31,7 +31,6 @@ export interface SpellScaling {
   extendsDuration?: boolean;
 }
 
-// The description texts live in constants/spells/descriptions, keyed by name.
 export default interface Spell extends RuleReference {
   name: SpellName;
   level: number;

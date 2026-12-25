@@ -25,7 +25,6 @@ function useSpellDescription(spellName: SpellName, lang: string) {
     queryFn: () => loadSpellDescriptions(lang),
     staleTime: Infinity,
     gcTime: Infinity,
-    // The texts are static files, not API calls.
     networkMode: "always",
   });
 

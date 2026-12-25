@@ -10,7 +10,6 @@ import { SEVENTH_LEVEL_DESCRIPTIONS_EN } from "./seventh-level-spell";
 import { SIXTH_LEVEL_DESCRIPTIONS_EN } from "./sixth-level-spell";
 import { THIRD_LEVEL_DESCRIPTIONS_EN } from "./third-level-spell";
 
-// Load this module with import(): it holds the text of every spell.
 export const SPELL_DESCRIPTIONS_EN: SpellDescriptions = {
   ...CANTRIP_DESCRIPTIONS_EN,
   ...FIRST_LEVEL_DESCRIPTIONS_EN,
