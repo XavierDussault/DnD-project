@@ -418,6 +418,7 @@ export class CharacterService {
       ],
       actionUsages: [],
       spellSlotUsages: [],
+      hitDiceUsed: [],
       species: null,
       abilityGenerationMethod: null,
       size: null,

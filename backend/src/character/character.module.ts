@@ -9,6 +9,7 @@ import { CharacterFeatService } from './application/character-feat.service';
 import { CharacterSpeciesService } from './application/character-species.service';
 import { CharacterStatsService } from './application/character-stats.service';
 import { CharacterService } from './application/character.service';
+import { CharacterRestService } from './application/character-rest.service';
 import { CharacterAbilityModule } from './character-ability.module';
 import { CharacterActionUsageModule } from './character-action-usage.module';
 import { CharacterChoiceModule } from './character-choice.module';
@@ -33,6 +34,7 @@ import { CharacterSpellFactoryModule } from './character-spell-factory.module';
     CharacterAssembler,
     CharacterStatsService,
     CharacterService,
+    CharacterRestService,
     CharacterBackgroundService,
     CharacterFeatService,
     CharacterSpeciesService,

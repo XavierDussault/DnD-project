@@ -1,5 +1,9 @@
 import { Skill } from '~dtos/constants/skills';
-import { Characteristics, CharacterNotes } from '~dtos/dto/character-dto';
+import {
+  Characteristics,
+  CharacterNotes,
+  HitDiceUsage,
+} from '~dtos/dto/character-dto';
 import { Ability } from '~dtos/enums/ability';
 import { AdvancementType } from '~dtos/enums/advancement-type';
 import { ArmorType } from '~dtos/enums/armor-type';
@@ -57,6 +61,7 @@ export interface Character {
   diceGroups: DiceGroup[];
   actionUsages: ResourceUsage[];
   spellSlotUsages: SpellSlotUsage[];
+  hitDiceUsed: HitDiceUsage[];
   inventoryId: string;
   characterSheetId: string;
 }

@@ -21,6 +21,7 @@ export function createCharacterDtoFixture(
     proficiencies: { ...character.proficiencies },
     abilityScores: { ...character.abilityScores },
     hitDice: [],
+    hitDiceUsed: character.hitDiceUsed,
     classes: character.classes,
     conditionAdvantage: character.conditionAdvantage,
     damageResistance: character.damageResistance,

@@ -73,6 +73,7 @@ export function createCharacterFixture(
     speed: { Burrowing: 0, Climbing: 0, Flying: 0, Swimming: 0, Walking: 30 },
     actionUsages: [],
     spellSlotUsages: [],
+    hitDiceUsed: [],
     ...character,
   };
 }

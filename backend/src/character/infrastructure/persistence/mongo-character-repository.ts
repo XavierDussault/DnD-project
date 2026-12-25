@@ -96,6 +96,7 @@ export interface CharacterModel {
     slotsUsed: number;
     recharge: string;
   }>;
+  hitDiceUsed: Array<{ className: string; count: number }>;
   inventoryId: string;
 }
 

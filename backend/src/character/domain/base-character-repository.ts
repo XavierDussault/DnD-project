@@ -19,6 +19,7 @@ import {
   CharacterNotes,
   ResourceUsage,
   SpellSlotUsage,
+  HitDiceUsage,
 } from '~dtos/dto/character-dto';
 import { Ability } from '~dtos/enums/ability';
 import { AbilityGenerationMethod } from '~dtos/enums/ability-generation-method';
@@ -87,6 +88,7 @@ export type CharacterBaseData = {
   diceGroups: DiceGroup[];
   actionUsages: ResourceUsage[];
   spellSlotUsages: SpellSlotUsage[];
+  hitDiceUsed: HitDiceUsage[];
   sight: Sights;
   inventoryId: string;
   characterSheetId: string;
@@ -129,6 +131,7 @@ export abstract class BaseCharacterRepository<TDbModel>
   private mapToCharacter(character): Character {
     return {
       ...character,
+      hitDiceUsed: character.hitDiceUsed ?? [],
       additionalFeats: (character.additionalFeats ?? []).filter(
         (feat): feat is FeatName =>
           Object.values(FeatName).includes(feat as FeatName),
@@ -295,6 +298,7 @@ export abstract class BaseCharacterRepository<TDbModel>
       diceGroups: character.diceGroups,
       actionUsages: character.actionUsages,
       spellSlotUsages: character.spellSlotUsages,
+      hitDiceUsed: character.hitDiceUsed,
       sight: character.sight,
       inventoryId: character.inventoryId,
       characterSheetId: character.characterSheetId,

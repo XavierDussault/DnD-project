@@ -26,6 +26,7 @@ export class CharacterAssembler {
       character.preferences,
       character.healthPoints,
       this.characterStatsService.getHitDice(character.classes),
+      character.hitDiceUsed,
       character.choices,
       character.proficiencies,
       character.spells,

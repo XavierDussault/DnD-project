@@ -56,6 +56,7 @@ model Character {
   diceGroups              DiceGroup[]
   actionUsages            ResourceUsage[]
   spellSlotUsages         SpellSlotUsage[]
+  hitDiceUsed             HitDiceUsage[]
   inventoryId             String?
   inventory               Inventory?          @relation(fields: [inventoryId], references: [id])
   characterSheetId        String
@@ -204,6 +205,11 @@ type SpellSlotUsage {
   spellLevel Int
   slotsUsed  Int
   recharge   String
+}
+
+type HitDiceUsage {
+  className String
+  count     Int
 }
 
 type InventoryCurrency {

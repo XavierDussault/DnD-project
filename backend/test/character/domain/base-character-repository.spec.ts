@@ -119,6 +119,8 @@ describe('BaseCharacterRepository', () => {
 
   const expectedCharacter: Character = {
     ...rawDbCharacter,
+    additionalFeats: [],
+    hitDiceUsed: [],
     proficiencies: {
       armor: [ArmorType.LIGHT],
       weapons: [WeaponCategory.SIMPLE],
