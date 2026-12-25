@@ -8,7 +8,7 @@ export interface MenuGroup {
 }
 
 export interface Menu {
-  icon: keyof typeof icons | string;
+  icon: keyof typeof icons;
   title: string;
   badge?: number;
   pathname?: string;

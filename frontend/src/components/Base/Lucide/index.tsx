@@ -26,7 +26,6 @@ import {
 } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 
-// Only the icons listed here are bundled: add new ones to the import and the map.
 export const icons = {
   AlignJustify,
   ArrowLeft,

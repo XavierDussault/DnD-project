@@ -1,22 +1,22 @@
 import "@/assets/css/vendors/simplebar.css";
+import Icon from "@/assets/images/favicon.svg?react";
+import Lucide from "@/components/Base/Lucide";
 import clsx from "clsx";
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
 import SimpleBar from "simplebar-react";
-import { useTranslation } from "react-i18next";
-import Lucide from "@/components/Base/Lucide";
-import Icon from "@/assets/images/favicon.svg?react";
 
 import useNavItems from "@/hooks/useNavItems";
+import { useAppDispatch, useAppSelector } from "@/stores/hooks";
+import { getMenu } from "@/stores/sideMenuSlice";
 import {
   selectCompactMenu,
   setCompactMenu as setCompactMenuStore,
 } from "../../stores/compactMenuSlice";
-import { useAppDispatch, useAppSelector } from "@/stores/hooks";
-import { getMenu } from "@/stores/sideMenuSlice";
+import LanguageSelector from "./LanguageSelector";
 import { FormattedMenuGroup, nestedMenu } from "./side-menu";
 import { SideMenuItem } from "./SideMenuItem";
-import LanguageSelector from "./LanguageSelector";
 
 interface SideBarProps {
   readonly activeMobileMenu: boolean;
@@ -35,7 +35,7 @@ function SideBar({
   const { i18n } = useTranslation("menu");
 
   const compactMenuState = useAppSelector(selectCompactMenu);
-  const compactMenu = onboarded ?  compactMenuState : !onboarded;
+  const compactMenu = onboarded ? compactMenuState : !onboarded;
 
   const setCompactMenu = (val: boolean) => {
     dispatch(setCompactMenuStore(val));
@@ -78,8 +78,6 @@ function SideBar({
     setCompactMenu(!compactMenu);
   };
 
-  // Texts are loaded on demand: fetch them before the menu renders in the new
-  // language.
   const selectLanguage = (language: string) => {
     i18n
       .loadLanguages(language)

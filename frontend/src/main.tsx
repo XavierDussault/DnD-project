@@ -1,14 +1,14 @@
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { CookiesProvider } from "react-cookie";
 import { Suspense } from "react";
+import { CookiesProvider } from "react-cookie";
 import ReactDOM from "react-dom/client";
 import { ErrorBoundary } from "react-error-boundary";
 import { Provider } from "react-redux";
 import { BrowserRouter } from "react-router-dom";
 import "./assets/css/app.css";
-import Fallback from "./Fallback";
 import Loading from "./components/Loading";
+import Fallback from "./Fallback";
 import Main from "./router";
 import { store } from "./stores/store";
 import { translatorReady } from "./utils/translator";
@@ -37,6 +37,8 @@ function renderApp() {
   );
 }
 
-// Some helpers call i18next.t() outside of React, so the texts must be loaded
-// before the first render.
-translatorReady.then(renderApp, renderApp);
+try {
+  await translatorReady;
+} finally {
+  renderApp();
+}

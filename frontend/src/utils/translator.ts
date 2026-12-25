@@ -35,8 +35,6 @@ export const translatorReady = i18next
   .use(initReactI18next)
   .use(LanguageDetector)
   .init({
-    // French texts are complete (enforced by TextTemplate), so French users
-    // don't need to download the English ones.
     fallbackLng: { fr: [], default: ["en"] },
     supportedLngs: ["fr", "en"],
     load: "currentOnly",
