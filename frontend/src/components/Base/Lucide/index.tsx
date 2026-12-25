@@ -1,7 +1,58 @@
-import * as lucideIcons from "lucide-react";
+import {
+  AlignJustify,
+  ArrowLeft,
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  Eye,
+  File,
+  Home,
+  Lightbulb,
+  Minus,
+  MoreVertical,
+  PenLine,
+  Pencil,
+  Plus,
+  Power,
+  Search,
+  ShieldAlert,
+  Sparkles,
+  Trash2,
+  UsersRound,
+  X,
+  XCircle,
+} from "lucide-react";
 import { twMerge } from "tailwind-merge";
 
-export const { icons } = lucideIcons;
+// Only the icons listed here are bundled: add new ones to the import and the map.
+export const icons = {
+  AlignJustify,
+  ArrowLeft,
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  Eye,
+  File,
+  Home,
+  Lightbulb,
+  Minus,
+  MoreVertical,
+  PenLine,
+  Pencil,
+  Plus,
+  Power,
+  Search,
+  ShieldAlert,
+  Sparkles,
+  Trash2,
+  UsersRound,
+  X,
+  XCircle,
+};
 
 interface LucideProps extends React.ComponentPropsWithoutRef<"svg"> {
   icon: keyof typeof icons;

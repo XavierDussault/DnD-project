@@ -78,6 +78,15 @@ function SideBar({
     setCompactMenu(!compactMenu);
   };
 
+  // Texts are loaded on demand: fetch them before the menu renders in the new
+  // language.
+  const selectLanguage = (language: string) => {
+    i18n
+      .loadLanguages(language)
+      .then(() => setSelectedLanguage(language))
+      .catch(() => {});
+  };
+
   const handleLanguageChange = async () => {
     localStorage.setItem("i18nextLng", selectedLanguage);
     await i18n.changeLanguage(selectedLanguage).then(() => {
@@ -203,7 +212,7 @@ function SideBar({
         <LanguageSelector
           activeMobileMenu={activeMobileMenu}
           selectedLanguage={selectedLanguage}
-          setSelectedLanguage={setSelectedLanguage}
+          setSelectedLanguage={selectLanguage}
         />
       </SimpleBar>
     </div>

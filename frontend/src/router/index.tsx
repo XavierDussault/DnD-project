@@ -3,8 +3,8 @@ import { useRoutes } from "react-router-dom";
 
 import { BUILDER_ROUTES } from "@/pages/dashboard/CharacterBuilder/components/Menu/utils/builder-menu-routes";
 import AuthGuard from "../components/Auth/AuthGuard";
-import Layout from "../themes";
 
+const Layout = lazy(() => import("../themes"));
 const Login = lazy(() => import("../pages/Login"));
 const Dashboard = lazy(() => import("../pages/dashboard/Home"));
 const Characters = lazy(() => import("../pages/dashboard/Characters"));
