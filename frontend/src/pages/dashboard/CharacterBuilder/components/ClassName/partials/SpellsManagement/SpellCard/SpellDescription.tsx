@@ -4,7 +4,7 @@ import DetailRow from "@/pages/dashboard/Characters/partials/summary/slideovers/
 import { DisplayMode } from "@/pages/dashboard/Characters/utils/enum/displayMode";
 import { ReactNode } from "react";
 import Spell from "~dtos/types/spell.type";
-import Paragraph from "../../../../Paragraph";
+import SpellParagraphs from "./SpellParagraphs";
 
 interface Props {
   readonly spell: Spell;
@@ -23,8 +23,6 @@ export default function SpellDescription({
   castingSection,
   mode = DisplayMode.REGULAR,
 }: Props) {
-  const description = lang === "en" ? spell.descriptionEn : spell.descriptionFr;
-
   return (
     <div className={`${mode === DisplayMode.COMPACT ? "text-[13px]" : ""}`}>
       <div className="italic">
@@ -91,12 +89,7 @@ export default function SpellDescription({
       </div>
 
       <div className="mt-2.5 border-t border-t-[#eaeaea] pt-2.5">
-        {description?.paragraphs.map((paragraph, index) => (
-          <Paragraph
-            key={`spell-paragraph-${lang}${index}`}
-            paragraph={paragraph}
-          />
-        ))}
+        <SpellParagraphs spellName={spell.name} lang={lang} />
       </div>
     </div>
   );

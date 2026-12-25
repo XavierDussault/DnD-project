@@ -6,7 +6,7 @@ import { ClassName } from "~dtos/enums/class-name";
 import { ShapeName } from "~dtos/enums/shape-name";
 import { SpellComponent } from "~dtos/enums/spells/spellComponents";
 import { TimeUnit } from "~dtos/enums/time-unit";
-import DescriptionText, { ShortDescription } from "~dtos/utils/DescriptionText";
+import { ShortDescription } from "~dtos/utils/DescriptionText";
 import RuleReference from "./rule-reference.type";
 
 export interface SpellDuration {
@@ -31,7 +31,8 @@ export interface SpellScaling {
   extendsDuration?: boolean;
 }
 
-export default interface Spell extends DescriptionText, RuleReference {
+// The description texts live in constants/spells/descriptions, keyed by name.
+export default interface Spell extends RuleReference {
   name: SpellName;
   level: number;
   castingTime: SpellDuration;
