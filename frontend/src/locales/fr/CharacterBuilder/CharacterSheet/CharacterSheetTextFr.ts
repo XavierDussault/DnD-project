@@ -19,6 +19,7 @@ import { SavingThrowsTextFr } from "./SavingThrowsTextFr";
 import { SensesTextFr } from "./SensesTextFr";
 import { SkillsTextFr } from "./SkillsTextFr";
 import { SpeedTextFr } from "./SpeedTextFr";
+import { RestTextFr } from "./RestTextFr";
 
 export const CharacterSheetTextFr: CharacterSheetText = {
   hitPoints: HitPointsTextFr,
@@ -48,4 +49,5 @@ export const CharacterSheetTextFr: CharacterSheetText = {
   featuresAndTraits: CharacterFeaturesTextFr,
   background: CharacterBackgroundTextFr,
   notes: CharacterNotesTextFr,
+  rest: RestTextFr,
 };

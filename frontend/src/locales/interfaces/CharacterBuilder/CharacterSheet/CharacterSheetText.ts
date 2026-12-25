@@ -18,6 +18,7 @@ import ProficiencyBonusText from "./ProficiencyBonusText";
 import SavingThrowsText from "./SavingThrowsText";
 import SensesText from "./SensesText";
 import SpeedText from "./SpeedText";
+import RestText from "./RestText";
 
 export default interface CharacterSheetText {
   hitPoints: HitPointsText;
@@ -47,4 +48,5 @@ export default interface CharacterSheetText {
   featuresAndTraits: CharacterFeaturesText;
   background: CharacterBackgroundText;
   notes: CharacterNotesText;
+  rest: RestText;
 }
