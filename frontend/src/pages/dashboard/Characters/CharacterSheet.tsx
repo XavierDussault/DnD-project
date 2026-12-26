@@ -1,6 +1,7 @@
 import Loading from "@/components/Loading";
 import useScreenSize from "@/hooks/useScreenSize";
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
+import { useMemo } from "react";
 import { useErrorBoundary } from "react-error-boundary";
 import { useTranslation } from "react-i18next";
 import type { Character } from "~dtos/dto/character-dto";
@@ -10,6 +11,7 @@ import { getTotalProficiencyBonus } from "~dtos/utils/equipmentUtils";
 import CharacterSheetFormProvider from "../FormProviders/CharacterSheetFormProvider";
 import useCharacter from "./hooks/useCharacter";
 import useCharacterEquippedItems from "./hooks/useCharacterEquippedItems";
+import useCharacterHealth from "./hooks/useCharacterHealth";
 import useCharacterSheet from "./hooks/useCharacterSheet";
 import useNavigationData from "./hooks/useNavigationData";
 import CharacterAbilities from "./partials/abilities/CharacterAbilities";
@@ -30,6 +32,7 @@ import CharacterSkills from "./partials/skills/CharacterSkills";
 import { CharacterSheetSlideoverProvider } from "./partials/slideover/CharacterSheetSlideover";
 import CharacterSpeed from "./partials/speed/CharacterSpeed";
 import TabletSizeSheet from "./partials/TabletSizeSheet";
+import { withCurrentHitPoints } from "./utils/healthUtils";
 
 type CharacterSheetProps = {
   readonly character: Character;
@@ -191,6 +194,28 @@ function CharacterSheetContent({
   );
 }
 
+function LoadedCharacterSheet({
+  character,
+  characterSheet: storedCharacterSheet,
+}: CharacterSheetProps) {
+  const { totalHitPoints } = useCharacterHealth(character);
+  const characterSheet = useMemo(
+    () => withCurrentHitPoints(storedCharacterSheet, totalHitPoints),
+    [storedCharacterSheet, totalHitPoints],
+  );
+
+  return (
+    <CharacterSheetFormProvider characterSheet={characterSheet}>
+      <CharacterSheetSlideoverProvider>
+        <CharacterSheetContent
+          character={character}
+          characterSheet={characterSheet}
+        />
+      </CharacterSheetSlideoverProvider>
+    </CharacterSheetFormProvider>
+  );
+}
+
 function getFirstDefinedError(...errors: Array<unknown>) {
   return errors.find((error) => error !== null && error !== undefined);
 }
@@ -223,14 +248,10 @@ function CharacterSheetPage() {
   }
 
   return (
-    <CharacterSheetFormProvider characterSheet={characterSheet}>
-      <CharacterSheetSlideoverProvider>
-        <CharacterSheetContent
-          character={character}
-          characterSheet={characterSheet}
-        />
-      </CharacterSheetSlideoverProvider>
-    </CharacterSheetFormProvider>
+    <LoadedCharacterSheet
+      character={character}
+      characterSheet={characterSheet}
+    />
   );
 }
 

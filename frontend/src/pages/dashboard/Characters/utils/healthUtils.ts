@@ -1,6 +1,9 @@
 import { getAbilityScoreModifier } from "~dtos/constants/utils/abilities-utils";
 import { Character } from "~dtos/dto/character-dto";
-import { CharacterSheet } from "~dtos/dto/character-sheet";
+import {
+  CharacterSheet,
+  StoredCharacterSheet,
+} from "~dtos/dto/character-sheet";
 import { Inventory } from "~dtos/dto/inventory";
 import { Ability } from "~dtos/enums/ability";
 import { BuffName } from "~dtos/enums/buff-name";
@@ -13,6 +16,20 @@ import { getAverageHitDieValue, getLevelSum } from "./utils";
 export interface ClassHitDieInfo {
   level: number;
   hitDie: number;
+}
+
+export function withCurrentHitPoints(
+  characterSheet: StoredCharacterSheet,
+  totalHitPoints: number,
+): CharacterSheet {
+  const { hitPoints } = characterSheet;
+  return {
+    ...characterSheet,
+    hitPoints: {
+      ...hitPoints,
+      currentHP: hitPoints.currentHP ?? totalHitPoints,
+    },
+  };
 }
 
 export const calculateNewHitPoints = (
@@ -132,7 +149,7 @@ function getRolledHp(
 
   if (baseClass) {
     return (
-      (baseClass.level > 1
+      (levelSum > 1
         ? character.healthPoints.rolledHp + levelSum * constitutionModifier
         : firstLevelHp) + optionnalModifiers
     );
@@ -191,8 +208,10 @@ export function getTotalAverageHp(
   const multiClassBonusHp = multiclasses.reduce(
     (total, classInfo) =>
       total +
-      Math.floor(classInfo.level * getAverageHitDieValue(classInfo.hitDie)) +
-      constitutionModifier,
+      Math.floor(
+        classInfo.level *
+          (getAverageHitDieValue(classInfo.hitDie) + constitutionModifier),
+      ),
     0,
   );
 

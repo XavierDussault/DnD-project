@@ -14,7 +14,7 @@ export default function DeathIndicator({ characterSheet, text }: Props) {
 
   return isMediumSize ? (
     <>
-      <div className="text-[7px] uppercase">Death Saves</div>
+      <div className="text-[7px] uppercase">{text.deathSaves}</div>
       <div className="flex">
         <UnconsciousIcon className="mt-0.5 w-5 invert" />
         <div>

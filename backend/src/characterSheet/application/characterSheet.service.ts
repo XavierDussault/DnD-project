@@ -67,7 +67,7 @@ export class CharacterSheetService {
       characterId: newCharacterId,
       heroicInspiration: false,
       hitPoints: {
-        currentHP: 3,
+        currentHP: null,
         temporaryHP: 0,
         maxHpModifier: null,
         deathSaves: { success: 0, failure: 0 },

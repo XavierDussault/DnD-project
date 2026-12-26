@@ -60,7 +60,7 @@ describe('CharacterSheetService', () => {
       expect(result.heroicInspiration).toBe(false);
 
       expect(result.hitPoints).toEqual({
-        currentHP: 3,
+        currentHP: null,
         temporaryHP: 0,
         maxHpModifier: null,
         deathSaves: {
