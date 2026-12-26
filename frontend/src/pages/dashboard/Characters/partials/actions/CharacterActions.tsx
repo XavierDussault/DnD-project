@@ -1,5 +1,5 @@
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo } from "react";
 import { Weapon } from "~dtos/constants/equipment/equipment";
 import { Character } from "~dtos/dto/character-dto";
 import { CharacterSheet } from "~dtos/dto/character-sheet";
@@ -20,23 +20,24 @@ import useCharacterClasses from "../../hooks/useCharacterClasses";
 import useCharacterSpells from "../../hooks/useCharacterSpells";
 import SummarySection from "../summary/SummarySection";
 import SummarySubSectionContainer from "../summary/SummarySubSectionContainer";
-import ActionsFilters from "./ActionsFilters";
+import SummaryTabs from "../summary/SummaryTabs";
+import useSummaryTabs from "../summary/useSummaryTabs";
 import ActionsSection from "./ActionsSection";
 import { SupportedResolvedAction } from "./attackTable/AttackTable";
 
-const FILTER_KEY_TO_TIME_UNIT: Partial<Record<string, TimeUnit>> = {
+const TIME_UNIT_TABS = ["action", "bonus", "reaction", "other"] as const;
+
+type TimeUnitTab = (typeof TIME_UNIT_TABS)[number];
+type ActionTab = TimeUnitTab | "limitedUse";
+
+const ACTION_TABS: readonly ActionTab[] = [...TIME_UNIT_TABS, "limitedUse"];
+
+const TIME_UNIT_BY_TAB: Record<TimeUnitTab, TimeUnit> = {
   action: TimeUnit.ACTION,
   bonus: TimeUnit.BONUS_ACTION,
   reaction: TimeUnit.REACTION,
   other: TimeUnit.SPECIAL,
 };
-
-const TIME_UNIT_SECTION_KEYS = [
-  "action",
-  "bonus",
-  "reaction",
-  "other",
-] as const;
 
 interface Props {
   readonly character: Character;
@@ -71,17 +72,16 @@ export default function CharacterActions({
     ),
   );
 
-  const [activeButtonKey, setActiveButtonKey] = useState("all");
+  const { selectedTab, setSelectedTab } = useSummaryTabs<ActionTab>();
 
-  const actionFiltersButtons = useMemo(
-    () => [
-      { key: "all", label: text.all },
-      { key: "action", label: text.action },
-      { key: "bonus", label: text.bonusAction },
-      { key: "reaction", label: text.reaction },
-      { key: "other", label: text.other },
-      { key: "limitedUse", label: text.limitedUse },
-    ],
+  const tabLabels: Record<ActionTab, string> = useMemo(
+    () => ({
+      action: text.action,
+      bonus: text.bonusAction,
+      reaction: text.reaction,
+      other: text.other,
+      limitedUse: text.limitedUse,
+    }),
     [text],
   );
 
@@ -108,7 +108,7 @@ export default function CharacterActions({
   );
 
   const buildSectionData = useCallback(
-    (targetUnit?: TimeUnit) => {
+    (targetUnit: TimeUnit) => {
       const weapons = targetUnit === TimeUnit.ACTION ? equippedWeapons : [];
 
       const spellsForUnit = allSpellSources.filter(
@@ -180,56 +180,29 @@ export default function CharacterActions({
     data: ReturnType<typeof buildSectionData>;
     extraInfos?: string;
   }[] = useMemo(() => {
-    if (activeButtonKey === "all") {
-      return TIME_UNIT_SECTION_KEYS.map((key) => {
-        const timeUnit = FILTER_KEY_TO_TIME_UNIT[key];
-        const buttonLabel =
-          actionFiltersButtons.find((btn) => btn.key === key)?.label ?? key;
-        return {
-          title: buttonLabel,
-          extraInfos:
-            timeUnit === TimeUnit.ACTION
-              ? `${text.attackPerAction}: ${1 + extraAttacks}`
-              : undefined,
-          data: buildSectionData(timeUnit),
-        };
-      });
+    if (selectedTab === "all") {
+      return TIME_UNIT_TABS.map((tab) => ({
+        title: tabLabels[tab],
+        extraInfos:
+          tab === "action"
+            ? `${text.attackPerAction}: ${1 + extraAttacks}`
+            : undefined,
+        data: buildSectionData(TIME_UNIT_BY_TAB[tab]),
+      }));
     }
 
-    if (activeButtonKey === "limitedUse") {
-      const buttonLabel =
-        actionFiltersButtons.find((btn) => btn.key === "limitedUse")?.label ??
-        "";
-      return [
-        {
-          title: buttonLabel,
-          data: limitedUseSectionData,
-        },
-      ];
-    }
-
-    const targetUnit = FILTER_KEY_TO_TIME_UNIT[activeButtonKey];
-    const label =
-      actionFiltersButtons.find((btn) => btn.key === activeButtonKey)?.label ??
-      text.all;
-    if (!targetUnit) {
-      return [
-        {
-          title: label,
-          data: buildSectionData(TimeUnit.ACTION),
-        },
-      ];
-    }
     return [
       {
-        title: label,
-        data: buildSectionData(targetUnit),
+        title: tabLabels[selectedTab],
+        data:
+          selectedTab === "limitedUse"
+            ? limitedUseSectionData
+            : buildSectionData(TIME_UNIT_BY_TAB[selectedTab]),
       },
     ];
   }, [
-    activeButtonKey,
-    actionFiltersButtons,
-    text.all,
+    selectedTab,
+    tabLabels,
     text.attackPerAction,
     buildSectionData,
     extraAttacks,
@@ -239,10 +212,11 @@ export default function CharacterActions({
   return (
     <SummarySection title={text.actions}>
       <>
-        <ActionsFilters
-          buttons={actionFiltersButtons}
-          activeButtonKey={activeButtonKey}
-          onButtonClick={setActiveButtonKey}
+        <SummaryTabs
+          tabs={ACTION_TABS.map((key) => ({ key, label: tabLabels[key] }))}
+          allLabel={text.all}
+          selectedTab={selectedTab}
+          onTabSelected={setSelectedTab}
         />
         <SummarySubSectionContainer>
           {sections

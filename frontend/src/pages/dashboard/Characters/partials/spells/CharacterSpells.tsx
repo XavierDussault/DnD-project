@@ -1,6 +1,8 @@
 import EmptyDataComponent from "@/components/EmptyDataComponent";
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
 import { filterWithLanguageQueryText } from "@/pages/dashboard/CharacterBuilder/builder.utils";
+import ConcentrationIcon from "@/pages/dashboard/CharacterBuilder/components/ClassName/partials/SpellsManagement/ConcentrationIcon";
+import RitualIcon from "@/pages/dashboard/CharacterBuilder/components/ClassName/partials/SpellsManagement/RitualIcon";
 import { sortSpellSourcesByName } from "@/pages/dashboard/CharacterBuilder/components/ClassName/utils/spellUtils";
 import { useCallback, useMemo, useState } from "react";
 import { Character } from "~dtos/dto/character-dto";
@@ -13,11 +15,15 @@ import {
 import { SpellAttackSource } from "../actions/attackTable/SpellAttack";
 import SummarySection from "../summary/SummarySection";
 import SummarySubSectionContainer from "../summary/SummarySubSectionContainer";
+import SummaryTabs, { SummaryTab } from "../summary/SummaryTabs";
+import useSummaryTabs from "../summary/useSummaryTabs";
 import CharacterSpellsFilters from "./CharacterSpellsFilters";
-import CharacterSpellsTabs from "./CharacterSpellsTabs";
 import SpellCastingHeader from "./SpellCastingHeader";
 import SpellCastingSection from "./SpellCastingSection";
 import useSpellcastingSlots from "./hooks/useSpellcastingSlots";
+
+type SpellLevelTab = `level-${number}`;
+type SpellTab = SpellLevelTab | "concentration" | "ritual";
 
 interface Props {
   readonly character: Character;
@@ -27,7 +33,7 @@ interface Props {
 }
 
 const extraPredicates: Record<
-  "all" | "concentration" | "ritual",
+  Exclude<SpellTab, SpellLevelTab> | "all",
   (source: SpellAttackSource) => boolean
 > = {
   all: () => true,
@@ -35,13 +41,17 @@ const extraPredicates: Record<
   ritual: (source) => source.spell.ritual,
 };
 
+function isSpellLevelTab(tab: SpellTab | "all"): tab is SpellLevelTab {
+  return tab.startsWith("level-");
+}
+
 export default function CharacterSpells({
   character,
   equippedItems,
   text,
   lang,
 }: Props) {
-  const [selectedTab, setSelectedTab] = useState<string>("all");
+  const { selectedTab, setSelectedTab } = useSummaryTabs<SpellTab>();
   const [queryFilter, setQueryFilter] = useState<string>("");
 
   const { pactSlots, maxSpellLevel } = useSpellcastingSlots(character);
@@ -104,17 +114,27 @@ export default function CharacterSpells({
     data: SpellAttackSource[];
     spellLevel: number;
   }[] = useMemo(() => {
-    if (selectedTab.startsWith("level-")) {
+    if (isSpellLevelTab(selectedTab)) {
       const selectedSpellLevel = Number(selectedTab.replace("level-", ""));
       return buildSections([selectedSpellLevel], extraPredicates.all);
     }
 
-    const extraPredicate =
-      extraPredicates[selectedTab as keyof typeof extraPredicates] ??
-      extraPredicates.all;
-
-    return buildSections(visibleSpellLevels, extraPredicate);
+    return buildSections(visibleSpellLevels, extraPredicates[selectedTab]);
   }, [selectedTab, buildSections, visibleSpellLevels]);
+
+  const tabs: SummaryTab<SpellTab>[] = visibleSpellLevels.map((level) => ({
+    key: `level-${level}`,
+    label: `- ${level} -`,
+  }));
+  if (allSpellSources.some(extraPredicates.concentration)) {
+    tabs.push({
+      key: "concentration",
+      label: <ConcentrationIcon className="size-3" />,
+    });
+  }
+  if (allSpellSources.some(extraPredicates.ritual)) {
+    tabs.push({ key: "ritual", label: <RitualIcon className="size-3" /> });
+  }
 
   const canCastSpells =
     slotLevels.size > 0 ||
@@ -137,17 +157,11 @@ export default function CharacterSpells({
           />
           <div>
             <div className="flex min-h-0 flex-col p-0">
-              <CharacterSpellsTabs
-                spellLevels={visibleSpellLevels}
-                hasConcentrationSpells={allSpellSources.some(
-                  (source) => source.spell.concentration,
-                )}
-                hasRitualSpells={allSpellSources.some(
-                  (source) => source.spell.ritual,
-                )}
-                allSpellsButtonText={text.all}
+              <SummaryTabs
+                tabs={tabs}
+                allLabel={text.all}
                 selectedTab={selectedTab}
-                setSelectedTab={setSelectedTab}
+                onTabSelected={setSelectedTab}
               />
               <SummarySubSectionContainer>
                 {sections.map(({ data, spellLevel }) => {

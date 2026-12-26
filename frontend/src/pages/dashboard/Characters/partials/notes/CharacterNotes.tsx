@@ -1,10 +1,10 @@
 import CharacterNotesText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterNotesText";
-import { useState } from "react";
 import { Character, CharacterNotes as Notes } from "~dtos/dto/character-dto";
 import SummarySection from "../summary/SummarySection";
 import SummarySubSectionContainer from "../summary/SummarySubSectionContainer";
+import SummaryTabs from "../summary/SummaryTabs";
+import useSummaryTabs from "../summary/useSummaryTabs";
 import CharacterNotesSection from "./CharacterNotesSection";
-import CharacterNotesTabs from "./CharacterNotesTabs";
 
 interface Props {
   readonly character: Character;
@@ -12,30 +12,32 @@ interface Props {
 }
 
 export default function CharacterNotes({ character, text }: Props) {
-  const [selectedTab, setSelectedTab] = useState<string>("all");
+  const noteSections = Object.keys(character.notes) as (keyof Notes)[];
+  const { selectedTab, setSelectedTab, isTabVisible } =
+    useSummaryTabs<keyof Notes>();
 
   return (
     <SummarySection title={text.notes}>
       <>
-        <CharacterNotesTabs
-          tabs={Object.keys(character.notes)}
-          tabsText={text}
+        <SummaryTabs
+          tabs={noteSections.map((key) => ({
+            key,
+            label: text.noteSections[key],
+          }))}
+          allLabel={text.all}
           selectedTab={selectedTab}
-          setSelectedTab={setSelectedTab}
+          onTabSelected={setSelectedTab}
         />
         <SummarySubSectionContainer>
-          {Object.keys(character.notes).map(
-            (noteSection) =>
-              (selectedTab === "all" || selectedTab === noteSection) && (
-                <CharacterNotesSection
-                  character={character}
-                  key={noteSection}
-                  noteSection={noteSection as keyof Notes}
-                  notes={character.notes}
-                  text={text}
-                />
-              ),
-          )}
+          {noteSections.filter(isTabVisible).map((noteSection) => (
+            <CharacterNotesSection
+              character={character}
+              key={noteSection}
+              noteSection={noteSection}
+              notes={character.notes}
+              text={text}
+            />
+          ))}
         </SummarySubSectionContainer>
       </>
     </SummarySection>
