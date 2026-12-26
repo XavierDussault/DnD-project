@@ -339,6 +339,7 @@ export const RARE_ITEMS: Equipment[] = [
       true,
     ),
     name: EquipmentName.BRACERS_OF_DEFENSE,
+    armorClassBonusWithoutArmorOrShield: 2,
   },
   {
     ...base(

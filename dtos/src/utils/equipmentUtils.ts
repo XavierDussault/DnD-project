@@ -2,6 +2,7 @@ import { EQUIPMENT_2014 } from "~dtos/constants/equipment/2014_rules/equipment-2
 import Equipment, {
   AllEquipmentNames,
   EquipmentEffects,
+  Weapon,
 } from "~dtos/constants/equipment/equipment";
 import { Character } from "~dtos/dto/character-dto";
 import { EquipmentItem } from "~dtos/dto/inventory";
@@ -24,6 +25,7 @@ export function getReferenceEquipment(item: EquipmentItem) {
 const NO_EFFECTS: Record<keyof EquipmentEffects, undefined> = {
   abilitiesBonus: undefined,
   armorClassBonus: undefined,
+  armorClassBonusWithoutArmorOrShield: undefined,
   attackBonus: undefined,
   conditionAdvantage: undefined,
   conditionImmunity: undefined,
@@ -41,6 +43,7 @@ const NO_EFFECTS: Record<keyof EquipmentEffects, undefined> = {
   savingThrowBonus: undefined,
   setScore: undefined,
   sight: undefined,
+  sightBonus: undefined,
   skillAdvantage: undefined,
   speedBoost: undefined,
   speedBoostType: undefined,
@@ -52,6 +55,8 @@ const NO_EFFECTS: Record<keyof EquipmentEffects, undefined> = {
   stackingBonus: undefined,
   unarmoredArmorClass: undefined,
   uses: undefined,
+  weaponDamageBonus: undefined,
+  weaponProficiencies: undefined,
 };
 
 export function getActiveEquipment(item: EquipmentItem): Equipment | null {
@@ -81,6 +86,26 @@ export function getTotalEquipmentBonus(
     (total, item) => total + (getActiveEquipment(item)?.[bonus] ?? 0),
     0,
   );
+}
+
+export function getEquipmentWeaponProficiencies(
+  equippedItems: EquipmentItem[],
+) {
+  return equippedItems.flatMap(
+    (item) => getActiveEquipment(item)?.weaponProficiencies ?? [],
+  );
+}
+
+export function getEquipmentWeaponDamageBonus(
+  { weaponGroup }: Weapon,
+  equippedItems: EquipmentItem[],
+) {
+  return equippedItems.reduce((total, item) => {
+    const weaponDamageBonus = getActiveEquipment(item)?.weaponDamageBonus;
+    return weaponDamageBonus?.weapons.includes(weaponGroup.name)
+      ? total + weaponDamageBonus.bonus
+      : total;
+  }, 0);
 }
 
 export function getTotalProficiencyBonus(

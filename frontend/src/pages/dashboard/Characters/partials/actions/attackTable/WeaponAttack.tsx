@@ -19,7 +19,10 @@ import {
   WeaponProperty,
   WeaponType,
 } from "~dtos/enums/equipment/weapon-classification";
-import { getTotalProficiencyBonus } from "~dtos/utils/equipmentUtils";
+import {
+  getEquipmentWeaponDamageBonus,
+  getTotalProficiencyBonus,
+} from "~dtos/utils/equipmentUtils";
 import useWeaponAttackModifier from "../../../hooks/useWeaponAttackModifier";
 import {
   formatDamage,
@@ -91,6 +94,7 @@ export default function WeaponAttack({
       weapon,
       character,
       characterSheet,
+      equippedItems,
     );
     return (
       abilityModifier +
@@ -106,6 +110,11 @@ export default function WeaponAttack({
     attackBonus,
   ]);
 
+  const weaponDamageBonus =
+    abilityModifier +
+    (damageBonus ?? 0) +
+    getEquipmentWeaponDamageBonus(weapon, equippedItems);
+
   const getStyleBonus = (handling: WeaponHandling) =>
     getFightingStyleWeaponBonus(character, weapon, handling, equippedItems);
   const getDamageEntry = (
@@ -115,9 +124,7 @@ export default function WeaponAttack({
     label:
       formatDamage(
         weaponDamage,
-        abilityModifier +
-          (damageBonus ?? 0) +
-          getStyleBonus(handling).damageBonus,
+        weaponDamageBonus + getStyleBonus(handling).damageBonus,
       ) ?? "--",
     damageType: weaponDamage.type,
   });

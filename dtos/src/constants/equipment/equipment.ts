@@ -58,11 +58,14 @@ export interface EquipmentEffects extends SpeedModifier, Sighted {
   diseaseImmunity?: boolean;
   attackBonus?: number;
   damageBonus?: number;
+  weaponDamageBonus?: { weapons: WeaponGroupName[]; bonus: number };
+  weaponProficiencies?: WeaponGroupName[];
   spellSaveDCBonus?: number;
   spellAttackBonus?: number;
   savingThrowBonus?: number;
   abilitiesBonus?: { ability: Ability; bonus: number }[];
   armorClassBonus?: number;
+  armorClassBonusWithoutArmorOrShield?: number;
   unarmoredArmorClass?: number;
   proficiencyBonus?: number;
   languages?: Language[];

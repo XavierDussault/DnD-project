@@ -1,3 +1,4 @@
+import { Weapon } from '~dtos/constants/equipment/equipment';
 import { getAbilityScoreModifier } from '~dtos/constants/utils/abilities-utils';
 import { AbilityScores } from '~dtos/dto/character-dto';
 import { EquipmentItem } from '~dtos/dto/inventory';
@@ -5,8 +6,11 @@ import { Ability } from '~dtos/enums/ability';
 import { BuffName } from '~dtos/enums/buff-name';
 import { ArmorCategoryName } from '~dtos/enums/equipment/armor-category-name';
 import { EquipmentName } from '~dtos/enums/equipment/equipment-name';
+import { WeaponGroupName } from '~dtos/enums/equipment/weapon-classification';
 import {
   getActiveEquipment,
+  getEquipmentWeaponDamageBonus,
+  getEquipmentWeaponProficiencies,
   getReferenceEquipment,
   getTotalEquipmentBonus,
 } from '~dtos/utils/equipmentUtils';
@@ -119,4 +123,54 @@ describe('equipment bonuses', () => {
 
     expect(getTotalEquipmentBonus([item], 'proficiencyBonus')).toBe(1);
   });
+});
+
+describe('Bracers of Archery', () => {
+  it.each([
+    { weapon: WeaponGroupName.LONGBOW, isAttuned: true, expected: 2 },
+    { weapon: WeaponGroupName.SHORTBOW, isAttuned: true, expected: 2 },
+    { weapon: WeaponGroupName.LIGHT_CROSSBOW, isAttuned: true, expected: 0 },
+    { weapon: WeaponGroupName.LONGBOW, isAttuned: false, expected: 0 },
+  ])(
+    'should add $expected damage to the $weapon when isAttuned is $isAttuned',
+    ({ weapon, isAttuned, expected }) => {
+      const bracers = createItem(EquipmentName.BRACERS_OF_ARCHERY, isAttuned);
+      const equipment = getReferenceEquipment(createItem(weapon, false));
+
+      expect(
+        getEquipmentWeaponDamageBonus(equipment as Weapon, [bracers]),
+      ).toBe(expected);
+    },
+  );
+
+  it.each([
+    {
+      isAttuned: true,
+      expected: [WeaponGroupName.LONGBOW, WeaponGroupName.SHORTBOW],
+    },
+    { isAttuned: false, expected: [] },
+  ])(
+    'should grant $expected.length weapon proficiencies when isAttuned is $isAttuned',
+    ({ isAttuned, expected }) => {
+      const bracers = createItem(EquipmentName.BRACERS_OF_ARCHERY, isAttuned);
+
+      expect(getEquipmentWeaponProficiencies([bracers])).toEqual(expected);
+    },
+  );
+});
+
+describe('Bracers of Defense', () => {
+  it.each([
+    { isAttuned: true, expected: 2 },
+    { isAttuned: false, expected: undefined },
+  ])(
+    'should give an armor class bonus of $expected without armor or shield when isAttuned is $isAttuned',
+    ({ isAttuned, expected }) => {
+      const bracers = createItem(EquipmentName.BRACERS_OF_DEFENSE, isAttuned);
+
+      expect(getActiveEquipment(bracers)).toMatchObject({
+        armorClassBonusWithoutArmorOrShield: expected,
+      });
+    },
+  );
 });

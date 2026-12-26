@@ -10,6 +10,7 @@ import { DamageType } from "~dtos/enums/damage-type";
 import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
+import { WeaponGroupName } from "~dtos/enums/equipment/weapon-classification";
 import { SkillName } from "~dtos/enums/skill-name";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
@@ -292,6 +293,11 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       true,
     ),
     name: EquipmentName.BRACERS_OF_ARCHERY,
+    weaponProficiencies: [WeaponGroupName.LONGBOW, WeaponGroupName.SHORTBOW],
+    weaponDamageBonus: {
+      weapons: [WeaponGroupName.LONGBOW, WeaponGroupName.SHORTBOW],
+      bonus: 2,
+    },
   },
   {
     ...base(
@@ -873,7 +879,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       ],
     ),
     name: EquipmentName.GOGGLES_OF_NIGHT,
-    sight: { Darkvision: 60, Blindsight: 0, Tremorsense: 0, Truesight: 0 },
+    sightBonus: { Darkvision: 60 },
   },
   {
     ...base(
