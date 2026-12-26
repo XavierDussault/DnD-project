@@ -30,20 +30,16 @@ export interface FeatureSpellConfig {
   maxLevel?: number;
 }
 
-const RITUAL_MIN_MINUTES = 10;
+const RITUAL_EXTRA_MINUTES = 10;
 
 const MINUTES_BY_TIME_UNIT: Partial<Record<TimeUnit, number>> = {
   [TimeUnit.MINUTE]: 1,
   [TimeUnit.HOUR]: 60,
 };
 
-function getRitualCastingTime(castingTime: SpellDuration): SpellDuration {
-  const { value, unit } = castingTime;
-  const minutes = value * ((unit && MINUTES_BY_TIME_UNIT[unit]) ?? 0);
-
-  return minutes > RITUAL_MIN_MINUTES
-    ? castingTime
-    : { value: RITUAL_MIN_MINUTES, unit: TimeUnit.MINUTE };
+function getRitualCastingTime({ value, unit }: SpellDuration): SpellDuration {
+  const baseMinutes = value * ((unit && MINUTES_BY_TIME_UNIT[unit]) ?? 0);
+  return { value: baseMinutes + RITUAL_EXTRA_MINUTES, unit: TimeUnit.MINUTE };
 }
 
 function getResourceLevelLimit(spell: Spell, cost: number, maxCost?: number) {
