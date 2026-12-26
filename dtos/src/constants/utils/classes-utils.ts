@@ -228,13 +228,13 @@ export const getBardicInspirationDie = (level: number) => {
 export const getChannelDivinityCharges = (character: Character) =>
   getChargesByLevel(getClassLevel(character, ClassName.CLERIC), [
     { minLevel: 18, charges: 3 },
-    { minLevel: 7, charges: 2 },
+    { minLevel: 6, charges: 2 },
     { minLevel: 1, charges: 1 },
   ]);
 
 export const getActionSurgeCharges = (character: Character) =>
   getChargesByLevel(getClassLevel(character, ClassName.FIGHTER), [
-    { minLevel: 18, charges: 2 },
+    { minLevel: 17, charges: 2 },
     { minLevel: 1, charges: 1 },
   ]);
 
@@ -247,8 +247,8 @@ export const getSuperiorityDice = (character: Character) =>
 
 export const getIndomitaleCharges = (character: Character) =>
   getChargesByLevel(getClassLevel(character, ClassName.FIGHTER), [
-    { minLevel: 18, charges: 3 },
-    { minLevel: 14, charges: 2 },
+    { minLevel: 17, charges: 3 },
+    { minLevel: 13, charges: 2 },
     { minLevel: 1, charges: 1 },
   ]);
 

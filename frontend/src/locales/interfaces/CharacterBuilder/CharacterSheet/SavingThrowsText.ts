@@ -11,6 +11,7 @@ import ProficiencyLevelText from "./ProficiencyLevelText";
 export default interface SavingThrowsText {
   abilities: AbilityText;
   savingThrow: (ability: string) => string;
+  manage: string;
   savingThrows: string;
   spellSavingThrowAdvantage: string;
   spellAndMagicAdvantage: string;

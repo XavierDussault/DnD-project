@@ -48,6 +48,13 @@ export interface CharacterSheet {
   proficiencies: CharacterProficiencies;
 }
 
+export interface StoredCharacterSheet
+  extends Omit<CharacterSheet, "hitPoints"> {
+  hitPoints: Omit<CharacterSheet["hitPoints"], "currentHP"> & {
+    currentHP: number | null;
+  };
+}
+
 export interface OverrideScore {
   score?: number;
   notes?: string;

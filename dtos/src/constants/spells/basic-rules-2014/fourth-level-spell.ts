@@ -102,7 +102,14 @@ export const BANISHMENT: Spell = {
   save: Ability.CHARISMA,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [ClassName.WIZARD, ClassName.ARTIFICER],
+  available: [
+    ClassName.ARTIFICER,
+    ClassName.CLERIC,
+    ClassName.PALADIN,
+    ClassName.SORCERER,
+    ClassName.WARLOCK,
+    ClassName.WIZARD,
+  ],
   baseCount: 1,
   scaling: [
     {
@@ -190,7 +197,12 @@ export const CONFUSION: Spell = {
   save: Ability.WISDOM,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [ClassName.BARD],
+  available: [
+    ClassName.BARD,
+    ClassName.DRUID,
+    ClassName.SORCERER,
+    ClassName.WIZARD,
+  ],
   scaling: [
     {
       by: "spellSlot",
@@ -222,9 +234,9 @@ export const CONJURE_MINOR_ELEMENTALS: Spell = {
 export const CONJURE_WOODLAND_BEINGS: Spell = {
   name: SpellName.CONJURE_WOODLAND_BEINGS,
   level: 4,
-  castingTime: { value: 1, unit: TimeUnit.MINUTE },
+  castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
-  range: 90,
+  range: 60,
   components: {
     values: [
       SpellComponent.VERBAL,
@@ -346,6 +358,7 @@ export const DOMINATE_BEAST: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: true,
   school: ENCHANTMENT,
+  save: Ability.WISDOM,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.DRUID, ClassName.SORCERER],
@@ -624,7 +637,7 @@ export const LEOMUNDS_SECRET_CHEST: Spell = {
     },
   },
   duration: { value: 0 },
-  concentration: true,
+  concentration: false,
   school: CONJURATION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
@@ -793,6 +806,7 @@ export const POLYMORPH: Spell = {
   duration: { value: 1, unit: TimeUnit.HOUR },
   concentration: true,
   school: TRANSMUTATION,
+  save: Ability.WISDOM,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [

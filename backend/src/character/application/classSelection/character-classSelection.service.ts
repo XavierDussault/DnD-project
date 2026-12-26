@@ -2,7 +2,11 @@ import { Inject, Injectable } from '@nestjs/common';
 import { XP_TABLE } from '~dtos/constants/xp-table';
 import { ClassName } from '~dtos/enums/class-name';
 import { CharacterClass } from '~dtos/types/character-class.type';
-import { getReferenceClass } from '~dtos/utils/classNameUtils';
+import {
+  findChosenSubclass,
+  findReferenceClass,
+  getReferenceClass,
+} from '~dtos/utils/classNameUtils';
 import { findReferenceSpell } from '~dtos/utils/spellsUtils';
 import { SpellRequest } from '../../api/requests/spell-request';
 import { UpdateHpRequest } from '../../api/requests/update-hp-request';
@@ -41,10 +45,7 @@ export class CharacterClassSelectionService {
 
     this.proficiencyService.addClassProficiencies(character, referenceClass);
 
-    const totalClassLevel = character.classes.reduce(
-      (sum, classLevel) => sum + classLevel.level,
-      0,
-    );
+    const totalClassLevel = this.getTotalClassLevel(character);
     this.updateCharacterXp(character, XP_TABLE[totalClassLevel - 1]);
     this.actionUsageService.reconcileCharacterActionUsages(character);
   }
@@ -73,6 +74,8 @@ export class CharacterClassSelectionService {
       className,
     );
 
+    const previousTotalLevel = this.getTotalClassLevel(character);
+
     character.classes = character.classes.map((characterClass) =>
       characterClass.name === className
         ? { name: className, level: newLevel, edition: characterClass.edition }
@@ -99,12 +102,13 @@ export class CharacterClassSelectionService {
     }
     this.actionUsageService.reconcileCharacterActionUsages(character);
 
-    const totalClassLevel = character.classes.reduce(
-      (sum, classLevel) => sum + classLevel.level,
-      0,
-    );
+    const totalClassLevel = this.getTotalClassLevel(character);
 
-    if (totalClassLevel > character.maxLevel) {
+    const isLoweringHighestLevel =
+      totalClassLevel < previousTotalLevel &&
+      previousTotalLevel >= character.maxLevel;
+
+    if (isLoweringHighestLevel || totalClassLevel > character.maxLevel) {
       this.updateCharacterXp(character, XP_TABLE[totalClassLevel - 1]);
     }
   }
@@ -115,30 +119,41 @@ export class CharacterClassSelectionService {
       className,
     );
 
+    const [previousFirstClass] = character.classes;
+    const removedSpellClasses = this.getSpellClasses(character, referenceClass);
+
     character.classes = character.classes.filter(
       (characterClass) => characterClass.name !== className,
     );
 
-    this.proficiencyService.clearClassProficiencies(character, referenceClass);
+    const removedChoices = this.choiceService.removeClassChoices(
+      character,
+      className,
+    );
+    this.proficiencyService.clearClassProficiencies(
+      character,
+      referenceClass,
+      removedChoices,
+    );
     this.proficiencyService.removeHigherLevelProficiencies(
       character,
       referenceClass,
       0,
     );
 
-    this.choiceService.clearAllSectionChoices(character, 'classSelection');
+    this.addNewFirstClassProficiencies(character, previousFirstClass.name);
 
-    character.spells = [];
-    character.spellbook = [];
+    const isKeptSpell = ({ className: spellClass }: Character['spells'][0]) =>
+      character.classes.some(({ name }) => name === spellClass) ||
+      !removedSpellClasses.includes(spellClass);
+    character.spells = character.spells.filter(isKeptSpell);
+    character.spellbook = character.spellbook.filter(isKeptSpell);
 
-    const totalClassLevel = character.classes.reduce(
-      (sum, classLevel) => sum + classLevel.level,
-      0,
-    );
+    const totalClassLevel = this.getTotalClassLevel(character);
     this.updateCharacterXp(character, XP_TABLE[totalClassLevel - 1] ?? 0);
 
     this.choiceService.removeInvalidChoices(character);
-    this.actionUsageService.reconcileResourceUsages(character);
+    this.actionUsageService.reconcileCharacterActionUsages(character);
   }
 
   async learnSpell(character: Character, request: SpellRequest) {
@@ -184,6 +199,36 @@ export class CharacterClassSelectionService {
     );
 
     this.choiceService.removeInvalidChoices(character);
+  }
+
+  private addNewFirstClassProficiencies(
+    character: Character,
+    previousFirstClassName: ClassName,
+  ) {
+    const [firstClass] = character.classes;
+    if (!firstClass || firstClass.name === previousFirstClassName) {
+      return;
+    }
+
+    this.proficiencyService.addClassProficiencies(
+      character,
+      findReferenceClass(firstClass.name, firstClass.edition),
+    );
+  }
+
+  private getSpellClasses(
+    character: Character,
+    referenceClass: CharacterClass,
+  ): ClassName[] {
+    const subclass = findChosenSubclass(character.choices, referenceClass);
+    return [
+      referenceClass.type,
+      ...(subclass?.spellCastingClass ? [subclass.spellCastingClass] : []),
+    ];
+  }
+
+  private getTotalClassLevel(character: Character) {
+    return character.classes.reduce((sum, { level }) => sum + level, 0);
   }
 
   private getLevelInfo(xp: number) {

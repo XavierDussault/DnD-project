@@ -3,6 +3,7 @@ import { ClassName } from "~dtos/enums/class-name";
 import { DamageType } from "~dtos/enums/damage-type";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { TimeUnit } from "~dtos/enums/time-unit";
+import { getClassLevel } from "~dtos/constants/utils/classes-utils";
 import { ClassFeature } from "~dtos/types/character-class.type";
 
 function getDivineStrikeDescription(
@@ -29,10 +30,13 @@ export function getDivineStrikeFeature(
         nameEn: "Divine Strike",
         nameFr: "Frappe divine",
         appliesToAttackKind: "any",
-        bonusDamage(characterLevel) {
+        bonusDamage(character) {
           return {
             type: damageType,
-            value: { amount: characterLevel >= 14 ? 2 : 1, dieValue: 8 },
+            value: {
+              amount: getClassLevel(character, ClassName.CLERIC) >= 14 ? 2 : 1,
+              dieValue: 8,
+            },
           };
         },
         oncePerTurn: true,

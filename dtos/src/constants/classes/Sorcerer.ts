@@ -175,7 +175,7 @@ export const SORCERER_2014: CharacterClass = {
     },
     languages: [],
   },
-  multiclassRequirements: Ability.STRENGTH,
+  multiclassRequirements: Ability.CHARISMA,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   spellCastingMethod: "learned",

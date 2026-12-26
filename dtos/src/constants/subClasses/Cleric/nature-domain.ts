@@ -1,6 +1,7 @@
 import { ANIMAL_HANDLING, NATURE, SURVIVAL } from "~dtos/constants/skills";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import { getSpellsChoices } from "~dtos/constants/spells/spell.options";
+import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassName } from "~dtos/enums/class-name";
 import { DamageType } from "~dtos/enums/damage-type";
 import { SharedResourceId } from "~dtos/enums/shared-resource-id";
@@ -43,6 +44,7 @@ export const NATURE_DOMAIN: SubClass = {
       spells: [SpellName.INSECT_PLAGUE, SpellName.TREE_STRIDE],
     },
   ],
+  proficienciesUpgrades: { armor: [ArmorType.HEAVY] },
   features: [
     {
       name: SubClassFeatureName.ACOLYTE_OF_NATURE,
@@ -119,7 +121,7 @@ export const NATURE_DOMAIN: SubClass = {
           shortDescriptionFr:
             "À partir du niveau 2, vous pouvez utiliser votre Canalisation d'énergie divine pour charmer les animaux et les plantes.",
           isGranted: true,
-          sharedResourceId: SharedResourceId.CLERIC_CHANNEL_DIVINITY,
+          sharedResourceId: SharedResourceId.CHANNEL_DIVINITY,
         },
       ],
       descriptionEn: {

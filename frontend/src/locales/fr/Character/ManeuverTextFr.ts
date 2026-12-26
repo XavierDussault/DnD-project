@@ -12,7 +12,7 @@ export const ManeuverTextFr: ManeuverText = {
   [ManeuverName.EVASIVE_FOOTWORK]: "Jeu de jambe défensif",
   [ManeuverName.FEINTING_ATTACK]: "Feinte",
   [ManeuverName.GOADING_ATTACK]: "Provocation",
-  [ManeuverName.GRAPPLING_STRIKE]: "Lancer aggripant",
+  [ManeuverName.GRAPPLING_STRIKE]: "Lancer agrippant",
   [ManeuverName.LUNGING_ATTACK]: "Fente",
   [ManeuverName.MANEUVERING_ATTACK]: "Attaquer et manoeuvrer",
   [ManeuverName.MENACING_ATTACK]: "Attaque menaçante",

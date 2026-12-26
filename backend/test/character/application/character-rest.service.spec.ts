@@ -11,6 +11,13 @@ import { SlotRecharge } from '~dtos/enums/slot-recharge';
 import { SpellSlotPoolType } from '~dtos/enums/spell-slot-pool-type';
 import { TakeRestRequest } from '~dtos/requests/character/take-rest-request';
 
+const LONG_REST_REQUEST: TakeRestRequest = {
+  restType: RestType.LONG,
+  hitDiceUsed: [],
+  hitPointsRecovered: 0,
+  maxHitPoints: 25,
+};
+
 describe('CharacterRestService', () => {
   let character;
   let characterSheet: CharacterSheet;
@@ -110,14 +117,7 @@ describe('CharacterRestService', () => {
   });
 
   it('restores HP, Hit Dice, charges, and exhaustion on a long rest', async () => {
-    const request: TakeRestRequest = {
-      restType: RestType.LONG,
-      hitDiceUsed: [],
-      hitPointsRecovered: 0,
-      maxHitPoints: 25,
-    };
-
-    const result = await service.takeRest(character.id, request);
+    const result = await service.takeRest(character.id, LONG_REST_REQUEST);
 
     expect(result.character.hitDiceUsed).toEqual([]);
     expect(
@@ -132,6 +132,41 @@ describe('CharacterRestService', () => {
       deathSaves: { success: 0, failure: 0 },
     });
     expect(result.characterSheet.conditions.exhaustionLevel).toBe(1);
+  });
+
+  it('regains only half of the total Hit Dice on a long rest, largest dice first', async () => {
+    character.classes = [
+      { name: ClassName.WIZARD, level: 3, edition: 2014 },
+      { name: ClassName.BARBARIAN, level: 3, edition: 2014 },
+    ];
+    character.hitDiceUsed = [
+      { className: ClassName.WIZARD, count: 3 },
+      { className: ClassName.BARBARIAN, count: 2 },
+    ];
+
+    const result = await service.takeRest(character.id, LONG_REST_REQUEST);
+
+    expect(result.character.hitDiceUsed).toEqual([
+      { className: ClassName.WIZARD, count: 2 },
+    ]);
+  });
+
+  it('removes temporary hit points on a long rest', async () => {
+    characterSheet.hitPoints.temporaryHP = 7;
+
+    const result = await service.takeRest(character.id, LONG_REST_REQUEST);
+
+    expect(result.characterSheet.hitPoints.temporaryHP).toBe(0);
+  });
+
+  it('considers a character without current hit points as unharmed', async () => {
+    characterSheet.hitPoints.currentHP = null;
+
+    const result = await service.takeRest(character.id, LONG_REST_REQUEST);
+
+    expect(result.characterSheet.hitPoints.currentHP).toBe(
+      LONG_REST_REQUEST.maxHitPoints,
+    );
   });
 
   it('rejects spending more Hit Dice than the character has', async () => {

@@ -59,7 +59,7 @@ export const OATH_OF_THE_ANCIENTS: SubClass = {
             "Vous pouvez utiliser votre Canalisation d'énergie divine pour invoquer des forces primitives et piéger un ennemi. Comme action, vous pouvez faire surgir des lianes spectrales et les attraper sur une créature visible à moins de 10 pieds de vous. La créature doit réussir un jet de sauvegarde de Force ou de Dextérité (au choix) ou être entravée. Tant qu'elle est entravée par les lianes, la créature renouvelle son jet de sauvegarde à la fin de chacun de ses tours. En cas de réussite, elle se libère et les lianes disparaissent.",
           isGranted: true,
           range: 10,
-          sharedResourceId: SharedResourceId.PALADIN_CHANNEL_DIVINITY,
+          sharedResourceId: SharedResourceId.CHANNEL_DIVINITY,
         },
         {
           kind: "action",
@@ -72,12 +72,12 @@ export const OATH_OF_THE_ANCIENTS: SubClass = {
             "Vous pouvez utiliser votre Canalisation d'énergie divine pour prononcer des mots anciens qui sont douloureux à entendre pour les fées et les démons. Comme action, vous présentez votre symbole sacré, et chaque fée ou démon dans un rayon de 30 pieds autour de vous qui peut vous entendre doit effectuer un jet de sauvegarde de Sagesse. En cas d'échec, la créature est tournée pendant 1 minute ou jusqu'à ce qu'elle subisse des dégâts.",
           isGranted: true,
           range: 30,
-          sharedResourceId: SharedResourceId.PALADIN_CHANNEL_DIVINITY,
+          sharedResourceId: SharedResourceId.CHANNEL_DIVINITY,
         },
       ],
       uses: {
         amount: 1,
-        recharge: SlotRecharge.LONG_REST,
+        recharge: SlotRecharge.SHORT_REST,
         rechargeAmount: "all",
       },
       descriptionEn: {

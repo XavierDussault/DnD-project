@@ -90,7 +90,7 @@ export const TRICKERY_DOMAIN: SubClass = {
           shortDescriptionFr:
             "À partir du niveau 2, vous pouvez utiliser votre Canalisation d'énergie divine pour créer un duplicata illusoire de vous-même.",
           isGranted: true,
-          sharedResourceId: SharedResourceId.CLERIC_CHANNEL_DIVINITY,
+          sharedResourceId: SharedResourceId.CHANNEL_DIVINITY,
         },
       ],
       descriptionEn: {
@@ -130,7 +130,7 @@ export const TRICKERY_DOMAIN: SubClass = {
           shortDescriptionFr:
             "Vous pouvez utiliser votre Canalisation d'énergie divine pour disparaître. Comme action, vous devenez invisible jusqu'à la fin de votre prochain tour. Vous devenez visible si vous attaquez ou lancez un sort.",
           isGranted: true,
-          sharedResourceId: SharedResourceId.CLERIC_CHANNEL_DIVINITY,
+          sharedResourceId: SharedResourceId.CHANNEL_DIVINITY,
         },
       ],
       descriptionEn: {

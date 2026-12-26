@@ -151,7 +151,7 @@ export const WAR_DOMAIN: SubClass = {
           shortDescriptionFr:
             "À partir du niveau 2, vous pouvez utiliser votre Canalisation d'énergie divine pour frapper avec une précision surnaturelle. Lors d'un jet d'attaque, vous pouvez utiliser votre Canalisation d'énergie divine pour obtenir un bonus de +10. Vous faites ce choix après avoir vu le jet, mais avant que le DM ne précise si l'attaque touche ou rate.",
           isGranted: true,
-          sharedResourceId: SharedResourceId.CLERIC_CHANNEL_DIVINITY,
+          sharedResourceId: SharedResourceId.CHANNEL_DIVINITY,
         },
       ],
       descriptionEn: {
@@ -187,7 +187,7 @@ export const WAR_DOMAIN: SubClass = {
           shortDescriptionFr:
             "Lorsqu'une créature à moins de 30 pieds de vous effectue un jet d'attaque, vous pouvez utiliser votre réaction pour lui accorder un bonus de +10 à ce jet en utilisant votre Canalisation d'énergie divine.",
           isGranted: true,
-          sharedResourceId: SharedResourceId.CLERIC_CHANNEL_DIVINITY,
+          sharedResourceId: SharedResourceId.CHANNEL_DIVINITY,
         },
       ],
       descriptionEn: {

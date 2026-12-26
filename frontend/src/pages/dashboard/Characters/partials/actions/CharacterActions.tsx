@@ -64,6 +64,7 @@ export default function CharacterActions({
   const classes = useCharacterClasses(character);
 
   const extraAttacks = Math.max(
+    0,
     ...classes.map(
       (c) =>
         c.unlockedFeatures.filter(

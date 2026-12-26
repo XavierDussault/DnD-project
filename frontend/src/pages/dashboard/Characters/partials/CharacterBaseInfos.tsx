@@ -1,3 +1,4 @@
+import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
 import { Character } from "~dtos/dto/character-dto";
 import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { getLevelProgression } from "../../CharacterBuilder/components/ClassName/utils/classUtils";
@@ -5,13 +6,13 @@ import { getLevelProgression } from "../../CharacterBuilder/components/ClassName
 interface Props {
   readonly character: Character;
   readonly characterSheet: CharacterSheet;
-  readonly deadText: string;
+  readonly text: CharacterSheetText["baseInfos"];
 }
 
 export default function CharacterBaseInfos({
   character,
   characterSheet,
-  deadText,
+  text,
 }: Props) {
   const { currentLevel, nextLevel, progression, nextLevelXp } =
     getLevelProgression(character.xp);
@@ -27,7 +28,7 @@ export default function CharacterBaseInfos({
                 <h1 className="m-0 truncate font-roboto-condensed text-[1.125rem] font-normal leading-[1.4]">
                   {`${
                     characterSheet.hitPoints.deathSaves.failure === 3
-                      ? `(${deadText})`
+                      ? `(${text.dead})`
                       : ""
                   } ${character.name}`}
                 </h1>
@@ -39,12 +40,18 @@ export default function CharacterBaseInfos({
               </div>
               <div>
                 <div className="truncate text-[10px] text-[#75838b]">
-                  <span className="mr-1.25">{character.species?.name}</span>
+                  {character.species && (
+                    <span className="mr-1.25">
+                      {text.speciesNames[character.species.name]}
+                    </span>
+                  )}
                   <span>
                     {character.classes
                       .map(
                         (classLevel) =>
-                          `${classLevel.name} ${classLevel.level}`,
+                          `${text.classNames[classLevel.name]} ${
+                            classLevel.level
+                          }`,
                       )
                       .join(" / ")}
                   </span>
@@ -55,7 +62,9 @@ export default function CharacterBaseInfos({
                   <div>
                     <div className="flex items-center">
                       <span className="text-[7px]">
-                        <span>LVL {currentLevel}</span>
+                        <span>
+                          {text.levelAbbreviation} {currentLevel}
+                        </span>
                       </span>
                       <span className="px-1.25 block grow py-0 text-[7px]">
                         <span className="block bg-[#5f6473]">
@@ -66,7 +75,9 @@ export default function CharacterBaseInfos({
                         </span>
                       </span>
                       <span className="text-[7px]">
-                        <span>LVL {nextLevel}</span>
+                        <span>
+                          {text.levelAbbreviation} {nextLevel}
+                        </span>
                       </span>
                     </div>
                     <div className="mt-0.75 text-center text-[7px] text-[#75838b]">

@@ -23,10 +23,10 @@ export const RestTextFr: RestText = {
     title: "Repos long",
     description: [
       "Un repos long est une période de repos d'au moins 8 heures. Le personnage dort au moins 6 heures et ne pratique pas plus de 2 heures d'activité légère, comme lire, parler, manger ou monter la garde.",
-      "Pendant son sommeil, le personnage est inconscient. Après un repos long, il doit attendre au moins 16 heures avant d'en commencer un autre.",
+      "Un personnage ne peut pas bénéficier de plus d'un repos long par période de 24 heures.",
     ],
     hitPoints: "Tous les points de vie",
-    hitDice: "Tous les dés de vie dépensés",
+    hitDice: "Jusqu'à la moitié du total de dés de vie",
     spellSlots: "Emplacements de sort",
     pactMagicSlots: "Emplacements de magie de pacte",
     takeRest: "Prendre un repos long",
@@ -36,12 +36,13 @@ export const RestTextFr: RestText = {
       paragraphs: [
         {
           content: [
-            "<strong>Avantages du repos.</strong> Pour commencer un repos long, vous devez avoir au moins 1 point de vie. Lorsque vous terminez le repos, vous obtenez les avantages suivants :",
+            "<strong>Avantages du repos.</strong> Vous devez avoir au moins 1 point de vie au début du repos pour en bénéficier. À la fin d'un repos long :",
             createUnorderedListDescription([
-              "Vous récupérez tous les points de vie perdus et tous les dés de points de vie dépensés. Si votre maximum de points de vie a été réduit, il revient à la normale.",
-              "Si l'un de vos scores d'aptitude a été réduit, il revient à la normale.",
-              "Si vous avez la condition Épuisement, son niveau diminue de 1.",
-              "Si vous avez une aptitude qui se recharge lors d'un repos long, elle se recharge selon la méthode indiquée dans sa description.",
+              "Vous récupérez tous les points de vie perdus.",
+              "Vous récupérez des dés de vie dépensés, jusqu'à concurrence de la moitié de votre total de dés de vie (au moins un dé).",
+              "Votre niveau d'épuisement diminue de 1, à condition d'avoir aussi mangé et bu.",
+              "Vous perdez vos points de vie temporaires.",
+              "Vous récupérez vos emplacements de sort et les aptitudes qui se rechargent après un repos long.",
             ]),
           ],
         },
@@ -51,15 +52,7 @@ export const RestTextFr: RestText = {
       paragraphs: [
         {
           content: [
-            "<strong>Interrompre le repos.</strong> Un repos long est interrompu par les interruptions suivantes :",
-            createUnorderedListDescription([
-              "Lancer l'initiative",
-              "Lancer un sort autre qu'un cantrip",
-              "Prendre des dégâts",
-              "1 heure de marche ou d'autre effort physique",
-            ]),
-            "Si vous avez reposé au moins 1 heure avant l'interruption, vous obtenez les avantages d'un repos court.",
-            "Vous pouvez reprendre un repos long immédiatement après une interruption. Si vous le faites, le repos nécessite 1 heure supplémentaire par interruption pour être terminé.",
+            "<strong>Interrompre le repos.</strong> Si le repos est interrompu par une période d'activité intense (au moins 1 heure de marche, de combat, d'incantation de sorts ou d'une activité similaire), vous devez recommencer le repos pour en tirer un bénéfice.",
           ],
         },
       ],

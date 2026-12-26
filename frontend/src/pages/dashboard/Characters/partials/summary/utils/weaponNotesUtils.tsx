@@ -12,12 +12,12 @@ export function buildWeaponCategoryNote(
   categoryLabels: WeaponsText,
   lang: string,
 ): NotePart {
-  const prefix = lang === "fr" ? "Arme " : "";
   const label = categoryLabels[weapon.weaponGroup.category];
+  const note = lang === "fr" ? `Arme ${label.replace(/s$/, "")}` : label;
 
   return {
     key: "category",
-    node: <span>{`${prefix}${label}`}</span>,
+    node: <span>{note}</span>,
   };
 }
 

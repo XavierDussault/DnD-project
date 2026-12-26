@@ -1,4 +1,6 @@
+import CharacterClassText from "../../Character/CharacterClassText";
 import SkillsText from "../SkillsText";
+import SpeciesNameText from "../Species/SpeciesNameText";
 import AbilitiesText from "./AbilitiesText";
 import ActionsText from "./ActionsText";
 import ArmorClassText from "./ArmorClassText";
@@ -21,6 +23,12 @@ import SensesText from "./SensesText";
 import SpeedText from "./SpeedText";
 
 export default interface CharacterSheetText {
+  baseInfos: {
+    dead: string;
+    levelAbbreviation: string;
+    speciesNames: SpeciesNameText;
+    classNames: CharacterClassText;
+  };
   hitPoints: HitPointsText;
   proficiencyBonus: ProficiencyBonusText;
   heroicInspiration: HeroicInspirationText;

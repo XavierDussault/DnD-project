@@ -331,7 +331,7 @@ export const TRUE_RESURECTION: Spell = {
   school: NECROMANCY,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [ClassName.CLERIC, ClassName.DRUID, ClassName.WIZARD],
+  available: [ClassName.CLERIC, ClassName.DRUID],
 };
 
 export const WEIRD: Spell = {
@@ -363,11 +363,11 @@ export const WISH: Spell = {
     values: [SpellComponent.VERBAL],
   },
   duration: { value: 0 },
-  concentration: true,
+  concentration: false,
   school: CONJURATION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [ClassName.WIZARD],
+  available: [ClassName.SORCERER, ClassName.WIZARD],
 };
 
 export const NINTH_LEVEL_SPELLS_2014: Spell[] = [

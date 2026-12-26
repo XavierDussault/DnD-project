@@ -13,9 +13,11 @@ import { ConditionTextFr } from "./ConditionTextFr";
 import { ProficiencyLevelTextFr } from "./ProficiencyLevelTextFr";
 
 export const SkillsTextFr: SkillsText = {
+  proficiency: "Maîtrise",
+  modifier: "Modificateur",
   proficiencyAbbreviation: "Maîtr",
   modifierAbbreviation: "Mod",
-  skillHeader: "Habiteté",
+  skillHeader: "Habileté",
   bonusHeader: "Bonus",
   manageSkills: "Habiletés",
   skills: SkillNameTextFr,

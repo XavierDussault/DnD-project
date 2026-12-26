@@ -6,6 +6,7 @@ import ToolsText from "../Equipment/ToolsText";
 import WeaponsText from "../Equipment/WeaponsText";
 
 export default interface ProficienciesText {
+  manage: string;
   proficienciesAndTraining: string;
   none: string;
   armor: string;

@@ -33,6 +33,7 @@ export const ArmorClassTextFr: ArmorClassText = {
     sourceLabels: {
       none: "Aucune",
       unarmoredDefense: "Défense sans armure",
+      draconicResilience: "Résistance draconique",
       defense: "Défense",
     },
     form: {

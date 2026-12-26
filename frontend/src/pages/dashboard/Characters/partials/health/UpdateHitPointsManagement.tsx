@@ -165,7 +165,7 @@ export default function UpdateHitPointsManagement({
                     "text-[#d24040]"
                   }`}
                 >
-                  {characterSheet.hitPoints.temporaryHP}
+                  {newTempHP}
                 </span>
               </div>
             )}

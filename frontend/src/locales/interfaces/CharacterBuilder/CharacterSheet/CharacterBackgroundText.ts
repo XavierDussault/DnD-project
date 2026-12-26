@@ -21,6 +21,7 @@ export default interface CharacterBackgroundText {
     feature: string;
     featureNames: BackgroundFeatureNameText;
     noBackgroundFeature: string;
+    suggestedCharacteristics: string;
     skills: SkillNameText;
     tools: ToolsText;
     noChoiceMade: string;

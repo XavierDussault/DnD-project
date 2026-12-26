@@ -89,7 +89,7 @@ export default function CharacterSavingThrows({
           tabIndex={0}
           onKeyDown={(e) => handleKeyboardEvent(e, openSkillDetails)}
         >
-          <Tippy content="Manage" className="inline-flex items-center">
+          <Tippy content={text.manage} className="inline-flex items-center">
             <span className="align-middlen relative inline-flex cursor-pointer">
               {text.savingThrows}
             </span>

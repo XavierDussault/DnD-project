@@ -21,6 +21,7 @@ export const SavingThrowsTextFr: SavingThrowsText = {
   abilities: AbilityTextFr,
   proficiencyLevels: ProficiencyLevelTextFr,
   savingThrow: (ability) => `Jet de sauvegarde de ${ability}`,
+  manage: "Gérer",
   savingThrows: "Jets de sauvegarde",
   classFeaturesNames: ClassFeatureTextFr,
   speciesFeaturesNames: SpeciesFeatureNameTextFr,

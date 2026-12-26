@@ -259,7 +259,7 @@ export const GLIBNESS: Spell = {
     values: [SpellComponent.VERBAL],
   },
   duration: { value: 1, unit: TimeUnit.HOUR },
-  concentration: true,
+  concentration: false,
   school: TRANSMUTATION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,

@@ -1,18 +1,17 @@
 import CombatActionText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CombatActionText";
 import { CombatActionsKey } from "@/pages/dashboard/Characters/utils/enum/combat-actions-keys";
-import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 
 export const CombatActionTextFr: CombatActionText = {
   [CombatActionsKey.ATTACK]: {
     title: "Attaque",
-    header: "Attaque avec une arme ou un coup à mains nues.",
+    header: "Attaquer avec une arme ou à mains nues.",
     description: {
       paragraphs: [
         {
           content: [
-            "Lorsque vous prenez l'action Attaque, vous pouvez effectuer un jet d'attaque avec une arme ou un coup à mains nues.",
-            "<strong>Équipement et déséquipement d'armes.</strong> Vous pouvez soit équiper, soit déséquiper une arme lorsque vous effectuez une attaque dans le cadre de cette action. Vous le faites soit avant, soit après l'attaque. Si vous équipez une arme avant une attaque, vous n'avez pas besoin de l'utiliser pour cette attaque. Équiper une arme consiste à la sortir d'une gaine ou à la ramasser. Déséquiper une arme consiste à la remettre dans sa gaine, à la ranger ou à la lâcher.",
-            "<strong>Déplacement entre les attaques.</strong> Si vous vous déplacez lors de votre tour et que vous avez un pouvoir, comme Attaque supplémentaire, qui vous donne plus d'une attaque dans le cadre de l'action Attaque, vous pouvez utiliser une partie ou toute la distance de déplacement pour vous déplacer entre ces attaques.",
+            "Avec cette action, vous effectuez une attaque de mêlée ou à distance.",
+            "Certaines aptitudes, comme Attaque supplémentaire du guerrier, vous permettent d'effectuer plus d'une attaque avec cette action.",
+            "<strong>Déplacement entre les attaques.</strong> Si votre action comprend plus d'une attaque avec une arme, vous pouvez répartir votre mouvement entre ces attaques.",
           ],
         },
       ],
@@ -21,13 +20,13 @@ export const CombatActionTextFr: CombatActionText = {
   [CombatActionsKey.DASH]: {
     title: "Foncer",
     header:
-      "Pour le reste du tour, vous octroyez à vous-même un mouvement supplémentaire égal à votre vitesse.",
+      "Pour le reste du tour, vous gagnez un mouvement supplémentaire égal à votre vitesse.",
     description: {
       paragraphs: [
         {
           content: [
-            "Lorsque vous prenez l'action Foncer, vous gagnez un mouvement supplémentaire pour le reste du tour. L'augmentation est égale à votre vitesse après application de tous les modificateurs. Avec une vitesse de 30 pieds, par exemple, vous pouvez vous déplacer jusqu'à 60 pieds sur votre tour si vous Foncer. Si votre vitesse de 30 pieds est réduite à 15 pieds, vous pouvez vous déplacer jusqu'à 30 pieds ce tour-là si vous Foncer.",
-            "Si vous avez une vitesse spéciale, comme une vitesse de vol ou une vitesse de natation, vous pouvez utiliser cette vitesse à la place de votre vitesse lorsque vous prenez cette action. Vous choisissez quelle vitesse utiliser chaque fois que vous la prenez.",
+            "Lorsque vous prenez l'action Foncer, vous gagnez un mouvement supplémentaire pour le tour en cours. L'augmentation est égale à votre vitesse, après application des modificateurs. Avec une vitesse de 30 pieds, par exemple, vous pouvez vous déplacer de 60 pieds pendant votre tour si vous foncez.",
+            "Toute augmentation ou diminution de votre vitesse modifie ce mouvement supplémentaire de la même valeur. Si votre vitesse de 30 pieds est réduite à 15 pieds, par exemple, vous pouvez vous déplacer de 30 pieds ce tour-ci si vous foncez.",
           ],
         },
       ],
@@ -36,7 +35,7 @@ export const CombatActionTextFr: CombatActionText = {
   [CombatActionsKey.DISENGAGE]: {
     title: "Se désengager",
     header:
-      "Votre mouvement ne provoque pas d'Attaques d'Opportunité pour le reste du tour.",
+      "Votre mouvement ne provoque pas d'attaques d'opportunité pour le reste du tour.",
     description: {
       paragraphs: [
         {
@@ -50,30 +49,30 @@ export const CombatActionTextFr: CombatActionText = {
   [CombatActionsKey.DODGE]: {
     title: "Esquiver",
     header:
-      "Jusqu'au début de votre prochain tour, les jets d'attaque contre vous ont un désavantage, et vous effectuez les jets de sauvegarde de Dextérité avec un avantage.",
+      "Jusqu'au début de votre prochain tour, les jets d'attaque contre vous ont un désavantage, et vous effectuez vos jets de sauvegarde de Dextérité avec un avantage.",
     description: {
       paragraphs: [
         {
           content: [
-            "Si vous prenez l'action Esquiver, vous gagnez les avantages suivants : jusqu'au début de votre prochain tour, tous les jets d'attaque effectués contre vous ont un désavantage si vous pouvez voir l'attaquant, et vous effectuez les jets de sauvegarde de Dextérité avec un avantage.",
-            "Vous perdez ces avantages si vous avez la condition Neutralisé ou si votre vitesse est de 0.",
+            "Lorsque vous prenez l'action Esquiver, vous vous concentrez entièrement sur l'évitement des attaques. Jusqu'au début de votre prochain tour, tout jet d'attaque effectué contre vous a un désavantage si vous pouvez voir l'attaquant, et vous effectuez vos jets de sauvegarde de Dextérité avec un avantage.",
+            "Vous perdez ce bénéfice si vous êtes neutralisé ou si votre vitesse tombe à 0.",
           ],
         },
       ],
     },
   },
   [CombatActionsKey.GRAPPLE]: {
-    title: "Aggriper",
+    title: "Agripper",
+    header:
+      "Remplacer une attaque par un test de Force (Athlétisme) pour saisir une créature.",
     description: {
       paragraphs: [
         {
           content: [
-            "Une créature peut aggriper une autre créature. Les personnages s'agrippent généralement en utilisant un coup à mains nues. De nombreux monstres ont des attaques spéciales qui leur permettent d'aggriper rapidement leurs proies. Quelle que soit la manière dont un aggripement est initié, il suit ces règles.",
-
-            "<strong>Aggriper.</strong> La cible doit réussir un jet de sauvegarde de Force ou de Dextérité (elle choisit laquelle), sinon elle a la condition Aggriper. Le DD du jet de sauvegarde et toute tentative d'évasion est égal à 8 plus votre modificateur de Force et votre bonus de compétence. Cet aggripement est possible uniquement si la cible est de taille inférieure ou égale à la vôtre et si vous avez une main libre pour la saisir.",
-            "<strong>Condition Aggripé.</strong> Aggriper avec succès une créature lui donne la condition Aggripé.",
-            "<strong>Un aggripement par Main.</strong> Une créature doit avoir une main libre pour aggriper une autre créature. Certains blocs de stat et certains effets du jeu permettent à une créature d'aggriper en utilisant un tentacule, un museau, ou une autre partie du corps. Quelle que soit la partie utilisée par l'aggripant, elle ne peut aggriper qu'une seule créature à la fois avec cette partie, et l'aggripant ne peut pas utiliser cette partie pour viser une autre créature à moins qu'il ne termine l'aggripement.",
-            "<strong>Échapper à un aggripement.</strong> Une créature Aggripé peut utiliser son action pour faire un jet de sauvegarde de Force (Athlétisme) ou de Dextérité (Acrobaties) contre le DD d'évasion de l'aggripement, mettant fin à la condition sur elle-même en cas de réussite. La condition se termine également si l'aggripant a la condition Incapacité ou si la distance entre la cible Aggriper et l'aggripant dépasse la portée de l'aggripement.",
+            "Lorsque vous voulez saisir une créature ou lutter avec elle, vous pouvez utiliser l'action Attaque pour effectuer une attaque de mêlée spéciale. Si l'action Attaque vous permet d'effectuer plusieurs attaques, celle-ci remplace l'une d'elles.",
+            "La cible doit être à votre portée et ne pas dépasser votre taille de plus d'une catégorie. En utilisant au moins une main libre, vous tentez de la saisir en effectuant un test de Force (Athlétisme) opposé à son test de Force (Athlétisme) ou de Dextérité (Acrobaties), à son choix. Si vous réussissez, la cible subit la condition Agrippé. Vous pouvez relâcher la cible quand vous le souhaitez, sans utiliser d'action.",
+            "<strong>Échapper à une prise.</strong> Une créature agrippée peut utiliser son action pour se libérer. Elle doit réussir un test de Force (Athlétisme) ou de Dextérité (Acrobaties) opposé à votre test de Force (Athlétisme).",
+            "<strong>Déplacer une créature agrippée.</strong> Lorsque vous vous déplacez, vous pouvez traîner ou porter la créature agrippée, mais votre vitesse est réduite de moitié, sauf si la créature est plus petite que vous d'au moins deux catégories de taille.",
           ],
         },
       ],
@@ -81,15 +80,13 @@ export const CombatActionTextFr: CombatActionText = {
   },
   [CombatActionsKey.HELP]: {
     title: "Aider",
-    header:
-      "Aider une autre créature dans un test d'abilité ou un jet d'attaque, ou administrer des soins.",
+    header: "Aider une autre créature à accomplir une tâche ou à attaquer.",
     description: {
       paragraphs: [
         {
           content: [
-            "Lorsque vous prenez l'action Aider, vous faites l'une des choses suivantes.",
-            "<strong>Assister un test d'abilité.</strong> Choisissez l'une de vos compétences ou outils maîtrisés et un allié qui est suffisamment proche pour que vous puissiez l'assister verbalement ou physiquement lorsqu'il effectue un test d'abilité. Cet allié a un avantage sur le prochain test d'abilité qu'il effectue avec la compétence ou l'outil choisi. Ce bénéfice expire si l'allié ne l'utilise pas avant le début de votre prochain tour. Le MJ a la dernière word sur la possibilité de votre assistance.",
-            "<strong>Assister un jet d'attaque.</strong> Vous détournez momentanément un ennemi dans un rayon de 5 pieds autour de vous, donnant un avantage au prochain jet d'attaque d'un de vos alliés contre cet ennemi. Ce bénéfice expire au début de votre prochain tour.",
+            "Vous pouvez aider une autre créature à accomplir une tâche. La créature aidée obtient un avantage à son prochain test de caractéristique pour accomplir cette tâche, à condition de l'effectuer avant le début de votre prochain tour.",
+            "Vous pouvez aussi aider une créature amicale à attaquer une créature située à 5 pieds ou moins de vous. Vous feintez, distrayez la cible ou collaborez d'une autre façon pour rendre l'attaque de votre allié plus efficace. Si votre allié attaque la cible avant votre prochain tour, son premier jet d'attaque a un avantage.",
           ],
         },
       ],
@@ -97,14 +94,13 @@ export const CombatActionTextFr: CombatActionText = {
   },
   [CombatActionsKey.HIDE]: {
     title: "Se cacher",
-    header: "Faites un jet de Dextérité (Discrétion).",
+    header: "Effectuer un test de Dextérité (Discrétion).",
     description: {
       paragraphs: [
         {
           content: [
-            "Lorsque vous prenez l'action Se cacher, vous tentez de vous cacher. Pour ce faire, vous devez réussir un jet de Dextérité (Discrétion) de difficulté 15 alors que vous êtes fortement masqué ou derrière un couvert à trois-quarts ou un couvert total, et vous devez être hors de la ligne de mire de tout ennemi ; si vous pouvez voir une créature, vous pouvez discerner si elle peut vous voir.",
-            "En cas de réussite, vous avez la condition Invisibilité. Notez le total de votre jet, qui est la difficulté pour une créature de vous trouver avec un jet de Sagesse (Perception).",
-            "La condition prend fin sur vous immédiatement après l'un des événements suivants : vous faites un bruit plus fort qu'un murmure, un ennemi vous trouve, vous faites un jet d'attaque, ou vous lancez un sort avec un composant verbal.",
+            "Lorsque vous prenez l'action Se cacher, vous effectuez un test de Dextérité (Discrétion) pour tenter de vous dissimuler. Jusqu'à ce que vous soyez découvert ou que vous cessiez de vous cacher, le total de ce test est opposé au test de Sagesse (Perception) de toute créature qui cherche activement des signes de votre présence, ou comparé à la valeur de Sagesse (Perception) passive des créatures qui ne cherchent pas.",
+            "Vous ne pouvez pas vous cacher d'une créature qui vous voit clairement, et vous révélez votre position si vous faites du bruit. Si vous réussissez, vous avez un avantage aux jets d'attaque contre les créatures qui ne vous voient pas, et vous révélez votre position lorsque l'attaque touche ou rate.",
           ],
         },
       ],
@@ -116,63 +112,22 @@ export const CombatActionTextFr: CombatActionText = {
       paragraphs: [
         {
           content: [
-            "Les personnages joueurs et les monstres peuvent également faire des choses non couvertes par ces actions. De nombreuses caractéristiques de classe et d'autres capacités fournissent des options d'action supplémentaires, et vous pouvez improviser d'autres actions. Lorsque vous décrivez une action non détaillée ailleurs dans les règles, le Maître du Jeu vous indique si cette action est possible et quel type de test D20 vous devez effectuer, le cas échéant.",
+            "Votre personnage peut accomplir des choses qui ne sont pas couvertes par les actions décrites ici, comme enfoncer une porte, intimider des ennemis, déceler les faiblesses de défenses magiques ou proposer de négocier avec un adversaire. Les seules limites sont votre imagination et les caractéristiques de votre personnage.",
+            "Lorsque vous décrivez une action qui n'est pas détaillée ailleurs dans les règles, le DM vous indique si elle est possible et quel type de jet vous devez effectuer, le cas échéant, pour déterminer si elle réussit.",
           ],
         },
       ],
     },
   },
-  [CombatActionsKey.INFLUENCE]: {
-    title: "Influencer",
-    header:
-      "Faites un jet de Charisme (Tromperie, Intimidation, Performance ou Persuasion) ou de Sagesse (Dressage) pour modifier l'attitude d'une créature.",
+  [CombatActionsKey.CAST_A_SPELL]: {
+    title: "Lancer un sort",
+    header: "Lancer un sort dont le temps d'incantation est de 1 action.",
     description: {
       paragraphs: [
         {
           content: [
-            "Lorsque vous utilisez l'action Influencer, vous incitez un monstre à faire quelque chose. Décrivez ou jouez le rôle de la manière dont vous communiquez avec le monstre. Essayez-vous de tromper, d'intimider, de divertir ou de persuader doucement ? Le MJ détermine ensuite si le monstre se sent enclin, réticent ou hésitant en raison de votre interaction ; cette détermination établit si un test d'aptitude est nécessaire, comme expliqué ci-dessous.",
-            "<strong>Enclin.</strong> Si votre incitation correspond aux désirs du monstre, aucun test d'aptitude n'est nécessaire ; le monstre répond à votre demande de la manière qu'il préfère.",
-            "<strong>Réticent.</strong> Si votre incitation est répugnante pour le monstre ou contraire à son alignement, aucun test d'aptitude n'est nécessaire ; il ne se conforme pas.",
-            "<strong>Hésitant.</strong> Si vous incitez le monstre à faire quelque chose qu'il hésite à faire, vous devez effectuer un test d'aptitude, ce qui est affecté par l'attitude du monstre : Indifférent, Amical ou Hostile. Le tableau des Tests d'Influence suggère quel test d'aptitude effectuer selon la manière dont vous interagissez avec le monstre. Le MJ choisit le test, qui a une DC par défaut égale à 15 ou au score d'Intelligence du monstre, selon celui qui est plus élevé. En cas de réussite du test, le monstre fait ce qu'on lui demande. En cas d'échec du test, vous devez attendre 24 heures (ou une durée fixée par le MJ) avant de l'inciter de la même manière à nouveau.",
-          ],
-        },
-        {
-          title: "Tests d'Influence",
-          content: [
-            createDescriptionTable(
-              ["Test d'aptitude", "Interaction"],
-              [
-                [
-                  "Charisme (Tromperie)",
-                  "Tromper un monstre qui vous comprend",
-                ],
-                ["Charisma (Intimidation)", "Intimider un monstre"],
-                ["Charisma (Performance)", "Amuser un monstre"],
-                [
-                  "Charisme (Persuasion)",
-                  "Persuader un monstre qui vous comprend",
-                ],
-                [
-                  "Sagesse (Dressage)",
-                  "Amadouer doucement une Bête ou une Monstruosité",
-                ],
-              ],
-            ),
-          ],
-        },
-      ],
-    },
-  },
-  [CombatActionsKey.MAGIC]: {
-    title: "Magie",
-    header:
-      "Lancer un sort, utiliser un objet magique ou utiliser une fonctionnalité magique.",
-    description: {
-      paragraphs: [
-        {
-          content: [
-            "Lorsque vous prenez l'action Magie, vous lancez un sort qui a un temps d'incantation d'une action ou utilisez une fonctionnalité ou un objet magique qui nécessite une action Magie pour être activé.",
-            "Si vous lancez un sort qui a un temps d'incantation d'une minute ou plus, vous devez prendre l'action Magie à chaque tour de cette incantation, et vous devez maintenir la Concentration pendant que vous le faites. Si votre Concentration est rompue, le sort échoue, mais vous ne dépensez pas de slot de sort.",
+            "Chaque sort a un temps d'incantation, qui précise s'il faut une action, une réaction, des minutes ou même des heures pour le lancer. Lancer un sort n'est donc pas nécessairement une action. La plupart des sorts ont toutefois un temps d'incantation de 1 action, et un lanceur de sorts utilise souvent son action en combat pour en lancer un.",
+            "Si vous lancez un sort avec une action bonus, vous ne pouvez pas lancer un autre sort pendant le même tour, sauf un tour de magie dont le temps d'incantation est de 1 action.",
           ],
         },
       ],
@@ -181,15 +136,15 @@ export const CombatActionTextFr: CombatActionText = {
   [CombatActionsKey.READY]: {
     title: "Se préparer",
     header:
-      "Se préparer à prendre une action en réponse à un déclencheur que vous définissez.",
+      "Se préparer à agir en réponse à un déclencheur que vous définissez.",
     description: {
       paragraphs: [
         {
           content: [
-            "Lorsque vous prenez l'action Se préparer, vous attendez qu'une circonstance particulière se produise avant de prendre une action. Pour ce faire, vous prenez cette action lors de votre tour, ce qui vous permet d'agir en prenant une Réaction avant le début de votre prochain tour.",
-            "Tout d'abord, vous décidez quelle circonstance perceptible déclenchera votre Réaction. Ensuite, vous choisissez l'action que vous prendrez en réponse à ce déclenchement, ou vous choisissez de vous déplacer jusqu'à votre Vitesse en réponse à celui-ci. Des exemples incluent « Si le cultiste marche sur la trappe, je tirerai la poignée qui l'ouvre », et « Si le zombie vient à côté de moi, je m'éloigne. »",
-            "Lorsque le déclenchement se produit, vous pouvez soit prendre votre Réaction immédiatement après la fin du déclenchement, soit ignorer le déclenchement.",
-            "Lorsque vous préparez un sort, vous le lancez normalement (en dépensant les ressources utilisées pour le lancer) mais conservez son énergie, que vous libérez avec votre Réaction lorsque le déclenchement se produit. Pour être préparé, un sort doit avoir un temps d'incantation d'une action, et conserver l'énergie magique du sort nécessite une Concentration, que vous pouvez maintenir jusqu'au début de votre prochain tour. Si votre Concentration est rompue, le sort se dissipe sans avoir d'effet.",
+            "Il arrive que vous vouliez attendre une circonstance particulière avant d'agir. Pour ce faire, vous pouvez prendre l'action Se préparer pendant votre tour, ce qui vous permet d'agir en utilisant votre réaction avant le début de votre prochain tour.",
+            "Vous décidez d'abord quelle circonstance perceptible déclenchera votre réaction. Vous choisissez ensuite l'action que vous effectuerez en réponse à ce déclencheur, ou vous choisissez de vous déplacer jusqu'à concurrence de votre vitesse. Par exemple : « Si le cultiste marche sur la trappe, je tire le levier qui l'ouvre » ou « Si le gobelin s'approche de moi, je m'éloigne ».",
+            "Lorsque le déclencheur survient, vous pouvez utiliser votre réaction juste après la fin du déclencheur ou l'ignorer. Vous ne pouvez utiliser qu'une seule réaction par round.",
+            "Lorsque vous préparez un sort, vous le lancez normalement, mais vous retenez son énergie, que vous libérez avec votre réaction lorsque le déclencheur survient. Le sort doit avoir un temps d'incantation de 1 action, et retenir sa magie exige de la concentration. Si votre concentration est brisée, le sort se dissipe sans produire d'effet.",
           ],
         },
       ],
@@ -198,26 +153,12 @@ export const CombatActionTextFr: CombatActionText = {
   [CombatActionsKey.SEARCH]: {
     title: "Chercher",
     header:
-      "Faire un test de Sagesse (Intuition, Médecine, Perception ou Survie).",
+      "Effectuer un test de Sagesse (Perception) ou d'Intelligence (Investigation).",
     description: {
       paragraphs: [
         {
           content: [
-            "Lorsque vous prenez l'action Chercher, vous faites un test de Sagesse pour discerner quelque chose qui n'est pas évident. Le tableau Chercher suggère quelles compétences sont applicables lorsque vous prenez cette action, selon ce que vous essayez de détecter.",
-          ],
-        },
-        {
-          title: "Chercher",
-          content: [
-            createDescriptionTable(
-              ["Habilité", "Choses à détecter"],
-              [
-                ["Intuition", "L'état émotionnel d'une créature"],
-                ["Médecine", "Le trouble ou la cause du décès d'une créature"],
-                ["Perception", "Une créature ou un objet caché"],
-                ["Survie", "Des pistes ou de la nourriture"],
-              ],
-            ),
+            "Lorsque vous prenez l'action Chercher, vous consacrez votre attention à trouver quelque chose. Selon la nature de votre recherche, le DM peut vous demander un test de Sagesse (Perception) ou un test d'Intelligence (Investigation).",
           ],
         },
       ],
@@ -225,66 +166,28 @@ export const CombatActionTextFr: CombatActionText = {
   },
   [CombatActionsKey.SHOVE]: {
     title: "Bousculer",
-    description: {
-      paragraphs: [
-        {
-          content: [
-            "Le target doit réussir un jet de sauvegarde de Force ou de Dextérité (il choisit lequel), sinon vous le poussez de 5 pieds ou vous lui faites prendre la condition Prone. Le DD du jet de sauvegarde est égal à 8 plus votre modificateur de Force et votre bonus de maîtrise. Ce bousculage n'est possible que si la cible est au plus une taille plus grande que vous.",
-          ],
-        },
-      ],
-    },
-  },
-  [CombatActionsKey.STUDY]: {
-    title: "Étudier",
     header:
-      "Faire un test d'Intelligence (Arcana, Histoire, Investigation, Nature ou Religion).",
+      "Remplacer une attaque par un test de Force (Athlétisme) pour jeter une créature à terre ou la repousser de 5 pieds.",
     description: {
       paragraphs: [
         {
           content: [
-            "Lorsque vous prenez l'action Étudier, vous faites un test d'Intelligence pour étudier votre mémoire, un livre, un indice ou une autre source de connaissances et vous rappelez une information importante à ce sujet.",
-            "Le tableau des Zones de Connaissance suggère quelles compétences sont applicables lorsque vous prenez cette action, selon la zone de connaissance sur laquelle porte le test d'Intelligence.",
-          ],
-        },
-        {
-          title: "Zones de Connaissance",
-          content: [
-            createDescriptionTable(
-              ["Habilité", "Zones"],
-              [
-                [
-                  "Arcane",
-                  "Sorts, objets magiques, symboles eldritch, traditions magiques, plans d'existence et certaines créatures (Aberrations, Constructions, Élémentaires, Fées et Monstruosités)",
-                ],
-                [
-                  "Histoire",
-                  "Événements historiques et personnes, civilisations anciennes, guerres, et certaines créatures (Géants et Humanoïdes)",
-                ],
-                ["Investigation", "Pièges, codes, énigmes et gadgets"],
-                [
-                  "Nature",
-                  "Terrain, flore, météo et certaines créatures (Bêtes, Dragons, Gelées et Plantes)",
-                ],
-                [
-                  "Religion",
-                  "Divinités, hiérarchies religieuses et rituels, symboles sacrés, cultes, et certaines créatures (Célestes, Démons et Morts-vivants)",
-                ],
-              ],
-            ),
+            "Avec l'action Attaque, vous pouvez effectuer une attaque de mêlée spéciale pour bousculer une créature, afin de la jeter à terre ou de la repousser. Si l'action Attaque vous permet d'effectuer plusieurs attaques, celle-ci remplace l'une d'elles.",
+            "La cible doit être à votre portée et ne pas dépasser votre taille de plus d'une catégorie. Au lieu d'un jet d'attaque, vous effectuez un test de Force (Athlétisme) opposé au test de Force (Athlétisme) ou de Dextérité (Acrobaties) de la cible, à son choix. Si vous l'emportez, vous jetez la cible à terre ou vous la repoussez de 5 pieds.",
           ],
         },
       ],
     },
   },
-  [CombatActionsKey.UTILIZE]: {
-    title: "Utiliser",
-    header: "Utiliser un objet non magique.",
+  [CombatActionsKey.USE_AN_OBJECT]: {
+    title: "Utiliser un objet",
+    header:
+      "Utiliser un objet qui exige votre action, ou un deuxième objet pendant votre tour.",
     description: {
       paragraphs: [
         {
           content: [
-            "Vous pouvez interagir normalement avec un objet pendant que vous faites autre chose, comme lorsque vous tirez une épée dans le cadre de l'action Attaque. Lorsqu'un objet nécessite une action pour être utilisé, vous prenez l'action Utiliser.",
+            "Vous interagissez normalement avec un objet en faisant autre chose, comme lorsque vous dégainez une épée dans le cadre d'une attaque. Lorsqu'un objet exige votre action pour être utilisé, vous prenez l'action Utiliser un objet. Cette action est aussi utile lorsque vous voulez interagir avec plus d'un objet pendant votre tour.",
           ],
         },
       ],
@@ -296,7 +199,8 @@ export const CombatActionTextFr: CombatActionText = {
       paragraphs: [
         {
           content: [
-            "Lorsque vous prenez l'action Attaque et que vous attaquez avec une arme légère, vous pouvez effectuer une attaque supplémentaire en tant qu'action bonus plus tard dans le même tour. Cette attaque supplémentaire doit être effectuée avec une arme légère différente, et vous n'ajoutez pas votre modificateur de capacité aux dégâts de l'attaque supplémentaire à moins que ce modificateur ne soit négatif. Par exemple, vous pouvez attaquer avec une épée courte dans une main et un poignard dans l'autre en utilisant l'action Attaque et une action bonus, mais vous n'ajoutez pas votre modificateur de Force ou de Dextérité au jet de dégâts de l'action bonus à moins que ce modificateur ne soit négatif.",
+            "Lorsque vous prenez l'action Attaque et attaquez avec une arme de mêlée légère tenue dans une main, vous pouvez utiliser une action bonus pour attaquer avec une autre arme de mêlée légère tenue dans l'autre main. Vous n'ajoutez pas votre modificateur de caractéristique aux dégâts de l'attaque bonus, sauf si ce modificateur est négatif.",
+            "Si l'une des armes a la propriété lancer, vous pouvez la lancer au lieu d'effectuer une attaque de mêlée.",
           ],
         },
       ],
@@ -308,8 +212,8 @@ export const CombatActionTextFr: CombatActionText = {
       paragraphs: [
         {
           content: [
-            "Vous pouvez effectuer une attaque d'opportunité lorsqu'une créature que vous pouvez voir quitte votre portée en utilisant son action, son action bonus, sa réaction ou l'une de ses vitesses. Pour effectuer l'Attaque d'Opportunité, prenez une Réaction pour effectuer une attaque de mêlée avec une arme ou un coup à mains nues contre la créature provoquant l'attaque. L'attaque se produit juste avant que la créature ne quitte votre portée.",
-            "<strong>Éviter l'attaque d'opportunité.</strong> Vous pouvez éviter de provoquer une Attaque d'Opportunité en prenant l'action Désengagement. Vous ne provoquez pas non plus une Attaque d'Opportunité lorsque vous vous téléportez ou lorsque vous êtes déplacé sans utiliser votre mouvement, votre action, votre action bonus ou votre réaction. Par exemple, vous ne provoquez pas d'Attaque d'Opportunité si une explosion vous projette hors de la portée d'un ennemi ou si vous tombez à côté d'un ennemi.",
+            "Vous pouvez effectuer une attaque d'opportunité lorsqu'une créature hostile que vous voyez quitte votre allonge. Pour ce faire, vous utilisez votre réaction pour effectuer une attaque de mêlée contre cette créature. L'attaque se produit juste avant que la créature quitte votre allonge.",
+            "<strong>Éviter les attaques d'opportunité.</strong> Vous pouvez éviter de provoquer une attaque d'opportunité en prenant l'action Se désengager. Vous n'en provoquez pas non plus lorsque vous vous téléportez ou lorsque quelqu'un ou quelque chose vous déplace sans que vous utilisiez votre mouvement, votre action ou votre réaction. Par exemple, vous ne provoquez pas d'attaque d'opportunité si une explosion vous projette hors de l'allonge d'un ennemi ou si la gravité vous fait tomber à côté de lui.",
           ],
         },
       ],
@@ -321,9 +225,9 @@ export const CombatActionTextFr: CombatActionText = {
       paragraphs: [
         {
           content: [
-            "Vous pouvez interagir avec un objet ou une caractéristique de l'environnement gratuitement, pendant votre mouvement ou votre action. Par exemple, vous pouvez ouvrir une porte pendant votre mouvement en vous dirigeant vers un ennemi.",
-            "Si vous voulez interagir avec un second objet, vous devez prendre l'action Utiliser. Certains objets magiques et autres objets spéciaux nécessitent toujours une action pour être utilisés, comme indiqué dans leurs descriptions.",
-            "Le DM peut exiger que vous utilisiez une action pour l'une de ces activités lorsque cela nécessite un soin particulier ou lorsque cela présente un obstacle inhabituel. Par exemple, le MJ peut exiger que vous preniez l'action Utiliser pour ouvrir une porte coincée ou tourner une manivelle pour abaisser un pont-levis.",
+            "Vous pouvez interagir gratuitement avec un objet ou un élément de l'environnement, pendant votre déplacement ou votre action. Par exemple, vous pouvez ouvrir une porte en vous dirigeant vers un ennemi, ou dégainer votre arme dans le cadre de l'action que vous utilisez pour attaquer.",
+            "Si vous voulez interagir avec un deuxième objet, vous devez utiliser votre action. Certains objets magiques et autres objets spéciaux exigent toujours une action, comme l'indique leur description.",
+            "Le DM peut exiger une action pour l'une de ces activités lorsqu'elle demande un soin particulier ou présente un obstacle inhabituel. Par exemple, il peut vous demander d'utiliser une action pour ouvrir une porte coincée ou tourner une manivelle afin d'abaisser un pont-levis.",
           ],
         },
       ],

@@ -9,6 +9,8 @@ import ProficiencyLevelText from "./CharacterSheet/ProficiencyLevelText";
 import { AllEquipmentNamesText } from "./Equipment/EquipmentCardText";
 
 export default interface SkillsText {
+  proficiency: string;
+  modifier: string;
   proficiencyAbbreviation: string;
   modifierAbbreviation: string;
   skillHeader: string;

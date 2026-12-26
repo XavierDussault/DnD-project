@@ -2,6 +2,7 @@ import SensesText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/Sen
 import { SightTypeTextEn } from "./SightTypeTextEn";
 
 export const SensesTextEn: SensesText = {
+  manage: "Manage",
   senses: "Senses",
   additionalSenses: "Additional Senses Types",
   feet: "ft.",

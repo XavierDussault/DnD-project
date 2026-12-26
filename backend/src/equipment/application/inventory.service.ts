@@ -27,6 +27,8 @@ import { InventoryRepository } from '../domain/inventory-repository';
 import { InventoryAssembler } from './assemblers/inventory.assembler';
 import { InventoryEquipRulesService } from './inventory-equip-rules.service';
 
+const MAX_ATTUNED_ITEMS = 3;
+
 @Injectable()
 export class InventoryService {
   constructor(
@@ -110,8 +112,8 @@ export class InventoryService {
       }
       if (request.isAttuned !== undefined) {
         if (
-          inventory.items.filter((i) => i.isAttuned).length >= 3 &&
-          request.isAttuned
+          request.isAttuned &&
+          this.countOtherAttunedItems(inventory, item) >= MAX_ATTUNED_ITEMS
         ) {
           throw new TooManyAttunedItemsException();
         }
@@ -245,9 +247,17 @@ export class InventoryService {
   }
 
   private findItemInInventory(inventory: Inventory, itemId: string) {
-    const flatList = inventory.items.flatMap((i) => [i, ...(i.content ?? [])]);
+    return this.getAllItems(inventory).find((i) => i.id === itemId);
+  }
 
-    return flatList.find((i) => i.id === itemId);
+  private countOtherAttunedItems(inventory: Inventory, item: EquipmentItem) {
+    return this.getAllItems(inventory).filter(
+      ({ id, isAttuned }) => isAttuned && id !== item.id,
+    ).length;
+  }
+
+  private getAllItems(inventory: Inventory): EquipmentItem[] {
+    return inventory.items.flatMap((i) => [i, ...(i.content ?? [])]);
   }
 
   private removeItemFromContainer(inventory: Inventory, item: EquipmentItem) {

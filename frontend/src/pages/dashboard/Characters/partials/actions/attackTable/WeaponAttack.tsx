@@ -15,19 +15,13 @@ import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { Damage } from "~dtos/dto/damage";
 import { Inventory } from "~dtos/dto/inventory";
 import { Rarity } from "~dtos/enums/equipment/rarity";
-import {
-  WeaponProperty,
-  WeaponType,
-} from "~dtos/enums/equipment/weapon-classification";
+import { WeaponType } from "~dtos/enums/equipment/weapon-classification";
 import {
   getEquipmentWeaponDamageBonus,
   getTotalProficiencyBonus,
 } from "~dtos/utils/equipmentUtils";
-import useWeaponAttackModifier from "../../../hooks/useWeaponAttackModifier";
-import {
-  formatDamage,
-  getVersatileDamage,
-} from "../../../utils/attackFormatUtils";
+import useWeaponAttackProfile from "../../../hooks/useWeaponAttackProfile";
+import { formatDamage } from "../../../utils/attackFormatUtils";
 import {
   getFightingStyleWeaponBonus,
   WeaponHandling,
@@ -64,7 +58,11 @@ export default function WeaponAttack({
     damageBonus,
     requireAttunement,
   } = weapon;
-  const abilityModifier = useWeaponAttackModifier(character, weapon);
+  const {
+    abilityModifier,
+    damage: weaponDamage,
+    versatileDamage,
+  } = useWeaponAttackProfile(character, weapon);
 
   const equippedItem = useMemo(
     () => equippedItems.find((item) => item.name === weapon.name),
@@ -117,15 +115,15 @@ export default function WeaponAttack({
   const getStyleBonus = (handling: WeaponHandling) =>
     getFightingStyleWeaponBonus(character, weapon, handling, equippedItems);
   const getDamageEntry = (
-    weaponDamage: Damage,
+    handledDamage: Damage,
     handling: WeaponHandling,
   ): DamageEntry => ({
     label:
       formatDamage(
-        weaponDamage,
+        handledDamage,
         weaponDamageBonus + getStyleBonus(handling).damageBonus,
       ) ?? "--",
-    damageType: weaponDamage.type,
+    damageType: handledDamage.type,
   });
 
   const icon =
@@ -143,12 +141,8 @@ export default function WeaponAttack({
     <EmptyRangeValue />
   );
 
-  const versatileDamage = weapon.properties.includes(WeaponProperty.VERSATILE)
-    ? getVersatileDamage(weaponGroup.damage)
-    : undefined;
-
   const damage = {
-    primary: getDamageEntry(weaponGroup.damage, "oneHanded"),
+    primary: getDamageEntry(weaponDamage, "oneHanded"),
     secondary: versatileDamage && getDamageEntry(versatileDamage, "twoHanded"),
   };
 

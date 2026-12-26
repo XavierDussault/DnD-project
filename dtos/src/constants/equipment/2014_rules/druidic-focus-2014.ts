@@ -25,7 +25,8 @@ const descriptionFr = (itemName: string) => ({
 });
 
 const base = {
-  image:"https://www.dndbeyond.com/content/1-1-108-0/skins/waterdeep/images/icons/equipment/druidic-focus.jpg",
+  image:
+    'https://www.dndbeyond.com/content/1-1-108-0/skins/waterdeep/images/icons/equipment/druidic-focus.jpg',
   canStack: true,
   equipmentType: EquipmentType.DRUIDIC_FOCUS,
   rarity: Rarity.COMMON,
@@ -48,8 +49,8 @@ export const DRUIDIC_FOCUSES_2014: Equipment[] = [
   {
     ...base,
     name: EquipmentName.TOTEM,
-    weight: 3,
-    cost: { value: 20, currency: MoneyType.GOLD },
+    weight: 0,
+    cost: { value: 1, currency: MoneyType.GOLD },
     descriptionEn: descriptionEn('totem'),
     descriptionFr: descriptionFr('un totem'),
   },

@@ -130,7 +130,7 @@ export default function ActionAttack({
   }, [action, text.feet]);
 
   const rangeCaption =
-    action.kind === "attack" && action.attack.reach ? "Reach" : undefined;
+    action.kind === "attack" && action.attack.reach ? text.reach : undefined;
 
   const icon = useMemo(() => {
     if (UNARMED_ACTION_NAMES.has(nameEn)) {

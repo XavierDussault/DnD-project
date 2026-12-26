@@ -44,7 +44,7 @@ export default function CharacterProficiencyBonus({ bonus, text }: Props) {
             <span>{bonus}</span>
           </span>
         </div>
-        <div className="font-roboto-condensed text-[11px] font-bold uppercase text-white md:relative md:inset-0 md:text-[13px] md:text-[#242528] lg:m-0">
+        <div className="font-roboto-condensed text-[11px] font-bold uppercase text-white md:relative md:inset-0 md:text-[13px] md:text-[#242528] lg:text-[11px]">
           {text.bottomLine}
         </div>
       </section>

@@ -7,6 +7,7 @@ import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
 import {
   WeaponCategory,
   WeaponGroupName,
+  WeaponType,
 } from "~dtos/enums/equipment/weapon-classification";
 import { getLanguagesChoices } from "~dtos/enums/languages/languages.options";
 import { SkillName } from "~dtos/enums/skill-name";
@@ -99,9 +100,10 @@ export const RANGER_2014: CharacterClass = {
           {
             quantity: 1,
             requireProficiency: false,
-            en: "any simple weapon",
-            fr: "n'importe quelle arme courante",
+            en: "any simple melee weapon",
+            fr: "n'importe quelle arme courante de mêlée",
             choices: getWeaponsChoices("equipment", 2, {
+              types: [WeaponType.MELEE],
               categories: [WeaponCategory.SIMPLE],
             }),
           },

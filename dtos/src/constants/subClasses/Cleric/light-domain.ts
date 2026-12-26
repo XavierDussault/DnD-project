@@ -124,7 +124,7 @@ export const LIGHT_DOMAIN: SubClass = {
             "Lorsque vous utilisez votre Canalisation d'énergie divine, vous pouvez maîtriser la lumière du soleil pour bannir les ténèbres et infliger des dégâts radiants à vos ennemis.",
           isGranted: true,
           range: 30,
-          sharedResourceId: SharedResourceId.CLERIC_CHANNEL_DIVINITY,
+          sharedResourceId: SharedResourceId.CHANNEL_DIVINITY,
         },
       ],
       descriptionEn: {

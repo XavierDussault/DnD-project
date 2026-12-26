@@ -4,47 +4,78 @@ import { ClassName } from "~dtos/enums/class-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
 import { getClassesAndSubclasses, getReferenceClass } from "./classNameUtils";
 
-const FULL_CASTERS = new Set([
-  ClassName.BARD,
-  ClassName.CLERIC,
-  ClassName.DRUID,
-  ClassName.SORCERER,
-  ClassName.WIZARD,
-]);
-const HALF_CASTERS_ROUND_DOWN = new Set([ClassName.PALADIN, ClassName.RANGER]);
-const HALF_CASTERS_ROUND_UP = new Set([ClassName.ARTIFICER]);
-const THIRD_CASTER_SUBCLASSES = new Set([
-  SubClassName.ELDRITCH_KNIGHT,
-  SubClassName.ARCANE_TRICKSTER,
-]);
+interface CasterProgression {
+  levelDivisor: number;
+  firstCastingLevel: number;
+  roundsUpInMulticlass?: boolean;
+}
 
-export function getSpellcastingCasterLevel(character: Character): number {
+const FULL_CASTER: CasterProgression = {
+  levelDivisor: 1,
+  firstCastingLevel: 1,
+};
+const HALF_CASTER: CasterProgression = {
+  levelDivisor: 2,
+  firstCastingLevel: 2,
+};
+const THIRD_CASTER: CasterProgression = {
+  levelDivisor: 3,
+  firstCastingLevel: 3,
+};
+
+const CLASS_PROGRESSIONS: Partial<Record<ClassName, CasterProgression>> = {
+  [ClassName.ARTIFICER]: {
+    levelDivisor: 2,
+    firstCastingLevel: 1,
+    roundsUpInMulticlass: true,
+  },
+  [ClassName.BARD]: FULL_CASTER,
+  [ClassName.CLERIC]: FULL_CASTER,
+  [ClassName.DRUID]: FULL_CASTER,
+  [ClassName.PALADIN]: HALF_CASTER,
+  [ClassName.RANGER]: HALF_CASTER,
+  [ClassName.SORCERER]: FULL_CASTER,
+  [ClassName.WIZARD]: FULL_CASTER,
+};
+
+const SUBCLASS_PROGRESSIONS: Partial<Record<SubClassName, CasterProgression>> =
+  {
+    [SubClassName.ARCANE_TRICKSTER]: THIRD_CASTER,
+    [SubClassName.ELDRITCH_KNIGHT]: THIRD_CASTER,
+  };
+
+function getCastingSources(character: Character) {
   const { characterClasses, subClasses } = getClassesAndSubclasses(character);
 
-  const mainLevels = characterClasses.reduce(
-    (sum, { characterClass, level }) => {
-      if (FULL_CASTERS.has(characterClass.type)) {
-        return sum + level;
-      }
-      if (HALF_CASTERS_ROUND_DOWN.has(characterClass.type)) {
-        return sum + Math.floor(level / 2);
-      }
-      if (HALF_CASTERS_ROUND_UP.has(characterClass.type)) {
-        return sum + Math.ceil(level / 2);
-      }
-      return sum;
-    },
-    0,
+  return [
+    ...characterClasses.map(({ characterClass, level }) => ({
+      level,
+      progression: CLASS_PROGRESSIONS[characterClass.type],
+    })),
+    ...subClasses.map(({ characterClass, level }) => ({
+      level,
+      progression: SUBCLASS_PROGRESSIONS[characterClass.name],
+    })),
+  ].filter(
+    (source): source is { level: number; progression: CasterProgression } =>
+      source.progression !== undefined &&
+      source.level >= source.progression.firstCastingLevel,
   );
+}
 
-  const subLevels = subClasses.reduce((sum, { characterClass, level }) => {
-    if (THIRD_CASTER_SUBCLASSES.has(characterClass.name)) {
-      return sum + Math.floor(level / 3);
-    }
-    return sum;
+export function getSpellcastingCasterLevel(character: Character): number {
+  const sources = getCastingSources(character);
+  const isSingleCaster = sources.length === 1;
+
+  return sources.reduce((total, { level, progression }) => {
+    const casterLevel = level / progression.levelDivisor;
+    return (
+      total +
+      (isSingleCaster || progression.roundsUpInMulticlass
+        ? Math.ceil(casterLevel)
+        : Math.floor(casterLevel))
+    );
   }, 0);
-
-  return mainLevels + subLevels;
 }
 
 export function getPactMagicWarlockLevel(character: Character): number {

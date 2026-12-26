@@ -66,6 +66,7 @@ export default interface CharacterInventoryText {
   hideContents: string;
   manageCoins: string;
   myCoins: string;
+  lifestyleExpenses: string;
   attunedItems: string;
   itemsRequiringAttunement: string;
   noItemsToAttune: string;

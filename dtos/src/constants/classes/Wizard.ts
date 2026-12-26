@@ -257,7 +257,7 @@ export const WIZARD_2014: CharacterClass = {
     },
     {
       name: ClassFeatureName.ARCANE_RECOVERY,
-      levels: [2],
+      levels: [1],
       actionGrants: [
         {
           kind: "action",
@@ -377,7 +377,7 @@ export const WIZARD_2014: CharacterClass = {
           upgrades: { level: 0, times: 2 },
           uses: {
             amount: 1,
-            recharge: SlotRecharge.LONG_REST,
+            recharge: SlotRecharge.SHORT_REST,
             rechargeAmount: "all",
           },
         },

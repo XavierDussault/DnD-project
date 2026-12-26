@@ -26,6 +26,17 @@ export function findReferenceSubClass(
   );
 }
 
+export function findChosenSubclass(
+  { classSelection }: Choices,
+  { subclasses }: CharacterClass,
+): SubClass | undefined {
+  return subclasses.find(({ name }) =>
+    classSelection.some(
+      ({ id, value }) => id.includes("subclass") && value === name,
+    ),
+  );
+}
+
 export function getReferenceClass(
   character: Character,
   className: ClassName,

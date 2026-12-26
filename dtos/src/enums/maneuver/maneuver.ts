@@ -368,7 +368,7 @@ export const GRAPPLING_STRIKE: Maneuver = {
       actionTime: TimeUnit.BONUS_ACTION,
       isGranted: true,
       nameEn: "Grappling Strike",
-      nameFr: "Lancer aggripant",
+      nameFr: "Lancer agrippant",
       shortDescriptionEn:
         "Immediately after you hit a creature with a melee attack on your turn, you can expend one superiority die and then try to grapple the target as a bonus action.",
       shortDescriptionFr:

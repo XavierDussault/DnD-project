@@ -62,7 +62,7 @@ export default function CharacterProficiencies({
           className="h-75 cursor-pointer py-3 md:relative md:overflow-y-auto"
         />
         <div className="md:bottom-1.25 mt-auto text-center font-roboto-condensed text-sm font-bold uppercase md:absolute md:inset-x-0 md:flex md:justify-center md:bg-none md:p-0 md:text-[13px]">
-          <Tippy content="Manage" className="inline-flex items-center">
+          <Tippy content={text.manage} className="inline-flex items-center">
             <span className="align-middlen relative inline-flex cursor-pointer">
               {text.proficienciesAndTraining}
             </span>

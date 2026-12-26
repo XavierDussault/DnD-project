@@ -27,6 +27,7 @@ import { SpeciesName } from '~dtos/enums/species/species-name';
 import { Background } from '~dtos/types/background.type';
 import { CharacterClass } from '~dtos/types/character-class.type';
 import { Specie, SpecieCore } from '~dtos/types/species.type';
+import { findReferenceClass } from '~dtos/utils/classNameUtils';
 import { createCharacterFixture } from '../domain/character-fixture';
 import {
   createCharacterClassFixture,
@@ -378,9 +379,60 @@ describe('CharacterProficiencyService', () => {
     });
   });
 
+  describe('multiclass proficiencies', () => {
+    it('should grant only the multiclass proficiencies of an additional class', () => {
+      const character = createCharacterFixture({
+        classes: [
+          { name: ClassName.WIZARD, level: 1, edition: 2014 },
+          { name: ClassName.FIGHTER, level: 1, edition: 2014 },
+        ],
+      });
+
+      proficiencyService.addClassProficiencies(
+        character,
+        findReferenceClass(ClassName.FIGHTER),
+      );
+
+      expect(character.proficiencies.armor).toEqual([
+        ArmorType.LIGHT,
+        ArmorType.MEDIUM,
+        ArmorType.SHIELDS,
+      ]);
+      expect(character.proficiencies.weapons).toEqual([
+        WeaponCategory.SIMPLE,
+        WeaponCategory.MARTIAL,
+      ]);
+      expect(character.proficiencies.savingThrows).toEqual([]);
+    });
+
+    it('should grant every proficiency of the first class', () => {
+      const character = createCharacterFixture({
+        classes: [{ name: ClassName.FIGHTER, level: 1, edition: 2014 }],
+      });
+
+      proficiencyService.addClassProficiencies(
+        character,
+        findReferenceClass(ClassName.FIGHTER),
+      );
+
+      expect(character.proficiencies.armor).toContain(ArmorType.HEAVY);
+      expect(character.proficiencies.savingThrows).toEqual([
+        Ability.STRENGTH,
+        Ability.CONSTITUTION,
+      ]);
+    });
+  });
+
   describe('clearClassProficiencies', () => {
     let referenceClass: CharacterClass;
     let characterProficiencies: Proficiencies;
+
+    const takeClassChoices = (character: Character) => {
+      const removedChoices = character.choices.classSelection;
+      character.choices.classSelection = [];
+      return removedChoices;
+    };
+
     beforeEach(() => {
       referenceClass = createCharacterClassFixture({
         proficiencies: {
@@ -415,7 +467,11 @@ describe('CharacterProficiencyService', () => {
       const character = createCharacterFixture({
         proficiencies: characterProficiencies,
       });
-      proficiencyService.clearClassProficiencies(character, referenceClass);
+      proficiencyService.clearClassProficiencies(
+        character,
+        referenceClass,
+        takeClassChoices(character),
+      );
 
       expect(character.proficiencies.armor).toEqual([]);
       expect(character.proficiencies.weapons).toEqual([]);
@@ -439,7 +495,11 @@ describe('CharacterProficiencyService', () => {
         },
       });
 
-      proficiencyService.clearClassProficiencies(character, referenceClass);
+      proficiencyService.clearClassProficiencies(
+        character,
+        referenceClass,
+        takeClassChoices(character),
+      );
 
       expect(character.proficiencies.armor).toEqual([ArmorType.LIGHT]);
       expect(character.proficiencies.weapons).toEqual([WeaponCategory.MARTIAL]);
@@ -464,7 +524,11 @@ describe('CharacterProficiencyService', () => {
         },
       });
 
-      proficiencyService.clearClassProficiencies(character, referenceClass);
+      proficiencyService.clearClassProficiencies(
+        character,
+        referenceClass,
+        takeClassChoices(character),
+      );
 
       expect(character.proficiencies.armor).toEqual([]);
       expect(character.proficiencies.weapons).toEqual([]);
@@ -493,7 +557,11 @@ describe('CharacterProficiencyService', () => {
         },
       });
 
-      proficiencyService.clearClassProficiencies(character, referenceClass);
+      proficiencyService.clearClassProficiencies(
+        character,
+        referenceClass,
+        takeClassChoices(character),
+      );
 
       expect(character.proficiencies.armor).toEqual([]);
       expect(character.proficiencies.weapons).toEqual([]);
@@ -518,7 +586,11 @@ describe('CharacterProficiencyService', () => {
         species: { name: SpeciesName.HIGH_ELF, edition: 2014 },
       });
 
-      proficiencyService.clearClassProficiencies(character, referenceClass);
+      proficiencyService.clearClassProficiencies(
+        character,
+        referenceClass,
+        takeClassChoices(character),
+      );
 
       expect(character.proficiencies.armor).toEqual([]);
       expect(character.proficiencies.weapons).toEqual([

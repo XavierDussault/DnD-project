@@ -1,14 +1,10 @@
 import EquipmentCardText from "@/locales/interfaces/CharacterBuilder/Equipment/EquipmentCardText";
-import useWeaponAttackModifier from "@/pages/dashboard/Characters/hooks/useWeaponAttackModifier";
+import useWeaponAttackProfile from "@/pages/dashboard/Characters/hooks/useWeaponAttackProfile";
 import DamageTypeIcon from "@/pages/dashboard/Characters/partials/DamageTypeIcon";
 import DetailRow from "@/pages/dashboard/Characters/partials/summary/slideovers/featuresAndTraits/DetailRow";
-import {
-  formatDamage,
-  getVersatileDamage,
-} from "@/pages/dashboard/Characters/utils/attackFormatUtils";
+import { formatDamage } from "@/pages/dashboard/Characters/utils/attackFormatUtils";
 import { Weapon } from "~dtos/constants/equipment/equipment";
 import { Character } from "~dtos/dto/character-dto";
-import { WeaponProperty } from "~dtos/enums/equipment/weapon-classification";
 
 interface Props {
   readonly weapon: Weapon;
@@ -30,11 +26,10 @@ export default function WeaponPropertiesSection({
   text,
   character,
 }: Props) {
-  const abilityModifier = useWeaponAttackModifier(character, weapon);
-  const isVersatile = weapon.properties.includes(WeaponProperty.VERSATILE);
-  const versatileDamage = isVersatile
-    ? getVersatileDamage(weapon.weaponGroup.damage)
-    : undefined;
+  const { abilityModifier, damage, versatileDamage } = useWeaponAttackProfile(
+    character,
+    weapon,
+  );
 
   return (
     <>
@@ -56,7 +51,7 @@ export default function WeaponPropertiesSection({
       )}
 
       <DetailRow label={text.damage}>
-        {formatDamage(weapon.weaponGroup.damage, abilityModifier)}
+        {formatDamage(damage, abilityModifier)}
         {versatileDamage && (
           <span className="ml-1.25 text-[#75838b]">
             ({formatDamage(versatileDamage, abilityModifier)})

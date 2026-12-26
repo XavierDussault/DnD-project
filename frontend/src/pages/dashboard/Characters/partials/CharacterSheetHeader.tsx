@@ -27,27 +27,27 @@ export default function CharacterSheetHeader({
   text,
 }: Props) {
   const { isSmallSize, isMediumSize } = useScreenSize();
-  const { maxHitPoints } = useCharacterHealth(character);
+  const { totalHitPoints } = useCharacterHealth(character);
   return (
     <div className="z-100 md:max-w-172 lg:max-w-226 xl:max-w-310 xl:pl-22.5 fixed inset-x-0 top-20 md:absolute md:top-0 md:z-0 md:mx-auto">
       <div className="z-2 h-18 py-1.25 md:min-w-auto md:px-5.5 md:h-26 lg:px-1.25 lg:h-27.5 lg:min-w-75 relative flex min-w-0 flex-1 items-center justify-between bg-[#333] px-2 font-roboto-condensed text-white md:z-0 md:bg-transparent md:pb-0 md:pt-2.5 lg:pb-2">
         <CharacterBaseInfos
           character={character}
           characterSheet={characterSheet}
-          deadText={text.hitPoints.dead}
+          text={text.baseInfos}
         />
         <div className="flex flex-col gap-4 sm:flex-row">
           <ShortRestButton
             character={character}
             characterSheet={characterSheet}
             equippedItems={equippedItems}
-            maxHitPoints={maxHitPoints}
+            maxHitPoints={totalHitPoints}
             text={text}
           />
           <LongRestButton
             character={character}
             characterSheet={characterSheet}
-            maxHitPoints={maxHitPoints}
+            maxHitPoints={totalHitPoints}
             text={text}
           />
         </div>

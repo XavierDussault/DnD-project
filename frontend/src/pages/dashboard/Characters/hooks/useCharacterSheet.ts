@@ -32,6 +32,7 @@ function useCharacterSheet(characterSheetId = "") {
   } = useQuery({
     queryKey: QUERY_KEY,
     queryFn: () => getCharacterSheet(characterSheetId),
+    enabled: Boolean(characterSheetId),
     staleTime: 1000 * 60 * 10,
     retry(failureCount, newError: AxiosError) {
       return newError.response?.status !== 403 && failureCount < 2;

@@ -23,6 +23,7 @@ export const CharacterBackgroundTextEn: CharacterBackgroundText = {
     names: BackgroundNameTextEn,
     feature: "Feature",
     featureNames: BackgroundFeatureNameTextEn,
+    suggestedCharacteristics: "Suggested Characteristics",
     noBackgroundFeature:
       "Your character's background feature will display in this section once chosen.",
     skills: SkillNameTextEn,

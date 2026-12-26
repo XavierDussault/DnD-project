@@ -101,7 +101,7 @@ export const LIFE_DOMAIN: SubClass = {
           shortDescriptionFr:
             "Comme action, vous pouvez utiliser votre Canalisation d'énergie divine pour soigner les blessés graves. Comme action, vous présentez votre symbole sacré et invoquez une énergie curative qui peut restaurer un nombre de points de vie égal à cinq fois votre niveau de prêtre. Choisissez des créatures situées à moins de 30 pieds de vous, et répartissez ces points de vie entre elles. Cette capacité ne peut restaurer une créature qu'à la moitié de son maximum de points de vie. Vous ne pouvez pas l'utiliser sur un mort-vivant ou une créature artificielle.",
           isGranted: true,
-          sharedResourceId: SharedResourceId.CLERIC_CHANNEL_DIVINITY,
+          sharedResourceId: SharedResourceId.CHANNEL_DIVINITY,
         },
       ],
       descriptionEn: {

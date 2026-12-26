@@ -2,19 +2,19 @@ import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterS
 import parse from "html-react-parser";
 
 interface Props {
-  readonly dexterityModifier: number;
+  readonly initiativeModifier: number;
   readonly text: CharacterSheetText["initiative"];
   readonly hasAdvantage?: boolean;
   readonly hasDisadvantage?: boolean;
 }
 
 export default function InitiativeSlideoverContent({
-  dexterityModifier,
+  initiativeModifier,
   text,
   hasAdvantage = false,
   hasDisadvantage = false,
 }: Props) {
-  const initiativeScore = 10 + dexterityModifier;
+  const initiativeScore = 10 + initiativeModifier;
   const hasModifier = hasAdvantage !== hasDisadvantage;
 
   return (

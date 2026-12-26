@@ -36,6 +36,7 @@ const NO_EFFECTS: Record<keyof EquipmentEffects, undefined> = {
   diseaseImmunity: undefined,
   grantsSpeedType: undefined,
   initiativeAdvantage: undefined,
+  isLostInHeavyArmor: undefined,
   languages: undefined,
   minWalkSpeed: undefined,
   mirrorWalkSpeed: undefined,

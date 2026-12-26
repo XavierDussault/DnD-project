@@ -13,6 +13,8 @@ import { ConditionTextEn } from "./ConditionTextEn";
 import { ProficiencyLevelTextEn } from "./ProficiencyLevelTextEn";
 
 export const SkillsTextEn: SkillsText = {
+  proficiency: "Proficiency",
+  modifier: "Modifier",
   proficiencyAbbreviation: "Prof",
   modifierAbbreviation: "Mod",
   skillHeader: "Skill",

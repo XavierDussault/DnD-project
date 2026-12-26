@@ -488,6 +488,7 @@ export const RARE_ITEMS: Equipment[] = [
           ],
         ),
       ],
+      true,
     ),
     name: EquipmentName.CUBE_OF_FORCE,
     uses: {
@@ -638,7 +639,7 @@ export const RARE_ITEMS: Equipment[] = [
       requirement: { en: "medium armor", fr: "armures moyennes" },
     },
     {
-      name: EquipmentName.HORN_OF_VALHALLA_BRONZE,
+      name: EquipmentName.HORN_OF_VALHALLA_IRON,
       summoned: "5d4 + 5",
       rarity: Rarity.LEGENDARY,
       requirement: { en: "martial weapons", fr: "armes de guerre" },

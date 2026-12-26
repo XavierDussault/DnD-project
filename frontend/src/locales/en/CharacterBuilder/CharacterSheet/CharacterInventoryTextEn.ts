@@ -89,6 +89,7 @@ export const CharacterInventoryTextEn: CharacterInventoryText = {
   hideContents: "Hide Contents",
   manageCoins: "Manage Coins",
   myCoins: "My Coins",
+  lifestyleExpenses: "Lifestyle Expenses",
   attunedItems: "Attuned Items",
   itemsRequiringAttunement: "Items Requiring Attunement",
   noItemsToAttune:

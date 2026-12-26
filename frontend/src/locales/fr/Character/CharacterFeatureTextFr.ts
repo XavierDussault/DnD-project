@@ -577,7 +577,7 @@ export const ClassFeatureTextFr: ClassFeatureText = {
   [SubClassFeatureName.GIFT_OF_THE_SEA]: "Faveur de la mer",
   [SubClassFeatureName.OCEANIC_SOUL]: "Âme océanique",
   [SubClassFeatureName.GUARDIAN_COIL]: "Tentacule gardien",
-  [SubClassFeatureName.GRASPING_TENTACLES]: "Tentacules aggripants",
+  [SubClassFeatureName.GRASPING_TENTACLES]: "Tentacules agrippants",
   [SubClassFeatureName.FATHOMLESS_PLUNGE]: "Plongeon abyssal",
   [SubClassFeatureName.DARK_ONES_BLESSING]: "Bénédiction du ténébreux",
   [SubClassFeatureName.DARK_ONES_OWN_LUCK]: "Chance du ténébreux",

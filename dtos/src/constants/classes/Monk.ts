@@ -1,3 +1,4 @@
+import { Character } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
@@ -221,9 +222,9 @@ export const MONK_2014: CharacterClass = {
             "Une frappe à mains nues supplémentaire après une attaque à mains nues ou avec une arme de moine.",
           attack: {
             attackAbility: Ability.DEXTERITY,
-            damageDice: (level: number) =>
+            damageDice: (character: Character) =>
               getDamageDiceByTable(
-                level,
+                getClassLevel(character, ClassName.MONK),
                 "martialArts",
                 DamageType.BLUDGEONING,
                 MONK_2014.table,
@@ -282,9 +283,9 @@ export const MONK_2014: CharacterClass = {
             "Après avoir effectué l'action Attaque à votre tour, vous pouvez dépenser 1 point de ki pour effectuer deux frappes à mains nues en guise d'action bonus.",
           attack: {
             attackAbility: Ability.DEXTERITY,
-            damageDice: (level: number) =>
+            damageDice: (character: Character) =>
               getDamageDiceByTable(
-                level,
+                getClassLevel(character, ClassName.MONK),
                 "martialArts",
                 DamageType.BLUDGEONING,
                 MONK_2014.table,
@@ -461,9 +462,9 @@ export const MONK_2014: CharacterClass = {
           attack: {
             range: { normal: 20, long: 60 },
             attackAbility: Ability.DEXTERITY,
-            damageDice: (level: number) =>
+            damageDice: (character: Character) =>
               getDamageDiceByTable(
-                level,
+                getClassLevel(character, ClassName.MONK),
                 "martialArts",
                 DamageType.BLUDGEONING,
                 MONK_2014.table,

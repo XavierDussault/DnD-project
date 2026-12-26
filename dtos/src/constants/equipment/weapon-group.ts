@@ -36,7 +36,7 @@ export const BLOWGUN: WeaponGroup = {
   category: WeaponCategory.MARTIAL,
   cost: { value: 10, currency: MoneyType.GOLD },
   damage: { value: 1, type: DamageType.PIERCING },
-  weight: 3,
+  weight: 1,
   range: { min: 25, max: 100 },
   properties: [WeaponProperty.AMMUNITION, WeaponProperty.LOADING],
   descriptionEn: {
@@ -68,6 +68,7 @@ export const DAGGER: WeaponGroup = {
   damage: { value: { amount: 1, dieValue: 4 }, type: DamageType.PIERCING },
   weight: 1,
   reach: 5,
+  range: { min: 20, max: 60 },
   properties: [
     WeaponProperty.FINESSE,
     WeaponProperty.LIGHT,
@@ -421,6 +422,7 @@ export const TRIDENT: WeaponGroup = {
   damage: { value: { amount: 1, dieValue: 6 }, type: DamageType.PIERCING },
   weight: 4,
   reach: 5,
+  range: { min: 20, max: 60 },
   properties: [WeaponProperty.VERSATILE, WeaponProperty.THROWN],
   descriptionEn: {
     paragraphs: [{ content: [descriptionEn(WeaponGroupName.TRIDENT)] }],
@@ -481,7 +483,12 @@ export const LONGBOW: WeaponGroup = {
   damage: { value: { amount: 1, dieValue: 8 }, type: DamageType.PIERCING },
   weight: 2,
   range: { min: 150, max: 600 },
-  properties: [WeaponProperty.AMMUNITION, WeaponProperty.RANGE],
+  properties: [
+    WeaponProperty.AMMUNITION,
+    WeaponProperty.HEAVY,
+    WeaponProperty.RANGE,
+    WeaponProperty.TWO_HANDED,
+  ],
   descriptionEn: {
     paragraphs: [{ content: [descriptionEn(WeaponGroupName.LONGBOW)] }],
   },

@@ -3,6 +3,9 @@ import { useMemo } from "react";
 import { Character } from "~dtos/dto/character-dto";
 import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { Inventory } from "~dtos/dto/inventory";
+import { DRACONIC_ANCESTRIES } from "~dtos/enums/draconic-ancestry/draconicAncestry";
+import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
+import { getChosenOptions } from "~dtos/utils/commonUtils";
 import { getActiveEquipment } from "~dtos/utils/equipmentUtils";
 import { groupCharacterDefenses } from "../utils/defenseUtils";
 import useCharacterClasses from "./useCharacterClasses";
@@ -20,6 +23,22 @@ export default function useCharacterDefenses(
     magicalSleepImmunityFeature,
     diseaseImmunityFeature,
   } = useCharacterSpecies(character);
+
+  const resistantSpeciesFeatures = useMemo(() => {
+    const chosenColors = getChosenOptions(
+      character,
+      SpeciesFeatureName.DRACONIC_ANCESTRY,
+    );
+    const damageResistance = DRACONIC_ANCESTRIES.filter(({ color }) =>
+      chosenColors.has(color),
+    ).map(({ damageType }) => ({ type: damageType }));
+
+    return speciesFeatures.map((feature) =>
+      feature.name === SpeciesFeatureName.DRACONIC_ANCESTRY
+        ? { ...feature, damageResistance }
+        : feature,
+    );
+  }, [character, speciesFeatures]);
 
   const classLevels = useCharacterClasses(character);
 
@@ -61,7 +80,7 @@ export default function useCharacterDefenses(
         damageVulnerabilityEquipment,
         conditionImmunityEquipment,
         diseaseImmunityEquipment,
-        speciesFeatures,
+        speciesFeatures: resistantSpeciesFeatures,
         magicalSleepImmunityFeature,
         diseaseImmunityFeature,
         text,
@@ -81,7 +100,7 @@ export default function useCharacterDefenses(
       conditionImmunityEquipment,
       diseaseImmunityEquipment,
       classLevels,
-      speciesFeatures,
+      resistantSpeciesFeatures,
       magicalSleepImmunityFeature,
       diseaseImmunityFeature,
       text,

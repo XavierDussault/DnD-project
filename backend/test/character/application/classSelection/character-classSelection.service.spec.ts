@@ -16,7 +16,7 @@ describe('CharacterClassSelectionService', () => {
   let classService: CharacterClassSelectionService;
   const choiceService = {
     removeHigherLevelChoices: jest.fn(),
-    clearAllSectionChoices: jest.fn(),
+    removeClassChoices: jest.fn().mockReturnValue([]),
     removeInvalidChoices: jest.fn(),
   };
   const proficiencyService = {
@@ -243,13 +243,65 @@ describe('CharacterClassSelectionService', () => {
 
       expect(character.classes).toHaveLength(0);
       expect(proficiencyService.clearClassProficiencies).toHaveBeenCalled();
-      expect(choiceService.clearAllSectionChoices).toHaveBeenCalledWith(
+      expect(choiceService.removeClassChoices).toHaveBeenCalledWith(
         character,
-        'classSelection',
+        ClassName.CLERIC,
       );
       expect(character.spells).toEqual([]);
       expect(character.spellbook).toEqual([]);
     });
+  });
+  describe('multiclass removal', () => {
+    it('should keep the spells of the remaining class and grant it the first class proficiencies', async () => {
+      const wizardSpell = {
+        spell: findReferenceSpell(SpellName.FIREBALL, 2014),
+        className: ClassName.WIZARD,
+      };
+      const clericSpell = {
+        spell: findReferenceSpell(SpellName.CURE_WOUNDS, 2014),
+        className: ClassName.CLERIC,
+      };
+      const character = createCharacterFixture({
+        classes: [
+          { name: ClassName.CLERIC, level: 2, edition: 2014 },
+          { name: ClassName.WIZARD, level: 5, edition: 2014 },
+        ],
+        spells: [clericSpell, wizardSpell],
+        spellbook: [wizardSpell],
+      });
+
+      await classService.removeCharacterClass(character, ClassName.CLERIC);
+
+      expect(character.spells).toEqual([wizardSpell]);
+      expect(character.spellbook).toEqual([wizardSpell]);
+      expect(character.maxLevel).toBe(5);
+      expect(proficiencyService.addClassProficiencies).toHaveBeenCalledWith(
+        character,
+        expect.objectContaining({ type: ClassName.WIZARD }),
+      );
+    });
+  });
+  describe('level decrease', () => {
+    it.each([
+      { maxLevel: 5, expectedLevel: 4, scenario: 'reached by its classes' },
+      { maxLevel: 8, expectedLevel: 8, scenario: 'above its classes' },
+    ])(
+      'should set the level to $expectedLevel when it was $scenario',
+      async ({ maxLevel, expectedLevel }) => {
+        const character = createCharacterFixture({
+          classes: [{ name: ClassName.FIGHTER, level: 5, edition: 2014 }],
+          maxLevel,
+        });
+
+        await classService.updateCharacterClassLevel(
+          character,
+          ClassName.FIGHTER,
+          4,
+        );
+
+        expect(character.maxLevel).toBe(expectedLevel);
+      },
+    );
   });
   describe('learnSpell', () => {
     it('should learn a spell and add it twice if cantrip', async () => {

@@ -11,6 +11,7 @@ import { InventoryService } from 'src/equipment/application/inventory.service';
 import { CannotUpdateItemException } from 'src/equipment/domain/exceptions/cannot-update-item-exception';
 import { InventoryNotFoundException } from 'src/equipment/domain/exceptions/inventory-not-found-exception';
 import { NeedQuantityToAddException } from 'src/equipment/domain/exceptions/need-quantity-to-add-exception';
+import { TooManyAttunedItemsException } from 'src/equipment/domain/exceptions/too-many-attuned-items-exception';
 import { InventoryRepository } from 'src/equipment/domain/inventory-repository';
 import { createAccountFixture } from 'test/account/domain/account.fixture';
 import { composeMockers, overrideDb } from 'test/module-fixtures';
@@ -368,6 +369,36 @@ describe('InventoryService', () => {
         isEquipped: true,
         chargeUsed: 1,
       });
+    });
+
+    it('should count the attuned items inside containers', async () => {
+      const createItem = (id: string, isAttuned: boolean) => ({
+        id,
+        name: 'Ring of Protection',
+        quantity: 1,
+        isEquipped: false,
+        isAttuned,
+        isContainer: false,
+      });
+      const inventory = createInventoryFixture();
+      inventory.items = [
+        createItem('new-item', false),
+        createItem('first', true),
+        {
+          ...createItem('bag', false),
+          isContainer: true,
+          content: [createItem('second', true), createItem('third', true)],
+        },
+      ];
+      inventoryRepository.findById.mockResolvedValue(inventory);
+
+      await expect(
+        inventoryService.updateInventoryItem(USER_ID, inventory.id, {
+          inventoryId: inventory.id,
+          itemId: 'new-item',
+          isAttuned: true,
+        }),
+      ).rejects.toThrow(TooManyAttunedItemsException);
     });
 
     it('should move item to a new parent container when newParentId is provided', async () => {
