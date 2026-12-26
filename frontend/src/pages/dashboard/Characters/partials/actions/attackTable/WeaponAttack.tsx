@@ -18,7 +18,10 @@ import {
   WeaponProperty,
   WeaponType,
 } from "~dtos/enums/equipment/weapon-classification";
-import { getTotalProficiencyBonus } from "~dtos/utils/equipmentUtils";
+import {
+  getEquipmentWeaponDamageBonus,
+  getTotalProficiencyBonus,
+} from "~dtos/utils/equipmentUtils";
 import useWeaponAttackModifier from "../../../hooks/useWeaponAttackModifier";
 import {
   formatDamage,
@@ -85,6 +88,7 @@ export default function WeaponAttack({
       weapon,
       character,
       characterSheet,
+      equippedItems,
     );
     return (
       abilityModifier +
@@ -100,7 +104,10 @@ export default function WeaponAttack({
     attackBonus,
   ]);
 
-  const weaponDamageBonus = abilityModifier + (damageBonus ?? 0);
+  const weaponDamageBonus =
+    abilityModifier +
+    (damageBonus ?? 0) +
+    getEquipmentWeaponDamageBonus(weapon, equippedItems);
 
   const icon =
     weaponGroup.type === WeaponType.MELEE ? (

@@ -75,13 +75,10 @@ export default function CharacterSenses({
 
     if (characterSheet?.senses) {
       Object.values(SightType).forEach((sight) => {
-        const sense = characterSheet.senses[sight];
-        if (sense.range || character.sight?.[sight]) {
-          senses.push(
-            `${text.sightsTypes[sight]} ${
-              sense.range || character.sight[sight]
-            } ft.`,
-          );
+        const range =
+          characterSheet.senses[sight].range || characterSight[sight];
+        if (range) {
+          senses.push(`${text.sightsTypes[sight]} ${range} ft.`);
         }
       });
     }

@@ -12,7 +12,10 @@ import { Rarity } from "~dtos/enums/equipment/rarity";
 import { MoneyType } from "~dtos/enums/money-type";
 import { Vehicle } from "~dtos/types/tool.type";
 import { getReferenceBuff } from "~dtos/utils/buffsUtils";
-import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
+import {
+  getEquipmentWeaponProficiencies,
+  getReferenceEquipment,
+} from "~dtos/utils/equipmentUtils";
 import { formatArmor } from "../../ClassName/utils/classUtils";
 
 export const ROOT_CONTAINER_ID = "ROOT";
@@ -369,6 +372,7 @@ export function checkWeaponProficiency(
   equipment: Equipment,
   character: Character,
   characterSheet: CharacterSheet,
+  equippedItems: Inventory["items"] = [],
 ): boolean {
   const weapon = equipment as Weapon;
   return (
@@ -376,6 +380,9 @@ export function checkWeaponProficiency(
     character.proficiencies.weapons.includes(weapon.weaponGroup.name) ||
     characterSheet.proficiencies.weapons.some(
       (proficiency) => proficiency.name === weapon.weaponGroup.name,
+    ) ||
+    getEquipmentWeaponProficiencies(equippedItems).includes(
+      weapon.weaponGroup.name,
     )
   );
 }
