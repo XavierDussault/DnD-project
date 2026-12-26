@@ -1,6 +1,4 @@
-import { Damage } from "~dtos/dto/damage";
-import Money from "~dtos/dto/money";
-import DescriptionText from "~dtos/utils/DescriptionText";
+import { WeaponGroup } from "~dtos/types/weapon-group.type";
 import { DamageType } from "../../enums/damage-type";
 import {
   WeaponCategory,
@@ -9,18 +7,6 @@ import {
   WeaponType,
 } from "../../enums/equipment/weapon-classification";
 import { MoneyType } from "../../enums/money-type";
-
-export interface WeaponGroup extends DescriptionText {
-  name: WeaponGroupName;
-  type: WeaponType;
-  category: WeaponCategory;
-  cost: Money;
-  damage: Damage;
-  weight: number;
-  properties: WeaponProperty[];
-  reach?: number;
-  range?: { min: number; max: number };
-}
 
 const descriptionEn = (name: string) =>
   `Proficiency with a ${name} allows you to add your proficiency bonus to the attack roll for any attack you make with it.`;
@@ -49,7 +35,7 @@ export const BLOWGUN: WeaponGroup = {
   type: WeaponType.RANGED,
   category: WeaponCategory.MARTIAL,
   cost: { value: 10, currency: MoneyType.GOLD },
-  damage: { value: { amount: 1, dieValue: 1 }, type: DamageType.PIERCING },
+  damage: { value: 1, type: DamageType.PIERCING },
   weight: 3,
   range: { min: 25, max: 100 },
   properties: [WeaponProperty.AMMUNITION, WeaponProperty.LOADING],

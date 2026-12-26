@@ -1,23 +1,18 @@
 import CharacterClassText from "@/locales/interfaces/Character/CharacterClassText";
 import ManageHpModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ManageHpModalText";
-import {
-  getFixedHp,
-  getTotalAverageHp,
-  getTotalPossibleHp,
-} from "@/pages/dashboard/Characters/utils/utils";
+import useCharacterHealth from "@/pages/dashboard/Characters/hooks/useCharacterHealth";
 import { Character } from "~dtos/dto/character-dto";
 
 interface Props {
   readonly text: ManageHpModalText["description"];
-  readonly character?: Character;
+  readonly character: Character;
   readonly classNames: CharacterClassText;
 }
 
-function HpModalDescription({
-  text,
-  character = undefined,
-  classNames,
-}: Props) {
+function HpModalDescription({ text, character, classNames }: Props) {
+  const { fixedHp, totalAverageHp, totalPossibleHp } =
+    useCharacterHealth(character);
+
   return (
     character && (
       <div className="my-5 flex border-y border-y-[#f1f1f1] py-5">
@@ -42,19 +37,19 @@ function HpModalDescription({
             <span className="mr-2 font-roboto-condensed font-bold">
               {text.potentialValues.totalFixed}:
             </span>
-            <span>{getFixedHp(character)}</span>
+            <span>{fixedHp}</span>
           </div>
           <div>
             <span className="mr-2 font-roboto-condensed font-bold">
               {text.potentialValues.totalAverage}:
             </span>
-            <span>{getTotalAverageHp(character)}</span>
+            <span>{totalAverageHp}</span>
           </div>
           <div>
             <span className="mr-2 font-roboto-condensed font-bold">
               {text.potentialValues.totalPossible}:
             </span>
-            <span>{getTotalPossibleHp(character)}</span>
+            <span>{totalPossibleHp}</span>
           </div>
         </div>
       </div>

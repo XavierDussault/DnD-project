@@ -1,15 +1,17 @@
 import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
-import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
-import { useState } from "react";
-import { Feature } from "~dtos/constants/classes/character-class";
 import { ClassName } from "~dtos/enums/class-name";
-import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
-import { OptionGroup } from "~dtos/types/options";
-import OptionSelect from "../OptionSelect";
-import Paragraph from "../Paragraph";
+import { Feature } from "~dtos/types/character-class.type";
+import { OptionGroup } from "~dtos/types/options.type";
+import { getIsMissingValue } from "../../builder.utils";
 import ToggableBody from "../ToggableBody";
+import { useFeatureCollapsible } from "../useFeatureCollapsible";
+import ClassFeatureDescription from "./ClassFeatureDescription";
 import ClassFeatureHeader from "./partials/ClassFeature/ClassFeatureHeader";
 import { useCharacterClassContext } from "./partials/hooks/useCharacterClassContext";
+import {
+  buildClassOptionId,
+  isClassGroupActive,
+} from "./utils/classOptionsUtils";
 
 interface Props {
   readonly feature: Feature;
@@ -19,37 +21,28 @@ interface Props {
   readonly optionsGroup?: OptionGroup[];
 }
 
-function ClassFeature({
+export default function ClassFeature({
   feature,
-  characterClassName = undefined,
+  characterClassName,
   lang,
   text,
   optionsGroup = [],
 }: Props) {
   const { character, classLevel } = useCharacterClassContext();
+  const { isOpen, onOpen } = useFeatureCollapsible();
 
-  const { updateChoice } = useCharacter(character?.id);
-
-  const [isOpen, setIsOpen] = useState(false);
-
-  const handleSelectChange = (updateChoiceRequest: UpdateChoiceRequest) => {
-    updateChoice(updateChoiceRequest);
-  };
-  const descriptions =
-    lang === "en" ? feature.descriptionEn : feature.descriptionFr;
-
-  const isMissingValue = optionsGroup.some((optionGroup, index) => {
-    const upgradeLevel = optionGroup.upgrades.level ?? 0;
-    return (
-      upgradeLevel <= (classLevel?.level ?? 0) &&
-      Array.from({ length: optionGroup.upgrades.times }).some((_, i) => {
-        const id = `${optionGroup.type}.${characterClassName}.${feature.name}.lv${upgradeLevel}.${index}.${i}`;
-        const selectedChoice = character?.choices.classSelection.find(
-          (choice) => choice.id === id,
-        );
-        return !selectedChoice?.value;
-      })
-    );
+  const isMissingValue = getIsMissingValue({
+    optionsGroup,
+    selectedChoices: character?.choices.classSelection,
+    isGroupActive: (group) => isClassGroupActive(group, classLevel?.level),
+    buildId: (group, groupIndex, choiceIndex) =>
+      buildClassOptionId(
+        group,
+        characterClassName,
+        feature.name,
+        groupIndex,
+        choiceIndex,
+      ),
   });
 
   return (
@@ -59,49 +52,21 @@ function ClassFeature({
         classLevel={classLevel}
         text={text}
         optionsGroup={optionsGroup}
-        onOpen={(value) => setIsOpen(value)}
+        onOpen={onOpen}
         isOpen={isOpen}
         isMissingValue={isMissingValue}
       />
       <ToggableBody isOpen={isOpen}>
-        <>
-          <div>
-            <div>
-              {descriptions.paragraphs.map((paragraph, index) => (
-                <Paragraph
-                  key={`classfeat-paragraph-${lang}-${index}`}
-                  paragraph={paragraph}
-                />
-              ))}
-            </div>
-          </div>
-          {optionsGroup.map((optionGroup, index) => {
-            const upgradeLevel = optionGroup.upgrades.level ?? 0;
-            return (
-              upgradeLevel <= (classLevel?.level ?? 0) && (
-                <div
-                  key={`${optionGroup.section}-${optionGroup.type}.lv${upgradeLevel}.${index}`}
-                >
-                  {Array.from({ length: optionGroup.upgrades.times }).map(
-                    (_, i) => (
-                      <OptionSelect
-                        id={`${optionGroup?.type}.${characterClassName}.${feature.name}.lv${upgradeLevel}.${index}.${i}`}
-                        key={`${optionGroup.section}-${optionGroup.type}.lv${upgradeLevel}[${i}]`}
-                        lang={lang}
-                        optionGroup={optionGroup}
-                        text={text.select}
-                        character={character}
-                        onSelectionChange={(value) => handleSelectChange(value)}
-                      />
-                    ),
-                  )}
-                </div>
-              )
-            );
-          })}
-        </>
+        <ClassFeatureDescription
+          character={character}
+          feature={feature}
+          characterClassName={characterClassName}
+          lang={lang}
+          text={text}
+          optionsGroup={optionsGroup}
+          isGroupVisible={(g) => isClassGroupActive(g, classLevel?.level)}
+        />
       </ToggableBody>
     </div>
   );
 }
-export default ClassFeature;

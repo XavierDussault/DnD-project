@@ -1,10 +1,8 @@
 import CharacteristicsText from "@/locales/interfaces/CharacterBuilder/Background/CharacteristicsText";
+import { TraitTextFr } from "./TraitTextFr";
 
 export const CharacteristicsTextFr: CharacteristicsText = {
-  personality: "Personnalité",
-  ideals: "Idéaux",
-  bonds: "Liens",
-  flaws: "Défauts",
+  ...TraitTextFr,
   alignment: "Alignement",
   faith: "Croyance",
   lifestyle: "Style de vie",

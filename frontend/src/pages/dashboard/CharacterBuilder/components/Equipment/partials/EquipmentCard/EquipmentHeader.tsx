@@ -1,16 +1,19 @@
-import Attunement from "@/assets/icons/attunement.png";
 import useScreenSize from "@/hooks/useScreenSize";
+import { DisplayMode } from "@/pages/dashboard/Characters/utils/enum/displayMode";
 import { clsx } from "clsx";
-import Equipment, { Armor, Weapon } from "~dtos/constants/equipment/equipment";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
-import { formatArmor } from "../../../ClassName/utils/classUtils";
 import TogglableLayout, {
   TogglableLayoutProps,
 } from "../../../TogglableLayout";
-import { getEquipmentName, isLegacyItem } from "../../utils/equipmentUtils";
-import { EquipmentCardProps } from "./EquipmentCard";
 import { EquipmentSectionIds } from "../../utils/equipment-section-ids";
+import {
+  getEquipmentName,
+  getSubEquipmentInfos,
+  isLegacyItem,
+} from "../../utils/equipmentUtils";
+import AttunementIcon from "../AttunementIcon";
+import { EquipmentCardProps } from "./EquipmentCard";
 
 interface Props extends EquipmentCardProps, TogglableLayoutProps {
   readonly onAddClicked: () => void;
@@ -28,10 +31,12 @@ export default function EquipmentHeader({
   onEquipClicked,
   onUnequipClicked,
   sectionId,
+  mode,
 }: Props) {
   const HEADER_TEXT = text.header;
 
   const { isXSmallSize } = useScreenSize();
+  const showIcon = mode === DisplayMode.REGULAR && !isXSmallSize;
 
   const getButtonText = (): string | null => {
     if (sectionId === EquipmentSectionIds.ADD_ITEMS) {
@@ -84,48 +89,16 @@ export default function EquipmentHeader({
     return null;
   };
 
-  const getSubEquipmentInfos = (equipment: Equipment): string[] => {
-    const baseType = HEADER_TEXT.equipmentTypes[equipment.equipmentType];
-    const gearTypes = new Set<EquipmentType>([
-      EquipmentType.AMMUNITION,
-      EquipmentType.GEMSTONE,
-      EquipmentType.MOUNT,
-      EquipmentType.POISON,
-      EquipmentType.ARCANE_FOCUS,
-      EquipmentType.DRUIDIC_FOCUS,
-      EquipmentType.HOLY_SYMBOL,
-      EquipmentType.TOOL,
-      EquipmentType.VEHICLE_WATER,
-      EquipmentType.VEHICLE_LAND,
-      EquipmentType.VEHICLE_AIR,
-    ]);
-
-    if (equipment.equipmentType === EquipmentType.ARMOR) {
-      return [
-        HEADER_TEXT.armorCategories[(equipment as Armor).armorCategory.name],
-        formatArmor(HEADER_TEXT.armorTypes, lang, [
-          (equipment as Armor).armorCategory.armorType,
-        ]),
-      ];
-    }
-
-    if (equipment.equipmentType === EquipmentType.WEAPON) {
-      return [
-        baseType,
-        HEADER_TEXT.weaponGroups[(equipment as Weapon).weaponGroup.name],
-      ];
-    }
-
-    if (gearTypes.has(equipment.equipmentType)) {
-      return [HEADER_TEXT.gear, baseType];
-    }
-
-    return [baseType];
-  };
-
   const renderAddButton = (buttonText: string | null) => (
     <button
-      className={`min-w-10.75 min-[22px] p-1.25 duration-50 inline-block rounded-[3px] border border-[#96bf6b] bg-[#96bf6b] text-[8px] uppercase text-white transition-all hover:bg-[#96bf6b] hover:text-white hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] disabled:hover:shadow-none`}
+      type="button"
+      className={`min-w-10.75 min-[22px] p-1.25 duration-50 inline-block rounded-sm border text-[8px] uppercase transition-all disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] disabled:hover:shadow-none
+        ${
+          mode === DisplayMode.REGULAR
+            ? "border-[#96bf6b] bg-[#96bf6b] text-white hover:bg-[#96bf6b] hover:text-white hover:shadow-[inset_0_0_4px_2px_#e6e6e6]"
+            : "border-theme-1 bg-[#fefefe] text-theme-1 hover:shadow-[0_0_2px_color-mix(in_srgb,#C53131,#232b2f_20%)]"
+        }
+        `}
       onClick={(e) => {
         e.stopPropagation();
         onAddClicked();
@@ -137,7 +110,8 @@ export default function EquipmentHeader({
 
   const renderToggleEquipButton = (buttonText: string | null) => (
     <button
-      className={`min-w-10.75  min-h-5.5 p-1.25 duration-50 inline-block rounded-[3px] border border-[#96bf6b] text-[8px] uppercase transition-all hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] disabled:hover:shadow-none
+      type="button"
+      className={`min-w-10.75  min-h-5.5 p-1.25 duration-50 inline-block rounded-sm border border-[#96bf6b] text-[8px] uppercase transition-all hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] disabled:hover:shadow-none
         ${
           item.item.isEquipped
             ? "bg-[#96bf6b] text-white hover:bg-[#96bf6b] hover:text-white"
@@ -176,15 +150,15 @@ export default function EquipmentHeader({
   };
 
   return (
-    <TogglableLayout onOpen={onOpen} isOpen={isOpen}>
-      {isXSmallSize ? null : (
+    <TogglableLayout onOpen={onOpen} isOpen={isOpen} mode={mode}>
+      {showIcon ? (
         <img
           className="mr-2 block h-auto"
           src={item.equipment.image}
           alt={`Icon for ${item.equipment.equipmentType}`}
           width="32"
         />
-      )}
+      ) : null}
 
       <div className="flex w-full items-center gap-2 leading-normal">
         <div>
@@ -196,29 +170,43 @@ export default function EquipmentHeader({
               item.equipment.rarity === Rarity.RARE && "text-[#4990e2]",
               item.equipment.rarity === Rarity.UNCOMMON && "text-[#1fc219]",
               item.equipment.rarity === Rarity.COMMON && "text-[#12181c]",
+              mode === DisplayMode.COMPACT && "text-[13px]!",
             ])}
           >
             {getEquipmentName(item.equipment, lang, HEADER_TEXT.names)}
             {item.equipment.requireAttunement.needsAttunement && (
               <div className="ml-1 inline-flex">
-                <img
-                  src={Attunement}
-                  className="relative top-1 ml-1 size-4"
-                  alt="Attunement"
+                <AttunementIcon
+                  className={`relative top-1 ${
+                    mode === DisplayMode.COMPACT ? "size-3" : "size-4"
+                  }`}
                 />
                 <div className="inline-flex"></div>
               </div>
             )}
           </span>
-          {isLegacyItem(item.equipment) && (
+          {isLegacyItem(item.equipment) && mode === DisplayMode.REGULAR && (
             <span className="rounded-xs relative ml-1 inline-flex flex-row items-center bg-[#dcdfe1] px-2 py-0 text-xs leading-none text-[#12181c] xs:leading-tight">
               {HEADER_TEXT.legacy}
             </span>
           )}
 
           <div className="inline-block"></div>
-          <div className="hidden flex-wrap overflow-hidden text-ellipsis text-xs font-normal leading-4 text-[#75838b] sm:flex">
-            <div> {getSubEquipmentInfos(item.equipment).join(" • ")}</div>
+          <div
+            className={`hidden flex-wrap overflow-hidden text-ellipsis text-xs font-normal leading-4 text-[#75838b] sm:flex ${
+              mode === DisplayMode.COMPACT ? "text-[11px]! leading-none" : ""
+            }`}
+          >
+            <div>
+              {[
+                isLegacyItem(item.equipment) && mode === DisplayMode.COMPACT
+                  ? HEADER_TEXT.legacy
+                  : null,
+                getSubEquipmentInfos(item.equipment, lang, HEADER_TEXT),
+              ]
+                .filter(Boolean)
+                .join(" • ")}
+            </div>
           </div>
         </div>
         <div className="ml-auto">

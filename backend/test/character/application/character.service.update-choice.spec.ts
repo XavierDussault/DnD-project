@@ -3,7 +3,9 @@ import { AccountRepository } from 'src/account/domain/account-repository';
 import { UpdateDiceGroupStrategyFactory } from 'src/character/application/abilityScores/action-strategy/update-dice-group-strategy.factory';
 import { CharacterAbilityService } from 'src/character/application/abilityScores/character-ability.service';
 import { CharacterAssembler } from 'src/character/application/assemblers/character.assembler';
+import { CharacterActionUsageService } from 'src/character/application/character-action-usage.service';
 import { CharacterBackgroundService } from 'src/character/application/character-background.service';
+import { CharacterFeatService } from 'src/character/application/character-feat.service';
 import { CharacterSpeciesService } from 'src/character/application/character-species.service';
 import { CharacterService } from 'src/character/application/character.service';
 import { CharacterChoiceService } from 'src/character/application/choice/character-choices.service';
@@ -11,6 +13,7 @@ import { CharacterClassSelectionService } from 'src/character/application/classS
 import { UpdateSpellStrategyFactory } from 'src/character/application/classSelection/spells/action-strategy/update-spell-strategy.factory';
 import { Character } from 'src/character/domain/character';
 import { CharacterRepository } from 'src/character/domain/character-repository';
+import { CharacterSheetService } from 'src/characterSheet/application/characterSheet.service';
 import { InventoryService } from 'src/equipment/application/inventory.service';
 import { FeatName } from '~dtos/enums/feat-name';
 import { UpdateChoiceRequest } from '~dtos/requests/character/update-choice-request';
@@ -33,8 +36,17 @@ describe('CharacterService - updateCharacterChoice', () => {
     createInventory: jest.fn(),
     reconcileEquippedItems: jest.fn(),
   };
+  const characterSheetService = {
+    createCharacterSheet: jest.fn(),
+    findCharacterSheetById: jest.fn(),
+    updateCharacterSheet: jest.fn(),
+  };
+
   const choiceService = {
     updateCharacterChoice: jest.fn(),
+  };
+  const featService = {
+    updateCharacterFeat: jest.fn(),
   };
   const assembler = { toDto: jest.fn(), toDtos: jest.fn() };
 
@@ -47,10 +59,13 @@ describe('CharacterService - updateCharacterChoice', () => {
         CharacterService,
         { provide: CharacterAssembler, useValue: assembler },
         { provide: InventoryService, useValue: inventoryService },
+        { provide: CharacterSheetService, useValue: characterSheetService },
         { provide: CharacterClassSelectionService, useValue: {} },
         { provide: CharacterBackgroundService, useValue: {} },
         { provide: CharacterSpeciesService, useValue: {} },
         { provide: CharacterChoiceService, useValue: choiceService },
+        { provide: CharacterActionUsageService, useValue: {} },
+        { provide: CharacterFeatService, useValue: featService },
         { provide: CharacterAbilityService, useValue: {} },
         { provide: UpdateSpellStrategyFactory, useValue: {} },
         { provide: UpdateDiceGroupStrategyFactory, useValue: {} },

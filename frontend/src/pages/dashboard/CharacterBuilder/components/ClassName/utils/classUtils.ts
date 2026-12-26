@@ -1,29 +1,30 @@
 import AbilityText from "@/locales/interfaces/Character/AbilityText";
-import ArmorText from "@/locales/interfaces/CharacterBuilder/Equipment/ArmorText";
 import CharacterClassText from "@/locales/interfaces/Character/CharacterClassText";
-import SkillsText from "@/locales/interfaces/Character/SkillsText";
+import SkillNameText from "@/locales/interfaces/Character/SkillNameText";
+import BuilderClassNameText from "@/locales/interfaces/CharacterBuilder/ClassName/BuilderClassNameText";
+import ArmorText from "@/locales/interfaces/CharacterBuilder/Equipment/ArmorText";
 import ToolsText from "@/locales/interfaces/CharacterBuilder/Equipment/ToolsText";
 import WeaponsText from "@/locales/interfaces/CharacterBuilder/Equipment/WeaponsText";
-import BuilderClassNameText from "@/locales/interfaces/CharacterBuilder/ClassName/BuilderClassNameText";
 import { getAverageHitDieValue } from "@/pages/dashboard/Characters/utils/utils";
-import {
-  CharacterClass,
-  ClassFeature,
-  Feature,
-} from "~dtos/constants/classes/character-class";
+import { TOOLS_2014 } from "~dtos/constants/equipment/tool";
 import { Skill, SKILLS } from "~dtos/constants/skills";
 import { XP_TABLE } from "~dtos/constants/xp-table";
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
-import { TOOLS_2014, Tool } from "~dtos/constants/equipment/tool";
+import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
 import {
   WeaponCategory,
   WeaponGroupName,
 } from "~dtos/enums/equipment/weapon-classification";
+import {
+  CharacterClass,
+  ClassFeature,
+  Feature,
+} from "~dtos/types/character-class.type";
+import { OptionGroup } from "~dtos/types/options.type";
+import { Tool } from "~dtos/types/tool.type";
 import { translateOptionText } from "../../../builder.utils";
-import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
-import { OptionGroup } from "~dtos/types/options";
 
 export function getCurrentLevel(currentXp: number) {
   return XP_TABLE.reduce(
@@ -59,6 +60,7 @@ function mapClassFeatures(
   return allFeatures
     ? allFeatures.flatMap((cf) =>
         cf.levels.map((level) => ({
+          ...cf,
           level,
           name: cf.name,
           descriptionFr: cf.descriptionFr,
@@ -106,6 +108,12 @@ export function mapAndSortClassFeatures(
   const features = mapClassFeatures(allFeatures, subclassFeatures);
 
   return sortClassFeatures(features);
+}
+
+export function getDistinctFeatures(features: Feature[]): Feature[] {
+  return [
+    ...new Map(features.map((feature) => [feature.name, feature])).values(),
+  ];
 }
 
 export function buildHpFeature(
@@ -198,7 +206,7 @@ export function formatArmor(text: ArmorText, lang: string, armor: ArmorType[]) {
     : armorString;
 }
 
-function formatWeapons(
+export function formatWeapons(
   text: WeaponsText,
   lang: string,
   weapons: (WeaponCategory | WeaponGroupName)[],
@@ -220,7 +228,7 @@ function formatWeapons(
   return [categoryString, groupsString].filter(Boolean).join(", ");
 }
 
-function formatTools(
+export function formatTools(
   text: ToolsText,
   lang: string,
   tools: Tool[] | { types: Tool[]; maxOptions: number },
@@ -257,7 +265,7 @@ function formatSavingThrows(text: AbilityText, savingThrows: Ability[]) {
 }
 
 function formatSkills(
-  text: SkillsText,
+  text: SkillNameText,
   lang: string,
   skills: { types: Skill[]; maxOptions: number },
 ) {
@@ -272,6 +280,9 @@ function formatSkills(
     lang === "en" ? "from: " : "parmi: "
   } ${skillNames}`;
 }
+
+export const formatOrNone = (formattedText: string, notProficient: string) =>
+  formattedText.length ? formattedText : notProficient;
 
 export function buildProficiencyFeature(
   proficienciesText: BuilderClassNameText["proficiencies"],
@@ -302,9 +313,6 @@ export function buildProficiencyFeature(
     toolsOptions = [choice];
   }
 
-  const formatOrNone = (formattedText: string) =>
-    formattedText.length ? formattedText : notProficient;
-
   const feature: Feature = {
     name: ClassFeatureName.PROFICIENCIES,
     level: 1,
@@ -318,6 +326,7 @@ export function buildProficiencyFeature(
                 lang,
                 characterClass.proficiencies.armor,
               ),
+              notProficient,
             )}`,
             `<strong>Weapons:</strong> ${formatOrNone(
               formatWeapons(
@@ -325,6 +334,7 @@ export function buildProficiencyFeature(
                 lang,
                 characterClass.proficiencies.weapons,
               ),
+              notProficient,
             )}`,
             `<strong>Tools:</strong> ${formatOrNone(
               formatTools(
@@ -332,6 +342,7 @@ export function buildProficiencyFeature(
                 lang,
                 characterClass.proficiencies.tools,
               ),
+              notProficient,
             )}`,
             `<strong>Saving Throws:</strong> ${formatSavingThrows(
               proficienciesText.ability,
@@ -356,6 +367,7 @@ export function buildProficiencyFeature(
                 lang,
                 characterClass.proficiencies.armor,
               ),
+              notProficient,
             )}`,
             `<strong>Armes:</strong> ${formatOrNone(
               formatWeapons(
@@ -363,6 +375,7 @@ export function buildProficiencyFeature(
                 lang,
                 characterClass.proficiencies.weapons,
               ),
+              notProficient,
             )}`,
             `<strong>Outils:</strong> ${formatOrNone(
               formatTools(
@@ -370,6 +383,7 @@ export function buildProficiencyFeature(
                 lang,
                 characterClass.proficiencies.tools,
               ),
+              notProficient,
             )}`,
             `<strong>Jets de sauvegarde:</strong> ${formatSavingThrows(
               proficienciesText.ability,
@@ -391,7 +405,7 @@ export function buildProficiencyFeature(
         type: "skills",
         isInfinite: false,
         options: characterClass.proficiencies.skills.types.map((option) => ({
-          text: proficienciesText.skills[option.name as keyof SkillsText],
+          text: proficienciesText.skills[option.name],
           value: option.name,
         })),
         upgrades: {
@@ -404,4 +418,36 @@ export function buildProficiencyFeature(
   };
 
   return feature;
+}
+
+export function formatManualProficiencyEntries<T extends string>(
+  items: { name: T | string; notes?: string }[],
+  text: Partial<Record<T, string>>,
+  enumValues: readonly T[],
+): string[] {
+  return items.map((item) => {
+    const isKnown = (enumValues as readonly string[]).includes(item.name);
+    const label = isKnown ? text[item.name as T] ?? item.name : item.name;
+    return item.notes ? `${label} (${item.notes})` : label;
+  });
+}
+
+export function mergeAndSortProficiencies(
+  lists: string[][],
+  lang: string,
+): string {
+  const seen = new Set<string>();
+  const merged: string[] = [];
+
+  for (const list of lists) {
+    for (const label of list) {
+      const key = label.toLowerCase();
+      if (!seen.has(key)) {
+        seen.add(key);
+        merged.push(label);
+      }
+    }
+  }
+
+  return merged.sort((a, b) => a.localeCompare(b, lang)).join(", ");
 }

@@ -1,8 +1,8 @@
-import CharacterFeatureText from "@/locales/interfaces/Character/CharacterFeatureText";
+import CharacterFeatureText from "@/locales/interfaces/Character/ClassFeatureText";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 
-export const CharacterFeatureTextEn: CharacterFeatureText = {
+export const ClassFeatureTextEn: CharacterFeatureText = {
   // General Features
   [ClassFeatureName.HIT_POINTS]: ClassFeatureName.HIT_POINTS,
   [ClassFeatureName.PROFICIENCIES]: ClassFeatureName.PROFICIENCIES,

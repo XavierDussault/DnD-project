@@ -1,9 +1,20 @@
 import { FEATS_2014 } from "~dtos/constants/feats-2014";
 import { Character, Choices } from "~dtos/dto/character-dto";
 import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
-import { OptionGroup } from "~dtos/types/options";
+import { SpeciesName } from "~dtos/enums/species/species-name";
+import { OptionGroup } from "~dtos/types/options.type";
 import { getReferenceFeat } from "~dtos/utils/speciesUtils";
 import { translateOptionText } from "../../../builder.utils";
+
+export function buildSpeciesOptionId(
+  optionGroup: OptionGroup,
+  characterSpecies: SpeciesName | undefined,
+  featurePath: string,
+  groupIndex: number,
+  choiceIndex: number,
+) {
+  return `${optionGroup.type}.${featurePath}.${characterSpecies}.${groupIndex}.${choiceIndex}`;
+}
 
 export function recalculateFeatOptions(
   character: Character,
@@ -11,10 +22,11 @@ export function recalculateFeatOptions(
   section: keyof Choices,
   level?: number,
 ): OptionGroup[] {
+  const addedFeats = new Set(character.additionalFeats);
   const availableFeats = FEATS_2014.filter(
     (feat) =>
-      (feat.prerequesite && feat.prerequesite.condition(character)) ||
-      !feat.prerequesite,
+      !addedFeats.has(feat.name) &&
+      (feat.prerequesite?.condition(character) || !feat.prerequesite),
   ).map((feat) => ({
     text: translateOptionText("feats", feat.name, "species"),
     value: feat.name,
@@ -60,10 +72,16 @@ export function recalculateSpeciesOptions(
   featureName: SpeciesFeatureName,
   options: OptionGroup[] = [],
 ): OptionGroup[] | undefined {
-  switch (featureName) {
-    case SpeciesFeatureName.FEAT:
-      return recalculateFeatOptions(character, options, "species");
-    default:
-      return options;
+  if (featureName === SpeciesFeatureName.FEAT) {
+    return recalculateFeatOptions(character, options, "species");
   }
+
+  return options;
+}
+
+export function sliceFeatOwnOptions(
+  baseOptionsLength: number,
+  fullOptions = [] as OptionGroup[],
+): OptionGroup[] {
+  return fullOptions.slice(baseOptionsLength);
 }

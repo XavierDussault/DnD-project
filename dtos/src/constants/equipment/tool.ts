@@ -1,11 +1,12 @@
-import Money from "~dtos/dto/money";
-import { ToolCategory } from "../../enums/equipment/tools/tool-category";
-import { MoneyType } from "../../enums/money-type";
-import { ToolName } from "../../enums/equipment/tools/tool-name";
-import Equipment from "./equipment";
+import { Choices } from "~dtos/dto/character-dto";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
-import { Source } from "~dtos/enums/source";
 import { Rarity } from "~dtos/enums/equipment/rarity";
+import { Source } from "~dtos/enums/source";
+import { OptionGroup } from "~dtos/types/options.type";
+import { Tool } from "~dtos/types/tool.type";
+import { ToolCategory } from "../../enums/equipment/tools/tool-category";
+import { ToolName } from "../../enums/equipment/tools/tool-name";
+import { MoneyType } from "../../enums/money-type";
 
 const descriptionEn = (category: ToolCategory, textEn?: string) => {
   switch (category) {
@@ -35,8 +36,9 @@ const descriptionFr = (category: ToolCategory, textFr?: string) => {
 
 const base = (category: ToolCategory, textEn?: string, textFr?: string) => ({
   category,
-  image:"https://www.dndbeyond.com/content/1-1-108-0/skins/waterdeep/images/icons/equipment/tool.jpg",
-  canStack:true,
+  image:
+    "https://www.dndbeyond.com/content/1-1-108-0/skins/waterdeep/images/icons/equipment/tool.jpg",
+  canStack: true,
   equipmentType: EquipmentType.TOOL,
   rarity: Rarity.COMMON,
   isContainer: false,
@@ -52,25 +54,6 @@ const base = (category: ToolCategory, textEn?: string, textFr?: string) => ({
     paragraphs: [{ content: [descriptionFr(category, textFr)] }],
   },
 });
-export interface Tool extends Equipment {
-  category: ToolCategory;
-  cost: Money;
-  weight: number;
-}
-
-export interface Vehicle extends Tool {
-  toolName: ToolName.VEHICLES_LAND | ToolName.VEHICLES_WATER | ToolName.VEHICLES_AIR;
-  cost: Money;
-  speed?: number;
-}
-
-export interface WaterVehicle extends Vehicle {
-  speed: number;
-}
-
-export interface AirVehicle extends Vehicle {
-  speed: number;
-}
 
 export const ALCHEMIST_SUPPLIES: Tool = {
   ...base(ToolCategory.ARTISAN),
@@ -421,3 +404,26 @@ export const TOOLS_2014: Tool[] = [
   VEHICLES_WATER,
   VEHICLES_AIR,
 ];
+
+export function getToolsByCategory(categories?: ToolCategory[]) {
+  return TOOLS_2014.filter(
+    (tool) => !categories || categories.includes(tool.category),
+  );
+}
+
+export function getToolsChoices(
+  section: keyof Choices,
+  times: number,
+  categories?: ToolCategory[],
+): OptionGroup {
+  return {
+    section,
+    type: "tools",
+    isInfinite: false,
+    options: getToolsByCategory(categories).map((tool) => ({
+      value: tool.name,
+      text: tool.name,
+    })),
+    upgrades: { times },
+  };
+}

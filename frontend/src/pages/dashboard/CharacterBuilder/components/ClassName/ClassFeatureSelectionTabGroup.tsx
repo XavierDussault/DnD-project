@@ -5,7 +5,7 @@ import ClassFeatureTabBody from "./partials/ClassFeature/ClassFeatureTabBody";
 import SpellManagementTabBody from "./partials/SpellsManagement/SpellManagementTabBody";
 import { CharacterSpellProvider } from "./partials/context/CharacterSpellContext";
 import { useCharacterClassContext } from "./partials/hooks/useCharacterClassContext";
-import { useSubClassSpells } from "./partials/hooks/useSubClassSpells";
+import { computeSubClassSpells } from "./utils/spellUtils";
 
 interface Props {
   readonly tabsText: BuilderClassNameText["tabs"];
@@ -18,7 +18,7 @@ export default function ClassFeatureSelectionTabGroup({
 }: Props) {
   const [selectedIndex, setSelectedIndex] = useState<number | undefined>(0);
   const { classLevel, subClass } = useCharacterClassContext();
-  const { learnedSpells } = useSubClassSpells(classLevel, subClass);
+  const { learnedSpells } = computeSubClassSpells(classLevel, subClass);
 
   return (
     <div className=" mb-3.75">

@@ -1,6 +1,11 @@
 import { Injectable } from '@nestjs/common';
+import {
+  BaseCharacterRepository,
+  CharacterBaseData,
+} from 'src/character/domain/base-character-repository';
 import { Character } from 'src/character/domain/character';
 import { PrismaService } from 'src/prisma/prisma.service';
+import { Sights } from '~dtos/types/sights.type';
 export interface CharacterModel {
   id: string;
   accountId: string;
@@ -40,7 +45,11 @@ export interface CharacterModel {
     encumbranceType: string;
     coinWeight: boolean;
   };
-  healthPoints: { rolledHp: number; hpModifier?: number | null; overrideHp?: number | null };
+  healthPoints: {
+    rolledHp: number;
+    hpModifier?: number | null;
+    overrideHp?: number | null;
+  };
   choices: {
     classSelection: Array<{ id: string; value: string; level?: number }>;
     background: Array<{ id: string; value: string; level?: number }>;
@@ -56,45 +65,63 @@ export interface CharacterModel {
     savingThrows: string[];
     languages: string[];
   };
-  spells: Array<{ name: string; edition: number }>;
+  spells: Array<{ name: string; edition: number; className: string }>;
   spellbook: Array<{ name: string; edition: number }>;
   abilityGenerationMethod?: string | null;
-  abilityScores: Record<string, {
-  baseScore     :number|null
-  bonus         :number
-  scoreModifier :number|null
-  overrideScore :number|null
-}>;
-  darkvision: number;
-  speed?: number | null;
+  abilityScores: Record<
+    string,
+    {
+      baseScore: number | null;
+      bonus: number;
+      scoreModifier: number | null;
+      overrideScore: number | null;
+    }
+  >;
+  sight: Sights;
+  speed: Record<string, number>;
   size?: string | null;
   conditionAdvantage: string[];
   conditionImmunity: string[];
   damageResistance: string[];
   damageImmunity: string[];
   diceGroups: Array<{ id: string; rolls: Array<{ dice: number[] }> }>;
+  actionUsages: Array<{
+    trackingId: string;
+    chargeUsed: number;
+    recharge: string;
+  }>;
+  spellSlotUsages: Array<{
+    poolType: string;
+    spellLevel: number;
+    slotsUsed: number;
+    recharge: string;
+  }>;
+  hitDiceUsed: Array<{ className: string; count: number }>;
   inventoryId: string;
 }
-import {
-  BaseCharacterRepository,
-  CharacterBaseData,
-} from 'src/character/domain/base-character-repository';
 
 @Injectable()
 export class MongoCharacterRepository extends BaseCharacterRepository<CharacterModel> {
   constructor(private readonly prisma: PrismaService) {
     super();
   }
+
   async saveToDb(character: Character, baseData: CharacterBaseData) {
-    return this.prisma.character.upsert({
-      where: { id: character.id },
-      update: baseData,
-      create: {
-        id: character.id,
-        accountId: character.accountId,
-        ...baseData,
-      },
-    });
+    try {
+      return await this.prisma.character.upsert({
+        where: { id: character.id },
+        update: baseData,
+        create: {
+          id: character.id,
+          accountId: character.accountId,
+          ...baseData,
+        },
+      });
+    } catch (error) {
+      throw new Error('Failed to save character in database', {
+        cause: error,
+      });
+    }
   }
 
   async findManyFromDbByAccountId(accountId: string) {

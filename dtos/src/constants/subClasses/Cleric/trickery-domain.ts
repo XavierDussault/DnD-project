@@ -1,8 +1,11 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
+import { DamageType } from "~dtos/enums/damage-type";
+import { SharedResourceId } from "~dtos/enums/shared-resource-id";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
+import { SubClass } from "~dtos/types/character-class.type";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 import { getDivineStrikeFeature } from "./clericHelper";
 
@@ -41,6 +44,19 @@ export const TRICKERY_DOMAIN: SubClass = {
     {
       name: SubClassFeatureName.BLESSING_OF_THE_TRICKSTER,
       levels: [1],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Blessing of the Trickster",
+          nameFr: "Bénédiction de l'escroc",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "Starting when you choose this domain at 1st level, you can use your action to touch a willing creature other than yourself to give it advantage on Dexterity (Stealth) checks. This blessing lasts for 1 hour or until you use this feature again.",
+          shortDescriptionFr:
+            "Dès que vous choisissez ce domaine au niveau 1, vous pouvez utiliser votre action pour toucher une créature consentante autre que vous-même afin de lui conférer un avantage aux tests de Dextérité (Discrétion). Cette bénédiction dure 1 heure ou jusqu'à ce que vous utilisiez à nouveau cette capacité.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -63,6 +79,20 @@ export const TRICKERY_DOMAIN: SubClass = {
     {
       name: SubClassFeatureName.INVOKE_DUPLICITY,
       levels: [2],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Channel Divinity: Invoke Duplicity",
+          nameFr: "Canalisation d'énergie divine : Invocation de duplicata",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "Starting at 2nd level, you can use your Channel Divinity to create an illusory duplicate of yourself.",
+          shortDescriptionFr:
+            "À partir du niveau 2, vous pouvez utiliser votre Canalisation d'énergie divine pour créer un duplicata illusoire de vous-même.",
+          isGranted: true,
+          sharedResourceId: SharedResourceId.CLERIC_CHANNEL_DIVINITY,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -89,6 +119,20 @@ export const TRICKERY_DOMAIN: SubClass = {
     {
       name: SubClassFeatureName.CLOAK_OF_SHADOWS,
       levels: [6],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Channel Divinity: Cloak of Shadows",
+          nameFr: "Canalisation d'énergie divine : Linceul d'ombres",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "You can use your Channel Divinity to vanish. As an action, you become invisible until the end of your next turn. You become visible if you attack or cast a spell.",
+          shortDescriptionFr:
+            "Vous pouvez utiliser votre Canalisation d'énergie divine pour disparaître. Comme action, vous devenez invisible jusqu'à la fin de votre prochain tour. Vous devenez visible si vous attaquez ou lancez un sort.",
+          isGranted: true,
+          sharedResourceId: SharedResourceId.CLERIC_CHANNEL_DIVINITY,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -110,10 +154,28 @@ export const TRICKERY_DOMAIN: SubClass = {
         ],
       },
     },
-    getDivineStrikeFeature("poison damage", "de poison supplémentaires"),
+    getDivineStrikeFeature(
+      DamageType.POISON,
+      "poison damage",
+      "de poison supplémentaires",
+    ),
     {
       name: SubClassFeatureName.IMPROVED_DUPLICITY,
       levels: [17],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Improved Duplicity",
+          nameFr: "Duplicité améliorée",
+          actionTime: TimeUnit.BONUS_ACTION,
+          shortDescriptionEn:
+            "At 17th level, you can create up to four duplicates of yourself, instead of one, when you use Invoke Duplicity. As a bonus action on your turn, you can move any number of them up to 30 feet, to a maximum range of 120 feet.",
+          shortDescriptionFr:
+            "Au niveau 17, vous pouvez créer jusqu'à quatre copies de vous-même, au lieu d'une, en utilisant Invocation de Duplicité. Comme action bonus à votre tour, vous pouvez déplacer autant de copies que vous le souhaitez jusqu'à 30 pieds, avec une portée maximale de 120 pieds.",
+          isGranted: true,
+          range: 120,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Control, Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { twMerge } from "tailwind-merge";
-import { Option, SectionedOptions } from "~dtos/types/options";
+import { Option, SectionedOptions } from "~dtos/types/options.type";
 import FormLabel from "../Base/Form/FormLabel";
 import Lucide from "../Base/Lucide";
 import Dropdown from "./Dropdown";
@@ -21,6 +21,8 @@ interface Props {
   readonly onChange?: (value: string) => void;
   readonly allowEmpty?: boolean;
   readonly hasRequiredValue?: boolean;
+  readonly sortOptions?: boolean;
+  readonly getSectionLabel?: (section: string) => string;
 }
 
 function CustomSelect({
@@ -36,6 +38,8 @@ function CustomSelect({
   onChange = undefined,
   allowEmpty = false,
   hasRequiredValue = true,
+  sortOptions = true,
+  getSectionLabel = undefined,
 }: Props) {
   const [isOpen, setIsOpen] = useState(false);
   const [openDirection, setOpenDirection] = useState("down");
@@ -76,8 +80,11 @@ function CustomSelect({
         const spaceAbove = rect.top;
 
         if (spaceBelow < height && spaceAbove > spaceBelow) {
+          // The dropdown direction is derived from DOM measurements.
+          // eslint-disable-next-line react-hooks/set-state-in-effect
           setOpenDirection("up");
         } else {
+          // eslint-disable-next-line react-hooks/set-state-in-effect
           setOpenDirection("down");
         }
       }
@@ -128,18 +135,18 @@ function CustomSelect({
           <div
             className={`flex rounded-md normal-case ${
               openDirection === "up" ? "flex-col-reverse" : "flex-col"
-            } ${isOpen && "border-primary/40  ring-4 ring-primary/20 "}`}
+            } ${isOpen ? "border-primary/40  ring-4 ring-primary/20 " : ""}`}
           >
             <button
               type="button"
               className={`inline-flex w-full justify-between gap-0.5 rounded-md border bg-white px-3 py-2.5 text-left ${
                 hasRequiredValue && (!value || value === "")
-                  ? " border-[#1c9aef]"
+                  ? "border-[#1c9aef]"
                   : ""
               }`}
               onClick={toggleDropdown}
             >
-              <span className="overflow-hidden text-nowrap leading-6">
+              <span className="overflow-hidden text-ellipsis text-nowrap leading-6">
                 {options
                   .flatMap((opt) => ("options" in opt ? opt.options : [opt]))
                   .find((option: Option) => option.value === value)?.text ??
@@ -161,10 +168,12 @@ function CustomSelect({
               field={field}
               options={options}
               sectionsText={sectionsText}
+              getSectionLabel={getSectionLabel}
               allowEmpty={allowEmpty}
               isOpen={isOpen}
               openDirection={openDirection}
               value={value}
+              sortOptions={sortOptions}
               setIsOpen={setIsOpen}
               onChange={onChange}
             />

@@ -1,5 +1,4 @@
 import Equipment from "~dtos/constants/equipment/equipment";
-import { STEALTH } from "~dtos/constants/skills";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import { Character } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
@@ -10,8 +9,11 @@ import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
 import { DWARVISH } from "~dtos/enums/languages/languages";
+import { SkillName } from "~dtos/enums/skill-name";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import { SpeedType } from "~dtos/enums/speed-type";
+import { TimeUnit } from "~dtos/enums/time-unit";
 import { rechargeChargesBasedOnDiceRoll } from "~dtos/utils/commonUtils";
 import {
   createDescriptionTable,
@@ -77,7 +79,7 @@ export const RARE_ITEMS: Equipment[] = [
       [
         "Inside this heavy cloth bag are 3d4 dry beans. The bag weighs 1/2 pound plus 1/4 pound for each bean it contains.",
         "If you dump the bag's contents out on the ground, they explode in a 10-foot radius, extending from the beans. Each creature in the area, including you, must make a DC 15 Dexterity saving throw, taking 5d4 fire damage on a failed save, or half as much damage on a successful one. The fire ignites flammable objects in the area that aren't being worn or carried.",
-        "If you remove a bean from the bag, plant it in dirt or sand, and then water it, the bean produces an effect 1 minute later from the ground where it was planted. The GM can choose an effect from the following table, determine it randomly, or create an effect.",
+        "If you remove a bean from the bag, plant it in dirt or sand, and then water it, the bean produces an effect 1 minute later from the ground where it was planted. The DM can choose an effect from the following table, determine it randomly, or create an effect.",
         createDescriptionTable(
           ["d100", "Effect"],
           [
@@ -87,7 +89,7 @@ export const RARE_ITEMS: Equipment[] = [
             ],
             [
               "02-10",
-              "A geyser erupts and spouts water, beer, berry juice, tea, vinegar, wine, or oil (GM's choice) 30 feet into the air for 1d12 rounds.",
+              "A geyser erupts and spouts water, beer, berry juice, tea, vinegar, wine, or oil (DM's choice) 30 feet into the air for 1d12 rounds.",
             ],
             [
               "11-20",
@@ -104,12 +106,12 @@ export const RARE_ITEMS: Equipment[] = [
             ["41-50", "1d6 + 6 shriekers sprout"],
             [
               "51-60",
-              "1d4 + 8 bright pink toads crawl forth. Whenever a toad is touched, it transforms into a Large or smaller monster of the GM's choice. The monster remains for 1 minute, then disappears in a puff of bright pink smoke.",
+              "1d4 + 8 bright pink toads crawl forth. Whenever a toad is touched, it transforms into a Large or smaller monster of the DM's choice. The monster remains for 1 minute, then disappears in a puff of bright pink smoke.",
             ],
             ["61-70", "A hungry bulette burrows up and attacks."],
             [
               "71-80",
-              "A fruit tree grows. It has 1d10 + 20 fruit, 1d8 of which act as randomly determined magic potions, while one acts as an ingested poison of the GM's choice. The tree vanishes after 1 hour. Picked fruit remains, retaining any magic for 30 days.",
+              "A fruit tree grows. It has 1d10 + 20 fruit, 1d8 of which act as randomly determined magic potions, while one acts as an ingested poison of the DM's choice. The tree vanishes after 1 hour. Picked fruit remains, retaining any magic for 30 days.",
             ],
             [
               "81-90",
@@ -117,11 +119,11 @@ export const RARE_ITEMS: Equipment[] = [
             ],
             [
               "91-99",
-              "A pyramid with a 60-foot‐square base bursts upward. Inside is a sarcophagus containing a mummy lord. The pyramid is treated as the mummy lord's lair, and its sarcophagus contains treasure of the GM's choice.",
+              "A pyramid with a 60-foot‐square base bursts upward. Inside is a sarcophagus containing a mummy lord. The pyramid is treated as the mummy lord's lair, and its sarcophagus contains treasure of the DM's choice.",
             ],
             [
               "00",
-              "A giant beanstalk sprouts, growing to a height of the GM's choice. The top leads where the GM chooses, such as to a great view, a cloud giant's castle, or a different plane of existence.",
+              "A giant beanstalk sprouts, growing to a height of the DM's choice. The top leads where the DM chooses, such as to a great view, a cloud giant's castle, or a different plane of existence.",
             ],
           ],
         ),
@@ -129,7 +131,7 @@ export const RARE_ITEMS: Equipment[] = [
       [
         "Ce sac en tissu épais contient 3d4 haricots secs. Le sac pèse 1/2 livre, plus 1/4 de livre par grain de haricot qu'il contient.",
         "Si vous videz le contenu du sac au sol, les gerbes explosent dans un rayon de 10 pieds. Chaque créature dans la zone, vous y compris, doit réussir un jet de sauvegarde de Dextérité DC 15. En cas d'échec, elle subit 5d4 dégâts de feu; en cas de réussite, elle n'en subit que la moitié. Le feu enflamme les objets inflammables présents dans la zone qui ne sont ni portés ni transportés.",
-        "Si vous retirez un haricot du sachet, le plantez dans de la terre ou du sable, puis l'arrosez, le haricot produira un effet une minute plus tard, à l'endroit où il a été planté. Le MJ peut choisir un effet dans le tableau suivant, le déterminer aléatoirement ou en créer un.",
+        "Si vous retirez un haricot du sachet, le plantez dans de la terre ou du sable, puis l'arrosez, le haricot produira un effet une minute plus tard, à l'endroit où il a été planté. Le DM peut choisir un effet dans le tableau suivant, le déterminer aléatoirement ou en créer un.",
         createDescriptionTable(
           ["d100", "Effet"],
           [
@@ -139,7 +141,7 @@ export const RARE_ITEMS: Equipment[] = [
             ],
             [
               "02-10",
-              "Un geyser entre en éruption et projette de l'eau, de la bière, du jus de baies, du thé, du vinaigre, du vin ou de l'huile (au choix du MJ) à 30 pieds de hauteur pendant 1d12 rounds.",
+              "Un geyser entre en éruption et projette de l'eau, de la bière, du jus de baies, du thé, du vinaigre, du vin ou de l'huile (au choix du DM) à 30 pieds de hauteur pendant 1d12 rounds.",
             ],
             [
               "11-20",
@@ -156,12 +158,12 @@ export const RARE_ITEMS: Equipment[] = [
             ["41-50", "1d6 + 6 criards poussent"],
             [
               "51-60",
-              "1d4 + 8 crapauds rose vif rampent surgir. Lorsqu'un crapaud est touché, il se transforme en un monstre de taille Grande ou inférieure, au choix du MJ. Le monstre reste en place pendant 1 minute, puis disparaît dans un nuage de fumée rose vif.",
+              "1d4 + 8 crapauds rose vif rampent surgir. Lorsqu'un crapaud est touché, il se transforme en un monstre de taille Grande ou inférieure, au choix du DM. Le monstre reste en place pendant 1 minute, puis disparaît dans un nuage de fumée rose vif.",
             ],
             ["61-70", "Une bulette affamée s'enfouit et attaque."],
             [
               "71-80",
-              "Un arbre fruitier pousse. Il porte 1d10 + 20 fruits, dont 1d8 agissent comme des potions magiques aléatoires, tandis qu'un fruit, choisi par le MJ, est un poison. L'arbre disparaît au bout d'une heure. Les fruits cueillis restent sur place et conservent leurs propriétés magiques pendant 30 jours.",
+              "Un arbre fruitier pousse. Il porte 1d10 + 20 fruits, dont 1d8 agissent comme des potions magiques aléatoires, tandis qu'un fruit, choisi par le DM, est un poison. L'arbre disparaît au bout d'une heure. Les fruits cueillis restent sur place et conservent leurs propriétés magiques pendant 30 jours.",
             ],
             [
               "81-90",
@@ -173,7 +175,7 @@ export const RARE_ITEMS: Equipment[] = [
             ],
             [
               "00",
-              "Un haricot géant jaillit et pousse jusqu'à une hauteur choisie par le MJ. Son sommet mène là où le MJ le souhaite : un panorama exceptionnel, le château d'un géant des nuages ​ou un autre plan d'existence.",
+              "Un haricot géant jaillit et pousse jusqu'à une hauteur choisie par le DM. Son sommet mène là où le DM le souhaite : un panorama exceptionnel, le château d'un géant des nuages ​ou un autre plan d'existence.",
             ],
           ],
         ),
@@ -222,11 +224,23 @@ export const RARE_ITEMS: Equipment[] = [
     ),
     name: EquipmentName.BELT_OF_DWARVENKIND,
     languages: [DWARVISH],
-    damageResistance: [DamageType.POISON],
-    conditionAdvantage: [Condition.POISONED],
-    darkvision: 60,
+    damageResistance: [{ type: DamageType.POISON }],
+    conditionAdvantage: [
+      {
+        name: Condition.POISONED,
+        en: "against being poisoned",
+        fr: "contre le poison",
+      },
+    ],
+    sight: { Darkvision: 60, Blindsight: 0, Tremorsense: 0, Truesight: 0 },
     abilitiesBonus: [{ ability: Ability.CONSTITUTION, bonus: 2 }],
-    spellSavingThrowAdvantage: true,
+    skillAdvantage: [
+      {
+        name: SkillName.PERSUASION,
+        en: "to interact with dwarves and duergar",
+        fr: "pour interagir avec les nains et les duergars",
+      },
+    ],
   },
   ...[
     {
@@ -271,7 +285,7 @@ export const RARE_ITEMS: Equipment[] = [
     ),
     name: giantBelt.name,
     rarity: giantBelt.rarity,
-    setScore: { ability: Ability.CONSTITUTION, score: giantBelt.strength },
+    setScore: { ability: Ability.STRENGTH, score: giantBelt.strength },
   })),
   {
     ...base(
@@ -281,7 +295,7 @@ export const RARE_ITEMS: Equipment[] = [
       ],
       true,
     ),
-    name: EquipmentName.BOOTS_OF_ELVENKIND,
+    name: EquipmentName.BOOTS_OF_LEVITATION,
     spells: [{ name: SpellName.LEVITATE, cost: 0 }],
   },
   {
@@ -325,6 +339,7 @@ export const RARE_ITEMS: Equipment[] = [
       true,
     ),
     name: EquipmentName.BRACERS_OF_DEFENSE,
+    armorClassBonusWithoutArmorOrShield: 2,
   },
   {
     ...base(
@@ -403,7 +418,7 @@ export const RARE_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        "While wearing this cloak, you have Advantage on Dexterity (Stealth) checks. In an area of Dim Light or Darkness, you can grip the edges of the cloak and use it to gain a Fly Speed of 40 feet. If you ever fail to grip the cloak’s edges while flying in this way, or if you are no longer in Dim Light or Darkness, you lose this Fly Speed.",
+        "While wearing this cloak, you have advantage on Dexterity (Stealth) checks. In an area of Dim Light or Darkness, you can grip the edges of the cloak and use it to gain a Fly Speed of 40 feet. If you ever fail to grip the cloak’s edges while flying in this way, or if you are no longer in Dim Light or Darkness, you lose this Fly Speed.",
         "While wearing the cloak in an area of Dim Light or Darkness, you can cast Polymorph on yourself, shape-shifting into a Bat. While in that form, you retain your Intelligence, Wisdom, and Charisma scores. The cloak can’t be used this way again until the next dawn.",
       ],
       [
@@ -413,7 +428,7 @@ export const RARE_ITEMS: Equipment[] = [
       true,
     ),
     name: EquipmentName.CLOAK_OF_THE_BAT,
-    skillAdvantage: [STEALTH],
+    skillAdvantage: [{ name: SkillName.STEALTH }],
   },
   {
     ...base(
@@ -498,7 +513,6 @@ export const RARE_ITEMS: Equipment[] = [
     ),
     name: EquipmentName.DAERNS_INSTANT_FORTRESS,
     isContainer: true,
-    capacity: 0,
   },
   {
     ...base(
@@ -533,7 +547,6 @@ export const RARE_ITEMS: Equipment[] = [
     name: EquipmentName.FOLDING_BOAT,
     weight: 4,
     isContainer: true,
-    capacity: 0,
   },
   {
     ...base(
@@ -658,6 +671,8 @@ export const RARE_ITEMS: Equipment[] = [
       ],
     ),
     name: EquipmentName.HORSESHOE_OF_SPEED,
+    speedBoost: 30,
+    speedBoostType: SpeedType.WALKING,
   },
   ...[
     {
@@ -787,12 +802,12 @@ export const RARE_ITEMS: Equipment[] = [
       name: EquipmentName.IOUN_STONE_OF_RESERVE,
       rarity: Rarity.RARE,
       descriptionEn: [
-        "This vibrant purple prism stores spells cast into it, holding them until you use them. The stone can store up to 3 levels worth of spells at a time. When found, it contains 1d4−1 levels of stored spells chosen by the GM.",
+        "This vibrant purple prism stores spells cast into it, holding them until you use them. The stone can store up to 3 levels worth of spells at a time. When found, it contains 1d4−1 levels of stored spells chosen by the DM.",
         "Any creature can cast a spell of 1st through 3rd level into the stone by touching it as the spell is cast. The spell has no effect, other than to be stored in the stone. If the stone can't hold the spell, the spell is expended without effect. The level of the slot used to cast the spell determines how much space it uses.",
         "While this stone orbits your head, you can cast any spell stored in it. The spell uses the slot level, spell save DC, spell attack bonus, and spellcasting ability of the original caster, but is otherwise treated as if you cast the spell. The spell cast from the stone is no longer stored in it, freeing up space.",
       ],
       descriptionFr: [
-        "Ce prisme d'un violet éclatant emmagasine les sorts qui y sont lancés, les conservant jusqu'à leur utilisation. La pierre peut contenir jusqu'à 3 niveaux de sorts à la fois. Lorsqu'elle est découverte, elle renferme 1d4−1 niveaux de sorts choisis par le MJ.",
+        "Ce prisme d'un violet éclatant emmagasine les sorts qui y sont lancés, les conservant jusqu'à leur utilisation. La pierre peut contenir jusqu'à 3 niveaux de sorts à la fois. Lorsqu'elle est découverte, elle renferme 1d4−1 niveaux de sorts choisis par le DM.",
         "Toute créature peut lancer un sort de niveau 1 à 3 dans la pierre en la touchant au moment de l'incantation. Le sort n'a aucun effet, si ce n'est d'être stocké dans la pierre. Si la pierre ne peut pas contenir le sort, celui-ci est consommé sans effet. Le niveau de l'emplacement de sort utilisé détermine l'espace qu'il occupe.",
         "Tant que cette pierre orbite autour de votre tête, vous pouvez lancer n'importe quel sort qui y est stocké. Le sort utilise le niveau d'emplacement, le DC du jet de sauvegarde, le bonus d'attaque et la caractéristique d'incantation du lanceur d'origine, mais est par ailleurs traité comme si vous le lanciez vous-même. Le sort lancé depuis la pierre n'y est plus stocké, libérant ainsi de l'espace.",
       ],
@@ -908,7 +923,7 @@ export const RARE_ITEMS: Equipment[] = [
     ...base(
       [
         "This necklace has 1d4 + 2 magic beads made from aquamarine, black pearl, or topaz. It also has many nonmagical beads made from stones such as amber, bloodstone, citrine, coral, jade, pearl, or quartz. If a magic bead is removed from the necklace, that bead loses its magic.",
-        "Six types of magic beads exist. The GM decides the type of each bead on the necklace or determines it randomly. A necklace can have more than one bead of the same type. To use one, you must be wearing the necklace. Each bead contains a spell that you can cast from it as a bonus action (using your spell save DC if a save is necessary). Once a magic bead's spell is cast, that bead can't be used again until the next dawn.",
+        "Six types of magic beads exist. The DM decides the type of each bead on the necklace or determines it randomly. A necklace can have more than one bead of the same type. To use one, you must be wearing the necklace. Each bead contains a spell that you can cast from it as a bonus action (using your spell save DC if a save is necessary). Once a magic bead's spell is cast, that bead can't be used again until the next dawn.",
         createDescriptionTable(
           ["d20", "Bead of...", "Spell"],
           [
@@ -923,7 +938,7 @@ export const RARE_ITEMS: Equipment[] = [
       ],
       [
         "Ce collier comporte 1d4 + 2 perles magiques en aigue-marine, perle noire ou topaze. Il est également orné de nombreuses perles non magiques en pierres telles que l'ambre, l'héliotrope, la citrine, le corail, le jade, la perle ou le quartz. Toute perle magique retirée du collier perd ses pouvoirs.",
-        "Il existe six types de perles magiques. Le MJ choisit le type de chaque perle du collier ou le détermine aléatoirement. Un collier peut comporter plusieurs perles du même type. Pour utiliser une perle, il faut porter le collier. Chaque perle renferme un sort que vous pouvez lancer par une action bonus (en utilisant votre DC de sauvegarde si nécessaire). Une fois le sort d'une perle magique lancé, celle-ci ne peut être réutilisée qu'à l'aube suivante.",
+        "Il existe six types de perles magiques. Le DM choisit le type de chaque perle du collier ou le détermine aléatoirement. Un collier peut comporter plusieurs perles du même type. Pour utiliser une perle, il faut porter le collier. Chaque perle renferme un sort que vous pouvez lancer par une action bonus (en utilisant votre DC de sauvegarde si nécessaire). Une fois le sort d'une perle magique lancé, celle-ci ne peut être réutilisée qu'à l'aube suivante.",
         createDescriptionTable(
           ["d20", "Perle de...", "Sort"],
           [
@@ -953,6 +968,57 @@ export const RARE_ITEMS: Equipment[] = [
       },
     ),
     name: EquipmentName.NECKLACE_OF_PRAYER_BEADS,
+    spells: [
+      {
+        name: SpellName.BLESS,
+        cost: 1,
+        maxLevel: 1,
+        useSpellcastingModifier: true,
+        castingTime: { value: 1, unit: TimeUnit.BONUS_ACTION },
+      },
+      {
+        name: SpellName.CURE_WOUNDS,
+        cost: 1,
+        targetLevel: 2,
+        useSpellcastingModifier: true,
+        castingTime: { value: 1, unit: TimeUnit.BONUS_ACTION },
+      },
+      {
+        name: SpellName.LESSER_RESTORATION,
+        cost: 1,
+        maxLevel: 2,
+        useSpellcastingModifier: true,
+        castingTime: { value: 1, unit: TimeUnit.BONUS_ACTION },
+      },
+      {
+        name: SpellName.GREATER_RESTORATION,
+        cost: 1,
+        maxLevel: 5,
+        useSpellcastingModifier: true,
+        castingTime: { value: 1, unit: TimeUnit.BONUS_ACTION },
+      },
+      {
+        name: SpellName.BRANDING_SMITE,
+        cost: 1,
+        maxLevel: 2,
+        useSpellcastingModifier: true,
+        castingTime: { value: 1, unit: TimeUnit.BONUS_ACTION },
+      },
+      {
+        name: SpellName.PLANAR_ALLY,
+        cost: 1,
+        maxLevel: 6,
+        useSpellcastingModifier: true,
+        castingTime: { value: 1, unit: TimeUnit.BONUS_ACTION },
+      },
+      {
+        name: SpellName.WIND_WALK,
+        cost: 1,
+        maxLevel: 6,
+        useSpellcastingModifier: true,
+        castingTime: { value: 1, unit: TimeUnit.BONUS_ACTION },
+      },
+    ],
   },
   {
     ...base(
@@ -966,7 +1032,7 @@ export const RARE_ITEMS: Equipment[] = [
     ),
     name: EquipmentName.PERIAPT_OF_PROOF_AGAINST_POISON,
     conditionImmunity: [Condition.POISONED],
-    damageImmunity: [DamageType.POISON],
+    damageImmunity: [{ type: DamageType.POISON }],
   },
   {
     ...base(
@@ -988,7 +1054,6 @@ export const RARE_ITEMS: Equipment[] = [
     ),
     name: EquipmentName.PORTABLE_HOLE,
     isContainer: true,
-    capacity: 0,
   },
   ...[
     {
@@ -1054,7 +1119,7 @@ export const RARE_ITEMS: Equipment[] = [
         ...featherToken.descriptionEn,
       ],
       [
-        "Ce petit objet ressemble à une plume. Il existe différents types de jetons de plume, chacun ayant un effet unique. Le MJ choisit le type de jeton ou le détermine aléatoirement.",
+        "Ce petit objet ressemble à une plume. Il existe différents types de jetons de plume, chacun ayant un effet unique. Le DM choisit le type de jeton ou le détermine aléatoirement.",
         ...featherToken.descriptionFr,
       ],
       false,
@@ -1077,8 +1142,8 @@ export const RARE_ITEMS: Equipment[] = [
         "Cette robe est ornée de motifs en forme d'œil. En la portant, vous bénéficiez des avantages suivants:",
         createUnorderedListDescription([
           "La robe vous permet de voir dans toutes les directions, et vous avez un avantage aux jets de Sagesse (Perception) qui reposent sur la vue.",
-          "You have darkvision out to a range of 120 feet.",
-          "You can see invisible creatures and objects, as well as see into the Ethereal Plane, out to a range of 120 feet.",
+          "Vous bénéficiez d'une vision dans le noir jusqu'à une portée de 120 pieds.",
+          "Vous pouvez voir les créatures et les objets invisibles, ainsi que voir dans le Plan Éthérique, jusqu'à une portée de 120 pieds.",
         ]),
         "Les yeux dessinés sur la robe ne peuvent être ni fermés ni détournés. Bien que vous puissiez fermer ou détourner les yeux, cela n'est jamais considéré comme une action commise lorsque vous portez cette robe.",
         "Un sort de Lumière lancé sur la robe ou un sort de Lumière du jour lancé à moins de 5 pieds de la robe vous rend aveugle pendant 1 minute. À la fin de chacun de vos tours, vous pouvez effectuer un jet de sauvegarde de Constitution (DC 11 pour Lumière ou DC 15 pour la Lumière du jour); en cas de réussite, la cécité prend fin.",
@@ -1086,7 +1151,14 @@ export const RARE_ITEMS: Equipment[] = [
       true,
     ),
     name: EquipmentName.ROBE_OF_EYES,
-    darkvision: 120,
+    sight: { Darkvision: 120, Blindsight: 0, Tremorsense: 0, Truesight: 0 },
+    skillAdvantage: [
+      {
+        name: SkillName.PERCEPTION,
+        en: "checks that rely on sight",
+        fr: "jets basés sur la vue",
+      },
+    ],
   },
   {
     ...base(

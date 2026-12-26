@@ -2,9 +2,19 @@ import { useLocation } from "react-router-dom";
 
 export default function useRouteData() {
   const { pathname } = useLocation();
-  const splittedPath = pathname.split("/");
+  const pathSegments = pathname.split("/").filter(Boolean);
 
-  const page = splittedPath[splittedPath.length - 1];
-  const characterId = splittedPath[splittedPath.length - 2];
+  const builderIndex = pathSegments.indexOf("builder");
+  const charactersIndex = pathSegments.indexOf("characters");
+
+  const characterIdFromBuilder =
+    builderIndex >= 0 ? pathSegments[builderIndex + 1] : undefined;
+  const characterIdFromCharacters =
+    charactersIndex >= 0 ? pathSegments[charactersIndex + 1] : undefined;
+
+  const characterId = characterIdFromBuilder ?? characterIdFromCharacters;
+  const lastSegment = pathSegments.at(-1);
+  const page = lastSegment === characterId ? undefined : lastSegment;
+
   return { characterId: characterId ?? "#", page };
 }

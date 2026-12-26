@@ -1,22 +1,24 @@
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
-import { FormsTextFr } from "../../FormsTextFr";
-import { SkillsTextFr } from "../../Character/SkillsTextFr";
-import { NoteTextFr } from "./NoteTextFr";
-import { CharacteristicsTextFr } from "./CharacteristicsTextFr";
 import { ActionTextFr } from "../../ActionTextFr";
+import { AlignmentTextFr } from "../../Character/AlignmentTextFr";
+import { LanguageTextFr } from "../../Character/LanguageTextFr";
+import { LifestyleTextFr } from "../../Character/LifestyleTextFr";
+import { SkillNameTextFr } from "../../Character/SkillNameTextFr";
+import { FormsTextFr } from "../../FormsTextFr";
+import { ToolsTextFr } from "../Equipment/ToolsTextFr";
 import { BackgroundFeatureNameTextFr } from "./BackgroundFeatureNameTextFr";
 import { BackgroundNameTextFr } from "./BackgroundNameTextFr";
-import { ToolsTextFr } from "../Equipment/ToolsTextFr";
-import { LanguageTextFr } from "../../Character/LanguageTextFr";
-import { AlignmentTextFr } from "../../Character/AlignmentTextFr";
-import { LifestyleTextFr } from "../../Character/LifestyleTextFr";
+import { CharacteristicsTextFr } from "./CharacteristicsTextFr";
+import { NoteDescriptionTextFr } from "./NoteDescriptionTextFr";
+import { NoteTextFr } from "./NoteTextFr";
+import { TraitDescriptionFr } from "./TraitDescriptionFr";
 
 export const BuilderBackgroundTextFr: BuilderBackgroundText = {
   title: "Choisir une origine: Historique",
   select: FormsTextFr,
   skillSection: {
     header: "Maîtrise d'habileté",
-    values: SkillsTextFr,
+    values: SkillNameTextFr,
   },
   toolSection: { header: "Maîtrise d'outils", values: ToolsTextFr },
   language: "Maîtrise de langue",
@@ -32,7 +34,7 @@ export const BuilderBackgroundTextFr: BuilderBackgroundText = {
   random: ActionTextFr.random,
   backgroundFeature: BackgroundFeatureNameTextFr,
   background: BackgroundNameTextFr,
-  skills: SkillsTextFr,
+  skills: SkillNameTextFr,
   tools: ToolsTextFr,
   languages: LanguageTextFr,
   alignment: AlignmentTextFr,
@@ -44,27 +46,8 @@ export const BuilderBackgroundTextFr: BuilderBackgroundText = {
     confirmButton: ActionTextFr.save,
   },
   textAreaPlaceHolder: (value: string) => `${value} ici...`,
-  characteristicDescriptions: {
-    personality:
-      "À quoi ressemble votre personnage? Comment ses caractéristiques, comme la Sagesse ou le Charisme, contribuent-elles à sa personnalité?",
-    ideals:
-      "Qu'est-ce qui motive votre personnage? Quelles sont ses valeurs les plus importantes? Pour quoi se bat-il?",
-    bonds:
-      "À qui votre personnage tient-il le plus? À quel endroit ressent-il un lien particulier? Quel est son bien le plus précieux?",
-    flaws:
-      "Quels sont les défauts ou les faiblesses de votre personnage? Qu'est-ce que les autres n'aiment pas chez lui? Quels traits de caractère n'apprécient-ils pas chez lui? Vous pouvez également prendre en compte ses caractéristiques.",
-  },
-  notesDescriptions: {
-    organizations:
-      "Votre personnage appartient-il à des organisations importantes? Des sociétés, des ordres, des sectes ou des agences?",
-    allies:
-      "Avec qui votre personnage s'associe-t-il? Lorsqu'il a besoin d'aide, se tourne-t-il vers ses proches, les disciples de sa divinité ou d'autres membres de son ordre? À quels groupes ou individus appartient-il?",
-    enemies:
-      "Qui votre personnage craint-il ou combat-il? A-t-il juré de débarrasser le monde des morts-vivants? S'oppose-t-il à un ordre ou à une organisation? A-t-il des ennemis spécifiques dans son passé?",
-    backstory:
-      "Parlez des origines de votre personnage. D'où vient-il? Comment a-t-il commencé à vivre des aventures? Comment a-t-il choisi sa classe?",
-    other: "Tout ce que vous aimeriez mentionner à propos de votre personnage.",
-  },
+  characteristicDescriptions: TraitDescriptionFr,
+  notesDescriptions: NoteDescriptionTextFr,
   suggestions: "Suggestions",
   explanations: [
     {

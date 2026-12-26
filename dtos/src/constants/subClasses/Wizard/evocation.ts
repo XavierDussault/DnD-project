@@ -1,7 +1,8 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
+import { SubClass } from "~dtos/types/character-class.type";
 
 export const SCHOOL_OF_EVOCATION: SubClass = {
   name: SubClassName.SCHOOL_OF_EVOCATION,
@@ -33,6 +34,19 @@ export const SCHOOL_OF_EVOCATION: SubClass = {
     {
       name: SubClassFeatureName.SCULPT_SPELLS,
       levels: [2],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Sculpt Spells",
+          nameFr: "Sculpter les sorts",
+          actionTime: TimeUnit.SPECIAL,
+          shortDescriptionEn:
+            "When you cast an evocation spell that affects other creatures that you can see, you can choose a number of them equal to 1 + the spell's level. The chosen creatures automatically succeed on their saving throws against the spell, and they take no damage if they would normally take half damage on a successful save.",
+          shortDescriptionFr:
+            "Lorsque vous lancez un sort d'évocation affectant d'autres créatures visibles, vous pouvez en choisir un nombre égal à 1 + le niveau du sort. Les créatures choisies réussissent automatiquement leur jet de sauvegarde contre le sort et ne subissent aucun dégât si elles subissent normalement la moitié des dégâts en cas de sauvegarde réussie.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {

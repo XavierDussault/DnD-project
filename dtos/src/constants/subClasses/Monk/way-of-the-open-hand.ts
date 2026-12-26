@@ -1,8 +1,10 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
+import { SharedResourceId } from "~dtos/enums/shared-resource-id";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
+import { SubClass } from "~dtos/types/character-class.type";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 
 export const WAY_OF_THE_OPEN_HAND: SubClass = {
@@ -13,6 +15,19 @@ export const WAY_OF_THE_OPEN_HAND: SubClass = {
     {
       name: SubClassFeatureName.OPEN_HAND_TECHNIQUE,
       levels: [3],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Open Hand Technique",
+          nameFr: "Technique de la main ouverte",
+          actionTime: TimeUnit.SPECIAL,
+          isGranted: true,
+          shortDescriptionEn:
+            "Whenever you hit with one of your Flurry of Blows attacks, you can impose one of the following effects on that target: fall prone if it fails a DEX saving throw, get pushed up to 15 ft. if it fails a STR saving throw, or it can't take reaction until the end of your next turn.",
+          shortDescriptionFr:
+            "Chaque fois que vous touchez une créature avec l'une des attaques conférées par votre Déluge de Coups, vous pouvez lui infliger l'un des effets suivants : elle tombe à terre si elle échoue un jet de sauvegarde de DEX, elle est repoussée jusqu'à 15 pieds si elle échoue un jet de sauvegarde de FOR, ou elle ne peut pas prendre de réaction jusqu'à la fin de votre prochain tour.",
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -94,6 +109,20 @@ export const WAY_OF_THE_OPEN_HAND: SubClass = {
     {
       name: SubClassFeatureName.QUIVERING_PALM,
       levels: [17],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Quivering Palm",
+          nameFr: "Paume vibrante",
+          actionTime: TimeUnit.SPECIAL,
+          isGranted: true,
+          shortDescriptionEn:
+            "When you hit a creature with an unarmed strike, you can spend 3 ki points to start these imperceptible vibrations, which last for a number of days equal to your monk level.",
+          shortDescriptionFr:
+            "Lorsque vous frappez une créature à mains nues, vous pouvez dépenser 3 points de ki pour déclencher ces vibrations imperceptibles, qui durent un nombre de jours égal à votre niveau de moine.",
+          sharedResourceId: SharedResourceId.MONK_KI_POINTS,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {

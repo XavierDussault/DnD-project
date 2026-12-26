@@ -1,8 +1,8 @@
-import { Ability } from "~dtos/enums/ability";
-import AbilityScoreSelector from "./AbilityScoreSelector";
-import { Character } from "~dtos/dto/character-dto";
 import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/AbiltyScores/BuilderAbilityScoresText";
+import { Character } from "~dtos/dto/character-dto";
+import { Ability } from "~dtos/enums/ability";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
+import AbilityScoreSelector from "./AbilityScoreSelector";
 
 interface Props {
   readonly character: Character;

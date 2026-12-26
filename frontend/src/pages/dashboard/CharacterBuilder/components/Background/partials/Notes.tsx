@@ -1,16 +1,17 @@
-import { useState } from "react";
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
-import ToggableHeader from "../../ToggableHeader";
+import NoteText from "@/locales/interfaces/CharacterBuilder/Background/NoteText";
+import { useState } from "react";
 import { Character } from "~dtos/dto/character-dto";
-import NotesSection from "./NotesSection";
 import ToggableBody from "../../ToggableBody";
+import ToggableHeader from "../../ToggableHeader";
+import NotesSection from "./NotesSection";
 
 interface Props {
   readonly text: BuilderBackgroundText;
   readonly character: Character;
 }
 
-function Notes({ text, character }: Props) {
+export default function Notes({ text, character }: Props) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -32,14 +33,7 @@ function Notes({ text, character }: Props) {
           <NotesSection
             text={text}
             key={key}
-            sectionKey={
-              key as
-                | "organizations"
-                | "allies"
-                | "enemies"
-                | "backstory"
-                | "other"
-            }
+            sectionKey={key as keyof NoteText}
             character={character}
           />
         ))}
@@ -47,4 +41,3 @@ function Notes({ text, character }: Props) {
     </div>
   );
 }
-export default Notes;

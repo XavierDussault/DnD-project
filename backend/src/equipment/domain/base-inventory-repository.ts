@@ -10,7 +10,9 @@ type InventoryDbContentItem = {
   buff: string | null;
   quantity: number;
   isEquipped: boolean;
+  isAttuned: boolean;
   chargeUsed: number | null;
+  isContainer: boolean;
 };
 
 type InventoryDbItem = {
@@ -19,8 +21,10 @@ type InventoryDbItem = {
   buff: string | null;
   quantity: number;
   isEquipped: boolean;
+  isAttuned: boolean;
   chargeUsed: number | null;
-  content: InventoryDbContentItem[];
+  isContainer: boolean;
+  content: InventoryDbContentItem[] | null;
 };
 
 export type InventoryDbModel = {
@@ -85,14 +89,18 @@ export abstract class BaseInventoryRepository<TDbModel extends InventoryDbModel>
         buff: item.buff ?? null,
         quantity: item.quantity,
         isEquipped: item.isEquipped,
+        isAttuned: item.isAttuned,
         chargeUsed: item.chargeUsed ?? null,
+        isContainer: item.isContainer,
         content: (item.content ?? []).map((contentItem) => ({
           id: contentItem.id,
           name: contentItem.name,
           buff: contentItem.buff ?? null,
           quantity: contentItem.quantity,
           isEquipped: contentItem.isEquipped,
+          isAttuned: contentItem.isAttuned,
           chargeUsed: contentItem.chargeUsed ?? null,
+          isContainer: false,
         })),
       })),
     };
@@ -109,25 +117,31 @@ export abstract class BaseInventoryRepository<TDbModel extends InventoryDbModel>
         [MoneyType.GOLD]: result.currency.GP,
         [MoneyType.PLATINUM]: result.currency.PP,
       },
-      items: result.items.map((item) => ({
-        id: item.id,
-        name: item.name,
-        buff: (item.buff as BuffName | null) ?? undefined,
-        quantity: item.quantity,
-        isEquipped: item.isEquipped,
-        chargeUsed: item.chargeUsed ?? undefined,
-        content:
-          item.content.length > 0
-            ? item.content.map((contentItem) => ({
-                id: contentItem.id,
-                name: contentItem.name,
-                buff: (contentItem.buff as BuffName | null) ?? undefined,
-                quantity: contentItem.quantity,
-                isEquipped: contentItem.isEquipped,
-                chargeUsed: contentItem.chargeUsed ?? undefined,
-              }))
-            : undefined,
-      })),
+      items: result.items.map((item) => {
+        return {
+          id: item.id,
+          name: item.name,
+          buff: (item.buff as BuffName | null) ?? undefined,
+          quantity: item.quantity,
+          isEquipped: item.isEquipped,
+          isAttuned: item.isAttuned,
+          chargeUsed: item.chargeUsed ?? undefined,
+          isContainer: item.isContainer,
+          content:
+            item.content !== null
+              ? item.content.map((contentItem) => ({
+                  id: contentItem.id,
+                  name: contentItem.name,
+                  buff: (contentItem.buff as BuffName | null) ?? undefined,
+                  quantity: contentItem.quantity,
+                  isEquipped: contentItem.isEquipped,
+                  isAttuned: contentItem.isAttuned,
+                  chargeUsed: contentItem.chargeUsed ?? null,
+                  isContainer: false,
+                }))
+              : null,
+        };
+      }),
       possessions: result.possessions ?? undefined,
     };
   }

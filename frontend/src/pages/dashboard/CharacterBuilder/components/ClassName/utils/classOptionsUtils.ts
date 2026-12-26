@@ -1,3 +1,5 @@
+import { getFeatOptions } from "~dtos/constants/feats-2014";
+import { SUPERIOR_TECHNIQUE } from "~dtos/constants/fighting-style";
 import {
   ACROBATICS,
   ATHLETICS,
@@ -5,24 +7,30 @@ import {
   SURVIVAL,
 } from "~dtos/constants/skills";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
-import { ALL_SPELLS } from "~dtos/constants/spells/spell";
-import { getFeatOptions } from "~dtos/constants/utils/common-choice-utils";
+import {
+  getFilteredSpells,
+  getSpellsChoices,
+  RITUAL_SPELLS_OPTION_TYPE,
+} from "~dtos/constants/spells/spell.options";
 import { Character, ClassLevel } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
 import { ELDRITCH_INVOCATIONS } from "~dtos/enums/eldritch-invocation/eldritch-invocation";
+import { EldritchInvocationName } from "~dtos/enums/eldritch-invocation/eldritch-invocation-name";
 import { HumanoidRace } from "~dtos/enums/enemies/humanoid-race";
 import { ELEMENT_DISCIPLINES } from "~dtos/enums/four-elements-disciplines/four-elements-disciplines";
 import { FourElementsDisciplineName } from "~dtos/enums/four-elements-disciplines/four-elements-disciplines-name";
 import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
-import { OptionGroup } from "~dtos/types/options";
+import { OptionGroup } from "~dtos/types/options.type";
 import { findReferenceClass } from "~dtos/utils/classNameUtils";
 import {
-  filterHigherLevels,
+  getFightingStyleCantripClass,
+  getFightingStyleChoice,
+} from "~dtos/utils/fightingStyleUtils";
+import {
   filterPreciseLevelsSpells,
-  filterSpellClass,
   findMaxSpellLevel,
 } from "~dtos/utils/spellsUtils";
 import {
@@ -30,6 +38,86 @@ import {
   translateOptionText,
 } from "../../../builder.utils";
 import { recalculateFeatOptions } from "../../Species/utils/speciesOptionsUtils";
+
+export function buildClassOptionId(
+  optionGroup: OptionGroup,
+  characterClassName: ClassName | undefined,
+  featurePath: string,
+  groupIndex: number,
+  choiceIndex: number,
+) {
+  const upgradeLevel = optionGroup.upgrades.level ?? 0;
+  return `${
+    optionGroup.type
+  }.${characterClassName}.${featurePath}.lv${upgradeLevel}.${
+    optionGroup.fixedIndex ?? groupIndex
+  }.${choiceIndex}`;
+}
+
+export function isClassGroupActive(
+  optionGroup: OptionGroup,
+  classLevel?: number,
+) {
+  return (optionGroup.upgrades.level ?? 0) <= (classLevel ?? 0);
+}
+
+const FIGHTING_STYLE_CANTRIP_COUNT = 2;
+
+function getFightingStyleCantripOptions(
+  character: Character,
+  className: ClassName,
+  featureLevel?: number,
+): OptionGroup[] {
+  const styleChoice = getFightingStyleChoice(character, className);
+  const cantripClass = getFightingStyleCantripClass(styleChoice?.value);
+
+  if (!styleChoice || !cantripClass || styleChoice.level !== featureLevel) {
+    return [];
+  }
+
+  const cantripGroup = getSpellsChoices(
+    "classSelection",
+    FIGHTING_STYLE_CANTRIP_COUNT,
+    { className: cantripClass, levels: [0] },
+  );
+
+  return [
+    {
+      ...cantripGroup,
+      options: cantripGroup.options.map((option) => ({
+        ...option,
+        text: translateOptionText("spell", option.value, "className"),
+      })),
+      upgrades: { ...cantripGroup.upgrades, level: styleChoice.level },
+    },
+  ];
+}
+
+function recalculateFightingStyleOptions(
+  character: Character,
+  className: ClassName,
+  options?: OptionGroup[],
+): OptionGroup[] | undefined {
+  const allSelectedValues = getSelectedChoices(character);
+  const superiorTechniqueChoice = character.choices?.classSelection.find(
+    (choice) => choice.value === "Superior Technique",
+  );
+
+  if (
+    options &&
+    allSelectedValues.has("fightingStyle:Superior Technique") &&
+    options[0]?.upgrades.level === superiorTechniqueChoice?.level
+  ) {
+    return [...options].concat(...(SUPERIOR_TECHNIQUE.options ?? []));
+  }
+  return options?.concat(
+    getFightingStyleCantripOptions(
+      character,
+      className,
+      options[0]?.upgrades.level,
+    ),
+  );
+}
 
 function recalculateFavoredEnemyOptions(
   character: Character,
@@ -65,6 +153,36 @@ function recalculateFavoredEnemyOptions(
   return options;
 }
 
+const INVOCATION_UPGRADE_LEVELS = [5, 7, 9, 12, 15, 18];
+
+function getRitualBookOptions(character: Character): OptionGroup[] {
+  const ritualBookChoice = character.choices.classSelection.find(
+    ({ value }) => value === EldritchInvocationName.BOOK_OF_ANCIENT_SECRETS,
+  );
+
+  if (!ritualBookChoice) {
+    return [];
+  }
+
+  const { options, ...ritualGroup } = getSpellsChoices("classSelection", 2, {
+    levels: [1],
+    otherFilters: ({ ritual }) => ritual,
+  });
+
+  return [
+    {
+      ...ritualGroup,
+      type: RITUAL_SPELLS_OPTION_TYPE,
+      fixedIndex: INVOCATION_UPGRADE_LEVELS.length + 1,
+      options: options.map((option) => ({
+        ...option,
+        text: translateOptionText("spell", option.value, "className"),
+      })),
+      upgrades: { ...ritualGroup.upgrades, level: ritualBookChoice.level },
+    },
+  ];
+}
+
 function recalculateEldritchInvocationsOptions(character: Character) {
   const warlockClass = character.classes.find(
     (chosenClass) => chosenClass.name === ClassName.WARLOCK,
@@ -91,9 +209,10 @@ function recalculateEldritchInvocationsOptions(character: Character) {
     });
     return [
       baseChoices(2, 2),
-      ...[5, 7, 9, 12, 15, 18]
-        .filter((level) => level <= warlockClass.level)
-        .map((level) => baseChoices(level, 1)),
+      ...INVOCATION_UPGRADE_LEVELS.filter(
+        (level) => level <= warlockClass.level,
+      ).map((level) => baseChoices(level, 1)),
+      ...getRitualBookOptions(character),
     ];
   }
   return [];
@@ -116,9 +235,9 @@ function recalculateMagicalSecretsOptions(
       bardClass?.level ?? 1,
     );
 
-    const filteredSpells = ALL_SPELLS.filter((spell) =>
-      filterHigherLevels(spell, maxSpellLevelAvailable),
-    );
+    const filteredSpells = getFilteredSpells({
+      maxLevel: maxSpellLevelAvailable,
+    });
 
     return options
       ? [
@@ -127,8 +246,8 @@ function recalculateMagicalSecretsOptions(
             options: filteredSpells.map((spell) => ({
               text: translateOptionText("spell", spell.name, "className"),
               value: spell.name,
-              descriptionEn: spell.descriptionEn,
-              descriptionFr: spell.descriptionFr,
+              className: ClassName.BARD,
+              spellName: spell.name,
             })),
           })),
         ]
@@ -145,14 +264,13 @@ function recalculateSpellOptions(
   return options.map((optionGroup, index) => ({
     ...optionGroup,
     options: character.spells
-      .filter((spell) =>
+      .filter(({ spell }) =>
         filterPreciseLevelsSpells(spell, filterLevels ?? [index + 1]),
       )
-      .map((spell) => ({
+      .map(({ spell }) => ({
         text: translateOptionText("spell", spell.name, "className"),
         value: spell.name,
-        descriptionEn: spell.descriptionEn,
-        descriptionFr: spell.descriptionFr,
+        spellName: spell.name,
       })),
   }));
 }
@@ -234,24 +352,17 @@ function recalculateImprovedMinorIllusionOptions(
   options?: OptionGroup[],
 ): OptionGroup[] | undefined {
   if (
-    character.spellbook.some((spell) => spell.name === SpellName.MINOR_ILLUSION)
+    character.spellbook.some(
+      ({ spell }) => spell.name === SpellName.MINOR_ILLUSION,
+    )
   ) {
     return [
       ...(options ?? []),
       {
-        isInfinite: false,
-        section: "classSelection",
-        type: "spell",
-        options: ALL_SPELLS.filter(
-          (spell) =>
-            filterPreciseLevelsSpells(spell, [0]) &&
-            filterSpellClass(spell, ClassName.WIZARD),
-        ).map((spell) => ({
-          text: translateOptionText("spell", spell.name, "className"),
-          value: spell.name,
-          descriptionEn: spell.descriptionEn,
-          descriptionFr: spell.descriptionFr,
-        })),
+        ...getSpellsChoices("classSelection", 1, {
+          className: ClassName.WIZARD,
+          levels: [0],
+        }),
         upgrades: { level: 2, times: 1 },
       },
     ];
@@ -308,6 +419,12 @@ export function recalculateClassOptions(
         character,
         classLevel,
         featureName,
+        options,
+      );
+    case ClassFeatureName.FIGHTING_STYLE:
+      return recalculateFightingStyleOptions(
+        character,
+        classLevel.name,
         options,
       );
     case ClassFeatureName.FAVORED_ENEMY:

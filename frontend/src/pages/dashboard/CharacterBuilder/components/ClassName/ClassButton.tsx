@@ -1,7 +1,7 @@
 import Lucide from "@/components/Base/Lucide";
 import { useTranslation } from "react-i18next";
-import { CharacterClass } from "~dtos/constants/classes/character-class";
 import { ClassName } from "~dtos/enums/class-name";
+import { CharacterClass } from "~dtos/types/character-class.type";
 
 interface Props {
   readonly characterClass: CharacterClass;

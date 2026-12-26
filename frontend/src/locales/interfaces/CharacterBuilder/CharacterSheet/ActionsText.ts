@@ -1,0 +1,67 @@
+import AbilityText from "../../Character/AbilityText";
+import CharacterClassText from "../../Character/CharacterClassText";
+import ClassFeatureText from "../../Character/ClassFeatureText";
+import DamageTypeText from "../../Character/DamageTypeText";
+import FeatText from "../../Character/FeatText";
+import TimeUnitText from "../../Character/TimeUnitText";
+import FormsText from "../../FormsText";
+import SpellCardText from "../ClassName/SpellManagement/SpellCardText";
+import EquipmentCardText, {
+  AllEquipmentNamesText,
+} from "../Equipment/EquipmentCardText";
+import WeaponPropertiesText from "../Equipment/WeaponPropertiesText";
+import WeaponsText from "../Equipment/WeaponsText";
+import SpeciesFeatureNameText from "../Species/SpeciesFeatureNameText";
+import CombatActionText from "./CombatActionText";
+import SlotRechargeText from "./SlotRechargeText";
+
+export default interface ActionsText {
+  actions: string;
+  attackPerAction: string;
+  all: string;
+  action: string;
+  bonusAction: string;
+  reaction: string;
+  other: string;
+  actionsInCombat: string;
+  attack: string;
+  range: string;
+  hitDc: string;
+  damage: string;
+  notes: string;
+  limitedUse: string;
+  uses: string;
+  current: string;
+  confirm: string;
+  clear: string;
+  actionType: string;
+  attackAndSave: string;
+  rangeOrArea: string;
+  damageType: string;
+  meleeWeapon: string;
+  rangedWeapon: string;
+  reach: string;
+  feet: string;
+  count: string;
+  targets: string;
+  extendedDuration: string;
+  charges: string;
+  level: string;
+  choices: string;
+  spellsSection: string;
+  equipmentNames: AllEquipmentNamesText;
+  damageTypes: DamageTypeText;
+  weaponProperties: WeaponPropertiesText;
+  weapons: WeaponsText;
+  spells: SpellCardText;
+  equipments: EquipmentCardText;
+  classNames: CharacterClassText;
+  abilityNames: AbilityText;
+  combatActions: CombatActionText;
+  featNames: FeatText;
+  classFeatureNames: ClassFeatureText;
+  speciesFeatureNames: SpeciesFeatureNameText;
+  select: FormsText;
+  timeUnits: TimeUnitText;
+  slotRecharge: SlotRechargeText;
+}

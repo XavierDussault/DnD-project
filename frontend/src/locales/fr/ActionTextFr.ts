@@ -9,4 +9,6 @@ export const ActionTextFr: ActionText = {
   confirm: "Confirmer",
   add: "Ajouter",
   random: "Aléatoire",
+  clear: "Effacer",
+  remove: "Retirer",
 };

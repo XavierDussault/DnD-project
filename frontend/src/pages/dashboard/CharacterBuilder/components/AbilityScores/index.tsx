@@ -1,23 +1,23 @@
+import Loading from "@/components/Loading";
 import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/AbiltyScores/BuilderAbilityScoresText";
+import BuilderSpeciesText from "@/locales/interfaces/CharacterBuilder/Species/BuilderSpeciesText";
 import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
 import useRouteData from "@/pages/dashboard/Characters/hooks/useRouteData";
 import { useTranslation } from "react-i18next";
+import { AbilityGenerationMethod } from "~dtos/enums/ability-generation-method";
 import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
+import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
 import {
   findGlobalSpecies,
   mergeSpeciesFeatures,
 } from "~dtos/utils/speciesUtils";
-import SpeciesFeaturesList from "../Species/SpeciesFeaturesList";
-import BuilderSpeciesText from "@/locales/interfaces/CharacterBuilder/Species/BuilderSpeciesText";
 import { CharacterSpeciesProvider } from "../Species/partials/context/CharacterSpeciesContext";
-import { AbilityGenerationMethod } from "~dtos/enums/ability-generation-method";
-import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
-import StandardArrayAbilitySelection from "./StandardArrayAbilitySelection";
-import { Character } from "~dtos/dto/character-dto";
-import RolledAbilitySelection from "./RolledAbilitySelection";
+import SpeciesFeaturesList from "../Species/SpeciesFeaturesList";
 import AbilityGenerationSelector from "./AbilityGenerationSelector";
-import ScoreCalculation from "./ScoreCalculation";
 import PointBuySelection from "./PointBuySelection";
+import RolledAbilitySelection from "./RolledAbilitySelection";
+import ScoreCalculation from "./ScoreCalculation";
+import StandardArrayAbilitySelection from "./StandardArrayAbilitySelection";
 
 function Main() {
   const { characterId } = useRouteData();
@@ -25,10 +25,15 @@ function Main() {
 
   const lang = i18n.language;
 
-  const { character, error, updateChoice } = useCharacter(characterId);
+  const { character, isPending, error, updateChoice } =
+    useCharacter(characterId);
 
   if (error) {
     throw error;
+  }
+
+  if (!character || isPending) {
+    return <Loading />;
   }
 
   const ABILITY_PAGE_TEXT = t("abilityScores", {
@@ -40,7 +45,7 @@ function Main() {
   }) as BuilderSpeciesText;
 
   const { parentSpecies, referenceSpecies } = findGlobalSpecies(
-    character?.species,
+    character.species,
   );
   const abilityFeatures = mergeSpeciesFeatures(
     parentSpecies,
@@ -50,7 +55,7 @@ function Main() {
   );
 
   const handleMethodChange = (updateChoiceRequest: UpdateChoiceRequest) => {
-    if (updateChoiceRequest.value !== character?.abilityGenerationMethod) {
+    if (updateChoiceRequest.value !== character.abilityGenerationMethod) {
       updateChoice(updateChoiceRequest);
     }
   };
@@ -59,7 +64,7 @@ function Main() {
     updateChoice(updateChoiceRequest);
   };
 
-  function displayAbilityScoreSelection(character: Character) {
+  function displayAbilityScoreSelection() {
     switch (character?.abilityGenerationMethod) {
       case AbilityGenerationMethod.STANDARD_ARRAY:
         return (
@@ -88,44 +93,44 @@ function Main() {
             onChange={handleBaseScoreChange}
           />
         );
+      default:
+        return null;
     }
   }
 
   return (
     <div>
-      {character && (
-        <div>
-          <div className="mb-2.5 text-center text-2xl md:text-left">
-            {ABILITY_PAGE_TEXT.title}
-          </div>
-
-          <AbilityGenerationSelector
-            character={character}
-            text={ABILITY_PAGE_TEXT.form}
-            lang={lang}
-            onChange={handleMethodChange}
-          />
-
-          <div className="mb-5 flex flex-col gap-2 border-b border-[#eaeaea] pb-5">
-            {displayAbilityScoreSelection(character)}
-          </div>
-
-          <CharacterSpeciesProvider character={character}>
-            <SpeciesFeaturesList
-              characterSpecies={character.species?.name}
-              lang={lang}
-              canChoose
-              modalText={SPECIES_TEXT.specieModal}
-              speciesText={SPECIES_TEXT.species}
-              character={character}
-              speciesFeatures={abilityFeatures}
-              displaySpeciesName
-            />
-          </CharacterSpeciesProvider>
-
-          <ScoreCalculation character={character} text={ABILITY_PAGE_TEXT} />
+      <div>
+        <div className="mb-2.5 text-center text-2xl md:text-left">
+          {ABILITY_PAGE_TEXT.title}
         </div>
-      )}
+
+        <AbilityGenerationSelector
+          character={character}
+          text={ABILITY_PAGE_TEXT.form}
+          lang={lang}
+          onChange={handleMethodChange}
+        />
+
+        <div className="mb-5 flex flex-col gap-2 border-b border-[#eaeaea] pb-5">
+          {displayAbilityScoreSelection()}
+        </div>
+
+        <CharacterSpeciesProvider character={character}>
+          <SpeciesFeaturesList
+            characterSpecies={character.species?.name}
+            lang={lang}
+            canChoose
+            modalText={SPECIES_TEXT.specieModal}
+            speciesText={SPECIES_TEXT.species}
+            character={character}
+            speciesFeatures={abilityFeatures}
+            displaySpeciesName
+          />
+        </CharacterSpeciesProvider>
+
+        <ScoreCalculation character={character} text={ABILITY_PAGE_TEXT} />
+      </div>
     </div>
   );
 }

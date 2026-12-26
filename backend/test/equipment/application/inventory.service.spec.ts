@@ -233,9 +233,9 @@ describe('InventoryService', () => {
           }),
         ]),
       );
-      expect(
-        result.items.some((item) => item.name === "Explorer's Pack"),
-      ).toBe(false);
+      expect(result.items.some((item) => item.name === "Explorer's Pack")).toBe(
+        false,
+      );
     });
   });
 
@@ -248,12 +248,16 @@ describe('InventoryService', () => {
           name: 'Backpack',
           quantity: 1,
           isEquipped: false,
+          isAttuned: false,
+          isContainer: true,
           content: [
             {
               id: 'generated-item-id',
               name: 'Rope',
               quantity: 2,
               isEquipped: false,
+              isAttuned: false,
+              isContainer: false,
             },
           ],
         },
@@ -280,18 +284,24 @@ describe('InventoryService', () => {
           name: 'Chest',
           quantity: 1,
           isEquipped: false,
+          isAttuned: false,
+          isContainer: true,
           content: [
             {
               id: 'child-id',
               name: 'Gem',
               quantity: 1,
               isEquipped: false,
+              isAttuned: false,
+              isContainer: false,
             },
             {
               id: 'generated-item-id',
               name: 'Rope',
               quantity: 2,
               isEquipped: false,
+              isAttuned: false,
+              isContainer: false,
             },
           ],
         },
@@ -307,8 +317,8 @@ describe('InventoryService', () => {
         'child-id',
       );
 
-      expect(result.items).toHaveLength(2);
-      expect(inventory.items[0].content).toHaveLength(1);
+      expect(result.items).toHaveLength(1);
+      expect(result.items[0].content).toHaveLength(1);
     });
   });
 
@@ -333,7 +343,9 @@ describe('InventoryService', () => {
           name: 'Torch',
           quantity: 2,
           isEquipped: false,
+          isAttuned: false,
           chargeUsed: 0,
+          isContainer: false,
         },
       ];
       inventoryRepository.findById.mockResolvedValue(inventory);
@@ -364,13 +376,17 @@ describe('InventoryService', () => {
         name: 'Potion',
         quantity: 1,
         isEquipped: false,
+        isAttuned: false,
+        isContainer: false,
       };
       const parent = {
         id: 'new-parent-id',
         name: 'Bag',
         quantity: 1,
         isEquipped: false,
+        isAttuned: false,
         content: [],
+        isContainer: true,
       };
 
       const inventory = createInventoryFixture();
@@ -393,13 +409,17 @@ describe('InventoryService', () => {
         name: 'Pendant',
         quantity: 1,
         isEquipped: false,
+        isAttuned: false,
+        isContainer: false,
       };
       const parent = {
         id: 'old-parent-id',
         name: 'Pouch',
         quantity: 1,
         isEquipped: false,
+        isAttuned: false,
         content: [item],
+        isContainer: true,
       };
 
       const inventory = createInventoryFixture();
@@ -428,6 +448,8 @@ describe('InventoryService', () => {
           name: 'Potion',
           quantity: 1,
           isEquipped: false,
+          isAttuned: false,
+          isContainer: false,
         },
       ];
       inventoryRepository.findById.mockResolvedValue(inventory);
@@ -526,7 +548,14 @@ describe('InventoryService', () => {
     it('should not normalize or save when no item is equipped', async () => {
       const inventory = createInventoryFixture();
       inventory.items = [
-        { id: 'item-1', name: 'Rope', quantity: 1, isEquipped: false },
+        {
+          id: 'item-1',
+          name: 'Rope',
+          quantity: 1,
+          isEquipped: false,
+          isAttuned: false,
+          isContainer: false,
+        },
       ];
       inventoryRepository.findById.mockResolvedValue(inventory);
 
@@ -545,12 +574,16 @@ describe('InventoryService', () => {
         name: 'Shield',
         quantity: 1,
         isEquipped: true,
+        isAttuned: false,
+        isContainer: false,
       };
       const equippedWeapon = {
         id: 'weapon-1',
         name: 'Longsword',
         quantity: 1,
         isEquipped: true,
+        isAttuned: false,
+        isContainer: false,
       };
       inventory.items = [equippedArmor, equippedWeapon];
       inventoryRepository.findById.mockResolvedValue(inventory);
@@ -567,10 +600,9 @@ describe('InventoryService', () => {
 
       await inventoryService.reconcileEquippedItems(inventory.id);
 
-      expect(inventoryEquipRulesService.normalizeEquippedItems).toHaveBeenCalledWith(
-        inventory,
-        equippedWeapon,
-      );
+      expect(
+        inventoryEquipRulesService.normalizeEquippedItems,
+      ).toHaveBeenCalledWith(inventory, equippedWeapon);
       expect(inventoryRepository.save).toHaveBeenCalledWith(inventory);
     });
   });

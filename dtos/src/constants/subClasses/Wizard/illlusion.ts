@@ -1,8 +1,9 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
+import { SubClass } from "~dtos/types/character-class.type";
 
 export const SCHOOL_OF_ILLUSION: SubClass = {
   name: SubClassName.SCHOOL_OF_ILLUSION,
@@ -58,6 +59,19 @@ export const SCHOOL_OF_ILLUSION: SubClass = {
     {
       name: SubClassFeatureName.MALLEABLE_ILLUSIONS,
       levels: [6],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Malleable Illusions",
+          nameFr: "Illusions malléables",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "When you cast an illusion spell that has a duration of 1 minute or longer, you can use your action to change the nature of that illusion (using the spell's normal parameters for the illusion), provided that you can see the illusion.",
+          shortDescriptionFr:
+            "Lorsque vous lancez un sort d'illusion d'une durée d'1 minute ou plus, vous pouvez utiliser votre action pour changer la nature de cette illusion (en utilisant les paramètres normaux du sort pour l'illusion), à condition que vous puissiez voir l'illusion.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -80,6 +94,19 @@ export const SCHOOL_OF_ILLUSION: SubClass = {
     {
       name: SubClassFeatureName.ILLUSORY_SELF,
       levels: [10],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Illusory Self",
+          nameFr: "Double illusoire",
+          actionTime: TimeUnit.REACTION,
+          shortDescriptionEn:
+            "When a creature makes an attack roll against you, you can use your reaction to interpose an illusory duplicate of yourself between the attacker and yourself. The attack automatically misses you, then the illusion dissipates.",
+          shortDescriptionFr:
+            "Lorsqu'une créature effectue un jet d'attaque contre vous, vous pouvez utiliser votre réaction pour interposer une réplique illusoire de vous-même entre l'attaquant et vous. L'attaque vous rate automatiquement, puis l'illusion se dissipe.",
+          isGranted: true,
+        },
+      ],
       uses: {
         amount: 1,
         recharge: SlotRecharge.SHORT_REST,
@@ -109,6 +136,19 @@ export const SCHOOL_OF_ILLUSION: SubClass = {
     {
       name: SubClassFeatureName.ILLUSORY_REALITY,
       levels: [14],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Illusory Reality",
+          nameFr: "Réalité illusoire",
+          actionTime: TimeUnit.BONUS_ACTION,
+          shortDescriptionEn:
+            "When you cast an illusion spell of 1st level or higher, you can choose one inanimate, nonmagical object that is part of the illusion and make that object real. You can do this on your turn as a bonus action while the spell is ongoing. The object remains real for 1 minute.",
+          shortDescriptionFr:
+            "Lorsque vous lancez un sort d'illusion de niveau 1 ou supérieur, vous pouvez choisir un objet inanimé et non magique faisant partie de l'illusion et le rendre réel. Vous pouvez le faire à votre tour, comme action bonus, tant que le sort est en cours. L'objet reste réel pendant 1 minute.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {

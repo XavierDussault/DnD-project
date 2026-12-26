@@ -1,4 +1,6 @@
-import Equipment from "~dtos/constants/equipment/equipment";
+import Equipment, {
+  meetsSpellCastingAtunementCondition,
+} from "~dtos/constants/equipment/equipment";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
@@ -7,7 +9,6 @@ import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { rechargeChargesBasedOnDiceRoll } from "~dtos/utils/commonUtils";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
-import { meetsSpellCastingAtunementCondition } from "~dtos/utils/equipmentBuilderUtils";
 
 const base = (
   rarity: Rarity,
@@ -65,8 +66,8 @@ export const WANDS_2014: Equipment[] = [
       rechargeAmount: rechargeChargesBasedOnDiceRoll(6, 1),
     },
     spells: [
-      { name: SpellName.HOLD_MONSTER, cost: 5 },
-      { name: SpellName.HOLD_PERSON, cost: 2 },
+      { name: SpellName.HOLD_MONSTER, cost: 5, dc: 17 },
+      { name: SpellName.HOLD_PERSON, cost: 2, dc: 17 },
     ],
   },
   {
@@ -137,7 +138,7 @@ export const WANDS_2014: Equipment[] = [
       recharge: SlotRecharge.DAY,
       rechargeAmount: rechargeChargesBasedOnDiceRoll(6, 1),
     },
-    spells: [{ name: SpellName.FIREBALL, cost: 1 }],
+    spells: [{ name: SpellName.FIREBALL, cost: 1, dc: 15 }],
   },
   {
     ...base(
@@ -161,7 +162,7 @@ export const WANDS_2014: Equipment[] = [
       recharge: SlotRecharge.DAY,
       rechargeAmount: rechargeChargesBasedOnDiceRoll(6, 1),
     },
-    spells: [{ name: SpellName.LIGHTNING_BOLT, cost: 1 }],
+    spells: [{ name: SpellName.LIGHTNING_BOLT, cost: 1, dc: 15 }],
   },
   {
     ...base(
@@ -252,7 +253,7 @@ export const WANDS_2014: Equipment[] = [
       recharge: SlotRecharge.DAY,
       rechargeAmount: rechargeChargesBasedOnDiceRoll(6, 1),
     },
-    spells: [{ name: SpellName.POLYMORPH, cost: 1 }],
+    spells: [{ name: SpellName.POLYMORPH, cost: 1, dc: 15 }],
   },
   {
     ...base(
@@ -320,14 +321,14 @@ export const WANDS_2014: Equipment[] = [
       recharge: SlotRecharge.DAY,
       rechargeAmount: rechargeChargesBasedOnDiceRoll(6, 1),
     },
-    spells: [{ name: SpellName.WEB, cost: 1 }],
+    spells: [{ name: SpellName.WEB, cost: 1, dc: 15 }],
   },
   {
     ...base(
       Rarity.RARE,
       [
         "This wand has 7 charges. While holding it, you can use an action to expend 1 of its charges and choose a target within 120 feet of you. The target can be a creature, an object, or a point in space. Roll d100 and consult the following table to discover what happens.",
-        "If the effect causes you to cast a spell from the wand, the spell's save DC is 15. If the spell normally has a range expressed in feet, its range becomes 120 feet if it isn't already. If an effect covers an area, you must center the spell on and include the target. If an effect has multiple possible subjects, the GM randomly determines which ones are affected.",
+        "If the effect causes you to cast a spell from the wand, the spell's save DC is 15. If the spell normally has a range expressed in feet, its range becomes 120 feet if it isn't already. If an effect covers an area, you must center the spell on and include the target. If an effect has multiple possible subjects, the DM randomly determines which ones are affected.",
         "The wand regains 1d6 + 1 expended charges daily at dawn. If you expend the wand's last charge, roll a d20. On a 1, the wand crumbles into dust and is destroyed.",
         createDescriptionTable(
           ["d100", "Effect"],
@@ -368,7 +369,7 @@ export const WANDS_2014: Equipment[] = [
             ],
             [
               "63-65",
-              "An object of the GM's choice disappears into the Ethereal Plane. The object must be neither worn nor carried, within 120 feet of the target, and no larger than 10 feet in any dimension.",
+              "An object of the DM's choice disappears into the Ethereal Plane. The object must be neither worn nor carried, within 120 feet of the target, and no larger than 10 feet in any dimension.",
             ],
             [
               "66-69",
@@ -415,7 +416,7 @@ export const WANDS_2014: Equipment[] = [
             ["16-20", "Vous lancez Bourrasque."],
             [
               "21-25",
-              "Vous lancez Détection des pensées sur la cible que vous avez choisie. Si vous n’avez pas pris une créature pour cible, vous subissez ld6 dégâts psychiques à la place.",
+              "Vous lancez Détection des pensées sur la cible que vous avez choisie. Si vous n’avez pas pris une créature pour cible, vous subissez 1d6 dégâts psychiques à la place.",
             ],
             ["26-30", "Vous lancez Nuage puant."],
             [

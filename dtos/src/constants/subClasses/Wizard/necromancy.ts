@@ -1,8 +1,9 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
 import { DamageType } from "~dtos/enums/damage-type";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
+import { SubClass } from "~dtos/types/character-class.type";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 
 export const SCHOOL_OF_NECROMANCY: SubClass = {
@@ -12,7 +13,7 @@ export const SCHOOL_OF_NECROMANCY: SubClass = {
   damageResistance: [
     {
       level: 10,
-      types: [DamageType.NECROTIC],
+      types: [{ type: DamageType.NECROTIC }],
     },
   ],
   features: [
@@ -41,6 +42,19 @@ export const SCHOOL_OF_NECROMANCY: SubClass = {
     {
       name: SubClassFeatureName.GRIM_HARVEST,
       levels: [2],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Grim Harvest",
+          nameFr: "Moisson sinistre",
+          actionTime: TimeUnit.SPECIAL,
+          shortDescriptionEn:
+            "When you kill a creature with a spell of 1st level or higher, you can regain hit points equal to twice the spell's level, or three times its level if the spell belongs to the School of Necromancy.",
+          shortDescriptionFr:
+            "Lorsque vous tuez une créature avec un sort de niveau 1 ou supérieur, vous pouvez récupérer un nombre de points de vie égal à deux fois le niveau du sort, ou à trois fois son niveau s'il appartient à l'École de Nécromancie.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -63,6 +77,19 @@ export const SCHOOL_OF_NECROMANCY: SubClass = {
     {
       name: SubClassFeatureName.UNDEAD_THRALLS,
       levels: [6],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Undead Thralls",
+          nameFr: "Serviteurs morts-vivants",
+          actionTime: TimeUnit.SPECIAL,
+          shortDescriptionEn:
+            "When you cast Animate Dead, you can target one additional corpse or pile of bones, creating another zombie or skeleton, as appropriate. Whenever you create an undead using a necromancy spell, the creature's hit point maximum is increased by an amount equal to your wizard level and your proficiency bonus.",
+          shortDescriptionFr:
+            "Lorsque vous lancez Animer les morts, vous pouvez cibler un cadavre ou un tas d'ossements supplémentaire, créant ainsi un autre zombie ou squelette, selon le cas. Chaque fois que vous créez un mort-vivant à l'aide d'un sort de nécromancie, cela augmente son maximum de points de vie d'un montant égal à votre niveau de magicien et à votre bonus de maîtrise.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -117,6 +144,19 @@ export const SCHOOL_OF_NECROMANCY: SubClass = {
     {
       name: SubClassFeatureName.COMMAND_UNDEAD,
       levels: [14],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Command Undead",
+          nameFr: "Commander les morts-vivants",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "You can use magic to bring undead under your control, even those created by other wizards. As an action, you can choose one undead that you can see within 60 feet of you. That creature must make a Charisma saving throw against your wizard spell save DC. If it succeeds, you can't use this feature on it again. If it fails, it becomes friendly to you and obeys your commands until you use this feature again.",
+          shortDescriptionFr:
+            "Vous pouvez utiliser la magie pour contrôler les morts-vivants, même ceux créés par d'autres magiciens. Comme action, vous pouvez choisir un mort-vivant visible à 60 pieds ou moins de vous. Cette créature doit effectuer un jet de sauvegarde de Charisme contre le DC de sauvegarde de vos sorts de magicien. En cas de réussite, vous ne pouvez plus utiliser cette capacité sur elle. En cas d'échec, elle devient amicale et obéit à vos ordres jusqu'à ce que vous utilisiez à nouveau cette capacité.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {

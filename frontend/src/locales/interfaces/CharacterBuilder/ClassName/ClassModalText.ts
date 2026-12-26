@@ -1,11 +1,11 @@
 import AbilityText from "../../Character/AbilityText";
-import ArmorText from "../Equipment/ArmorText";
 import CharacterClassText from "../../Character/CharacterClassText";
-import CharacterFeatureText from "../../Character/CharacterFeatureText";
-import SkillsText from "../../Character/SkillsText";
+import ClassFeatureText from "../../Character/ClassFeatureText";
+import SkillNameText from "../../Character/SkillNameText";
+import FormsText from "../../FormsText";
+import ArmorText from "../Equipment/ArmorText";
 import ToolsText from "../Equipment/ToolsText";
 import WeaponsText from "../Equipment/WeaponsText";
-import FormsText from "../../FormsText";
 
 export default interface ClassModalText {
   title: string;
@@ -17,7 +17,7 @@ export default interface ClassModalText {
   };
   features: {
     level: string;
-    feats: CharacterFeatureText;
+    feats: ClassFeatureText;
     choices: string;
     select: FormsText;
   };
@@ -27,7 +27,7 @@ export default interface ClassModalText {
     weapons: WeaponsText;
     tools: ToolsText;
     ability: AbilityText;
-    skills: SkillsText;
+    skills: SkillNameText;
   };
   buttons: { cancelButton: string; confirmButton: string };
 }

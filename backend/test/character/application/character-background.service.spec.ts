@@ -2,6 +2,7 @@ import { CharacterBackgroundService } from 'src/character/application/character-
 import { createCharacterFixture } from '../domain/character-fixture';
 import { UpdateCharacteristicsRequest } from 'src/character/api/requests/update-characteristics-request';
 import { UpdateNotesRequest } from 'src/character/api/requests/update-notes-request';
+import { UpdateAppearanceRequest } from 'src/character/api/requests/update-appearance-request';
 
 describe('CharacterBackgroundService', () => {
   let service: CharacterBackgroundService;
@@ -49,6 +50,23 @@ describe('CharacterBackgroundService', () => {
         organizations: 'Harpers',
         backstory: 'Tragic orphan',
       });
+    });
+  });
+
+  describe('updateAppearance', () => {
+    it('should update the character appearance', () => {
+      const character = createCharacterFixture({
+        appearance: 'Old appearance',
+      });
+      const request: UpdateAppearanceRequest = {
+        appearance: 'Silver hair and bright green eyes',
+      };
+
+      service.updateAppearance(character, request);
+
+      expect(character.appearance).toEqual(
+        'Silver hair and bright green eyes',
+      );
     });
   });
 });

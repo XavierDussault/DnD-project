@@ -1,9 +1,9 @@
 import { SelectField } from "@/components/SelectField";
 import CharacterClassText from "@/locales/interfaces/Character/CharacterClassText";
-import { CharacterClass } from "~dtos/constants/classes/character-class";
 import { Character } from "~dtos/dto/character-dto";
 import { ClassName } from "~dtos/enums/class-name";
 import { UpdateClassLevelRequest } from "~dtos/requests/character/update-class-level-request";
+import { CharacterClass } from "~dtos/types/character-class.type";
 
 interface Props {
   readonly character: Character;
@@ -40,7 +40,7 @@ function ClassManageHeader({
     <div className="flex items-center">
       <div className="float-left mr-2.5">
         <img
-          className="size-10 rounded-[3px]"
+          className="size-10 rounded-sm"
           src={characterClass?.imageUrl}
           alt=""
         />

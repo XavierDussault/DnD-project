@@ -1,8 +1,10 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
+import { SharedResourceId } from "~dtos/enums/shared-resource-id";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
+import { SubClass } from "~dtos/types/character-class.type";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 
 export const WILD_MAGIC: SubClass = {
@@ -35,6 +37,19 @@ export const WILD_MAGIC: SubClass = {
     {
       name: SubClassFeatureName.TIDES_OF_CHAOS,
       levels: [1],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Tides of Chaos",
+          nameFr: "Marées du chaos",
+          actionTime: TimeUnit.SPECIAL,
+          shortDescriptionEn:
+            "Starting at 1st level, you can manipulate the forces of chance and chaos to gain advantage on one attack roll, ability check, or saving throw. Once you do so, you must finish a long rest before you can use this feature again.",
+          shortDescriptionFr:
+            "Dès le niveau 1, vous pouvez manipuler les forces du hasard et du chaos pour obtenir l'avantage sur un jet d'attaque, un test de caractéristique ou un jet de sauvegarde. Une fois cette opération effectuée, vous devez terminer un long repos avant de pouvoir réutiliser cette capacité.",
+          isGranted: true,
+        },
+      ],
       uses: {
         amount: 1,
         recharge: SlotRecharge.LONG_REST,
@@ -64,6 +79,20 @@ export const WILD_MAGIC: SubClass = {
     {
       name: SubClassFeatureName.BEND_LUCK,
       levels: [6],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Bend Luck",
+          nameFr: "Plier le destin",
+          actionTime: TimeUnit.REACTION,
+          shortDescriptionEn:
+            "When another creature you can see makes an attack roll, an ability check, or a saving throw, you can use your reaction and spend 2 sorcery points to roll 1d4 and apply the number rolled as a bonus or penalty.",
+          shortDescriptionFr:
+            "Lorsqu'une autre créature visible effectue un jet d'attaque, un jet de caractéristique ou un jet de sauvegarde, vous pouvez utiliser votre réaction et dépenser 2 points de sorcellerie pour lancer 1d4 et appliquer le résultat obtenu comme bonus ou malus.",
+          isGranted: true,
+          sharedResourceId: SharedResourceId.SORCERER_SORCERY_POINTS,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -380,7 +409,7 @@ export const WILD_MAGIC: SubClass = {
                 "23-24",
                 "Votre peau prend une vive couleur bleue. Il faut recourir au sort lever une malédiction pour dissiper cet effet.",
                 "73-74",
-                "Une créature aléatoire située dans un rayon de 60 pieds autour de vous est empoisonnée pendant ld4 heures",
+                "Une créature aléatoire située dans un rayon de 60 pieds autour de vous est empoisonnée pendant 1d4 heures",
               ],
               [
                 "25-26",
@@ -420,7 +449,7 @@ export const WILD_MAGIC: SubClass = {
               ],
               [
                 "37-38",
-                "ld6 flumphs contrôlés par le MD apparaissent dans un emplacement inoccupé situé dans un rayon de 60 pieds autour de vous. Ils sont terrorisés à votre vue et disparaissent au bout d'une minute.",
+                "1d6 flumphs contrôlés par le MD apparaissent dans un emplacement inoccupé situé dans un rayon de 60 pieds autour de vous. Ils sont terrorisés à votre vue et disparaissent au bout d'une minute.",
                 "87-88",
                 "Vous lancez Vol sur une créature aléatoire située dans les 60 pieds.",
               ],

@@ -1,27 +1,48 @@
 import { TOOLS_2014 } from "~dtos/constants/equipment/tool";
 import { WEAPON_GROUPS } from "~dtos/constants/equipment/weapon-group";
-import { Character } from "~dtos/dto/character-dto";
+import { getSpellsChoices } from "~dtos/constants/spells/spell.options";
+import { AbilityScores, Character, Choices } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassName } from "~dtos/enums/class-name";
 import { DamageType } from "~dtos/enums/damage-type";
 import { FeatName } from "~dtos/enums/feat-name";
 import { CHOOSABLE_LANGUAGES } from "~dtos/enums/languages/languages";
+import { SharedResourceId } from "~dtos/enums/shared-resource-id";
+import { SkillName } from "~dtos/enums/skill-name";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
+import { Feat } from "~dtos/types/feats.type";
+import { OptionGroup } from "~dtos/types/options.type";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
-import {
-  filterPreciseLevelsSpells,
-  filterSpellClass,
-} from "~dtos/utils/spellsUtils";
 import { SKILLS } from "./skills";
-import { ALL_SPELLS } from "./spells/spell";
-import { mapManeuver } from "./subClasses/Fighter/fighterHelper";
-import { getTotalAbilityScore } from "./utils/classes-utils";
-import { Feat } from "~dtos/types/feats";
+import {
+  getManeuversActionGrants,
+  mapManeuver,
+} from "./subClasses/Fighter/fighterHelper";
+
+function getBaseAbilityScore(
+  ability: Ability,
+  abilityScores?: AbilityScores,
+): number {
+  if (!abilityScores) {
+    return 0;
+  }
+  const { baseScore, bonus, overrideScore, scoreModifier } =
+    abilityScores[ability];
+  if (overrideScore) {
+    return Math.min(overrideScore + bonus, 30);
+  }
+  return Math.min(
+    baseScore ? Math.max(baseScore + bonus + (scoreModifier ?? 0), 1) : 0,
+    30,
+  );
+}
 
 const meetAbilityScoreMinimum = (character: Character, ability: Ability) =>
-  getTotalAbilityScore(ability, character.abilityScores) >= 13;
+  getBaseAbilityScore(ability, character.abilityScores) >= 13;
 
 const meetRitualCasterMinimum = (character: Character) =>
   meetAbilityScoreMinimum(character, Ability.INTELLIGENCE) ||
@@ -38,6 +59,18 @@ const ACTOR: Feat = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   abilityIncrease: [{ abilities: [Ability.CHARISMA], score: 1 }],
+  skillAdvantage: [
+    {
+      name: SkillName.DECEPTION,
+      en: "when trying to pass yourself off as a different person",
+      fr: "lorsque vous tentez de vous faire passer pour quelqu'un d'autre",
+    },
+    {
+      name: SkillName.PERFORMANCE,
+      en: "when trying to pass yourself off as a different person",
+      fr: "lorsque vous tentez de vous faire passer pour quelqu'un d'autre",
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -155,6 +188,19 @@ const CHARGER: Feat = {
   name: FeatName.CHARGER,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  actionGrants: [
+    {
+      kind: "action",
+      nameEn: "Charger",
+      nameFr: "Charger",
+      shortDescriptionEn:
+        "When you use your action to Dash, you can use a bonus action to make one melee weapon attack or to shove a creature.",
+      shortDescriptionFr:
+        "Lorsque vous utilisez votre action pour vous précipiter, vous pouvez utiliser une action bonus pour effectuer une attaque au corps à corps ou pour pousser une créature.",
+      actionTime: TimeUnit.BONUS_ACTION,
+      isGranted: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -179,6 +225,19 @@ const CROSSBOW_EXPERT: Feat = {
   name: FeatName.CROSSBOW_EXPERT,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  actionGrants: [
+    {
+      kind: "action",
+      nameEn: "Crossbow Expert",
+      nameFr: "Maître arbalétrier",
+      shortDescriptionEn:
+        "After an attack with a one handed weapon, you can use a bonus action to attack with a hand crossbow.",
+      shortDescriptionFr:
+        "Après une attaque avec une arme à une main, vous pouvez utiliser une action bonus pour attaquer avec une arbalète à main.",
+      actionTime: TimeUnit.BONUS_ACTION,
+      isGranted: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -217,8 +276,21 @@ const DEFENSIVE_DUELIST: Feat = {
     condition: (character) =>
       meetAbilityScoreMinimum(character, Ability.DEXTERITY),
   },
-  source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  source: Source.PLAYER_HANDBOOK,
+  actionGrants: [
+    {
+      kind: "action",
+      nameEn: "Defensive Duelist",
+      nameFr: "Duelliste Défensif",
+      actionTime: TimeUnit.REACTION,
+      shortDescriptionEn:
+        "When you are wielding a finesse weapon with which you are proficient and another creature hits you with a melee attack, you can use your reaction to add your proficiency bonus to your AC for that attack, potentially causing the attack to miss you.",
+      shortDescriptionFr:
+        "Lorsque vous maniez une arme de finesse avec laquelle vous êtes compétent et qu'une autre créature vous frappe avec une attaque de mêlée, vous pouvez utiliser votre réaction pour ajouter votre bonus de maîtrise à votre CA pour cette attaque, ce qui peut potentiellement faire en sorte que l'attaque vous rate.",
+      isGranted: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -277,6 +349,18 @@ const DUNGEON_DELVER: Feat = {
   name: FeatName.DUNGEON_DELVER,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  skillAdvantage: [
+    {
+      name: SkillName.PERCEPTION,
+      en: "checks made to detect the presence of secret doors",
+      fr: "pour détecter la présence de portes secrètes",
+    },
+    {
+      name: SkillName.INVESTIGATION,
+      en: "checks made to detect the presence of secret doors",
+      fr: "pour détecter la présence de portes secrètes",
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -405,6 +489,19 @@ const GRAPPLER: Feat = {
   },
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  actionGrants: [
+    {
+      kind: "action",
+      nameEn: "Grappler",
+      nameFr: "Empoigneur",
+      shortDescriptionEn:
+        "You can use your action to try to pin a creature grappled by you by making another grapple check. If you succeed, you and the creature are both restrained until the grapple ends.",
+      shortDescriptionFr:
+        "Vous pouvez utiliser votre action pour tenter d'immobiliser une créature que vous agrippez. Pour ce faire, effectuez un autre test de lutte. En cas de réussite, vous et la créature êtes immobilisés jusqu'à la fin de la lutte.",
+      actionTime: TimeUnit.ACTION,
+      isGranted: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -437,6 +534,19 @@ const GREAT_WEAPON_MASTER: Feat = {
   name: FeatName.GREAT_WEAPON_MASTER,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  actionGrants: [
+    {
+      kind: "action",
+      nameEn: "Great Weapon Master",
+      nameFr: "Grand maître d'armes",
+      shortDescriptionEn:
+        "When you score a critical hit or reduce a creature to 0 hit points with a melee weapon, you can make one melee weapon attack as a bonus action.",
+      shortDescriptionFr:
+        "Lorsque vous obtenez un coup critique ou que vous réduisez une créature à 0 point de vie avec une arme de mêlée, vous pouvez effectuer une attaque avec une arme de mêlée en tant qu'action bonus.",
+      actionTime: TimeUnit.BONUS_ACTION,
+      isGranted: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -469,6 +579,19 @@ const HEALER: Feat = {
   name: FeatName.HEALER,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  actionGrants: [
+    {
+      kind: "action",
+      nameEn: "Healer",
+      nameFr: "Soigneur",
+      shortDescriptionEn:
+        "You can spend one use of a healer's kit to tend to a creature and restore 1d6 + 4 hit points to it, plus additional hit points equal to the creature's maximum number of Hit Dice",
+      shortDescriptionFr:
+        "Vous pouvez dépenser une utilisation d'une trousse de soins pour soigner une créature et lui rendre 1d6 + 4 points de vie, plus un nombre de points de vie supplémentaire égal au nombre maximal de dés de vie de la créature.",
+      actionTime: TimeUnit.ACTION,
+      isGranted: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -594,6 +717,20 @@ const INSPIRING_LEADER: Feat = {
     condition: (character) =>
       meetAbilityScoreMinimum(character, Ability.CHARISMA),
   },
+  actionGrants: [
+    {
+      kind: "action",
+      nameEn: "Inspiring Leader",
+      nameFr: "Meneur exaltant",
+      actionTime: TimeUnit.SPECIAL,
+      shortDescriptionEn:
+        "You can spend 10 minutes inspiring your companions, shoring up their resolve to fight. When you do so, choose up to six friendly creatures (which can include yourself) within 30 feet of you who can see or hear you and who can understand you. Each creature can gain temporary hit points equal to your level + your Charisma modifier. A creature can't gain temporary hit points from this feat again until it has finished a short or long rest.",
+      shortDescriptionFr:
+        "Vous pouvez consacrer 10 minutes à inspirer vos compagnons et à renforcer leur détermination au combat. Ce faisant, choisissez jusqu'à six créatures alliées (vous y compris) dans un rayon de 30 pieds autour de vous, qui peuvent vous voir, vous entendre et vous comprendre. Chaque créature peut gagner un nombre de points de vie temporaires égal à votre niveau + votre modificateur de Charisme. Une créature ne peut pas gagner de points de vie temporaires grâce à ce don avant d'avoir terminé un court repos  ou long.",
+      isGranted: true,
+      range: 30,
+    },
+  ],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   descriptionEn: {
@@ -792,6 +929,19 @@ const MAGE_SLAYER: Feat = {
   name: FeatName.MAGE_SLAYER,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  actionGrants: [
+    {
+      kind: "action",
+      nameEn: "Mage Slayer",
+      nameFr: "Tueur de Mage",
+      actionTime: TimeUnit.REACTION,
+      shortDescriptionEn:
+        "When a creature within 5 feet of you casts a spell, you can use your reaction to make a melee weapon attack against that creature.",
+      shortDescriptionFr:
+        "Lorsqu'une créature à moins de 5 pieds de vous lance un sort, vous pouvez utiliser votre réaction pour effectuer une attaque d'arme de mêlée contre cette créature.",
+      isGranted: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -822,431 +972,21 @@ const MAGE_SLAYER: Feat = {
   },
 };
 
-const MAGIC_INITIATE_BARD: Feat = {
-  name: FeatName.MAGIC_INITIATE_BARD,
+const MAGIC_INITIATE_FEATS: Feat[] = [
+  { featName: FeatName.MAGIC_INITIATE_BARD, className: ClassName.BARD },
+  { featName: FeatName.MAGIC_INITIATE_CLERIC, className: ClassName.CLERIC },
+  { featName: FeatName.MAGIC_INITIATE_DRUID, className: ClassName.DRUID },
+  { featName: FeatName.MAGIC_INITIATE_SORCERER, className: ClassName.SORCERER },
+  { featName: FeatName.MAGIC_INITIATE_WARLOCK, className: ClassName.WARLOCK },
+  { featName: FeatName.MAGIC_INITIATE_WIZARD, className: ClassName.WIZARD },
+].map(({ featName, className }) => ({
+  name: featName,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   options: [
+    getSpellsChoices("species", 2, { className, levels: [0] }),
     {
-      section: "species",
-      type: "spell",
-      isInfinite: false,
-      options: ALL_SPELLS.filter(
-        (spell) =>
-          filterPreciseLevelsSpells(spell, [0]) &&
-          filterSpellClass(spell, ClassName.BARD),
-      ).map((spell) => ({
-        text: spell.name,
-        value: spell.name,
-        descriptionEn: spell.descriptionEn,
-        descriptionFr: spell.descriptionFr,
-      })),
-      upgrades: {
-        times: 2,
-      },
-    },
-    {
-      section: "species",
-      type: "spell",
-      isInfinite: false,
-      options: ALL_SPELLS.filter(
-        (spell) =>
-          filterPreciseLevelsSpells(spell, [1]) &&
-          filterSpellClass(spell, ClassName.BARD),
-      ).map((spell) => ({
-        text: spell.name,
-        value: spell.name,
-        descriptionEn: spell.descriptionEn,
-        descriptionFr: spell.descriptionFr,
-      })),
-      upgrades: {
-        times: 1,
-      },
-      uses: {
-        amount: 1,
-        recharge: SlotRecharge.LONG_REST,
-        rechargeAmount: "all",
-      },
-    },
-  ],
-  descriptionEn: {
-    paragraphs: [
-      {
-        content: [
-          "You gain the following benefits:",
-          createUnorderedListDescription([
-            "You learn two cantrips of your choice from that class's spell list.",
-            "In addition, choose one 1st-level spell to learn from that same list. Using this feat, you can cast the spell once at its lowest level, and you must finish a long rest before you can cast it in this way again.",
-            "Charisma is your spellcasting ability for these spells.",
-          ]),
-        ],
-      },
-    ],
-  },
-  descriptionFr: {
-    paragraphs: [
-      {
-        content: [
-          "Vous obtenez les avantages suivants:",
-          createUnorderedListDescription([
-            "Vous apprendrez deux tours de magie de votre choix parmi la liste de sorts de cette classe.",
-            "De plus, choisissez un sort de niveau 1 à apprendre dans cette même liste. Grâce à ce don, vous pouvez lancer le sort une fois à son niveau le plus bas, et vous devez terminer un long repos avant de pouvoir le lancer à nouveau de cette manière.",
-            "Le Charisme est votre capacité à lancer ces sorts.",
-          ]),
-        ],
-      },
-    ],
-  },
-};
-
-const MAGIC_INITIATE_CLERIC: Feat = {
-  name: FeatName.MAGIC_INITIATE_CLERIC,
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
-  options: [
-    {
-      section: "species",
-      type: "spell",
-      isInfinite: false,
-      options: ALL_SPELLS.filter(
-        (spell) =>
-          filterPreciseLevelsSpells(spell, [0]) &&
-          filterSpellClass(spell, ClassName.CLERIC),
-      ).map((spell) => ({
-        text: spell.name,
-        value: spell.name,
-        descriptionEn: spell.descriptionEn,
-        descriptionFr: spell.descriptionFr,
-      })),
-      upgrades: {
-        times: 2,
-      },
-    },
-    {
-      section: "species",
-      type: "spell",
-      isInfinite: false,
-      options: ALL_SPELLS.filter(
-        (spell) =>
-          filterPreciseLevelsSpells(spell, [1]) &&
-          filterSpellClass(spell, ClassName.CLERIC),
-      ).map((spell) => ({
-        text: spell.name,
-        value: spell.name,
-        descriptionEn: spell.descriptionEn,
-        descriptionFr: spell.descriptionFr,
-      })),
-      upgrades: {
-        times: 1,
-      },
-      uses: {
-        amount: 1,
-        recharge: SlotRecharge.LONG_REST,
-        rechargeAmount: "all",
-      },
-    },
-  ],
-  descriptionEn: {
-    paragraphs: [
-      {
-        content: [
-          "You gain the following benefits:",
-          createUnorderedListDescription([
-            "You learn two cantrips of your choice from that class's spell list.",
-            "In addition, choose one 1st-level spell to learn from that same list. Using this feat, you can cast the spell once at its lowest level, and you must finish a long rest before you can cast it in this way again.",
-            "Wisdom is your spellcasting ability for these spells.",
-          ]),
-        ],
-      },
-    ],
-  },
-  descriptionFr: {
-    paragraphs: [
-      {
-        content: [
-          "Vous obtenez les avantages suivants:",
-          createUnorderedListDescription([
-            "Vous apprendrez deux tours de magie de votre choix parmi la liste de sorts de cette classe.",
-            "De plus, choisissez un sort de niveau 1 à apprendre dans cette même liste. Grâce à ce don, vous pouvez lancer le sort une fois à son niveau le plus bas, et vous devez terminer un long repos avant de pouvoir le lancer à nouveau de cette manière.",
-            "La Sagesse est votre capacité à lancer ces sorts.",
-          ]),
-        ],
-      },
-    ],
-  },
-};
-
-const MAGIC_INITIATE_DRUID: Feat = {
-  name: FeatName.MAGIC_INITIATE_DRUID,
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
-  options: [
-    {
-      section: "species",
-      type: "spell",
-      isInfinite: false,
-      options: ALL_SPELLS.filter(
-        (spell) =>
-          filterPreciseLevelsSpells(spell, [0]) &&
-          filterSpellClass(spell, ClassName.DRUID),
-      ).map((spell) => ({
-        text: spell.name,
-        value: spell.name,
-        descriptionEn: spell.descriptionEn,
-        descriptionFr: spell.descriptionFr,
-      })),
-      upgrades: {
-        times: 2,
-      },
-    },
-    {
-      section: "species",
-      type: "spell",
-      isInfinite: false,
-      options: ALL_SPELLS.filter(
-        (spell) =>
-          filterPreciseLevelsSpells(spell, [1]) &&
-          filterSpellClass(spell, ClassName.DRUID),
-      ).map((spell) => ({
-        text: spell.name,
-        value: spell.name,
-        descriptionEn: spell.descriptionEn,
-        descriptionFr: spell.descriptionFr,
-      })),
-      upgrades: {
-        times: 1,
-      },
-      uses: {
-        amount: 1,
-        recharge: SlotRecharge.LONG_REST,
-        rechargeAmount: "all",
-      },
-    },
-  ],
-  descriptionEn: {
-    paragraphs: [
-      {
-        content: [
-          "You gain the following benefits:",
-          createUnorderedListDescription([
-            "You learn two cantrips of your choice from that class's spell list.",
-            "In addition, choose one 1st-level spell to learn from that same list. Using this feat, you can cast the spell once at its lowest level, and you must finish a long rest before you can cast it in this way again.",
-            "Wisdom is your spellcasting ability for these spells.",
-          ]),
-        ],
-      },
-    ],
-  },
-  descriptionFr: {
-    paragraphs: [
-      {
-        content: [
-          "Vous obtenez les avantages suivants:",
-          createUnorderedListDescription([
-            "Vous apprendrez deux tours de magie de votre choix parmi la liste de sorts de cette classe.",
-            "De plus, choisissez un sort de niveau 1 à apprendre dans cette même liste. Grâce à ce don, vous pouvez lancer le sort une fois à son niveau le plus bas, et vous devez terminer un long repos avant de pouvoir le lancer à nouveau de cette manière.",
-            "La Sagesse est votre capacité à lancer ces sorts.",
-          ]),
-        ],
-      },
-    ],
-  },
-};
-
-const MAGIC_INITIATE_SORCERER: Feat = {
-  name: FeatName.MAGIC_INITIATE_SORCERER,
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
-  options: [
-    {
-      section: "species",
-      type: "spell",
-      isInfinite: false,
-      options: ALL_SPELLS.filter(
-        (spell) =>
-          filterPreciseLevelsSpells(spell, [0]) &&
-          filterSpellClass(spell, ClassName.SORCERER),
-      ).map((spell) => ({
-        text: spell.name,
-        value: spell.name,
-        descriptionEn: spell.descriptionEn,
-        descriptionFr: spell.descriptionFr,
-      })),
-      upgrades: {
-        times: 2,
-      },
-    },
-    {
-      section: "species",
-      type: "spell",
-      isInfinite: false,
-      options: ALL_SPELLS.filter(
-        (spell) =>
-          filterPreciseLevelsSpells(spell, [1]) &&
-          filterSpellClass(spell, ClassName.SORCERER),
-      ).map((spell) => ({
-        text: spell.name,
-        value: spell.name,
-        descriptionEn: spell.descriptionEn,
-        descriptionFr: spell.descriptionFr,
-      })),
-      upgrades: {
-        times: 1,
-      },
-      uses: {
-        amount: 1,
-        recharge: SlotRecharge.LONG_REST,
-        rechargeAmount: "all",
-      },
-    },
-  ],
-  descriptionEn: {
-    paragraphs: [
-      {
-        content: [
-          "You gain the following benefits:",
-          createUnorderedListDescription([
-            "You learn two cantrips of your choice from that class's spell list.",
-            "In addition, choose one 1st-level spell to learn from that same list. Using this feat, you can cast the spell once at its lowest level, and you must finish a long rest before you can cast it in this way again.",
-            "Charisma is your spellcasting ability for these spells.",
-          ]),
-        ],
-      },
-    ],
-  },
-  descriptionFr: {
-    paragraphs: [
-      {
-        content: [
-          "Vous obtenez les avantages suivants:",
-          createUnorderedListDescription([
-            "Vous apprendrez deux tours de magie de votre choix parmi la liste de sorts de cette classe.",
-            "De plus, choisissez un sort de niveau 1 à apprendre dans cette même liste. Grâce à ce don, vous pouvez lancer le sort une fois à son niveau le plus bas, et vous devez terminer un long repos avant de pouvoir le lancer à nouveau de cette manière.",
-            "Le Charisme est votre capacité à lancer ces sorts.",
-          ]),
-        ],
-      },
-    ],
-  },
-};
-
-const MAGIC_INITIATE_WARLOCK: Feat = {
-  name: FeatName.MAGIC_INITIATE_WARLOCK,
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
-  options: [
-    {
-      section: "species",
-      type: "spell",
-      isInfinite: false,
-      options: ALL_SPELLS.filter(
-        (spell) =>
-          filterPreciseLevelsSpells(spell, [0]) &&
-          filterSpellClass(spell, ClassName.WARLOCK),
-      ).map((spell) => ({
-        text: spell.name,
-        value: spell.name,
-        descriptionEn: spell.descriptionEn,
-        descriptionFr: spell.descriptionFr,
-      })),
-      upgrades: {
-        times: 2,
-      },
-    },
-    {
-      section: "species",
-      type: "spell",
-      isInfinite: false,
-      options: ALL_SPELLS.filter(
-        (spell) =>
-          filterPreciseLevelsSpells(spell, [1]) &&
-          filterSpellClass(spell, ClassName.WARLOCK),
-      ).map((spell) => ({
-        text: spell.name,
-        value: spell.name,
-        descriptionEn: spell.descriptionEn,
-        descriptionFr: spell.descriptionFr,
-      })),
-      upgrades: {
-        times: 1,
-      },
-      uses: {
-        amount: 1,
-        recharge: SlotRecharge.LONG_REST,
-        rechargeAmount: "all",
-      },
-    },
-  ],
-  descriptionEn: {
-    paragraphs: [
-      {
-        content: [
-          "You gain the following benefits:",
-          createUnorderedListDescription([
-            "You learn two cantrips of your choice from that class's spell list.",
-            "In addition, choose one 1st-level spell to learn from that same list. Using this feat, you can cast the spell once at its lowest level, and you must finish a long rest before you can cast it in this way again.",
-            "Charisma is your spellcasting ability for these spells.",
-          ]),
-        ],
-      },
-    ],
-  },
-  descriptionFr: {
-    paragraphs: [
-      {
-        content: [
-          "Vous obtenez les avantages suivants:",
-          createUnorderedListDescription([
-            "Vous apprendrez deux tours de magie de votre choix parmi la liste de sorts de cette classe.",
-            "De plus, choisissez un sort de niveau 1 à apprendre dans cette même liste. Grâce à ce don, vous pouvez lancer le sort une fois à son niveau le plus bas, et vous devez terminer un long repos avant de pouvoir le lancer à nouveau de cette manière.",
-            "Le Charisme est votre capacité à lancer ces sorts.",
-          ]),
-        ],
-      },
-    ],
-  },
-};
-
-const MAGIC_INITIATE_WIZARD: Feat = {
-  name: FeatName.MAGIC_INITIATE_WIZARD,
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
-  options: [
-    {
-      section: "species",
-      type: "spell",
-      isInfinite: false,
-      options: ALL_SPELLS.filter(
-        (spell) =>
-          filterPreciseLevelsSpells(spell, [0]) &&
-          filterSpellClass(spell, ClassName.WIZARD),
-      ).map((spell) => ({
-        text: spell.name,
-        value: spell.name,
-        descriptionEn: spell.descriptionEn,
-        descriptionFr: spell.descriptionFr,
-      })),
-      upgrades: {
-        times: 2,
-      },
-    },
-    {
-      section: "species",
-      type: "spell",
-      isInfinite: false,
-      options: ALL_SPELLS.filter(
-        (spell) =>
-          filterPreciseLevelsSpells(spell, [1]) &&
-          filterSpellClass(spell, ClassName.WIZARD),
-      ).map((spell) => ({
-        text: spell.name,
-        value: spell.name,
-        descriptionEn: spell.descriptionEn,
-        descriptionFr: spell.descriptionFr,
-      })),
-      upgrades: {
-        times: 1,
-      },
+      ...getSpellsChoices("species", 1, { className, levels: [1] }),
       uses: {
         amount: 1,
         recharge: SlotRecharge.LONG_REST,
@@ -1282,12 +1022,14 @@ const MAGIC_INITIATE_WIZARD: Feat = {
       },
     ],
   },
-};
+}));
 
 const MARTIAL_ADEPT: Feat = {
   name: FeatName.MARTIAL_ADEPT,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  actionGrants: getManeuversActionGrants(SpeciesFeatureName.FEAT),
+  sharedResourceId: SharedResourceId.SUPERIORITY_DICE,
   options: [
     {
       section: "species",
@@ -1537,6 +1279,26 @@ const POLEARM_MASTER: Feat = {
   name: FeatName.POLEARM_MASTER,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  actionGrants: [
+    {
+      kind: "attack",
+      nameEn: "Polearm Master",
+      nameFr: "Maître d'Arme d'Hast",
+      shortDescriptionEn:
+        "When you take the Attack action and attack with only a glaive, halberd, quarterstaff, or spear, you can use a bonus action to make a melee attack with the opposite end of the weapon.",
+      shortDescriptionFr:
+        "Lorsque vous effectuez l'action Attaquer et attaquez avec seulement une coutille, une hallebarde, un bâton ou une lance, vous pouvez utiliser une action bonus pour effectuer une attaque au corps à corps avec l'extrémité opposée de l'arme.",
+      attack: {
+        attackAbility: Ability.STRENGTH,
+        damageDice: {
+          type: DamageType.BLUDGEONING,
+          value: { amount: 1, dieValue: 4 },
+        },
+      },
+      isGranted: true,
+      actionTime: TimeUnit.BONUS_ACTION,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -1609,291 +1371,26 @@ const RESILIENT: Feat = {
   },
 };
 
-const RITUAL_CASTER_BARD: Feat = {
-  name: FeatName.RITUAL_CASTER_BARD,
+const RITUAL_CASTER_FEATS: Feat[] = [
+  { featName: FeatName.RITUAL_CASTER_BARD, className: ClassName.BARD },
+  { featName: FeatName.RITUAL_CASTER_CLERIC, className: ClassName.CLERIC },
+  { featName: FeatName.RITUAL_CASTER_DRUID, className: ClassName.DRUID },
+  { featName: FeatName.RITUAL_CASTER_SORCERER, className: ClassName.SORCERER },
+  { featName: FeatName.RITUAL_CASTER_WARLOCK, className: ClassName.WARLOCK },
+  { featName: FeatName.RITUAL_CASTER_WIZARD, className: ClassName.WIZARD },
+].map(({ featName, className }) => ({
+  name: featName,
   prerequesite: {
     en: "Intelligence or Wisdom of 13 or higher",
     fr: "13 ou plus en Intelligence ou Sagesse",
     condition: meetRitualCasterMinimum,
   },
   options: [
-    {
-      isInfinite: false,
-      section: "species",
-      type: "spell",
-      options: ALL_SPELLS.filter(
-        (spell) =>
-          filterPreciseLevelsSpells(spell, [1]) &&
-          filterSpellClass(spell, ClassName.BARD) &&
-          spell.ritual,
-      ).map((spell) => ({
-        text: spell.name,
-        value: spell.name,
-        descriptionEn: spell.descriptionEn,
-        descriptionFr: spell.descriptionFr,
-      })),
-      upgrades: { times: 2 },
-    },
-  ],
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
-  descriptionEn: {
-    paragraphs: [
-      {
-        content: [
-          "You have learned a number of spells that you can cast as rituals. These spells are written in a ritual book, which you must have in hand while casting one of them.",
-          "When you choose this feat, you acquire a ritual book holding two 1st-level spells of your choice. You must choose your spells from that class's spell list, and the spells you choose must have the ritual tag. The class you choose also must have the ritual tag. Charisma is your spellcasting ability for these spells",
-          "If you come across a spell in written form, such as a magical spell scroll or a wizard's spellbook, you might be able to add it to your ritual book. The spell must be on the spell list for the class you chose, the spell's level can be no higher than half your level (rounded up), and it must have the ritual tag. The process of copying the spell into your ritual book takes 2 hours per level of the spell, and costs 50 gp per level. The cost represents the material components you expend as you experiment with the spell to master it, as well as the fine inks you need to record it.",
-        ],
-      },
-    ],
-  },
-  descriptionFr: {
-    paragraphs: [
-      {
-        content: [
-          "Vous avez appris plusieurs sorts que vous pouvez lancer sous forme de rituels. Ces sorts sont consignés dans un livre de rituels, que vous devez avoir en main lorsque vous lancez l'un d'eux.",
-          "En choisissant ce don, vous obtenez un livre de rituels contenant deux sorts de niveau 1 de votre choix. Vous devez choisir vos sorts dans la liste de cette classe, et ceux-ci doivent porter l'étiquette « rituel ». La classe choisie doit également porter l'étiquette « rituel ». Le Charisme est votre capacité à lancer ces sorts.",
-          "Si vous tombez sur un sort écrit, comme un parchemin magique ou un grimoire de magicien, vous pourrez peut-être l'ajouter à votre livre de rituels. Le sort doit figurer dans la liste de sorts de la classe choisie, son niveau ne doit pas dépasser la moitié de votre niveau (arrondi au supérieur) et il doit porter l'étiquette rituelle. Copier le sort dans votre livre de rituels prend deux heures par niveau et coûte 50 po par niveau. Ce coût représente les matériaux que vous dépensez pour maîtriser le sort, ainsi que les encres fines nécessaires à son enregistrement.",
-        ],
-      },
-    ],
-  },
-};
-
-const RITUAL_CASTER_CLERIC: Feat = {
-  name: FeatName.RITUAL_CASTER_CLERIC,
-  prerequesite: {
-    en: "Intelligence or Wisdom of 13 or higher",
-    fr: "13 ou plus en Intelligence ou Sagesse",
-    condition: meetRitualCasterMinimum,
-  },
-  options: [
-    {
-      isInfinite: false,
-      section: "species",
-      type: "spell",
-      options: ALL_SPELLS.filter(
-        (spell) =>
-          filterPreciseLevelsSpells(spell, [1]) &&
-          filterSpellClass(spell, ClassName.CLERIC) &&
-          spell.ritual,
-      ).map((spell) => ({
-        text: spell.name,
-        value: spell.name,
-        descriptionEn: spell.descriptionEn,
-        descriptionFr: spell.descriptionFr,
-      })),
-      upgrades: { times: 2 },
-    },
-  ],
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
-  descriptionEn: {
-    paragraphs: [
-      {
-        content: [
-          "You have learned a number of spells that you can cast as rituals. These spells are written in a ritual book, which you must have in hand while casting one of them.",
-          "When you choose this feat, you acquire a ritual book holding two 1st-level spells of your choice. You must choose your spells from that class's spell list, and the spells you choose must have the ritual tag. The class you choose also must have the ritual tag. Wisdom is your spellcasting ability for these spells",
-          "If you come across a spell in written form, such as a magical spell scroll or a wizard's spellbook, you might be able to add it to your ritual book. The spell must be on the spell list for the class you chose, the spell's level can be no higher than half your level (rounded up), and it must have the ritual tag. The process of copying the spell into your ritual book takes 2 hours per level of the spell, and costs 50 gp per level. The cost represents the material components you expend as you experiment with the spell to master it, as well as the fine inks you need to record it.",
-        ],
-      },
-    ],
-  },
-  descriptionFr: {
-    paragraphs: [
-      {
-        content: [
-          "Vous avez appris plusieurs sorts que vous pouvez lancer sous forme de rituels. Ces sorts sont consignés dans un livre de rituels, que vous devez avoir en main lorsque vous lancez l'un d'eux.",
-          "En choisissant ce don, vous obtenez un livre de rituels contenant deux sorts de niveau 1 de votre choix. Vous devez choisir vos sorts dans la liste de cette classe, et ceux-ci doivent porter l'étiquette « rituel ». La classe choisie doit également porter l'étiquette « rituel ». La Sagesse est votre capacité à lancer ces sorts.",
-          "Si vous tombez sur un sort écrit, comme un parchemin magique ou un grimoire de magicien, vous pourrez peut-être l'ajouter à votre livre de rituels. Le sort doit figurer dans la liste de sorts de la classe choisie, son niveau ne doit pas dépasser la moitié de votre niveau (arrondi au supérieur) et il doit porter l'étiquette rituelle. Copier le sort dans votre livre de rituels prend deux heures par niveau et coûte 50 po par niveau. Ce coût représente les matériaux que vous dépensez pour maîtriser le sort, ainsi que les encres fines nécessaires à son enregistrement.",
-        ],
-      },
-    ],
-  },
-};
-
-const RITUAL_CASTER_DRUID: Feat = {
-  name: FeatName.RITUAL_CASTER_DRUID,
-  prerequesite: {
-    en: "Intelligence or Wisdom of 13 or higher",
-    fr: "13 ou plus en Intelligence ou Sagesse",
-    condition: meetRitualCasterMinimum,
-  },
-  options: [
-    {
-      isInfinite: false,
-      section: "species",
-      type: "spell",
-      options: ALL_SPELLS.filter(
-        (spell) =>
-          filterPreciseLevelsSpells(spell, [1]) &&
-          filterSpellClass(spell, ClassName.DRUID) &&
-          spell.ritual,
-      ).map((spell) => ({
-        text: spell.name,
-        value: spell.name,
-        descriptionEn: spell.descriptionEn,
-        descriptionFr: spell.descriptionFr,
-      })),
-      upgrades: { times: 2 },
-    },
-  ],
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
-  descriptionEn: {
-    paragraphs: [
-      {
-        content: [
-          "You have learned a number of spells that you can cast as rituals. These spells are written in a ritual book, which you must have in hand while casting one of them.",
-          "When you choose this feat, you acquire a ritual book holding two 1st-level spells of your choice. You must choose your spells from that class's spell list, and the spells you choose must have the ritual tag. The class you choose also must have the ritual tag. Wisdom is your spellcasting ability for these spells",
-          "If you come across a spell in written form, such as a magical spell scroll or a wizard's spellbook, you might be able to add it to your ritual book. The spell must be on the spell list for the class you chose, the spell's level can be no higher than half your level (rounded up), and it must have the ritual tag. The process of copying the spell into your ritual book takes 2 hours per level of the spell, and costs 50 gp per level. The cost represents the material components you expend as you experiment with the spell to master it, as well as the fine inks you need to record it.",
-        ],
-      },
-    ],
-  },
-  descriptionFr: {
-    paragraphs: [
-      {
-        content: [
-          "Vous avez appris plusieurs sorts que vous pouvez lancer sous forme de rituels. Ces sorts sont consignés dans un livre de rituels, que vous devez avoir en main lorsque vous lancez l'un d'eux.",
-          "En choisissant ce don, vous obtenez un livre de rituels contenant deux sorts de niveau 1 de votre choix. Vous devez choisir vos sorts dans la liste de cette classe, et ceux-ci doivent porter l'étiquette « rituel ». La classe choisie doit également porter l'étiquette « rituel ». La Sagesse est votre capacité à lancer ces sorts.",
-          "Si vous tombez sur un sort écrit, comme un parchemin magique ou un grimoire de magicien, vous pourrez peut-être l'ajouter à votre livre de rituels. Le sort doit figurer dans la liste de sorts de la classe choisie, son niveau ne doit pas dépasser la moitié de votre niveau (arrondi au supérieur) et il doit porter l'étiquette rituelle. Copier le sort dans votre livre de rituels prend deux heures par niveau et coûte 50 po par niveau. Ce coût représente les matériaux que vous dépensez pour maîtriser le sort, ainsi que les encres fines nécessaires à son enregistrement.",
-        ],
-      },
-    ],
-  },
-};
-
-const RITUAL_CASTER_SORCERER: Feat = {
-  name: FeatName.RITUAL_CASTER_SORCERER,
-  prerequesite: {
-    en: "Intelligence or Wisdom of 13 or higher",
-    fr: "13 ou plus en Intelligence ou Sagesse",
-    condition: meetRitualCasterMinimum,
-  },
-  options: [
-    {
-      isInfinite: false,
-      section: "species",
-      type: "spell",
-      options: ALL_SPELLS.filter(
-        (spell) =>
-          filterPreciseLevelsSpells(spell, [1]) &&
-          filterSpellClass(spell, ClassName.SORCERER) &&
-          spell.ritual,
-      ).map((spell) => ({
-        text: spell.name,
-        value: spell.name,
-        descriptionEn: spell.descriptionEn,
-        descriptionFr: spell.descriptionFr,
-      })),
-      upgrades: { times: 2 },
-    },
-  ],
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
-  descriptionEn: {
-    paragraphs: [
-      {
-        content: [
-          "You have learned a number of spells that you can cast as rituals. These spells are written in a ritual book, which you must have in hand while casting one of them.",
-          "When you choose this feat, you acquire a ritual book holding two 1st-level spells of your choice. You must choose your spells from that class's spell list, and the spells you choose must have the ritual tag. The class you choose also must have the ritual tag. Charisma is your spellcasting ability for these spells",
-          "If you come across a spell in written form, such as a magical spell scroll or a wizard's spellbook, you might be able to add it to your ritual book. The spell must be on the spell list for the class you chose, the spell's level can be no higher than half your level (rounded up), and it must have the ritual tag. The process of copying the spell into your ritual book takes 2 hours per level of the spell, and costs 50 gp per level. The cost represents the material components you expend as you experiment with the spell to master it, as well as the fine inks you need to record it.",
-        ],
-      },
-    ],
-  },
-  descriptionFr: {
-    paragraphs: [
-      {
-        content: [
-          "Vous avez appris plusieurs sorts que vous pouvez lancer sous forme de rituels. Ces sorts sont consignés dans un livre de rituels, que vous devez avoir en main lorsque vous lancez l'un d'eux.",
-          "En choisissant ce don, vous obtenez un livre de rituels contenant deux sorts de niveau 1 de votre choix. Vous devez choisir vos sorts dans la liste de cette classe, et ceux-ci doivent porter l'étiquette « rituel ». La classe choisie doit également porter l'étiquette « rituel ». Le Charisme est votre capacité à lancer ces sorts.",
-          "Si vous tombez sur un sort écrit, comme un parchemin magique ou un grimoire de magicien, vous pourrez peut-être l'ajouter à votre livre de rituels. Le sort doit figurer dans la liste de sorts de la classe choisie, son niveau ne doit pas dépasser la moitié de votre niveau (arrondi au supérieur) et il doit porter l'étiquette rituelle. Copier le sort dans votre livre de rituels prend deux heures par niveau et coûte 50 po par niveau. Ce coût représente les matériaux que vous dépensez pour maîtriser le sort, ainsi que les encres fines nécessaires à son enregistrement.",
-        ],
-      },
-    ],
-  },
-};
-
-const RITUAL_CASTER_WARLOCK: Feat = {
-  name: FeatName.RITUAL_CASTER_WARLOCK,
-  prerequesite: {
-    en: "Intelligence or Wisdom of 13 or higher",
-    fr: "13 ou plus en Intelligence ou Sagesse",
-    condition: meetRitualCasterMinimum,
-  },
-  options: [
-    {
-      isInfinite: false,
-      section: "species",
-      type: "spell",
-      options: ALL_SPELLS.filter(
-        (spell) =>
-          filterPreciseLevelsSpells(spell, [1]) &&
-          filterSpellClass(spell, ClassName.WARLOCK) &&
-          spell.ritual,
-      ).map((spell) => ({
-        text: spell.name,
-        value: spell.name,
-        descriptionEn: spell.descriptionEn,
-        descriptionFr: spell.descriptionFr,
-      })),
-      upgrades: { times: 2 },
-    },
-  ],
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
-  descriptionEn: {
-    paragraphs: [
-      {
-        content: [
-          "You have learned a number of spells that you can cast as rituals. These spells are written in a ritual book, which you must have in hand while casting one of them.",
-          "When you choose this feat, you acquire a ritual book holding two 1st-level spells of your choice. You must choose your spells from that class's spell list, and the spells you choose must have the ritual tag. The class you choose also must have the ritual tag. Charisma is your spellcasting ability for these spells",
-          "If you come across a spell in written form, such as a magical spell scroll or a wizard's spellbook, you might be able to add it to your ritual book. The spell must be on the spell list for the class you chose, the spell's level can be no higher than half your level (rounded up), and it must have the ritual tag. The process of copying the spell into your ritual book takes 2 hours per level of the spell, and costs 50 gp per level. The cost represents the material components you expend as you experiment with the spell to master it, as well as the fine inks you need to record it.",
-        ],
-      },
-    ],
-  },
-  descriptionFr: {
-    paragraphs: [
-      {
-        content: [
-          "Vous avez appris plusieurs sorts que vous pouvez lancer sous forme de rituels. Ces sorts sont consignés dans un livre de rituels, que vous devez avoir en main lorsque vous lancez l'un d'eux.",
-          "En choisissant ce don, vous obtenez un livre de rituels contenant deux sorts de niveau 1 de votre choix. Vous devez choisir vos sorts dans la liste de cette classe, et ceux-ci doivent porter l'étiquette « rituel ». La classe choisie doit également porter l'étiquette « rituel ». Le Charisme est votre capacité à lancer ces sorts.",
-          "Si vous tombez sur un sort écrit, comme un parchemin magique ou un grimoire de magicien, vous pourrez peut-être l'ajouter à votre livre de rituels. Le sort doit figurer dans la liste de sorts de la classe choisie, son niveau ne doit pas dépasser la moitié de votre niveau (arrondi au supérieur) et il doit porter l'étiquette rituelle. Copier le sort dans votre livre de rituels prend deux heures par niveau et coûte 50 po par niveau. Ce coût représente les matériaux que vous dépensez pour maîtriser le sort, ainsi que les encres fines nécessaires à son enregistrement.",
-        ],
-      },
-    ],
-  },
-};
-
-const RITUAL_CASTER_WIZARD: Feat = {
-  name: FeatName.RITUAL_CASTER_WIZARD,
-  prerequesite: {
-    en: "Intelligence or Wisdom of 13 or higher",
-    fr: "13 ou plus en Intelligence ou Sagesse",
-    condition: meetRitualCasterMinimum,
-  },
-  options: [
-    {
-      isInfinite: false,
-      section: "species",
-      type: "spell",
-      options: ALL_SPELLS.filter(
-        (spell) =>
-          filterPreciseLevelsSpells(spell, [1]) &&
-          filterSpellClass(spell, ClassName.WIZARD) &&
-          spell.ritual,
-      ).map((spell) => ({
-        text: spell.name,
-        value: spell.name,
-        descriptionEn: spell.descriptionEn,
-        descriptionFr: spell.descriptionFr,
-      })),
-      upgrades: { times: 2 },
-    },
+    getSpellsChoices("species", 2, {
+      className,
+      levels: [1],
+      otherFilters: (spell) => spell.ritual,
+    }),
   ],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
@@ -1919,7 +1416,7 @@ const RITUAL_CASTER_WIZARD: Feat = {
       },
     ],
   },
-};
+}));
 
 const SAVAGE_ATTACKER: Feat = {
   name: FeatName.SAVAGE_ATTACKER,
@@ -1949,6 +1446,19 @@ const SENTINEL: Feat = {
   name: FeatName.SENTINEL,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  actionGrants: [
+    {
+      kind: "action",
+      nameEn: "Sentinel",
+      nameFr: "Sentinelle",
+      actionTime: TimeUnit.REACTION,
+      shortDescriptionEn:
+        "When a creature within 5 feet of you makes an attack against a target other than you, you can use your reaction to make a melee weapon attack against the attacking creature.",
+      shortDescriptionFr:
+        "Lorsqu'une créature à moins de 5 pieds de vous effectue une attaque contre une cible autre que vous, vous pouvez utiliser votre réaction pour effectuer une attaque d'arme de mêlée contre la créature attaquante.",
+      isGranted: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -2017,6 +1527,19 @@ const SHIELD_MASTER: Feat = {
   name: FeatName.SHIELD_MASTER,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  actionGrants: [
+    {
+      kind: "action",
+      nameEn: "Shield Master",
+      nameFr: "Spécialist des boucliers",
+      actionTime: TimeUnit.BONUS_ACTION,
+      shortDescriptionEn:
+        "You can use a bonus action to try to shove a creature within 5 feet of you with your shield.",
+      shortDescriptionFr:
+        "Vous pouvez utiliser une action bonus pour essayer de pousser une créature à moins de 5 pieds de vous avec votre bouclier.",
+      isGranted: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -2099,6 +1622,19 @@ const SKULKER: Feat = {
     condition: (character) =>
       meetAbilityScoreMinimum(character, Ability.DEXTERITY),
   },
+  actionGrants: [
+    {
+      kind: "action",
+      nameEn: "Skulker",
+      nameFr: "Discret",
+      actionTime: TimeUnit.SPECIAL,
+      shortDescriptionEn:
+        "You can try to hide when you are lightly obscured from the creature from which you are hiding",
+      shortDescriptionFr:
+        "Vous pouvez essayer de vous cacher lorsque vous êtes légèrement caché de la créature dont vous vous cachez",
+      isGranted: true,
+    },
+  ],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   descriptionEn: {
@@ -2131,27 +1667,52 @@ const SKULKER: Feat = {
   },
 };
 
-const SPELL_SNIPER_BARD: Feat = {
-  name: FeatName.SPELL_SNIPER_BARD,
+const SPELL_SNIPER_FEATS: Feat[] = [
+  {
+    featName: FeatName.SPELL_SNIPER_BARD,
+    className: ClassName.BARD,
+    abilityNameEn: "Charrisma",
+    ablityNameFr: "le Charisme",
+  },
+  {
+    featName: FeatName.SPELL_SNIPER_CLERIC,
+    className: ClassName.CLERIC,
+    abilityNameEn: "Sagesse",
+    ablityNameFr: "la Sagesse",
+  },
+  {
+    featName: FeatName.SPELL_SNIPER_DRUID,
+    className: ClassName.DRUID,
+    abilityNameEn: "Sagesse",
+    ablityNameFr: "la Sagesse",
+  },
+  {
+    featName: FeatName.SPELL_SNIPER_SORCERER,
+    className: ClassName.SORCERER,
+    abilityNameEn: "Charisme",
+    ablityNameFr: "le Charisme",
+  },
+  {
+    featName: FeatName.SPELL_SNIPER_WARLOCK,
+    className: ClassName.WARLOCK,
+    abilityNameEn: "Charisme",
+    ablityNameFr: "le Charisme",
+  },
+  {
+    featName: FeatName.SPELL_SNIPER_WIZARD,
+    className: ClassName.WIZARD,
+    abilityNameEn: "Intelligence",
+    ablityNameFr: "l'Intelligence",
+  },
+].map(({ featName, className, abilityNameEn, ablityNameFr }) => ({
+  name: featName,
   prerequesite: canCastSpellPrerequiite,
   options: [
-    {
-      isInfinite: false,
-      section: "species",
-      type: "spell",
-      options: ALL_SPELLS.filter(
-        (spell) =>
-          filterPreciseLevelsSpells(spell, [0]) &&
-          filterSpellClass(spell, ClassName.BARD) &&
-          spell.attackRoll,
-      ).map((spell) => ({
-        text: spell.name,
-        value: spell.name,
-        descriptionEn: spell.descriptionEn,
-        descriptionFr: spell.descriptionFr,
-      })),
-      upgrades: { times: 1 },
-    },
+    getSpellsChoices("species", 1, {
+      className,
+      levels: [0],
+      otherFilters: (spell) => Boolean(spell.attackRoll),
+    }),
   ],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
@@ -2163,7 +1724,7 @@ const SPELL_SNIPER_BARD: Feat = {
           createUnorderedListDescription([
             "When you cast a spell that requires you to make an attack roll, the spell's range is doubled.",
             "Your ranged spell attacks ignore half cover and three-quarters cover.",
-            "You learn one cantrip that requires an attack roll. Your spellcasting ability for this cantrip is Charisma.",
+            `You learn one cantrip that requires an attack roll. Your spellcasting ability for this cantrip is ${abilityNameEn}.`,
           ]),
         ],
       },
@@ -2177,285 +1738,14 @@ const SPELL_SNIPER_BARD: Feat = {
           createUnorderedListDescription([
             "Lorsque vous lancez un sort qui nécessite un jet d'attaque, la portée du sort est doublée.",
             "Vos attaques de sorts à distance ignorent la demi-couverture et les trois quarts de couverture.",
-            "Vous apprenez un tour de magie nécessitant un jet d'attaque. Choisissez-le dans la liste de sorts de barde, de prêtre, de druide, de sorcier, de démoniste ou de magicien. Votre capacité à lancer ce tour de magie dépend de la liste de sorts choisie : Charisme pour le barde, le sorcier et le démoniste ; Sagesse pour le prêtre ou le druide ; ou Intelligence pour le magicien.",
+            `Vous apprenez un tour de magie nécessitant un jet d'attaque. Votre capacité à lancer ce tour de magie est ${ablityNameFr}.`,
           ]),
         ],
       },
     ],
   },
-};
+}));
 
-const SPELL_SNIPER_CLERIC: Feat = {
-  name: FeatName.SPELL_SNIPER_CLERIC,
-  prerequesite: canCastSpellPrerequiite,
-  options: [
-    {
-      isInfinite: false,
-      section: "species",
-      type: "spell",
-      options: ALL_SPELLS.filter(
-        (spell) =>
-          filterPreciseLevelsSpells(spell, [0]) &&
-          filterSpellClass(spell, ClassName.CLERIC) &&
-          spell.attackRoll,
-      ).map((spell) => ({
-        text: spell.name,
-        value: spell.name,
-        descriptionEn: spell.descriptionEn,
-        descriptionFr: spell.descriptionFr,
-      })),
-      upgrades: { times: 1 },
-    },
-  ],
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
-  descriptionEn: {
-    paragraphs: [
-      {
-        content: [
-          "You have learned techniques to enhance your attacks with certain kinds of spells, gaining the following benefits:",
-          createUnorderedListDescription([
-            "When you cast a spell that requires you to make an attack roll, the spell's range is doubled.",
-            "Your ranged spell attacks ignore half cover and three-quarters cover.",
-            "You learn one cantrip that requires an attack roll. Your spellcasting ability for this cantrip is Wisdom.",
-          ]),
-        ],
-      },
-    ],
-  },
-  descriptionFr: {
-    paragraphs: [
-      {
-        content: [
-          "Vous avez appris des techniques pour améliorer vos attaques avec certains types de sorts, obtenant les avantages suivants :",
-          createUnorderedListDescription([
-            "Lorsque vous lancez un sort qui nécessite un jet d'attaque, la portée du sort est doublée.",
-            "Vos attaques de sorts à distance ignorent la demi-couverture et les trois quarts de couverture.",
-            "Vous apprenez un tour de magie nécessitant un jet d'attaque. Votre capacité à lancer ce tour de magie est la Sagesse",
-          ]),
-        ],
-      },
-    ],
-  },
-};
-
-const SPELL_SNIPER_DRUID: Feat = {
-  name: FeatName.SPELL_SNIPER_DRUID,
-  prerequesite: canCastSpellPrerequiite,
-  options: [
-    {
-      isInfinite: false,
-      section: "species",
-      type: "spell",
-      options: ALL_SPELLS.filter(
-        (spell) =>
-          filterPreciseLevelsSpells(spell, [0]) &&
-          filterSpellClass(spell, ClassName.DRUID) &&
-          spell.attackRoll,
-      ).map((spell) => ({
-        text: spell.name,
-        value: spell.name,
-        descriptionEn: spell.descriptionEn,
-        descriptionFr: spell.descriptionFr,
-      })),
-      upgrades: { times: 1 },
-    },
-  ],
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
-  descriptionEn: {
-    paragraphs: [
-      {
-        content: [
-          "You have learned techniques to enhance your attacks with certain kinds of spells, gaining the following benefits:",
-          createUnorderedListDescription([
-            "When you cast a spell that requires you to make an attack roll, the spell's range is doubled.",
-            "Your ranged spell attacks ignore half cover and three-quarters cover.",
-            "You learn one cantrip that requires an attack roll. Your spellcasting ability for this cantrip is Wisdom.",
-          ]),
-        ],
-      },
-    ],
-  },
-  descriptionFr: {
-    paragraphs: [
-      {
-        content: [
-          "Vous avez appris des techniques pour améliorer vos attaques avec certains types de sorts, obtenant les avantages suivants :",
-          createUnorderedListDescription([
-            "Lorsque vous lancez un sort qui nécessite un jet d'attaque, la portée du sort est doublée.",
-            "Vos attaques de sorts à distance ignorent la demi-couverture et les trois quarts de couverture.",
-            "Vous apprenez un tour de magie nécessitant un jet d'attaque. Votre capacité à lancer ce tour de magie est la Sagesse",
-          ]),
-        ],
-      },
-    ],
-  },
-};
-
-const SPELL_SNIPER_SORCERER: Feat = {
-  name: FeatName.SPELL_SNIPER_SORCERER,
-  prerequesite: canCastSpellPrerequiite,
-  options: [
-    {
-      isInfinite: false,
-      section: "species",
-      type: "spell",
-      options: ALL_SPELLS.filter(
-        (spell) =>
-          filterPreciseLevelsSpells(spell, [0]) &&
-          filterSpellClass(spell, ClassName.SORCERER) &&
-          spell.attackRoll,
-      ).map((spell) => ({
-        text: spell.name,
-        value: spell.name,
-        descriptionEn: spell.descriptionEn,
-        descriptionFr: spell.descriptionFr,
-      })),
-      upgrades: { times: 1 },
-    },
-  ],
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
-  descriptionEn: {
-    paragraphs: [
-      {
-        content: [
-          "You have learned techniques to enhance your attacks with certain kinds of spells, gaining the following benefits:",
-          createUnorderedListDescription([
-            "When you cast a spell that requires you to make an attack roll, the spell's range is doubled.",
-            "Your ranged spell attacks ignore half cover and three-quarters cover.",
-            "You learn one cantrip that requires an attack roll. Your spellcasting ability for this cantrip is Charisma.",
-          ]),
-        ],
-      },
-    ],
-  },
-  descriptionFr: {
-    paragraphs: [
-      {
-        content: [
-          "Vous avez appris des techniques pour améliorer vos attaques avec certains types de sorts, obtenant les avantages suivants :",
-          createUnorderedListDescription([
-            "Lorsque vous lancez un sort qui nécessite un jet d'attaque, la portée du sort est doublée.",
-            "Vos attaques de sorts à distance ignorent la demi-couverture et les trois quarts de couverture.",
-            "Vous apprenez un tour de magie nécessitant un jet d'attaque. Votre capacité à lancer ce tour de magie est le Charisme",
-          ]),
-        ],
-      },
-    ],
-  },
-};
-
-const SPELL_SNIPER_WARLOCK: Feat = {
-  name: FeatName.SPELL_SNIPER_WARLOCK,
-  prerequesite: canCastSpellPrerequiite,
-  options: [
-    {
-      isInfinite: false,
-      section: "species",
-      type: "spell",
-      options: ALL_SPELLS.filter(
-        (spell) =>
-          filterPreciseLevelsSpells(spell, [0]) &&
-          filterSpellClass(spell, ClassName.WARLOCK) &&
-          spell.attackRoll,
-      ).map((spell) => ({
-        text: spell.name,
-        value: spell.name,
-        descriptionEn: spell.descriptionEn,
-        descriptionFr: spell.descriptionFr,
-      })),
-      upgrades: { times: 1 },
-    },
-  ],
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
-  descriptionEn: {
-    paragraphs: [
-      {
-        content: [
-          "You have learned techniques to enhance your attacks with certain kinds of spells, gaining the following benefits:",
-          createUnorderedListDescription([
-            "When you cast a spell that requires you to make an attack roll, the spell's range is doubled.",
-            "Your ranged spell attacks ignore half cover and three-quarters cover.",
-            "You learn one cantrip that requires an attack roll. Your spellcasting ability for this cantrip is Charisma.",
-          ]),
-        ],
-      },
-    ],
-  },
-  descriptionFr: {
-    paragraphs: [
-      {
-        content: [
-          "Vous avez appris des techniques pour améliorer vos attaques avec certains types de sorts, obtenant les avantages suivants :",
-          createUnorderedListDescription([
-            "Lorsque vous lancez un sort qui nécessite un jet d'attaque, la portée du sort est doublée.",
-            "Vos attaques de sorts à distance ignorent la demi-couverture et les trois quarts de couverture.",
-            "Vous apprenez un tour de magie nécessitant un jet d'attaque. Votre capacité à lancer ce tour de magie est le Charisme",
-          ]),
-        ],
-      },
-    ],
-  },
-};
-
-const SPELL_SNIPER_WIZARD: Feat = {
-  name: FeatName.SPELL_SNIPER_WIZARD,
-  prerequesite: canCastSpellPrerequiite,
-  options: [
-    {
-      isInfinite: false,
-      section: "species",
-      type: "spell",
-      options: ALL_SPELLS.filter(
-        (spell) =>
-          filterPreciseLevelsSpells(spell, [0]) &&
-          filterSpellClass(spell, ClassName.WIZARD) &&
-          spell.attackRoll,
-      ).map((spell) => ({
-        text: spell.name,
-        value: spell.name,
-        descriptionEn: spell.descriptionEn,
-        descriptionFr: spell.descriptionFr,
-      })),
-      upgrades: { times: 1 },
-    },
-  ],
-  source: Source.PLAYER_HANDBOOK,
-  edition: 2014,
-  descriptionEn: {
-    paragraphs: [
-      {
-        content: [
-          "You have learned techniques to enhance your attacks with certain kinds of spells, gaining the following benefits:",
-          createUnorderedListDescription([
-            "When you cast a spell that requires you to make an attack roll, the spell's range is doubled.",
-            "Your ranged spell attacks ignore half cover and three-quarters cover.",
-            "You learn one cantrip that requires an attack roll. Your spellcasting ability for this cantrip is Intelligence.",
-          ]),
-        ],
-      },
-    ],
-  },
-  descriptionFr: {
-    paragraphs: [
-      {
-        content: [
-          "Vous avez appris des techniques pour améliorer vos attaques avec certains types de sorts, obtenant les avantages suivants :",
-          createUnorderedListDescription([
-            "Lorsque vous lancez un sort qui nécessite un jet d'attaque, la portée du sort est doublée.",
-            "Vos attaques de sorts à distance ignorent la demi-couverture et les trois quarts de couverture.",
-            "Vous apprenez un tour de magie nécessitant un jet d'attaque. Votre capacité à lancer ce tour de magie est l'Intelligence",
-          ]),
-        ],
-      },
-    ],
-  },
-};
-
-// TODO
 const TAVERN_BRAWLER: Feat = {
   name: FeatName.TAVERN_BRAWLER,
   source: Source.PLAYER_HANDBOOK,
@@ -2470,6 +1760,19 @@ const TAVERN_BRAWLER: Feat = {
         value: ability,
       })),
       upgrades: { times: 1 },
+    },
+  ],
+  actionGrants: [
+    {
+      kind: "action",
+      nameEn: "Tavern Brawler",
+      nameFr: "Baggareur de taverne",
+      actionTime: TimeUnit.BONUS_ACTION,
+      shortDescriptionEn:
+        "When you hit a creature with an unarmed strike or an improvised weapon on your turn, you can use a bonus action to attempt to grapple the target.",
+      shortDescriptionFr:
+        "Lorsque vous touchez une créature avec une frappe à mains nues ou une arme improvisée pendant votre tour, vous pouvez utiliser une action bonus pour tenter de saisir la cible.",
+      isGranted: true,
     },
   ],
   descriptionEn: {
@@ -2533,6 +1836,26 @@ const WAR_CASTER: Feat = {
   prerequesite: canCastSpellPrerequiite,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  actionGrants: [
+    {
+      kind: "action",
+      nameEn: "War Caster",
+      nameFr: "Mage de guerre",
+      actionTime: TimeUnit.REACTION,
+      shortDescriptionEn:
+        "When a hostile creature's movement provokes an opportunity attack from you, you can use your reaction to cast a spell at the creature instead of making an opportunity attack.",
+      shortDescriptionFr:
+        "Lorsqu'un déplacement d'une créature hostile provoque une attaque d'opportunité de votre part, vous pouvez utiliser votre réaction pour lancer un sort sur la créature plutôt que d'effectuer une attaque d'opportunité.",
+      isGranted: true,
+    },
+  ],
+  savingThrowAdvantage: [
+    {
+      name: Ability.CONSTITUTION,
+      en: "to maintain concentration",
+      fr: "pour maintenir sa concentration",
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -2639,12 +1962,7 @@ export const FEATS_2014: Feat[] = [
   LINGUIST,
   LUCKY,
   MAGE_SLAYER,
-  MAGIC_INITIATE_BARD,
-  MAGIC_INITIATE_CLERIC,
-  MAGIC_INITIATE_DRUID,
-  MAGIC_INITIATE_SORCERER,
-  MAGIC_INITIATE_WARLOCK,
-  MAGIC_INITIATE_WIZARD,
+  ...MAGIC_INITIATE_FEATS,
   MARTIAL_ADEPT,
   MEDIUM_ARMOR_MASTER,
   MOBILE,
@@ -2653,26 +1971,34 @@ export const FEATS_2014: Feat[] = [
   OBSERVANT,
   POLEARM_MASTER,
   RESILIENT,
-  RITUAL_CASTER_BARD,
-  RITUAL_CASTER_CLERIC,
-  RITUAL_CASTER_DRUID,
-  RITUAL_CASTER_SORCERER,
-  RITUAL_CASTER_WARLOCK,
-  RITUAL_CASTER_WIZARD,
+  ...RITUAL_CASTER_FEATS,
   SAVAGE_ATTACKER,
   SENTINEL,
   SHARPSHOOTER,
   SHIELD_MASTER,
   SKILLED,
   SKULKER,
-  SPELL_SNIPER_BARD,
-  SPELL_SNIPER_CLERIC,
-  SPELL_SNIPER_DRUID,
-  SPELL_SNIPER_SORCERER,
-  SPELL_SNIPER_WARLOCK,
-  SPELL_SNIPER_WIZARD,
+  ...SPELL_SNIPER_FEATS,
   TAVERN_BRAWLER,
   TOUGH,
   WAR_CASTER,
   WEAPON_MASTER,
 ];
+
+export function getFeatOptions(
+  section: keyof Choices,
+  level?: number,
+): OptionGroup {
+  return {
+    section,
+    isInfinite: false,
+    type: "feats",
+    options: FEATS_2014.map((feat) => ({
+      text: feat.name,
+      value: feat.name,
+      descriptionEn: feat.descriptionEn,
+      descriptionFr: feat.descriptionFr,
+    })),
+    upgrades: level === undefined ? { times: 1 } : { times: 1, level },
+  };
+}

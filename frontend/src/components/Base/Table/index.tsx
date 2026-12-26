@@ -1,5 +1,5 @@
-import { twMerge } from "tailwind-merge";
 import { createContext, useContext } from "react";
+import { twMerge } from "tailwind-merge";
 
 interface TableProps
   extends React.PropsWithChildren,
@@ -32,7 +32,7 @@ function Table({
   striped,
   sm,
   ...props
-}: TableProps) {
+}: Readonly<TableProps>) {
   return (
     <tableContext.Provider
       value={{
@@ -144,13 +144,14 @@ type TdProps = React.PropsWithChildren & React.ComponentPropsWithoutRef<"td">;
 
 Table.Td = function ({ className, ...props }: TdProps) {
   const table = useContext(tableContext);
+
   return (
     <td
       className={twMerge([
         "px-5 py-3 border-b dark:border-darkmode-300",
         table.dark && "border-slate-600 dark:border-darkmode-300",
         table.bordered && "border-l border-r border-t",
-        table.sm && "px-4 py-2",
+        table.sm && "px-1.25 py-2.5 text-[13px]",
         className,
       ])}
       {...props}

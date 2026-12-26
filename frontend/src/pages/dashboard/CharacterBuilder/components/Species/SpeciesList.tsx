@@ -1,7 +1,7 @@
-import { useState } from "react";
 import Lucide from "@/components/Base/Lucide";
-import { Specie, SpecieCore } from "~dtos/constants/species/species";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
+import { useState } from "react";
+import { Specie, SpecieCore } from "~dtos/types/species.type";
 import SpeciesOptions from "./SpeciesOptions";
 
 interface Props {
@@ -10,7 +10,11 @@ interface Props {
   readonly setSelectedSpecie: (val: SpecieCore | Specie) => void;
 }
 
-function SpeciesList({ speciesList, title, setSelectedSpecie }: Props) {
+export default function SpeciesList({
+  speciesList,
+  title,
+  setSelectedSpecie,
+}: Props) {
   const [isOpen, setIsOpen] = useState(true);
 
   return (
@@ -58,4 +62,3 @@ function SpeciesList({ speciesList, title, setSelectedSpecie }: Props) {
     </div>
   );
 }
-export default SpeciesList;

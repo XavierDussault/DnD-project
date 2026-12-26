@@ -1,14 +1,17 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
+import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { SharedResourceId } from "~dtos/enums/shared-resource-id";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import { SpeedType } from "~dtos/enums/speed-type";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
+import { SubClass } from "~dtos/types/character-class.type";
 import {
   createDescriptionTable,
   createUnorderedListDescription,
 } from "~dtos/utils/descriptionsUtils";
-import { ClassFeatureName } from "~dtos/enums/class-feature-name";
-import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export const OATH_OF_VENGEANCE: SubClass = {
   name: SubClassName.OATH_OF_VENGEANCE,
@@ -45,6 +48,34 @@ export const OATH_OF_VENGEANCE: SubClass = {
     {
       name: ClassFeatureName.CHANNEL_DIVINITY,
       levels: [3],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Channel Divinity: Abjure Enemy",
+          nameFr: "Canalisation de Divinité : Conspuer l'ennemi",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "As an action, you present your holy symbol and speak a prayer of denunciation, using your Channel Divinity. Choose one creature within 60 feet of you that you can see. That creature must make a Wisdom saving throw, unless it is immune to being frightened. Fiends and undead have disadvantage on this saving throw.",
+          shortDescriptionFr:
+            "Comme action, vous présentez votre symbole sacré et récitez une prière de dénonciation à l'aide de votre Canalisation de Divinité. Choisissez une créature visible à 60 pieds ou moins de vous. Cette créature doit effectuer un jet de sauvegarde de Sagesse, sauf si elle est immunisée contre la peur. Les démons et les morts-vivants subissent un désavantage sur ce jet de sauvegarde.",
+          isGranted: true,
+          range: 60,
+          sharedResourceId: SharedResourceId.PALADIN_CHANNEL_DIVINITY,
+        },
+        {
+          kind: "action",
+          nameEn: "Channel Divinity: Vow of Enmity",
+          nameFr: "Canalisation de Divinité : Vœu d'inimitié",
+          actionTime: TimeUnit.BONUS_ACTION,
+          shortDescriptionEn:
+            "As a bonus action, you can utter a vow of enmity against a creature you can see within 10 feet of you, using your Channel Divinity. You gain advantage on attack rolls against the creature for 1 minute or until it drops to 0 hit points or falls unconscious.",
+          shortDescriptionFr:
+            "Comme action bonus, vous pouvez prononcer un vœu d'inimitié contre une créature visible à moins de 10 pieds de vous, en utilisant votre Canalisation de Divinité. Vous bénéficiez d'un avantage sur vos jets d'attaque contre la créature pendant 1 minute ou jusqu'à ce qu'elle tombe à 0 point de vie ou perde connaissance.",
+          isGranted: true,
+          range: 10,
+          sharedResourceId: SharedResourceId.PALADIN_CHANNEL_DIVINITY,
+        },
+      ],
       uses: {
         amount: 1,
         recharge: SlotRecharge.LONG_REST,
@@ -124,6 +155,7 @@ export const OATH_OF_VENGEANCE: SubClass = {
     {
       name: SubClassFeatureName.AVENGING_ANGEL,
       levels: [20],
+      mirrorWalkSpeed: SpeedType.FLYING,
       uses: {
         amount: 1,
         recharge: SlotRecharge.LONG_REST,

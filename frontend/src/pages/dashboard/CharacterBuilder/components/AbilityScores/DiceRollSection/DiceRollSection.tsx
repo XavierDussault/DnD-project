@@ -1,8 +1,8 @@
-import { useState } from "react";
-import DiceRollSectionHeader from "./DiceRollSectionHeader";
-import DiceRollSectionBody from "./DiceRollSectionBody";
-import { Character } from "~dtos/dto/character-dto";
 import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/AbiltyScores/BuilderAbilityScoresText";
+import { useState } from "react";
+import { Character } from "~dtos/dto/character-dto";
+import DiceRollSectionBody from "./DiceRollSectionBody";
+import DiceRollSectionHeader from "./DiceRollSectionHeader";
 
 export interface DiceRollSectionBodyProps {
   readonly character: Character;

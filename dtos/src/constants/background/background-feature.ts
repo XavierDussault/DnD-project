@@ -1,5 +1,5 @@
 import { BackgroundFeatureName } from "~dtos/enums/background/background-feature-name";
-import { BackgroundFeature } from "./background";
+import { BackgroundFeature } from "~dtos/types/background.type";
 
 export const SHELTER_OF_THE_FAITHFUL: BackgroundFeature = {
   backgroundFeatureName: BackgroundFeatureName.SHELTER_OF_THE_FAITHFUL,

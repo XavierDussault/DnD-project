@@ -1,15 +1,45 @@
-import DescriptionText from "~dtos/utils/DescriptionText";
-import { FourElementsDisciplineName } from "./four-elements-disciplines-name";
+import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
+import { Character } from "~dtos/dto/character-dto";
+import { ActionGrant } from "~dtos/types/action-grant";
+import { OptionEffects, SpellGrant } from "~dtos/types/feature-effects.type";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
+import DescriptionText from "~dtos/utils/DescriptionText";
+import { ClassName } from "../class-name";
+import { SharedResourceId } from "../shared-resource-id";
+import { TimeUnit } from "../time-unit";
+import { FourElementsDisciplineName } from "./four-elements-disciplines-name";
 
-export interface FourElementsDiscipline extends DescriptionText {
+export interface FourElementsDiscipline extends DescriptionText, OptionEffects {
   name: FourElementsDisciplineName;
   level?: number;
+  actionGrants?: ActionGrant[];
 }
+
+const KI_UPCAST_MIN_LEVEL = 5;
+
+const getMaxKiPerSpell = (character: Character) => {
+  const monkLevel =
+    character.classes.find(({ name }) => name === ClassName.MONK)?.level ?? 0;
+
+  return monkLevel < KI_UPCAST_MIN_LEVEL
+    ? undefined
+    : Math.floor((monkLevel - 1) / 4) + 2;
+};
+
+const getKiSpellGrant = (spellName: SpellName, cost: number): SpellGrant => ({
+  spellName,
+  casting: {
+    kind: "resource",
+    resourceId: SharedResourceId.MONK_KI_POINTS,
+    cost,
+    getMaxCost: getMaxKiPerSpell,
+  },
+});
 
 export const BREATH_OF_WINTER: FourElementsDiscipline = {
   name: FourElementsDisciplineName.BREATH_OF_WINTER,
   level: 17,
+  spellGrants: [getKiSpellGrant(SpellName.CONE_OF_COLD, 6)],
   descriptionEn: {
     paragraphs: [
       {
@@ -31,6 +61,7 @@ export const BREATH_OF_WINTER: FourElementsDiscipline = {
 export const CLENCH_OF_THE_NORTH_WIND: FourElementsDiscipline = {
   name: FourElementsDisciplineName.CLENCH_OF_THE_NORTH_WIND,
   level: 6,
+  spellGrants: [getKiSpellGrant(SpellName.HOLD_PERSON, 3)],
   descriptionEn: {
     paragraphs: [
       {
@@ -51,6 +82,20 @@ export const CLENCH_OF_THE_NORTH_WIND: FourElementsDiscipline = {
 
 export const ELEMENTAL_ATTUNEMENT: FourElementsDiscipline = {
   name: FourElementsDisciplineName.ELEMENTAL_ATTUNEMENT,
+  actionGrants: [
+    {
+      kind: "action",
+      nameEn: "Elemental Attunement",
+      nameFr: "Harmonisation élémentaire",
+      shortDescriptionEn:
+        "You can use your action to briefly control elemental forces within 30 feet of you",
+      shortDescriptionFr:
+        "Vous pouvez utiliser votre action pour contrôler brièvement les forces élémentaires à moins de 30 pieds de vous.",
+      actionTime: TimeUnit.ACTION,
+      range: 30,
+      isGranted: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -86,6 +131,7 @@ export const ELEMENTAL_ATTUNEMENT: FourElementsDiscipline = {
 export const ETERNAL_MOUNTAIN_DEFENSE: FourElementsDiscipline = {
   name: FourElementsDisciplineName.ETERNAL_MOUNTAIN_DEFENSE,
   level: 17,
+  spellGrants: [getKiSpellGrant(SpellName.STONESKIN, 5)],
   descriptionEn: {
     paragraphs: [
       {
@@ -108,6 +154,19 @@ export const ETERNAL_MOUNTAIN_DEFENSE: FourElementsDiscipline = {
 
 export const FANGS_OF_THE_FIRE_SNAKE: FourElementsDiscipline = {
   name: FourElementsDisciplineName.FANGS_OF_THE_FIRE_SNAKE,
+  actionGrants: [
+    {
+      kind: "action",
+      nameEn: "Fangs of the Fire Snake",
+      nameFr: "Crochets du serpent de feu",
+      shortDescriptionEn:
+        "When you use the Attack action on your turn, you can spend 1 ki point to cause tendrils of flame to stretch out from your fists and feet.",
+      shortDescriptionFr:
+        "Lorsque vous utilisez l'action Attaquer pendant votre tour, vous pouvez dépenser 1 point de ki pour faire jaillir des flammes de vos poings et de vos pieds.",
+      actionTime: TimeUnit.ACTION,
+      isGranted: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -130,6 +189,7 @@ export const FANGS_OF_THE_FIRE_SNAKE: FourElementsDiscipline = {
 
 export const FIST_OF_FOUR_THUNDERS: FourElementsDiscipline = {
   name: FourElementsDisciplineName.FIST_OF_FOUR_THUNDERS,
+  spellGrants: [getKiSpellGrant(SpellName.THUNDERWAVE, 2)],
   descriptionEn: {
     paragraphs: [
       {
@@ -150,6 +210,19 @@ export const FIST_OF_FOUR_THUNDERS: FourElementsDiscipline = {
 
 export const FIST_OF_UNBROKEN_AIR: FourElementsDiscipline = {
   name: FourElementsDisciplineName.FIST_OF_UNBROKEN_AIR,
+  actionGrants: [
+    {
+      kind: "action",
+      nameEn: "Fist of the Unbroken Air",
+      nameFr: "Poing de l'air comprimé",
+      shortDescriptionEn:
+        "You can create a blast of compressed air that strikes like a mighty fist. As an action, you can spend 2 ki points and choose a creature within 30 feet of you. That creature must make a Strength saving throw. On a failed save, the creature takes 3d10 bludgeoning damage, plus an extra 1d10 bludgeoning damage for each additional ki point you spend, and you can push the creature up to 20 feet away from you and knock it prone. On a successful save, the creature takes half as much damage, and you don't push it or knock it prone.",
+      shortDescriptionFr:
+        "Vous pouvez créer une explosion d'air comprimé aussi puissante qu'un poing puissant. Comme action, vous pouvez dépenser 2 points de ki et choisir une créature à 30 pieds ou moins de vous. Cette créature doit effectuer un jet de sauvegarde de Force. En cas d'échec, la créature subit 3d10 dégâts contondants, plus 1d10 dégâts contondants supplémentaires pour chaque point de ki supplémentaire dépensé. Vous pouvez également la repousser jusqu'à 20 pieds et la mettre à terre. En cas de réussite, la créature subit la moitié des dégâts, et vous ne la poussez pas et ne la mettez pas à terre.",
+      actionTime: TimeUnit.ACTION,
+      isGranted: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -173,6 +246,7 @@ export const FIST_OF_UNBROKEN_AIR: FourElementsDiscipline = {
 export const FLAMES_OF_THE_PHOENIX: FourElementsDiscipline = {
   name: FourElementsDisciplineName.FLAMES_OF_THE_PHOENIX,
   level: 11,
+  spellGrants: [getKiSpellGrant(SpellName.FIREBALL, 4)],
   descriptionEn: {
     paragraphs: [
       {
@@ -194,6 +268,7 @@ export const FLAMES_OF_THE_PHOENIX: FourElementsDiscipline = {
 export const GONG_OF_THE_SUMMIT: FourElementsDiscipline = {
   name: FourElementsDisciplineName.GONG_OF_THE_SUMMIT,
   level: 6,
+  spellGrants: [getKiSpellGrant(SpellName.SHATTER, 3)],
   descriptionEn: {
     paragraphs: [
       {
@@ -215,6 +290,7 @@ export const GONG_OF_THE_SUMMIT: FourElementsDiscipline = {
 export const MIST_STANCE: FourElementsDiscipline = {
   name: FourElementsDisciplineName.MIST_STANCE,
   level: 11,
+  spellGrants: [getKiSpellGrant(SpellName.GASEOUS_FORM, 4)],
   descriptionEn: {
     paragraphs: [
       {
@@ -238,6 +314,7 @@ export const MIST_STANCE: FourElementsDiscipline = {
 export const RIDE_THE_WIND: FourElementsDiscipline = {
   name: FourElementsDisciplineName.RIDE_THE_WIND,
   level: 11,
+  spellGrants: [getKiSpellGrant(SpellName.FLY, 4)],
   descriptionEn: {
     paragraphs: [
       {
@@ -259,6 +336,7 @@ export const RIDE_THE_WIND: FourElementsDiscipline = {
 export const RIVER_OF_HUNGRY_FLAMES: FourElementsDiscipline = {
   name: FourElementsDisciplineName.RIVER_OF_HUNGRY_FLAMES,
   level: 17,
+  spellGrants: [getKiSpellGrant(SpellName.WALL_OF_FIRE, 5)],
   descriptionEn: {
     paragraphs: [
       {
@@ -279,6 +357,7 @@ export const RIVER_OF_HUNGRY_FLAMES: FourElementsDiscipline = {
 
 export const RUSH_OF_THE_GALE_SPIRITS: FourElementsDiscipline = {
   name: FourElementsDisciplineName.RUSH_OF_THE_GALE_SPIRITS,
+  spellGrants: [getKiSpellGrant(SpellName.GUST_OF_WIND, 2)],
   descriptionEn: {
     paragraphs: [
       {
@@ -299,6 +378,19 @@ export const RUSH_OF_THE_GALE_SPIRITS: FourElementsDiscipline = {
 
 export const SHAPE_THE_FLOWING_RIVER: FourElementsDiscipline = {
   name: FourElementsDisciplineName.SHAPE_THE_FLOWING_RIVER,
+  actionGrants: [
+    {
+      kind: "action",
+      nameEn: "Shape the Flowing River",
+      nameFr: "Façonnage de la rivière",
+      shortDescriptionEn:
+        "As an action, you can spend 1 ki point to choose an area of ice or water no larger than 30 feet on a side within 120 feet of you. You can change water to ice within the area and vice versa, and you can reshape ice in the area in any manner you choose.",
+      shortDescriptionFr:
+        "Comme action, vous pouvez dépenser 1 point de ki pour choisir une zone de glace ou d'eau ne dépassant pas 30 pieds de côté dans un rayon de 120 pieds autour de vous. Vous pouvez transformer l'eau en glace dans cette zone et inversement, et vous pouvez remodeler la glace comme bon vous semble.",
+      actionTime: TimeUnit.ACTION,
+      isGranted: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -321,6 +413,7 @@ export const SHAPE_THE_FLOWING_RIVER: FourElementsDiscipline = {
 
 export const SWEEPING_CINDER_STRIKE: FourElementsDiscipline = {
   name: FourElementsDisciplineName.SWEEPING_CINDER_STRIKE,
+  spellGrants: [getKiSpellGrant(SpellName.BURNING_HANDS, 2)],
   descriptionEn: {
     paragraphs: [
       {
@@ -341,6 +434,20 @@ export const SWEEPING_CINDER_STRIKE: FourElementsDiscipline = {
 
 export const WATER_WHIP: FourElementsDiscipline = {
   name: FourElementsDisciplineName.WATER_WHIP,
+  actionGrants: [
+    {
+      kind: "action",
+      nameEn: "Water Whip",
+      nameFr: "Fouet d'eau",
+      shortDescriptionEn:
+        "You can spend 2 ki points as an action to create a whip of water that shoves and pulls a creature to unbalance it.",
+      shortDescriptionFr:
+        "Vous pouvez dépenser 2 points de ki par action pour créer un fouet d'eau qui pousse et tire une créature pour la déséquilibrer.",
+      actionTime: TimeUnit.ACTION,
+      range: 30,
+      isGranted: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -364,6 +471,7 @@ export const WATER_WHIP: FourElementsDiscipline = {
 export const WAVE_OF_ROLLING_EARTH: FourElementsDiscipline = {
   name: FourElementsDisciplineName.WAVE_OF_ROLLING_EARTH,
   level: 17,
+  spellGrants: [getKiSpellGrant(SpellName.WALL_OF_STONE, 6)],
   descriptionEn: {
     paragraphs: [
       {

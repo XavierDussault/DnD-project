@@ -1,30 +1,26 @@
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import SheetIcon from "@/assets/icons/sheet.svg?react";
+import useScreenSize from "@/hooks/useScreenSize";
+import { handleKeyboardEvent } from "@/utils/eventHelper";
 import clsx from "clsx";
-import { useTranslation } from "react-i18next";
-import { useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Character } from "~dtos/dto/character-dto";
+import BottomNav from "./BottomNav";
+import BuilderMenuItem from "./BuilderMenuItem";
 import {
   BuilderPageRoutes,
   getBuilderMenuRoutes,
 } from "./utils/builder-menu-routes";
-import { handleKeyboardEvent } from "@/utils/eventHelper";
-import { Character } from "~dtos/dto/character-dto";
-import BuilderMenuItem from "./BuilderMenuItem";
-import BottomNav from "./BottomNav";
-import useScreenSize from "@/hooks/useScreenSize";
-import SheetIcon from "@/assets/icons/sheet.svg?react";
 
 interface Props {
   readonly page?: string;
-  readonly character?: Character;
+  readonly character: Character;
   readonly navButtonText: { previous: string; next: string };
 }
 
-function BuilderMenuNav({
-  page = undefined,
-  character = undefined,
-  navButtonText,
-}: Props) {
+function BuilderMenuNav({ page = undefined, character, navButtonText }: Props) {
   const { i18n } = useTranslation("characterBuilder");
   const lang = i18n.language;
 
@@ -50,9 +46,10 @@ function BuilderMenuNav({
   };
 
   const canNavigateToSheet =
-    character?.classes.length &&
-    character?.species &&
-    Object.values(character?.abilityScores).every(
+    character.classes.length &&
+    character.species &&
+    character.choices.abilityScores.length &&
+    Object.values(character.abilityScores).every(
       (abilityScore) => abilityScore.baseScore,
     );
 
@@ -103,14 +100,18 @@ function BuilderMenuNav({
             lang={lang}
           />
         ))}
-
       </div>
 
       <div className="relative mx-12 overflow-hidden md:hidden" ref={emblaRef}>
         <div className="flex w-full">
           {menuItems.map((route) => (
             <div key={route.form} className="min-w-0 flex-[0_0_33%]">
-              <BuilderMenuItem route={route} isHelpActive={false} page={page} lang={lang} />
+              <BuilderMenuItem
+                route={route}
+                isHelpActive={false}
+                page={page}
+                lang={lang}
+              />
             </div>
           ))}
         </div>
@@ -120,7 +121,7 @@ function BuilderMenuNav({
         {canNavigateToSheet ? (
           <Link
             className="size-7.5 inline-flex items-center justify-center fill-white"
-            to={`/characters/${character?.id}`}
+            to={`/characters/${character.id}`}
           >
             <SheetIcon className="size-7.5" aria-hidden="true" />
           </Link>

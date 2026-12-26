@@ -1,3 +1,4 @@
+import { Character } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
@@ -6,11 +7,16 @@ import {
   WeaponCategory,
   WeaponGroupName,
 } from "~dtos/enums/equipment/weapon-classification";
+import { Metamagic } from "~dtos/enums/metamagic";
+import { SharedResourceId } from "~dtos/enums/shared-resource-id";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import { TimeUnit } from "~dtos/enums/time-unit";
+import { ActionGrant } from "~dtos/types/action-grant";
+import { CharacterClass } from "~dtos/types/character-class.type";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 import { ARCANE_FOCUSES_2014 } from "../equipment/2014_rules/arcane-focus-2014";
-import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
+import { getWeaponsChoices } from "../equipment/2014_rules/weapons.options";
 import {
   ARCANA,
   DECEPTION,
@@ -22,10 +28,125 @@ import {
 import { SORCERER_SUBCLASSES } from "../subClasses/Sorcerer/sorcerer-subclasses";
 import {
   getAbilityScoresImprovementBaseOptions,
+  getChargesByTable,
   mapMetamagic,
 } from "../utils/classes-utils";
-import { CharacterClass } from "./character-class";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
+
+const getChosenMetamagics = (character: Character) =>
+  new Set(
+    character.choices.classSelection
+      .filter((choice) => choice.id.includes("metamagic."))
+      .map((choice) => choice.value),
+  );
+
+const getMetamagicActionGrants = (): ActionGrant[] => [
+  {
+    kind: "action",
+    actionTime: TimeUnit.SPECIAL,
+    nameEn: "Careful Spell",
+    nameFr: "Sort prudent",
+    shortDescriptionEn:
+      "When you cast a spell that forces other creatures to make a saving throw, you can protect some of those creatures from the spell's full force.",
+    shortDescriptionFr:
+      "Lorsque vous lancez un sort qui force d'autres créatures à effectuer un jet de sauvegarde, vous pouvez protéger certaines de ces créatures de toute la force du sort.",
+    isGranted: (character: Character) => {
+      return getChosenMetamagics(character).has(Metamagic.CAREFUL);
+    },
+    sharedResourceId: SharedResourceId.SORCERER_SORCERY_POINTS,
+  },
+  {
+    kind: "action",
+    actionTime: TimeUnit.SPECIAL,
+    nameEn: "Distant Spell",
+    nameFr: "Sort distant",
+    shortDescriptionEn:
+      "When you cast a spell that has a range of 5 feet or greater, you can spend 1 sorcery point to double the range of the spell.",
+    shortDescriptionFr:
+      "Lorsque vous lancez un sort qui a une portée de 5 pieds ou plus, vous pouvez dépenser 1 point de sorcellerie pour doubler la portée du sort.",
+    isGranted: (character: Character) =>
+      getChosenMetamagics(character).has(Metamagic.DISTANT),
+    sharedResourceId: SharedResourceId.SORCERER_SORCERY_POINTS,
+  },
+  {
+    kind: "action",
+    actionTime: TimeUnit.SPECIAL,
+    nameEn: "Empowered Spell",
+    nameFr: "Sort puissant",
+    shortDescriptionEn:
+      "When you roll damage for a spell, you can spend 1 sorcery point to reroll a number of the damage dice up to your Charisma modifier.",
+    shortDescriptionFr:
+      "Lorsque vous lancez des dégâts pour un sort, vous pouvez dépenser 1 point de sorcellerie pour relancer un nombre de dés de dégâts jusqu'à concurrence de votre modificateur de Charisme.",
+    isGranted: (character: Character) =>
+      getChosenMetamagics(character).has(Metamagic.EMPOWERED),
+    sharedResourceId: SharedResourceId.SORCERER_SORCERY_POINTS,
+  },
+  {
+    kind: "action",
+    actionTime: TimeUnit.SPECIAL,
+    nameEn: "Extended Spell",
+    nameFr: "Sort étendu",
+    shortDescriptionEn:
+      "When you cast a spell that has a duration of 1 minute or longer, you can spend 1 sorcery point to double its duration.",
+    shortDescriptionFr:
+      "Lorsque vous lancez un sort d'une durée de 1 minute ou plus, vous pouvez dépenser 1 point de sorcellerie pour doubler sa durée.",
+    isGranted: (character: Character) =>
+      getChosenMetamagics(character).has(Metamagic.EXTENDED),
+    sharedResourceId: SharedResourceId.SORCERER_SORCERY_POINTS,
+  },
+  {
+    kind: "action",
+    actionTime: TimeUnit.SPECIAL,
+    nameEn: "Heightened Spell",
+    nameFr: "Sort augmenté",
+    shortDescriptionEn:
+      "When you cast a spell that forces a creature to make a saving throw to resist its effects, you can spend 3 sorcery points to give one target disadvantage on its first saving throw against the spell.",
+    shortDescriptionFr:
+      "Lorsque vous lancez un sort qui oblige une créature à effectuer un jet de sauvegarde pour résister à ses effets, vous pouvez dépenser 3 points de sorcellerie pour donner un désavantage à une cible du sort lors de son premier jet de sauvegarde.",
+    isGranted: (character: Character) =>
+      getChosenMetamagics(character).has(Metamagic.HEIGHTENED),
+    sharedResourceId: SharedResourceId.SORCERER_SORCERY_POINTS,
+  },
+  {
+    kind: "action",
+    actionTime: TimeUnit.SPECIAL,
+    nameEn: "Quickened Spell",
+    nameFr: "Sort accéléré",
+    shortDescriptionEn:
+      "When you cast a spell that has a casting time of 1 action, you can spend 2 sorcery points to change the casting time to 1 bonus action for this casting.",
+    shortDescriptionFr:
+      "Lorsque vous lancez un sort qui a un temps d'incantation de 1 action, vous pouvez dépenser 2 points de sorcellerie pour changer le temps d'incantation en 1 action bonus pour ce lancement.",
+    isGranted: (character: Character) =>
+      getChosenMetamagics(character).has(Metamagic.QUICKENED),
+    sharedResourceId: SharedResourceId.SORCERER_SORCERY_POINTS,
+  },
+  {
+    kind: "action",
+    actionTime: TimeUnit.SPECIAL,
+    nameEn: "Subtle Spell",
+    nameFr: "Sort subtil",
+    shortDescriptionEn:
+      "When you cast a spell, you can spend 1 sorcery point to cast it without any somatic or verbal components.",
+    shortDescriptionFr:
+      "Lorsque vous lancez un sort, vous pouvez dépenser 1 point de sorcellerie pour le lancer sans aucune composante somatique ou verbale.",
+    isGranted: (character: Character) =>
+      getChosenMetamagics(character).has(Metamagic.SUBTLE),
+    sharedResourceId: SharedResourceId.SORCERER_SORCERY_POINTS,
+  },
+  {
+    kind: "action",
+    actionTime: TimeUnit.SPECIAL,
+    nameEn: "Twinned Spell",
+    nameFr: "Sort jumelé",
+    shortDescriptionEn:
+      "When you cast a spell that targets only one creature and doesn't have a range of self, you can spend sorcery points equal to the spell's level to target a second creature.",
+    shortDescriptionFr:
+      "Lorsque vous lancez un sort qui cible une seule créature et n'a pas de portée personnelle, vous pouvez dépenser des points de sorcellerie égaux au niveau du sort pour cibler une deuxième créature.",
+    isGranted: (character: Character) =>
+      getChosenMetamagics(character).has(Metamagic.TWINNED),
+    sharedResourceId: SharedResourceId.SORCERER_SORCERY_POINTS,
+  },
+];
 
 export const SORCERER_2014: CharacterClass = {
   type: ClassName.SORCERER,
@@ -78,19 +199,9 @@ export const SORCERER_2014: CharacterClass = {
             requireProficiency: false,
             en: "any simple weapon",
             fr: "n'importe quelle arme courante",
-            choices: {
-              type: "weapons",
-              isInfinite: false,
-              section: "equipment",
-              options: BASE_WEAPONS_2014.filter(
-                (weapon) =>
-                  weapon.weaponGroup.category === WeaponCategory.SIMPLE,
-              ).map((weapon) => ({
-                text: weapon.name,
-                value: weapon.name,
-              })),
-              upgrades: { times: 1 },
-            },
+            choices: getWeaponsChoices("equipment", 1, {
+              categories: [WeaponCategory.SIMPLE],
+            }),
           },
         ],
         [
@@ -185,11 +296,6 @@ export const SORCERER_2014: CharacterClass = {
     {
       name: ClassFeatureName.SPELLCASTING,
       levels: [1],
-      uses: {
-        amount: 0,
-        recharge: SlotRecharge.LONG_REST,
-        rechargeAmount: "all",
-      },
       descriptionEn: {
         paragraphs: [
           {
@@ -306,8 +412,29 @@ export const SORCERER_2014: CharacterClass = {
     {
       name: ClassFeatureName.FONT_OF_MAGIC,
       levels: [2],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Convert Sorcery Points",
+          nameFr: "Convertir des points de sorcellerie",
+          actionTime: TimeUnit.BONUS_ACTION,
+          shortDescriptionEn:
+            "You can use your sorcery points to gain additional spell slots or sacrifice spell slots to gain additional sorcery points as a bonus action.",
+          shortDescriptionFr:
+            "Vous pouvez utiliser vos points de sorcellerie pour obtenir des emplacements de sorts supplémentaires ou sacrifier des emplacements de sorts pour obtenir des points de sorcellerie supplémentaires en tant qu'action bonus.",
+          range: 0,
+          isGranted: true,
+          sharedResourceId: SharedResourceId.SORCERER_SORCERY_POINTS,
+        },
+      ],
       uses: {
-        amount: 0,
+        amount: (character) =>
+          getChargesByTable(
+            character,
+            ClassName.SORCERER,
+            "sorceryPoints",
+            SORCERER_2014.table,
+          ),
         recharge: SlotRecharge.LONG_REST,
         rechargeAmount: "all",
       },
@@ -396,6 +523,7 @@ export const SORCERER_2014: CharacterClass = {
     {
       name: ClassFeatureName.METAMAGIC,
       levels: [3],
+      actionGrants: getMetamagicActionGrants(),
       options: [
         {
           section: "classSelection",

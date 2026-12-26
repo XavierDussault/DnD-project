@@ -1,106 +1,37 @@
 import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/Equipment/BuilderEquipmentText";
 import { useMemo, useState } from "react";
-import Equipment from "~dtos/constants/equipment/equipment";
 import { Character } from "~dtos/dto/character-dto";
-import { EquipmentItem, Inventory } from "~dtos/dto/inventory";
-import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
+import { Inventory } from "~dtos/dto/inventory";
 import EquipmentCard from "./partials/EquipmentCard/EquipmentCard";
 import EquipmentSectionBody from "./partials/EquipmentSectionBody";
 import EquipmentSectionHeader from "./partials/EquipmentSectionHeader";
-import { getTotalWeight, mapEquipmentToSortable, sortEquipment } from "./utils/equipmentUtils";
 import { EquipmentSectionIds } from "./utils/equipment-section-ids";
-
-export type CharacterEquipmentItem = {
-  item: EquipmentItem;
-  equipment: Equipment;
-  hasParentContainer: boolean;
-  isContainer: boolean;
-  parentName?: string;
-};
+import {
+  CharacterEquipmentItem,
+  getTotalWeight,
+  mapEquipmentToSortable,
+  mapToCharacterEquipmentItem,
+  sortEquipment,
+} from "./utils/equipmentUtils";
 
 interface Props {
   readonly character: Character;
-  readonly inventory?: Inventory;
+  readonly inventory: Inventory;
   readonly sectionText: BuilderEquipmentText["currentInventory"];
   readonly lang: string;
 }
 
 export default function CurrentInventorySection({
   character,
-  inventory = undefined,
+  inventory,
   sectionText,
   lang,
 }: Props) {
   const [isOpen, setIsOpen] = useState(false);
 
-  const mappedEquipmentItems: CharacterEquipmentItem[] = (() => {
-    const result: CharacterEquipmentItem[] = [];
-
-    const pushNonStackable = (
-      item: EquipmentItem,
-      equipment: Equipment,
-      hasParentContainer: boolean,
-      isContainer: boolean,
-      parentName?: string,
-    ) => {
-      for (let i = 0; i < (item.quantity ?? 1); i += 1) {
-        result.push({
-          item,
-          equipment,
-          hasParentContainer,
-          isContainer,
-          parentName,
-        });
-      }
-    };
-
-    const handleItem = (
-      item: EquipmentItem & { content?: EquipmentItem[] },
-      equipment: Equipment,
-      containerKey: string,
-      hasParentContainer: boolean,
-    ) => {
-      if (item.content?.length) {
-        processItems(item.content, String(item.name), true);
-      }
-
-      if (equipment.canStack) {
-        result.push({
-          item,
-          equipment,
-          hasParentContainer,
-          isContainer: !!item.content?.length,
-          parentName: hasParentContainer ? containerKey : undefined,
-        });
-      } else {
-        pushNonStackable(
-          item,
-          equipment,
-          hasParentContainer,
-          !!item.content?.length,
-          hasParentContainer ? containerKey : undefined,
-        );
-      }
-    };
-
-    const processItems = (
-      items: EquipmentItem[],
-      containerKey: string,
-      hasParentContainer: boolean,
-    ) => {
-      items.forEach((item) => {
-        const equipment = getReferenceEquipment(item);
-        if (!equipment) {
-          return;
-        }
-
-        handleItem(item, equipment, containerKey, hasParentContainer);
-      });
-    };
-
-    processItems(inventory?.items ?? [], "ROOT", false);
-    return result;
-  })();
+  const mappedEquipmentItems: CharacterEquipmentItem[] = useMemo(() => {
+    return inventory ? mapToCharacterEquipmentItem(inventory.items) : [];
+  }, [inventory]);
 
   const sortedEquipment = useMemo(() => {
     return mappedEquipmentItems
@@ -121,10 +52,13 @@ export default function CurrentInventorySection({
     <>
       <EquipmentSectionHeader
         title={`${sectionText.tabTitle} (${
-          inventory?.items.flat().length ?? 0
+          inventory?.items.length +
+          inventory?.items.flatMap((item) => item.content?.flat()).length
         })`}
         endContent={`${sectionText.totalWeight}: ${getTotalWeight(
           mappedEquipmentItems,
+          character.preferences.coinWeight,
+          inventory.currency,
         )} lb`}
         isOpen={isOpen}
         onOpen={setIsOpen}

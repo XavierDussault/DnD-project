@@ -1,5 +1,23 @@
 import { CharacterDto } from 'src/character/application/dtos/character.dto';
 import { Character } from 'src/character/domain/character';
+import { AbilityScores } from '~dtos/dto/character-dto';
+import { Ability } from '~dtos/enums/ability';
+import { getAbilityBonuses } from '~dtos/utils/abilityBonusUtils';
+import { getAbilityMaxScore } from '~dtos/utils/optionEffectsUtils';
+
+function createAbilityScores(character: Character): AbilityScores {
+  const bonuses = getAbilityBonuses(character);
+  return Object.fromEntries(
+    Object.values(Ability).map((ability) => [
+      ability,
+      {
+        ...character.abilityScores[ability],
+        bonus: bonuses[ability],
+        maxScore: getAbilityMaxScore(character, ability),
+      },
+    ]),
+  ) as AbilityScores;
+}
 
 export function createCharacterDtoFixture(
   character: Character,
@@ -8,21 +26,25 @@ export function createCharacterDtoFixture(
   return {
     id: character.id,
     name: character.name,
+    characterSheetId: character.characterSheetId,
     maxLevel: 1,
     proficiencyBonus: 2,
     background: { ...character.background },
     characteristics: { ...character.characteristics },
+    additionalFeats: character.additionalFeats,
+    appearance: character.appearance,
     notes: { ...character.notes },
     preferences: { ...character.preferences },
     healthPoints: { ...character.healthPoints },
     choices: { ...character.choices },
     proficiencies: { ...character.proficiencies },
-    abilityScores: { ...character.abilityScores },
+    abilityScores: createAbilityScores(character),
     hitDice: [],
+    hitDiceUsed: character.hitDiceUsed,
     classes: character.classes,
     conditionAdvantage: character.conditionAdvantage,
     damageResistance: character.damageResistance,
-    darkvision: character.darkvision,
+    sight: character.sight,
     spellbook: character.spellbook,
     spells: character.spells,
     species: character.species,
@@ -31,15 +53,10 @@ export function createCharacterDtoFixture(
     xp: character.xp,
     conditionImmunity: [],
     damageImmunity: [],
-    diceGroups: [
-      {
-        id: 'diceGroup0',
-        rolls: [...Array.from({length: 6})].map(() => ({
-          dice: [],
-        })),
-      },
-    ],
+    diceGroups: character.diceGroups,
     inventoryId: character.inventoryId,
-    ...(override),
+    actionUsages: character.actionUsages,
+    spellSlotUsages: character.spellSlotUsages,
+    ...override,
   };
 }

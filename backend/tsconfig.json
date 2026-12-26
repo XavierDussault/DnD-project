@@ -5,6 +5,7 @@
     "removeComments": true,
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
+    "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
     "lib": ["ES2022.Error"],
     "target": "ES2021",
@@ -23,7 +24,11 @@
     "noUnusedParameters": true,
     "paths": { "~dtos/*": ["../dtos/src/*"] },
     "types": ["node", "jest"],
-    "typeRoots": ["./src/types", "./node_modules/@types", "../node_modules/@types"]
+    "typeRoots": [
+      "./src/types",
+      "./node_modules/@types",
+      "../node_modules/@types"
+    ]
   },
   "references": [{ "path": "../dtos" }]
 }

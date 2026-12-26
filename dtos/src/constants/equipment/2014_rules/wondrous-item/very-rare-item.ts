@@ -83,12 +83,11 @@ export const VERY_RARE_ITEMS: Equipment[] = [
     ),
     name: EquipmentName.BAG_OF_DEVOURING,
     isContainer: true,
-    capacity: 0,
   },
   {
     ...base(
       [
-        "This slender taper is dedicated to a deity and shares that deity's alignment. The candle's alignment can be detected with the detect evil and good spell. The GM chooses the god and associated alignment or determines the alignment randomly.",
+        "This slender taper is dedicated to a deity and shares that deity's alignment. The candle's alignment can be detected with the detect evil and good spell. The DM chooses the god and associated alignment or determines the alignment randomly.",
         createDescriptionTable(
           ["d20", "Alignmnt"],
           [
@@ -108,7 +107,7 @@ export const VERY_RARE_ITEMS: Equipment[] = [
         "Alternatively, when you light the candle for the first time, you can cast the Gate spell with it. Doing so destroys the candle.",
       ],
       [
-        "Cette bougie effilée est dédiée à une divinité et partage son alignement. L'alignement de la bougie peut être détecté grâce au sort de détection du bien et du mal. Le MJ choisit la divinité et son alignement, ou détermine l'alignement aléatoirement.",
+        "Cette bougie effilée est dédiée à une divinité et partage son alignement. L'alignement de la bougie peut être détecté grâce au sort de détection du bien et du mal. Le DM choisit la divinité et son alignement, ou détermine l'alignement aléatoirement.",
         createDescriptionTable(
           ["d20", "Alignmnt"],
           [
@@ -206,13 +205,13 @@ export const VERY_RARE_ITEMS: Equipment[] = [
         "<strong>Résistance au poison.</strong> Vous êtes résistant aux dégâts de poison.",
         "<strong>Escalade d'araignée.</strong> Votre vitesse d'escalade est égale à votre vitesse et vous pouvez vous déplacer vers le haut, vers le bas et sur les surfaces verticales ainsi que le long des plafonds, tout en gardant les mains libres.",
         "<strong>Marche de l'araignée.</strong> Vous ne pouvez pas vous faire prendre dans les toiles d'araignée et vous pouvez vous déplacer à travers elles comme s'il s'agissait d'un terrain difficile.",
-        "<strong>Toile d'araignée.</strong> Vous pouvez lancer le sort Toile (jet de sauvegarde DC 13). La toile créée par le sort occupe une zone deux fois plus grande que la normale. Une fois utilisée, cette propriété ne peut être réutilisée qu'à l'aube suivante.",
+        "<strong>Toile d'araignée.</strong> Vous pouvez lancer le sort Toile d'araignée (jet de sauvegarde DC 13). La toile créée par le sort occupe une zone deux fois plus grande que la normale. Une fois utilisée, cette propriété ne peut être réutilisée qu'à l'aube suivante.",
       ],
       true,
     ),
     name: EquipmentName.CLOAK_OF_ARACHNIDA,
-    damageResistance: [DamageType.POISON],
-    spells: [{ name: SpellName.WEB, cost: 1 }],
+    damageResistance: [{ type: DamageType.POISON }],
+    spells: [{ name: SpellName.WEB, cost: 1, dc: 13 }],
     uses: { amount: 1, recharge: SlotRecharge.DAY, rechargeAmount: "all" },
   },
   {
@@ -261,7 +260,7 @@ export const VERY_RARE_ITEMS: Equipment[] = [
       ],
     ),
     name: EquipmentName.EFREETI_BOTTLE,
-    damageResistance: [DamageType.POISON],
+    damageResistance: [{ type: DamageType.POISON }],
   },
   {
     ...base(
@@ -290,7 +289,7 @@ export const VERY_RARE_ITEMS: Equipment[] = [
       true,
     ),
     name: EquipmentName.HELM_OF_BRILLANCE,
-    damageResistance: [DamageType.FIRE],
+    damageResistance: [{ type: DamageType.FIRE }],
   },
   {
     ...base(

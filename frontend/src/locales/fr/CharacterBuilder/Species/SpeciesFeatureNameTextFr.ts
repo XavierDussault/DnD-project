@@ -15,7 +15,7 @@ export const SpeciesFeatureNameTextFr: SpeciesFeatureNameText = {
   [SpeciesFeatureName.KEEN_SENSES]: "Sens aiguisés",
   [SpeciesFeatureName.FEY_ANCESTRY]: "Ascendance féérique",
   [SpeciesFeatureName.TRANCE]: "Transe",
-  [SpeciesFeatureName.ELF_WEAPON_TRAINING]: "Entraînementaux armes elfiques",
+  [SpeciesFeatureName.ELF_WEAPON_TRAINING]: "Entraînement aux armes elfiques",
   [SpeciesFeatureName.CANTRIP]: "Tour de magie",
   [SpeciesFeatureName.EXTRA_LANGUAGE]: "Langue supplémentaire",
   [SpeciesFeatureName.FLEET_OF_FOOT]: "Pied léger",

@@ -93,7 +93,7 @@ function Main() {
           </div>
 
           <div className="min-w-full ">
-            <ChooseUsername setUserName={setUserName} userName={userName} />
+            <ChooseUsername setUserName={setUserName} />
           </div>
         </AnimatedDiv>
 

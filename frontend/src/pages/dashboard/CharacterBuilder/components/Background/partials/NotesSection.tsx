@@ -1,21 +1,17 @@
-import { useState } from "react";
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
+import NoteText from "@/locales/interfaces/CharacterBuilder/Background/NoteText";
+import { useState } from "react";
 import { Character } from "~dtos/dto/character-dto";
-import NotesModal from "./NotesModal";
 import ModalSectionPreview from "../../ModalSectionPreview";
+import NotesModal from "./NotesModal";
 
 interface Props {
   readonly text: BuilderBackgroundText;
-  readonly sectionKey:
-    | "organizations"
-    | "allies"
-    | "enemies"
-    | "backstory"
-    | "other";
+  readonly sectionKey: keyof NoteText;
   readonly character: Character;
 }
 
-function NotesSection({ text, sectionKey, character }: Props) {
+export default function NotesSection({ text, sectionKey, character }: Props) {
   const [showNotesModal, setShowNotesModal] = useState(false);
 
   return (
@@ -36,4 +32,3 @@ function NotesSection({ text, sectionKey, character }: Props) {
     </ModalSectionPreview>
   );
 }
-export default NotesSection;

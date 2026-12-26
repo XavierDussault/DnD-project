@@ -1,13 +1,15 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
+import { getChargesFromModifier } from "~dtos/constants/utils/classes-utils";
+import { Ability } from "~dtos/enums/ability";
+import { SharedResourceId } from "~dtos/enums/shared-resource-id";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
+import { SubClass } from "~dtos/types/character-class.type";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 import { getPotentSpellCastingFeature } from "./clericHelper";
-import { SlotRecharge } from "~dtos/enums/slot-recharge";
-import { getChargesFromModifier } from "~dtos/constants/utils/classes-utils";
-import { Ability } from "~dtos/enums/ability";
 
 export const LIGHT_DOMAIN: SubClass = {
   name: SubClassName.LIGHT_DOMAIN,
@@ -66,9 +68,23 @@ export const LIGHT_DOMAIN: SubClass = {
     {
       name: SubClassFeatureName.WARDING_FLARE,
       levels: [1],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Warding Flare",
+          nameFr: "Illumination protectrice",
+          actionTime: TimeUnit.REACTION,
+          shortDescriptionEn:
+            "When a creature you can see attacks you, you can use your reaction to impose disadvantage on the attack roll.",
+          shortDescriptionFr:
+            "Lorsqu'une créature que vous pouvez voir vous attaque, vous pouvez utiliser votre réaction pour infliger un désavantage au jet d'attaque.",
+          isGranted: true,
+          range: 30,
+        },
+      ],
       uses: {
-        amount: (character) =>
-          getChargesFromModifier(character, Ability.WISDOM),
+        amount: (character, equippedItems) =>
+          getChargesFromModifier(character, Ability.WISDOM, equippedItems),
         recharge: SlotRecharge.LONG_REST,
         rechargeAmount: "all",
       },
@@ -96,6 +112,21 @@ export const LIGHT_DOMAIN: SubClass = {
     {
       name: SubClassFeatureName.RADIANCE_OF_THE_DAWN,
       levels: [2],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Channel Divinity: Radiance of the Dawn",
+          nameFr: "Canalisation d'énergie divine: Radiance de l'Aube",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "When you use your Channel Divinity, you can harness sunlight to banish darkness and deal radiant damage to your foes.",
+          shortDescriptionFr:
+            "Lorsque vous utilisez votre Canalisation d'énergie divine, vous pouvez maîtriser la lumière du soleil pour bannir les ténèbres et infliger des dégâts radiants à vos ennemis.",
+          isGranted: true,
+          range: 30,
+          sharedResourceId: SharedResourceId.CLERIC_CHANNEL_DIVINITY,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -120,6 +151,20 @@ export const LIGHT_DOMAIN: SubClass = {
     {
       name: SubClassFeatureName.IMPROVED_FLARE,
       levels: [6],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Channel Divinity: Improved Flare",
+          nameFr: "Canalisation d'énergie divine: Illumination améliorée",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "You can use your Warding Flare when a creature that you can see within 30 feet of you attacks a creature other than you.",
+          shortDescriptionFr:
+            "Vous pouvez utiliser votre capacité Illumination protectrice lorsqu'une créature que vous pouvez voir à moins de 30 pieds de vous attaque une créature autre que vous.",
+          isGranted: true,
+          range: 30,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -144,6 +189,19 @@ export const LIGHT_DOMAIN: SubClass = {
     {
       name: SubClassFeatureName.CORONA_OF_LIGHT,
       levels: [17],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Corona of Light",
+          nameFr: "Halo de lumière",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "You can use your action to activate an aura of sunlight that lasts for 1 minute or until you dismiss it using another action.",
+          shortDescriptionFr:
+            "Vous pouvez utiliser votre action pour activer une aura de soleil qui dure 1 minute ou jusqu'à ce que vous la dissipiez par une autre action.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {

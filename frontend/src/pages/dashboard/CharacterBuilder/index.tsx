@@ -1,18 +1,11 @@
-import { FormProvider } from "@/components/Base/Form";
-import { InputField } from "@/components/Base/Form/InputField";
-import Lucide from "@/components/Base/Lucide";
 import Loading from "@/components/Loading";
 import { useErrorBoundary } from "@/hooks/useErrorBoundary";
-import { useEffect } from "react";
-import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { Outlet } from "react-router-dom";
-import { CharacterUpdatable } from "~dtos/dto/character-dto";
-import { AdvancementType } from "~dtos/enums/advancement-type";
-import { EncumbraceType } from "~dtos/enums/encumbrance-type";
-import { HitPointsManagement } from "~dtos/enums/hit-points-management";
 import useCharacter from "../Characters/hooks/useCharacter";
 import useNavigationData from "../Characters/hooks/useNavigationData";
+import CharacterFormProvider from "../FormProviders/CharacterFormProvider";
+import CharacterBuilderContent from "./components/MainView/CharacterBuilderContent";
+import CharacterBuilderNavigationButton from "./components/MainView/CharacterBuilderNavigationButton";
 import BuilderMenu from "./components/Menu/BuilderMenu";
 
 function Main() {
@@ -21,50 +14,6 @@ function Main() {
   const { showBoundary } = useErrorBoundary();
   const { character, updateName, isPending, error } = useCharacter(characterId);
 
-  const formProps = useForm<CharacterUpdatable>({
-    values: character
-      ? {
-          ...character,
-        }
-      : {
-          name: "",
-          xp: 0,
-          preferences: {
-            advancementType: AdvancementType.XP,
-            hitPointType: HitPointsManagement.FIXED,
-            encumbranceType: EncumbraceType.USE,
-            coinWeight: false,
-          },
-          healthPoints: { rolledHp: 1, hpModifier: 2, overrideHp: 0 },
-          choices: {
-            classSelection: [],
-            background: [],
-            species: [],
-            abilityScores: [],
-            equipment:[],
-          },
-          spells: [],
-          spellbook: [],
-          characteristics: {},
-          notes: {},
-          abilityScores: {
-            Charisma: { bonus: 0 },
-            Constitution: { bonus: 0 },
-            Dexterity: { bonus: 0 },
-            Intelligence: { bonus: 0 },
-            Strength: { bonus: 0 },
-            Wisdom: { bonus: 0 },
-          },
-          diceGroups: [],
-        },
-  });
-
-  useEffect(() => {
-    if (character) {
-      formProps.reset({ ...character });
-    }
-  }, [character]);
-
   const { t } = useTranslation("characterBuilder");
 
   function updateCharacterName(value: string) {
@@ -72,12 +21,9 @@ function Main() {
     if (name !== character?.name) {
       updateName({ name });
     }
-    if (!name.length) {
-      formProps.setValue("name", character?.name ?? "New Character");
-    }
   }
 
-  if (isPending) {
+  if (isPending || !character) {
     return <Loading />;
   }
 
@@ -86,6 +32,8 @@ function Main() {
   }
 
   const navText = { previous: t("previous"), next: t("next") };
+  const section = page?.includes("manage") ? "manage" : "help";
+  const title = t("menu.title");
 
   return (
     <div className="relative z-0">
@@ -94,87 +42,39 @@ function Main() {
           <BuilderMenu
             page={page}
             character={character}
-            navTitle={t("menu.title")}
+            navTitle={title}
             navButtonText={navText}
           />
-          {/* TODO gestion des hover, mobile*/}
-          <a
+          <CharacterBuilderNavigationButton
             href={
-              previousPage &&
-              `/characters/builder/${characterId}/${previousPage}-${
-                page?.includes("manage") ? "manage" : "help"
-              }`
+              previousPage && characterId
+                ? `/characters/builder/${characterId}/${previousPage}-${section}`
+                : undefined
             }
-            onClick={(e) => {
-              if (!canNavigate) {
-                e.preventDefault();
-              }
-            }}
-          >
-            <div
-              className={`top-61.25 absolute hidden cursor-pointer items-center rounded-[3px] bg-[#1c9aef] text-white opacity-40 transition-all duration-200 hover:opacity-100 md:left-[calc(5%-2.5rem)] lg:left-[calc(12.5%-5rem)] ${
-                previousPage && canNavigate ? "" : "bg-[#eaeaea] text-[#777777]"
-              } md:inline-flex`}
-            >
-              <div className="size-8.75 flex items-center justify-center">
-                <Lucide icon="ChevronLeft" strokeWidth={4} size={30} />
-              </div>
-              <div className="hover:max-w-50 box-content max-w-0 overflow-hidden text-center text-xs  uppercase transition-all duration-200 hover:mr-2.5">
-                {navText.previous}
-              </div>
-            </div>
-          </a>
-          <a
+            isDisabled={!canNavigate}
+            side="previous"
+            text={navText.previous}
+          />
+          <CharacterBuilderNavigationButton
             href={
-              nextPage &&
-              `/characters/builder/${characterId}/${nextPage}-${
-                page?.includes("manage") ? "manage" : "help"
-              }`
+              nextPage && characterId
+                ? `/characters/builder/${characterId}/${nextPage}-${section}`
+                : undefined
             }
-            onClick={(e) => {
-              if (!canNavigate) {
-                e.preventDefault();
-              }
-            }}
-          >
-            <div
-              className={`top-61.25 absolute hidden  cursor-pointer items-center rounded-[3px] bg-[#1c9aef] text-white opacity-40 transition-all duration-200 hover:opacity-100 md:right-[calc(5%-2.5rem)] lg:right-[calc(12.5%-5rem)] ${
-                nextPage && canNavigate ? "" : "bg-[#eaeaea] text-[#777777]"
-              } md:inline-flex`}
-            >
-              <div className="hover:max-w-50 box-content max-w-0 overflow-hidden text-center text-xs  uppercase transition-all duration-200 hover:ml-2.5">
-                {navText.next}
-              </div>
-              <div className="size-8.75 flex items-center justify-center ">
-                <Lucide icon="ChevronRight" strokeWidth={4} size={30} />
-              </div>
-            </div>
-          </a>
+            isDisabled={!canNavigate}
+            side="next"
+            text={navText.next}
+          />
           <div className="md:max-w-171.25 mx-auto">
             <div className="p-3.75">
-              <div className="">
-                <div className="mb-5 border-b border-b-black pb-5">
-                  <div className="flex items-center gap-2 md:w-3/5">
-                    <div>{/* TODO Add Image */}</div>
-                    {/* TODO Add Input */}
-                    <div className="relative flex flex-1">
-                      <div className="m-0 w-full">
-                        <FormProvider props={formProps}>
-                          <InputField
-                            label={t("characterName.label")}
-                            name="name"
-                            onBlur={(e) =>
-                              updateCharacterName(e.currentTarget.value)
-                            }
-                          />
-                        </FormProvider>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <FormProvider props={formProps}>
-                  <Outlet />
-                </FormProvider>
+              <div>
+                <CharacterFormProvider character={character}>
+                  <CharacterBuilderContent
+                    character={character}
+                    onUpdateName={updateCharacterName}
+                    characterNameLabel={title}
+                  />
+                </CharacterFormProvider>
               </div>
             </div>
           </div>

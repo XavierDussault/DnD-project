@@ -1,8 +1,8 @@
-import { CHOOSABLE_LANGUAGES, Language } from "~dtos/enums/languages/languages";
-import { SpeciesFeature } from "../species/species";
-import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
 import { Ability } from "~dtos/enums/ability";
-import { OptionGroup } from "~dtos/types/options";
+import { CHOOSABLE_LANGUAGES, Language } from "~dtos/enums/languages/languages";
+import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
+import { OptionGroup } from "~dtos/types/options.type";
+import { SpeciesFeature } from "~dtos/types/species.type";
 
 export function createDarkvisionFeature(
   distance: number,
@@ -11,7 +11,12 @@ export function createDarkvisionFeature(
 ): SpeciesFeature {
   return {
     name: SpeciesFeatureName.DARKVISION,
-    darkvision: distance,
+    sight: {
+      Darkvision: distance,
+      Blindsight: 0,
+      Tremorsense: 0,
+      Truesight: 0,
+    },
     descriptionEn: {
       paragraphs: [
         {
@@ -39,7 +44,12 @@ export function createSuperiorDarkvisionFeature(
 ): SpeciesFeature {
   return {
     name: SpeciesFeatureName.SUPERIOR_DARKVISION,
-    darkvision: newDistance,
+    sight: {
+      Darkvision: newDistance,
+      Blindsight: 0,
+      Tremorsense: 0,
+      Truesight: 0,
+    },
     descriptionEn: {
       paragraphs: [
         {

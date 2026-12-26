@@ -1,47 +1,14 @@
-import { Ability } from "~dtos/enums/ability";
-import { ClassName } from "~dtos/enums/class-name";
-import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
-import { TimeUnit } from "~dtos/enums/time-unit";
-import { AreaShape } from "./area-shape";
-import { Source } from "~dtos/enums/source";
-import { SchoolOfMagic } from "./school-of-magic";
-import DescriptionText, { ShortDescription } from "~dtos/utils/DescriptionText";
+import Spell from "~dtos/types/spell.type";
 import { CANTRIPS_2014 } from "./basic-rules-2014/cantrip";
-import { FIRST_LEVEL_SPELLS_2014 } from "./basic-rules-2014/first-level-spell";
-import { SECOND_LEVEL_SPELLS_2014 } from "./basic-rules-2014/second-level-spell";
-import { THIRD_LEVEL_SPELLS_2014 } from "./basic-rules-2014/third-level-spell";
-import { FOURTH_LEVEL_SPELLS_2014 } from "./basic-rules-2014/fourth-level-spell";
-import { FIFTH_LEVEL_SPELLS_2014 } from "./basic-rules-2014/fifth-level-spell";
-import { SIXTH_LEVEL_SPELLS_2014 } from "./basic-rules-2014/sixth-level-spell";
-import { SEVENTH_LEVEL_SPELLS_2014 } from "./basic-rules-2014/seventh-level-spell";
 import { EIGTH_LEVEL_SPELLS_2014 } from "./basic-rules-2014/eight-level-spell";
+import { FIFTH_LEVEL_SPELLS_2014 } from "./basic-rules-2014/fifth-level-spell";
+import { FIRST_LEVEL_SPELLS_2014 } from "./basic-rules-2014/first-level-spell";
+import { FOURTH_LEVEL_SPELLS_2014 } from "./basic-rules-2014/fourth-level-spell";
 import { NINTH_LEVEL_SPELLS_2014 } from "./basic-rules-2014/ninth-level-spell";
-import { SpellComponent } from "~dtos/enums/spells/spellComponents";
-import RuleReference from "~dtos/types/rule-reference";
-
-export interface SpellDuration {
-  value: number;
-  unit?: TimeUnit;
-}
-
-export default interface Spell extends DescriptionText, RuleReference {
-  name: SpellName;
-  level: number;
-  castingTime: SpellDuration;
-  ritual: boolean;
-  range: number;
-  area?: { distance: number; type: AreaShape };
-  components: {
-    values: SpellComponent[];
-    material?: ShortDescription;
-  };
-  duration: SpellDuration;
-  concentration: boolean;
-  school: SchoolOfMagic;
-  save?: Ability;
-  available: ClassName[];
-  attackRoll?: boolean;
-}
+import { SECOND_LEVEL_SPELLS_2014 } from "./basic-rules-2014/second-level-spell";
+import { SEVENTH_LEVEL_SPELLS_2014 } from "./basic-rules-2014/seventh-level-spell";
+import { SIXTH_LEVEL_SPELLS_2014 } from "./basic-rules-2014/sixth-level-spell";
+import { THIRD_LEVEL_SPELLS_2014 } from "./basic-rules-2014/third-level-spell";
 
 export const SPELLS_2014: Spell[] = [
   CANTRIPS_2014,

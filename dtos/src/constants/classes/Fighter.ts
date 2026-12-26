@@ -10,7 +10,9 @@ import {
 } from "~dtos/enums/equipment/weapon-classification";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
-import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
+import { TimeUnit } from "~dtos/enums/time-unit";
+import { CharacterClass } from "~dtos/types/character-class.type";
+import { getWeaponsChoices } from "../equipment/2014_rules/weapons.options";
 import {
   ACROBATICS,
   ANIMAL_HANDLING,
@@ -27,7 +29,6 @@ import {
   getFightingStyleInformations,
   getIndomitaleCharges,
 } from "../utils/classes-utils";
-import { CharacterClass } from "./character-class";
 
 export const FIGHTER_2014: CharacterClass = {
   type: ClassName.FIGHTER,
@@ -99,19 +100,9 @@ export const FIGHTER_2014: CharacterClass = {
             fr: "une arme de guerre et un bouclier",
             bundleItems: [
               {
-                choices: {
-                  type: "weapons",
-                  isInfinite: false,
-                  section: "equipment",
-                  options: BASE_WEAPONS_2014.filter(
-                    (weapon) =>
-                      weapon.weaponGroup.category === WeaponCategory.MARTIAL,
-                  ).map((weapon) => ({
-                    text: weapon.name,
-                    value: weapon.name,
-                  })),
-                  upgrades: { times: 1 },
-                },
+                choices: getWeaponsChoices("equipment", 1, {
+                  categories: [WeaponCategory.MARTIAL],
+                }),
               },
               { name: ArmorCategoryName.SHIELD, quantity: 1 },
             ],
@@ -121,16 +112,9 @@ export const FIGHTER_2014: CharacterClass = {
             requireProficiency: false,
             en: "two martial weapons",
             fr: "deux armes de guerre",
-            choices: {
-              type: "weapons",
-              isInfinite: false,
-              section: "equipment",
-              options: BASE_WEAPONS_2014.filter(
-                (weapon) =>
-                  weapon.weaponGroup.category === WeaponCategory.MARTIAL,
-              ).map((weapon) => ({ text: weapon.name, value: weapon.name })),
-              upgrades: { times: 2 },
-            },
+            choices: getWeaponsChoices("equipment", 2, {
+              categories: [WeaponCategory.MARTIAL],
+            }),
           },
         ],
         [
@@ -180,6 +164,19 @@ export const FIGHTER_2014: CharacterClass = {
     {
       name: ClassFeatureName.SECOND_WIND,
       levels: [1],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Second Wind",
+          nameFr: "Second souffle",
+          actionTime: TimeUnit.BONUS_ACTION,
+          shortDescriptionEn:
+            "You have a limited well of stamina that you can draw on to protect yourself from harm.",
+          shortDescriptionFr:
+            "Vous disposez d’une réserve d’endurance limitée sur laquelle vous pouvez puiser pour vous protéger du danger.",
+          isGranted: true,
+        },
+      ],
       uses: {
         amount: 1,
         recharge: SlotRecharge.SHORT_REST,
@@ -207,6 +204,19 @@ export const FIGHTER_2014: CharacterClass = {
     {
       name: ClassFeatureName.ACTION_SURGE,
       levels: [2, 17],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Action Surge",
+          nameFr: "Sursaut d'activité",
+          actionTime: TimeUnit.SPECIAL,
+          shortDescriptionEn:
+            "On your turn, you can take one additional action on top of your regular action and a possible bonus action.",
+          shortDescriptionFr:
+            "À votre tour, vous pouvez effectuer une action supplémentaire en plus de votre action habituelle et d’une éventuelle action bonus.",
+          isGranted: true,
+        },
+      ],
       uses: {
         amount: getActionSurgeCharges,
         recharge: SlotRecharge.SHORT_REST,

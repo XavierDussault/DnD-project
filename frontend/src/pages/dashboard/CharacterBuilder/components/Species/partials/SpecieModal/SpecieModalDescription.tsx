@@ -1,9 +1,9 @@
-import { SpecieCore, SpeciesFeature } from "~dtos/constants/species/species";
-import SpeciesNameText from "@/locales/interfaces/CharacterBuilder/Species/SpeciesNameText";
-import Paragraph from "../../../Paragraph";
-import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
-import { SpeciesName } from "~dtos/enums/species/species-name";
 import SpeciesFeatureNameText from "@/locales/interfaces/CharacterBuilder/Species/SpeciesFeatureNameText";
+import SpeciesNameText from "@/locales/interfaces/CharacterBuilder/Species/SpeciesNameText";
+import { SpeciesName } from "~dtos/enums/species/species-name";
+import { SpecieCore, SpeciesFeature } from "~dtos/types/species.type";
+import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
+import Paragraph from "../../../Paragraph";
 
 interface Props {
   readonly characterSpecie?: SpecieCore;
@@ -27,16 +27,16 @@ function SpecieModalDescription({
 
   return (
     <div>
-      <div className="float-right mb-[10px] ml-[10px]">
+      <div className="float-right mb-2.5 ml-2.5">
         <div>
           <img
-            className="size-[100px] rounded-[3px]"
+            className="size-25 rounded-sm"
             src={characterSpecie?.image ?? ""}
             alt={characterSpecie?.name}
           />
         </div>
       </div>
-      <div className="mb-[15px] mt-0 text-left font-roboto text-2xl leading-[1.2]">
+      <div className="mb-3.75 mt-0 text-left font-roboto text-2xl leading-[1.2]">
         {tanslatedSpecieName}
       </div>
       <div>

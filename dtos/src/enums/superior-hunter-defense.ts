@@ -1,4 +1,6 @@
+import { ActionGrant } from "~dtos/types/action-grant";
 import DescriptionText from "~dtos/utils/DescriptionText";
+import { TimeUnit } from "./time-unit";
 
 export enum SuperiorHunterDefenseName {
   EVASION = "Evasion",
@@ -8,6 +10,7 @@ export enum SuperiorHunterDefenseName {
 
 export interface HuntersPrey extends DescriptionText {
   name: SuperiorHunterDefenseName;
+  actionGrants?: ActionGrant[];
 }
 
 export const SUPERIOR_HUNTER_DEFENSES: HuntersPrey[] = [
@@ -34,6 +37,19 @@ export const SUPERIOR_HUNTER_DEFENSES: HuntersPrey[] = [
   },
   {
     name: SuperiorHunterDefenseName.STAND_AGAINST_THE_TIDE,
+    actionGrants: [
+      {
+        kind: "action",
+        nameEn: "Stand Against the Tide",
+        nameFr: "Retour de bâton",
+        actionTime: TimeUnit.REACTION,
+        shortDescriptionEn:
+          "When a hostile creature misses you with a melee attack, you can use your reaction to force that creature to repeat the same attack against another creature (other than itself) of your choice.",
+        shortDescriptionFr:
+          "Lorsqu'une créature hostile vous rate au corps à corps, vous pouvez utiliser votre réaction pour la forcer à réitérer la même attaque contre une autre créature (autre qu'elle-même) de votre choix.",
+        isGranted: true,
+      },
+    ],
     descriptionEn: {
       paragraphs: [
         {
@@ -55,6 +71,19 @@ export const SUPERIOR_HUNTER_DEFENSES: HuntersPrey[] = [
   },
   {
     name: SuperiorHunterDefenseName.UNCANNY_DODGE,
+    actionGrants: [
+      {
+        kind: "action",
+        nameEn: "Uncanny Dodge",
+        nameFr: "Esquive instinctive",
+        actionTime: TimeUnit.REACTION,
+        shortDescriptionEn:
+          "When an attacker that you can see hits you with an attack, you can use your reaction to halve the attack’s damage against you.",
+        shortDescriptionFr:
+          "Lorsqu'un attaquant visible vous attaque, vous pouvez utiliser votre réaction pour diviser par deux les dégâts de l'attaque.",
+        isGranted: true,
+      },
+    ],
     descriptionEn: {
       paragraphs: [
         {

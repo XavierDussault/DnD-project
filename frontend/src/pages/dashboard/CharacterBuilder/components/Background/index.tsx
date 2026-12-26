@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import { BACKGROUNDS } from "~dtos/constants/background/background";
 import { Character } from "~dtos/dto/character-dto";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
-import { OptionGroup } from "~dtos/types/options";
+import { OptionGroup } from "~dtos/types/options.type";
 import { findReferenceBackground } from "~dtos/utils/backgroundUtils";
 import { translateOptionText } from "../../builder.utils";
 import OptionSelect from "../OptionSelect";

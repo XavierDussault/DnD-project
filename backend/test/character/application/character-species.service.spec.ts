@@ -1,15 +1,18 @@
-import { SpeciesName } from '~dtos/enums/species/species-name';
-import { createCharacterFixture } from '../domain/character-fixture';
-import { CharacterSpeciesService } from 'src/character/application/character-species.service';
-import { CharacterProficiencyService } from 'src/character/application/character-proficiencies.service';
-import { CharacterChoiceService } from 'src/character/application/choice/character-choices.service';
 import { Test } from '@nestjs/testing';
+import { CharacterActionUsageService } from 'src/character/application/character-action-usage.service';
+import { CharacterProficiencyService } from 'src/character/application/character-proficiencies.service';
+import { CharacterSpeciesService } from 'src/character/application/character-species.service';
+import { CharacterChoiceService } from 'src/character/application/choice/character-choices.service';
+import { Ability } from '~dtos/enums/ability';
 import { Condition } from '~dtos/enums/conditions';
 import { DamageType } from '~dtos/enums/damage-type';
-import { Ability } from '~dtos/enums/ability';
-import { createSpeciesCoreFixture } from '../domain/species-fixture';
+import { SightType } from '~dtos/enums/sight-type';
 import { Size } from '~dtos/enums/size';
-import { SpecieCore } from '~dtos/constants/species/species';
+import { SpeciesName } from '~dtos/enums/species/species-name';
+import { SpecieCore } from '~dtos/types/species.type';
+import { createCharacterFixture } from '../domain/character-fixture';
+import { createSpeciesCoreFixture } from '../domain/species-fixture';
+import { getAbilityBonuses } from '~dtos/utils/abilityBonusUtils';
 
 describe('CharacterSpeciesService', () => {
   let speciesService: CharacterSpeciesService;
@@ -18,6 +21,7 @@ describe('CharacterSpeciesService', () => {
     clearAllSectionChoices: jest.fn(),
     removeInvalidChoices: jest.fn(),
   };
+  const actionUsageService = { reconcileResourceUsages: jest.fn() };
 
   let referenceSpecies: SpecieCore;
 
@@ -31,6 +35,7 @@ describe('CharacterSpeciesService', () => {
         },
         { provide: CharacterProficiencyService, useValue: proficiencyService },
         { provide: CharacterChoiceService, useValue: choiceService },
+        { provide: CharacterActionUsageService, useValue: actionUsageService },
       ],
     });
 
@@ -80,7 +85,13 @@ describe('CharacterSpeciesService', () => {
         referenceSpecies.edition,
       );
 
-      expect(character.speed).toEqual(30);
+      expect(character.speed).toEqual({
+        Burrowing: 0,
+        Climbing: 0,
+        Flying: 0,
+        Swimming: 0,
+        Walking: 30,
+      });
     });
 
     it('should assign greatest dakvision value', () => {
@@ -92,7 +103,7 @@ describe('CharacterSpeciesService', () => {
         referenceSpecies.edition,
       );
 
-      expect(character.darkvision).toEqual(120);
+      expect(character.sight[SightType.DARKVISION]).toEqual(120);
     });
 
     it('should assign species size', () => {
@@ -123,7 +134,7 @@ describe('CharacterSpeciesService', () => {
     });
 
     it('should reassign abilityScores with total modifiers', () => {
-      const character = createCharacterFixture();
+      const character = createCharacterFixture({ species: undefined });
 
       speciesService.changeSpecies(
         character,
@@ -131,13 +142,13 @@ describe('CharacterSpeciesService', () => {
         referenceSpecies.edition,
       );
 
-      expect(character.abilityScores).toEqual({
-        [Ability.STRENGTH]: { bonus: 0 },
-        [Ability.DEXTERITY]: { bonus: 2 },
-        [Ability.CONSTITUTION]: { bonus: 0 },
-        [Ability.INTELLIGENCE]: { bonus: 0 },
-        [Ability.WISDOM]: { bonus: 0 },
-        [Ability.CHARISMA]: { bonus: 1 },
+      expect(getAbilityBonuses(character)).toEqual({
+        [Ability.STRENGTH]: 0,
+        [Ability.DEXTERITY]: 2,
+        [Ability.CONSTITUTION]: 0,
+        [Ability.INTELLIGENCE]: 0,
+        [Ability.WISDOM]: 0,
+        [Ability.CHARISMA]: 1,
       });
     });
   });

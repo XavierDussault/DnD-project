@@ -1,5 +1,6 @@
 import Equipment, { Armor } from "~dtos/constants/equipment/equipment";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
+import type { Character } from "~dtos/dto/character-dto";
 import { BuffName } from "~dtos/enums/buff-name";
 import { ClassName } from "~dtos/enums/class-name";
 import { DamageType } from "~dtos/enums/damage-type";
@@ -7,15 +8,16 @@ import { ArmorCategoryName } from "~dtos/enums/equipment/armor-category-name";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
-import EquipmentBuff from "~dtos/types/equipment-buff";
+import { SpeedType } from "~dtos/enums/speed-type";
+import EquipmentBuff from "~dtos/types/equipment-buff.type";
 import { rechargeChargesBasedOnDiceRoll } from "~dtos/utils/commonUtils";
 import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
-import type { Character } from "~dtos/dto/character-dto";
 
 const meetsClassAtunementCondition = (
   character: Character,
   classNames: ClassName[],
-) => character.classes.some((classLevel) => classNames.includes(classLevel.name));
+) =>
+  character.classes.some((classLevel) => classNames.includes(classLevel.name));
 
 const damageTypes: {
   key: DamageType;
@@ -101,7 +103,7 @@ export const BONUS_BUFFS: EquipmentBuff[] = [
   const rarityFn = (equipment?: Equipment): Rarity => {
     if (
       equipment?.equipmentType === EquipmentType.ARMOR &&
-      (equipment as Armor).armorCategory.name === ArmorCategoryName.SHIELD
+      (equipment as Armor).armorCategory.name !== ArmorCategoryName.SHIELD
     ) {
       const rarities = Object.values(Rarity) as Rarity[];
       const index = rarities.indexOf(bonus.rarity);
@@ -232,6 +234,7 @@ export const MARINERS_ARMOR_BUFF: EquipmentBuff = {
   fr: (equipment: string) => `Armure de matelot, ${equipment}`,
   name: BuffName.MARINERS_ARMOR,
   buff: {
+    mirrorWalkSpeed: SpeedType.SWIMMING,
     descriptionEn: {
       paragraphs: [
         {
@@ -253,59 +256,22 @@ export const MARINERS_ARMOR_BUFF: EquipmentBuff = {
   },
 };
 
-export const RESISTANCE_BUFFS = damageTypes.map((damageType) => ({
-  name: BuffName.RESISTANCE,
-  rarity: Rarity.RARE,
-  requireAttunement: { needsAttunement: false },
-  en: (equipment: string) =>
-    `${equipment} of resistance, ${damageType.values.en}`,
-  fr: (equipment: string) =>
-    `${equipment} de résistance, ${damageType.values.fr}`,
-  buff: {
-    damageTypeResistance: [damageType.key],
-    descriptionEn: {
-      paragraphs: [
-        {
-          content: [
-            `You have resistance to ${damageType.values.en} damage while you wear this armor.`,
-          ],
-        },
-      ],
-    },
-    descriptionFr: {
-      paragraphs: [
-        {
-          content: [
-            `Vous bénéficiez d'une résistance aux dégâts de ${damageType.values.frPlural} lorsque vous portez cette armure.`,
-          ],
-        },
-      ],
-    },
-  },
-}));
-
-export const VULNERABILITY_BUFFS = physicalDamageTypes.map((damageType) => {
-  const vulnerabilities = physicalDamageTypes.filter((dt) => dt !== damageType);
-
-  return {
-    name: BuffName.VULNERABILITY,
+export const RESISTANCE_BUFFS: EquipmentBuff[] = damageTypes.map(
+  (damageType) => ({
+    name: BuffName.RESISTANCE,
     rarity: Rarity.RARE,
-    requireAttunement: { needsAttunement: true },
+    requireAttunement: { needsAttunement: false },
     en: (equipment: string) =>
-      `${equipment} of vulnerability, ${damageType.values.en}`,
+      `${equipment} of resistance (${damageType.values.en})`,
     fr: (equipment: string) =>
-      `${equipment} de vulnérabilité, ${damageType.values.fr}`,
+      `${equipment} de résistance (${damageType.values.fr})`,
     buff: {
-      damageTypeResistance: [damageType.key],
-      damageTypeVulnerability: vulnerabilities.map((dt) => dt.key),
+      damageResistance: [{ type: damageType.key }],
       descriptionEn: {
         paragraphs: [
           {
             content: [
-              `While wearing this armor, you have resistance to ${damageType.values.en} damage.`,
-              `<strong>Curse.</strong> This armor is cursed, a fact that is revealed only when an Identify spell is cast on the armor or you attune to it. Attuning to the armor curses you until you are targeted by the Remove Curse spell or similar magic; removing the armor fails to end the curse. While cursed, you have vulnerability to ${vulnerabilities
-                .map((dt) => dt.values.en)
-                .join(" and ")} damage.`,
+              `You have resistance to ${damageType.values.en} damage while you wear this armor.`,
             ],
           },
         ],
@@ -314,17 +280,62 @@ export const VULNERABILITY_BUFFS = physicalDamageTypes.map((damageType) => {
         paragraphs: [
           {
             content: [
-              `Lorsque vous portez cette armure, vous êtes résistant aux dégâts ${damageType.values.frPlural}.`,
-              `<strong>Malédiction.</strong> Cette armure est maudite, un fait qui n'est révélé que lorsqu'un sort d'Identification est lancé sur elle ou que vous vous y harmonisez. L'harmonisation avec l'armure vous maudit jusqu'à ce que vous soyez la cible d'un sort Lever une malédiction ou d'une magie similaire; retirer l'armure ne met pas fin à la malédiction. Tant que vous êtes maudit, vous êtes vulnérable aux dégâts ${vulnerabilities
-                .map((dt) => dt.values.frPlural)
-                .join(" et ")}.`,
+              `Vous bénéficiez d'une résistance aux dégâts de ${damageType.values.frPlural} lorsque vous portez cette armure.`,
             ],
           },
         ],
       },
     },
-  };
-});
+  }),
+);
+
+export const VULNERABILITY_BUFFS: EquipmentBuff[] = physicalDamageTypes.map(
+  (damageType) => {
+    const vulnerabilities = physicalDamageTypes.filter(
+      (dt) => dt !== damageType,
+    );
+
+    return {
+      name: BuffName.VULNERABILITY,
+      rarity: Rarity.RARE,
+      requireAttunement: { needsAttunement: true },
+      en: (equipment: string) =>
+        `${equipment} of Vulnerability (${damageType.values.en})`,
+      fr: (equipment: string) =>
+        `${equipment} de vulnérabilité (${damageType.values.fr})`,
+      buff: {
+        damageResistance: [{ type: damageType.key }],
+        damageVulnerability: vulnerabilities.map((dt) => ({
+          type: dt.key,
+        })),
+        descriptionEn: {
+          paragraphs: [
+            {
+              content: [
+                `While wearing this armor, you have resistance to ${damageType.values.en} damage.`,
+                `<strong>Curse.</strong> This armor is cursed, a fact that is revealed only when an Identify spell is cast on the armor or you attune to it. Attuning to the armor curses you until you are targeted by the Remove Curse spell or similar magic; removing the armor fails to end the curse. While cursed, you have vulnerability to ${vulnerabilities
+                  .map((dt) => dt.values.en)
+                  .join(" and ")} damage.`,
+              ],
+            },
+          ],
+        },
+        descriptionFr: {
+          paragraphs: [
+            {
+              content: [
+                `Lorsque vous portez cette armure, vous êtes résistant aux dégâts ${damageType.values.frPlural}.`,
+                `<strong>Malédiction.</strong> Cette armure est maudite, un fait qui n'est révélé que lorsqu'un sort d'Identification est lancé sur elle ou que vous vous y harmonisez. L'harmonisation avec l'armure vous maudit jusqu'à ce que vous soyez la cible d'un sort Lever une malédiction ou d'une magie similaire; retirer l'armure ne met pas fin à la malédiction. Tant que vous êtes maudit, vous êtes vulnérable aux dégâts ${vulnerabilities
+                  .map((dt) => dt.values.frPlural)
+                  .join(" et ")}.`,
+              ],
+            },
+          ],
+        },
+      },
+    };
+  },
+);
 
 export const MITHRAL_BUFF: EquipmentBuff = {
   name: BuffName.MITHRAL,
@@ -363,13 +374,16 @@ export const BERSERKER_AXE_BUFF: EquipmentBuff = {
   en: (equipment: string) => `Berserker ${equipment}`,
   fr: (equipment: string) => `${equipment} dansante`,
   buff: {
+    attackBonus: 1,
+    damageBonus: 1,
     descriptionEn: {
       paragraphs: [
         {
           content: [
-            "You can take a Bonus Action to toss this magic weapon into the air. When you do so, the weapon begins to hover, flies up to 30 feet, and attacks one creature of your choice within 5 feet of itself. The weapon uses your attack roll and adds your ability modifier to damage rolls.",
-            "While the weapon hovers, you can take a Bonus Action to cause it to fly up to 30 feet to another spot within 30 feet of you. As part of the same Bonus Action, you can cause the weapon to attack one creature within 5 feet of the weapon.",
-            "After the hovering weapon attacks for the fourth time, it flies back to you and tries to return to your hand. If you have no hand free, the weapon falls to the ground in your space. If the weapon has no unobstructed path to you, it moves as close to you as it can and then falls to the ground. It also ceases to hover if you grasp it or are more than 30 feet away from it.",
+            "You gain a +1 bonus to attack rolls and damage rolls made with this magic weapon. In addition, while you are attuned to this weapon, your Hit Point maximum increases by 1 for each level you have attained.",
+            "<strong>Curse.</strong> This weapon is cursed, and becoming attuned to it extends the curse to you. As long as you remain cursed, you are unwilling to part with the weapon, keeping it within reach at all times. You also have Disadvantage on attack rolls with weapons other than this one.",
+            "Whenever another creature damages you while the weapon is in your possession, you must succeed on a DC 15 Wisdom saving throw or go berserk. This berserk state ends when you start your turn and there are no creatures within 60 feet of you that you can see or hear.",
+            "While berserk, you regard the creature nearest to you that you can see or hear as your enemy. If there are multiple possible creatures, choose one at random. On each of your turns, you must move as close to the creature as possible and take the Attack action, targeting the creature. If you’re unable to get close enough to the creature to attack it with the weapon, your turn ends after you’ve used up all your available movement. If the creature dies or can no longer be seen or heard by you, the next nearest creature that you can see or hear becomes your new target.",
           ],
         },
       ],
@@ -378,9 +392,10 @@ export const BERSERKER_AXE_BUFF: EquipmentBuff = {
       paragraphs: [
         {
           content: [
-            "Vous pouvez utiliser une action bonus pour lancer cette arme magique en l'air. L'arme se met alors à planer, parcourt une distance maximale de 30 pieds et attaque une créature de votre choix située à moins de 5 pieds. Les dégâts sont calculés à l'aide de votre jet d'attaque et de votre modificateur de caractéristique.",
-            "Pendant que l'arme plane, vous pouvez effectuer une action bonus pour la faire voler jusqu'à 30 pieds vers un autre endroit situé à moins de 30 pieds de vous. Toujours par cette action bonus, vous pouvez faire attaquer une créature située à moins de 5 pieds de l'arme.",
-            "Après sa quatrième attaque, l'arme en vol stationnaire revient vers vous et tente de se poser sur votre main. Si vous n'avez pas de main libre, elle tombe au sol dans votre espace. Si aucun obstacle ne l'empêche de vous atteindre, elle se rapproche au maximum avant de retomber. Elle cesse également de léviter si vous la saisissez ou si vous vous trouvez à plus de 30 pieds d'elle.",
+            "Vous bénéficiez d'un bonus de +1 aux jets d'attaque et de dégâts effectués avec cette arme magique. De plus, tant que vous êtes harmonisé à cette arme, votre maximum de points de vie augmente de 1 pour chaque niveau que vous avez atteint.",
+            "<strong>Malédiction.</strong> Cette arme est maudite, et s'y harmoniser étend la malédiction à vous. Tant que vous restez maudit, vous êtes réticent à vous séparer de l'arme, la gardant à portée de main en tout temps. Vous avez également un désavantage aux jets d'attaque avec des armes autres que celle-ci.",
+            "Chaque fois qu'une autre créature vous inflige des dégâts alors que l'arme est en votre possession, vous devez réussir un jet de sauvegarde de Sagesse DC 15 ou devenir berserk. Cet état de berserk se termine lorsque vous commencez votre tour et qu'il n'y a aucune créature à moins de 60 pieds de vous que vous pouvez voir ou entendre.",
+            "Tant que vous êtes en état de berserk, vous considérez la créature la plus proche que vous pouvez voir ou entendre comme votre ennemi. S'il y a plusieurs créatures possibles, choisissez-en une au hasard. À chacun de vos tours, vous devez vous rapprocher le plus possible de la créature et effectuer l'action Attaque, en ciblant la créature. Si vous ne pouvez pas vous rapprocher suffisamment de la créature pour l'attaquer avec l'arme, votre tour se termine après avoir utilisé tout votre mouvement disponible. Si la créature meurt ou n'est plus visible ou audible par vous, la prochaine créature la plus proche que vous pouvez voir ou entendre devient votre nouvelle cible.",
           ],
         },
       ],
@@ -519,7 +534,7 @@ export const FROST_BRAND_BUFF: EquipmentBuff = {
   en: (equipment: string) => `Frost Brand ${equipment}`,
   fr: (equipment: string) => `Fer gelé, ${equipment}`,
   buff: {
-    damageResistance: [DamageType.FIRE],
+    damageResistance: [{ type: DamageType.FIRE }],
 
     descriptionEn: {
       paragraphs: [
@@ -744,7 +759,7 @@ export const SWORD_OF_SHARPNESS_BUFF: EquipmentBuff = {
         {
           content: [
             "When you attack an object with this magic sword and hit, maximize your weapon damage dice against the target.",
-            "When you attack a creature with this weapon and roll a 20 on the attack roll, that target takes an extra 14 slashing damage. Then roll another d20. If you roll a 20, you lop off one of the target's limbs, with the effect of such loss determined by the GM. If the creature has no limb to sever, you lop off a portion of its body instead.",
+            "When you attack a creature with this weapon and roll a 20 on the attack roll, that target takes an extra 14 slashing damage. Then roll another d20. If you roll a 20, you lop off one of the target's limbs, with the effect of such loss determined by the DM. If the creature has no limb to sever, you lop off a portion of its body instead.",
             "In addition, you can speak the sword's command word to cause the blade to shed bright light in a 10-foot radius and dim light for an additional 10 feet. Speaking the command word again or sheathing the sword puts out the light.",
           ],
         },
@@ -755,7 +770,7 @@ export const SWORD_OF_SHARPNESS_BUFF: EquipmentBuff = {
         {
           content: [
             "Lorsque vous attaquez un objet avec cette épée magique et que vous le touchez, vous maximisez les dés de dégâts de votre arme contre la cible.",
-            "Lorsque vous attaquez une créature avec cette arme et que vous obtenez un 20 naturel sur le jet d'attaque, cette cible subit 14 points de dégâts tranchants supplémentaires. Lancez ensuite un autre d20. Si vous obtenez un 20, vous tranchez l'un des membres de la cible, l'effet de cette perte étant déterminé par le MJ. Si la créature n'a pas de membre à sectionner, vous coupez une partie de son corps à la place.",
+            "Lorsque vous attaquez une créature avec cette arme et que vous obtenez un 20 naturel sur le jet d'attaque, cette cible subit 14 points de dégâts tranchants supplémentaires. Lancez ensuite un autre d20. Si vous obtenez un 20, vous tranchez l'un des membres de la cible, l'effet de cette perte étant déterminé par le DM. Si la créature n'a pas de membre à sectionner, vous coupez une partie de son corps à la place.",
             "De plus, vous pouvez prononcer le mot de commande de l'épée pour faire émettre à la lame une lumière vive dans un rayon de 10 pieds et une lumière tamisée sur 10 pieds supplémentaires. Prononcer à nouveau le mot de commande ou fourrer l'épée éteint la lumière.",
           ],
         },
@@ -880,7 +895,7 @@ export const VORPAL_SWORD_BUFF: EquipmentBuff = {
         {
           content: [
             "You gain a +3 bonus to attack and damage rolls made with this magic weapon. In addition, the weapon ignores resistance to Slashing damage.",
-            "When you attack a creature that has at least one head with this weapon and roll a 20 on the attack roll, you cut off one of the creature's heads. The creature dies if it can't survive without the lost head. A creature is immune to this effect if it is immune to slashing damage, doesn't have or need a head, has legendary actions, or the GM decides that the creature is too big for its head to be cut off with this weapon. Such a creature instead takes an extra 6d8 slashing damage from the hit.",
+            "When you attack a creature that has at least one head with this weapon and roll a 20 on the attack roll, you cut off one of the creature's heads. The creature dies if it can't survive without the lost head. A creature is immune to this effect if it is immune to slashing damage, doesn't have or need a head, has legendary actions, or the DM decides that the creature is too big for its head to be cut off with this weapon. Such a creature instead takes an extra 6d8 slashing damage from the hit.",
           ],
         },
       ],
@@ -890,7 +905,7 @@ export const VORPAL_SWORD_BUFF: EquipmentBuff = {
         {
           content: [
             "Vous bénéficiez d'un bonus de +3 aux jets d'attaque et de dégâts effectués avec cette arme magique. De plus, l'arme ignore la résistance aux dégâts tranchants.",
-            "Lorsque vous attaquez une créature qui a au moins une tête avec cette arme et que vous obtenez un 20 naturel sur le jet d'attaque, vous lui tranchez l'une de ses têtes. La créature meurt si elle ne peut pas survivre sans la tête perdue. Une créature est immunisée contre cet effet si elle est immunisée aux dégâts tranchants, n'a pas ou n'a pas besoin d'une tête, possède des actions légendaires, ou si le MJ décide que la créature est trop grande pour que sa tête puisse être tranchée avec cette arme. Une telle créature subit à la place 6d8 dégâts tranchants supplémentaires à cause du coup.",
+            "Lorsque vous attaquez une créature qui a au moins une tête avec cette arme et que vous obtenez un 20 naturel sur le jet d'attaque, vous lui tranchez l'une de ses têtes. La créature meurt si elle ne peut pas survivre sans la tête perdue. Une créature est immunisée contre cet effet si elle est immunisée aux dégâts tranchants, n'a pas ou n'a pas besoin d'une tête, possède des actions légendaires, ou si le DM décide que la créature est trop grande pour que sa tête puisse être tranchée avec cette arme. Une telle créature subit à la place 6d8 dégâts tranchants supplémentaires à cause du coup.",
           ],
         },
       ],
@@ -936,6 +951,7 @@ export const BUFFS_2014_RULES: EquipmentBuff[] = [
   ...VULNERABILITY_BUFFS,
   ...BONUS_BUFFS,
   MITHRAL_BUFF,
+  BERSERKER_AXE_BUFF,
   DANCING_SWORD_BUFF,
   DEFENDER_SWORD_BUFF,
   DRAGON_SLAYER_BUFF,

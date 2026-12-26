@@ -39,6 +39,11 @@ export default interface EquipmentCardText {
   description: {
     legacy: string;
     rarity: RarityText;
+    location: {
+      inInventory: string;
+      inContainer: (name: string) => string;
+      inEquipment: string;
+    };
     charges: {
       charges: string;
       confirm: string;
@@ -56,8 +61,13 @@ export default interface EquipmentCardText {
     actions: {
       equip: string;
       unequip: string;
+      attune: string;
+      unattune: string;
       addItem: string;
       save: string;
+      delete: string;
+      move: string;
+      moveToContainer: string;
       removeItem: string;
       amountToAdd: string;
       totalQuantity: string;

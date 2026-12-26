@@ -1,11 +1,12 @@
-import { useState } from "react";
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
-import { BackgroundCharacteristics } from "~dtos/constants/background/background";
-import ToggableHeader from "../../ToggableHeader";
+import { CharacterTraitType } from "@/pages/dashboard/Characters/utils/enum/character-trait-type";
+import { useState } from "react";
 import { Character } from "~dtos/dto/character-dto";
-import PersonalCharacteristicsSection from "./PersonalCharacteristicsSection";
+import { BackgroundCharacteristics } from "~dtos/types/background.type";
 import { ShortDescription } from "~dtos/utils/DescriptionText";
 import ToggableBody from "../../ToggableBody";
+import ToggableHeader from "../../ToggableHeader";
+import PersonalCharacteristicsSection from "./PersonalCharacteristicsSection";
 
 interface Props {
   readonly text: BuilderBackgroundText;
@@ -14,7 +15,7 @@ interface Props {
   readonly lang: string;
 }
 
-function PersonalCharacteristics({
+export default function PersonalCharacteristics({
   text,
   character,
   characteristics = undefined,
@@ -41,7 +42,7 @@ function PersonalCharacteristics({
             <PersonalCharacteristicsSection
               text={text}
               key={key}
-              sectionKey={key as "personality" | "ideals" | "bonds" | "flaws"}
+              sectionKey={key as CharacterTraitType}
               characteristic={
                 (characteristics
                   ? characteristics[key as keyof BackgroundCharacteristics]
@@ -56,4 +57,3 @@ function PersonalCharacteristics({
     </div>
   );
 }
-export default PersonalCharacteristics;

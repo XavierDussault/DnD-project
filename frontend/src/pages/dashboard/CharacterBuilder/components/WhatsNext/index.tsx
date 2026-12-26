@@ -9,9 +9,11 @@ function Main() {
   const { characterId } = useRouteData();
   const { character, error } = useCharacter(characterId);
   const navigate = useNavigate();
-const {t} = useTranslation("characterBuilder");
+  const { t } = useTranslation("characterBuilder");
 
-  const TEXT: BuilderWhatsNextText = t("whatsNext",{returnObjects:true}) as BuilderWhatsNextText;
+  const TEXT: BuilderWhatsNextText = t("whatsNext", {
+    returnObjects: true,
+  }) as BuilderWhatsNextText;
 
   if (error) {
     throw error;
@@ -20,15 +22,14 @@ const {t} = useTranslation("characterBuilder");
   const canNavigateToSheet =
     character?.classes.length &&
     character?.species &&
+    character?.choices.abilityScores.length &&
     Object.values(character?.abilityScores).every(
       (abilityScore) => abilityScore.baseScore,
     );
 
   return (
     <div>
-      <p className="pb-3.75">
-        {TEXT.explanations}
-      </p>
+      <p className="pb-3.75">{TEXT.explanations}</p>
       <div className="mt-6 flex flex-col gap-4 md:flex-row">
         <button
           className="duration-250 box-border inline-flex flex-1 cursor-pointer items-center justify-center gap-4 rounded-sm border-0 bg-[#1c9aef] px-4 py-2.5 font-roboto-condensed text-[17px] uppercase leading-[1.733] tracking-normal text-white no-underline transition-all hover:bg-[color-mix(in_srgb,#1c9aef,#232b2f_20%)] disabled:cursor-default disabled:border-[#75838b] disabled:bg-[#75838b]"
@@ -40,10 +41,9 @@ const {t} = useTranslation("characterBuilder");
         >
           <SheetIcon className="size-8 fill-white" aria-hidden="true" />
           <span className="block">
-             {TEXT.viewSheet}{}
-          <span className="block text-xs">
-             {TEXT.unavailable}
-          </span>
+            {TEXT.viewSheet}
+            {}
+            <span className="block text-xs">{TEXT.unavailable}</span>
           </span>
         </button>
         {/* <button

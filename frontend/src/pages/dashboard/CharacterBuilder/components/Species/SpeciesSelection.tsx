@@ -7,8 +7,9 @@ import { toastSuccess } from "@/utils/notification";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { Specie, SpecieCore, SPECIES } from "~dtos/constants/species/species";
+import { SPECIES } from "~dtos/constants/species/species";
 import { Source } from "~dtos/enums/source";
+import { Specie, SpecieCore } from "~dtos/types/species.type";
 import { findReferenceSpecie } from "~dtos/utils/speciesUtils";
 import { CharacterSpeciesProvider } from "./partials/context/CharacterSpeciesContext";
 import SpecieDetailModal from "./partials/SpecieModal/SpecieDetailModal";
@@ -72,7 +73,7 @@ function SpeciesSelection() {
     ? findReferenceSpecie(character.species)
     : undefined;
 
-  if (isPending) {
+  if (!character || isPending) {
     return <Loading />;
   }
 
@@ -86,11 +87,11 @@ function SpeciesSelection() {
         <>
           <div className="mt-6">
             <h3 className="my-1.5 font-roboto-condensed text-base font-bold">
-              Current Species
+              {t("currentSpecies")}
             </h3>
             <div className="flex items-center gap-4">
               <img
-                className="rounded-[3px]"
+                className="rounded-sm"
                 src={referenceSpecies.image}
                 alt={SPECIES_NAMES[referenceSpecies.name]}
                 width="50"
@@ -100,10 +101,11 @@ function SpeciesSelection() {
                 {SPECIES_NAMES[referenceSpecies.name]}
               </p>
               <button
+                type="button"
                 className=" py-1.25 ml-auto inline-flex cursor-pointer items-center gap-1.5 rounded-sm border-none bg-[#1c9aef] px-2.5 font-roboto-condensed text-[.5rem] font-medium uppercase leading-none text-white transition-all duration-200 hover:border-none hover:bg-[color-mix(in_srgb,#1c9aef,#232b2f_20%)]"
                 onClick={handleNavigate}
               >
-                Keep Species
+                {t("keepSpecies")}
               </button>
             </div>
           </div>

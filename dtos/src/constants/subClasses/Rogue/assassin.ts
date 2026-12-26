@@ -1,8 +1,10 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
+import { DISGUISE_KIT, POISONER_KIT } from "~dtos/constants/equipment/tool";
+import { SkillName } from "~dtos/enums/skill-name";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
-import { DISGUISE_KIT, POISONER_KIT } from "~dtos/constants/equipment/tool";
+import { TimeUnit } from "~dtos/enums/time-unit";
+import { SubClass } from "~dtos/types/character-class.type";
 
 export const ASSASSIN: SubClass = {
   name: SubClassName.ASSASSIN,
@@ -57,6 +59,19 @@ export const ASSASSIN: SubClass = {
     {
       name: SubClassFeatureName.INFILTRATION_EXPERTISE,
       levels: [9],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Infiltration Expertise",
+          nameFr: "Expert en infiltration",
+          actionTime: TimeUnit.SPECIAL,
+          shortDescriptionEn:
+            "You can unfailingly create false identities for yourself. You must spend seven days and 25 GP to establish the history, profession, and affiliations for an identity. You can't establish an identity that belongs to someone else.",
+          shortDescriptionFr:
+            "Vous pouvez créer sans erreur de fausses identités pour vous-même. Vous devez passer sept jours et 25 GP pour établir l'histoire, la profession et les affiliations d'une identité. Vous ne pouvez pas établir une identité qui appartient à quelqu'un d'autre.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -81,6 +96,26 @@ export const ASSASSIN: SubClass = {
     {
       name: SubClassFeatureName.IMPOSTER,
       levels: [13],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Imposter",
+          nameFr: "Imposteur",
+          actionTime: TimeUnit.SPECIAL,
+          shortDescriptionEn:
+            "You gain the ability to unerringly mimic another person's speech, writing, and behavior. You must spend at least three hours studying these three components of the person's behavior, listening to speech, examining handwriting, and observing mannerisms.",
+          shortDescriptionFr:
+            "Vous obtenez la capacité d'imiter avec précision le langage, l'écriture et le comportement d'une autre personne. Vous devez consacrer au moins trois heures à étudier ces trois composantes du comportement de la personne : écouter ses paroles, examiner son écriture et observer ses manières.",
+          isGranted: true,
+        },
+      ],
+      skillAdvantage: [
+        {
+          name: SkillName.DECEPTION,
+          en: "to avoid detection",
+          fr: "pour éviter d'être repéré",
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {

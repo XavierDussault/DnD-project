@@ -1,16 +1,17 @@
 import { Test } from '@nestjs/testing';
-import { CharacterProficiencyService } from 'src/character/application/character-proficiencies.service';
-import { createCharacterFixture } from 'test/character/domain/character-fixture';
 import { UpdateChoiceRequest } from 'src/character/api/requests/update-choice-request';
-import { FeatName } from '~dtos/enums/feat-name';
-import { Ability } from '~dtos/enums/ability';
+import { CharacterActionUsageService } from 'src/character/application/character-action-usage.service';
+import { CharacterProficiencyService } from 'src/character/application/character-proficiencies.service';
 import { FeatChoiceHandler } from 'src/character/application/choice/choice-handlers/feats-choice.handler';
-import { THIEVES_TOOLS } from '~dtos/constants/equipment/tool';
 import { AbilityScores } from 'src/character/domain/character';
+import { createCharacterFixture } from 'test/character/domain/character-fixture';
+import { THIEVES_TOOLS } from '~dtos/constants/equipment/tool';
+import { Ability } from '~dtos/enums/ability';
 import { ArmorType } from '~dtos/enums/armor-type';
-import { getReferenceFeat } from '~dtos/utils/speciesUtils';
-import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
 import { ClassFeatureName } from '~dtos/enums/class-feature-name';
+import { FeatName } from '~dtos/enums/feat-name';
+import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
+import { getReferenceFeat } from '~dtos/utils/speciesUtils';
 
 describe('FeatChoiceHandler', () => {
   let handler: FeatChoiceHandler;
@@ -19,6 +20,10 @@ describe('FeatChoiceHandler', () => {
     addProficiency: jest.fn(),
     clearFeatProficiencies: jest.fn(),
     clearFeatArmorProficiencies: jest.fn(),
+  };
+
+  const actionUsageService = {
+    reconcileResourceUsages: jest.fn(),
   };
 
   let defaultAbilityScores: AbilityScores;
@@ -35,6 +40,7 @@ describe('FeatChoiceHandler', () => {
       providers: [
         FeatChoiceHandler,
         { provide: CharacterProficiencyService, useValue: proficiencyService },
+        { provide: CharacterActionUsageService, useValue: actionUsageService },
       ],
     }).compile();
 
@@ -98,6 +104,17 @@ describe('FeatChoiceHandler', () => {
       expect(handler.supports(request)).toBe(true);
     });
 
+    it('returns true for additional feat option choices in the first slot', () => {
+      const request: UpdateChoiceRequest = {
+        id: 'Skilled.characterFeat.0.0',
+        value: 'Acrobatics',
+        type: 'Skilled',
+        section: 'species',
+      };
+
+      expect(handler.supports(request)).toBe(true);
+    });
+
     it('returns false for Species feat subchoices when last two numbers are 0', () => {
       const request: UpdateChoiceRequest = {
         id: `${SpeciesFeatureName.FEAT}.0.0`,
@@ -139,8 +156,6 @@ describe('FeatChoiceHandler', () => {
         },
       );
 
-      expect(character.abilityScores[Ability.CONSTITUTION].bonus).toBe(0);
-      expect(character.abilityScores[Ability.DEXTERITY].bonus).toBe(2);
       expect(proficiencyService.updateProficiencies).toHaveBeenCalledWith(
         character,
         'savingThrows',
@@ -164,6 +179,45 @@ describe('FeatChoiceHandler', () => {
         character,
         'skills',
         'Stealth',
+      );
+    });
+
+    it('adds proficiency for the first additional SKILLED choice', () => {
+      const character = createCharacterFixture();
+      handler.handle(character, 'species', {
+        id: 'Skilled.characterFeat.0.0',
+        value: 'Acrobatics',
+        level: 0,
+      });
+
+      expect(proficiencyService.addProficiency).toHaveBeenCalledWith(
+        character,
+        'skills',
+        'Acrobatics',
+      );
+    });
+
+    it('removes proficiency for the first additional SKILLED choice', () => {
+      const character = createCharacterFixture();
+      handler.handle(
+        character,
+        'species',
+        {
+          id: 'Skilled.characterFeat.0.0',
+          value: '',
+          level: 0,
+        },
+        {
+          id: 'Skilled.characterFeat.0.0',
+          value: 'Acrobatics',
+          level: 0,
+        },
+      );
+
+      expect(proficiencyService.updateProficiencies).toHaveBeenCalledWith(
+        character,
+        'skills',
+        'Acrobatics',
       );
     });
 
@@ -229,7 +283,7 @@ describe('FeatChoiceHandler', () => {
           background: [],
           species: [],
           abilityScores: [],
-          equipment:[],
+          equipment: [],
         },
       });
 
@@ -274,7 +328,7 @@ describe('FeatChoiceHandler', () => {
           background: [],
           species: [],
           abilityScores: [],
-          equipment:[],
+          equipment: [],
         },
       });
 
@@ -302,7 +356,7 @@ describe('FeatChoiceHandler', () => {
         Ability.DEXTERITY,
       );
     });
-    it('adds armor and ability score bonuses when adding a new main feat', () => {
+    it('adds armor proficiencies when adding a new main feat', () => {
       const character = createCharacterFixture({});
 
       handler.handle(character, 'classSelection', {
@@ -317,10 +371,9 @@ describe('FeatChoiceHandler', () => {
         'armor',
         ArmorType.HEAVY,
       );
-      expect(character.abilityScores[Ability.STRENGTH].bonus).toBe(1);
     });
 
-    it('removes old armor proficiencies and ability bonuses when changing main feat', () => {
+    it('removes old armor proficiencies when changing main feat', () => {
       const character = createCharacterFixture({
         abilityScores: { ...defaultAbilityScores },
       });

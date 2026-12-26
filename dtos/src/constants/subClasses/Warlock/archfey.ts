@@ -1,10 +1,11 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import { Condition } from "~dtos/enums/conditions";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
+import { SubClass } from "~dtos/types/character-class.type";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 
 export const THE_ARCHFEY: SubClass = {
@@ -34,6 +35,20 @@ export const THE_ARCHFEY: SubClass = {
     {
       name: SubClassFeatureName.FEY_PRESENCE,
       levels: [1],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Fey Presence",
+          nameFr: "Présence féerique",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "As an action, you can cause each creature in a 10-foot cube originating from you to make a Wisdom saving throw against your warlock spell save DC. The creatures that fail their saving throws are all charmed or frightened by you (your choice) until the end of your next turn.",
+          shortDescriptionFr:
+            "Comme action, vous pouvez forcer chaque créature dans un cube de 10 pieds autour de vous à effectuer un jet de sauvegarde de Sagesse contre le DC de sauvegarde de vos sorts de démoniste. Les créatures qui échouent à leur jet de sauvegarde sont toutes charmées ou effrayées par vous (au choix) jusqu'à la fin de votre prochain tour.",
+          isGranted: true,
+          range: 10,
+        },
+      ],
       uses: {
         amount: 1,
         recharge: SlotRecharge.SHORT_REST,
@@ -63,6 +78,19 @@ export const THE_ARCHFEY: SubClass = {
     {
       name: SubClassFeatureName.MISTY_ESCAPE,
       levels: [6],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Misty Escape",
+          nameFr: "Échapatoire brumeuse",
+          actionTime: TimeUnit.REACTION,
+          shortDescriptionEn:
+            "When you take damage, you can use your reaction to turn invisible and teleport up to 60 feet to an unoccupied space you can see. You remain invisible until the start of your next turn or until you attack or cast a spell.",
+          shortDescriptionFr:
+            "Lorsque vous subissez des dégâts, vous pouvez utiliser votre réaction pour devenir invisible et vous téléporter jusqu'à 60 pieds dans un espace libre visible. Vous restez invisible jusqu'au début de votre prochain tour, ou jusqu'à ce que vous attaquiez ou lanciez un sort.",
+          isGranted: true,
+        },
+      ],
       uses: {
         amount: 1,
         recharge: SlotRecharge.SHORT_REST,
@@ -92,6 +120,19 @@ export const THE_ARCHFEY: SubClass = {
     {
       name: SubClassFeatureName.BEGUILING_DEFENSES,
       levels: [10],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Beguiling Defenses",
+          nameFr: "Charmantes défenses",
+          actionTime: TimeUnit.REACTION,
+          shortDescriptionEn:
+            "When you are targeted by an attack or a spell that targets you, you can use your reaction to attempt to turn the attack or spell back on its caster. The caster must succeed on a saving throw against your warlock spell save DC or be affected by the attack or spell.",
+          shortDescriptionFr:
+            "Lorsque vous êtes la cible d'une attaque ou d'un sort qui vous cible, vous pouvez utiliser votre réaction pour tenter de retourner l'attaque ou le sort contre son lanceur. Le lanceur doit réussir un jet de sauvegarde contre le DC de sauvegarde de votre sort de démoniste, sous peine d'être affecté par l'attaque ou le sort.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -114,6 +155,19 @@ export const THE_ARCHFEY: SubClass = {
     {
       name: SubClassFeatureName.DARK_DELIRIUM,
       levels: [14],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Dark Delirium",
+          nameFr: "Sombre délire",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "You can plunge a creature into an illusory realm. As an action, choose a creature that you can see within 60 feet of you. It must make a Wisdom saving throw against your warlock spell save DC. On a failed save, it is charmed or frightened by you (your choice) for 1 minute or until your concentration is broken (as if you are concentrating on a spell). This effect ends early if the creature takes any damage.",
+          shortDescriptionFr:
+            "Vous pouvez plonger une créature dans un royaume illusoire. Comme action, choisissez une créature visible à 60 pieds ou moins de vous. Elle doit effectuer un jet de sauvegarde de Sagesse contre le DC de vos sorts de démoniste. En cas d'échec, vous la charmez ou l'effrayez (au choix) pendant 1 minute ou jusqu'à ce que votre concentration soit rompue (comme si vous vous concentriez sur un sort). Cet effet prend fin prématurément si la créature subit des dégâts.",
+          isGranted: true,
+        },
+      ],
       uses: {
         amount: 1,
         recharge: SlotRecharge.SHORT_REST,

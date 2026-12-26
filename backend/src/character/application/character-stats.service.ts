@@ -1,23 +1,24 @@
 import { Injectable } from '@nestjs/common';
-import { Class, CLASSES } from '~dtos/constants/classes/character-class';
+import { CLASSES } from '~dtos/constants/classes/character-class';
 import { AbilityScore } from '~dtos/dto/character-dto';
 import { Ability } from '~dtos/enums/ability';
 import { Condition } from '~dtos/enums/conditions';
 import { DamageType } from '~dtos/enums/damage-type';
 import { FeatName } from '~dtos/enums/feat-name';
 import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
+import { Class } from '~dtos/types/character-class.type';
+import DamageTypeDefense from '~dtos/types/damage-type-defense.type';
+import { getAbilityBonuses } from '~dtos/utils/abilityBonusUtils';
+import { getClassesAndSubclasses } from '~dtos/utils/classNameUtils';
+import {
+  getAbilityMaxScore,
+  getChosenOptionSkills,
+} from '~dtos/utils/optionEffectsUtils';
 import {
   findGlobalSpecies,
   mergeSpeciesFeatures,
 } from '~dtos/utils/speciesUtils';
-import {
-  AbilityScores,
-  Character,
-  Choice,
-  Choices,
-  ClassLevel,
-} from '../domain/character';
-import { getClassesAndSubclasses } from './character.utils';
+import { Character, ClassLevel, Proficiencies } from '../domain/character';
 
 @Injectable()
 export class CharacterStatsService {
@@ -32,30 +33,22 @@ export class CharacterStatsService {
       .filter((hitDie) => hitDie !== undefined);
   }
 
-  calculateAbilityScores(choices: Choices, abilityScores: AbilityScores) {
-    const allChoices = [
-      choices.background,
-      choices.classSelection,
-      choices.species,
-    ].flat();
+  calculateAbilityScores(character: Character): Record<Ability, AbilityScore> {
+    const bonuses = getAbilityBonuses(character);
 
-    return Object.values(Ability).reduce(
-      (acc, ability) => {
-        acc[ability] = {
-          ...abilityScores[ability],
-          bonus:
-            abilityScores[ability].bonus +
-            this.findAbilityImprovement(allChoices, ability),
-        };
-
-        return acc;
-      },
-      {} as Record<Ability, AbilityScore>,
-    );
+    return Object.fromEntries(
+      Object.values(Ability).map((ability) => [
+        ability,
+        {
+          ...character.abilityScores[ability],
+          bonus: bonuses[ability],
+          maxScore: getAbilityMaxScore(character, ability),
+        },
+      ]),
+    ) as Record<Ability, AbilityScore>;
   }
 
   calculateSpeed(character: Character) {
-    // TODO: handle unarmored monk speed
     const { parentSpecies, referenceSpecies } = findGlobalSpecies(
       character.species,
     );
@@ -69,15 +62,20 @@ export class CharacterStatsService {
     );
     let baseSpeed = fleetOfFootFeature?.speed ?? parentSpecies?.speed;
 
-    const hasMobileFeat = [
-      character.choices.classSelection,
-      character.choices.species,
-    ]
-      .flat()
-      .some((choice) => choice.value.includes(FeatName.MOBILE));
+    const hasMobileFeat =
+      [character.choices.classSelection, character.choices.species]
+        .flat()
+        .some((choice) => choice.value.includes(FeatName.MOBILE)) ||
+      character.additionalFeats.includes(FeatName.MOBILE);
 
     if (hasMobileFeat) {
-      baseSpeed += 10;
+      baseSpeed = {
+        Walking: baseSpeed.Walking + 10,
+        Climbing: baseSpeed.Climbing + 10,
+        Swimming: baseSpeed.Swimming + 10,
+        Flying: baseSpeed.Flying + 10,
+        Burrowing: baseSpeed.Burrowing + 10,
+      };
     }
     return baseSpeed;
   }
@@ -115,23 +113,26 @@ export class CharacterStatsService {
           this.mapClassesToResistancesAndImmunities(
             characterClasses,
             attribute,
-          ),
-          this.mapClassesToResistancesAndImmunities(subClasses, attribute),
+          ) as DamageTypeDefense[],
+          this.mapClassesToResistancesAndImmunities(
+            subClasses,
+            attribute,
+          ) as DamageTypeDefense[],
         ]
           .flat()
-          .filter(Boolean),
+          .filter(Boolean)
+          .map((dr) => dr.type),
       ),
     ) as DamageType[];
   }
 
-  private findAbilityImprovement(choices: Choice[], ability: Ability) {
-    return choices.reduce(
-      (counter, choice) =>
-        choice.id.includes('abilityScores.') && ability === choice.value
-          ? counter + 1
-          : counter,
-      0,
+  getProficiencies(character: Character): Proficiencies {
+    const { skills } = character.proficiencies;
+    const optionSkills = getChosenOptionSkills(character).filter(
+      ({ name }) => !skills.some((skill) => skill.name === name),
     );
+
+    return { ...character.proficiencies, skills: [...skills, ...optionSkills] };
   }
 
   private findMatchingClass(classLevel: ClassLevel) {
@@ -141,13 +142,13 @@ export class CharacterStatsService {
   }
 
   private mapClassesToResistancesAndImmunities(
-    characterClasses: { characterClass: Class; level: number }[],
+    characterClasses: { characterClass?: Class; level?: number }[],
     attribute: 'conditionImmunity' | 'damageResistance' | 'damageImmunity',
-  ): (DamageType | Condition)[] {
+  ): (DamageTypeDefense | Condition)[] {
     return characterClasses.flatMap(
       (characterClass) =>
-        characterClass.characterClass[attribute]
-          ?.filter((r) => r.level <= characterClass.level)
+        characterClass.characterClass?.[attribute]
+          ?.filter((r) => (characterClass.level ?? 0) >= r.level)
           .map((r) => r.types)
           .flat(),
     );

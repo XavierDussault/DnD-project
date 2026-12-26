@@ -14,6 +14,7 @@ describe('CharacterAssembler', () => {
   beforeEach(() => {
     characterStatsService = {
       getHitDice: jest.fn(),
+      getProficiencies: jest.fn(),
       calculateAbilityScores: jest.fn(),
       calculateSpeed: jest.fn(),
       getClassConditionModifiers: jest.fn(),
@@ -43,6 +44,7 @@ describe('CharacterAssembler', () => {
         species: { name: SpeciesName.FOREST_GNOME, edition: 2014 },
         speed: 30,
         size: Size.SMALL,
+        appearance: 'Silver hair and bright green eyes',
       });
 
       const fakeHitDice = ['2d6'];
@@ -65,13 +67,13 @@ describe('CharacterAssembler', () => {
       expect(dto.species).toEqual({ edition: 2014, name: 'Forest Gnome' });
       expect(dto.speed).toEqual(30);
       expect(dto.size).toEqual(Size.SMALL);
+      expect(dto.appearance).toEqual('Silver hair and bright green eyes');
 
       expect(characterStatsService.getHitDice).toHaveBeenCalledWith(
         character.classes,
       );
       expect(characterStatsService.calculateAbilityScores).toHaveBeenCalledWith(
-        character.choices,
-        character.abilityScores,
+        character,
       );
     });
   });

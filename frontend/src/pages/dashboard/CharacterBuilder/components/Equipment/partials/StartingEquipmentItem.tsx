@@ -127,8 +127,7 @@ export default function StartingEquipmentItem({
           item.bundleItems?.map((bundleItem, index) => {
             const key = `${itemKey}.bundle-${index}`;
             const bundleValue = watch(key);
-            return "choices" in bundleItem && bundleItem.choices ?(
-
+            return "choices" in bundleItem && bundleItem.choices ? (
               <div className="mt-1.25">
                 <CustomSelect
                   id={key}
@@ -144,7 +143,9 @@ export default function StartingEquipmentItem({
                   hasRequiredValue={false}
                 />
               </div>
-            ):<></>;
+            ) : (
+              <></>
+            );
           })}
         {checked && isPossession && (
           <div>

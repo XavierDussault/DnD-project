@@ -1,6 +1,6 @@
-import { twMerge } from "tailwind-merge";
 import { Dialog as HeadlessDialog, Transition, TransitionChild } from "@headlessui/react";
-import {  createContext, Fragment, useContext, useRef, useState } from "react";
+import { createContext, Fragment, useContext, useRef, useState } from "react";
+import { twMerge } from "tailwind-merge";
 
 type Size = "sm" | "md" | "lg" | "xl";
 
@@ -8,10 +8,12 @@ const slideoverContext = createContext<{
   open: boolean;
   zoom: boolean;
   size: Size;
+  showBackdrop: boolean;
 }>({
   open: false,
   zoom: false,
   size: "md",
+  showBackdrop: true,
 });
 
 function Slideover({
@@ -22,10 +24,12 @@ function Slideover({
   onClose,
   staticBackdrop,
   size = "md",
+  showBackdrop = true,
   ...props
 }: ExtractProps<typeof HeadlessDialog> & {
   size?: Size;
   staticBackdrop?: boolean;
+  showBackdrop?: boolean;
 }) {
   const focusElement = useRef<HTMLElement | null>(null);
   const [zoom, setZoom] = useState(false);
@@ -36,6 +40,7 @@ function Slideover({
         open,
         zoom,
         size,
+        showBackdrop,
       }}
     >
       <Transition appear as={Fragment} show={open}>
@@ -72,17 +77,19 @@ Slideover.Panel = function ({
   const slideover = useContext(slideoverContext);
   return (
     <>
-      <TransitionChild
-        as="div"
-        enter="ease-in-out duration-500"
-        enterFrom="opacity-0"
-        enterTo="opacity-100"
-        leave="ease-in-out duration-[400ms]"
-        leaveFrom="opacity-100"
-        leaveTo="opacity-0"
-        className="bg-linear-to-b backdrop-blur-xs fixed inset-0 from-theme-1/50 to-black/50"
-        aria-hidden="true"
-      />
+      {slideover.showBackdrop && (
+        <TransitionChild
+          as="div"
+          enter="ease-in-out duration-500"
+          enterFrom="opacity-0"
+          enterTo="opacity-100"
+          leave="ease-in-out duration-[400ms]"
+          leaveFrom="opacity-100"
+          leaveTo="opacity-0"
+          className="bg-linear-to-b backdrop-blur-xs fixed inset-0 from-theme-1/50 to-black/50"
+          aria-hidden="true"
+        />
+      )}
       <TransitionChild
         as="div"
         enter="ease-in-out duration-500"
@@ -96,8 +103,8 @@ Slideover.Panel = function ({
         <HeadlessDialog.Panel
           as={as}
           className={twMerge([
-            "w-[90%] ml-auto h-screen flex flex-col bg-white relative shadow-md transition-transform dark:bg-darkmode-600",
-            slideover.size === "md" && "sm:w-115",
+            "h-screen flex flex-col bg-white relative shadow-md transition-transform dark:bg-darkmode-600",
+            slideover.size === "md" && "xs:w-85 w-80",
             slideover.size === "sm" && "sm:w-75",
             slideover.size === "lg" && "sm:w-150",
             slideover.size === "xl" && "sm:w-150 lg:w-225",
@@ -116,14 +123,13 @@ Slideover.Panel = function ({
 Slideover.Title = function ({
   children,
   className,
-  as = "div",
+  as = "header",
   ...props
 }: ExtractProps<typeof HeadlessDialog.Title>) {
   return (
     <HeadlessDialog.Title
       as={as}
       className={twMerge([
-        "flex items-center px-5 py-3 border-b border-slate-200/60 dark:border-darkmode-400",
         className,
       ])}
       {...props}
@@ -142,7 +148,7 @@ Slideover.Description = function ({
   return (
     <HeadlessDialog.Description
       as={as}
-      className={twMerge(["p-5 overflow-y-auto flex-1", className])}
+      className={twMerge(["overflow-y-auto flex-1", className])}
       {...props}
     >
       {children}

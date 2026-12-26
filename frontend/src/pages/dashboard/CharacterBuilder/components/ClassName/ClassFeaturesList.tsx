@@ -1,6 +1,6 @@
 import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
+import { Feature } from "~dtos/types/character-class.type";
 import ClassFeature from "./ClassFeature";
-import { Feature } from "~dtos/constants/classes/character-class";
 
 interface Props {
   readonly classFeatures?: Feature[];

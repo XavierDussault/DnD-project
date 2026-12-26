@@ -1,8 +1,8 @@
-import { CharacterClass } from "~dtos/constants/classes/character-class";
-import ClassButton from "./ClassButton";
-import { useState } from "react";
 import Lucide from "@/components/Base/Lucide";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
+import { useState } from "react";
+import { CharacterClass } from "~dtos/types/character-class.type";
+import ClassButton from "./ClassButton";
 
 interface Props {
   readonly classList: CharacterClass[];

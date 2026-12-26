@@ -1,8 +1,8 @@
 import CharacterClassText from "@/locales/interfaces/Character/CharacterClassText";
 import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
-import { CharacterClass } from "~dtos/constants/classes/character-class";
 import { Ability } from "~dtos/enums/ability";
 import { ClassName } from "~dtos/enums/class-name";
+import { CharacterClass } from "~dtos/types/character-class.type";
 
 interface Props {
   readonly characterClass?: CharacterClass;
@@ -42,7 +42,7 @@ function ClassModalDescription({
       <div className="float-right mb-2.5 ml-2.5">
         <div>
           <img
-            className="size-25 rounded-[3px]"
+            className="size-25 rounded-sm"
             src={characterClass?.imageUrl ?? ""}
             alt=""
           />

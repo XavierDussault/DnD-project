@@ -14,6 +14,7 @@ describe('EquipmentItemAssembler', () => {
       name: 'Rope',
       quantity: 2,
       isEquipped: false,
+      isAttuned: false,
     };
 
     const dto = assembler.toDto(item);
@@ -32,6 +33,7 @@ describe('EquipmentItemAssembler', () => {
       name: 'Wand',
       quantity: 1,
       isEquipped: true,
+      isAttuned: false,
       chargeUsed: 1,
       buff: null,
     };

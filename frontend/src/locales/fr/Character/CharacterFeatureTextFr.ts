@@ -1,8 +1,8 @@
-import CharacterFeatureText from "@/locales/interfaces/Character/CharacterFeatureText";
+import ClassFeatureText from "@/locales/interfaces/Character/ClassFeatureText";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 
-export const CharacterFeatureTextFr: CharacterFeatureText = {
+export const ClassFeatureTextFr: ClassFeatureText = {
   // General Features
   [ClassFeatureName.HIT_POINTS]: "Points de vie",
   [ClassFeatureName.PROFICIENCIES]: "Compétences",
@@ -24,7 +24,7 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
   [ClassFeatureName.PRIMAL_CHAMPION]: "Champion primitif",
 
   // Bard Features
-  [ClassFeatureName.BARDIC_INSPIRATION]: "Inspiration Bardique",
+  [ClassFeatureName.BARDIC_INSPIRATION]: "Inspiration bardique",
   [ClassFeatureName.JACK_OF_ALL_TRADES]: "Touche-à-tout",
   [ClassFeatureName.SONG_OF_REST]: "Chant reposant",
   [ClassFeatureName.FONT_OF_INSPIRATION]: "Source d'inspiration",
@@ -241,7 +241,7 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
   [SubClassFeatureName.BLESSINGS_OF_KNOWLEDGE]: "Bénédiction du savoir",
   [SubClassFeatureName.KNOWLEDGE_OF_THE_AGES]: "Connaissances du passé",
   [SubClassFeatureName.READ_THOUGHTS]: "Lecture des pensées",
-  [SubClassFeatureName.VISIONS_OF_THE_PAST]: "Vision du passé",
+  [SubClassFeatureName.VISIONS_OF_THE_PAST]: "Visions du passé",
   [SubClassFeatureName.DISCIPLE_OF_LIFE]: "Disciple de la vie",
   [SubClassFeatureName.PRESERVE_LIFE]: "Préserver la vie",
   [SubClassFeatureName.BLESSED_HEALER]: "Guérisseur béni",
@@ -567,7 +567,7 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
   [SubClassFeatureName.EXPANDED_SPELL_LIST]: "Liste de sorts étendue",
   [SubClassFeatureName.FEY_PRESENCE]: "Présence féerique",
   [SubClassFeatureName.MISTY_ESCAPE]: "Échapatoire brumeuse",
-  [SubClassFeatureName.BEGUILING_DEFENSES]: "Charmante défense",
+  [SubClassFeatureName.BEGUILING_DEFENSES]: "Charmantes défenses",
   [SubClassFeatureName.DARK_DELIRIUM]: "Sombre délire",
   [SubClassFeatureName.HEALING_LIGHT]: "Lumière curative",
   [SubClassFeatureName.RADIANT_SOUL]: "Âme radiante",
@@ -605,7 +605,7 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
   [SubClassFeatureName.UNDYING_NATURE]: "De nature immortelle",
   [SubClassFeatureName.INDESTRUCTIBLE_LIFE]: "Vie indestructible",
   [SubClassFeatureName.ABJURATION_SAVANT]: "Abjurateur érudit",
-  [SubClassFeatureName.ARCANE_WARD]: "Potection magique",
+  [SubClassFeatureName.ARCANE_WARD]: "Protection magique",
   [SubClassFeatureName.PROJECTED_WARD]: "Transmission de protection",
   [SubClassFeatureName.IMPROVED_ABJURATION]: "Abjuration améliorée",
   [SubClassFeatureName.SPELL_RESISTANCE]: "Résistance aux sorts",
@@ -650,7 +650,7 @@ export const CharacterFeatureTextFr: CharacterFeatureText = {
   [SubClassFeatureName.ILLUSORY_REALITY]: "Réalité illusoire",
   [SubClassFeatureName.NECROMANCY_SAVANT]: "Nécromancien érudit",
   [SubClassFeatureName.GRIM_HARVEST]: "Sinistre moisson",
-  [SubClassFeatureName.UNDEAD_THRALLS]: "Serviteur morts-vivants",
+  [SubClassFeatureName.UNDEAD_THRALLS]: "Serviteurs morts-vivants",
   [SubClassFeatureName.INURED_TO_UNDEAD]: "Habitué à la mort",
   [SubClassFeatureName.COMMAND_UNDEAD]: "Contrôle des morts-vivants",
   [SubClassFeatureName.WIZARDLY_QUILL]: "Plume du mage",

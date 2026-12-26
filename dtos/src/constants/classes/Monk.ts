@@ -1,17 +1,21 @@
-import { TOOLS_2014 } from "~dtos/constants/equipment/tool";
 import { Ability } from "~dtos/enums/ability";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
+import { DamageType } from "~dtos/enums/damage-type";
 import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
 import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
 import {
   WeaponCategory,
   WeaponGroupName,
 } from "~dtos/enums/equipment/weapon-classification";
+import { SharedResourceId } from "~dtos/enums/shared-resource-id";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import { TimeUnit } from "~dtos/enums/time-unit";
+import { CharacterClass } from "~dtos/types/character-class.type";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
-import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
+import { getWeaponsChoices } from "../equipment/2014_rules/weapons.options";
+import { getToolsByCategory } from "../equipment/tool";
 import {
   ACROBATICS,
   ATHLETICS,
@@ -23,9 +27,10 @@ import {
 import { MONK_SUBCLASSES } from "../subClasses/Monk/monk-subclasses";
 import {
   getAbilityScoresImprovementBaseOptions,
-  getKiPointsCharges,
+  getChargesByTable,
+  getClassLevel,
+  getDamageDiceByTable,
 } from "../utils/classes-utils";
-import { CharacterClass } from "./character-class";
 
 export const MONK_2014: CharacterClass = {
   type: ClassName.MONK,
@@ -42,11 +47,11 @@ export const MONK_2014: CharacterClass = {
     armor: [],
     weapons: [WeaponCategory.SIMPLE, WeaponGroupName.SHORTSWORD],
     tools: {
-      types: TOOLS_2014.filter((tool) =>
-        [ToolCategory.INSTRUMENTS, ToolCategory.ARTISAN].includes(
-          tool.category,
-        ),
-      ),
+      types: getToolsByCategory([
+        ToolCategory.INSTRUMENTS,
+        ToolCategory.ARTISAN,
+      ]),
+
       maxOptions: 1,
     },
     skills: {
@@ -61,6 +66,7 @@ export const MONK_2014: CharacterClass = {
       upgrades: { savingThrows: Object.values(Ability) },
     },
   ],
+  damageImmunity: [{ level: 10, types: [{ type: DamageType.POISON }] }],
   multiclassRequirements: [Ability.DEXTERITY, Ability.WISDOM],
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
@@ -81,19 +87,9 @@ export const MONK_2014: CharacterClass = {
             requireProficiency: false,
             en: "any simple weapon",
             fr: "n'importe quelle arme courante",
-            choices: {
-              type: "weapons",
-              isInfinite: false,
-              section: "equipment",
-              options: BASE_WEAPONS_2014.filter(
-                (weapon) =>
-                  weapon.weaponGroup.category === WeaponCategory.SIMPLE,
-              ).map((weapon) => ({
-                text: weapon.name,
-                value: weapon.name,
-              })),
-              upgrades: { times: 1 },
-            },
+            choices: getWeaponsChoices("equipment", 1, {
+              categories: [WeaponCategory.SIMPLE],
+            }),
           },
         ],
         [
@@ -213,6 +209,30 @@ export const MONK_2014: CharacterClass = {
     },
     {
       name: ClassFeatureName.MARTIAL_ARTS,
+      actionGrants: [
+        {
+          kind: "attack",
+          nameEn: "Unarmed Strike (bonus action)",
+          nameFr: "Frappe à mains nues (action bonus)",
+          actionTime: TimeUnit.BONUS_ACTION,
+          shortDescriptionEn:
+            "An extra unarmed strike after attacking unarmed or with a monk weapon.",
+          shortDescriptionFr:
+            "Une frappe à mains nues supplémentaire après une attaque à mains nues ou avec une arme de moine.",
+          attack: {
+            attackAbility: Ability.DEXTERITY,
+            damageDice: (level: number) =>
+              getDamageDiceByTable(
+                level,
+                "martialArts",
+                DamageType.BLUDGEONING,
+                MONK_2014.table,
+              ),
+            reach: 5,
+          },
+          isGranted: () => true,
+        },
+      ],
       levels: [1],
       descriptionEn: {
         paragraphs: [
@@ -250,8 +270,63 @@ export const MONK_2014: CharacterClass = {
     {
       name: ClassFeatureName.KI,
       levels: [2],
+      actionGrants: [
+        {
+          kind: "attack",
+          nameEn: "Flurry of Blows",
+          nameFr: "Déluge de coups",
+          actionTime: TimeUnit.BONUS_ACTION,
+          shortDescriptionEn:
+            "After you take the Attack action on your turn, you can spend 1 ki point to make two unarmed strikes as a bonus action.",
+          shortDescriptionFr:
+            "Après avoir effectué l'action Attaque à votre tour, vous pouvez dépenser 1 point de ki pour effectuer deux frappes à mains nues en guise d'action bonus.",
+          attack: {
+            attackAbility: Ability.DEXTERITY,
+            damageDice: (level: number) =>
+              getDamageDiceByTable(
+                level,
+                "martialArts",
+                DamageType.BLUDGEONING,
+                MONK_2014.table,
+              ),
+            reach: 5,
+          },
+          isGranted: true,
+          sharedResourceId: SharedResourceId.MONK_KI_POINTS,
+        },
+        {
+          kind: "action",
+          nameEn: "Patient Defense",
+          nameFr: "Défense passive",
+          actionTime: TimeUnit.BONUS_ACTION,
+          shortDescriptionEn:
+            "You can spend 1 ki point to take the Dodge action as a bonus action on your turn.",
+          shortDescriptionFr:
+            "Vous pouvez dépenser 1 point ki pour effectuer l’action Esquiver comme action bonus pendant votre tour.",
+          isGranted: true,
+          sharedResourceId: SharedResourceId.MONK_KI_POINTS,
+        },
+        {
+          kind: "action",
+          nameEn: "Step of the Wind",
+          nameFr: "Déplacement aérien",
+          actionTime: TimeUnit.BONUS_ACTION,
+          shortDescriptionEn:
+            "You can spend 1 ki point to take the Disengage or Dash action as a bonus action on your turn, and your jump distance is doubled for the turn.",
+          shortDescriptionFr:
+            "Vous pouvez dépenser 1 point de ki pour effectuer l’action Se désengager ou Accélérer comme action bonus pendant votre tour, et la distance de votre saut est doublée pour le tour.",
+          isGranted: true,
+          sharedResourceId: SharedResourceId.MONK_KI_POINTS,
+        },
+      ],
       uses: {
-        amount: getKiPointsCharges,
+        amount: (character) =>
+          getChargesByTable(
+            character,
+            ClassName.MONK,
+            "kiPoints",
+            MONK_2014.table,
+          ),
         recharge: SlotRecharge.SHORT_REST,
         rechargeAmount: "all",
       },
@@ -298,7 +373,7 @@ export const MONK_2014: CharacterClass = {
             ],
           },
           {
-            title: "Délugepatiente de coups",
+            title: "Déluge de coups",
             content: [
               "Immédiatement après avoir effectué l'action d'Attaque à votre tour, vous pouvez dépenser 1 point de ki pour effectuer deux frappes à mains nues en guise d'action bonus.",
             ],
@@ -365,6 +440,37 @@ export const MONK_2014: CharacterClass = {
     {
       name: ClassFeatureName.DEFLECT_MISSILES,
       levels: [3],
+      actionGrants: [
+        {
+          kind: "attack",
+          nameEn: "Deflect Missiles",
+          nameFr: "Parade de projectiles",
+          actionTime: TimeUnit.REACTION,
+          shortDescriptionEn: (character) =>
+            `You can use your reaction to deflect or catch the missile when you are hit by a ranged weapon attack.  When you do so, the damage you take from the attack is reduced by 1d10 + your Dexterity modifier + ${getClassLevel(
+              character,
+              ClassName.MONK,
+            )}.<br/>If you reduce the damage to 0, you can catch the missile if it is small enough for you to hold in one hand and you have at least one hand free. If you catch a missile in this way, you can spend 1 ki point to make a ranged attack with the weapon or piece of ammunition you just caught, as part of the same reaction. You make this attack with proficiency, regardless of your weapon proficiencies, and the missile counts as a monk weapon for the attack, which has a normal range of 20 feet and a long range of 60 feet.`,
+          shortDescriptionFr: (character) =>
+            `Vous pouvez utiliser votre réaction pour dévier ou attraper le projectile lorsque vous êtes touché par une attaque à distance. Lorsque vous faites cela, les dégâts que vous subissez de l'attaque sont réduits de 1d10 + votre modificateur de Dextérité + ${getClassLevel(
+              character,
+              ClassName.MONK,
+            )}.<br/>Si vous réduisez les dégâts à 0, vous pouvez attraper le projectile s'il est suffisamment petit pour que vous puissiez le tenir dans une main et que vous ayez au moins une main libre. Si vous attrapez un projectile de cette manière, vous pouvez dépenser 1 point de ki pour effectuer une attaque à distance avec l'arme ou la munition que vous venez d'attraper, dans le cadre de la même réaction. Vous effectuez cette attaque avec maîtrise, quelle que soit votre maîtrise des armes, et le projectile compte comme une arme de moine pour l'attaque, qui a une portée normale de 20 pieds et une longue portée de 60 pieds.`,
+          isGranted: true,
+          sharedResourceId: SharedResourceId.MONK_KI_POINTS,
+          attack: {
+            range: { normal: 20, long: 60 },
+            attackAbility: Ability.DEXTERITY,
+            damageDice: (level: number) =>
+              getDamageDiceByTable(
+                level,
+                "martialArts",
+                DamageType.BLUDGEONING,
+                MONK_2014.table,
+              ),
+          },
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -393,6 +499,19 @@ export const MONK_2014: CharacterClass = {
     {
       name: ClassFeatureName.SLOW_FALL,
       levels: [4],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Slow Fall",
+          nameFr: "Chute ralentie",
+          actionTime: TimeUnit.REACTION,
+          shortDescriptionEn:
+            "You can use your reaction when you fall to reduce any falling damage you take by an amount equal to five times your monk level.",
+          shortDescriptionFr:
+            "Vous pouvez utiliser votre réaction lorsque vous tombez pour réduire les dégâts de chute que vous subissez d'un montant égal à cinq fois votre niveau de moine.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -437,6 +556,20 @@ export const MONK_2014: CharacterClass = {
     {
       name: ClassFeatureName.STUNNING_STRIKE,
       levels: [5],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Stunning Strike",
+          nameFr: "Frappe étourdissante",
+          actionTime: TimeUnit.SPECIAL,
+          shortDescriptionEn:
+            "When you hit a creature with a melee weapon attack, you can spend 1 ki point to attempt a stunning strike. The target must succeed on a Constitution saving throw or be stunned until the end of your next turn.",
+          shortDescriptionFr:
+            "Lorsque vous touchez une créature avec une attaque au corps à corps avec une arme, vous pouvez dépenser 1 point de ki pour tenter une frappe étourdissante. La cible doit réussir un jet de sauvegarde de Constitution ou être étourdie jusqu'à la fin de votre prochain tour.",
+          isGranted: true,
+          sharedResourceId: SharedResourceId.MONK_KI_POINTS,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -503,6 +636,19 @@ export const MONK_2014: CharacterClass = {
     {
       name: ClassFeatureName.STILLNESS_OF_MIND,
       levels: [7],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Stillness of Mind",
+          nameFr: "Tranquilité d'esprit",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "You can use your action to end one effect on yourself that is causing you to be charmed or frightened.",
+          shortDescriptionFr:
+            "Vous pouvez utiliser votre action pour mettre fin à un effet sur vous-même qui vous charme ou vous effraie.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -525,6 +671,7 @@ export const MONK_2014: CharacterClass = {
     {
       name: ClassFeatureName.PURITY_OF_BODY,
       levels: [10],
+      diseaseImmunity: true,
       descriptionEn: {
         paragraphs: [
           {
@@ -615,6 +762,20 @@ export const MONK_2014: CharacterClass = {
     {
       name: ClassFeatureName.EMPTY_BODY,
       levels: [18],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Empty Body",
+          nameFr: "Corps vide",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "You can use your action to spend 4 ki points to become invisible for 1 minute. During that time, you also have resistance to all damage but force damage. Additionally, you can spend 8 ki points to cast the astral projection spell, without needing material components. When you do so, you can’t take any other creatures with you.",
+          shortDescriptionFr:
+            "Vous pouvez utiliser votre action pour dépenser 4 points de ki afin de devenir invisible pendant 1 minute. Pendant ce temps, vous bénéficiez également d'une résistance à tous les dégâts, à l'exception des dégâts de force. De plus, vous pouvez dépenser 8 points de ki pour lancer le sort de projection astrale, sans avoir besoin de composants matériels. Lorsque vous faites cela, vous ne pouvez emmener aucune autre créature avec vous.",
+          isGranted: true,
+          sharedResourceId: SharedResourceId.MONK_KI_POINTS,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {

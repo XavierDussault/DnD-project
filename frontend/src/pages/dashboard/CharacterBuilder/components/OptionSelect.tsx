@@ -1,9 +1,9 @@
 import CustomSelect from "@/components/Select/CustomSelect";
+import { useFormContext } from "@/hooks/useFormContext";
 import FormsText from "@/locales/interfaces/FormsText";
-import { useFormContext } from "react-hook-form";
 import { Character } from "~dtos/dto/character-dto";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
-import { OptionGroup } from "~dtos/types/options";
+import { OptionGroup } from "~dtos/types/options.type";
 import { getAvailableOptions } from "../builder.utils";
 import OptionDescription from "./ClassName/partials/ClassFeature/OptionDescription";
 
@@ -13,11 +13,12 @@ interface Props {
   readonly label?: string;
   readonly text: FormsText;
   readonly optionGroup: OptionGroup;
-  readonly character?: Character;
+  readonly character: Character;
   readonly onSelectionChange?: (
     updateChoiceRequest: UpdateChoiceRequest,
   ) => void;
   readonly compactDisplay?: boolean;
+  readonly sortOptions?: boolean;
 }
 
 export default function OptionSelect({
@@ -26,9 +27,10 @@ export default function OptionSelect({
   label,
   text,
   optionGroup,
-  character = undefined,
+  character,
   onSelectionChange = undefined,
   compactDisplay = false,
+  sortOptions = true,
 }: Props) {
   const { getValues, control } = useFormContext<Character>();
   const values = [
@@ -50,12 +52,17 @@ export default function OptionSelect({
     type: string,
   ) => {
     if (onSelectionChange !== undefined) {
+      const chosenOption = optionGroup.options.find(
+        (option) => option.value === newValue,
+      );
+
       onSelectionChange({
         id,
         section,
         type,
         value: newValue,
         level: optionGroup.upgrades.level ?? null,
+        className: chosenOption?.className,
       });
     }
   };
@@ -70,6 +77,11 @@ export default function OptionSelect({
   }
 
   const optionDescription = isDescribed ? description : undefined;
+
+  const spellName =
+    selectedOption && "spellName" in selectedOption
+      ? selectedOption.spellName
+      : undefined;
 
   const placeholdersValues =
     optionGroup.type in text.placeholdersValues
@@ -93,6 +105,7 @@ export default function OptionSelect({
         name={id}
         id={id}
         options={getAvailableOptions(optionGroup, character, id, currentValue)}
+        sortOptions={sortOptions}
         className="mt-2.5"
         allowEmpty
         value={currentValue}
@@ -100,10 +113,11 @@ export default function OptionSelect({
           handleSelectChange(newValue, optionGroup.section, optionGroup.type)
         }
       />
-      {optionDescription && (
+      {(optionDescription ?? spellName) && (
         <OptionDescription
           lang={lang}
           description={optionDescription}
+          spellName={spellName}
           detailText={text.details}
         />
       )}

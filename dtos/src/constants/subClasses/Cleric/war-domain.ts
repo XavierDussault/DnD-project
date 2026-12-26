@@ -1,16 +1,18 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
+import { getChargesFromModifier } from "~dtos/constants/utils/classes-utils";
+import { Ability } from "~dtos/enums/ability";
+import { ArmorType } from "~dtos/enums/armor-type";
+import { DamageType } from "~dtos/enums/damage-type";
+import { WeaponCategory } from "~dtos/enums/equipment/weapon-classification";
+import { SharedResourceId } from "~dtos/enums/shared-resource-id";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
+import { SubClass } from "~dtos/types/character-class.type";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 import { getDivineStrikeFeature } from "./clericHelper";
-import { ArmorType } from "~dtos/enums/armor-type";
-import { WeaponCategory } from "~dtos/enums/equipment/weapon-classification";
-import { DamageType } from "~dtos/enums/damage-type";
-import { getChargesFromModifier } from "~dtos/constants/utils/classes-utils";
-import { Ability } from "~dtos/enums/ability";
-import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export const WAR_DOMAIN: SubClass = {
   name: SubClassName.WAR_DOMAIN,
@@ -19,7 +21,23 @@ export const WAR_DOMAIN: SubClass = {
   damageResistance: [
     {
       level: 17,
-      types: [DamageType.PIERCING, DamageType.BLUDGEONING, DamageType.SLASHING],
+      types: [
+        {
+          type: DamageType.PIERCING,
+          en: "from non-magical attacks",
+          fr: "d'attaque non magiques",
+        },
+        {
+          type: DamageType.BLUDGEONING,
+          en: "from non-magical attacks",
+          fr: "d'attaque non magiques",
+        },
+        {
+          type: DamageType.SLASHING,
+          en: "from non-magical attacks",
+          fr: "d'attaque non magiques",
+        },
+      ],
     },
   ],
   spellsUpgrades: [
@@ -79,9 +97,22 @@ export const WAR_DOMAIN: SubClass = {
     {
       name: SubClassFeatureName.WAR_PRIEST,
       levels: [1],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "War Priest",
+          nameFr: "Prêtre de guerre",
+          actionTime: TimeUnit.BONUS_ACTION,
+          shortDescriptionEn:
+            "When you use the Attack action, you can make one weapon attack as a bonus action.",
+          shortDescriptionFr:
+            "Lorsque vous utilisez l'action Attaquer, vous pouvez effectuer une attaque d'arme en tant qu'action bonus.",
+          isGranted: true,
+        },
+      ],
       uses: {
-        amount: (character) =>
-          getChargesFromModifier(character, Ability.WISDOM),
+        amount: (character, equippedItems) =>
+          getChargesFromModifier(character, Ability.WISDOM, equippedItems),
         recharge: SlotRecharge.LONG_REST,
         rechargeAmount: "all",
       },
@@ -109,6 +140,20 @@ export const WAR_DOMAIN: SubClass = {
     {
       name: SubClassFeatureName.GUIDED_STRIKE,
       levels: [2],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Channel Divinity: Guided Strike",
+          nameFr: "Canalisation d'énergie divine : Frappe guidée",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "Starting at 2nd level, you can use your Channel Divinity to strike with supernatural accuracy. When you make an attack roll, you can use your Channel Divinity to gain a +10 bonus to the roll. You make this choice after you see the roll, but before the DM says whether the attack hits or misses.",
+          shortDescriptionFr:
+            "À partir du niveau 2, vous pouvez utiliser votre Canalisation d'énergie divine pour frapper avec une précision surnaturelle. Lors d'un jet d'attaque, vous pouvez utiliser votre Canalisation d'énergie divine pour obtenir un bonus de +10. Vous faites ce choix après avoir vu le jet, mais avant que le DM ne précise si l'attaque touche ou rate.",
+          isGranted: true,
+          sharedResourceId: SharedResourceId.CLERIC_CHANNEL_DIVINITY,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -131,6 +176,20 @@ export const WAR_DOMAIN: SubClass = {
     {
       name: SubClassFeatureName.WAR_GODS_BLESSING,
       levels: [6],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "War God's Blessing",
+          nameFr: "Bénédiction du dieu de la guerre",
+          actionTime: TimeUnit.REACTION,
+          shortDescriptionEn:
+            "When a creature within 30 feet of you makes an attack roll, you can use your reaction to grant that creature a +10 bonus to the roll, using your Channel Divinity.",
+          shortDescriptionFr:
+            "Lorsqu'une créature à moins de 30 pieds de vous effectue un jet d'attaque, vous pouvez utiliser votre réaction pour lui accorder un bonus de +10 à ce jet en utilisant votre Canalisation d'énergie divine.",
+          isGranted: true,
+          sharedResourceId: SharedResourceId.CLERIC_CHANNEL_DIVINITY,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -151,6 +210,7 @@ export const WAR_DOMAIN: SubClass = {
       },
     },
     getDivineStrikeFeature(
+      DamageType.NONE,
       "damage of the same type dealt by the weapon",
       "supplémentaires du même type que celui infligé par l'arme",
     ),

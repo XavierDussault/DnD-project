@@ -1,21 +1,64 @@
+import { lazy } from "react";
 import { useRoutes } from "react-router-dom";
-import AuthGuard from "../components/Auth/AuthGuard";
-import Login from "../pages/Login";
-import Dashboard from "../pages/dashboard/Home";
-import Characters from "../pages/dashboard/Characters";
-import Layout from "../themes";
-import Onboarding from "@/pages/dashboard/Onboarding";
-import CharacterBuilder from "@/pages/dashboard/CharacterBuilder";
-import CharacterPreferenceForm from "@/pages/dashboard/CharacterBuilder/components/Home/CharacterPreferenceForm";
-import HelpPage from "@/pages/dashboard/CharacterBuilder/components/HelpPage";
+
 import { BUILDER_ROUTES } from "@/pages/dashboard/CharacterBuilder/components/Menu/utils/builder-menu-routes";
-import ClassName from "@/pages/dashboard/CharacterBuilder/components/ClassName";
-import Background from "@/pages/dashboard/CharacterBuilder/components/Background";
-import SpeciesSelection from "@/pages/dashboard/CharacterBuilder/components/Species/SpeciesSelection";
-import Species from "@/pages/dashboard/CharacterBuilder/components/Species";
-import AbiltyScores from "@/pages/dashboard/CharacterBuilder/components/AbilityScores";
-import Equipment from "@/pages/dashboard/CharacterBuilder/components/Equipment";
-import WhatsNext from "@/pages/dashboard/CharacterBuilder/components/WhatsNext";
+import AuthGuard from "../components/Auth/AuthGuard";
+
+const Layout = lazy(() => import("../themes"));
+const Login = lazy(() => import("../pages/Login"));
+const Dashboard = lazy(() => import("../pages/dashboard/Home"));
+const Characters = lazy(() => import("../pages/dashboard/Characters"));
+const Onboarding = lazy(() => import("@/pages/dashboard/Onboarding"));
+
+const CharacterBuilder = lazy(
+  () => import("@/pages/dashboard/CharacterBuilder"),
+);
+
+const CharacterPreferenceForm = lazy(
+  () =>
+    import(
+      "@/pages/dashboard/CharacterBuilder/components/Home/CharacterPreferenceForm"
+    ),
+);
+
+const HelpPage = lazy(
+  () => import("@/pages/dashboard/CharacterBuilder/components/HelpPage"),
+);
+
+const ClassName = lazy(
+  () => import("@/pages/dashboard/CharacterBuilder/components/ClassName"),
+);
+
+const Background = lazy(
+  () => import("@/pages/dashboard/CharacterBuilder/components/Background"),
+);
+
+const SpeciesSelection = lazy(
+  () =>
+    import(
+      "@/pages/dashboard/CharacterBuilder/components/Species/SpeciesSelection"
+    ),
+);
+
+const Species = lazy(
+  () => import("@/pages/dashboard/CharacterBuilder/components/Species"),
+);
+
+const AbiltyScores = lazy(
+  () => import("@/pages/dashboard/CharacterBuilder/components/AbilityScores"),
+);
+
+const Equipment = lazy(
+  () => import("@/pages/dashboard/CharacterBuilder/components/Equipment"),
+);
+
+const WhatsNext = lazy(
+  () => import("@/pages/dashboard/CharacterBuilder/components/WhatsNext"),
+);
+
+const CharacterSheet = lazy(
+  () => import("@/pages/dashboard/Characters/CharacterSheet"),
+);
 
 function Router() {
   const helpRoutes = BUILDER_ROUTES.map((route) => ({
@@ -43,6 +86,10 @@ function Router() {
             {
               path: "/characters",
               element: <Characters />,
+            },
+            {
+              path: "/characters/:characterId",
+              element: <CharacterSheet />,
             },
             {
               path: "/characters/builder/:characterId",

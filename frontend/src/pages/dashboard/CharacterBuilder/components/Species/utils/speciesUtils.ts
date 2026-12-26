@@ -1,5 +1,5 @@
-import { Specie } from "~dtos/constants/species/species";
 import { SpeciesName } from "~dtos/enums/species/species-name";
+import { Specie } from "~dtos/types/species.type";
 import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
 
 export function mergeSpeciesDescriptions(

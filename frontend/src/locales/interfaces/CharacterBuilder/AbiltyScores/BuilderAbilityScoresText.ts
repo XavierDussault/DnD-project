@@ -1,7 +1,8 @@
 import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
+import AbilityText from "../../Character/AbilityText";
 import FormsText from "../../FormsText";
 import AbilityGenerationMethodText from "./AbilityGenerationMethodText";
-import AbilityText from "../../Character/AbilityText";
+import AbilityScoreSummaryText from "./AbilityScoreSummaryText";
 
 export default interface BuilderAbilityScoresText {
   title: string;
@@ -25,16 +26,7 @@ export default interface BuilderAbilityScoresText {
     form: FormsText;
     abilities: AbilityText;
   };
-  summary: {
-    totalScore: string;
-    modifier: string;
-    baseScore: string;
-    bonus: string;
-    setScrore: string;
-    stackingBonus: string;
-    otherModifier: string;
-    overrideScore: string;
-  };
+  summary: AbilityScoreSummaryText;
   explanations: ExplanationSectionText[];
   pointsTable: { title: string; scoreHeader: string; costHeader: string };
 }

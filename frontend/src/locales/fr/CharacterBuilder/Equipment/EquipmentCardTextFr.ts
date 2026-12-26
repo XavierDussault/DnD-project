@@ -50,10 +50,15 @@ export const EquipmentCardTextFr: EquipmentCardText = {
   description: {
     legacy,
     rarity: RarityTextFr,
+    location: {
+      inInventory: "Dans l'inventaire",
+      inContainer: (name: string) => `Dans ${name}`,
+      inEquipment: "Dans l'équipement",
+    },
     charges: {
       charges: "Charges",
       confirm: ActionTextFr.confirm,
-      clear: "Effacer",
+      clear: ActionTextFr.clear,
     },
     spells: {
       legacy,
@@ -67,8 +72,13 @@ export const EquipmentCardTextFr: EquipmentCardText = {
     actions: {
       equip: "Équiper",
       unequip: "Déséquiper",
+      attune: "Harmoniser",
+      unattune: "Déharmoniser",
       addItem: "Ajouter un objet",
       save: ActionTextFr.save,
+      delete: ActionTextFr.delete,
+      move: "Déplacer",
+      moveToContainer: "Déplacer vers",
       removeItem: "Retirer un objet",
       amountToAdd: "Quantité à ajouter",
       totalQuantity: "Quantité totale",

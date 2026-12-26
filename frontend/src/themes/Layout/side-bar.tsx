@@ -1,22 +1,22 @@
 import "@/assets/css/vendors/simplebar.css";
+import Icon from "@/assets/images/favicon.svg?react";
+import Lucide from "@/components/Base/Lucide";
 import clsx from "clsx";
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
 import SimpleBar from "simplebar-react";
-import { useTranslation } from "react-i18next";
-import Lucide from "@/components/Base/Lucide";
-import Icon from "@/assets/images/favicon.svg?react";
 
 import useNavItems from "@/hooks/useNavItems";
+import { useAppDispatch, useAppSelector } from "@/stores/hooks";
+import { getMenu } from "@/stores/sideMenuSlice";
 import {
   selectCompactMenu,
   setCompactMenu as setCompactMenuStore,
 } from "../../stores/compactMenuSlice";
-import { useAppDispatch, useAppSelector } from "@/stores/hooks";
-import { getMenu } from "@/stores/sideMenuSlice";
+import LanguageSelector from "./LanguageSelector";
 import { FormattedMenuGroup, nestedMenu } from "./side-menu";
 import { SideMenuItem } from "./SideMenuItem";
-import LanguageSelector from "./LanguageSelector";
 
 interface SideBarProps {
   readonly activeMobileMenu: boolean;
@@ -35,7 +35,7 @@ function SideBar({
   const { i18n } = useTranslation("menu");
 
   const compactMenuState = useAppSelector(selectCompactMenu);
-  const compactMenu = onboarded ?  compactMenuState : !onboarded;
+  const compactMenu = onboarded ? compactMenuState : !onboarded;
 
   const setCompactMenu = (val: boolean) => {
     dispatch(setCompactMenuStore(val));
@@ -76,6 +76,13 @@ function SideBar({
     event.preventDefault();
     localStorage.setItem("compactMenu", (!compactMenuState).toString());
     setCompactMenu(!compactMenu);
+  };
+
+  const selectLanguage = (language: string) => {
+    i18n
+      .loadLanguages(language)
+      .then(() => setSelectedLanguage(language))
+      .catch(() => {});
   };
 
   const handleLanguageChange = async () => {
@@ -154,7 +161,7 @@ function SideBar({
           <div className="size-8.5 flex items-center justify-center rounded-lg  ">
             <Icon className="size-full" aria-label="logo" role="img" />
           </div>
-          <div className="ml-3.5 text-xl font-medium transition-opacity group-[.side-menu--collapsed.side-menu--on-hover]:xl:opacity-100 group-[.side-menu--collapsed]:xl:opacity-0">
+          <div className="ml-3.5 text-xl font-medium transition-opacity group-[.side-menu--collapsed.side-menu--on-hover]:xl:inline-block group-[.side-menu--collapsed]:xl:hidden">
             D&D app
           </div>
         </button>
@@ -203,7 +210,7 @@ function SideBar({
         <LanguageSelector
           activeMobileMenu={activeMobileMenu}
           selectedLanguage={selectedLanguage}
-          setSelectedLanguage={setSelectedLanguage}
+          setSelectedLanguage={selectLanguage}
         />
       </SimpleBar>
     </div>

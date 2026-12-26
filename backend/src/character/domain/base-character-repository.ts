@@ -11,35 +11,46 @@ import {
 } from 'src/character/domain/character';
 import { CharacterRepository } from 'src/character/domain/character-repository';
 import { CharacterNotFoundException } from 'src/character/domain/exceptions/character-not-found-exception';
-import Spell, { ALL_SPELLS } from '~dtos/constants/spells/spell';
-import { SKILLS } from '~dtos/constants/skills';
 import { TOOLS_2014 } from '~dtos/constants/equipment/tool';
-import { ALL_LANGUAGES } from '~dtos/enums/languages/languages';
-import { ClassName } from '~dtos/enums/class-name';
-import { Size } from '~dtos/enums/size';
-import { SpeciesName } from '~dtos/enums/species/species-name';
+import { SKILLS } from '~dtos/constants/skills';
+import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
+import {
+  Characteristics,
+  CharacterNotes,
+  ResourceUsage,
+  SpellSlotUsage,
+  HitDiceUsage,
+} from '~dtos/dto/character-dto';
+import { Ability } from '~dtos/enums/ability';
+import { AbilityGenerationMethod } from '~dtos/enums/ability-generation-method';
 import { AdvancementType } from '~dtos/enums/advancement-type';
-import { HitPointsManagement } from '~dtos/enums/hit-points-management';
-import { EncumbraceType } from '~dtos/enums/encumbrance-type';
 import { ArmorType } from '~dtos/enums/armor-type';
+import { BackgroundName } from '~dtos/enums/background/background-name';
+import { ClassName } from '~dtos/enums/class-name';
+import { Condition } from '~dtos/enums/conditions';
+import { DamageType } from '~dtos/enums/damage-type';
+import { EncumbraceType } from '~dtos/enums/encumbrance-type';
+import { FeatName } from '~dtos/enums/feat-name';
+import { ToolName } from '~dtos/enums/equipment/tools/tool-name';
 import {
   WeaponCategory,
   WeaponGroupName,
 } from '~dtos/enums/equipment/weapon-classification';
-import { Condition } from '~dtos/enums/conditions';
-import { BackgroundName } from '~dtos/enums/background/background-name';
-import { DamageType } from '~dtos/enums/damage-type';
-import { Ability } from '~dtos/enums/ability';
-import { AbilityGenerationMethod } from '~dtos/enums/ability-generation-method';
-import { Characteristics, CharacterNotes } from '~dtos/dto/character-dto';
-import { ToolName } from '~dtos/enums/equipment/tools/tool-name';
-import { SkillName } from '~dtos/enums/skill-name';
+import { HitPointsManagement } from '~dtos/enums/hit-points-management';
 import { LanguageName } from '~dtos/enums/languages/language-name';
-import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
+import { ALL_LANGUAGES } from '~dtos/enums/languages/languages';
+import { Size } from '~dtos/enums/size';
+import { SkillName } from '~dtos/enums/skill-name';
+import { SpeciesName } from '~dtos/enums/species/species-name';
+import { Sights } from '~dtos/types/sights.type';
+import { Speeds } from '~dtos/types/speeds.type';
+import Spell from '~dtos/types/spell.type';
+import { findReferenceSpell } from '~dtos/utils/spellsUtils';
 
 type DBSpell = {
   name: SpellName;
   edition: 2014 | 2024;
+  className: ClassName;
 };
 export type CharacterBaseData = {
   name: string;
@@ -47,6 +58,7 @@ export type CharacterBaseData = {
   classes: ClassLevel[];
   background: CharacterBackground;
   characteristics: Characteristics;
+  appearance?: string;
   notes: CharacterNotes;
   species: CharacterSpecie;
   maxLevel: number;
@@ -54,6 +66,7 @@ export type CharacterBaseData = {
   xp: number;
   healthPoints: HeathPoints;
   choices: Choices;
+  additionalFeats: FeatName[];
   proficiencies: {
     tools: ToolName[];
     skills: SkillName[];
@@ -66,15 +79,19 @@ export type CharacterBaseData = {
   spellbook: DBSpell[];
   abilityGenerationMethod: AbilityGenerationMethod;
   abilityScores: AbilityScores;
-  speed: number;
+  speed: Speeds;
   size: Size;
   conditionAdvantage: Condition[];
   conditionImmunity: Condition[];
   damageResistance: DamageType[];
   damageImmunity: DamageType[];
   diceGroups: DiceGroup[];
-  darkvision: number;
+  actionUsages: ResourceUsage[];
+  spellSlotUsages: SpellSlotUsage[];
+  hitDiceUsed: HitDiceUsage[];
+  sight: Sights;
   inventoryId: string;
+  characterSheetId: string;
 };
 
 export abstract class BaseCharacterRepository<TDbModel>
@@ -114,6 +131,11 @@ export abstract class BaseCharacterRepository<TDbModel>
   private mapToCharacter(character): Character {
     return {
       ...character,
+      hitDiceUsed: character.hitDiceUsed ?? [],
+      additionalFeats: (character.additionalFeats ?? []).filter(
+        (feat): feat is FeatName =>
+          Object.values(FeatName).includes(feat as FeatName),
+      ),
       choices: {
         classSelection: character.choices?.classSelection ?? [],
         background: character.choices?.background ?? [],
@@ -198,11 +220,10 @@ export abstract class BaseCharacterRepository<TDbModel>
   }
 
   private mapSpellToModel(spell) {
-    return ALL_SPELLS.find(
-      (referenceSpell) =>
-        referenceSpell.name === spell?.name &&
-        referenceSpell.edition === spell?.edition,
-    );
+    return {
+      spell: findReferenceSpell(spell.name, spell.edition),
+      className: spell?.className,
+    };
   }
 
   private mapTools(tools: string[]) {
@@ -224,16 +245,22 @@ export abstract class BaseCharacterRepository<TDbModel>
       ...character.proficiencies,
       tools: character.proficiencies.tools
         .map((tool) => tool?.name)
-        .filter((name) => Object.values(ToolName).includes(name as ToolName)) as ToolName[],
+        .filter((name) =>
+          Object.values(ToolName).includes(name as ToolName),
+        ) as ToolName[],
       skills: character.proficiencies.skills.map((skill) => skill?.name),
       languages: character.proficiencies.languages.map((l) => l?.name),
     };
   }
 
-  private mapSpellModelToDatabaseObject(spell: Spell): DBSpell {
+  private mapSpellModelToDatabaseObject(
+    spell: Spell,
+    className: ClassName,
+  ): DBSpell {
     return {
       name: spell?.name,
       edition: spell?.edition,
+      className,
     };
   }
 
@@ -244,6 +271,7 @@ export abstract class BaseCharacterRepository<TDbModel>
       classes: character.classes,
       background: character.background,
       characteristics: character.characteristics,
+      appearance: character.appearance,
       notes: character.notes,
       species: character.species,
       maxLevel: character.maxLevel,
@@ -251,12 +279,13 @@ export abstract class BaseCharacterRepository<TDbModel>
       xp: character.xp,
       healthPoints: character.healthPoints,
       choices: character.choices,
+      additionalFeats: character.additionalFeats,
       proficiencies: this.mapProficienciesToDB(character),
-      spells: character.spells.map((spell) =>
-        this.mapSpellModelToDatabaseObject(spell),
+      spells: character.spells.map(({ spell, className }) =>
+        this.mapSpellModelToDatabaseObject(spell, className),
       ),
-      spellbook: character.spellbook.map((spell) =>
-        this.mapSpellModelToDatabaseObject(spell),
+      spellbook: character.spellbook.map(({ spell, className }) =>
+        this.mapSpellModelToDatabaseObject(spell, className),
       ),
       abilityGenerationMethod: character.abilityGenerationMethod,
       abilityScores: character.abilityScores,
@@ -267,8 +296,12 @@ export abstract class BaseCharacterRepository<TDbModel>
       damageResistance: character.damageResistance,
       damageImmunity: character.damageImmunity,
       diceGroups: character.diceGroups,
-      darkvision: character.darkvision,
+      actionUsages: character.actionUsages,
+      spellSlotUsages: character.spellSlotUsages,
+      hitDiceUsed: character.hitDiceUsed,
+      sight: character.sight,
       inventoryId: character.inventoryId,
+      characterSheetId: character.characterSheetId,
     };
   }
 }

@@ -1,14 +1,16 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
+import { ClassFeatureName } from "~dtos/enums/class-feature-name";
+import { SharedResourceId } from "~dtos/enums/shared-resource-id";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
+import { SubClass } from "~dtos/types/character-class.type";
 import {
   createDescriptionTable,
   createUnorderedListDescription,
 } from "~dtos/utils/descriptionsUtils";
-import { ClassFeatureName } from "~dtos/enums/class-feature-name";
-import { SlotRecharge } from "~dtos/enums/slot-recharge";
 
 export const OATH_OF_DEVOTION: SubClass = {
   name: SubClassName.OATH_OF_DEVOTION,
@@ -45,6 +47,33 @@ export const OATH_OF_DEVOTION: SubClass = {
     {
       name: ClassFeatureName.CHANNEL_DIVINITY,
       levels: [3],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Channel Divinity: Sacred Weapon",
+          nameFr: "Canalisation d'énergie divine : Arme sacrée",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "As an action, you can imbue one weapon that you are holding with positive energy, using your Channel Divinity. For 1 minute, you add your Charisma modifier to attack rolls made with that weapon (with a minimum bonus of +1). The weapon also emits bright light in a 20-foot radius and dim light 20 feet beyond that. If the weapon is not already magical, it becomes magical for the duration.",
+          shortDescriptionFr:
+            "Comme action, vous pouvez imprégner d'énergie positive une arme que vous tenez grâce à votre Canalisation divine. Pendant 1 minute, vous ajoutez votre modificateur de Charisme aux jets d'attaque effectués avec cette arme (avec un bonus minimum de +1). L'arme émet également une lumière vive dans un rayon de 20 pieds et une faible lumière au-delà. Si l'arme n'est pas déjà magique, elle le devient pour la durée de l'effet.",
+          isGranted: true,
+          sharedResourceId: SharedResourceId.PALADIN_CHANNEL_DIVINITY,
+        },
+        {
+          kind: "action",
+          nameEn: "Channel Divinity: Turn the Unholy",
+          nameFr: "Canalisation d'énergie divine : Repousser les impies",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "As an action, you present your holy symbol and speak a prayer censuring fiends and undead, using your Channel Divinity. Each fiend or undead that can see or hear you within 30 feet of you must make a Wisdom saving throw. If the creature fails its saving throw, it is turned for 1 minute or until it takes damage.",
+          shortDescriptionFr:
+            "Vous pouvez dépenser une action pour utiliser l'aptitude Canalisation d'énergie divine et, en brandissant votre symbole sacré, prononcer une prière contre les fiélons et les morts-vivants. Dans un rayon de 30 pieds, chaque fiélon et mort-vivant qui peut vous voir ou vous entendre doit faire un jet de sauvegarde de Sagesse. Si une créature échoue à son jet de sauvegarde, elle est sous l'effet du renvoi pendant 1 minute ou jusqu'à ce qu'elle subisse des dégâts",
+          isGranted: true,
+          range: 30,
+          sharedResourceId: SharedResourceId.PALADIN_CHANNEL_DIVINITY,
+        },
+      ],
       uses: {
         amount: 1,
         recharge: SlotRecharge.LONG_REST,
@@ -70,7 +99,7 @@ export const OATH_OF_DEVOTION: SubClass = {
             content: [
               "Lorsque vous prêtez ce serment au niveau 3, vous obtenez les deux options de Canalisation d'énergie divine suivantes.",
               createUnorderedListDescription([
-                "<strong>Colère de la Nature.</strong> Comme action, vous pouvez imprégner d'énergie positive une arme que vous tenez grâce à votre Canalisation divine. Pendant 1 minute, vous ajoutez votre modificateur de Charisme aux jets d'attaque effectués avec cette arme (avec un bonus minimum de +1). L'arme émet également une lumière vive dans un rayon de 20 pieds et une faible lumière au-delà. Si l'arme n'est pas déjà magique, elle le devient pour la durée de l'effet.<br>Vous pouvez mettre fin à cet effet pendant votre tour, par le biais d'une autre action. Si vous ne tenez plus ou ne portez plus cette arme, ou si vous perdez connaissance, cet effet prend fin.",
+                "<strong>Arme Sacrée.</strong> Comme action, vous pouvez imprégner d'énergie positive une arme que vous tenez grâce à votre Canalisation divine. Pendant 1 minute, vous ajoutez votre modificateur de Charisme aux jets d'attaque effectués avec cette arme (avec un bonus minimum de +1). L'arme émet également une lumière vive dans un rayon de 20 pieds et une faible lumière au-delà. Si l'arme n'est pas déjà magique, elle le devient pour la durée de l'effet.<br>Vous pouvez mettre fin à cet effet pendant votre tour, par le biais d'une autre action. Si vous ne tenez plus ou ne portez plus cette arme, ou si vous perdez connaissance, cet effet prend fin.",
                 "<strong>Repousser les Impies.</strong> Vous pouvez dépenser une action pour utiliser l'aptitude Canalisation d'énergie divine et, en brandissant votre symbole sacré, prononcer une prière contre les fiélons et les morts-vivants. Dans un rayon de 30 pieds, chaque fiélon et mort-vivant qui peut vous voir ou vous entendre doit faire un jet de sauvegarde de Sagesse. Si une créature échoue à son jet de sauvegarde, elle est sous l'effet du renvoi pendant 1 minute ou jusqu'à ce qu'elle subisse des dégâts.",
               ]),
               "Une créature retournée doit passer ses tours à essayer de s'éloigner le plus possible de vous, et elle ne peut pas se déplacer volontairement vers une case à moins de 30 pieds de vous. Elle ne peut pas non plus effectuer de réactions. Pour son action, elle ne peut utiliser que l'action Flèche ou tenter d'échapper à un effet qui l'empêche de se déplacer. Si elle n'a nulle part où aller, la créature peut utiliser l'action Esquive.",
@@ -81,7 +110,7 @@ export const OATH_OF_DEVOTION: SubClass = {
       },
     },
     {
-      name: SubClassFeatureName.AURA_OF_WARDING,
+      name: SubClassFeatureName.AURA_OF_DEVOTION,
       levels: [7],
       descriptionEn: {
         paragraphs: [
@@ -129,6 +158,19 @@ export const OATH_OF_DEVOTION: SubClass = {
     {
       name: SubClassFeatureName.HOLY_NIMBUS,
       levels: [20],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Holy Nimbus",
+          nameFr: "Halo sacré",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "As an action, you can emanate an aura of sunlight. For 1 minute, bright light shines from you in a 30-foot radius, and dim light shines 30 feet beyond that. Whenever an enemy creature starts its turn in the bright light, the creature takes 10 radiant damage.",
+          shortDescriptionFr:
+            "Comme action, vous pouvez émettre une aura de soleil. Pendant 1 minute, une lumière vive rayonne de vous dans un rayon de 30 pieds, et une faible lumière brille à 30 pieds au-delà. À chaque fois qu'une créature ennemie commence son tour dans la lumière vive, la créature subit 10 dégâts radiants.",
+          isGranted: true,
+        },
+      ],
       uses: {
         amount: 1,
         recharge: SlotRecharge.LONG_REST,
@@ -140,7 +182,7 @@ export const OATH_OF_DEVOTION: SubClass = {
             content: [
               "At 20th level, as an action, you can emanate an aura of sunlight. For 1 minute, bright light shines from you in a 30-foot radius, and dim light shines 30 feet beyond that.",
               "Whenever an enemy creature starts its turn in the bright light, the creature takes 10 radiant damage.",
-              "Whenever an enemy creature starts its turn in the bright light, the creature takes 10 radiant damage.",
+              "In addition, for the duration, you have advantage on saving throws against spells cast by fiends or undead.",
               "Once you use this feature, you can't use it again until you finish a long rest.",
             ],
           },

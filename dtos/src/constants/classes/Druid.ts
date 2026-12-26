@@ -11,14 +11,17 @@ import {
   WeaponType,
 } from "~dtos/enums/equipment/weapon-classification";
 import { DRUIDIC } from "~dtos/enums/languages/languages";
+import { SharedResourceId } from "~dtos/enums/shared-resource-id";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import { TimeUnit } from "~dtos/enums/time-unit";
+import { CharacterClass } from "~dtos/types/character-class.type";
 import {
   createDescriptionTable,
   createUnorderedListDescription,
 } from "~dtos/utils/descriptionsUtils";
 import { DRUIDIC_FOCUSES_2014 } from "../equipment/2014_rules/druidic-focus-2014";
-import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
+import { getWeaponsChoices } from "../equipment/2014_rules/weapons.options";
 import {
   ANIMAL_HANDLING,
   ARCANA,
@@ -31,7 +34,6 @@ import {
 } from "../skills";
 import { DRUID_SUBCLASSES } from "../subClasses/Druid/druid-subclasses";
 import { getAbilityScoresImprovementBaseOptions } from "../utils/classes-utils";
-import { CharacterClass } from "./character-class";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
 
 export const DRUID_2014: CharacterClass = {
@@ -96,19 +98,9 @@ export const DRUID_2014: CharacterClass = {
             requireProficiency: false,
             en: "any simple weapon",
             fr: "n'importe quelle arme courante",
-            choices: {
-              type: "weapons",
-              isInfinite: false,
-              section: "equipment",
-              options: BASE_WEAPONS_2014.filter(
-                (weapon) =>
-                  weapon.weaponGroup.category === WeaponCategory.SIMPLE,
-              ).map((weapon) => ({
-                text: weapon.name,
-                value: weapon.name,
-              })),
-              upgrades: { times: 1 },
-            },
+            choices: getWeaponsChoices("equipment", 1, {
+              categories: [WeaponCategory.SIMPLE],
+            }),
           },
         ],
         [
@@ -124,20 +116,10 @@ export const DRUID_2014: CharacterClass = {
             requireProficiency: false,
             en: "any simple melee weapon",
             fr: "n'importe quelle arme courante de corps à corps",
-            choices: {
-              type: "weapons",
-              isInfinite: false,
-              section: "equipment",
-              options: BASE_WEAPONS_2014.filter(
-                (weapon) =>
-                  weapon.weaponGroup.category === WeaponCategory.SIMPLE &&
-                  weapon.weaponGroup.type === WeaponType.MELEE,
-              ).map((weapon) => ({
-                text: weapon.name,
-                value: weapon.name,
-              })),
-              upgrades: { times: 1 },
-            },
+            choices: getWeaponsChoices("equipment", 1, {
+              types: [WeaponType.MELEE],
+              categories: [WeaponCategory.SIMPLE],
+            }),
           },
         ],
         [
@@ -209,11 +191,6 @@ export const DRUID_2014: CharacterClass = {
     {
       name: ClassFeatureName.SPELLCASTING,
       levels: [1],
-      uses: {
-        amount: 0,
-        recharge: SlotRecharge.LONG_REST,
-        rechargeAmount: "all",
-      },
       descriptionEn: {
         paragraphs: [
           {
@@ -303,6 +280,20 @@ export const DRUID_2014: CharacterClass = {
     {
       name: ClassFeatureName.WILD_SHAPE,
       levels: [2],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Wild Shape",
+          nameFr: "Forme sauvage",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "Starting at 2nd level, you can use your action to magically assume the shape of a beast that you have seen before.",
+          shortDescriptionFr:
+            "À partir du niveau 2, vous pouvez utiliser votre action pour prendre comme par magie la forme d'une bête que vous avez déjà vue.",
+          isGranted: true,
+          sharedResourceId: SharedResourceId.DRUID_WILD_SHAPE,
+        },
+      ],
       uses: {
         amount: 2,
         recharge: SlotRecharge.SHORT_REST,

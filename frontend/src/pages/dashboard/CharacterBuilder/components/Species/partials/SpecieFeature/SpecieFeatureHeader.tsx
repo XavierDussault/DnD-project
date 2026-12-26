@@ -1,11 +1,10 @@
-import TogglableLayout, {
-  TogglableLayoutProps,
-} from "../../../TogglableLayout";
-import { SpeciesFeature } from "~dtos/constants/species/species";
 import SpecieModalText from "@/locales/interfaces/CharacterBuilder/Species/SpecieModalText";
-import { SpeciesName } from "~dtos/enums/species/species-name";
 import SpeciesNameText from "@/locales/interfaces/CharacterBuilder/Species/SpeciesNameText";
-import { OptionGroup } from "~dtos/types/options";
+import { SpeciesName } from "~dtos/enums/species/species-name";
+import { OptionGroup } from "~dtos/types/options.type";
+import { SpeciesFeature } from "~dtos/types/species.type";
+import FeatureHeaderLayout from "../../../FeatureHeaderLayout";
+import { TogglableLayoutProps } from "../../../TogglableLayout";
 
 interface Props extends TogglableLayoutProps {
   readonly feature: SpeciesFeature;
@@ -16,48 +15,42 @@ interface Props extends TogglableLayoutProps {
   readonly displaySpeciesName?: boolean;
 }
 
-function SpecieFeatureHeader({
+export default function SpecieFeatureHeader({
   feature,
   featuresText,
   optionsGroup = [],
-  speciesName = undefined,
+  speciesName,
   speciesText,
   displaySpeciesName = false,
   onOpen,
   isOpen,
   isMissingValue,
 }: Props) {
-  let choicesAmount = 0;
-  optionsGroup.forEach((choice) => {
-    choicesAmount += choice.upgrades.times;
-  });
+  const choicesAmount = optionsGroup.reduce(
+    (total, group) => total + group.upgrades.times,
+    0,
+  );
 
   return (
-    <TogglableLayout
+    <FeatureHeaderLayout
       onOpen={onOpen}
       isOpen={isOpen}
       isMissingValue={isMissingValue}
-    >
-      <div className="min-w-0 flex-1">
-        <div className="flex items-center">
-          <div className="min-w-0 flex-1">
-            <div className="font-roboto text-[15px] font-medium leading-[1.1]">
-              {featuresText.feats[feature.name]}
-              {displaySpeciesName && speciesName
-                ? ` (${speciesText[speciesName]})`
-                : ""}
-            </div>
-            <div className="mt-0.75 flex flex-wrap overflow-hidden text-ellipsis font-roboto text-[11px] leading-none text-[#12181ca3]">
-              {choicesAmount > 0 && (
-                <span>
-                  {choicesAmount} {featuresText.choices}
-                </span>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
-    </TogglableLayout>
+      title={
+        <>
+          {featuresText.feats[feature.name]}
+          {displaySpeciesName && speciesName
+            ? ` (${speciesText[speciesName]})`
+            : ""}
+        </>
+      }
+      meta={
+        choicesAmount > 0 && (
+          <span>
+            {choicesAmount} {featuresText.choices}
+          </span>
+        )
+      }
+    />
   );
 }
-export default SpecieFeatureHeader;

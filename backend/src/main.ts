@@ -1,7 +1,7 @@
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { ExpressAdapter } from '@nestjs/platform-express';
-import * as express from 'express';
+import express from 'express';
 import { https } from 'firebase-functions';
 import { ClsMiddleware } from 'nestjs-cls';
 import { AppModule } from './app.module';

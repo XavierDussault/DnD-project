@@ -7,21 +7,23 @@ import {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
-import { ControllerRenderProps } from "react-hook-form";
-import { Option, SectionedOptions } from "~dtos/types/options";
+import { ControllerRenderProps, FieldValues } from "react-hook-form";
+import { Option, SectionedOptions } from "~dtos/types/options.type";
 import SelectOption from "./SelectOption";
 
 interface DropdownProps {
   readonly dropdownRef?: RefObject<HTMLDivElement | null>;
   readonly anchorRef?: RefObject<HTMLElement | null>;
-  readonly field: ControllerRenderProps<any, string>;
+  readonly field: ControllerRenderProps<FieldValues, string>;
   readonly emptyOption: Option;
   readonly options: Option[] | SectionedOptions[];
   readonly allowEmpty?: boolean;
   readonly sectionsText: SectionText;
+  readonly getSectionLabel?: (section: string) => string;
   readonly value?: string | null;
   readonly isOpen: boolean;
   readonly openDirection: string;
+  readonly sortOptions: boolean;
   readonly setIsOpen: (isOpen: boolean) => void;
   readonly onChange?: (value: string) => void;
 }
@@ -34,9 +36,11 @@ export default function Dropdown({
   options,
   allowEmpty,
   sectionsText,
+  getSectionLabel = undefined,
   value = undefined,
   isOpen,
   openDirection,
+  sortOptions,
   setIsOpen,
   onChange = undefined,
 }: DropdownProps) {
@@ -88,7 +92,7 @@ export default function Dropdown({
     };
   }, [isOpen, dropdownRef, setIsOpen]);
 
-  const sortOptions = (a: Option, b: Option) =>
+  const optionsSort = (a: Option, b: Option) =>
     !Number.isNaN(Number(a.value)) && !Number.isNaN(Number(b.value))
       ? Number(a.value) - Number(b.value)
       : a.text.localeCompare(b.text);
@@ -105,28 +109,31 @@ export default function Dropdown({
     if (options[0] && "section" in options[0]) {
       return (options as SectionedOptions[]).map((section, sectionIndex) => {
         const sectionKey = sectionIndex;
+        const sectionLabel =
+          getSectionLabel?.(section.section) ??
+          sectionsText[section.section as keyof SectionText] ??
+          section.section;
         return (
           section.options.length > 0 && (
             <div key={sectionKey}>
-              <option className="px-3 py-1 font-bold">
-                {sectionsText[section.section as keyof SectionText]}
-              </option>
-              {section.options
-                .sort(sortOptions)
-                .map((option, index) =>
-                  renderOption(
-                    option,
-                    `${sectionKey}_${index}_${option.value}`,
-                  ),
-                )}
+              <option className="px-3 py-1 font-bold">{sectionLabel}</option>
+              {(sortOptions
+                ? [...section.options].sort(optionsSort)
+                : section.options
+              ).map((option, index) =>
+                renderOption(option, `${sectionKey}_${index}_${option.value}`),
+              )}
             </div>
           )
         );
       });
     }
-    return (options as Option[])
-      .sort(sortOptions)
-      .map((option, index) => renderOption(option, `${index}_${option.value}`));
+    const optionsList: Option[] = sortOptions
+      ? [...(options as Option[])].sort(optionsSort)
+      : (options as Option[]);
+    return optionsList.map((option, index) =>
+      renderOption(option, `${index}_${option.value}`),
+    );
   };
 
   const renderOption = (option: Option, key: string) => {
@@ -143,7 +150,7 @@ export default function Dropdown({
   const dropdown = (
     <div
       style={style}
-      className={`overflow-hidden rounded-md bg-white shadow-lg transition-all duration-200 ${
+      className={`z-100! overflow-hidden rounded-md bg-white shadow-lg transition-all duration-200 ${
         isOpen ? "max-h-50 border" : "max-h-0"
       }`}
     >

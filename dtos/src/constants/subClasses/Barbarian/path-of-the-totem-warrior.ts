@@ -1,10 +1,29 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
+import { Character } from "~dtos/dto/character-dto";
+import { SkillName } from "~dtos/enums/skill-name";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
 import { TotemAnimal } from "~dtos/enums/totem-animals";
-import { OptionGroup } from "~dtos/types/options";
+import { ActionGrant } from "~dtos/types/action-grant";
+import { SubClass } from "~dtos/types/character-class.type";
+import { OptionEffects } from "~dtos/types/feature-effects.type";
+import { OptionGroup } from "~dtos/types/options.type";
+
+const ASPECT_OF_THE_BEAST_EFFECTS: OptionEffects[] = [
+  {
+    name: TotemAnimal.BEAR,
+    carryingCapacityMultiplier: 2,
+    skillAdvantage: [
+      {
+        name: SkillName.ATHLETICS,
+        en: "on Strength checks made to push, pull, lift, or break objects",
+        fr: "aux tests de Force effectués pour pousser, tirer, soulever ou briser des objets",
+      },
+    ],
+  },
+];
 
 function getTotemAnimalOptions(): OptionGroup[] {
   return [
@@ -20,6 +39,78 @@ function getTotemAnimalOptions(): OptionGroup[] {
     },
   ];
 }
+
+const getChosenTotemAnimal = (
+  character: Character,
+  featureName: SubClassFeatureName,
+): TotemAnimal | undefined =>
+  character.choices.classSelection.find((choice) =>
+    choice.id.includes(featureName),
+  )?.value as TotemAnimal | undefined;
+
+const getTotemSpiritActionGrants = (): ActionGrant[] => [
+  {
+    kind: "action",
+    actionTime: TimeUnit.BONUS_ACTION,
+    nameEn: "Totem Spirit — Eagle",
+    nameFr: "Esprit totémique — Aigle",
+    shortDescriptionEn:
+      "While raging and not wearing heavy armor, you can use the Dash action as a bonus action.",
+    shortDescriptionFr:
+      "Lorsque vous êtes enragé et sans armure lourde, vous pouvez utiliser l'action Foncer comme action bonus.",
+    isGranted: (character) =>
+      getChosenTotemAnimal(character, SubClassFeatureName.TOTEM_SPIRIT) ===
+      TotemAnimal.EAGLE,
+  },
+];
+
+const getTotemicAttunementActionGrants = (): ActionGrant[] => [
+  {
+    kind: "action",
+    actionTime: TimeUnit.BONUS_ACTION,
+    nameEn: "Totemic Attunement — Elk",
+    nameFr: "Totem — Élan",
+    shortDescriptionEn:
+      "While raging, use a bonus action during your move to pass through a Large or smaller creature's space; it must save or fall prone and take 1d12 + Str damage.",
+    shortDescriptionFr:
+      "Lorsque vous êtes enragé, utilisez une action bonus pendant votre déplacement pour traverser l'espace d'une créature Grande ou plus petite ; elle doit réussir un jet de sauvegarde ou être mise à terre et subir 1d12 + Force dégâts.",
+    isGranted: (character) =>
+      getChosenTotemAnimal(
+        character,
+        SubClassFeatureName.TOTEMIC_ATTUNEMENT,
+      ) === TotemAnimal.ELK,
+  },
+  {
+    kind: "action",
+    actionTime: TimeUnit.BONUS_ACTION,
+    nameEn: "Totemic Attunement — Tiger",
+    nameFr: "Totem — Tigre",
+    shortDescriptionEn:
+      "While raging, after moving 20+ feet in a straight line before a melee attack, use a bonus action to make an additional melee attack.",
+    shortDescriptionFr:
+      "Lorsque vous êtes enragé, après vous être déplacé d'au moins 20 pieds en ligne droite avant une attaque de mêlée, utilisez une action bonus pour effectuer une attaque de mêlée supplémentaire.",
+    isGranted: (character) =>
+      getChosenTotemAnimal(
+        character,
+        SubClassFeatureName.TOTEMIC_ATTUNEMENT,
+      ) === TotemAnimal.TIGER,
+  },
+  {
+    kind: "action",
+    actionTime: TimeUnit.BONUS_ACTION,
+    nameEn: "Totemic Attunement — Wolf",
+    nameFr: "Totem — Loup",
+    shortDescriptionEn:
+      "While raging, use a bonus action to knock a Large or smaller creature prone when you hit it with a melee weapon attack.",
+    shortDescriptionFr:
+      "Lorsque vous êtes enragé, utilisez une action bonus pour mettre à terre une créature Grande ou plus petite lorsque vous la touchez avec une attaque de mêlée.",
+    isGranted: (character) =>
+      getChosenTotemAnimal(
+        character,
+        SubClassFeatureName.TOTEMIC_ATTUNEMENT,
+      ) === TotemAnimal.WOLF,
+  },
+];
 
 export const PATH_OF_THE_TOTEM_WARRIOR: SubClass = {
   name: SubClassName.PATH_OF_THE_TOTEM_WARRIOR,
@@ -63,6 +154,7 @@ export const PATH_OF_THE_TOTEM_WARRIOR: SubClass = {
     {
       name: SubClassFeatureName.TOTEM_SPIRIT,
       levels: [3],
+      actionGrants: getTotemSpiritActionGrants(),
       options: getTotemAnimalOptions(),
       descriptionEn: {
         paragraphs: [
@@ -99,6 +191,7 @@ export const PATH_OF_THE_TOTEM_WARRIOR: SubClass = {
       name: SubClassFeatureName.ASPECT_OF_THE_BEAST,
       levels: [6],
       options: getTotemAnimalOptions(),
+      optionEffects: ASPECT_OF_THE_BEAST_EFFECTS,
       descriptionEn: {
         paragraphs: [
           {
@@ -153,6 +246,7 @@ export const PATH_OF_THE_TOTEM_WARRIOR: SubClass = {
     {
       name: SubClassFeatureName.TOTEMIC_ATTUNEMENT,
       levels: [14],
+      actionGrants: getTotemicAttunementActionGrants(),
       options: getTotemAnimalOptions(),
       descriptionEn: {
         paragraphs: [

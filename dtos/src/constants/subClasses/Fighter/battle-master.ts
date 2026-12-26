@@ -1,12 +1,15 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
+import { getToolsChoices } from "~dtos/constants/equipment/tool";
+import { getSuperiorityDice } from "~dtos/constants/utils/classes-utils";
+import { ClassName } from "~dtos/enums/class-name";
+import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
-import { mapManeuver } from "./fighterHelper";
+import { TimeUnit } from "~dtos/enums/time-unit";
+import { SubClass } from "~dtos/types/character-class.type";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
-import { getToolsChoices } from "~dtos/constants/utils/common-choice-utils";
-import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
-import { SlotRecharge } from "~dtos/enums/slot-recharge";
+import { getManeuversActionGrants, mapManeuver } from "./fighterHelper";
 
 export const BATTLE_MASTER: SubClass = {
   name: SubClassName.BATTLE_MASTER,
@@ -16,6 +19,9 @@ export const BATTLE_MASTER: SubClass = {
     {
       name: SubClassFeatureName.COMBAT_SUPERIORITY,
       levels: [3],
+      actionGrants: getManeuversActionGrants(
+        `${ClassName.FIGHTER}.${SubClassFeatureName.COMBAT_SUPERIORITY}`,
+      ),
       options: [
         {
           section: "classSelection",
@@ -47,7 +53,7 @@ export const BATTLE_MASTER: SubClass = {
         },
       ],
       uses: {
-        amount: 4,
+        amount: getSuperiorityDice,
         recharge: SlotRecharge.SHORT_REST,
         rechargeAmount: "all",
       },
@@ -104,6 +110,19 @@ export const BATTLE_MASTER: SubClass = {
     {
       name: SubClassFeatureName.KNOW_YOUR_ENEMY,
       levels: [7],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Know Your Enemy",
+          nameFr: "Connaître son ennemi",
+          actionTime: TimeUnit.SPECIAL,
+          isGranted: true,
+          shortDescriptionEn:
+            "You can spend at least 1 minute observing or interacting with another creature outside combat, you can learn certain information about its capabilities compared to your own. The DM tells you if the creature is your equal, superior, or inferior in regard to two of the following characteristics of your choice: Strength score, Dexterity score, Constitution score, Armor Class, Current hit points, Total class levels, if any, Fighter class levels, if any.",
+          shortDescriptionFr:
+            "Vous pouvez passer au moins 1 minute à observer ou à interagir avec une autre créature hors combat, vous pouvez en apprendre davantage sur ses capacités par rapport aux vôtres. Le DM vous indique si la créature est égale, supérieure ou inférieure à vous sur deux des caractéristiques suivantes, au choix : Valeur de Force, Valeur de Dextérité, Valeur de Constitution, Classe d'armure, Points de vie actuels, Total des niveaux de classe, si possible, Niveaux de guerrier, si possible.",
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -126,7 +145,7 @@ export const BATTLE_MASTER: SubClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 7, si vous passez au moins 1 minute à observer ou à interagir avec une autre créature hors combat, vous pouvez en apprendre davantage sur ses capacités par rapport aux vôtres. Le MD vous indique si la créature est égale, supérieure ou inférieure à vous sur deux des caractéristiques suivantes, au choix :",
+              "À partir du niveau 7, si vous passez au moins 1 minute à observer ou à interagir avec une autre créature hors combat, vous pouvez en apprendre davantage sur ses capacités par rapport aux vôtres. Le DM vous indique si la créature est égale, supérieure ou inférieure à vous sur deux des caractéristiques suivantes, au choix :",
               createUnorderedListDescription([
                 "Valeur de Force",
                 "Valeur de Dextérité",

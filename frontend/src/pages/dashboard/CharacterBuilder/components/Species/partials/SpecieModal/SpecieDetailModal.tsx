@@ -1,18 +1,18 @@
-import SpecieModalDescription from "./SpecieModalDescription";
-import Modal from "../../../Modal";
-import SpeciesFeaturesList from "../../SpeciesFeaturesList";
-import { Specie, SpecieCore } from "~dtos/constants/species/species";
-import SpeciesNameText from "@/locales/interfaces/CharacterBuilder/Species/SpeciesNameText";
 import SpecieModalText from "@/locales/interfaces/CharacterBuilder/Species/SpecieModalText";
-import { mergeSpeciesDescriptions } from "../../utils/speciesUtils";
+import SpeciesNameText from "@/locales/interfaces/CharacterBuilder/Species/SpeciesNameText";
+import { Character } from "~dtos/dto/character-dto";
+import { Specie, SpecieCore } from "~dtos/types/species.type";
 import {
   findGlobalSpecies,
   mergeSpeciesFeatures,
 } from "~dtos/utils/speciesUtils";
-import { Character } from "~dtos/dto/character-dto";
+import Modal from "../../../Modal";
+import SpeciesFeaturesList from "../../SpeciesFeaturesList";
+import { mergeSpeciesDescriptions } from "../../utils/speciesUtils";
+import SpecieModalDescription from "./SpecieModalDescription";
 
 interface Props {
-  readonly character?: Character;
+  readonly character: Character;
   readonly characterSpecie?: SpecieCore | Specie;
   readonly showChooseSpecieModal: boolean;
   readonly setShowChooseSpecieModal: (val: boolean) => void;
@@ -24,7 +24,7 @@ interface Props {
 }
 
 function SpecieDetailModal({
-  character = undefined,
+  character,
   characterSpecie = undefined,
   showChooseSpecieModal,
   setShowChooseSpecieModal,

@@ -1,10 +1,13 @@
+import { ActionTextFr } from "@/locales/fr/ActionTextFr";
 import { AbilityTextFr } from "@/locales/fr/Character/AbilityTextFr";
+import { DamageTypeTextFr } from "@/locales/fr/Character/DamageTypeTextFr";
 import { MagicSchoolTextFr } from "@/locales/fr/Character/MagicSchoolTextFr";
 import { SpellTextFr } from "@/locales/fr/Character/SpellTextFr";
 import { TimeUnitTextFr } from "@/locales/fr/Character/TimeUnitTextFr";
 import SpellCardText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellCardText";
-import { SpellDuration } from "~dtos/constants/spells/spell";
 import { Source } from "~dtos/enums/source";
+import { SpellDuration } from "~dtos/types/spell.type";
+import { SlotRechargeTextFr } from "../../CharacterSheet/SlotRechargeTextFr";
 
 const legacyText = "Héritage";
 const feetText = "pieds";
@@ -14,6 +17,16 @@ const levelTranslation = (level: number) => {
     return "Tour de magie";
   }
   return `Niveau ${level}`;
+};
+
+const levelAbrTranslation = (level: number) => {
+  if (level === 0) {
+    return "Tour de magie";
+  }
+  if (level === 1) {
+    return `${level}er`;
+  }
+  return `${level}e`;
 };
 
 const castingTimeTranslation = (duration: SpellDuration) =>
@@ -72,7 +85,7 @@ export const SpellCardTextFr: SpellCardText = {
     learn: "Apprendre",
     prepare: "Préparer",
     unprepare: "Retirer",
-    remove: "Retirer",
+    remove: ActionTextFr.remove,
   },
   description: {
     legacy: legacyText,
@@ -83,7 +96,7 @@ export const SpellCardTextFr: SpellCardText = {
       rangeAndArea: "Portée/Zone",
       components: "Composants",
       duration: "Durée",
-      attackAndsave: "Attaque/Sauvegarde",
+      attackAndSave: "Attaque/Sauvegarde",
       source: "Source",
     },
     values: {
@@ -91,8 +104,32 @@ export const SpellCardTextFr: SpellCardText = {
       range: rangeTranslation,
       feet: feetText,
       duration: durationTranslation,
-      attackAndsave: AbilityTextFr,
+      attackAndSave: AbilityTextFr,
       source: sourceTranslation,
+    },
+    spellCasting: {
+      levelLabel: "Niveau",
+      cast: "Lancer",
+      level: levelAbrTranslation,
+      spells: "Sorts",
+      pact: "Pact",
+      atWill: "À volonté",
+      ritual: "Rituel",
+      ki: "Ki",
+      charges: "Charges",
+      charge: "Charge",
+      recharge: "Recharge",
+      extendedDuration: "Durée étendue: (Voir Description)",
+      extendedArea: "Zone étendue",
+      rays: "rayons",
+      targets: "cibles",
+      additionnalRays: "Rayons supplémentaires",
+      additionnalTargetss: "Cibles supplémentaires",
+      damage: "Dégâts",
+      extraDamage: "Dégâts supplémentaires",
+      feet: "pieds",
+      damageTypes: DamageTypeTextFr,
+      slotRecharge: SlotRechargeTextFr,
     },
   },
 };

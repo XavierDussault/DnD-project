@@ -1,18 +1,66 @@
 import { UpdateChoiceRequest } from 'src/character/api/requests/update-choice-request';
-import { CharacterChoiceService } from 'src/character/application/choice/character-choices.service';
+import { CharacterActionUsageService } from 'src/character/application/character-action-usage.service';
 import { CharacterProficiencyService } from 'src/character/application/character-proficiencies.service';
-import { Character } from 'src/character/domain/character';
-import { CharacterClass } from '~dtos/constants/classes/character-class';
-import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
-import { findReferenceSpell } from '~dtos/utils/spellsUtils';
+import { CharacterChoiceService } from 'src/character/application/choice/character-choices.service';
 import { ChoiceValidationService } from 'src/character/application/choice/choice-validation.service';
+import { CharacterSpellService } from 'src/character/application/classSelection/spells/character-spells.service';
+import { Character } from 'src/character/domain/character';
+import { UnhandledActionException } from 'src/errors/domain/unhandled-action-exception';
 import { createCharacterFixture } from 'test/character/domain/character-fixture';
+import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
+import { ClassName } from '~dtos/enums/class-name';
+import { EldritchInvocationName } from '~dtos/enums/eldritch-invocation/eldritch-invocation-name';
+import { FightingStyleName } from '~dtos/enums/fighting-style-name';
+import { CharacterClass } from '~dtos/types/character-class.type';
+import { findReferenceClass } from '~dtos/utils/classNameUtils';
+import { findReferenceSpell } from '~dtos/utils/spellsUtils';
+
+const STYLE_CHOICE_ID = 'fightingStyle.Paladin.Fighting Style.lv2.0.0';
+
+function createBlessedWarriorFixture(): Character {
+  return createCharacterFixture({
+    choices: {
+      classSelection: [
+        {
+          id: STYLE_CHOICE_ID,
+          value: FightingStyleName.BLESSED_WARRIOR,
+          level: 2,
+        },
+        {
+          id: 'spell.Paladin.Fighting Style.lv2.1.0',
+          value: SpellName.SACRED_FLAME,
+          level: 2,
+        },
+        {
+          id: 'spell.Paladin.Fighting Style.lv2.1.1',
+          value: SpellName.GUIDANCE,
+          level: 2,
+        },
+      ],
+      background: [],
+      species: [],
+      abilityScores: [],
+      equipment: [],
+    },
+    spells: [SpellName.SACRED_FLAME, SpellName.GUIDANCE, SpellName.BLESS].map(
+      (name) => ({
+        spell: findReferenceSpell(name),
+        className: ClassName.PALADIN,
+      }),
+    ),
+  });
+}
 
 describe('CharacterChoiceService', () => {
   const proficiencyService = {
     findProficiencyKey: jest.fn(),
     updateProficiencies: jest.fn(),
   } as unknown as jest.Mocked<CharacterProficiencyService>;
+
+  const actionUsageService = {
+    reconcileCharacterActionUsages: jest.fn(),
+    reconcileResourceUsages: jest.fn(),
+  } as unknown as jest.Mocked<CharacterActionUsageService>;
 
   const mockHandler = {
     supports: jest.fn(),
@@ -21,12 +69,15 @@ describe('CharacterChoiceService', () => {
 
   const validationService = {
     removeInvalidChoices: jest.fn(),
+    removeOrphanedRitualSpells: jest.fn(),
   } as unknown as jest.Mocked<ChoiceValidationService>;
 
   const choiceService = new CharacterChoiceService(
     [mockHandler],
     proficiencyService,
     validationService,
+    actionUsageService,
+    new CharacterSpellService(),
   );
 
   describe('updateCharacterChoice', () => {
@@ -50,6 +101,55 @@ describe('CharacterChoiceService', () => {
       expect(character.choices.classSelection[0].value).toBe('SomeValue');
     });
 
+    it('should clean the ritual spells when Book of Ancient Secrets is replaced', () => {
+      const character: Character = createCharacterFixture({
+        choices: {
+          classSelection: [
+            {
+              id: 'eldritchInvocation.1',
+              value: EldritchInvocationName.BOOK_OF_ANCIENT_SECRETS,
+              level: 2,
+            },
+          ],
+          background: [],
+          species: [],
+          abilityScores: [],
+          equipment: [],
+        },
+      });
+
+      choiceService.updateCharacterChoice(character, {
+        id: 'eldritchInvocation.1',
+        value: EldritchInvocationName.DEVILS_SIGHT,
+        section: 'classSelection',
+        level: 2,
+        type: 'eldritchInvocation',
+      });
+
+      expect(validationService.removeOrphanedRitualSpells).toHaveBeenCalledWith(
+        character,
+      );
+    });
+
+    it('should remove the granted cantrips when Blessed Warrior is replaced', () => {
+      const character = createBlessedWarriorFixture();
+
+      choiceService.updateCharacterChoice(character, {
+        id: STYLE_CHOICE_ID,
+        value: FightingStyleName.DEFENSE,
+        section: 'classSelection',
+        level: 2,
+        type: 'fightingStyle',
+      });
+
+      expect(character.choices.classSelection).toEqual([
+        { id: STYLE_CHOICE_ID, value: FightingStyleName.DEFENSE, level: 2 },
+      ]);
+      expect(character.spells.map(({ spell }) => spell.name)).toEqual([
+        SpellName.BLESS,
+      ]);
+    });
+
     it('should update an existing choice if it exists (non-Humanoid)', () => {
       const character: Character = createCharacterFixture({
         choices: {
@@ -60,7 +160,7 @@ describe('CharacterChoiceService', () => {
           background: [],
           species: [],
           abilityScores: [],
-          equipment:[],
+          equipment: [],
         },
       });
 
@@ -83,14 +183,14 @@ describe('CharacterChoiceService', () => {
       ]);
     });
 
-    it('should update an existing choice if it exists (non-Humanoid)', () => {
+    it('should update an existing choice if it exists', () => {
       const character: Character = createCharacterFixture({
         choices: {
           classSelection: [{ id: 'choice-1', value: 'OldValue', level: 1 }],
           background: [],
           species: [],
           abilityScores: [],
-          equipment:[],
+          equipment: [],
         },
       });
 
@@ -120,7 +220,7 @@ describe('CharacterChoiceService', () => {
           classSelection: [],
           background: [],
           abilityScores: [],
-          equipment:[],
+          equipment: [],
         },
       });
 
@@ -151,7 +251,7 @@ describe('CharacterChoiceService', () => {
           classSelection: [],
           species: [],
           abilityScores: [],
-          equipment:[],
+          equipment: [],
         },
       });
 
@@ -170,8 +270,111 @@ describe('CharacterChoiceService', () => {
       expect(character.choices.background).toHaveLength(1);
       expect(character.choices.background[0].id).toBe('bg2');
     });
+
+    describe('updateCharacterChoice - error handling', () => {
+      beforeEach(() => {
+        mockHandler.supports.mockReturnValue(true);
+      });
+
+      it('should rethrow an error that has a status property unchanged', () => {
+        const character: Character = createCharacterFixture();
+        const request: UpdateChoiceRequest = {
+          id: 'choice-1',
+          value: 'SomeValue',
+          section: 'classSelection',
+          level: 1,
+          type: 'test',
+        };
+
+        class HttpLikeError extends Error {
+          status = 404;
+        }
+        const originalError = new HttpLikeError('Not found');
+        mockHandler.handle.mockImplementation(() => {
+          throw originalError;
+        });
+
+        expect(() =>
+          choiceService.updateCharacterChoice(character, request),
+        ).toThrow(originalError);
+
+        expect(
+          actionUsageService.reconcileCharacterActionUsages,
+        ).not.toHaveBeenCalled();
+      });
+
+      it('should wrap an unexpected Error into UnhandledActionException, preserving it as the cause', () => {
+        const character: Character = createCharacterFixture();
+        const request: UpdateChoiceRequest = {
+          id: 'choice-1',
+          value: 'SomeValue',
+          section: 'classSelection',
+          level: 1,
+          type: 'test',
+        };
+
+        const originalError = new Error('Something broke');
+        mockHandler.handle.mockImplementation(() => {
+          throw originalError;
+        });
+
+        let thrown: unknown;
+        try {
+          choiceService.updateCharacterChoice(character, request);
+        } catch (e) {
+          thrown = e;
+        }
+
+        expect(thrown).toBeInstanceOf(UnhandledActionException);
+        expect((thrown as Error).cause).toBe(originalError);
+        expect(
+          actionUsageService.reconcileCharacterActionUsages,
+        ).not.toHaveBeenCalled();
+      });
+
+      it('should wrap a non-Error value thrown during handling into UnhandledActionException without a cause', () => {
+        const character: Character = createCharacterFixture();
+        const request: UpdateChoiceRequest = {
+          id: 'choice-1',
+          value: 'SomeValue',
+          section: 'classSelection',
+          level: 1,
+          type: 'test',
+        };
+
+        mockHandler.handle.mockImplementation(() => {
+          throw 'plain string error';
+        });
+
+        let thrown: unknown;
+        try {
+          choiceService.updateCharacterChoice(character, request);
+        } catch (e) {
+          thrown = e;
+        }
+
+        expect(thrown).toBeInstanceOf(UnhandledActionException);
+        expect((thrown as Error).cause).toBeUndefined();
+      });
+    });
   });
+
   describe('removeHigherLevelChoices', () => {
+    it('should remove the fighting style cantrips below the feature level', () => {
+      const character = createBlessedWarriorFixture();
+
+      choiceService.removeHigherLevelChoices(
+        character,
+        findReferenceClass(ClassName.PALADIN, 2014),
+        1,
+      );
+
+      expect(character.choices.classSelection).toEqual([]);
+      expect(character.spells.filter(({ spell }) => spell.level === 0)).toEqual(
+        [],
+      );
+    });
+
     it('should remove choices above level and update proficiencies', () => {
       const character: Character = createCharacterFixture({
         choices: {
@@ -183,9 +386,14 @@ describe('CharacterChoiceService', () => {
           background: [],
           species: [],
           abilityScores: [],
-          equipment:[],
+          equipment: [],
         },
-        spells: [findReferenceSpell(SpellName.FIREBALL, 2014)],
+        spells: [
+          {
+            spell: findReferenceSpell(SpellName.FIREBALL, 2014),
+            className: ClassName.WIZARD,
+          },
+        ],
       });
 
       proficiencyService.findProficiencyKey.mockReturnValue('skills');
@@ -214,9 +422,14 @@ describe('CharacterChoiceService', () => {
           classSelection: [{ id: 'cls', level: 0, value: 'X' }],
           species: [],
           abilityScores: [],
-          equipment:[],
+          equipment: [],
         },
-        spells: [findReferenceSpell(SpellName.FIREBALL, 2014)],
+        spells: [
+          {
+            spell: findReferenceSpell(SpellName.FIREBALL, 2014),
+            className: ClassName.WIZARD,
+          },
+        ],
       });
 
       choiceService.clearAllSectionChoices(character, 'background');

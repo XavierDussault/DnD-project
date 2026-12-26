@@ -1,12 +1,13 @@
 import BuilderText from "@/locales/interfaces/CharacterBuilder/BuilderText";
+import { BuilderAbilityScoresTextFr } from "./AbilityScores/BuilderAbilityScoresTextFr";
+import { BuilderBackgroundTextFr } from "./Background/BuilderBackgroundTextFr";
 import { BuilderSettingsTextFr } from "./BuilderHomeTextFr";
 import { BuilderMenuTextFr } from "./BuilderMenuTextFr";
-import { BuilderBackgroundTextFr } from "./Background/BuilderBackgroundTextFr";
-import { BuilderClassNameTextFr } from "./ClassName/BuilderClassNameTextFr";
-import { BuilderSpeciesTextFr } from "./Species/BuilderSpeciesTextFr";
-import { BuilderEquipmentTextFr } from "./Equipment/BuilderEquipmentTextFr";
-import { BuilderAbilityScoresTextFr } from "./AbilityScores/BuilderAbilityScoresTextFr";
 import { BuilderWhatsNextTextFr } from "./BuilderWhatsNextTextFr";
+import { CharacterSheetTextFr } from "./CharacterSheet/CharacterSheetTextFr";
+import { BuilderClassNameTextFr } from "./ClassName/BuilderClassNameTextFr";
+import { BuilderEquipmentTextFr } from "./Equipment/BuilderEquipmentTextFr";
+import { BuilderSpeciesTextFr } from "./Species/BuilderSpeciesTextFr";
 
 export const BuilderTextFr: BuilderText = {
   characterName: {
@@ -23,4 +24,5 @@ export const BuilderTextFr: BuilderText = {
   abilityScores: BuilderAbilityScoresTextFr,
   equipment: BuilderEquipmentTextFr,
   whatsNext: BuilderWhatsNextTextFr,
+  characterSheet: CharacterSheetTextFr,
 };

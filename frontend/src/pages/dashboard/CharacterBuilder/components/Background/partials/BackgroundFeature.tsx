@@ -1,6 +1,6 @@
 import BuilderBackgroundText from "@/locales/interfaces/CharacterBuilder/Background/BuilderBackgroundText";
 import { useState } from "react";
-import { BackgroundFeature as Feature } from "~dtos/constants/background/background";
+import { BackgroundFeature as Feature } from "~dtos/types/background.type";
 import ExplanationSectionText from "~dtos/utils/ExplanationSectionText";
 import Paragraph from "../../Paragraph";
 import ToggableBody from "../../ToggableBody";
@@ -12,7 +12,11 @@ interface Props {
   readonly lang: string;
 }
 
-function BackgroundFeature({ text, feature = undefined, lang }: Props) {
+export default function BackgroundFeature({
+  text,
+  feature = undefined,
+  lang,
+}: Props) {
   const [isOpen, setIsOpen] = useState(false);
 
   let description: ExplanationSectionText = {
@@ -41,4 +45,3 @@ function BackgroundFeature({ text, feature = undefined, lang }: Props) {
     </div>
   );
 }
-export default BackgroundFeature;

@@ -4,7 +4,8 @@ import { Rarity } from "~dtos/enums/equipment/rarity";
 import { ToolName } from "~dtos/enums/equipment/tools/tool-name";
 import { MoneyType } from "~dtos/enums/money-type";
 import { Source } from "~dtos/enums/source";
-import { Vehicle, VEHICLES_AIR, VEHICLES_LAND, VEHICLES_WATER } from "../tool";
+import { Vehicle } from "~dtos/types/tool.type";
+import { VEHICLES_AIR, VEHICLES_LAND, VEHICLES_WATER } from "../tool";
 
 const base = (
   equipmentType: EquipmentType,

@@ -86,9 +86,13 @@ export const STAFFS_2014: Equipment[] = [
       rechargeAmount: rechargeChargesBasedOnDiceRoll(8, 2),
     },
     spells: [
-      { name: SpellName.CHARM_PERSON, cost: 1 },
-      { name: SpellName.COMMAND, cost: 1 },
-      { name: SpellName.COMPREHEND_LANGUAGES, cost: 1 },
+      { name: SpellName.CHARM_PERSON, cost: 1, useSpellcastingModifier: true },
+      { name: SpellName.COMMAND, cost: 1, useSpellcastingModifier: true },
+      {
+        name: SpellName.COMPREHEND_LANGUAGES,
+        cost: 1,
+        useSpellcastingModifier: true,
+      },
     ],
   },
   {
@@ -123,11 +127,11 @@ export const STAFFS_2014: Equipment[] = [
       rechargeAmount: rechargeChargesBasedOnDiceRoll(6, 4),
     },
     spells: [
-      { name: SpellName.BURNING_HANDS, cost: 1 },
-      { name: SpellName.FIREBALL, cost: 3 },
-      { name: SpellName.WALL_OF_FIRE, cost: 4 },
+      { name: SpellName.BURNING_HANDS, cost: 1, useSpellcastingModifier: true },
+      { name: SpellName.FIREBALL, cost: 3, useSpellcastingModifier: true },
+      { name: SpellName.WALL_OF_FIRE, cost: 4, useSpellcastingModifier: true },
     ],
-    damageResistance: [DamageType.FIRE],
+    damageResistance: [{ type: DamageType.FIRE }],
   },
   {
     ...base(
@@ -161,12 +165,12 @@ export const STAFFS_2014: Equipment[] = [
       rechargeAmount: rechargeChargesBasedOnDiceRoll(6, 4),
     },
     spells: [
-      { name: SpellName.CONE_OF_COLD, cost: 5 },
-      { name: SpellName.FOG_CLOUD, cost: 1 },
-      { name: SpellName.ICE_STORM, cost: 4 },
-      { name: SpellName.WALL_OF_ICE, cost: 4 },
+      { name: SpellName.CONE_OF_COLD, cost: 5, useSpellcastingModifier: true },
+      { name: SpellName.FOG_CLOUD, cost: 1, useSpellcastingModifier: true },
+      { name: SpellName.ICE_STORM, cost: 4, useSpellcastingModifier: true },
+      { name: SpellName.WALL_OF_ICE, cost: 4, useSpellcastingModifier: true },
     ],
-    damageResistance: [DamageType.COLD],
+    damageResistance: [{ type: DamageType.COLD }],
   },
   {
     ...base(
@@ -197,9 +201,22 @@ export const STAFFS_2014: Equipment[] = [
       rechargeAmount: rechargeChargesBasedOnDiceRoll(6, 4),
     },
     spells: [
-      { name: SpellName.CURE_WOUNDS, cost: 1, maxLevel: 4 },
-      { name: SpellName.LESSER_RESTORATION, cost: 2 },
-      { name: SpellName.MASS_CURE_WOUNDS, cost: 5 },
+      {
+        name: SpellName.CURE_WOUNDS,
+        cost: 1,
+        maxLevel: 4,
+        useSpellcastingModifier: true,
+      },
+      {
+        name: SpellName.LESSER_RESTORATION,
+        cost: 2,
+        useSpellcastingModifier: true,
+      },
+      {
+        name: SpellName.MASS_CURE_WOUNDS,
+        cost: 5,
+        useSpellcastingModifier: true,
+      },
     ],
   },
   {
@@ -260,15 +277,33 @@ export const STAFFS_2014: Equipment[] = [
       rechargeAmount: rechargeChargesBasedOnDiceRoll(6, 4, 2),
     },
     spells: [
-      { name: SpellName.CONE_OF_COLD, cost: 5 },
-      { name: SpellName.FIREBALL, cost: 5, targetLevel: 5 },
-      { name: SpellName.GLOBE_OF_INVULNERABILITY, cost: 6 },
-      { name: SpellName.HOLD_MONSTER, cost: 5 },
-      { name: SpellName.LEVITATE, cost: 2 },
-      { name: SpellName.LIGHTNING_BOLT, cost: 5, targetLevel: 5 },
-      { name: SpellName.MAGIC_MISSILE, cost: 1 },
-      { name: SpellName.RAY_OF_ENFEEBLEMENT, cost: 1 },
-      { name: SpellName.WALL_OF_FORCE, cost: 5 },
+      { name: SpellName.CONE_OF_COLD, cost: 5, useSpellcastingModifier: true },
+      {
+        name: SpellName.FIREBALL,
+        cost: 5,
+        targetLevel: 5,
+        useSpellcastingModifier: true,
+      },
+      {
+        name: SpellName.GLOBE_OF_INVULNERABILITY,
+        cost: 6,
+        useSpellcastingModifier: true,
+      },
+      { name: SpellName.HOLD_MONSTER, cost: 5, useSpellcastingModifier: true },
+      { name: SpellName.LEVITATE, cost: 2, useSpellcastingModifier: true },
+      {
+        name: SpellName.LIGHTNING_BOLT,
+        cost: 5,
+        targetLevel: 5,
+        useSpellcastingModifier: true,
+      },
+      { name: SpellName.MAGIC_MISSILE, cost: 1, useSpellcastingModifier: true },
+      {
+        name: SpellName.RAY_OF_ENFEEBLEMENT,
+        cost: 1,
+        useSpellcastingModifier: true,
+      },
+      { name: SpellName.WALL_OF_FORCE, cost: 5, useSpellcastingModifier: true },
     ],
   },
   {
@@ -305,6 +340,7 @@ export const STAFFS_2014: Equipment[] = [
       [
         "Le bâton récupère 1d6 + 4 charges dépensées chaque jour à l'aube. Si vous dépensez la dernière charge, lancez un d20. Sur un 1, un essaim d'insectes dévore et détruit le bâton, puis se disperse.",
         "<strong>Sorts.</strong> Lorsque vous tenez le bâton, vous pouvez utiliser une action pour dépenser certaines de ses charges afin de lancer l'un des sorts suivants, en utilisant votre DC de sauvegarde de sort: Insecte géant (4 charges) ou Fléau d'insectes (5 charges).",
+        "<strong>Nuage d'insectes.</strong> Lorsque vous tenez le bâton, vous pouvez utiliser une action et dépenser 1 charge pour provoquer la propagation d'un essaim d'insectes volants inoffensifs dans un rayon de 30 pieds autour de vous. Les insectes restent pendant 10 minutes, rendant la zone fortement obscurcie pour les créatures autres que vous. L'essaim se déplace avec vous, restant centré sur vous. Un vent d'au moins 10 miles par heure disperse l'essaim et met fin à l'effet.",
       ],
       {
         condition: (character) =>
@@ -328,7 +364,7 @@ export const STAFFS_2014: Equipment[] = [
     },
     spells: [
       { name: SpellName.GIANT_INSECT, cost: 4 },
-      { name: SpellName.INSECT_PLAGUE, cost: 5 },
+      { name: SpellName.INSECT_PLAGUE, cost: 5, useSpellcastingModifier: true },
     ],
   },
   {
@@ -409,31 +445,58 @@ export const STAFFS_2014: Equipment[] = [
     attackBonus: 2,
     damageBonus: 2,
     spellAttackBonus: 2,
+    spellSavingThrowAdvantage: true,
     uses: {
       amount: 50,
       recharge: SlotRecharge.DAY,
       rechargeAmount: rechargeChargesBasedOnDiceRoll(6, 2, 4),
     },
     spells: [
-      { name: SpellName.CONJURE_ELEMENTAL, cost: 7 },
-      { name: SpellName.DISPEL_MAGIC, cost: 3 },
-      { name: SpellName.FIREBALL, cost: 7, targetLevel: 7 },
-      { name: SpellName.FLAMING_SPHERE, cost: 2 },
-      { name: SpellName.ICE_STORM, cost: 4 },
-      { name: SpellName.INVISIBILITY, cost: 2 },
-      { name: SpellName.KNOCK, cost: 2 },
-      { name: SpellName.LIGHTNING_BOLT, cost: 7, targetLevel: 7 },
-      { name: SpellName.PASSWALL, cost: 5 },
-      { name: SpellName.PLANE_SHIFT, cost: 7 },
-      { name: SpellName.TELEKINESIS, cost: 5 },
-      { name: SpellName.WALL_OF_FIRE, cost: 4 },
-      { name: SpellName.WEB, cost: 2 },
-      { name: SpellName.ARCANE_LOCK, cost: 0 },
-      { name: SpellName.DETECT_MAGIC, cost: 0 },
-      { name: SpellName.ENLARGE_REDUCE, cost: 0 },
-      { name: SpellName.LIGHT, cost: 0 },
-      { name: SpellName.MAGE_HAND, cost: 0 },
-      { name: SpellName.PROTECTION_FROM_EVIL_AND_GOOD, cost: 0 },
+      {
+        name: SpellName.CONJURE_ELEMENTAL,
+        cost: 7,
+        useSpellcastingModifier: true,
+      },
+      { name: SpellName.DISPEL_MAGIC, cost: 3, useSpellcastingModifier: true },
+      {
+        name: SpellName.FIREBALL,
+        cost: 7,
+        targetLevel: 7,
+        useSpellcastingModifier: true,
+      },
+      {
+        name: SpellName.FLAMING_SPHERE,
+        cost: 2,
+        useSpellcastingModifier: true,
+      },
+      { name: SpellName.ICE_STORM, cost: 4, useSpellcastingModifier: true },
+      { name: SpellName.INVISIBILITY, cost: 2, useSpellcastingModifier: true },
+      { name: SpellName.KNOCK, cost: 2, useSpellcastingModifier: true },
+      {
+        name: SpellName.LIGHTNING_BOLT,
+        cost: 7,
+        targetLevel: 7,
+        useSpellcastingModifier: true,
+      },
+      { name: SpellName.PASSWALL, cost: 5, useSpellcastingModifier: true },
+      { name: SpellName.PLANE_SHIFT, cost: 7, useSpellcastingModifier: true },
+      { name: SpellName.TELEKINESIS, cost: 5, useSpellcastingModifier: true },
+      { name: SpellName.WALL_OF_FIRE, cost: 4, useSpellcastingModifier: true },
+      { name: SpellName.WEB, cost: 2, useSpellcastingModifier: true },
+      { name: SpellName.ARCANE_LOCK, cost: 0, useSpellcastingModifier: true },
+      { name: SpellName.DETECT_MAGIC, cost: 0, useSpellcastingModifier: true },
+      {
+        name: SpellName.ENLARGE_REDUCE,
+        cost: 0,
+        useSpellcastingModifier: true,
+      },
+      { name: SpellName.LIGHT, cost: 0, useSpellcastingModifier: true },
+      { name: SpellName.MAGE_HAND, cost: 0, useSpellcastingModifier: true },
+      {
+        name: SpellName.PROTECTION_FROM_EVIL_AND_GOOD,
+        cost: 0,
+        useSpellcastingModifier: true,
+      },
     ],
   },
   {
@@ -468,7 +531,6 @@ export const STAFFS_2014: Equipment[] = [
       [
         "This staff can be wielded as a magic quarterstaff that grants a +2 bonus to attack and damage rolls made with it. While holding it, you have a +2 bonus to spell attack rolls.",
         "The staff has 10 charges for the following properties. It regains 1d6 + 4 expended charges daily at dawn. If you expend the last charge, roll a d20. On a 1, the staff loses its properties and becomes a nonmagical quarterstaff.",
-        "<strong>Spell Absorption.</strong> While holding the staff, you have advantage on saving throws against spells. In addition, you can use your reaction when another creature casts a spell that targets only you. If you do, the staff absorbs the magic of the spell, canceling its effect and gaining a number of charges equal to the absorbed spell's level. However, if doing so brings the staff's total number of charges above 50, the staff explodes as if you activated its retributive strike (see below).",
         "<strong>Spells.</strong> You can use an action to expend 1 or more of the staff's charges to cast one of the following spells from it, using your spell save DC: Animal Friendship (2 charges), Awaken (5 charges), Barkskin (2 charges), Locate Animals or Plants (2 charges), Speak With Animals (1 charges), Speak With Plants (1 charges), or Wall of Thorns (6 charges).",
         "You can also use an action to cast the pass without trace spell from the staff without using any charges.",
         "<strong>Tree Form.</strong> You can use an action to plant one end of the staff in fertile earth and expend 1 charge to transform the staff into a healthy tree. The tree is 60 feet tall and has a 5-foot-diameter trunk, and its branches at the top spread out in a 20-foot radius. The tree appears ordinary but radiates a faint aura of transmutation magic if targeted by detect magic. While touching the tree and using another action to speak its command word, you return the staff to its normal form. Any creature in the tree falls when it reverts to a staff.",
@@ -476,7 +538,6 @@ export const STAFFS_2014: Equipment[] = [
       [
         "Ce bâton peut être utilisé comme un bâton magique qui confère un bonus de +2 aux jets d'attaque et de dégâts effectués avec lui. Lorsque vous le tenez, vous bénéficiez d'un bonus de +2 aux jets d'attaque de sorts.",
         "Le bâton possède 10 charges pour les propriétés suivantes. Il récupère 1d6 + 4 charges dépensées chaque jour à l'aube. Si vous dépensez la dernière charge, lancez un d20. Sur un 1, le bâton perd ses propriétés et devient un bâton non magique.",
-        "<strong>Absorption de sorts.</strong> Lorsque vous tenez le bâton, vous avez un avantage aux jets de sauvegarde contre les sorts. De plus, vous pouvez utiliser votre réaction lorsqu'une autre créature lance un sort qui vous cible uniquement. Dans ce cas, le bâton absorbe la magie du sort, annulant son effet et gagnant un nombre de charges égal au niveau du sort absorbé. Cependant, si cela porte le nombre total de charges du bâton à plus de 50, le bâton explose comme si vous aviez activé sa frappe punitive (voir ci-dessous).",
         "<strong>Sorts.</strong> Vous pouvez utiliser une action pour dépenser 1 ou plusieurs charges du bâton afin de lancer l'un des sorts suivants, en utilisant votre DC de sauvegarde de sort: Amitié avec les animaux (2 charges), Éveil (5 charges), Peau d'écorce (2 charges), Localiser des animaux ou des plantes (2 charges), Parler aux animaux (1 charge), Parler aux plantes (1 charge) ou Mur d'épines (6 charges).",
         "Vous pouvez également utiliser Une action pour lancer le sort Passage sans trace à partir du bâton sans utiliser de charges.",
         "<strong>Forme d'arbre.</strong> Vous pouvez utiliser une action pour planter une extrémité du bâton dans une terre fertile et dépenser 1 charge pour transformer le bâton en un arbre vigoureux. L'arbre mesure 60 pieds de haut et son tronc a un diamètre de 5 pieds. Ses branches supérieures s'étendent sur un rayon de 20 pieds. L'arbre paraît ordinaire, mais il dégage une faible aura de magie de transmutation s'il est ciblé par Détection de la magie. En touchant l'arbre et en utilisant une autre action pour prononcer son mot de commande, vous reprenez la forme normale du bâton. Toute créature se trouvant dans l'arbre tombe lorsqu'il reprend sa forme de bâton.",

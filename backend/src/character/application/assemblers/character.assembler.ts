@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { CharacterDto } from '../dtos/character.dto';
 import { Character } from 'src/character/domain/character';
 import { CharacterStatsService } from '../character-stats.service';
+import { CharacterDto } from '../dtos/character.dto';
 
 @Injectable()
 export class CharacterAssembler {
@@ -26,15 +26,13 @@ export class CharacterAssembler {
       character.preferences,
       character.healthPoints,
       this.characterStatsService.getHitDice(character.classes),
+      character.hitDiceUsed,
       character.choices,
-      character.proficiencies,
+      this.characterStatsService.getProficiencies(character),
       character.spells,
       character.spellbook,
-      this.characterStatsService.calculateAbilityScores(
-        character.choices,
-        character.abilityScores,
-      ),
-      character.darkvision,
+      this.characterStatsService.calculateAbilityScores(character),
+      character.sight,
       character.conditionAdvantage,
       this.characterStatsService.getClassConditionModifiers(character),
       Array.from(
@@ -52,12 +50,17 @@ export class CharacterAssembler {
         character,
         'damageImmunity',
       ),
+      this.characterStatsService.calculateSpeed(character),
       character.diceGroups,
+      character.actionUsages,
+      character.spellSlotUsages,
       character.inventoryId,
+      character.characterSheetId,
+      character.additionalFeats,
       character.abilityGenerationMethod,
       character.species,
-      this.characterStatsService.calculateSpeed(character),
       character.size,
+      character.appearance,
     );
   }
 

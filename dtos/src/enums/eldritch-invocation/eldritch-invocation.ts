@@ -1,20 +1,37 @@
-import DescriptionText from "~dtos/utils/DescriptionText";
-import { EldritchInvocationName } from "./eldritch-invocation-name";
-import { PactBoon } from "../pact-boon";
-import { Character } from "~dtos/dto/character-dto";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
+import { Character } from "~dtos/dto/character-dto";
+import { ActionGrant } from "~dtos/types/action-grant";
+import { OptionEffects, SpellGrant } from "~dtos/types/feature-effects.type";
+import DescriptionText from "~dtos/utils/DescriptionText";
+import { Ability } from "../ability";
 import { ClassName } from "../class-name";
-import { LimitedUse } from "~dtos/types/limited-use";
+import { PactBoon } from "../pact-boon";
+import { SightType } from "../sight-type";
+import { SkillName } from "../skill-name";
 import { SlotRecharge } from "../slot-recharge";
+import { TimeUnit } from "../time-unit";
+import { EldritchInvocationName } from "./eldritch-invocation-name";
 
-export interface EldritchInvocation extends DescriptionText {
+export interface EldritchInvocation extends DescriptionText, OptionEffects {
   name: EldritchInvocationName;
   prerequisities?: (character: Character) => boolean;
-  uses?: LimitedUse;
+  actionGrants?: ActionGrant[];
 }
 
+const atWill = (spellName: SpellName): SpellGrant => ({
+  spellName,
+  casting: { kind: "atWill" },
+});
+
+const withPactSlot = (spellName: SpellName): SpellGrant => ({
+  spellName,
+  casting: { kind: "pactSlot" },
+});
+
 const meetsEldritchBlastCondition = (character: Character) =>
-  character.spells.some((spell) => spell.name === SpellName.ELDRITCH_BLAST) ||
+  character.spells.some(
+    ({ spell }) => spell.name === SpellName.ELDRITCH_BLAST,
+  ) ||
   [character.choices.classSelection, character.choices.species]
     .flat()
     .some((choice) => choice.value === SpellName.ELDRITCH_BLAST);
@@ -36,6 +53,9 @@ const meetsPactCondition = (character: Character, pact: PactBoon) => {
 export const AGONIZING_BLAST: EldritchInvocation = {
   name: EldritchInvocationName.AGONIZING_BLAST,
   prerequisities: meetsEldritchBlastCondition,
+  spellModifiers: [
+    { spellName: SpellName.ELDRITCH_BLAST, damageAbility: Ability.CHARISMA },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -58,6 +78,7 @@ export const AGONIZING_BLAST: EldritchInvocation = {
 
 export const ARMOR_OF_SHADOWS: EldritchInvocation = {
   name: EldritchInvocationName.ARMOR_OF_SHADOWS,
+  spellGrants: [atWill(SpellName.MAGE_ARMOR)],
   descriptionEn: {
     paragraphs: [
       {
@@ -81,6 +102,7 @@ export const ARMOR_OF_SHADOWS: EldritchInvocation = {
 export const ASCENDANT_STEP: EldritchInvocation = {
   name: EldritchInvocationName.ASCENDANT_STEP,
   prerequisities: (character) => meetsLevelCondition(character, 9),
+  spellGrants: [atWill(SpellName.LEVITATE)],
   descriptionEn: {
     paragraphs: [
       {
@@ -103,6 +125,7 @@ export const ASCENDANT_STEP: EldritchInvocation = {
 
 export const BEAST_SPEECH: EldritchInvocation = {
   name: EldritchInvocationName.BEAST_SPEECH,
+  spellGrants: [atWill(SpellName.SPEAK_WITH_ANIMALS)],
   descriptionEn: {
     paragraphs: [
       {
@@ -125,6 +148,7 @@ export const BEAST_SPEECH: EldritchInvocation = {
 
 export const BEGUILING_INFLUENCE: EldritchInvocation = {
   name: EldritchInvocationName.BEGUILING_INFLUENCE,
+  skills: [SkillName.DECEPTION, SkillName.PERSUASION],
   descriptionEn: {
     paragraphs: [
       {
@@ -149,11 +173,12 @@ export const BEWITCHING_WHISPERS: EldritchInvocation = {
   name: EldritchInvocationName.BEWITCHING_WHISPERS,
   prerequisities: (character) => meetsLevelCondition(character, 7),
   uses: { amount: 1, recharge: SlotRecharge.LONG_REST, rechargeAmount: "all" },
+  spellGrants: [withPactSlot(SpellName.COMPULSION)],
   descriptionEn: {
     paragraphs: [
       {
         content: [
-          "You can cast compulsion once using a warlock spell slot. You can’t do so again until you finish a long rest.",
+          "You can cast Compulsion once using a warlock spell slot. You can’t do so again until you finish a long rest.",
         ],
       },
     ],
@@ -162,7 +187,7 @@ export const BEWITCHING_WHISPERS: EldritchInvocation = {
     paragraphs: [
       {
         content: [
-          "Vous pouvez lancer contrainte une fois en utilisant un emplacement de sort de démoniste. Vous ne pouvez pas le faire à nouveau avant d'avoir terminé un long repos.",
+          "Vous pouvez lancer Contrainte une fois en utilisant un emplacement de sort de démoniste. Vous ne pouvez pas le faire à nouveau avant d'avoir terminé un long repos.",
         ],
       },
     ],
@@ -199,7 +224,7 @@ export const CHAINS_OF_CARCERI: EldritchInvocation = {
   prerequisities: (character) =>
     meetsLevelCondition(character, 15) &&
     meetsPactCondition(character, PactBoon.CHAIN),
-  uses: { amount: 1, recharge: SlotRecharge.LONG_REST, rechargeAmount: "all" },
+  spellGrants: [atWill(SpellName.HOLD_MONSTER)],
   descriptionEn: {
     paragraphs: [
       {
@@ -222,6 +247,12 @@ export const CHAINS_OF_CARCERI: EldritchInvocation = {
 
 export const DEVILS_SIGHT: EldritchInvocation = {
   name: EldritchInvocationName.DEVILS_SIGHT,
+  sight: {
+    [SightType.BLINDSIGHT]: 0,
+    [SightType.DARKVISION]: 120,
+    [SightType.TREMORSENSE]: 0,
+    [SightType.TRUESIGHT]: 0,
+  },
   descriptionEn: {
     paragraphs: [
       {
@@ -246,11 +277,12 @@ export const DREADFUL_WORD: EldritchInvocation = {
   name: EldritchInvocationName.DREADFUL_WORD,
   prerequisities: (character) => meetsLevelCondition(character, 7),
   uses: { amount: 1, recharge: SlotRecharge.LONG_REST, rechargeAmount: "all" },
+  spellGrants: [withPactSlot(SpellName.CONFUSION)],
   descriptionEn: {
     paragraphs: [
       {
         content: [
-          "You can cast confusion once using a warlock spell slot. You can’t do so again until you finish a long rest.",
+          "You can cast Confusion once using a warlock spell slot. You can’t do so again until you finish a long rest.",
         ],
       },
     ],
@@ -268,11 +300,12 @@ export const DREADFUL_WORD: EldritchInvocation = {
 
 export const ELDRITCH_SIGHT: EldritchInvocation = {
   name: EldritchInvocationName.ELDRITCH_SIGHT,
+  spellGrants: [atWill(SpellName.DETECT_MAGIC)],
   descriptionEn: {
     paragraphs: [
       {
         content: [
-          "You can cast detect magic at will, without expending a spell slot.",
+          "You can cast Detect Magic at will, without expending a spell slot.",
         ],
       },
     ],
@@ -291,10 +324,11 @@ export const ELDRITCH_SIGHT: EldritchInvocation = {
 export const ELDRITCH_SPEAR: EldritchInvocation = {
   name: EldritchInvocationName.ELDRITCH_SPEAR,
   prerequisities: meetsEldritchBlastCondition,
+  spellModifiers: [{ spellName: SpellName.ELDRITCH_BLAST, range: 300 }],
   descriptionEn: {
     paragraphs: [
       {
-        content: ["When you cast eldritch blast, its range is 300 feet."],
+        content: ["When you cast Eldritch Blast, its range is 300 feet."],
       },
     ],
   },
@@ -329,11 +363,12 @@ export const EYE_OF_THE_RUNE_KEEPER: EldritchInvocation = {
 
 export const FIENDISH_VIGOR: EldritchInvocation = {
   name: EldritchInvocationName.FIENDISH_VIGOR,
+  spellGrants: [atWill(SpellName.FALSE_LIFE)],
   descriptionEn: {
     paragraphs: [
       {
         content: [
-          "You can cast false life on yourself at will as a 1st-level spell, without expending a spell slot or material components.",
+          "You can cast False Life on yourself at will as a 1st-level spell, without expending a spell slot or material components.",
         ],
       },
     ],
@@ -351,6 +386,19 @@ export const FIENDISH_VIGOR: EldritchInvocation = {
 
 export const GAZE_OF_TWO_MINDS: EldritchInvocation = {
   name: EldritchInvocationName.GAZE_OF_TWO_MINDS,
+  actionGrants: [
+    {
+      kind: "action",
+      nameEn: "Gaze of Two Minds",
+      nameFr: "Regard de deux esprits",
+      actionTime: TimeUnit.ACTION,
+      shortDescriptionEn:
+        "You can use your action to touch a willing humanoid and perceive through its senses until the end of your next turn. As long as the creature is on the same plane of existence as you, you can use your action on subsequent turns to maintain this connection, extending the duration until the end of your next turn. While perceiving through the other creature’s senses, you benefit from any special senses possessed by that creature, and you are blinded and deafened to your own surroundings.",
+      shortDescriptionFr:
+        "Vous pouvez utiliser votre action pour toucher un humanoïde consentant et percevoir grâce à ses sens jusqu'à la fin de votre prochain tour. Tant que la créature est sur le même plan d'existence que vous, vous pouvez utiliser votre action lors des tours suivants pour maintenir cette connexion, prolongeant ainsi la durée jusqu'à la fin de votre prochain tour. Pendant que vous percevez grâce aux sens de l'autre créature, vous bénéficiez de tous les sens spéciaux possédés par cette créature, et vous êtes aveuglé et assourdi par votre propre environnement.",
+      isGranted: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -398,11 +446,12 @@ export const LIFEDRINKER: EldritchInvocation = {
 
 export const MASK_OF_MANY_FACES: EldritchInvocation = {
   name: EldritchInvocationName.MASK_OF_MANY_FACES,
+  spellGrants: [atWill(SpellName.DISGUISE_SELF)],
   descriptionEn: {
     paragraphs: [
       {
         content: [
-          "You can cast disguise self at will, without expending a spell slot.",
+          "You can cast Disguise Self at will, without expending a spell slot.",
         ],
       },
     ],
@@ -421,11 +470,12 @@ export const MASK_OF_MANY_FACES: EldritchInvocation = {
 export const MASTER_OF_MYRIAD_FORMS: EldritchInvocation = {
   name: EldritchInvocationName.MASTER_OF_MYRIAD_FORMS,
   prerequisities: (character) => meetsLevelCondition(character, 15),
+  spellGrants: [atWill(SpellName.ALTER_SELF)],
   descriptionEn: {
     paragraphs: [
       {
         content: [
-          "You can cast alter self at will, without expending a spell slot.",
+          "You can cast Alter Self at will, without expending a spell slot.",
         ],
       },
     ],
@@ -445,11 +495,12 @@ export const MINIONS_OF_CHAOS: EldritchInvocation = {
   name: EldritchInvocationName.MINIONS_OF_CHAOS,
   prerequisities: (character) => meetsLevelCondition(character, 9),
   uses: { amount: 1, recharge: SlotRecharge.LONG_REST, rechargeAmount: "all" },
+  spellGrants: [withPactSlot(SpellName.CONJURE_ELEMENTAL)],
   descriptionEn: {
     paragraphs: [
       {
         content: [
-          "You can cast conjure elemental once using a warlock spell slot. You can’t do so again until you finish a long rest.",
+          "You can cast Conjure Elemental once using a warlock spell slot. You can’t do so again until you finish a long rest.",
         ],
       },
     ],
@@ -469,11 +520,12 @@ export const MIRE_THE_MIND: EldritchInvocation = {
   name: EldritchInvocationName.MIRE_THE_MIND,
   prerequisities: (character) => meetsLevelCondition(character, 5),
   uses: { amount: 1, recharge: SlotRecharge.LONG_REST, rechargeAmount: "all" },
+  spellGrants: [withPactSlot(SpellName.SLOW)],
   descriptionEn: {
     paragraphs: [
       {
         content: [
-          "You can cast slow once using a warlock spell slot. You can’t do so again until you finish a long rest.",
+          "You can cast Slow once using a warlock spell slot. You can’t do so again until you finish a long rest.",
         ],
       },
     ],
@@ -491,11 +543,12 @@ export const MIRE_THE_MIND: EldritchInvocation = {
 
 export const MISTY_VISION: EldritchInvocation = {
   name: EldritchInvocationName.MISTY_VISION,
+  spellGrants: [atWill(SpellName.SILENT_IMAGE)],
   descriptionEn: {
     paragraphs: [
       {
         content: [
-          "You can cast silent image at will, without expending a spell slot or material components.",
+          "You can cast Silent Image at will, without expending a spell slot or material components.",
         ],
       },
     ],
@@ -514,6 +567,19 @@ export const MISTY_VISION: EldritchInvocation = {
 export const ONE_WITH_SHADOWS: EldritchInvocation = {
   name: EldritchInvocationName.ONE_WITH_SHADOWS,
   prerequisities: (character) => meetsLevelCondition(character, 5),
+  actionGrants: [
+    {
+      kind: "action",
+      nameEn: "One with Shadows",
+      nameFr: "Maître des ombres",
+      actionTime: TimeUnit.ACTION,
+      shortDescriptionEn:
+        "When you are in an area of dim light or darkness, you can use your action to become invisible until you move or take an action or a reaction.",
+      shortDescriptionFr:
+        "Lorsque vous vous trouvez dans une zone de faible luminosité ou d'obscurité, vous pouvez utiliser votre action pour devenir invisible jusqu'à ce que vous bougiez ou que vous effectuiez une action ou une réaction.",
+      isGranted: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -537,11 +603,12 @@ export const ONE_WITH_SHADOWS: EldritchInvocation = {
 export const OTHERWORDLY_LEAP: EldritchInvocation = {
   name: EldritchInvocationName.OTHERWORDLY_LEAP,
   prerequisities: (character) => meetsLevelCondition(character, 9),
+  spellGrants: [atWill(SpellName.JUMP)],
   descriptionEn: {
     paragraphs: [
       {
         content: [
-          "You can cast jump on yourself at will, without expending a spell slot or material components.",
+          "You can cast Jump on yourself at will, without expending a spell slot or material components.",
         ],
       },
     ],
@@ -564,7 +631,7 @@ export const REPELLING_BLAST: EldritchInvocation = {
     paragraphs: [
       {
         content: [
-          "When you hit a creature with eldritch blast, you can push the creature up to 10 feet away from you in a straight line.",
+          "When you hit a creature with Eldritch Blast, you can push the creature up to 10 feet away from you in a straight line.",
         ],
       },
     ],
@@ -584,11 +651,12 @@ export const SCULPTOR_OF_FLESH: EldritchInvocation = {
   name: EldritchInvocationName.SCULPTOR_OF_FLESH,
   prerequisities: (character) => meetsLevelCondition(character, 7),
   uses: { amount: 1, recharge: SlotRecharge.LONG_REST, rechargeAmount: "all" },
+  spellGrants: [withPactSlot(SpellName.POLYMORPH)],
   descriptionEn: {
     paragraphs: [
       {
         content: [
-          "You can cast polymorph once using a warlock spell slot. You can’t do so again until you finish a long rest.",
+          "You can cast Polymorph once using a warlock spell slot. You can’t do so again until you finish a long rest.",
         ],
       },
     ],
@@ -608,11 +676,12 @@ export const SIGN_OF_ILL_OMEN: EldritchInvocation = {
   name: EldritchInvocationName.SIGN_OF_ILL_OMEN,
   prerequisities: (character) => meetsLevelCondition(character, 5),
   uses: { amount: 1, recharge: SlotRecharge.LONG_REST, rechargeAmount: "all" },
+  spellGrants: [withPactSlot(SpellName.BESTOW_CURSE)],
   descriptionEn: {
     paragraphs: [
       {
         content: [
-          "You can cast bestow curse once using a warlock spell slot. You can’t do so again until you finish a long rest.",
+          "You can cast Bestow Curse once using a warlock spell slot. You can’t do so again until you finish a long rest.",
         ],
       },
     ],
@@ -631,6 +700,7 @@ export const SIGN_OF_ILL_OMEN: EldritchInvocation = {
 export const THIEF_OF_FIVE_FATES: EldritchInvocation = {
   name: EldritchInvocationName.THIEF_OF_FIVE_FATES,
   uses: { amount: 1, recharge: SlotRecharge.LONG_REST, rechargeAmount: "all" },
+  spellGrants: [withPactSlot(SpellName.BANE)],
   descriptionEn: {
     paragraphs: [
       {
@@ -656,6 +726,19 @@ export const THIRSTING_BLADE: EldritchInvocation = {
   prerequisities: (character) =>
     meetsLevelCondition(character, 5) &&
     meetsPactCondition(character, PactBoon.BLADE),
+  actionGrants: [
+    {
+      kind: "action",
+      nameEn: "Thirsting Blade",
+      nameFr: "Lame de soif",
+      actionTime: TimeUnit.SPECIAL,
+      shortDescriptionEn:
+        "You can attack with your pact weapon twice, instead of once, whenever you take the Attack action on your turn.",
+      shortDescriptionFr:
+        "Vous pouvez attaquer avec votre arme de pacte deux fois, au lieu d'une, à chaque fois que vous effectuez l'action Attaquer pendant votre tour.",
+      isGranted: true,
+    },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -679,11 +762,12 @@ export const THIRSTING_BLADE: EldritchInvocation = {
 export const VISIONS_OF_DISTANT_REALMS: EldritchInvocation = {
   name: EldritchInvocationName.VISIONS_OF_DISTANT_REALMS,
   prerequisities: (character) => meetsLevelCondition(character, 15),
+  spellGrants: [atWill(SpellName.ARCANE_EYE)],
   descriptionEn: {
     paragraphs: [
       {
         content: [
-          "You can cast arcane eye at will, without expending a spell slot.",
+          "You can cast Arcane Eye at will, without expending a spell slot.",
         ],
       },
     ],
@@ -725,11 +809,12 @@ export const VOICE_OF_THE_CHAIN_MASTER: EldritchInvocation = {
 export const WHISPERS_OF_THE_GRAVE: EldritchInvocation = {
   name: EldritchInvocationName.WHISPERS_OF_THE_GRAVE,
   prerequisities: (character) => meetsLevelCondition(character, 9),
+  spellGrants: [atWill(SpellName.SPEAK_WITH_DEAD)],
   descriptionEn: {
     paragraphs: [
       {
         content: [
-          "You can cast speak with dead at will, without expending a spell slot.",
+          "You can cast Speak with Dead at will, without expending a spell slot.",
         ],
       },
     ],

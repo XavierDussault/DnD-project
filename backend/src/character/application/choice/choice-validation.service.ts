@@ -1,14 +1,16 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { Character, Choices, Choice } from 'src/character/domain/character';
-import { ClassName } from '~dtos/enums/class-name';
+import { Character, Choice, Choices } from 'src/character/domain/character';
+import { RITUAL_SPELLS_OPTION_TYPE } from '~dtos/constants/spells/spell.options';
 import { ClassFeatureName } from '~dtos/enums/class-feature-name';
+import { ClassName } from '~dtos/enums/class-name';
 import { ELDRITCH_INVOCATIONS } from '~dtos/enums/eldritch-invocation/eldritch-invocation';
-import { SubClassFeatureName } from '~dtos/enums/subclass-feature-name';
+import { EldritchInvocationName } from '~dtos/enums/eldritch-invocation/eldritch-invocation-name';
 import { ELEMENT_DISCIPLINES } from '~dtos/enums/four-elements-disciplines/four-elements-disciplines';
-import { FeatChoiceHandler } from './choice-handlers/feats-choice.handler';
-import { getReferenceClass } from '../character.utils';
-import { CharacterStatsService } from '../character-stats.service';
+import { SubClassFeatureName } from '~dtos/enums/subclass-feature-name';
+import { getReferenceClass } from '~dtos/utils/classNameUtils';
 import { getReferenceFeat } from '~dtos/utils/speciesUtils';
+import { CharacterStatsService } from '../character-stats.service';
+import { FeatChoiceHandler } from './choice-handlers/feats-choice.handler';
 
 @Injectable()
 export class ChoiceValidationService {
@@ -22,19 +24,18 @@ export class ChoiceValidationService {
   removeInvalidChoices(character: Character) {
     const validationCharacter: Character = {
       ...character,
-      abilityScores: this.statsService.calculateAbilityScores(
-        character.choices,
-        character.abilityScores,
-      ),
+      abilityScores: this.statsService.calculateAbilityScores(character),
     };
-
-    const { matchingClass } = getReferenceClass(character, ClassName.MONK);
 
     this.clearFeatChoices(validationCharacter, 'classSelection');
     this.clearFeatChoices(validationCharacter, 'species');
 
     character.choices = validationCharacter.choices;
 
+    const { matchingClass } = getReferenceClass(
+      { ...character, hitDice: [], name: '' },
+      ClassName.MONK,
+    );
     character.choices.classSelection = character.choices.classSelection.filter(
       (choice) => {
         return (
@@ -47,9 +48,23 @@ export class ChoiceValidationService {
         );
       },
     );
+    this.removeOrphanedRitualSpells(character);
     character.choices.species = character.choices.species.filter((choice) => {
       return this.meetsFeatConditions(validationCharacter, choice);
     });
+  }
+
+  removeOrphanedRitualSpells(character: Character) {
+    const hasRitualBook = character.choices.classSelection.some(
+      ({ value }) => value === EldritchInvocationName.BOOK_OF_ANCIENT_SECRETS,
+    );
+
+    if (!hasRitualBook) {
+      character.choices.classSelection =
+        character.choices.classSelection.filter(
+          ({ id }) => !id.startsWith(`${RITUAL_SPELLS_OPTION_TYPE}.`),
+        );
+    }
   }
 
   private meetsEldritchInvocationConditions(
@@ -65,8 +80,8 @@ export class ChoiceValidationService {
     );
 
     return (
-      chosenInvocations.prerequisities === undefined ||
-      chosenInvocations.prerequisities({
+      chosenInvocations?.prerequisities === undefined ||
+      chosenInvocations?.prerequisities({
         ...character,
         name: character.name ?? '',
         hitDice: [],
@@ -88,7 +103,8 @@ export class ChoiceValidationService {
     );
 
     return (
-      chosenDiscipline.level === undefined || chosenDiscipline.level <= newLevel
+      chosenDiscipline?.level === undefined ||
+      chosenDiscipline.level <= newLevel
     );
   }
 
@@ -100,8 +116,8 @@ export class ChoiceValidationService {
     const referenceFeat = getReferenceFeat(choice.value);
 
     return (
-      !referenceFeat.prerequesite ||
-      referenceFeat.prerequesite.condition({
+      !referenceFeat?.prerequesite ||
+      referenceFeat?.prerequesite.condition({
         ...character,
         name: character.name ?? '',
         hitDice: [],

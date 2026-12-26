@@ -1,9 +1,10 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
+import { SubClass } from "~dtos/types/character-class.type";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 
 export const THE_FIEND: SubClass = {
@@ -54,6 +55,19 @@ export const THE_FIEND: SubClass = {
     {
       name: SubClassFeatureName.DARK_ONES_OWN_LUCK,
       levels: [6],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Dark One's Own Luck",
+          nameFr: "Chance du ténébreux",
+          actionTime: TimeUnit.SPECIAL,
+          shortDescriptionEn:
+            "You can call on your patron to alter fate in your favor. When you make an ability check or a saving throw, you can use this feature to add a d10 to your roll. You can do so after seeing the initial roll but before any of the roll's effects occur.",
+          shortDescriptionFr:
+            "Vous pouvez invoquer votre protecteur pour influencer votre destin en votre faveur. Lors d'un test de caractéristique ou d'un jet de sauvegarde, vous pouvez utiliser cette capacité pour ajouter un d10 à votre jet. Vous pouvez le faire après avoir vu le jet initial, mais avant que ses effets ne se produisent.",
+          isGranted: true,
+        },
+      ],
       uses: {
         amount: 1,
         recharge: SlotRecharge.SHORT_REST,
@@ -105,6 +119,19 @@ export const THE_FIEND: SubClass = {
     {
       name: SubClassFeatureName.HURL_THROUGH_HELL,
       levels: [14],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Hurl Through Hell",
+          nameFr: "Traversée des enfers",
+          actionTime: TimeUnit.SPECIAL,
+          shortDescriptionEn:
+            "You can use this feature to instantly transport a creature you hit with an attack through the lower planes. The creature disappears and hurtles through a nightmare landscape. At the end of your next turn, the target returns to the space it previously occupied, or the nearest unoccupied space. If the target is not a fiend, it takes 10d10 psychic damage as it reels from its horrific experience.",
+          shortDescriptionFr:
+            "Vous pouvez utiliser cette capacité pour transporter instantanément une créature que vous touchez avec une attaque à travers les plans inférieurs. La créature disparaît et fonce à travers un paysage cauchemardesque. À la fin de votre prochain tour, la cible retourne à l'emplacement qu'elle occupait précédemment, ou à l'emplacement libre le plus proche. Si la cible n'est pas un démon, elle subit 10d10 dégâts psychiques tandis qu'elle se remet de son horrible expérience.",
+          isGranted: true,
+        },
+      ],
       uses: {
         amount: 1,
         recharge: SlotRecharge.LONG_REST,

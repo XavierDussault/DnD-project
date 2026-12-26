@@ -17,6 +17,7 @@ export default interface FormsText {
     expertise: string;
     metamagic: string;
     spell: string;
+    ritualSpells: string;
     defaultOption: string;
   };
   details: string;

@@ -1,14 +1,16 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { Character } from '../../domain/character';
-import { ClassName } from '~dtos/enums/class-name';
-import { UpdateHpRequest } from '../../api/requests/update-hp-request';
-import { CharacterProficiencyService } from '../character-proficiencies.service';
-import { SpellRequest } from '../../api/requests/spell-request';
-import { findReferenceSpell } from '~dtos/utils/spellsUtils';
-import { CharacterSpellService } from './spells/character-spells.service';
-import { CharacterChoiceService } from '../choice/character-choices.service';
 import { XP_TABLE } from '~dtos/constants/xp-table';
-import { getReferenceClass } from '../character.utils';
+import { ClassName } from '~dtos/enums/class-name';
+import { CharacterClass } from '~dtos/types/character-class.type';
+import { getReferenceClass } from '~dtos/utils/classNameUtils';
+import { findReferenceSpell } from '~dtos/utils/spellsUtils';
+import { SpellRequest } from '../../api/requests/spell-request';
+import { UpdateHpRequest } from '../../api/requests/update-hp-request';
+import { Character } from '../../domain/character';
+import { CharacterActionUsageService } from '../character-action-usage.service';
+import { CharacterProficiencyService } from '../character-proficiencies.service';
+import { CharacterChoiceService } from '../choice/character-choices.service';
+import { CharacterSpellService } from './spells/character-spells.service';
 @Injectable()
 export class CharacterClassSelectionService {
   constructor(
@@ -18,6 +20,8 @@ export class CharacterClassSelectionService {
     private readonly proficiencyService: CharacterProficiencyService,
     @Inject(CharacterSpellService)
     private readonly spellService: CharacterSpellService,
+    @Inject(CharacterActionUsageService)
+    private readonly actionUsageService: CharacterActionUsageService,
   ) {}
 
   async addCharacterClass(
@@ -25,7 +29,11 @@ export class CharacterClassSelectionService {
     className: ClassName,
     edition: number,
   ) {
-    const { referenceClass } = getReferenceClass(character, className, edition);
+    const { referenceClass } = getReferenceClass(
+      { ...character, hitDice: [], name: '' },
+      className,
+      edition,
+    );
     character.classes = [
       ...character.classes,
       { name: className, level: 1, edition },
@@ -38,6 +46,7 @@ export class CharacterClassSelectionService {
       0,
     );
     this.updateCharacterXp(character, XP_TABLE[totalClassLevel - 1]);
+    this.actionUsageService.reconcileCharacterActionUsages(character);
   }
 
   async updateCharacterXp(character: Character, xp: number) {
@@ -60,7 +69,7 @@ export class CharacterClassSelectionService {
     newLevel: number,
   ) {
     const { matchingClass, referenceClass } = getReferenceClass(
-      character,
+      { ...character, hitDice: [], name: '' },
       className,
     );
 
@@ -88,6 +97,7 @@ export class CharacterClassSelectionService {
         newLevel,
       );
     }
+    this.actionUsageService.reconcileCharacterActionUsages(character);
 
     const totalClassLevel = character.classes.reduce(
       (sum, classLevel) => sum + classLevel.level,
@@ -100,7 +110,10 @@ export class CharacterClassSelectionService {
   }
 
   async removeCharacterClass(character: Character, className: ClassName) {
-    const { referenceClass } = getReferenceClass(character, className);
+    const { referenceClass } = getReferenceClass(
+      { ...character, hitDice: [], name: '' },
+      className,
+    );
 
     character.classes = character.classes.filter(
       (characterClass) => characterClass.name !== className,
@@ -125,6 +138,7 @@ export class CharacterClassSelectionService {
     this.updateCharacterXp(character, XP_TABLE[totalClassLevel - 1] ?? 0);
 
     this.choiceService.removeInvalidChoices(character);
+    this.actionUsageService.reconcileResourceUsages(character);
   }
 
   async learnSpell(character: Character, request: SpellRequest) {
@@ -138,6 +152,7 @@ export class CharacterClassSelectionService {
       character.spellbook = this.spellService.addSpell(
         character.spellbook,
         request.name,
+        request.className,
       );
     }
 
@@ -145,6 +160,7 @@ export class CharacterClassSelectionService {
       character.spells = this.spellService.addSpell(
         character.spells,
         request.name,
+        request.className,
       );
     }
   }
@@ -154,11 +170,13 @@ export class CharacterClassSelectionService {
       character.spellbook = this.spellService.removeSpell(
         character.spellbook,
         request.name,
+        request.className,
       );
     }
     character.spells = this.spellService.removeSpell(
       character.spells,
       request.name,
+      request.className,
     );
 
     character.choices.classSelection = character.choices.classSelection.filter(

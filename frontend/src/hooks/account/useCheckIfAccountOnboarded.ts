@@ -1,6 +1,6 @@
-import { useLocation, useNavigate } from "react-router-dom";
-import { useEffect } from "react";
 import useMyAccount from "@/hooks/account/useMyAccount";
+import { useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 
 function useCheckIfAccountOnboarded() {
   const navigate = useNavigate();

@@ -1,17 +1,26 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { UpdateChoiceRequest } from '~dtos/requests/character/update-choice-request';
-import { CharacterProficiencyService } from '../character-proficiencies.service';
-import { Character, Choice } from '../../domain/character';
-import { findMaxSpellLevel, findReferenceSpell } from '~dtos/utils/spellsUtils';
-import { CharacterClass } from '~dtos/constants/classes/character-class';
+import { UpdateChoiceRequest } from 'src/character/api/requests/update-choice-request';
+import { UnhandledActionException } from 'src/errors/domain/unhandled-action-exception';
 import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
 import { Choices } from '~dtos/dto/character-dto';
-import { ChoiceHandler } from './choice-handlers/choice.handler';
-import { CHOICE_HANDLERS } from '../../choice-handler.token';
+import { ClassFeatureName } from '~dtos/enums/class-feature-name';
+import { ClassName } from '~dtos/enums/class-name';
+import { EldritchInvocationName } from '~dtos/enums/eldritch-invocation/eldritch-invocation-name';
+import { FightingStyleName } from '~dtos/enums/fighting-style-name';
 import { SubClassFeatureName } from '~dtos/enums/subclass-feature-name';
+import { CharacterClass } from '~dtos/types/character-class.type';
+import {
+  getFightingStyleCantripClass,
+  isFightingStyleCantripChoice,
+} from '~dtos/utils/fightingStyleUtils';
+import { findMaxSpellLevel, findReferenceSpell } from '~dtos/utils/spellsUtils';
+import { CHOICE_HANDLERS } from '../../choice-handler.token';
+import { Character, Choice } from '../../domain/character';
+import { CharacterActionUsageService } from '../character-action-usage.service';
+import { CharacterProficiencyService } from '../character-proficiencies.service';
+import { CharacterSpellService } from '../classSelection/spells/character-spells.service';
+import { ChoiceHandler } from './choice-handlers/choice.handler';
 import { ChoiceValidationService } from './choice-validation.service';
-import { UnhandledActionException } from 'src/errors/domain/unhandled-action-exception';
-import { DomainError } from 'src/errors/domain/domain-error';
 
 @Injectable()
 export class CharacterChoiceService {
@@ -22,6 +31,10 @@ export class CharacterChoiceService {
     private readonly proficiencyService: CharacterProficiencyService,
     @Inject(ChoiceValidationService)
     private readonly validationService: ChoiceValidationService,
+    @Inject(CharacterActionUsageService)
+    private readonly actionUsageService: CharacterActionUsageService,
+    @Inject(CharacterSpellService)
+    private readonly spellService: CharacterSpellService,
   ) {}
 
   updateCharacterChoice(character: Character, request: UpdateChoiceRequest) {
@@ -62,6 +75,8 @@ export class CharacterChoiceService {
         { cause: e instanceof Error ? e : undefined },
       );
     }
+
+    this.actionUsageService.reconcileCharacterActionUsages(character);
   }
 
   removeHigherLevelChoices(
@@ -84,13 +99,17 @@ export class CharacterChoiceService {
       }
     });
 
+    this.removeFightingStyleCantrips(
+      character,
+      ({ level }) => level > newLevel,
+    );
     character.choices.classSelection = character.choices.classSelection.filter(
       (choice) => choice.level <= newLevel,
     );
 
     this.removeInvalidChoices(character);
 
-    character.spells = character.spells.filter((spell) =>
+    character.spells = character.spells.filter(({ spell }) =>
       this.findHigherLevelSpells(
         referenceClass,
         newLevel,
@@ -120,6 +139,20 @@ export class CharacterChoiceService {
           (choice.id.includes('humanoid') && choice.id === id),
       );
     } else if (
+      id.includes(`${ClassName.FIGHTER}.${ClassFeatureName.FIGHTING_STYLE}`) &&
+      oldValue === FightingStyleName.SUPERIOR_TECHNIQUE
+    ) {
+      character.choices[section] = character.choices[section].filter(
+        (choice) =>
+          !choice.id.includes(
+            `${ClassName.FIGHTER}.${ClassFeatureName.FIGHTING_STYLE}`,
+          ) ||
+          (choice.id.includes(
+            `${ClassName.FIGHTER}.${ClassFeatureName.FIGHTING_STYLE}`,
+          ) &&
+            choice.id === id),
+      );
+    } else if (
       id.includes(SubClassFeatureName.ASPECT_OF_THE_BEAST) &&
       oldValue === 'Tiger'
     ) {
@@ -141,11 +174,45 @@ export class CharacterChoiceService {
         },
       );
     }
+
+    if (getFightingStyleCantripClass(oldValue)) {
+      const [, className] = id.split('.');
+      this.removeFightingStyleCantrips(character, (choice) =>
+        choice.id.includes(`.${className}.`),
+      );
+    }
+
     character.choices[section] = value
       ? character.choices[section].map((choice: Choice) =>
           choice.id === id ? { ...choice, value } : choice,
         )
       : character.choices[section].filter((choice: Choice) => choice.id !== id);
+
+    if (oldValue === EldritchInvocationName.BOOK_OF_ANCIENT_SECRETS) {
+      this.validationService.removeOrphanedRitualSpells(character);
+    }
+  }
+
+  private removeFightingStyleCantrips(
+    character: Character,
+    shouldRemove: (choice: Choice) => boolean,
+  ) {
+    const removedChoices = character.choices.classSelection.filter(
+      (choice) =>
+        isFightingStyleCantripChoice(choice.id) && shouldRemove(choice),
+    );
+
+    character.spells = removedChoices.reduce((spells, { id, value }) => {
+      const [, className] = id.split('.');
+      return this.spellService.removeSpell(
+        spells,
+        value as SpellName,
+        className as ClassName,
+      );
+    }, character.spells);
+    character.choices.classSelection = character.choices.classSelection.filter(
+      (choice) => !removedChoices.includes(choice),
+    );
   }
 
   private findHigherLevelSpells(

@@ -1,10 +1,11 @@
 import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/Equipment/BuilderEquipmentText";
 import { ActionTextFr } from "../../ActionTextFr";
 import { CharacterClassTextFr } from "../../Character/CharacterClassTextFr";
-import { MoneyTypeTextLongFr } from "../../Character/MoneyTypeTextLongFr";
 import { MoneyTypeTextShortFr } from "../../Character/MoneyTypeTextShortFr";
 import { FormsTextFr } from "../../FormsTextFr";
 import { BackgroundNameTextFr } from "../Background/BackgroundNameTextFr";
+import { AddItemsTextFr } from "./AddItemsTextFr";
+import { CurrencySectionTextFr } from "./CurrencySectionTextFr";
 import { EquipmentCardTextFr } from "./EquipmentCardTextFr";
 
 export const BuilderEquipmentTextFr: BuilderEquipmentText = {
@@ -56,38 +57,8 @@ export const BuilderEquipmentTextFr: BuilderEquipmentText = {
     textAreaPlaceHolder: (value: string) => `${value} ici...`,
     possessionsUpdated: "Possessions mises à jour",
   },
-  addItems: {
-    tabTitle: "Ajouter des items",
-    equipmentCard: EquipmentCardTextFr,
-    loadMore: "Charger plus",
-    filters: {
-      armor: "Armure",
-      potion: "Potion",
-      ring: "Anneau",
-      rod: "Sceptre",
-      scroll: "Parchemin",
-      staff: "Bâton",
-      wand: "Baguette",
-      weapon: "Arme",
-      wondrous: "Objet merveilleux",
-      otherGear: "Autre",
-      filterByType: "Filtrer par type",
-      searchLabel: "Rechercher",
-      searchPlaceholder: "Rechercher un équipement...",
-      proficient: "Maîtrise",
-      common: "Commun",
-      isMagical: "Magique",
-      container: "Conteneur",
-    },
-  },
-  currency: {
-    tabTitle: "Monnaie",
-    totalInGPShort: "Total en PO",
-    totalInGPLong: "Total de monnaie en PO",
-    currencyShort: MoneyTypeTextShortFr,
-    currencyLong: MoneyTypeTextLongFr,
-    currencyUpdated: "Monnaie mise à jour",
-  },
+  addItems: AddItemsTextFr,
+  currency: CurrencySectionTextFr,
   explanations: [
     {
       title: "Choisir l’équipement",

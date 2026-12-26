@@ -1,11 +1,11 @@
 import ClassModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ClassModalText";
-import { AbilityTextEn } from "../../Character/AbilityTextEn";
-import { CharacterFeatureTextEn } from "../../Character/CharacterFeatureTextEn";
-import { FormsTextEn } from "../../FormsTextEn";
 import { ActionTextEn } from "../../ActionTextEn";
-import { ArmorTextEn } from "../Equipment/ArmorTextEn";
+import { AbilityTextEn } from "../../Character/AbilityTextEn";
 import { CharacterClassTextEn } from "../../Character/CharacterClassTextEn";
-import { SkillsTextEn } from "../../Character/SkillsTextEn";
+import { ClassFeatureTextEn } from "../../Character/CharacterFeatureTextEn";
+import { SkillNameTextEn } from "../../Character/SkillNameTextEn";
+import { FormsTextEn } from "../../FormsTextEn";
+import { ArmorTextEn } from "../Equipment/ArmorTextEn";
 import { ToolsTextEn } from "../Equipment/ToolsTextEn";
 import { WeaponsTextEn } from "../Equipment/WeaponsTextEn";
 
@@ -19,7 +19,7 @@ export const ClassModalTextEn: ClassModalText = {
   },
   features: {
     level: "Level",
-    feats: CharacterFeatureTextEn,
+    feats: ClassFeatureTextEn,
     choices: "Choices",
     select: FormsTextEn,
   },
@@ -29,7 +29,7 @@ export const ClassModalTextEn: ClassModalText = {
     weapons: WeaponsTextEn,
     tools: ToolsTextEn,
     ability: AbilityTextEn,
-    skills: SkillsTextEn,
+    skills: SkillNameTextEn,
   },
   buttons: {
     cancelButton: ActionTextEn.cancel,

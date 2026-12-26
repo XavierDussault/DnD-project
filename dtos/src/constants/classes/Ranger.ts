@@ -8,12 +8,15 @@ import {
   WeaponCategory,
   WeaponGroupName,
 } from "~dtos/enums/equipment/weapon-classification";
-import { SlotRecharge } from "~dtos/enums/slot-recharge";
+import { getLanguagesChoices } from "~dtos/enums/languages/languages.options";
+import { SkillName } from "~dtos/enums/skill-name";
 import { Source } from "~dtos/enums/source";
 import { Terrain } from "~dtos/enums/terrains";
+import { TimeUnit } from "~dtos/enums/time-unit";
+import { CharacterClass } from "~dtos/types/character-class.type";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 import { ENEMY_CATEGORIES } from "../../enums/enemies/enemy-category";
-import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
+import { getWeaponsChoices } from "../equipment/2014_rules/weapons.options";
 import {
   ANIMAL_HANDLING,
   ATHLETICS,
@@ -29,8 +32,6 @@ import {
   getAbilityScoresImprovementBaseOptions,
   getFightingStyleInformations,
 } from "../utils/classes-utils";
-import { getLanguagesChoices } from "../utils/common-choice-utils";
-import { CharacterClass } from "./character-class";
 import { HALFCASTER_SPELL_SLOTS } from "./spellSlots";
 
 export const RANGER_2014: CharacterClass = {
@@ -100,19 +101,9 @@ export const RANGER_2014: CharacterClass = {
             requireProficiency: false,
             en: "any simple weapon",
             fr: "n'importe quelle arme courante",
-            choices: {
-              type: "weapons",
-              isInfinite: false,
-              section: "equipment",
-              options: BASE_WEAPONS_2014.filter(
-                (weapon) =>
-                  weapon.weaponGroup.category === WeaponCategory.SIMPLE,
-              ).map((weapon) => ({
-                text: weapon.name,
-                value: weapon.name,
-              })),
-              upgrades: { times: 2 },
-            },
+            choices: getWeaponsChoices("equipment", 2, {
+              categories: [WeaponCategory.SIMPLE],
+            }),
           },
         ],
         [
@@ -162,7 +153,6 @@ export const RANGER_2014: CharacterClass = {
     ],
     spellsSlotsColumns: HALFCASTER_SPELL_SLOTS,
   },
-
   features: [
     {
       name: ClassFeatureName.FAVORED_ENEMY,
@@ -181,7 +171,38 @@ export const RANGER_2014: CharacterClass = {
         },
         getLanguagesChoices("classSelection", 1),
       ],
-
+      skillAdvantage: [
+        {
+          name: SkillName.SURVIVAL,
+          en: "checks to track your favored enemies",
+          fr: "pour suivre vos ennemis préférés",
+        },
+        {
+          name: SkillName.ARCANA,
+          en: "checks to recall information about your favored enemies",
+          fr: "pour se rappeler des informations à propos de vos ennemis préférés",
+        },
+        {
+          name: SkillName.HISTORY,
+          en: "checks to recall information about your favored enemies",
+          fr: "pour se rappeler des informations à propos de vos ennemis préférés",
+        },
+        {
+          name: SkillName.INVESTIGATION,
+          en: "checks to recall information about your favored enemies",
+          fr: "pour se rappeler des informations à propos de vos ennemis préférés",
+        },
+        {
+          name: SkillName.NATURE,
+          en: "checks to recall information about your favored enemies",
+          fr: "pour se rappeler des informations à propos de vos ennemis préférés",
+        },
+        {
+          name: SkillName.RELIGION,
+          en: "checks to recall information about your favored enemies",
+          fr: "pour se rappeler des informations à propos de vos ennemis préférés",
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -270,11 +291,6 @@ export const RANGER_2014: CharacterClass = {
     {
       name: ClassFeatureName.SPELLCASTING,
       levels: [2],
-      uses: {
-        amount: 0,
-        recharge: SlotRecharge.LONG_REST,
-        rechargeAmount: "all",
-      },
       descriptionEn: {
         paragraphs: [
           {
@@ -365,6 +381,19 @@ export const RANGER_2014: CharacterClass = {
     {
       name: ClassFeatureName.PRIMEVAL_AWARENESS,
       levels: [3],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Primeval Awareness",
+          nameFr: "Vigilence primitive",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "You can use your action to sense the presence of certain types of creatures within a certain range.",
+          shortDescriptionFr:
+            "Vous pouvez utiliser votre action pour sentir la présence de certains types de créatures dans une certaine portée.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -437,6 +466,19 @@ export const RANGER_2014: CharacterClass = {
     {
       name: ClassFeatureName.HIDE_IN_PLAIN_SIGHT,
       levels: [10],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Hide in Plain Sight",
+          nameFr: "Camouflage naturel",
+          actionTime: TimeUnit.SPECIAL,
+          shortDescriptionEn:
+            "You can spend 1 minute creating camouflage for yourself.",
+          shortDescriptionFr:
+            "Vous pouvez passer 1 minute à créer votre camouflage.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -461,6 +503,19 @@ export const RANGER_2014: CharacterClass = {
     {
       name: ClassFeatureName.VANISH,
       levels: [14],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Vanish",
+          nameFr: "Disparition",
+          actionTime: TimeUnit.BONUS_ACTION,
+          shortDescriptionEn:
+            "You can use the Hide action as a bonus action on your turn.",
+          shortDescriptionFr:
+            "Vous pouvez utiliser l'action Cacher comme action bonus pendant votre tour.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {

@@ -1,7 +1,7 @@
-import { useTranslation } from "react-i18next";
 import Lucide from "@/components/Base/Lucide";
-import { SpecieCore } from "~dtos/constants/species/species";
+import { useTranslation } from "react-i18next";
 import { SpeciesName } from "~dtos/enums/species/species-name";
+import { SpecieCore } from "~dtos/types/species.type";
 import { useCharacterSpeciesContext } from "./partials/hooks/useCharacterSpeciesContext";
 
 interface Props {
@@ -68,9 +68,7 @@ function SpeciesButton({
           strokeWidth={2}
           size={32}
           className={`ml-auto transition-all duration-200 ${
-            isParent
-              ? `text-[#a2acb2] ${chevronRotation}`
-              : "text-[#4b8ed7]"
+            isParent ? `text-[#a2acb2] ${chevronRotation}` : "text-[#4b8ed7]"
           }`}
         />
       )}

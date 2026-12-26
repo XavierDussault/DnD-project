@@ -1,7 +1,8 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
+import { SubClass } from "~dtos/types/character-class.type";
 
 export const PATH_OF_THE_BERSERKER: SubClass = {
   name: SubClassName.PATH_OF_THE_BERSERKER,
@@ -11,6 +12,19 @@ export const PATH_OF_THE_BERSERKER: SubClass = {
     {
       name: SubClassFeatureName.FRENZY,
       levels: [3],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Frenzy",
+          nameFr: "Frénésie",
+          actionTime: TimeUnit.BONUS_ACTION,
+          shortDescriptionEn:
+            "While raging, you can make a single melee weapon attack as a bonus action on each of your turns.",
+          shortDescriptionFr:
+            "Pendant que vous êtes en rage, vous pouvez effectuer une seule attaque au corps à corps en tant qu'action bonus à chacun de vos tours.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -55,6 +69,19 @@ export const PATH_OF_THE_BERSERKER: SubClass = {
     {
       name: SubClassFeatureName.INTIMIDATING_PRESENCE,
       levels: [10],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Intimidating Presence",
+          nameFr: "Présence intimidante",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "You can use your action to frighten someone with your menacing presence.",
+          shortDescriptionFr:
+            "Vous pouvez utiliser votre action pour effrayer quelqu'un par votre présence menaçante.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -79,6 +106,19 @@ export const PATH_OF_THE_BERSERKER: SubClass = {
     {
       name: SubClassFeatureName.RETALIATION,
       levels: [14],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Retaliation",
+          nameFr: "Représailles",
+          actionTime: TimeUnit.REACTION,
+          shortDescriptionEn:
+            "When you take damage from a creature that is within 5 feet of you, you can use your reaction to make a melee weapon attack against that creature.",
+          shortDescriptionFr:
+            "Lorsque vous subissez des dégâts d'une créature qui se trouve à moins de 5 pieds de vous, vous pouvez utiliser votre réaction pour effectuer une attaque d'arme de mêlée contre cette créature.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {

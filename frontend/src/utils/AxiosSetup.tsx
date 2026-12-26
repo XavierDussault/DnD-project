@@ -1,11 +1,7 @@
+import { auth } from "@/hooks/auth/firebase";
 import axios from "axios";
-import { getAuth } from "firebase/auth";
 
 const VITE_API_ORIGIN = import.meta.env.VITE_API_ORIGIN as string;
-
-export interface CustomCookies {
-  referrer: string;
-}
 
 const axiosInstance = axios.create({
   baseURL: VITE_API_ORIGIN,
@@ -13,7 +9,6 @@ const axiosInstance = axios.create({
 
 axiosInstance.interceptors.request.use(
   async (config) => {
-    const auth = getAuth();
     const token = await auth.currentUser?.getIdToken();
     if (token) {
       config.headers.setAuthorization(`Bearer ${token}`);

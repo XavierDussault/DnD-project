@@ -1,67 +1,151 @@
-import { AreaShape, CONE, LINE } from "~dtos/constants/spells/area-shape";
-import { DamageType } from "../damage-type";
-import { DragonColor } from "./dragon-color";
 import { Ability } from "../ability";
+import { DamageType } from "../damage-type";
+import { ShapeName } from "../shape-name";
+import { DragonColor } from "./dragon-color";
 
 interface DragonAncestry {
   color: DragonColor;
+  colorFr: string;
   damageType: DamageType;
+  damageTypeFr: string;
   breathWeapon: {
     distance: number;
-    type: AreaShape;
+    type: ShapeName;
+    shapeNameFr: string;
     save: Ability.CONSTITUTION | Ability.DEXTERITY;
+    saveFr: string;
   };
 }
 
 export const DRACONIC_ANCESTRIES: DragonAncestry[] = [
   {
     color: DragonColor.BLACK,
+    colorFr: "Noir",
     damageType: DamageType.ACID,
-    breathWeapon: { distance: 30, type: LINE, save: Ability.DEXTERITY },
+    damageTypeFr: "d'acide",
+    breathWeapon: {
+      distance: 30,
+      type: ShapeName.LINE,
+      shapeNameFr: "Ligne",
+      save: Ability.DEXTERITY,
+      saveFr: "Dextérité",
+    },
   },
   {
     color: DragonColor.BLUE,
+    colorFr: "Bleu",
     damageType: DamageType.LIGHTNING,
-    breathWeapon: { distance: 30, type: LINE, save: Ability.DEXTERITY },
+    damageTypeFr: "de foudre",
+    breathWeapon: {
+      distance: 30,
+      type: ShapeName.LINE,
+      shapeNameFr: "Ligne",
+      save: Ability.DEXTERITY,
+      saveFr: "Dextérité",
+    },
   },
   {
     color: DragonColor.BRASS,
+    colorFr: "Or",
     damageType: DamageType.FIRE,
-    breathWeapon: { distance: 30, type: LINE, save: Ability.DEXTERITY },
+    damageTypeFr: "de feu",
+    breathWeapon: {
+      distance: 30,
+      type: ShapeName.LINE,
+      shapeNameFr: "Ligne",
+      save: Ability.DEXTERITY,
+      saveFr: "Dextérité",
+    },
   },
   {
     color: DragonColor.BRONZE,
+    colorFr: "Bronze",
     damageType: DamageType.LIGHTNING,
-    breathWeapon: { distance: 30, type: LINE, save: Ability.DEXTERITY },
+    damageTypeFr: "de foudre",
+    breathWeapon: {
+      distance: 30,
+      type: ShapeName.LINE,
+      shapeNameFr: "Ligne",
+      save: Ability.DEXTERITY,
+      saveFr: "Dextérité",
+    },
   },
   {
     color: DragonColor.COPPER,
+    colorFr: "Cuivre",
     damageType: DamageType.ACID,
-    breathWeapon: { distance: 30, type: LINE, save: Ability.DEXTERITY },
+    damageTypeFr: "d'acide",
+    breathWeapon: {
+      distance: 30,
+      type: ShapeName.LINE,
+      shapeNameFr: "Ligne",
+      save: Ability.DEXTERITY,
+      saveFr: "Dextérité",
+    },
   },
   {
     color: DragonColor.GOLD,
+    colorFr: "Or",
     damageType: DamageType.FIRE,
-    breathWeapon: { distance: 15, type: CONE, save: Ability.DEXTERITY },
+    damageTypeFr: "de feu",
+    breathWeapon: {
+      distance: 15,
+      type: ShapeName.CONE,
+      shapeNameFr: "Cône",
+      save: Ability.DEXTERITY,
+      saveFr: "Dextérité",
+    },
   },
   {
     color: DragonColor.GREEN,
+    colorFr: "Vert",
     damageType: DamageType.POISON,
-    breathWeapon: { distance: 15, type: CONE, save: Ability.CONSTITUTION },
+    damageTypeFr: "de poison",
+    breathWeapon: {
+      distance: 15,
+      type: ShapeName.CONE,
+      shapeNameFr: "Cône",
+      save: Ability.CONSTITUTION,
+      saveFr: "Constitution",
+    },
   },
   {
     color: DragonColor.RED,
+    colorFr: "Rouge",
     damageType: DamageType.FIRE,
-    breathWeapon: { distance: 15, type: CONE, save: Ability.DEXTERITY },
+    damageTypeFr: "de feu",
+    breathWeapon: {
+      distance: 15,
+      type: ShapeName.CONE,
+      shapeNameFr: "Cône",
+      save: Ability.DEXTERITY,
+      saveFr: "Dextérité",
+    },
   },
   {
     color: DragonColor.SILVER,
+    colorFr: "Argent",
     damageType: DamageType.COLD,
-    breathWeapon: { distance: 15, type: CONE, save: Ability.CONSTITUTION },
+    damageTypeFr: "de froid",
+    breathWeapon: {
+      distance: 15,
+      type: ShapeName.CONE,
+      shapeNameFr: "Cône",
+      save: Ability.CONSTITUTION,
+      saveFr: "Constitution",
+    },
   },
   {
     color: DragonColor.WHITE,
+    colorFr: "Blanc",
     damageType: DamageType.COLD,
-    breathWeapon: { distance: 15, type: CONE, save: Ability.CONSTITUTION },
+    damageTypeFr: "de froid",
+    breathWeapon: {
+      distance: 15,
+      type: ShapeName.CONE,
+      shapeNameFr: "Cône",
+      save: Ability.CONSTITUTION,
+      saveFr: "Constitution",
+    },
   },
 ];

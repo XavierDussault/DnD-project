@@ -8,7 +8,7 @@ export interface MenuGroup {
 }
 
 export interface Menu {
-  icon: keyof typeof icons | string;
+  icon: keyof typeof icons;
   title: string;
   badge?: number;
   pathname?: string;
@@ -37,7 +37,7 @@ export const getMenu = (lng: string) =>
         menu: [
           {
             icon: "UsersRound",
-            title: i18next.t("menu:characters"),
+            title: i18next.t("menu:characters", { lng }),
             pathname: "/characters",
           },
         ],

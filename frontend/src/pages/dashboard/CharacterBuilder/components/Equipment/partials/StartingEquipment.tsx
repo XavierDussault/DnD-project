@@ -1,8 +1,8 @@
 import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/Equipment/BuilderEquipmentText";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
 import { useState } from "react";
-import { Background } from "~dtos/constants/background/background";
-import { CharacterClass } from "~dtos/constants/classes/character-class";
+import { Background } from "~dtos/types/background.type";
+import { CharacterClass } from "~dtos/types/character-class.type";
 import {
   BACKGROUND_GROUP_PREFIX,
   CLASS_GROUP_PREFIX,
@@ -71,12 +71,8 @@ export default function StartingEquipment({
   };
 
   const handleClearAll = () => {
-    setSelectedClassEquipmentIndex((prev) =>
-      prev.map(() => null),
-    );
-    setSelectedBackgroundEquipmentIndex((prev) =>
-      prev.map(() => null),
-    );
+    setSelectedClassEquipmentIndex((prev) => prev.map(() => null));
+    setSelectedBackgroundEquipmentIndex((prev) => prev.map(() => null));
   };
 
   return startingClass || characterBackground ? (
@@ -141,7 +137,7 @@ export default function StartingEquipment({
       )}
       <div className="mt-3.75 text-center">
         <button
-          className={`mr-3.75 py-2.25 px-3.75 duration-50 m-0 inline-block rounded-[3px] border border-[] bg-[#c53131] align-baseline font-roboto-condensed text-[10px] uppercase text-white transition-all hover:bg-[#9c2727] hover:text-white hover:shadow-[inset_0_0_10px_2px_#731d1d] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] disabled:hover:shadow-none`}
+          className={`mr-3.75 py-2.25 px-3.75 duration-50 m-0 inline-block rounded-sm border border-[] bg-theme-1 align-baseline font-roboto-condensed text-[10px] uppercase text-white transition-all hover:bg-[#9c2727] hover:text-white hover:shadow-[inset_0_0_10px_2px_#731d1d] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa] disabled:hover:shadow-none`}
           disabled={
             selectedClassEquipmentIndex.every((index) => index === null) &&
             selectedBackgroundEquipmentIndex.every((index) => index === null)

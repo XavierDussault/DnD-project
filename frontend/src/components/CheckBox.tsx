@@ -29,9 +29,7 @@ export default function Checkbox({ label, onChange, checked }: Props) {
         )}
       </div>
       {label && (
-        <div className="ml-1.25 cursor-pointer text-[13px] font-bold">
-          {label}
-        </div>
+        <div className="ml-1.25 cursor-pointer text-[13px]">{label}</div>
       )}
     </div>
   );

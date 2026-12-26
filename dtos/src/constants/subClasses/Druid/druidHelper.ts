@@ -1,17 +1,15 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
-import { ALL_SPELLS } from "~dtos/constants/spells/spell";
+import { getSpellsChoices } from "~dtos/constants/spells/spell.options";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
+import { DamageType } from "~dtos/enums/damage-type";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
+import { SubClass } from "~dtos/types/character-class.type";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
-import {
-  filterPreciseLevelsSpells,
-  filterSpellClass,
-} from "~dtos/utils/spellsUtils";
 
 const circleSpellsDescriptionEn = {
   paragraphs: [
@@ -274,27 +272,16 @@ export function createCircleOfTheLandSubclass(
     name: subClassName,
     source: Source.PLAYER_HANDBOOK,
     edition: 2014,
+    damageImmunity: [{ level: 10, types: [{ type: DamageType.POISON }] }],
     features: [
       {
         name: SubClassFeatureName.BONUS_CANTRIP,
         levels: [2],
         options: [
-          {
-            isInfinite: false,
-            section: "classSelection",
-            type: "spell",
-            options: ALL_SPELLS.filter(
-              (spell) =>
-                filterPreciseLevelsSpells(spell, [0]) &&
-                filterSpellClass(spell, ClassName.DRUID),
-            ).map((spell) => ({
-              text: spell.name,
-              value: spell.name,
-              descriptionEn: spell.descriptionEn,
-              descriptionFr: spell.descriptionFr,
-            })),
-            upgrades: { level: 0, times: 1 },
-          },
+          getSpellsChoices("classSelection", 1, {
+            className: ClassName.DRUID,
+            levels: [0],
+          }),
         ],
         descriptionEn: {
           paragraphs: [
@@ -318,6 +305,19 @@ export function createCircleOfTheLandSubclass(
       {
         name: SubClassFeatureName.NATURAL_RECOVERY,
         levels: [2],
+        actionGrants: [
+          {
+            kind: "action",
+            nameEn: "Natural Recovery",
+            nameFr: "Récupération naturelle",
+            actionTime: TimeUnit.SPECIAL,
+            shortDescriptionEn:
+              "You can regain some of your magical energy by sitting in meditation and communing with nature. During a short rest, you choose expended spell slots to recover. The spell slots can have a combined level that is equal to or less than half your druid level (rounded up), and none of the slots can be 6th level or higher. You can't use this feature again until you finish a long rest.",
+            shortDescriptionFr:
+              "Vous pouvez récupérer une partie de votre énergie magique en méditant et en communion avec la nature. Lors d'un court repos, vous choisissez les emplacements de sorts dépensés à récupérer. Le niveau combiné des emplacements de sorts peut être inférieur ou égal à la moitié de votre niveau de druide (arrondi au supérieur), et aucun emplacement ne peut être de niveau 6 ou supérieur. Vous ne pouvez pas réutiliser cette capacité avant d'avoir terminé un long repos.",
+            isGranted: true,
+          },
+        ],
         uses: {
           amount: 1,
           recharge: SlotRecharge.LONG_REST,
@@ -377,6 +377,7 @@ export function createCircleOfTheLandSubclass(
       {
         name: SubClassFeatureName.NATURES_WARD,
         levels: [10],
+        diseaseImmunity: true,
         descriptionEn: {
           paragraphs: [
             {

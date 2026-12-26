@@ -1,6 +1,6 @@
 export enum SlotRecharge {
-  NONE,
-  SHORT_REST,
-  LONG_REST,
-  DAY,
+  NONE = "None",
+  SHORT_REST = "Short Rest",
+  LONG_REST = "Long Rest",
+  DAY = "Day",
 }

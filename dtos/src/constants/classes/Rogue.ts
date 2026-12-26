@@ -3,6 +3,7 @@ import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
+import { DamageType } from "~dtos/enums/damage-type";
 import { ArmorCategoryName } from "~dtos/enums/equipment/armor-category-name";
 import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
 import { ToolName } from "~dtos/enums/equipment/tools/tool-name";
@@ -13,6 +14,8 @@ import {
 import { THIEVES_CANT } from "~dtos/enums/languages/languages";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import { TimeUnit } from "~dtos/enums/time-unit";
+import { CharacterClass } from "~dtos/types/character-class.type";
 import {
   ACROBATICS,
   ATHLETICS,
@@ -29,9 +32,10 @@ import {
 import { ROGUE_SUBCLASSES } from "../subClasses/Rogue/rogue-subclasses";
 import {
   getAbilityScoresImprovementBaseOptions,
+  getClassLevel,
+  getDamageDiceByTable,
   getExpertiseChoices,
 } from "../utils/classes-utils";
-import { CharacterClass } from "./character-class";
 
 export const ROGUE_2014: CharacterClass = {
   type: ClassName.ROGUE,
@@ -164,7 +168,7 @@ export const ROGUE_2014: CharacterClass = {
     columns: [
       {
         key: "sneakAttack",
-        title: { en: "Sneak Attack", fr: "Attaque surprise" },
+        title: { en: "Sneak Attack", fr: "Attaque sournoise" },
         values: [
           "1d6",
           "1d6",
@@ -219,6 +223,45 @@ export const ROGUE_2014: CharacterClass = {
     {
       name: ClassFeatureName.SNEAK_ATTACK,
       levels: [1],
+      actionGrants: [
+        {
+          kind: "attack-modifier",
+          nameEn: "Sneak Attack",
+          nameFr: "Attaque sournoise",
+          actionTime: TimeUnit.SPECIAL,
+          bonusDamage: (level) =>
+            getDamageDiceByTable(
+              level,
+              "sneakAttack",
+              DamageType.NONE,
+              ROGUE_2014.table,
+            ),
+          appliesToAttackKind: "any",
+          oncePerTurn: true,
+          shortDescriptionEn: (character) => {
+            const level = getClassLevel(character, ClassName.ROGUE);
+            const { value: diceValue } = getDamageDiceByTable(
+              level,
+              "sneakAttack",
+              DamageType.NONE,
+              ROGUE_2014.table,
+            );
+
+            return `Once per turn, you can deal an extra <strong>${diceValue.amount}d${diceValue.dieValue}</strong> damage to one creature you hit with an attack if you have advantage on the attack roll. The attack must use a finesse or a ranged weapon.`;
+          },
+          shortDescriptionFr: (character) => {
+            const level = getClassLevel(character, ClassName.ROGUE);
+            const { value: diceValue } = getDamageDiceByTable(
+              level,
+              "sneakAttack",
+              DamageType.NONE,
+              ROGUE_2014.table,
+            );
+            return `Une fois par tour, vous pouvez infliger <strong>${diceValue.amount}d${diceValue.dieValue}</strong> dégâts supplémentaires à une créature que vous touchez avec une attaque si vous avez l'avantage au jet d'attaque. L'attaque doit utiliser une arme de finesse ou une arme à distance.`;
+          },
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -269,6 +312,19 @@ export const ROGUE_2014: CharacterClass = {
     {
       name: ClassFeatureName.CUNNING_ACTION,
       levels: [2],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Cunning Action",
+          nameFr: "Ruse",
+          actionTime: TimeUnit.BONUS_ACTION,
+          shortDescriptionEn:
+            "You can use the Dash, Disengage, or Hide action as a bonus action on your turn.",
+          shortDescriptionFr:
+            "Vous pouvez utiliser l'action Foncer, Se désengager ou Se cacher comme action bonus pendant votre tour.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -317,6 +373,19 @@ export const ROGUE_2014: CharacterClass = {
     {
       name: ClassFeatureName.UNCANNY_DODGE,
       levels: [5],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Uncanny Dodge",
+          nameFr: "Esquive instinctive",
+          actionTime: TimeUnit.REACTION,
+          shortDescriptionEn:
+            "You can use your reaction to halve the damage of an attack that hits you.",
+          shortDescriptionFr:
+            "Vous pouvez utiliser votre réaction pour réduire de moitié les dégâts d'une attaque qui vous touche.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {

@@ -1,22 +1,21 @@
 import { InputField } from "@/components/Base/Form/InputField";
 import { useFormContext } from "@/hooks/useFormContext";
 import ManageHpModalText from "@/locales/interfaces/CharacterBuilder/ClassName/ManageHpModalText";
-import {
-  getFixedHp,
-  getTotalPossibleRolledHp,
-} from "@/pages/dashboard/Characters/utils/utils";
+import useCharacterHealth from "@/pages/dashboard/Characters/hooks/useCharacterHealth";
 import { Character } from "~dtos/dto/character-dto";
 import { HitPointsManagement } from "~dtos/enums/hit-points-management";
 
 interface Props {
   readonly text: ManageHpModalText["form"];
-  readonly character?: Character;
+  readonly character: Character;
   readonly onValueChanged: (character: Character) => void;
 }
 
-function HpModalForm({ text, character = undefined, onValueChanged }: Props) {
+function HpModalForm({ text, character, onValueChanged }: Props) {
   const { getValues, setValue } = useFormContext<Character>();
   const characterValues = getValues();
+  const { fixedHp, totalPossibleRolledHp } = useCharacterHealth(character);
+
   return (
     <div className="mx-auto mb-5 mt-0 flex">
       <div className="px-1.25 w-1/3 py-0 pl-0">
@@ -25,9 +24,7 @@ function HpModalForm({ text, character = undefined, onValueChanged }: Props) {
             <div className=" mb-2 text-center font-bold leading-normal">
               {text.fixedHp}
             </div>
-            <div className="text-center text-[20px] leading-10">
-              {getFixedHp(character)}
-            </div>
+            <div className="text-center text-[20px] leading-10">{fixedHp}</div>
           </div>
         ) : (
           <div className="m-0">
@@ -40,13 +37,11 @@ function HpModalForm({ text, character = undefined, onValueChanged }: Props) {
                 const numericValue = value.length
                   ? Number.parseInt(value, 10)
                   : undefined;
-                const maxValue = getTotalPossibleRolledHp(
-                  character?.hitDice ?? [],
-                );
+
                 const cappedValue =
-                  numericValue && numericValue < maxValue
+                  numericValue && numericValue < totalPossibleRolledHp
                     ? numericValue
-                    : maxValue;
+                    : totalPossibleRolledHp;
                 setValue(
                   "healthPoints.rolledHp",
                   cappedValue > 0 ? cappedValue : 1,

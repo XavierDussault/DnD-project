@@ -1,10 +1,10 @@
-import { SpeciesFeature as Feature } from "~dtos/constants/species/species";
-import SpeciesFeature from "./SpeciesFeature";
 import SpecieModalText from "@/locales/interfaces/CharacterBuilder/Species/SpecieModalText";
-import { recalculateSpeciesOptions } from "./utils/speciesOptionsUtils";
+import SpeciesNameText from "@/locales/interfaces/CharacterBuilder/Species/SpeciesNameText";
 import { Character } from "~dtos/dto/character-dto";
 import { SpeciesName } from "~dtos/enums/species/species-name";
-import SpeciesNameText from "@/locales/interfaces/CharacterBuilder/Species/SpeciesNameText";
+import { SpeciesFeature as Feature } from "~dtos/types/species.type";
+import SpeciesFeature from "./SpeciesFeature";
+import { recalculateSpeciesOptions } from "./utils/speciesOptionsUtils";
 
 interface Props {
   readonly character?: Character;
@@ -18,7 +18,7 @@ interface Props {
 }
 
 function SpeciesFeaturesList({
-  character = undefined,
+  character,
   speciesFeatures = [],
   lang,
   modalText,
@@ -38,6 +38,7 @@ function SpeciesFeaturesList({
 
       return (
         <SpeciesFeature
+          character={character}
           key={speciesFeatures.indexOf(feat)}
           feature={feat}
           lang={lang}

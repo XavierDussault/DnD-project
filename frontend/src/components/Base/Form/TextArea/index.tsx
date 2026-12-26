@@ -1,8 +1,8 @@
+import { useFormContext } from "@/hooks/useFormContext";
+import { Controller } from "react-hook-form";
 import FormLabel from "../FormLabel";
 import FormTextarea from "../FormTextarea";
-import { useFormContext } from "@/hooks/useFormContext";
 import InputGroup from "../InputGroup";
-import { Controller } from "react-hook-form";
 
 interface Props {
   readonly label?: string;
@@ -11,6 +11,7 @@ interface Props {
   readonly isReadonly?: boolean;
   readonly defaultValue?: string;
   readonly rows?: number;
+  readonly onBlur?: (e: React.FocusEvent<HTMLTextAreaElement>) => void;
 }
 
 export function TextArea({
@@ -18,6 +19,7 @@ export function TextArea({
   name,
   placeholder = undefined,
   isReadonly = false,
+  onBlur = undefined,
   ...rest
 }: Props) {
   const { getFieldState, setValue, control } = useFormContext();
@@ -38,6 +40,7 @@ export function TextArea({
               onChange={(e) => {
                 setValue(field.name, e.target.value);
               }}
+              onBlur={onBlur}
               value={field.value}
               {...rest}
             />

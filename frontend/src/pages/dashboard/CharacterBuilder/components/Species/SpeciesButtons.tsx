@@ -1,5 +1,5 @@
+import { SpecieCore } from "~dtos/types/species.type";
 import SpeciesButton from "./SpeciesButton";
-import { SpecieCore } from "~dtos/constants/species/species";
 
 interface Props {
   readonly speciesList: SpecieCore[];

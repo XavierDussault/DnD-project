@@ -1,10 +1,10 @@
 import {
   DISGUISE_KIT,
   FORGERY_KIT,
+  getToolsChoices,
   HERBALISM_KIT,
   NAVIGATOR_TOOLS,
   THIEVES_TOOLS,
-  TOOLS_2014,
   VEHICLES_LAND,
   VEHICLES_WATER,
 } from "~dtos/constants/equipment/tool";
@@ -13,7 +13,9 @@ import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
 import { ToolCategory } from "~dtos/enums/equipment/tools/tool-category";
 import { ToolName } from "~dtos/enums/equipment/tools/tool-name";
 import { WeaponGroupName } from "~dtos/enums/equipment/weapon-classification";
+import { getLanguagesChoices } from "~dtos/enums/languages/languages.options";
 import { Source } from "~dtos/enums/source";
+import { Background } from "~dtos/types/background.type";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 import { HOLY_SYMBOLS_2014 } from "../equipment/2014_rules/holy-symbol-2014";
 import { NET, TRIDENT } from "../equipment/weapon-group";
@@ -36,10 +38,6 @@ import {
   SURVIVAL,
 } from "../skills";
 import {
-  getLanguagesChoices,
-  getToolsChoices,
-} from "../utils/common-choice-utils";
-import {
   ACOLYTE_CHARACTERISTICS,
   CHARLATAN_CHARACTERISTICS,
   CRIMINAL_CHARACTERISTICS,
@@ -54,7 +52,6 @@ import {
   SOLDIER_CHARACTERISTICS,
   URCHIN_CHARACTERISTICS,
 } from "./backgroud-characteristics";
-import { Background } from "./background";
 import {
   BAD_REPUTATION,
   BY_POPULAR_DEMAND,
@@ -463,18 +460,7 @@ export const ENTERTAINER_2014: Background = {
           requireProficiency: false,
           en: "any other musical instrument",
           fr: "n'importe quel autre instrument de musique",
-          choices: {
-            type: "tools",
-            isInfinite: false,
-            section: "equipment",
-            options: TOOLS_2014.filter(
-              (tool) => tool.category === ToolCategory.INSTRUMENTS,
-            ).map((tool) => ({
-              text: tool.name,
-              value: tool.name,
-            })),
-            upgrades: { times: 1 },
-          },
+          choices: getToolsChoices("equipment", 1, [ToolCategory.INSTRUMENTS]),
         },
       ],
       [
@@ -483,18 +469,7 @@ export const ENTERTAINER_2014: Background = {
           requireProficiency: false,
           en: "a musical instrument",
           fr: "un instrument de musique",
-          choices: {
-            type: "tools",
-            isInfinite: false,
-            section: "equipment",
-            options: TOOLS_2014.filter(
-              (tool) => tool.category === ToolCategory.INSTRUMENTS,
-            ).map((tool) => ({
-              text: tool.name,
-              value: tool.name,
-            })),
-            upgrades: { times: 1 },
-          },
+          choices: getToolsChoices("equipment", 1, [ToolCategory.INSTRUMENTS]),
         },
       ],
       [
@@ -610,18 +585,7 @@ export const GLADIATOR_2014: Background = {
           requireProficiency: false,
           en: "any other musical instrument",
           fr: "n'importe quel autre instrument de musique",
-          choices: {
-            type: "tools",
-            isInfinite: false,
-            section: "equipment",
-            options: TOOLS_2014.filter(
-              (tool) => tool.category === ToolCategory.INSTRUMENTS,
-            ).map((tool) => ({
-              text: tool.name,
-              value: tool.name,
-            })),
-            upgrades: { times: 1 },
-          },
+          choices: getToolsChoices("equipment", 1, [ToolCategory.INSTRUMENTS]),
         },
       ],
       [
@@ -724,18 +688,7 @@ export const FOLK_HERO_2014: Background = {
           requireProficiency: false,
           en: "any other musical instrument",
           fr: "n'importe quel autre instrument de musique",
-          choices: {
-            type: "tools",
-            isInfinite: false,
-            section: "equipment",
-            options: TOOLS_2014.filter(
-              (tool) => tool.category === ToolCategory.INSTRUMENTS,
-            ).map((tool) => ({
-              text: tool.name,
-              value: tool.name,
-            })),
-            upgrades: { times: 1 },
-          },
+          choices: getToolsChoices("equipment", 1, [ToolCategory.INSTRUMENTS]),
         },
       ],
       [
@@ -744,18 +697,7 @@ export const FOLK_HERO_2014: Background = {
           requireProficiency: false,
           en: "a set of artisan’s tools",
           fr: "un ensemble d'outils d'artisan",
-          choices: {
-            type: "tools",
-            isInfinite: false,
-            section: "equipment",
-            options: TOOLS_2014.filter(
-              (tool) => tool.category === ToolCategory.ARTISAN,
-            ).map((tool) => ({
-              text: tool.name,
-              value: tool.name,
-            })),
-            upgrades: { times: 1 },
-          },
+          choices: getToolsChoices("equipment", 1, [ToolCategory.ARTISAN]),
         },
       ],
       [
@@ -914,18 +856,7 @@ export const GUILD_ARTISAN_2014: Background = {
           requireProficiency: false,
           en: "any other musical instrument",
           fr: "n'importe quel autre instrument de musique",
-          choices: {
-            type: "tools",
-            isInfinite: false,
-            section: "equipment",
-            options: TOOLS_2014.filter(
-              (tool) => tool.category === ToolCategory.INSTRUMENTS,
-            ).map((tool) => ({
-              text: tool.name,
-              value: tool.name,
-            })),
-            upgrades: { times: 1 },
-          },
+          choices: getToolsChoices("equipment", 1, [ToolCategory.INSTRUMENTS]),
         },
       ],
       [
@@ -934,18 +865,7 @@ export const GUILD_ARTISAN_2014: Background = {
           requireProficiency: false,
           en: "a set of artisan’s tools",
           fr: "un ensemble d'outils d'artisan",
-          choices: {
-            type: "tools",
-            isInfinite: false,
-            section: "equipment",
-            options: TOOLS_2014.filter(
-              (tool) => tool.category === ToolCategory.ARTISAN,
-            ).map((tool) => ({
-              text: tool.name,
-              value: tool.name,
-            })),
-            upgrades: { times: 1 },
-          },
+          choices: getToolsChoices("equipment", 1, [ToolCategory.ARTISAN]),
         },
       ],
       [
@@ -1084,18 +1004,7 @@ export const GUILD_MERCHANT_2014: Background = {
           requireProficiency: false,
           en: "any other musical instrument",
           fr: "n'importe quel autre instrument de musique",
-          choices: {
-            type: "tools",
-            isInfinite: false,
-            section: "equipment",
-            options: TOOLS_2014.filter(
-              (tool) => tool.category === ToolCategory.INSTRUMENTS,
-            ).map((tool) => ({
-              text: tool.name,
-              value: tool.name,
-            })),
-            upgrades: { times: 1 },
-          },
+          choices: getToolsChoices("equipment", 1, [ToolCategory.INSTRUMENTS]),
         },
       ],
       [
@@ -1104,18 +1013,7 @@ export const GUILD_MERCHANT_2014: Background = {
           requireProficiency: false,
           en: "a set of artisan’s tools",
           fr: "un ensemble d'outils d'artisan",
-          choices: {
-            type: "tools",
-            isInfinite: false,
-            section: "equipment",
-            options: TOOLS_2014.filter(
-              (tool) => tool.category === ToolCategory.ARTISAN,
-            ).map((tool) => ({
-              text: tool.name,
-              value: tool.name,
-            })),
-            upgrades: { times: 1 },
-          },
+          choices: getToolsChoices("equipment", 1, [ToolCategory.ARTISAN]),
         },
         {
           quantity: 1,
@@ -1200,18 +1098,7 @@ export const HERMIT_2014: Background = {
           requireProficiency: false,
           en: "any other musical instrument",
           fr: "n'importe quel autre instrument de musique",
-          choices: {
-            type: "tools",
-            isInfinite: false,
-            section: "equipment",
-            options: TOOLS_2014.filter(
-              (tool) => tool.category === ToolCategory.INSTRUMENTS,
-            ).map((tool) => ({
-              text: tool.name,
-              value: tool.name,
-            })),
-            upgrades: { times: 1 },
-          },
+          choices: getToolsChoices("equipment", 1, [ToolCategory.INSTRUMENTS]),
         },
       ],
       [

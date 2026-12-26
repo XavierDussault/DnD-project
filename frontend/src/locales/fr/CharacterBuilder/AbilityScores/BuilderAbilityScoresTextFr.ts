@@ -1,7 +1,8 @@
 import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/AbiltyScores/BuilderAbilityScoresText";
+import { AbilityTextFr } from "../../Character/AbilityTextFr";
 import { FormsTextFr } from "../../FormsTextFr";
 import { AbilityGenersationMethodTextFr } from "./AbilityGenerationMethodTextFr";
-import { AbilityTextFr } from "../../Character/AbilityTextFr";
+import { AbilityScoreSummaryTextFr } from "./AbilityScoreSummaryTextFr";
 
 export const BuilderAbilityScoresTextFr: BuilderAbilityScoresText = {
   title: "Scores d'attribut",
@@ -26,16 +27,7 @@ export const BuilderAbilityScoresTextFr: BuilderAbilityScoresText = {
   },
   calculationParagraph:
     "Les calculs, y compris les scores de base définis ci-dessus et les modificateurs, se trouvent ci-dessous. Vous pouvez également ignorer les calculs automatiques ou les modifier dans le résumé de chaque attribut.",
-  summary: {
-    totalScore: "Score total",
-    modifier: "Modificateur",
-    baseScore: "Score de base",
-    bonus: "Bonus",
-    setScrore: "Score défini",
-    stackingBonus: "Stacking Bonus",
-    otherModifier: "Autres modificateurs",
-    overrideScore: "Remplacer le score",
-  },
+  summary: AbilityScoreSummaryTextFr,
   explanations: [
     {
       title: "Déterminer les scores d’abilités",

@@ -1,7 +1,14 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
+import {
+  ELEMENT_DISCIPLINES,
+  ELEMENTAL_ATTUNEMENT,
+} from "~dtos/enums/four-elements-disciplines/four-elements-disciplines";
+import { SharedResourceId } from "~dtos/enums/shared-resource-id";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { ActionGrant } from "~dtos/types/action-grant";
+import { SubClass } from "~dtos/types/character-class.type";
+import { getActionGrantsForChosenOptions } from "~dtos/utils/commonUtils";
 import { createDescriptionTable } from "~dtos/utils/descriptionsUtils";
 
 export const WAY_OF_THE_FOUR_ELEMENTS: SubClass = {
@@ -12,7 +19,16 @@ export const WAY_OF_THE_FOUR_ELEMENTS: SubClass = {
     {
       name: SubClassFeatureName.DISCIPLE_OF_THE_ELEMENTS,
       levels: [3],
+      actionGrants: [
+        ELEMENTAL_ATTUNEMENT.actionGrants?.[0] as ActionGrant,
+        ...getActionGrantsForChosenOptions(
+          ELEMENT_DISCIPLINES,
+          SubClassFeatureName.DISCIPLE_OF_THE_ELEMENTS,
+          SharedResourceId.MONK_KI_POINTS,
+        ),
+      ],
       options: [],
+      optionEffects: ELEMENT_DISCIPLINES,
       descriptionEn: {
         paragraphs: [
           {

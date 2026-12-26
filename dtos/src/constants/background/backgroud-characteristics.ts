@@ -1,5 +1,5 @@
 import { BackgroundName } from "~dtos/enums/background/background-name";
-import { BackgroundCharacteristics } from "./background";
+import { BackgroundCharacteristics } from "~dtos/types/background.type";
 
 export const ACOLYTE_CHARACTERISTICS: BackgroundCharacteristics = {
   name: BackgroundName.ACOLYTE,

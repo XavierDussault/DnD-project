@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { Account } from 'src/account/domain/account';
 import { AccountRepository } from 'src/account/domain/account-repository';
 import { AccountNotFoundException } from 'src/account/domain/exceptions/account-not-found-exception';
+import { CharacterSheetService } from 'src/characterSheet/application/characterSheet.service';
 import { InventoryService } from 'src/equipment/application/inventory.service';
 import { MAX_CHARACTERS } from '~dtos/constants/common-constants';
 import { Ability } from '~dtos/enums/ability';
@@ -14,10 +15,14 @@ import { HitPointsManagement } from '~dtos/enums/hit-points-management';
 import { DiceGroupAction } from '~dtos/enums/requests/DiceGroupAction';
 import { SpellAction } from '~dtos/enums/requests/SpellAction';
 import { SpeciesName } from '~dtos/enums/species/species-name';
+import { UpdateFeatRequest } from '~dtos/requests/character/update-feat-request';
+import { UpdateSpellSlotsRequest } from '~dtos/requests/character/update-spell-slots-request';
 import { RollDiceRequest } from '../api/requests/roll-dice-request';
 import { SpellRequest } from '../api/requests/spell-request';
 import { UpdateAbilityScoresRequest } from '../api/requests/update-ability-scores-request';
+import { UpdateAppearanceRequest } from '../api/requests/update-appearance-request';
 import { UpdateCharacteristicsRequest } from '../api/requests/update-characteristics-request';
+import { UpdateChargeRequest } from '../api/requests/update-charge-request';
 import { UpdateChoiceRequest } from '../api/requests/update-choice-request';
 import { UpdateDiceGroupRequest } from '../api/requests/update-dice-group-request';
 import { UpdateHpRequest } from '../api/requests/update-hp-request';
@@ -30,7 +35,9 @@ import { TooMuchCharacterException } from '../domain/exceptions/too-much-charact
 import { UpdateDiceGroupStrategyFactory } from './abilityScores/action-strategy/update-dice-group-strategy.factory';
 import { CharacterAbilityService } from './abilityScores/character-ability.service';
 import { CharacterAssembler } from './assemblers/character.assembler';
+import { CharacterActionUsageService } from './character-action-usage.service';
 import { CharacterBackgroundService } from './character-background.service';
+import { CharacterFeatService } from './character-feat.service';
 import { CharacterSpeciesService } from './character-species.service';
 import { CharacterChoiceService } from './choice/character-choices.service';
 import { CharacterClassSelectionService } from './classSelection/character-classSelection.service';
@@ -62,6 +69,12 @@ export class CharacterService {
     private readonly updateDiceGroupStrategyFactory: UpdateDiceGroupStrategyFactory,
     @Inject(InventoryService)
     private readonly inventoryService: InventoryService,
+    @Inject(CharacterSheetService)
+    private readonly characterSheetService: CharacterSheetService,
+    @Inject(CharacterActionUsageService)
+    private readonly actionUsageService: CharacterActionUsageService,
+    @Inject(CharacterFeatService)
+    private readonly featService: CharacterFeatService,
   ) {}
 
   async createCharacter(userId: string) {
@@ -79,12 +92,16 @@ export class CharacterService {
     const { id: inventoryId } =
       await this.inventoryService.createInventory(newCharacterId);
 
+    const { id: characterSheetId } =
+      this.characterSheetService.createCharacterSheet(newCharacterId);
+
     try {
       const createdCharacter = await this.characterRepository.save(
         CharacterService.createNewCharacter(
           account,
           newCharacterId,
           inventoryId,
+          characterSheetId,
         ),
       );
 
@@ -163,19 +180,39 @@ export class CharacterService {
     className: ClassName,
     newLevel: number,
   ) {
-    return this.getAndUpdateCharacter(characterId, (character) =>
-      this.classService.updateCharacterClassLevel(
-        character,
-        className,
-        newLevel,
-      ),
+    const character = await this.getCharacter(characterId);
+
+    const hadDualWielder = this.verifyClassDualWielder(character);
+
+    const characterDto = await this.getAndUpdateCharacter(characterId, (char) =>
+      this.classService.updateCharacterClassLevel(char, className, newLevel),
     );
+
+    const hasDualWielder = this.verifyClassDualWielder(characterDto);
+
+    if (hasDualWielder !== hadDualWielder) {
+      await this.inventoryService.reconcileEquippedItems(character.inventoryId);
+    }
+
+    return characterDto;
   }
 
   async removeCharacterClass(characterId: string, className: ClassName) {
-    return this.getAndUpdateCharacter(characterId, (character) =>
-      this.classService.removeCharacterClass(character, className),
+    const character = await this.getCharacter(characterId);
+
+    const hadDualWielder = this.verifyClassDualWielder(character);
+
+    const characterDto = await this.getAndUpdateCharacter(characterId, (char) =>
+      this.classService.removeCharacterClass(char, className),
     );
+
+    const hasDualWielder = this.verifyClassDualWielder(characterDto);
+
+    if (hasDualWielder !== hadDualWielder) {
+      await this.inventoryService.reconcileEquippedItems(character.inventoryId);
+    }
+
+    return characterDto;
   }
 
   async updateCharacterChoice(
@@ -191,17 +228,36 @@ export class CharacterService {
 
     const characterDto = await this.getAndUpdateCharacter(
       characterId,
-      (character) => {
-        this.choiceService.updateCharacterChoice(character, request);
+      (char) => {
+        this.choiceService.updateCharacterChoice(char, request);
       },
     );
 
     const isFeatChoice = request.id.includes('feats.');
 
     if (isFeatChoice && hadDualWielder) {
-      await this.inventoryService.reconcileEquippedItems(
-        character.inventoryId,
-      );
+      await this.inventoryService.reconcileEquippedItems(character.inventoryId);
+    }
+
+    return characterDto;
+  }
+
+  async updateCharacterFeat(characterId: string, request: UpdateFeatRequest) {
+    const character = await this.getCharacter(characterId);
+    const hadDualWielder =
+      this.verifyClassDualWielder(character) ||
+      this.verifySpeciesDualWielder(character);
+
+    const characterDto = await this.getAndUpdateCharacter(characterId, (char) =>
+      this.featService.updateCharacterFeat(char, request),
+    );
+
+    const hasDualWielder =
+      this.verifyClassDualWielder(characterDto) ||
+      this.verifySpeciesDualWielder(characterDto);
+
+    if (hadDualWielder !== hasDualWielder) {
+      await this.inventoryService.reconcileEquippedItems(character.inventoryId);
     }
 
     return characterDto;
@@ -230,6 +286,15 @@ export class CharacterService {
   async updateNotes(characterId: string, request: UpdateNotesRequest) {
     return this.getAndUpdateCharacter(characterId, (character) =>
       this.backgroundService.updateNotes(character, request),
+    );
+  }
+
+  async updateAppearance(
+    characterId: string,
+    request: UpdateAppearanceRequest,
+  ) {
+    return this.getAndUpdateCharacter(characterId, (character) =>
+      this.backgroundService.updateAppearance(character, request),
     );
   }
 
@@ -263,10 +328,26 @@ export class CharacterService {
     );
   }
 
+  async updateChargeUsage(characterId: string, request: UpdateChargeRequest) {
+    return this.getAndUpdateCharacter(characterId, (character) =>
+      this.actionUsageService.updateResourceUsage(character, request),
+    );
+  }
+
+  async updateSpellSlotsUsage(
+    characterId: string,
+    request: UpdateSpellSlotsRequest,
+  ) {
+    return this.getAndUpdateCharacter(characterId, (character) =>
+      this.actionUsageService.updateSpellSlotsUsage(character, request),
+    );
+  }
+
   private static createNewCharacter(
     account: Account,
     characterId: string,
     inventoryId: string,
+    characterSheetId: string,
   ): Character {
     return {
       id: characterId,
@@ -288,6 +369,7 @@ export class CharacterService {
         characteristics: null,
       },
       characteristics: {},
+      appearance: null,
       notes: {
         allies: null,
         backstory: null,
@@ -302,6 +384,7 @@ export class CharacterService {
         abilityScores: [],
         equipment: [],
       },
+      additionalFeats: [],
       proficiencies: {
         armor: [],
         weapons: [],
@@ -320,7 +403,7 @@ export class CharacterService {
         [Ability.WISDOM]: this.BASE_ABILITY_SCORE,
         [Ability.CHARISMA]: this.BASE_ABILITY_SCORE,
       },
-      darkvision: 0,
+      sight: { Darkvision: 0, Blindsight: 0, Tremorsense: 0, Truesight: 0 },
       conditionAdvantage: [],
       conditionImmunity: [],
       damageResistance: [],
@@ -333,11 +416,15 @@ export class CharacterService {
           })),
         },
       ],
+      actionUsages: [],
+      spellSlotUsages: [],
+      hitDiceUsed: [],
       species: null,
       abilityGenerationMethod: null,
       size: null,
-      speed: null,
+      speed: { Walking: 0, Climbing: 0, Swimming: 0, Flying: 0, Burrowing: 0 },
       inventoryId,
+      characterSheetId,
     };
   }
 
@@ -369,5 +456,23 @@ export class CharacterService {
     const updatedCharacter = await this.characterRepository.save(character);
 
     return this.characterAssembler.toDto(updatedCharacter);
+  }
+
+  private verifyClassDualWielder(character: Character | CharacterDto): boolean {
+    return (
+      character.choices.classSelection.some(
+        (choice) => choice.value === FeatName.DUAL_WIELDER,
+      ) || character.additionalFeats.includes(FeatName.DUAL_WIELDER)
+    );
+  }
+
+  private verifySpeciesDualWielder(
+    character: Character | CharacterDto,
+  ): boolean {
+    return (
+      character.choices.species.some(
+        (choice) => choice.value === FeatName.DUAL_WIELDER,
+      ) || character.additionalFeats.includes(FeatName.DUAL_WIELDER)
+    );
   }
 }

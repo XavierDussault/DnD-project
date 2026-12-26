@@ -1,5 +1,6 @@
-import Equipment from "~dtos/constants/equipment/equipment";
-import { STEALTH } from "~dtos/constants/skills";
+import Equipment, {
+  meetsSpellCastingAtunementCondition,
+} from "~dtos/constants/equipment/equipment";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import { Character } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
@@ -9,17 +10,17 @@ import { DamageType } from "~dtos/enums/damage-type";
 import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
+import { WeaponGroupName } from "~dtos/enums/equipment/weapon-classification";
+import { SkillName } from "~dtos/enums/skill-name";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import { SpeedType } from "~dtos/enums/speed-type";
 import { rechargeChargesBasedOnDiceRoll } from "~dtos/utils/commonUtils";
 import {
   createDescriptionTable,
   createUnorderedListDescription,
 } from "~dtos/utils/descriptionsUtils";
-import {
-  meetsClassAtunementCondition,
-  meetsSpellCastingAtunementCondition,
-} from "~dtos/utils/equipmentBuilderUtils";
+import { meetsClassAtunementCondition } from "~dtos/utils/equipmentBuilderUtils";
 
 const base = (
   descriptionEn: string[],
@@ -122,8 +123,6 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       ],
     ),
     name: EquipmentName.BAG_OF_HOLDING,
-    spells: [{ name: SpellName.PLANE_SHIFT, cost: 0 }],
-    uses: { amount: 3, recharge: SlotRecharge.DAY, rechargeAmount: "all" },
     isContainer: true,
     capacity: 500,
   },
@@ -242,13 +241,16 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        "While you wear these boots, your steps make no sound, regardless of the surface you are moving across. You also have Advantage on Dexterity (Stealth) checks.",
+        "While you wear these boots, your steps make no sound, regardless of the surface you are moving across. You also have advantage on Dexterity (Stealth) checks.",
       ],
       [
         "Lorsque vous portez ces bottes, vos pas sont silencieux, quelle que soit la surface sur laquelle vous vous déplacez. Vous bénéficiez également d'un avantage aux jets de Dextérité (Discrétion).",
       ],
     ),
     name: EquipmentName.BOOTS_OF_ELVENKIND,
+    skillAdvantage: [
+      { name: SkillName.STEALTH, en: "sound only", fr: "uniquement le son" },
+    ],
   },
   {
     ...base(
@@ -261,6 +263,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       true,
     ),
     name: EquipmentName.BOOTS_OF_STRIDING_AND_SPRINGING,
+    minWalkSpeed: 30,
   },
   {
     ...base(
@@ -277,7 +280,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       true,
     ),
     name: EquipmentName.BOOTS_OF_THE_WINTERLANDS,
-    damageResistance: [DamageType.COLD],
+    damageResistance: [{ type: DamageType.COLD }],
   },
   {
     ...base(
@@ -290,6 +293,11 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       true,
     ),
     name: EquipmentName.BRACERS_OF_ARCHERY,
+    weaponProficiencies: [WeaponGroupName.LONGBOW, WeaponGroupName.SHORTBOW],
+    weaponDamageBonus: {
+      weapons: [WeaponGroupName.LONGBOW, WeaponGroupName.SHORTBOW],
+      bonus: 2,
+    },
   },
   {
     ...base(
@@ -302,7 +310,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       true,
     ),
     name: EquipmentName.BROOCH_OF_SHIELDING,
-    damageResistance: [DamageType.FORCE],
+    damageResistance: [{ type: DamageType.FORCE }],
   },
   {
     ...base(
@@ -340,7 +348,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       ],
     ),
     name: EquipmentName.CIRCLET_OF_BLASTING,
-    spells: [{ name: SpellName.SCORCHING_RAY, cost: 1 }],
+    spells: [{ name: SpellName.SCORCHING_RAY, cost: 1, toHitBonus: 5 }],
     uses: { amount: 1, recharge: SlotRecharge.DAY, rechargeAmount: "all" },
   },
   {
@@ -354,7 +362,13 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       true,
     ),
     name: EquipmentName.CLOAK_OF_ELVENKIND,
-    skillAdvantage: [STEALTH],
+    skillAdvantage: [
+      {
+        name: SkillName.STEALTH,
+        en: "while the hood is up, checks made to Hide",
+        fr: "tant que la capuche est relevée, les jets de Discrétion pour se cacher",
+      },
+    ],
   },
   {
     ...base(
@@ -380,7 +394,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       ],
     ),
     name: EquipmentName.CLOAK_OF_THE_MANTA_RAY,
-    skillAdvantage: [STEALTH],
+    grantsSpeedType: { speed: 60, type: SpeedType.SWIMMING },
   },
   {
     ...base(
@@ -392,7 +406,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       ],
     ),
     name: EquipmentName.CRYSTAL_BALL,
-    spells: [{ name: SpellName.SCRYING, cost: 0 }],
+    spells: [{ name: SpellName.SCRYING, cost: 1, dc: 17 }],
   },
   {
     ...base(
@@ -622,7 +636,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       true,
     ),
     name: EquipmentName.EYES_OF_CHARMING,
-    spells: [{ name: SpellName.CHARM_PERSON, cost: 1 }],
+    spells: [{ name: SpellName.CHARM_PERSON, cost: 1, dc: 13 }],
     uses: { amount: 3, recharge: SlotRecharge.DAY, rechargeAmount: "all" },
   },
   {
@@ -635,6 +649,13 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       ],
     ),
     name: EquipmentName.EYES_OF_MINUTE_SEEING,
+    skillAdvantage: [
+      {
+        name: SkillName.INVESTIGATION,
+        en: "while searching an area or studying an object within range",
+        fr: "lorsque vous explorez une zone ou examinez un objet dans cette zone",
+      },
+    ],
   },
   {
     ...base(
@@ -647,6 +668,13 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       true,
     ),
     name: EquipmentName.EYES_OF_THE_EAGLE,
+    skillAdvantage: [
+      {
+        name: SkillName.PERCEPTION,
+        en: "checks that rely on sight",
+        fr: "jets basés sur la vue",
+      },
+    ],
   },
   ...[
     {
@@ -851,7 +879,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       ],
     ),
     name: EquipmentName.GOGGLES_OF_NIGHT,
-    darkvision: 60,
+    sightBonus: { Darkvision: 60 },
   },
   {
     ...base(
@@ -903,8 +931,8 @@ export const UNCOMMON_ITEMS: Equipment[] = [
     ),
     name: EquipmentName.HELM_OF_TELEPATHY,
     spells: [
-      { name: SpellName.DETECT_THOUGHTS, cost: 0 },
-      { name: SpellName.SUGGESTION, cost: 1 },
+      { name: SpellName.DETECT_THOUGHTS, cost: 0, dc: 13 },
+      { name: SpellName.SUGGESTION, cost: 1, dc: 13 },
     ],
     uses: { amount: 1, recharge: SlotRecharge.DAY, rechargeAmount: "all" },
   },
@@ -1018,11 +1046,19 @@ export const UNCOMMON_ITEMS: Equipment[] = [
     name: instrument.name,
     rarity: instrument.rarity,
     spells: [
-      { name: SpellName.FLY, cost: 1 },
-      { name: SpellName.INVISIBILITY, cost: 1 },
-      { name: SpellName.LEVITATE, cost: 1 },
-      { name: SpellName.PROTECTION_FROM_EVIL_AND_GOOD, cost: 1 },
-      ...instrument.spells.map((spell) => ({ ...spell, cost: 1 })),
+      { name: SpellName.FLY, cost: 1, useSpellcastingModifier: true },
+      { name: SpellName.INVISIBILITY, cost: 1, useSpellcastingModifier: true },
+      { name: SpellName.LEVITATE, cost: 1, useSpellcastingModifier: true },
+      {
+        name: SpellName.PROTECTION_FROM_EVIL_AND_GOOD,
+        cost: 1,
+        useSpellcastingModifier: true,
+      },
+      ...instrument.spells.map((spell) => ({
+        ...spell,
+        cost: 1,
+        useSpellcastingModifier: true,
+      })),
     ],
     uses: {
       amount: 1,
@@ -1076,7 +1112,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       recharge: SlotRecharge.DAY,
       rechargeAmount: rechargeChargesBasedOnDiceRoll(3),
     },
-    spells: [{ name: SpellName.DETECT_THOUGHTS, cost: 1 }],
+    spells: [{ name: SpellName.DETECT_THOUGHTS, cost: 1, dc: 13 }],
   },
   {
     ...base(
@@ -1089,7 +1125,13 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       true,
     ),
     name: EquipmentName.NECKLACE_OF_ADAPTATION,
-    conditionAdvantage: [Condition.POISONED],
+    conditionAdvantage: [
+      {
+        name: Condition.POISONED,
+        en: "against being poisoned",
+        fr: "contre le poison",
+      },
+    ],
   },
   {
     ...base(
@@ -1120,6 +1162,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
         "Vous êtes immunisé contre toute maladie tant que vous portez ce pendentif. Si vous êtes déjà atteint d'une maladie, ses effets sont atténués tant que vous portez le pendentif.",
       ],
     ),
+    diseaseImmunity: true,
     name: EquipmentName.PERIAPT_OF_HEALTH,
   },
   {
@@ -1155,12 +1198,12 @@ export const UNCOMMON_ITEMS: Equipment[] = [
     ...base(
       [
         "You must be proficient with wind instruments to use these pipes. While you are attuned to the pipes, ordinary rats and giant rats are indifferent toward you and will not attack you unless you threaten or harm them.",
-        "The pipes have 3 charges. If you play the pipes as an action, you can use a bonus action to expend 1 to 3 charges, calling forth one swarm of rats with each expended charge, provided that enough rats are within half a mile of you to be called in this fashion (as determined by the GM). If there aren't enough rats to form a swarm, the charge is wasted. Called swarms move toward the music by the shortest available route but aren't under your control otherwise. The pipes regain 1d3 expended charges daily at dawn.",
+        "The pipes have 3 charges. If you play the pipes as an action, you can use a bonus action to expend 1 to 3 charges, calling forth one swarm of rats with each expended charge, provided that enough rats are within half a mile of you to be called in this fashion (as determined by the DM). If there aren't enough rats to form a swarm, the charge is wasted. Called swarms move toward the music by the shortest available route but aren't under your control otherwise. The pipes regain 1d3 expended charges daily at dawn.",
         "Whenever a swarm of rats that isn't under another creature's control comes within 30 feet of you while you are playing the pipes, you can make a Charisma check contested by the swarm's Wisdom check. If you lose the contest, the swarm behaves as it normally would and can't be swayed by the pipes' music for the next 24 hours. If you win the contest, the swarm is swayed by the pipes' music and becomes friendly to you and your companions for as long as you continue to play the pipes each round as an action. A friendly swarm obeys your commands. If you issue no commands to a friendly swarm, it defends itself but otherwise takes no actions. If a friendly swarm starts its turn and can't hear the pipes' music, your control over that swarm ends, and the swarm behaves as it normally would and can't be swayed by the pipes' music for the next 24 hours.",
       ],
       [
         "Vous devez maîtriser les instruments à vent pour utiliser ces tuyaux. Tant que vous êtes en harmonie avec les tuyaux, les rats ordinaires et les rats géants vous restent indifférents et ne vous attaqueront pas à moins que vous ne les menaciez ou ne leur fassiez du mal.",
-        "Les flûtes possèdent 3 charges. Si vous jouez des cornemuses en tant qu'action, vous pouvez utiliser une action bonus pour dépenser 1 à 3 charges, appelant un essaim de rats à chaque charge dépensée, à condition qu'il y ait suffisamment de rats à moins d'un demi-mile de vous pour être appelés de cette manière (selon l'appréciation du MJ). S'il n'y a pas assez de rats pour former un essaim, la charge est perdue. Les essaims invoqués se dirigent vers la musique par le chemin le plus court, mais vous n'avez aucun contrôle sur eux. Les flûtes récupèrent 1d3 charges dépensées chaque jour à l'aube.",
+        "Les flûtes possèdent 3 charges. Si vous jouez des cornemuses en tant qu'action, vous pouvez utiliser une action bonus pour dépenser 1 à 3 charges, appelant un essaim de rats à chaque charge dépensée, à condition qu'il y ait suffisamment de rats à moins d'un demi-mile de vous pour être appelés de cette manière (selon l'appréciation du DM). S'il n'y a pas assez de rats pour former un essaim, la charge est perdue. Les essaims invoqués se dirigent vers la musique par le chemin le plus court, mais vous n'avez aucun contrôle sur eux. Les flûtes récupèrent 1d3 charges dépensées chaque jour à l'aube.",
         "Lorsqu'un essaim de rats non contrôlé par une autre créature s'approche à moins de 30 pieds de vous pendant que vous jouez de la flûte, vous pouvez effectuer un jet de Charisme opposé à un jet de Sagesse de l'essaim. Si vous perdez le jet, l'essaim se comporte normalement et reste insensible à la musique de la flûte pendant 24 heures. Si vous gagnez le jet, l'essaim est influencé par la musique et devient amical envers vous et vos compagnons tant que vous continuez à jouer de la flûte à chaque round (action). Un essaim amical obéit à vos ordres. Si vous ne donnez aucun ordre à un essaim amical, il se défend mais n'entreprend aucune autre action. Si un essaim amical commence son tour et n'entend pas la musique de la flûte, vous perdez le contrôle sur lui et il se comporte normalement, restant insensible à la musique de la flûte pendant 24 heures.",
       ],
       true,
@@ -1186,7 +1229,6 @@ export const UNCOMMON_ITEMS: Equipment[] = [
     name: EquipmentName.QUIVER_OF_EHLONNA,
     weight: 2,
     isContainer: true,
-    capacity: 0,
   },
   {
     ...base(
@@ -1201,7 +1243,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
           "Hempen rope (50 feet, coiled)",
           "Sack",
         ]),
-        "In addition, the robe has 4d4 other patches. The GM chooses the patches or determines them randomly.",
+        "In addition, the robe has 4d4 other patches. The DM chooses the patches or determines them randomly.",
         createDescriptionTable(
           ["d100", "Patch"],
           [
@@ -1282,7 +1324,6 @@ export const UNCOMMON_ITEMS: Equipment[] = [
     ),
     name: EquipmentName.ROBE_OF_USEFUL_ITEMS,
     isContainer: true,
-    capacity: 0,
   },
   {
     ...base(
@@ -1299,6 +1340,13 @@ export const UNCOMMON_ITEMS: Equipment[] = [
     ),
     name: EquipmentName.ROPE_OF_CLIMBING,
     weight: 3,
+    skillAdvantage: [
+      {
+        name: SkillName.ATHLETICS,
+        en: "while climbing",
+        fr: "lors de l'escalade",
+      },
+    ],
   },
   {
     ...base(
@@ -1364,7 +1412,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       ],
     ),
     name: EquipmentName.WIND_FAN,
-    spells: [{ name: SpellName.GUST_OF_WIND, cost: 0 }],
+    spells: [{ name: SpellName.GUST_OF_WIND, cost: 0, dc: 13 }],
   },
   {
     ...base(
@@ -1378,5 +1426,6 @@ export const UNCOMMON_ITEMS: Equipment[] = [
       ],
     ),
     name: EquipmentName.WINGED_BOOTS,
+    mirrorWalkSpeed: SpeedType.FLYING,
   },
 ];

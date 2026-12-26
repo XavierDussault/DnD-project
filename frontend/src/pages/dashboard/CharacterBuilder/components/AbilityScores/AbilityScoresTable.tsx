@@ -1,5 +1,5 @@
-import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/AbiltyScores/BuilderAbilityScoresText";
 import Table from "@/components/Base/Table";
+import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/AbiltyScores/BuilderAbilityScoresText";
 
 interface Props {
   readonly tableText: BuilderAbilityScoresText["pointsTable"];
@@ -12,12 +12,8 @@ function AbilityScoresTable({ tableText }: Props) {
       <Table className="max-w-105 border-collapse border border-[#edeae8] text-center ">
         <Table.Thead>
           <Table.Tr>
-            <Table.Th className="border-r">
-              {tableText.scoreHeader}
-            </Table.Th>
-            <Table.Th className="border-l">
-              {tableText.costHeader}
-            </Table.Th>
+            <Table.Th className="border-r">{tableText.scoreHeader}</Table.Th>
+            <Table.Th className="border-l">{tableText.costHeader}</Table.Th>
           </Table.Tr>
         </Table.Thead>
         <Table.Tbody>

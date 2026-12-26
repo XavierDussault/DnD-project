@@ -1,8 +1,8 @@
 import BuilderAbilityScoresText from "@/locales/interfaces/CharacterBuilder/AbiltyScores/BuilderAbilityScoresText";
 import { Character } from "~dtos/dto/character-dto";
+import { Ability } from "~dtos/enums/ability";
 import { UpdateChoiceRequest } from "~dtos/requests/character/update-choice-request";
 import AbilityScoreSelector from "./AbilityScoreSelector";
-import { Ability } from "~dtos/enums/ability";
 import DiceRollSection from "./DiceRollSection/DiceRollSection";
 
 interface Props {

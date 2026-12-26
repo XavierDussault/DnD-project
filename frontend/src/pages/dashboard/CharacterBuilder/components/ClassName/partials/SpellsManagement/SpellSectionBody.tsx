@@ -1,27 +1,34 @@
 import SpellManagementText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellManagementText";
+import useCharacterEquippedItems from "@/pages/dashboard/Characters/hooks/useCharacterEquippedItems";
+import { DisplayMode } from "@/pages/dashboard/Characters/utils/enum/displayMode";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ALL_SPELLS } from "~dtos/constants/spells/spell";
+import { getFilteredSpells } from "~dtos/constants/spells/spell.options";
 import {
   equalsSpell,
-  filterHigherLevels,
-  filterSpellClass,
   findMaxSpellLevel,
   sortSpells,
 } from "~dtos/utils/spellsUtils";
 import { SpellSectionIds } from "../../utils/spell-section-ids";
-import { getMaxSpellsToLearn } from "../../utils/spellUtils";
+import {
+  computeSubClassSpells,
+  getMaxSpellsToLearn,
+} from "../../utils/spellUtils";
 import { useCharacterSpellContext } from "../hooks/useCharacterSpellContext";
-import { useSubClassSpells } from "../hooks/useSubClassSpells";
 import SpellFilters from "./SpellFilters/SpellFilters";
 import SpellList from "./SpellList";
 
 interface Props {
   readonly hasFilters: boolean;
   readonly sectionId: SpellSectionIds;
+  readonly mode?: DisplayMode;
 }
 
-export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
+export default function SpellSectionBody({
+  hasFilters,
+  sectionId,
+  mode = DisplayMode.REGULAR,
+}: Props) {
   const {
     character,
     classLevel,
@@ -31,6 +38,8 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
     isPreparedCaster,
     isSpellbookUser,
   } = useCharacterSpellContext();
+
+  const { equippedItems } = useCharacterEquippedItems(character);
 
   const { t, i18n } = useTranslation("characterBuilder", {
     keyPrefix: "className",
@@ -45,7 +54,7 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
     additionalCantrips,
     additionalSpells,
     subClassSpells,
-  } = useSubClassSpells(classLevel, subClass, character);
+  } = computeSubClassSpells(classLevel, subClass, character);
 
   const lang = i18n.language;
   const maxSpellLevel = Math.max(
@@ -60,13 +69,9 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
   );
 
   const learnableSpells = sortSpells(
-    ALL_SPELLS.filter(
-      (spell) =>
-        filterHigherLevels(spell, maxSpellLevel) &&
-        filterSpellClass(spell, classLevel.name),
-    ),
+    getFilteredSpells({ className: classLevel.name, maxLevel: maxSpellLevel }),
     TEXT.card.header.names,
-    character?.spells ?? [],
+    character?.spells.map(({ spell }) => spell) ?? [],
   );
 
   function getSpellList() {
@@ -86,10 +91,12 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
                 .some((leanedSpell) => equalsSpell(spell, leanedSpell)),
           );
       case SpellSectionIds.SPELLBOOK:
-        return character?.spellbook;
+        return character?.spellbook.map(({ spell }) => spell) ?? [];
       default:
         return [
-          character?.spells ?? [],
+          character?.spells
+            .filter((s) => s.className === classLevel.name)
+            .map(({ spell }) => spell) ?? [],
           learnedSpells,
           additionalSpells,
         ].flat();
@@ -107,7 +114,12 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
   const [filteredSpells, setFilteredSpells] = useState(spellList);
 
   const { maxCantrips, maxSpells } = character?.abilityScores
-    ? getMaxSpellsToLearn(classLevel, character.abilityScores, subClass)
+    ? getMaxSpellsToLearn(
+        classLevel,
+        character.abilityScores,
+        equippedItems,
+        subClass,
+      )
     : { maxCantrips: 0, maxSpells: 0 };
   function getEmptyDataText() {
     if (sectionId === SpellSectionIds.SPELLBOOK) {
@@ -127,24 +139,25 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
     spellCastingMethod === "spellbook" &&
     sectionId === SpellSectionIds.ADD_SPELL
       ? [
-          character?.spellbook ?? [],
+          character?.spellbook.map(({ spell }) => spell) ?? [],
           additionalCantrips,
           additionalSpells,
         ].flat()
-      : character?.spells ?? [];
+      : character?.spells.map(({ spell }) => spell) ?? [];
 
   return (
     <div>
       {hasFilters && (
         <SpellFilters
           spells={spellList ?? []}
-          characterSpells={character?.spells ?? []}
+          characterSpells={character?.spells.map(({ spell }) => spell) ?? []}
           setFilteredSpells={setFilteredSpells}
           text={TEXT.filters}
           maxCantrips={maxCantrips}
           maxSpells={maxSpells}
           maxSpellLevel={maxSpellLevel}
           spellcastingMethod={spellCastingMethod}
+          mode={mode}
         />
       )}
 
@@ -167,6 +180,7 @@ export default function SpellSectionBody({ hasFilters, sectionId }: Props) {
         }
         maxSpellLevel={maxSpellLevel}
         spellcastingMethod={spellCastingMethod}
+        mode={mode}
       />
     </div>
   );

@@ -1,7 +1,7 @@
 import Tab from "@/components/Base/Headless/Tab";
+import BuilderSpeciesText from "@/locales/interfaces/CharacterBuilder/Species/BuilderSpeciesText";
 import { useState } from "react";
 import SpecieFeatureTabBody from "./partials/SpecieFeature/SpecieFeatureTabBody";
-import BuilderSpeciesText from "@/locales/interfaces/CharacterBuilder/Species/BuilderSpeciesText";
 
 interface Props {
   readonly tabsText: BuilderSpeciesText["tabs"];
@@ -11,7 +11,7 @@ export default function FeatureSelectionTabGroup({ tabsText }: Props) {
   const [selectedIndex, setSelectedIndex] = useState<number | undefined>(0);
 
   return (
-    <div className=" mb-[15px]">
+    <div className=" mb-3.75">
       <Tab.Group selectedIndex={selectedIndex}>
         <div className="flex flex-col px-4">
           <div className="mb-4 items-center gap-3.5 px-3 py-2">

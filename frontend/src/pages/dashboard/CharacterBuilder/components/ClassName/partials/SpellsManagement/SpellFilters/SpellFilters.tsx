@@ -1,13 +1,13 @@
-import FilterButtonLine from "./FilterButtonLine";
-import {
-  filterPreciseLevelsSpells} from "~dtos/utils/spellsUtils";
-import Spell from "~dtos/constants/spells/spell";
-import { useState, useEffect } from "react";
 import { InputField } from "@/components/Base/Form/InputField";
 import Lucide from "@/components/Base/Lucide";
 import SpellManagementText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellManagementText";
-import { SpellCastingMethod } from "~dtos/constants/classes/character-class";
 import { filterWithLanguageQueryText } from "@/pages/dashboard/CharacterBuilder/builder.utils";
+import { DisplayMode } from "@/pages/dashboard/Characters/utils/enum/displayMode";
+import { useEffect, useState } from "react";
+import { SpellCastingMethod } from "~dtos/types/character-class.type";
+import Spell from "~dtos/types/spell.type";
+import { filterPreciseLevelsSpells } from "~dtos/utils/spellsUtils";
+import FilterButtonLine from "./FilterButtonLine";
 
 interface Props {
   readonly spells: Spell[];
@@ -18,6 +18,7 @@ interface Props {
   readonly maxSpells: number;
   readonly maxSpellLevel: number;
   readonly spellcastingMethod: SpellCastingMethod;
+  readonly mode?: DisplayMode;
 }
 
 export default function SpellFilters({
@@ -29,23 +30,21 @@ export default function SpellFilters({
   maxSpells,
   maxSpellLevel,
   spellcastingMethod,
+  mode = DisplayMode.REGULAR,
 }: Props) {
   const [selectedLevels, setSelectedLevels] = useState<number[]>([]);
   const [queryFilter, setQueryFilter] = useState<string>("");
 
   useEffect(() => {
     let filteredSpells = spells;
-
     if (selectedLevels.length > 0) {
       filteredSpells = filteredSpells.filter((spell) =>
         filterPreciseLevelsSpells(spell, selectedLevels),
       );
     }
-
     filteredSpells = filteredSpells.filter((spell) =>
       filterWithLanguageQueryText(text.spellNames[spell.name], queryFilter),
     );
-
     setFilteredSpells(filteredSpells);
   }, [selectedLevels, queryFilter]);
 
@@ -61,14 +60,12 @@ export default function SpellFilters({
   const knownCantrips = characterSpells.filter((knownSpell) =>
     filterPreciseLevelsSpells(knownSpell, [0]),
   ).length;
-
   const knownSpells = characterSpells.filter((knownSpell) =>
     filterPreciseLevelsSpells(
       knownSpell,
       Array.from({ length: maxSpellLevel }, (_, i) => i + 1),
     ),
   ).length;
-
   const spellLevels = Array.from(
     { length: maxSpellLevel + 1 },
     (_, i) => i,
@@ -97,14 +94,16 @@ export default function SpellFilters({
           startContent={<Lucide icon="Search" />}
           placeholder={text.searchPlaceholder}
           onChange={(e) => setQueryFilter(e.target.value.trim())}
+          className={mode === DisplayMode.COMPACT ? "p-1.5" : undefined}
         />
       </div>
       <FilterButtonLine
-        labelText="Filter By Spell Level"
+        labelText={text.buttonsLabel}
         buttonTexts={spellLevels}
         onClick={(buttonText) =>
           toggleLevelFilter(Number(buttonText.replace(/\D/g, "")))
         }
+        mode={mode}
       />
     </div>
   );

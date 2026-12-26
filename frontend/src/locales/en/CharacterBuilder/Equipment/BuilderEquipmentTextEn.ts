@@ -1,10 +1,11 @@
 import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/Equipment/BuilderEquipmentText";
 import { ActionTextEn } from "../../ActionTextEn";
 import { CharacterClassTextEn } from "../../Character/CharacterClassTextEn";
-import { MoneyTypeTextLongEn } from "../../Character/MoneyTypeTextLongEn";
 import { MoneyTypeTextShortEn } from "../../Character/MoneyTypeTextShortEn";
 import { FormsTextEn } from "../../FormsTextEn";
 import { BackgroundNameTextEn } from "../Background/BackgroundNameTextEn";
+import { AddItemsTextEn } from "./AddItemsTextEn";
+import { CurrencySectionTextEn } from "./CurrencySectionTextEn";
 import { EquipmentCardTextEn } from "./EquipmentCardTextEn";
 
 export const BuilderEquipmentTextEn: BuilderEquipmentText = {
@@ -57,38 +58,8 @@ export const BuilderEquipmentTextEn: BuilderEquipmentText = {
       `Add ${value.toLocaleLowerCase("en")} here...`,
     possessionsUpdated: "Possessions updated",
   },
-  addItems: {
-    tabTitle: "Add Items",
-    equipmentCard: EquipmentCardTextEn,
-    loadMore: "Load More",
-    filters: {
-      armor: "Armor",
-      potion: "Potion",
-      ring: "Ring",
-      rod: "Rod",
-      scroll: "Scroll",
-      staff: "Staff",
-      wand: "Wand",
-      weapon: "Weapon",
-      wondrous: "Wondrous Item",
-      otherGear: "Other Gear",
-      filterByType: "Filter by Type",
-      searchLabel: "Search",
-      searchPlaceholder: "Search equipment...",
-      proficient: "Proficient",
-      common: "Common",
-      isMagical: "Magical",
-      container: "Container",
-    },
-  },
-  currency: {
-    tabTitle: "Currency",
-    totalInGPShort: "Total in GP",
-    totalInGPLong: "Total Currency in GP",
-    currencyShort: MoneyTypeTextShortEn,
-    currencyLong: MoneyTypeTextLongEn,
-    currencyUpdated: "Currency updated",
-  },
+  addItems: AddItemsTextEn,
+  currency: CurrencySectionTextEn,
   explanations: [
     {
       title: "Choose Equipment",

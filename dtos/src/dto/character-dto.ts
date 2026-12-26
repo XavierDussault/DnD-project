@@ -1,6 +1,4 @@
-import { Tool } from "~dtos/constants/equipment/tool";
 import { Skill } from "~dtos/constants/skills";
-import Spell from "~dtos/constants/spells/spell";
 import { Ability } from "~dtos/enums/ability";
 import { AbilityGenerationMethod } from "~dtos/enums/ability-generation-method";
 import { AdvancementType } from "~dtos/enums/advancement-type";
@@ -10,6 +8,7 @@ import { ClassName } from "~dtos/enums/class-name";
 import { Condition } from "~dtos/enums/conditions";
 import { DamageType } from "~dtos/enums/damage-type";
 import { EncumbraceType } from "~dtos/enums/encumbrance-type";
+import { FeatName } from "~dtos/enums/feat-name";
 import {
   WeaponCategory,
   WeaponGroupName,
@@ -17,7 +16,13 @@ import {
 import { HitPointsManagement } from "~dtos/enums/hit-points-management";
 import { Language } from "~dtos/enums/languages/languages";
 import { Size } from "~dtos/enums/size";
+import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { SpeciesName } from "~dtos/enums/species/species-name";
+import { SpellSlotPoolType } from "~dtos/enums/spell-slot-pool-type";
+import { Sights } from "~dtos/types/sights.type";
+import { Speeds } from "~dtos/types/speeds.type";
+import Spell from "~dtos/types/spell.type";
+import { Tool } from "~dtos/types/tool.type";
 
 export interface CharacterUpdatable {
   name: string;
@@ -25,11 +30,13 @@ export interface CharacterUpdatable {
   preferences: PreferenceOptions;
   healthPoints: HealthPoints;
   choices: Choices;
+  additionalFeats: FeatName[];
   abilityGenerationMethod?: AbilityGenerationMethod;
   abilityScores: AbilityScores;
-  spells: Spell[];
-  spellbook: Spell[];
+  spells: { spell: Spell; className: ClassName }[];
+  spellbook: { spell: Spell; className: ClassName }[];
   characteristics: Characteristics;
+  appearance?: string | null;
   notes: CharacterNotes;
   diceGroups: DiceGroup[];
 }
@@ -41,16 +48,20 @@ export interface Character extends CharacterUpdatable {
   proficiencyBonus: number;
   classes: ClassLevel[];
   hitDice: string[];
+  hitDiceUsed: HitDiceUsage[];
   proficiencies: Proficiencies;
   background: CharacterBackground;
-  darkvision: number;
-  speed?: number;
+  sight: Sights;
+  speed: Speeds;
   size?: Size;
   conditionAdvantage: Condition[];
   conditionImmunity: Condition[];
   damageResistance: DamageType[];
   damageImmunity: DamageType[];
   inventoryId: string;
+  characterSheetId: string;
+  actionUsages: ResourceUsage[];
+  spellSlotUsages: SpellSlotUsage[];
 }
 
 export interface PreferenceOptions {
@@ -73,8 +84,8 @@ export interface ClassLevel {
 
 export interface HealthPoints {
   rolledHp: number;
-  hpModifier?: number;
-  overrideHp?: number;
+  hpModifier?: number | null;
+  overrideHp?: number | null;
 }
 
 export interface Choices {
@@ -107,6 +118,7 @@ export type AbilityScores = {
 export type AbilityScore = {
   baseScore?: number;
   bonus: number;
+  maxScore?: number;
   scoreModifier?: number;
   overrideScore?: number;
 };
@@ -145,3 +157,21 @@ export type DiceGroup = {
   id: string;
   rolls: { dice: number[] }[];
 };
+
+export interface ResourceUsage {
+  trackingId: string;
+  chargeUsed: number;
+  recharge: SlotRecharge;
+}
+
+export interface SpellSlotUsage {
+  poolType: SpellSlotPoolType;
+  spellLevel: number;
+  slotsUsed: number;
+  recharge: SlotRecharge;
+}
+
+export interface HitDiceUsage {
+  className: ClassName;
+  count: number;
+}

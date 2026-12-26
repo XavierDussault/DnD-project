@@ -2,6 +2,7 @@ import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
+import { ELDRITCH_INVOCATIONS } from "~dtos/enums/eldritch-invocation/eldritch-invocation";
 import { ArmorCategoryName } from "~dtos/enums/equipment/armor-category-name";
 import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
 import {
@@ -11,12 +12,10 @@ import {
 import { PactBoon } from "~dtos/enums/pact-boon";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
-import {
-  filterPreciseLevelsSpells,
-  filterSpellClass,
-} from "~dtos/utils/spellsUtils";
+import { TimeUnit } from "~dtos/enums/time-unit";
+import { CharacterClass } from "~dtos/types/character-class.type";
 import { ARCANE_FOCUSES_2014 } from "../equipment/2014_rules/arcane-focus-2014";
-import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
+import { getWeaponsChoices } from "../equipment/2014_rules/weapons.options";
 import {
   ARCANA,
   DECEPTION,
@@ -26,10 +25,12 @@ import {
   NATURE,
   RELIGION,
 } from "../skills";
-import { ALL_SPELLS } from "../spells/spell";
+import { getSpellsChoices } from "../spells/spell.options";
 import { WARLOCK_SUBCLASSES } from "../subClasses/Warlock/warlock-subclasses";
-import { getAbilityScoresImprovementBaseOptions } from "../utils/classes-utils";
-import { CharacterClass } from "./character-class";
+import {
+  getAbilityScoresImprovementBaseOptions,
+  getEldritchInvocationsActionGrants,
+} from "../utils/classes-utils";
 
 export const WARLOCK_2014: CharacterClass = {
   type: ClassName.WARLOCK,
@@ -84,19 +85,9 @@ export const WARLOCK_2014: CharacterClass = {
             requireProficiency: false,
             en: "any simple weapon",
             fr: "n'importe quelle arme courante",
-            choices: {
-              type: "weapons",
-              isInfinite: false,
-              section: "equipment",
-              options: BASE_WEAPONS_2014.filter(
-                (weapon) =>
-                  weapon.weaponGroup.category === WeaponCategory.SIMPLE,
-              ).map((weapon) => ({
-                text: weapon.name,
-                value: weapon.name,
-              })),
-              upgrades: { times: 1 },
-            },
+            choices: getWeaponsChoices("equipment", 1, {
+              categories: [WeaponCategory.SIMPLE],
+            }),
           },
         ],
         [
@@ -149,19 +140,9 @@ export const WARLOCK_2014: CharacterClass = {
             bundleItems: [
               { name: ArmorCategoryName.LEATHER, quantity: 1 },
               {
-                choices: {
-                  type: "weapons",
-                  isInfinite: false,
-                  section: "equipment",
-                  options: BASE_WEAPONS_2014.filter(
-                    (weapon) =>
-                      weapon.weaponGroup.category === WeaponCategory.SIMPLE,
-                  ).map((weapon) => ({
-                    text: weapon.name,
-                    value: weapon.name,
-                  })),
-                  upgrades: { times: 1 },
-                },
+                choices: getWeaponsChoices("equipment", 1, {
+                  categories: [WeaponCategory.SIMPLE],
+                }),
               },
               { name: WeaponGroupName.DAGGER, quantity: 2 },
             ],
@@ -244,11 +225,6 @@ export const WARLOCK_2014: CharacterClass = {
     {
       name: ClassFeatureName.PACT_MAGIC,
       levels: [1],
-      uses: {
-        amount: 0,
-        recharge: SlotRecharge.SHORT_REST,
-        rechargeAmount: "all",
-      },
       descriptionEn: {
         paragraphs: [
           {
@@ -341,6 +317,8 @@ export const WARLOCK_2014: CharacterClass = {
     {
       name: ClassFeatureName.ELDRITCH_INVOCATIONS,
       levels: [2],
+      actionGrants: getEldritchInvocationsActionGrants(),
+      optionEffects: ELDRITCH_INVOCATIONS,
       descriptionEn: {
         paragraphs: [
           {
@@ -379,6 +357,19 @@ export const WARLOCK_2014: CharacterClass = {
           upgrades: { level: 0, times: 1 },
         },
       ],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Create Pact Weapon",
+          nameFr: "Créer une arme de pacte",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "You can use your action to create a pact weapon in your empty hand. You can choose the form that this melee weapon takes each time you create it (see chapter 5 for weapon options). You are proficient with it while you wield it. This weapon counts as magical for the purpose of overcoming resistance and immunity to nonmagical attacks and damage.",
+          shortDescriptionFr:
+            "Vous pouvez utiliser votre action pour créer une arme de pacte dans votre main vide. Vous pouvez choisir la forme que prend cette arme de mêlée à chaque fois que vous la créez (voir le chapitre 5 pour les options d'armes). Vous êtes compétent avec elle tant que vous la maniez. Cette arme est considérée comme magique pour surmonter la résistance et l'immunité aux attaques et aux dégâts non magiques.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -389,7 +380,7 @@ export const WARLOCK_2014: CharacterClass = {
           {
             title: "Pact of the Chain",
             content: [
-              "You learn the find familiar spell and can cast it as a ritual. The spell doesn’t count against your number of spells known.",
+              "You learn the Find Familiar spell and can cast it as a ritual. The spell doesn’t count against your number of spells known.",
               "When you cast the spell, you can choose one of the normal forms for your familiar or one of the following special forms: imp, pseudodragon, quasit, or sprite.",
               "Additionally, when you take the Attack action, you can forgo one of your own attacks to allow your familiar to make one attack of its own with its reaction.",
             ],
@@ -397,7 +388,7 @@ export const WARLOCK_2014: CharacterClass = {
           {
             title: "Pact of the Blade",
             content: [
-              "You can use your action to create a pact weapon in your empty hand. You can choose the form that this melee weapon takes each time you create it (see chapter 5 for weapon options). You are proficient with it while you wield it. This weapon counts as magical for the purpose of overcoming resistance and immunity to nonmagical attacks and damage.",
+              "You can use your action to create a Pact weapon in your empty hand. You can choose the form that this melee weapon takes each time you create it (see chapter 5 for weapon options). You are proficient with it while you wield it. This weapon counts as magical for the purpose of overcoming resistance and immunity to nonmagical attacks and damage.",
               "Your pact weapon disappears if it is more than 5 feet away from you for 1 minute or more. It also disappears if you use this feature again, if you dismiss the weapon (no action required), or if you die.",
               "You can transform one magic weapon into your pact weapon by performing a special ritual while you hold the weapon. You perform the ritual over the course of 1 hour, which can be done during a short rest. You can then dismiss the weapon, shunting it into an extradimensional space, and it appears whenever you create your pact weapon thereafter. You can’t affect an artifact or a sentient weapon in this way. The weapon ceases being your pact weapon if you die, if you perform the 1-hour ritual on a different weapon, or if you use a 1-hour ritual to break your bond to it. The weapon appears at your feet if it is in the extradimensional space when the bond breaks.",
             ],
@@ -457,22 +448,10 @@ export const WARLOCK_2014: CharacterClass = {
         rechargeAmount: "all",
       },
       options: [
-        {
-          isInfinite: false,
-          section: "classSelection",
-          type: "spell",
-          options: ALL_SPELLS.filter(
-            (spell) =>
-              filterPreciseLevelsSpells(spell, [6]) &&
-              filterSpellClass(spell, ClassName.WARLOCK),
-          ).map((spell) => ({
-            text: spell.name,
-            value: spell.name,
-            descriptionEn: spell.descriptionEn,
-            descriptionFr: spell.descriptionFr,
-          })),
-          upgrades: { level: 0, times: 1 },
-        },
+        getSpellsChoices("classSelection", 1, {
+          className: ClassName.WARLOCK,
+          levels: [6],
+        }),
       ],
       descriptionEn: {
         paragraphs: [
@@ -506,22 +485,10 @@ export const WARLOCK_2014: CharacterClass = {
         rechargeAmount: "all",
       },
       options: [
-        {
-          isInfinite: false,
-          section: "classSelection",
-          type: "spell",
-          options: ALL_SPELLS.filter(
-            (spell) =>
-              filterPreciseLevelsSpells(spell, [7]) &&
-              filterSpellClass(spell, ClassName.WARLOCK),
-          ).map((spell) => ({
-            text: spell.name,
-            value: spell.name,
-            descriptionEn: spell.descriptionEn,
-            descriptionFr: spell.descriptionFr,
-          })),
-          upgrades: { level: 0, times: 1 },
-        },
+        getSpellsChoices("classSelection", 1, {
+          className: ClassName.WARLOCK,
+          levels: [7],
+        }),
       ],
       descriptionEn: {
         paragraphs: [
@@ -555,22 +522,10 @@ export const WARLOCK_2014: CharacterClass = {
         rechargeAmount: "all",
       },
       options: [
-        {
-          isInfinite: false,
-          section: "classSelection",
-          type: "spell",
-          options: ALL_SPELLS.filter(
-            (spell) =>
-              filterPreciseLevelsSpells(spell, [8]) &&
-              filterSpellClass(spell, ClassName.WARLOCK),
-          ).map((spell) => ({
-            text: spell.name,
-            value: spell.name,
-            descriptionEn: spell.descriptionEn,
-            descriptionFr: spell.descriptionFr,
-          })),
-          upgrades: { level: 0, times: 1 },
-        },
+        getSpellsChoices("classSelection", 1, {
+          className: ClassName.WARLOCK,
+          levels: [8],
+        }),
       ],
       descriptionEn: {
         paragraphs: [
@@ -604,22 +559,10 @@ export const WARLOCK_2014: CharacterClass = {
         rechargeAmount: "all",
       },
       options: [
-        {
-          isInfinite: false,
-          section: "classSelection",
-          type: "spell",
-          options: ALL_SPELLS.filter(
-            (spell) =>
-              filterPreciseLevelsSpells(spell, [9]) &&
-              filterSpellClass(spell, ClassName.WARLOCK),
-          ).map((spell) => ({
-            text: spell.name,
-            value: spell.name,
-            descriptionEn: spell.descriptionEn,
-            descriptionFr: spell.descriptionFr,
-          })),
-          upgrades: { level: 0, times: 1 },
-        },
+        getSpellsChoices("classSelection", 1, {
+          className: ClassName.WARLOCK,
+          levels: [9],
+        }),
       ],
       descriptionEn: {
         paragraphs: [
@@ -647,6 +590,19 @@ export const WARLOCK_2014: CharacterClass = {
     {
       name: ClassFeatureName.ELDRITCH_MASTER,
       levels: [20],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Eldritch Master",
+          nameFr: "Maître de l'occulte",
+          actionTime: TimeUnit.SPECIAL,
+          shortDescriptionEn:
+            "You can spend 1 minute entreating your patron for aid to regain all your expended spell slots from your Pact Magic feature. Once you regain spell slots with this feature, you must finish a long rest before you can do so again.",
+          shortDescriptionFr:
+            "Vous pouvez passer 1 minute à implorer votre patron de l'aide pour récupérer tous vos emplacements de sorts dépensés grâce à votre fonction Pacte Magique. Une fois que vous avez regagner des emplacements de sorts avec cette fonctionnalité, vous devez terminer un long repos avant de pouvoir le refaire.",
+          isGranted: true,
+        },
+      ],
       uses: {
         amount: 1,
         recharge: SlotRecharge.LONG_REST,

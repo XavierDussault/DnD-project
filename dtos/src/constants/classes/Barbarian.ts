@@ -10,8 +10,10 @@ import {
 } from "~dtos/enums/equipment/weapon-classification";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import { TimeUnit } from "~dtos/enums/time-unit";
+import { CharacterClass } from "~dtos/types/character-class.type";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
-import { BASE_WEAPONS_2014 } from "../equipment/2014_rules/weapons-2014";
+import { getWeaponsChoices } from "../equipment/2014_rules/weapons.options";
 import {
   ANIMAL_HANDLING,
   ATHLETICS,
@@ -23,9 +25,8 @@ import {
 import { BARBARIAN_SUBCLASSES } from "../subClasses/Barbarian/barbarian-subclasses";
 import {
   getAbilityScoresImprovementBaseOptions,
-  getRageCharges,
+  getChargesByTable,
 } from "../utils/classes-utils";
-import { CharacterClass } from "./character-class";
 
 export const BARBARIAN_2014: CharacterClass = {
   type: ClassName.BARBARIAN,
@@ -73,20 +74,10 @@ export const BARBARIAN_2014: CharacterClass = {
             requireProficiency: false,
             en: "any martial melee weapon",
             fr: "n'importe quelle arme de guerre de corps à corps",
-            choices: {
-              type: "weapons",
-              isInfinite: false,
-              section: "equipment",
-              options: BASE_WEAPONS_2014.filter(
-                (weapon) =>
-                  weapon.weaponGroup.category === WeaponCategory.MARTIAL &&
-                  weapon.weaponGroup.type === WeaponType.MELEE,
-              ).map((weapon) => ({
-                text: weapon.name,
-                value: weapon.name,
-              })),
-              upgrades: { times: 1 },
-            },
+            choices: getWeaponsChoices("equipment", 1, {
+              types: [WeaponType.MELEE],
+              categories: [WeaponCategory.MARTIAL],
+            }),
           },
         ],
         [
@@ -102,19 +93,9 @@ export const BARBARIAN_2014: CharacterClass = {
             requireProficiency: false,
             en: "any simple weapon",
             fr: "n'importe quelle arme courante",
-            choices: {
-              type: "weapons",
-              isInfinite: false,
-              section: "equipment",
-              options: BASE_WEAPONS_2014.filter(
-                (weapon) =>
-                  weapon.weaponGroup.category === WeaponCategory.SIMPLE,
-              ).map((weapon) => ({
-                text: weapon.name,
-                value: weapon.name,
-              })),
-              upgrades: { times: 1 },
-            },
+            choices: getWeaponsChoices("equipment", 1, {
+              categories: [WeaponCategory.SIMPLE],
+            }),
           },
         ],
         [
@@ -172,9 +153,28 @@ export const BARBARIAN_2014: CharacterClass = {
     {
       name: ClassFeatureName.RAGE,
       levels: [1],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Rage",
+          nameFr: "Rage",
+          actionTime: TimeUnit.BONUS_ACTION,
+          shortDescriptionEn:
+            "On your turn, you can enter a rage as a bonus action.",
+          shortDescriptionFr:
+            "Pendant votre tour, vous pouvez entrer dans une rage en tant qu’action bonus.",
+          isGranted: true,
+        },
+      ],
       uses: {
-        amount: getRageCharges,
-        recharge: SlotRecharge.SHORT_REST,
+        amount: (character) =>
+          getChargesByTable(
+            character,
+            ClassName.BARBARIAN,
+            "rages",
+            BARBARIAN_2014.table,
+          ),
+        recharge: SlotRecharge.LONG_REST,
         rechargeAmount: "all",
       },
       descriptionEn: {
@@ -262,6 +262,13 @@ export const BARBARIAN_2014: CharacterClass = {
     {
       name: ClassFeatureName.DANGER_SENSE,
       levels: [2],
+      savingThrowAdvantage: [
+        {
+          name: Ability.DEXTERITY,
+          en: "on DEX saves against effects you can see",
+          fr: " sur les saves de DEX contre les effets que vous pouvez voir",
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -331,7 +338,6 @@ export const BARBARIAN_2014: CharacterClass = {
         ],
       },
     },
-    // TODO check equipement to add movement bonus
     {
       name: ClassFeatureName.FAST_MOVEMENT,
       levels: [5],
@@ -468,6 +474,13 @@ export const BARBARIAN_2014: CharacterClass = {
     {
       name: ClassFeatureName.PRIMAL_CHAMPION,
       levels: [20],
+      abilityIncrease: [
+        {
+          abilities: [Ability.STRENGTH, Ability.CONSTITUTION],
+          score: 4,
+          maxScore: 24,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {

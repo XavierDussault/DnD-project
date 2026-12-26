@@ -1,8 +1,9 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
+import { SubClass } from "~dtos/types/character-class.type";
 
 export const SCHOOL_OF_DIVINATION: SubClass = {
   name: SubClassName.SCHOOL_OF_DIVINATION,
@@ -63,6 +64,19 @@ export const SCHOOL_OF_DIVINATION: SubClass = {
     {
       name: SubClassFeatureName.EXPERT_DIVINATION,
       levels: [6],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Expert Divination",
+          nameFr: "Devin expert",
+          actionTime: TimeUnit.SPECIAL,
+          shortDescriptionEn:
+            "When you cast a divination spell of 2nd level or higher using a spell slot, you regain one expended spell slot. The slot you regain must be of a level lower than the spell you cast and can't be higher than 5th level.",
+          shortDescriptionFr:
+            "Lorsque vous lancez un sort de divination de niveau 2 ou supérieur en utilisant un emplacement de sort, vous récupérez un emplacement de sort dépensé. L'emplacement récupéré doit être d'un niveau inférieur à celui du sort lancé et ne peut pas être supérieur au niveau 5.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -85,6 +99,19 @@ export const SCHOOL_OF_DIVINATION: SubClass = {
     {
       name: SubClassFeatureName.THE_THIRD_EYE,
       levels: [10],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "The Third Eye",
+          nameFr: "Troisième œil",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "You can use your action to increase your powers of perception. When you do so, choose one of the following benefits, which lasts until you are incapacitated or you take a short or long rest. You can't use the feature again until you finish a short or long rest.",
+          shortDescriptionFr:
+            "Vous pouvez utiliser votre action pour augmenter vos pouvoirs de perception. Pour ce faire, choisissez l'un des avantages suivants, qui dure jusqu'à ce que vous soyez neutralisé ou que vous preniez un court ou long repos. Vous ne pouvez pas réutiliser cette capacité avant d'avoir terminé un court ou long repos.",
+          isGranted: true,
+        },
+      ],
       uses: {
         amount: 1,
         recharge: SlotRecharge.SHORT_REST,

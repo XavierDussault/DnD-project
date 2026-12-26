@@ -1,9 +1,11 @@
 import { InputField } from "@/components/Base/Form/InputField";
 import Lucide from "@/components/Base/Lucide";
 import Checkbox from "@/components/CheckBox";
-import BuilderEquipmentText from "@/locales/interfaces/CharacterBuilder/Equipment/BuilderEquipmentText";
+import AddItemsText from "@/locales/interfaces/CharacterBuilder/Equipment/AddItemsText";
 import { AllEquipmentNamesText } from "@/locales/interfaces/CharacterBuilder/Equipment/EquipmentCardText";
 import { filterWithLanguageQueryText } from "@/pages/dashboard/CharacterBuilder/builder.utils";
+import useCharacterSheet from "@/pages/dashboard/Characters/hooks/useCharacterSheet";
+import { DisplayMode } from "@/pages/dashboard/Characters/utils/enum/displayMode";
 import { handleKeyboardEvent } from "@/utils/eventHelper";
 import clsx from "clsx";
 import { useEffect, useState } from "react";
@@ -17,9 +19,10 @@ interface Props {
   readonly character?: Character;
   readonly equipment: Equipment[];
   readonly setFilteredEquipment: (equipment: Equipment[]) => void;
-  readonly text: BuilderEquipmentText["addItems"]["filters"];
+  readonly text: AddItemsText["filters"];
   readonly lang: string;
   readonly equipmentNames: AllEquipmentNamesText;
+  readonly mode?: DisplayMode;
 }
 
 export default function EquipmentFilters({
@@ -29,11 +32,14 @@ export default function EquipmentFilters({
   text,
   lang,
   equipmentNames,
+  mode = DisplayMode.REGULAR,
 }: Props) {
   const [selectedTypes, setSelectedTypes] = useState<EquipmentType[]>([]);
   const [selectedConditions, setSelectedConditions] = useState<string[]>([]);
   const [queryFilter, setQueryFilter] = useState<string>("");
   const [typeFilterOpen, setTypeFilterOpen] = useState<boolean>(true);
+
+  const { characterSheet } = useCharacterSheet(character?.characterSheetId);
 
   const typeFilters = {
     buttons: [
@@ -72,7 +78,8 @@ export default function EquipmentFilters({
     checkbox: [
       {
         text: text.proficient,
-        value: (item: Equipment) => isProficientWith(item, character),
+        value: (item: Equipment) =>
+          isProficientWith(item, character, characterSheet),
         key: "proficient",
       },
       {
@@ -146,6 +153,7 @@ export default function EquipmentFilters({
         startContent={<Lucide icon="Search" />}
         placeholder={text.searchPlaceholder}
         onChange={(e) => setQueryFilter(e.target.value.trim())}
+        className={mode === DisplayMode.COMPACT ? "p-1.5" : undefined}
       />
 
       <div className="mx-0 my-2.5">
@@ -178,29 +186,39 @@ export default function EquipmentFilters({
           {typeFilterOpen && (
             <div className="relative p-0 transition-[height] duration-300">
               <div className="mt-1 flex flex-wrap">
-                {typeFilters.buttons.map((filter) => (
-                  <div
-                    className="xs:flex-1/4 flex-1/3 w-15 m-0 px-0.5 pb-1 pt-0"
-                    key={filter.key}
-                  >
-                    <button
-                      className={clsx([
-                        "min-w-7.5 py-1.25 duration-250 m-0 box-border inline-flex w-full cursor-pointer items-center justify-center gap-1.5 text-nowrap rounded-sm border border-[#96bf6b] px-3 align-baseline font-roboto text-[8px] font-medium uppercase leading-[1.7333] no-underline transition-all xs:text-[11px]",
-                        filter.values.every((type) =>
-                          selectedTypes.includes(type),
-                        ) &&
-                          "border- bg-[#96bf6b] text-white  hover:bg-[color-mix(in_srgb,#96bf6b,#232b2f_20%)]",
-                        !filter.values.every((type) =>
-                          selectedTypes.includes(type),
-                        ) &&
-                          "border bg-white text-[#96bf6b]  hover:shadow-[2px_color-mix(in_srgb,#96bf6b,#232b2f_20%)]",
-                      ])}
-                      onClick={() => toggleTypeFilter(filter.values)}
+                {typeFilters.buttons.map((filter) => {
+                  const isSelected = filter.values.every((type) =>
+                    selectedTypes.includes(type),
+                  );
+
+                  return (
+                    <div
+                      className="xs:flex-1/4 flex-1/3 w-15 m-0 px-0.5 pb-1 pt-0"
+                      key={filter.key}
                     >
-                      {filter.text}
-                    </button>
-                  </div>
-                ))}
+                      <button
+                        type="button"
+                        className={clsx(
+                          mode === DisplayMode.REGULAR && [
+                            "min-w-7.5 py-1.25 duration-250 m-0 box-border inline-flex w-full cursor-pointer items-center justify-center gap-1.5 text-nowrap rounded-sm border border-[#96bf6b] px-3 align-baseline font-roboto text-[8px] font-medium uppercase leading-[1.7333] no-underline transition-all xs:text-[11px]",
+                            isSelected
+                              ? "border- bg-[#96bf6b] text-white hover:bg-[color-mix(in_srgb,#96bf6b,#232b2f_20%)]"
+                              : "border bg-white text-[#96bf6b] hover:shadow-[2px_color-mix(in_srgb,#96bf6b,#232b2f_20%)]",
+                          ],
+                          mode === DisplayMode.COMPACT && [
+                            "py-1.25 box-border inline-flex w-full min-w-8 cursor-pointer items-center justify-center gap-1.5 text-nowrap rounded-sm border px-2.5 text-[8px] font-medium uppercase leading-none no-underline transition-[background-color] duration-[0.25s]",
+                            isSelected
+                              ? "border-theme-1 bg-theme-1 text-white hover:bg-[#9c2727] hover:text-white hover:shadow-[inset_0_0_10px_2px_#731d1d]"
+                              : "border-theme-1 bg-white text-theme-1 hover:shadow-[0_0_2px_color-mix(in_srgb,#C53131,#232b2f_20%)]",
+                          ],
+                        )}
+                        onClick={() => toggleTypeFilter(filter.values)}
+                      >
+                        {filter.text}
+                      </button>
+                    </div>
+                  );
+                })}
               </div>
               <div className="mt-2.5 flex flex-wrap">
                 {typeFilters.checkbox.map((filter) => (

@@ -1,9 +1,9 @@
 export enum TimeUnit {
-  ACTION = "action",
-  BONUS_ACTION = "bonus action",
-  REACTION = "reaction",
+  ACTION = "Action",
+  BONUS_ACTION = "Bonus Action",
+  REACTION = "Reaction",
   ROUND = "round",
-  SPECIAL = "special",
+  SPECIAL = "Special",
   MINUTE = "minute",
   HOUR = "hour",
   DAY = "day",

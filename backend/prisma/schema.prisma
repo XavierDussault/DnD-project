@@ -34,26 +34,32 @@ model Character {
   classes                 ClassLevel[]
   background              CharacterBackground
   characteristics         Characteristics
+  appearance              String?
   notes                   Notes
   species                 CharacterSpecie?
   preferences             Preferences
   healthPoints            HeathPoints
   choices                 Choices
+  additionalFeats         String[]            @default([])
   proficiencies           Proficiencies
   spells                  Spell[]
   spellbook               Spell[]
   abilityGenerationMethod String?
   abilityScores           AbilityScores
-  darkvision              Int
-  speed                   Int?
+  sight                   Sights
+  speed                   Speeds
   size                    String?
   conditionAdvantage      String[]
   conditionImmunity       String[]
   damageResistance        String[]
   damageImmunity          String[]
   diceGroups              DiceGroup[]
+  actionUsages            ResourceUsage[]
+  spellSlotUsages         SpellSlotUsage[]
+  hitDiceUsed             HitDiceUsage[]
   inventoryId             String?
   inventory               Inventory?          @relation(fields: [inventoryId], references: [id])
+  characterSheetId        String
 }
 
 model Inventory {
@@ -113,8 +119,9 @@ type Proficiencies {
 }
 
 type Spell {
-  name    String
-  edition Int
+  name      String
+  edition   Int
+  className String
 }
 
 type AbilityScores {
@@ -163,6 +170,21 @@ type Notes {
   other         String?
 }
 
+type Sights {
+  Blindsight  Int?
+  Darkvision  Int?
+  Tremorsense Int?
+  Truesight   Int?
+}
+
+type Speeds {
+  Burrowing Int?
+  Climbing  Int?
+  Flying    Int?
+  Swimming  Int?
+  Walking   Int?
+}
+
 type DiceGroup {
   id    String
   rolls Dice[]
@@ -170,6 +192,24 @@ type DiceGroup {
 
 type Dice {
   dice Int[]
+}
+
+type ResourceUsage {
+  trackingId String
+  chargeUsed Int
+  recharge   String
+}
+
+type SpellSlotUsage {
+  poolType   String
+  spellLevel Int
+  slotsUsed  Int
+  recharge   String
+}
+
+type HitDiceUsage {
+  className String
+  count     Int
 }
 
 type InventoryCurrency {
@@ -181,20 +221,197 @@ type InventoryCurrency {
 }
 
 type InventoryItem {
-  id         String
-  name       String
-  buff       String?
-  quantity   Int
-  isEquipped Boolean
-  chargeUsed Int?
-  content    InventoryContentItem[]
+  id          String
+  name        String
+  buff        String?
+  quantity    Int
+  isEquipped  Boolean
+  isAttuned   Boolean
+  chargeUsed  Int?
+  isContainer Boolean
+  content     InventoryContentItem[]
 }
 
 type InventoryContentItem {
-  id         String
-  name       String
-  buff       String?
-  quantity   Int
-  isEquipped Boolean
-  chargeUsed Int?
+  id          String
+  name        String
+  buff        String?
+  quantity    Int
+  isEquipped  Boolean
+  isAttuned   Boolean
+  chargeUsed  Int?
+  isContainer Boolean
+}
+
+model CharacterSheet {
+  id                String                 @id @map("_id")
+  characterId       String?
+  heroicInspiration Boolean
+  hitPoints         CharacterHitPoints
+  speeds            CharacterSpeed
+  initiative        CharacterInitiative
+  armorClass        CharacterArmorClass
+  defenses          CharacterDefenses
+  conditions        CharacterConditions
+  savingThrows      CharacterSavingThrows
+  senses            CharacterSenses
+  skills            CharacterSkills
+  proficiencies     CharacterProficiencies
+}
+
+type CharacterHitPoints {
+  currentHP     Int
+  temporaryHP   Int
+  maxHpModifier Int?
+  deathSaves    DeathSaves
+}
+
+type DeathSaves {
+  success Int
+  failure Int
+}
+
+type CharacterSpeed {
+  Burrowing SpeedOverride
+  Climbing  SpeedOverride
+  Flying    SpeedOverride
+  Swimming  SpeedOverride
+  Walking   SpeedOverride
+  display   String
+}
+
+type CharacterInitiative {
+  modifier        Int?
+  abilityModifier String?
+  notes           String?
+}
+
+type CharacterArmorClass {
+  currentAC       ScoreOverride
+  baseAC          ScoreOverride
+  magicBonuses    ScoreOverride
+  additionalBonus ScoreOverride
+}
+
+type CharacterDefenses {
+  Resistance    CharacterDefensesEntry[]
+  Immunity      CharacterDefensesEntry[]
+  Vulnerability CharacterDefensesEntry[]
+}
+
+type CharacterDefensesEntry {
+  category  String
+  key       String
+  qualifier String?
+  notes     String?
+}
+
+type CharacterConditions {
+  Blinded         Boolean
+  Charmed         Boolean
+  Deafened        Boolean
+  Frightened      Boolean
+  Grappled        Boolean
+  Incapacitated   Boolean
+  Invisible       Boolean
+  Paralyzed       Boolean
+  Petrified       Boolean
+  Poisoned        Boolean
+  Prone           Boolean
+  Restrained      Boolean
+  Stunned         Boolean
+  Unconscious     Boolean
+  exhaustionLevel Int?
+}
+
+type CharacterSavingThrows {
+  Strength     SavingThrowOverride
+  Dexterity    SavingThrowOverride
+  Constitution SavingThrowOverride
+  Intelligence SavingThrowOverride
+  Wisdom       SavingThrowOverride
+  Charisma     SavingThrowOverride
+}
+
+type SavingThrowOverride {
+  overrideScore    ScoreOverride
+  magicBonus       ScoreOverride
+  additionalBonus  ScoreOverride
+  proficiencyLevel ProficiencyLevelOverride
+}
+
+type CharacterSenses {
+  passivePerception    ScoreOverride
+  passiveInvestigation ScoreOverride
+  passiveInsight       ScoreOverride
+  Blindsight           RangeOverride
+  Darkvision           RangeOverride
+  Tremorsense          RangeOverride
+  Truesight            RangeOverride
+}
+
+type CharacterSkills {
+  Acrobatics     SkillOverride
+  AnimalHandling SkillOverride
+  Arcana         SkillOverride
+  Athletics      SkillOverride
+  Deception      SkillOverride
+  History        SkillOverride
+  Insight        SkillOverride
+  Intimidation   SkillOverride
+  Investigation  SkillOverride
+  Medicine       SkillOverride
+  Nature         SkillOverride
+  Perception     SkillOverride
+  Performance    SkillOverride
+  Persuasion     SkillOverride
+  Religion       SkillOverride
+  SleightOfHand  SkillOverride
+  Stealth        SkillOverride
+  Survival       SkillOverride
+}
+
+type CharacterProficiencies {
+  armor     CharacterProficiency[]
+  weapons   CharacterProficiency[]
+  tools     CharacterProficiency[]
+  languages CharacterProficiency[]
+}
+
+type SkillOverride {
+  overrideScore    ScoreOverride
+  magicBonus       ScoreOverride
+  additionalBonus  ScoreOverride
+  proficiencyLevel ProficiencyLevelOverride
+  statOverride     AbilityOverride
+}
+
+type SpeedOverride {
+  speed Int?
+  notes String?
+}
+
+type ScoreOverride {
+  score Int?
+  notes String?
+}
+
+type ProficiencyLevelOverride {
+  level String?
+  notes String?
+}
+
+type RangeOverride {
+  range Int?
+  notes String?
+}
+
+type AbilityOverride {
+  ability String?
+  notes   String?
+}
+
+type CharacterProficiency {
+  name  String
+  notes String?
 }

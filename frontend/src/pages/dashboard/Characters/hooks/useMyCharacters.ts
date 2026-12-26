@@ -1,14 +1,14 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import useDisplayError from "@/hooks/useDisplayError";
 import { MY_CHARACTERS_KEY } from "@/utils/query-keys";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { AxiosError } from "axios";
+import { useNavigate } from "react-router-dom";
+import { Character } from "~dtos/dto/character-dto";
 import {
   createCharacter,
   deleteCharacter,
   getCharacters,
 } from "../services/character-service";
-import { Character } from "~dtos/dto/character-dto";
-import useDisplayError from "@/hooks/useDisplayError";
-import { useNavigate } from "react-router-dom";
-import { AxiosError } from "axios";
 
 function useMyCharacters() {
   const QUERY_KEY = MY_CHARACTERS_KEY;

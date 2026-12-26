@@ -7,16 +7,16 @@ import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
+import {
+  meetsEvilAlignmentAtunementCondition,
+  meetsGoodAlignmentAtunementCondition,
+} from "~dtos/utils/alignment-utils";
 import { rechargeChargesBasedOnDiceRoll } from "~dtos/utils/commonUtils";
 import {
   createDescriptionTable,
   createUnorderedListDescription,
 } from "~dtos/utils/descriptionsUtils";
-import {
-  meetsClassAtunementCondition,
-  meetsEvilAlignmentAtunementCondition,
-  meetsGoodAlignmentAtunementCondition,
-} from "~dtos/utils/equipmentBuilderUtils";
+import { meetsClassAtunementCondition } from "~dtos/utils/equipmentBuilderUtils";
 
 const base = (
   descriptionEn: string[],
@@ -63,7 +63,6 @@ export const LEGENDARY_ITEMS: Equipment[] = [
     name: EquipmentName.APPARATUS_OF_KWALISH,
     weight: 500,
     isContainer: true,
-    capacity: 0,
     descriptionEn: {
       paragraphs: [
         {
@@ -236,8 +235,8 @@ export const LEGENDARY_ITEMS: Equipment[] = [
     ),
     name: EquipmentName.CRYSTAL_BALL_OF_MIND_READING,
     spells: [
-      { name: SpellName.SCRYING, cost: 0 },
-      { name: SpellName.DETECT_THOUGHTS, cost: 0 },
+      { name: SpellName.SCRYING, cost: 0, dc: 17 },
+      { name: SpellName.DETECT_THOUGHTS, cost: 0, dc: 17 },
     ],
   },
   {
@@ -252,8 +251,8 @@ export const LEGENDARY_ITEMS: Equipment[] = [
     name: EquipmentName.CRYSTAL_BALL_OF_TELEPATHY,
     uses: { amount: 1, recharge: SlotRecharge.DAY, rechargeAmount: "all" },
     spells: [
-      { name: SpellName.SCRYING, cost: 0 },
-      { name: SpellName.SUGGESTION, cost: 1 },
+      { name: SpellName.SCRYING, cost: 0, dc: 17 },
+      { name: SpellName.SUGGESTION, cost: 1, dc: 17 },
     ],
   },
   {
@@ -266,12 +265,12 @@ export const LEGENDARY_ITEMS: Equipment[] = [
       ],
     ),
     name: EquipmentName.CRYSTAL_BALL_OF_TRUE_SEEING,
-    spells: [{ name: SpellName.SCRYING, cost: 0 }],
+    spells: [{ name: SpellName.SCRYING, cost: 0, dc: 17 }],
   },
   {
     ...base(
       [
-        "This cube is 3 inches across and radiates palpable magical energy. The six sides of the cube are each keyed to a different plane of existence, one of which is the Material Plane. The other sides are linked to planes determined by the GM.",
+        "This cube is 3 inches across and radiates palpable magical energy. The six sides of the cube are each keyed to a different plane of existence, one of which is the Material Plane. The other sides are linked to planes determined by the DM.",
         "You can use an action to press one side of the cube to cast the gate spell with it, opening a portal to the plane keyed to that side. Alternatively, if you use an action to press one side twice, you can cast the plane shift spell (save DC 17) with the cube and transport the targets to the plane keyed to that side.",
         "The cube has 3 charges. Each use of the cube expends 1 charge. The cube regains 1d3 expended charges daily at dawn.",
       ],
@@ -339,7 +338,7 @@ export const LEGENDARY_ITEMS: Equipment[] = [
         "Key. A rare or rarer magic weapon with which you are proficient appears in your hands. The DM chooses the weapon.",
         "Knight. You gain the service of a 4th-level fighter who appears in a space you choose within 30 feet of you. The fighter is of the same race as you and serves you loyally until death, believing the fates have drawn him or her to you. You control this character.",
         "Moon. You are granted the ability to cast the wish spell 1d3 times.",
-        "Rogue. A nonplayer character of the GM's choice becomes hostile toward you. The identity of your new enemy isn't known until the NPC or someone else reveals it. Nothing less than a wish spell or divine intervention can end the NPC's hostility toward you.",
+        "Rogue. A nonplayer character of the DM's choice becomes hostile toward you. The identity of your new enemy isn't known until the NPC or someone else reveals it. Nothing less than a wish spell or divine intervention can end the NPC's hostility toward you.",
         "Ruin. All forms of wealth that you carry or own, other than magic items, are lost to you. Portable property vanishes. Businesses, buildings, and land you own are lost in a way that alters reality the least. Any documentation that proves you should own something lost to this card also disappears.",
         "Skull. You summon an avatar of death--a ghostly humanoid skeleton clad in a tattered black robe and carrying a spectral scythe. It appears in a space of the DM's choice within 10 feet of you and attacks you, warning all others that you must win the battle alone. The avatar fights until you die or it drops to 0 hit points, whereupon it disappears. If anyone tries to help you, the helper summons its own avatar of death. A creature slain by an avatar of death can't be restored to life.",
         "Star. Increase one of your ability scores by 2. The score can exceed 20 but can't exceed 24.",
@@ -347,7 +346,7 @@ export const LEGENDARY_ITEMS: Equipment[] = [
         "Talons. Every magic item you wear or carry disintegrates. Artifacts in your possession aren't destroyed but do vanish.",
         "Throne. You gain proficiency in the Persuasion skill, and you double your proficiency bonus on checks made with that skill. In addition, you gain rightful ownership of a small keep somewhere in the world. However, the keep is currently in the hands of monsters, which you must clear out before you can claim the keep as yours.",
         "Vizier. At any time you choose within one year of drawing this card, you can ask a question in meditation and mentally receive a truthful answer to that question. Besides information, the answer helps you solve a puzzling problem or other dilemma. In other words, the knowledge comes with wisdom on how to apply it.",
-        "The Void. This black card spells disaster. Your soul is drawn from your body and contained in an object in a place of the GM's choice. One or more powerful beings guard the place. While your soul is trapped in this way, your body is incapacitated. A wish spell can't restore your soul, but the spell reveals the location of the object that holds it. You draw no more cards.",
+        "The Void. This black card spells disaster. Your soul is drawn from your body and contained in an object in a place of the DM's choice. One or more powerful beings guard the place. While your soul is trapped in this way, your body is incapacitated. A wish spell can't restore your soul, but the spell reveals the location of the object that holds it. You draw no more cards.",
       ],
       [
         "Cette boîte contient un jeu de cartes en parchemin. Un jeu complet compte 34 cartes. Un jeu trouvé en guise de trésor est généralement incomplet (il manque généralement 1d20 - 1 cartes).",
@@ -394,15 +393,15 @@ export const LEGENDARY_ITEMS: Equipment[] = [
         "La Clé. Une arme magique rare ou très rare que vous maîtrisez apparaît entre vos mains. Le maître du jeu choisit l'arme.",
         "Le Chevalier. Vous obtenez les services d'un guerrier de niveau 4 qui apparaît dans un espace de votre choix, à moins de 30 pieds de vous. Ce guerrier est de la même race que vous et vous sert fidèlement jusqu'à sa mort, convaincu que le destin l'a conduit vers vous. Vous contrôlez ce personnage.",
         "La Lune. Vous obtenez la capacité de lancer le sort de souhait 1d3 fois.",
-        "Le Bandit. Un personnage non-joueur choisi par le MJ devient hostile envers vous. L'identité de votre nouvel ennemi reste un mystère jusqu'à ce que le PNJ ou un autre personnage la révèle. Seul un sort de souhait ou une intervention divine peut mettre fin à son hostilité.",
+        "Le Bandit. Un personnage non-joueur choisi par le DM devient hostile envers vous. L'identité de votre nouvel ennemi reste un mystère jusqu'à ce que le PNJ ou un autre personnage la révèle. Seul un sort de souhait ou une intervention divine peut mettre fin à son hostilité.",
         "La Ruine. Tous les biens que vous possédez ou transportez, à l'exception des objets magiques, vous sont perdus. Vos biens mobiliers disparaissent. Vos entreprises, bâtiments et terrains sont perdus de la manière la moins altérante possible la réalité. Tout document attestant de votre propriété sur un bien perdu à cause de cette carte disparaît également.",
-        "Le Crâne. Vous invoquez un avatar de la mort: un squelette humanoïde fantomatique vêtu d'une robe noire en lambeaux et brandissant une faux spectrale. Il apparaît dans un espace choisi par le MJ, à moins de 10 pieds de vous, et vous attaque, avertissant les autres que vous devez remporter le combat seul. L'avatar combat jusqu'à votre mort ou jusqu'à ce que ses points de vie tombent à 0, après quoi il disparaît. Si quelqu'un tente de vous aider, ce dernier invoque son propre avatar de la mort. Une créature tuée par un avatar de la mort ne peut être ramenée à la vie.",
+        "Le Crâne. Vous invoquez un avatar de la mort: un squelette humanoïde fantomatique vêtu d'une robe noire en lambeaux et brandissant une faux spectrale. Il apparaît dans un espace choisi par le DM, à moins de 10 pieds de vous, et vous attaque, avertissant les autres que vous devez remporter le combat seul. L'avatar combat jusqu'à votre mort ou jusqu'à ce que ses points de vie tombent à 0, après quoi il disparaît. Si quelqu'un tente de vous aider, ce dernier invoque son propre avatar de la mort. Une créature tuée par un avatar de la mort ne peut être ramenée à la vie.",
         "L'Étoile. Augmentez l'une de vos caractéristiques de 2. La valeur peut dépasser 20 mais ne peut pas dépasser 24.",
-        "Le Soleil. Vous gagnez 50000 XP et un objet merveilleux (déterminé aléatoirement par le MJ) apparaît entre vos mains.",
+        "Le Soleil. Vous gagnez 50000 XP et un objet merveilleux (déterminé aléatoirement par le DM) apparaît entre vos mains.",
         "Les Serres. Tout objet magique que vous portez ou transportez se désintègre. Les artefacts en votre possession ne sont pas détruits, mais disparaissent.",
         "Le Trône. Vous gagnez la maîtrise de la compétence Persuasion et doublez votre bonus de maîtrise aux tests effectués avec cette compétence. De plus, vous obtenez la propriété légitime d'un petit donjon quelque part dans le monde. Cependant, le donjon est actuellement aux mains de monstres que vous devez éliminer avant de pouvoir en prendre possession.",
         "Le Vizir. Dans l'année qui suit le tirage de cette carte, vous pouvez, à tout moment de votre choix, poser une question en méditation et recevoir mentalement une réponse sincère. Outre l'information, cette réponse vous aide à résoudre un problème complexe ou un dilemme. Autrement dit, le savoir s'accompagne de la sagesse nécessaire pour l'appliquer.",
-        "Le Vide. Cette carte noire annonce un désastre. Votre âme est extraite de votre corps et emprisonnée dans un objet, à un endroit choisi par le MJ. Un ou plusieurs êtres puissants gardent ce lieu. Tant que votre âme est ainsi captive, votre corps est hors d'état de nuire. Un sort de souhait ne peut pas la ramener à la vie, mais il révèle l'emplacement de l'objet qui la contient. Vous ne piochez plus de cartes.",
+        "Le Vide. Cette carte noire annonce un désastre. Votre âme est extraite de votre corps et emprisonnée dans un objet, à un endroit choisi par le DM. Un ou plusieurs êtres puissants gardent ce lieu. Tant que votre âme est ainsi captive, votre corps est hors d'état de nuire. Un sort de souhait ne peut pas la ramener à la vie, mais il révèle l'emplacement de l'objet qui la contient. Vous ne piochez plus de cartes.",
       ],
     ),
     name: EquipmentName.DECK_OF_MANY_THINGS,
@@ -412,7 +411,7 @@ export const LEGENDARY_ITEMS: Equipment[] = [
       [
         "This iron bottle has a brass stopper. You can use an action to speak the flask's command word, targeting a creature that you can see within 60 feet of you. If the target is native to a plane of existence other than the one you're on, the target must succeed on a DC 17 Wisdom saving throw or be trapped in the flask. If the target has been trapped by the flask before, it has advantage on the saving throw. Once trapped, a creature remains in the flask until released. The flask can hold only one creature at a time. A creature trapped in the flask doesn't need to breathe, eat, or drink and doesn't age.",
         "You can use an action to remove the flask's stopper and release the creature the flask contains. The creature is friendly to you and your companions for 1 hour and obeys your commands for that duration. If you give no commands or give it a command that is likely to result in its death, it defends itself but otherwise takes no actions. At the end of the duration, the creature acts in accordance with its normal disposition and alignment.",
-        "An Identify spell reveals that a creature is inside the flask, but the only way to determine the type of creature is to open the flask. A newly discovered bottle might already contain a creature chosen by the GM or determined randomly.",
+        "An Identify spell reveals that a creature is inside the flask, but the only way to determine the type of creature is to open the flask. A newly discovered bottle might already contain a creature chosen by the DM or determined randomly.",
         createDescriptionTable(
           ["d100", "Contents", "d100", "Contents"],
           [
@@ -437,7 +436,7 @@ export const LEGENDARY_ITEMS: Equipment[] = [
       [
         "Cette fiole en fer est munie d'un bouchon en laiton. Vous pouvez utiliser une action pour prononcer le mot de commande de la fiole, ciblant une créature visible à 60 pieds ou moins. Si la cible provient d'un plan d'existence autre que le vôtre, elle doit réussir un jet de sauvegarde de Sagesse DC 17 sous peine d'être emprisonnée dans la fiole. Si la cible a déjà été emprisonnée par la fiole, elle bénéficie d'un avantage à ce jet de sauvegarde. Une fois emprisonnée, la créature reste dans la fiole jusqu'à ce qu'elle soit libérée. La fiole ne peut contenir qu'une seule créature à la fois. Une créature emprisonnée dans la fiole n'a pas besoin de respirer, de manger ni de boire et ne vieillit pas.",
         "Vous pouvez utiliser une action pour retirer le bouchon de la fiole et libérer la créature qu'elle renferme. La créature est amicale envers vous et vos compagnons pendant une heure et obéit à vos ordres durant cette durée. Si vous ne lui donnez aucun ordre ou si vous lui en donnez un susceptible de lui être fatal, elle se défend mais n'entreprend aucune autre action. À la fin de cette période, la créature agit conformément à sa nature et à son alignement habituels.",
-        "Un sort d'Identification révèle la présence d'une créature dans la fiole, mais seul l'ouverture de celle-ci permet de déterminer son type. Une fiole nouvellement découverte peut déjà contenir une créature choisie par le MJ ou déterminée aléatoirement.",
+        "Un sort d'Identification révèle la présence d'une créature dans la fiole, mais seul l'ouverture de celle-ci permet de déterminer son type. Une fiole nouvellement découverte peut déjà contenir une créature choisie par le DM ou déterminée aléatoirement.",
         createDescriptionTable(
           ["d100", "Contenu", "d100", "Contenu"],
           [
@@ -491,7 +490,7 @@ export const LEGENDARY_ITEMS: Equipment[] = [
       },
     ),
     name: EquipmentName.ROBE_OF_THE_ARCHMAGI,
-    spellSavingThrowAdvantage: true,
+    spellAndMagicAdvantage: true,
     spellAttackBonus: 2,
     unarmoredArmorClass: 15,
     spellSaveDCBonus: 2,
@@ -539,7 +538,7 @@ export const LEGENDARY_ITEMS: Equipment[] = [
         "The sphere obliterates all matter it passes through and all matter that passes through it. Artifacts are the exception. Unless an artifact is susceptible to damage from a sphere of annihilation, it passes through the sphere unscathed. Anything else that touches the sphere but isn't wholly engulfed and obliterated by it takes 4d10 force damage.",
         "The sphere is stationary until someone controls it. If you are within 60 feet of an uncontrolled sphere, you can use an action to make a DC 25 Intelligence (Arcana) check. On a success, the sphere levitates in one direction of your choice, up to a number of feet equal to 5 × your Intelligence modifier (minimum 5 feet). On a failure, the sphere moves 10 feet toward you. A creature whose space the sphere enters must succeed on a DC 13 Dexterity saving throw or be touched by it, taking 4d10 force damage.",
         "If you attempt to control a sphere that is under another creature's control, you make an Intelligence (Arcana) check contested by the other creature's Intelligence (Arcana) check. The winner of the contest gains control of the sphere and can levitate it as normal.",
-        "If the sphere comes into contact with a planar portal, such as that created by the gate spell, or an extradimensional space, such as that within a portable hole, the GM determines randomly what happens, using the following table.",
+        "If the sphere comes into contact with a planar portal, such as that created by the gate spell, or an extradimensional space, such as that within a portable hole, the DM determines randomly what happens, using the following table.",
         createDescriptionTable(
           ["d100", "Result"],
           [
@@ -560,7 +559,7 @@ export const LEGENDARY_ITEMS: Equipment[] = [
         "La sphère anéantit toute matière qu'elle traverse et toute matière qui la traverse. Les artefacts font exception. À moins d'être vulnérable aux dégâts d'une sphère d'annihilation, un artefact la traverse indemne. Tout ce qui entre en contact avec la sphère sans être totalement englouti et anéanti subit 4d10 dégâts de force.",
         "La sphère reste immobile tant qu'elle n'est pas contrôlée. Si vous vous trouvez à moins de 60 pieds d'une sphère non contrôlée, vous pouvez utiliser une action pour effectuer un test d'Intelligence (Arcanes) DC 25. En cas de réussite, la sphère lévite dans la direction de votre choix, sur une distance égale à 5 pieds multiplié par votre modificateur d'Intelligence (minimum 5 pieds). En cas d'échec, la sphère se déplace de 10 pieds vers vous. Toute créature dont l'espace est envahi par la sphère doit réussir un jet de sauvegarde de Dextérité DC 13 sous peine d'être touchée et de subir 4d10 dégâts de force.",
         "Si vous tentez de contrôler une sphère déjà sous le contrôle d'une autre créature, vous effectuez un test d'Intelligence (Arcanes) opposé à celui de l'autre créature. Le vainqueur du test prend le contrôle de la sphère et peut la faire léviter normalement.",
-        "Si la sphère entre en contact avec un portail planaire, tel que celui créé par le sort Portail, ou un espace extradimensionnel, tel que celui à l'intérieur d'un trou portable, le MJ détermine au hasard ce qui se passe, en utilisant le tableau suivant.",
+        "Si la sphère entre en contact avec un portail planaire, tel que celui créé par le sort Portail, ou un espace extradimensionnel, tel que celui à l'intérieur d'un trou portable, le DM détermine au hasard ce qui se passe, en utilisant le tableau suivant.",
         createDescriptionTable(
           ["d100", "Result"],
           [
@@ -682,7 +681,7 @@ export const LEGENDARY_ITEMS: Equipment[] = [
       ],
       [
         "Ce fin tissu noir, doux comme de la soie, se plie aux dimensions d'un mouchoir. Elle se déplie en une feuille circulaire de 6 pieds de diamètre.",
-        "Vous pouvez utiliser une action pour déplier et placer le Puits des mondes sur une surface solide, créant ainsi un portail bidirectionnel vers un autre monde ou plan d'existence. À chaque ouverture de portail, le MJ détermine la destination. Vous pouvez fermer un portail ouvert en saisissant les bords du tissu et en le repliant. Une fois qu'un portail a été ouvert, le Puits des mondes ne peut plus en ouvrir pendant 1d8 heures.",
+        "Vous pouvez utiliser une action pour déplier et placer le Puits des mondes sur une surface solide, créant ainsi un portail bidirectionnel vers un autre monde ou plan d'existence. À chaque ouverture de portail, le DM détermine la destination. Vous pouvez fermer un portail ouvert en saisissant les bords du tissu et en le repliant. Une fois qu'un portail a été ouvert, le Puits des mondes ne peut plus en ouvrir pendant 1d8 heures.",
       ],
     ),
     name: EquipmentName.WELL_OF_MANY_WORLDS,

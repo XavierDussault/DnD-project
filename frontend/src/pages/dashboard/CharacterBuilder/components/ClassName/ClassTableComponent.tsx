@@ -1,6 +1,6 @@
-import { useState } from "react";
 import Table from "@/components/Base/Table";
-import { ClassTable } from "~dtos/constants/classes/character-class";
+import { useState } from "react";
+import { ClassTable } from "~dtos/types/character-class.type";
 
 interface Props {
   readonly classTable: ClassTable;

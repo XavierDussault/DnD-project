@@ -1,4 +1,5 @@
-import { IsInt, IsOptional, IsString } from 'class-validator';
+import { IsEnum, IsInt, IsOptional, IsString } from 'class-validator';
+import { ClassName } from '~dtos/enums/class-name';
 import { UpdateChoiceRequest as Request } from '~dtos/requests/character/update-choice-request';
 
 export class UpdateChoiceRequest implements Request {
@@ -13,4 +14,7 @@ export class UpdateChoiceRequest implements Request {
   @IsInt()
   @IsOptional()
   level?: number;
+  @IsOptional()
+  @IsEnum(ClassName)
+  className?: ClassName;
 }

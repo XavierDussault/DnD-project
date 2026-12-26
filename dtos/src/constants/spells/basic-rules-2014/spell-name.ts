@@ -146,7 +146,7 @@ export enum SpellName {
   FLY = "Fly",
   FOG_CLOUD = "Fog Cloud",
   FORBIDDANCE = "Forbiddance",
-  FORECAGE = "Forcecage",
+  FORCECAGE = "Forcecage",
   FORESIGHT = "Foresight",
   FREEDOM_OF_MOVEMENT = "Freedom of Movement",
   FRIENDS = "Friends",

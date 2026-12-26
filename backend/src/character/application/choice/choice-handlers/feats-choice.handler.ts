@@ -1,28 +1,33 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { ChoiceHandler } from './choice.handler';
 import { UpdateChoiceRequest } from 'src/character/api/requests/update-choice-request';
 import { Character, Choice, Choices } from 'src/character/domain/character';
-import { FeatName } from '~dtos/enums/feat-name';
-import { CharacterProficiencyService } from '../../character-proficiencies.service';
-import { SKILLS } from '~dtos/constants/skills';
 import { TOOLS_2014 } from '~dtos/constants/equipment/tool';
+import { SKILLS } from '~dtos/constants/skills';
 import { Ability } from '~dtos/enums/ability';
-import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
 import { ClassFeatureName } from '~dtos/enums/class-feature-name';
+import { FeatName } from '~dtos/enums/feat-name';
+import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
 import { getReferenceFeat } from '~dtos/utils/speciesUtils';
+import { CharacterActionUsageService } from '../../character-action-usage.service';
+import { CharacterProficiencyService } from '../../character-proficiencies.service';
+import { ChoiceHandler } from './choice.handler';
 
 @Injectable()
 export class FeatChoiceHandler extends ChoiceHandler {
   constructor(
     @Inject(CharacterProficiencyService)
     private readonly proficiencyService: CharacterProficiencyService,
+    @Inject(CharacterActionUsageService)
+    private readonly actionUsageService: CharacterActionUsageService,
   ) {
     super();
   }
 
   supports(request: UpdateChoiceRequest): boolean {
     return (
-      this.isMainFeatChoice(request.id) || this.isFeatSubChoice(request.id)
+      this.isMainFeatChoice(request.id) ||
+      this.isCharacterFeatChoice(request.id) ||
+      this.isFeatSubChoice(request.id)
     );
   }
 
@@ -34,9 +39,12 @@ export class FeatChoiceHandler extends ChoiceHandler {
   ): void {
     if (this.isMainFeatChoice(newChoice.id)) {
       this.handleMainFeatChange(character, section, newChoice, existingChoice);
+    } else if (this.isCharacterFeatChoice(newChoice.id)) {
+      this.handleSubFeatChange(character, newChoice, existingChoice);
     } else if (this.isFeatSubChoice(newChoice.id)) {
       this.handleSubFeatChange(character, newChoice, existingChoice);
     }
+    this.actionUsageService.reconcileResourceUsages(character);
   }
 
   private handleMainFeatChange(
@@ -66,12 +74,6 @@ export class FeatChoiceHandler extends ChoiceHandler {
         section,
         oldFeat?.armor ?? [],
       );
-      oldFeat?.abilityIncrease?.forEach((increase) => {
-        increase.abilities.forEach((ability) => {
-          character.abilityScores[ability].bonus =
-            character.abilityScores[ability].bonus - increase.score;
-        });
-      });
     }
 
     if (newChoice.value) {
@@ -79,12 +81,6 @@ export class FeatChoiceHandler extends ChoiceHandler {
       feat?.armor?.forEach((armor) =>
         this.proficiencyService.addProficiency(character, 'armor', armor),
       );
-      feat?.abilityIncrease?.forEach((increase) => {
-        increase.abilities.forEach((ability) => {
-          character.abilityScores[ability].bonus =
-            character.abilityScores[ability].bonus + increase.score;
-        });
-      });
     }
   }
 
@@ -107,7 +103,6 @@ export class FeatChoiceHandler extends ChoiceHandler {
 
     if (type === FeatName.RESILIENT) {
       const oldAbility = choice.value as Ability;
-      character.abilityScores[oldAbility].bonus -= 1;
       this.proficiencyService.updateProficiencies(
         character,
         'savingThrows',
@@ -131,9 +126,6 @@ export class FeatChoiceHandler extends ChoiceHandler {
 
     if (type === FeatName.RESILIENT) {
       const value = choice.value as Ability;
-
-      character.abilityScores[value].bonus =
-        character.abilityScores[value].bonus + 1;
       this.proficiencyService.addProficiency(character, 'savingThrows', value);
     }
 
@@ -153,6 +145,10 @@ export class FeatChoiceHandler extends ChoiceHandler {
 
   private isMainFeatChoice(id: string): boolean {
     return id.includes('feats.');
+  }
+
+  private isCharacterFeatChoice(id: string): boolean {
+    return id.includes('.characterFeat.');
   }
 
   private isSameFeatParent(id1: string, id2: string): boolean {

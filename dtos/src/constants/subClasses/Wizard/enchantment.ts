@@ -1,8 +1,9 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
+import { SubClass } from "~dtos/types/character-class.type";
 
 export const SCHOOL_OF_ENCHANTMENT: SubClass = {
   name: SubClassName.SCHOOL_OF_ENCHANTMENT,
@@ -34,6 +35,20 @@ export const SCHOOL_OF_ENCHANTMENT: SubClass = {
     {
       name: SubClassFeatureName.HYPNOTIC_GAZE,
       levels: [2],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Hypnotic Gaze",
+          nameFr: "Regard hypnotique",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "As an action, choose one creature that you can see within 5 feet of you. If the target can see or hear you, it must succeed on a Wisdom saving throw against your wizard spell save DC or be charmed by you until the end of your next turn. The charmed creature's speed drops to 0, and the creature is incapacitated and visibly dazed. On subsequent turns, you can use your action to maintain this effect, extending its duration until the end of your next turn. However, the effect ends if you move more than 5 feet away from the creature, if the creature can neither see nor hear you, or if the creature takes damage. Once the effect ends, or if the creature succeeds on its initial saving throw against this effect, you can't use this feature on that creature again until you finish a long rest.",
+          shortDescriptionFr:
+            "Comme action, choisissez une créature visible à 5 pieds ou moins de vous. Si la cible vous voit ou vous entend, elle doit réussir un jet de sauvegarde de Sagesse contre le DC de sauvegarde de votre sort de magicien, sous peine d'être charmée par vous jusqu'à la fin de votre prochain tour. La vitesse de la créature charmée tombe à 0, et elle est neutralisée et visiblement hébétée. Lors des tours suivants, vous pouvez utiliser votre action pour maintenir cet effet et prolonger sa durée jusqu'à la fin de votre prochain tour. Cependant, l'effet prend fin si vous vous éloignez de plus de 5 pieds de la créature, si elle ne vous voit ni ne vous entend, ou si elle subit des dégâts. Une fois l'effet terminé, ou si la créature réussit son jet de sauvegarde initial contre cet effet, vous ne pouvez plus utiliser cette capacité sur cette créature jusqu'à ce que vous ayez terminé un long repos.",
+          isGranted: true,
+          range: 5,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -60,6 +75,20 @@ export const SCHOOL_OF_ENCHANTMENT: SubClass = {
     {
       name: SubClassFeatureName.INSTINCTIVE_CHARM,
       levels: [6],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Instinctive Charm",
+          nameFr: "Charme instinctif",
+          actionTime: TimeUnit.ACTION,
+          shortDescriptionEn:
+            "When a creature you can see within 30 feet of you makes an attack roll against you, you can use your action to divert the attack, provided that another creature is within the attack's range.",
+          shortDescriptionFr:
+            "Lorsqu'une créature visible à moins de 30 pieds de vous effectue un jet d'attaque contre vous, vous pouvez utiliser votre action pour dévier l'attaque, à condition qu'une autre créature se trouve à portée.",
+          isGranted: true,
+          range: 30,
+        },
+      ],
       uses: {
         amount: 1,
         recharge: SlotRecharge.LONG_REST,
@@ -113,6 +142,19 @@ export const SCHOOL_OF_ENCHANTMENT: SubClass = {
     {
       name: SubClassFeatureName.ALTER_MEMORIES,
       levels: [14],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Alter Memories",
+          nameFr: "Modification des souvenirs",
+          actionTime: TimeUnit.SPECIAL,
+          shortDescriptionEn:
+            "You can make a creature unaware of your magical influence on it. When you cast an enchantment spell to charm one or more creatures, you can alter one creature's understanding so that it remains unaware of being charmed. Additionally, once before the spell expires, you can use your action to try to make the chosen creature forget some of the time it spent charmed.",
+          shortDescriptionFr:
+            "Vous pouvez rendre une créature inconsciente de votre influence magique sur elle. Lorsque vous lancez un sort d'enchantement pour charmer une ou plusieurs créatures, vous pouvez modifier la compréhension d'une créature afin qu'elle reste inconsciente d'être charmée. De plus, une fois avant l'expiration du sort, vous pouvez utiliser votre action pour tenter de faire oublier à la créature choisie une partie du temps qu'elle a passé sous le charme.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {

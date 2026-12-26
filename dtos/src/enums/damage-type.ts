@@ -4,6 +4,7 @@ export enum DamageType {
   COLD = "Cold",
   FIRE = "Fire",
   FORCE = "Force",
+  HEALING = "Healing",
   LIGHTNING = "Lightning",
   NECROTIC = "Necrotic",
   PIERCING = "Piercing",

@@ -1,7 +1,8 @@
-import { SubClass } from "~dtos/constants/classes/character-class";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
+import { TimeUnit } from "~dtos/enums/time-unit";
+import { SubClass } from "~dtos/types/character-class.type";
 
 export const BEAST_MASTER: SubClass = {
   name: SubClassName.BEAST_MASTER,
@@ -39,6 +40,19 @@ export const BEAST_MASTER: SubClass = {
     {
       name: SubClassFeatureName.EXCEPTIONAL_TRAINING,
       levels: [7],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Exceptional Training",
+          nameFr: "Entraînement exceptionnel",
+          actionTime: TimeUnit.BONUS_ACTION,
+          shortDescriptionEn:
+            "On any of your turns when your beast companion doesn’t attack, you can use a bonus action to command your beast companion to take the Dash, Disengage, or Help action on its turn.",
+          shortDescriptionFr:
+            "À n'importe quel tour où votre compagnon animal n'attaque pas, vous pouvez utiliser une action bonus pour ordonner à votre compagnon animal d'effectuer l'action Fonce, Désengagement ou Aide à son tour.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -61,6 +75,19 @@ export const BEAST_MASTER: SubClass = {
     {
       name: SubClassFeatureName.BESTIAL_FURY,
       levels: [11],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Bestial Fury",
+          nameFr: "Fureur bestiale",
+          actionTime: TimeUnit.SPECIAL,
+          shortDescriptionEn:
+            "Starting at 11th level, when you command your beast companion to take the Attack action, the beast can make two attacks, or it can take the Multiattack action if it has that action.",
+          shortDescriptionFr:
+            "À partir du niveau 11, lorsque vous ordonnez à votre compagnon bête d'effectuer l'action Attaque, la bête peut effectuer deux attaques ou effectuer l'action Multi-attaque si elle dispose de cette action.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {
@@ -83,6 +110,19 @@ export const BEAST_MASTER: SubClass = {
     {
       name: SubClassFeatureName.SHARE_SPELLS,
       levels: [15],
+      actionGrants: [
+        {
+          kind: "action",
+          nameEn: "Share Spells",
+          nameFr: "Partage de sorts",
+          actionTime: TimeUnit.SPECIAL,
+          shortDescriptionEn:
+            "Beginning at 15th level, when you cast a spell targeting yourself, you can also affect your beast companion with the spell if the beast is within 30 feet of you.",
+          shortDescriptionFr:
+            "À partir du niveau 15, lorsque vous lancez un sort vous ciblant, vous pouvez également affecter votre compagnon bête avec le sort si la bête se trouve à moins de 30 pieds de vous.",
+          isGranted: true,
+        },
+      ],
       descriptionEn: {
         paragraphs: [
           {

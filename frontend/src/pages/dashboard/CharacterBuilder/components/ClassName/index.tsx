@@ -1,8 +1,8 @@
 import Loading from "@/components/Loading";
 import useCharacter from "@/pages/dashboard/Characters/hooks/useCharacter";
-import ClassSelection from "./ClassSelection";
-import ClassFeatureSelection from "./ClassFeatureSelection";
 import useRouteData from "@/pages/dashboard/Characters/hooks/useRouteData";
+import ClassFeatureSelection from "./ClassFeatureSelection";
+import ClassSelection from "./ClassSelection";
 
 function Main() {
   const { characterId } = useRouteData();

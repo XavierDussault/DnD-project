@@ -1,4 +1,4 @@
-import ArmorCategory, {
+import {
   ARMOR_CATEGORIES,
   CHAIN_MAIL,
   CHAIN_SHIRT,
@@ -8,7 +8,6 @@ import ArmorCategory, {
   STUDDED_LEATHER,
 } from "~dtos/constants/equipment/armor-category";
 import { Armor } from "~dtos/constants/equipment/equipment";
-import { PERCEPTION } from "~dtos/constants/skills";
 import { Character } from "~dtos/dto/character-dto";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { DamageType } from "~dtos/enums/damage-type";
@@ -17,8 +16,11 @@ import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
 import { ABYSSAL, PRIMORDIAL } from "~dtos/enums/languages/languages";
+import { SkillName } from "~dtos/enums/skill-name";
 import { Source } from "~dtos/enums/source";
-import EquipmentBuff from "~dtos/types/equipment-buff";
+import ArmorCategory from "~dtos/types/armor-category.type";
+import EquipmentBuff from "~dtos/types/equipment-buff.type";
+import { resolveBuffValue } from "~dtos/utils/buffsUtils";
 import {
   ADAMANTINE_BUFF,
   BONUS_BUFFS,
@@ -27,7 +29,6 @@ import {
   RESISTANCE_BUFFS,
   VULNERABILITY_BUFFS,
 } from "./buffs-2014";
-import { resolveBuffValue } from "~dtos/utils/buffsUtils";
 
 const base = (
   rarity: Rarity,
@@ -300,7 +301,7 @@ export const ARMORS_2014: Armor[] = [
     rarity: Rarity.VERY_RARE,
     requireAttunement: { needsAttunement: false },
     armorClassBonus: 1,
-    damageTypeResistance: [dragonType.damageType],
+    damageResistance: [{ type: dragonType.damageType }],
   })),
   {
     ...base(
@@ -330,7 +331,7 @@ export const ARMORS_2014: Armor[] = [
     ),
     name: EquipmentName.EFREETI_CHAIN,
     armorClassBonus: 3,
-    damageImmunity: [DamageType.FIRE],
+    damageImmunity: [{ type: DamageType.FIRE }],
     languages: [PRIMORDIAL],
   },
   {
@@ -388,7 +389,7 @@ export const ARMORS_2014: Armor[] = [
       SHIELD,
     ),
     name: EquipmentName.SENTINEL_SHIELD,
-    skillAdvantage: [PERCEPTION],
+    skillAdvantage: [{ name: SkillName.PERCEPTION }],
     initiativeAdvantage: true,
   },
   {
@@ -420,6 +421,6 @@ export const ARMORS_2014: Armor[] = [
       true,
     ),
     name: EquipmentName.SPELLGUARD_SHIELD,
-    spellSavingThrowAdvantage: true,
+    spellAndMagicAdvantage: true,
   },
 ];
