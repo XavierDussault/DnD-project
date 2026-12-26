@@ -1,12 +1,18 @@
 import CharacterBackgroundText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterBackgroundText";
-import { useState } from "react";
 import { Character } from "~dtos/dto/character-dto";
 import SummarySection from "../summary/SummarySection";
 import SummarySubSectionContainer from "../summary/SummarySubSectionContainer";
+import SummaryTabs from "../summary/SummaryTabs";
+import useSummaryTabs from "../summary/useSummaryTabs";
 import BackgroundSection from "./BackgroundSection";
 import CharacterAppearanceSection from "./CharacterAppearanceSection";
-import CharacterBackgroundTabs from "./CharacterBackgroundTabs";
 import CharacterCharacteristics from "./CharacterCharacteristics";
+
+const BACKGROUND_TABS = [
+  "background",
+  "characteristics",
+  "appearance",
+] as const;
 
 interface Props {
   readonly character: Character;
@@ -15,19 +21,23 @@ interface Props {
 }
 
 export default function CharacterBackground({ character, text, lang }: Props) {
-  const [selectedTab, setSelectedTab] = useState<string>("all");
+  const { selectedTab, setSelectedTab, isTabVisible } =
+    useSummaryTabs<(typeof BACKGROUND_TABS)[number]>();
 
   return (
     <SummarySection title={text.background}>
-      <CharacterBackgroundTabs
-        tabs={Object.keys(text.sections)}
-        tabsText={text}
+      <SummaryTabs
+        tabs={BACKGROUND_TABS.map((key) => ({
+          key,
+          label: text.sections[key],
+        }))}
+        allLabel={text.all}
         selectedTab={selectedTab}
-        setSelectedTab={setSelectedTab}
+        onTabSelected={setSelectedTab}
       />
       <SummarySubSectionContainer>
         <>
-          {(selectedTab === "all" || selectedTab === "background") && (
+          {isTabVisible("background") && (
             <BackgroundSection
               title={text.sections.background}
               character={character}
@@ -35,7 +45,7 @@ export default function CharacterBackground({ character, text, lang }: Props) {
               lang={lang}
             />
           )}
-          {(selectedTab === "all" || selectedTab === "characteristics") && (
+          {isTabVisible("characteristics") && (
             <CharacterCharacteristics
               character={character}
               title={text.sections.characteristics}
@@ -43,7 +53,7 @@ export default function CharacterBackground({ character, text, lang }: Props) {
               lang={lang}
             />
           )}
-          {(selectedTab === "all" || selectedTab === "appearance") && (
+          {isTabVisible("appearance") && (
             <CharacterAppearanceSection
               character={character}
               title={text.sections.appearance}

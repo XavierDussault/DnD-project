@@ -17,12 +17,15 @@ import EncumbranceSlideoverContent from "../summary/slideovers/inventory/Encumbr
 import { useManageInventorySlideover } from "../summary/slideovers/inventory/useManageInventorySlideover";
 import SummarySection from "../summary/SummarySection";
 import SummarySubSectionContainer from "../summary/SummarySubSectionContainer";
+import SummaryTabs, { SummaryTab } from "../summary/SummaryTabs";
+import useSummaryTabs from "../summary/useSummaryTabs";
 import AttunementSection from "./attunement/AttunementSection";
 import CharacterInventoryFilters from "./CharacterInventoryFilters";
-import CharacterInventoryTabs from "./CharacterInventoryTabs";
 import EquipmentSection from "./equipment/EquipmentSection";
 import InventoryHeader from "./InventoryHeader";
 import PossessionsSection from "./PossessionsSection";
+
+type InventoryTab = `container-${string}` | "attunement" | "possessions";
 
 interface Props {
   readonly character: Character;
@@ -37,7 +40,8 @@ export default function CharacterInventory({
   text,
   lang,
 }: Props) {
-  const [selectedTab, setSelectedTab] = useState<string>("all");
+  const { selectedTab, setSelectedTab, isTabVisible } =
+    useSummaryTabs<InventoryTab>();
   const [filteredItems, setFilteredItems] = useState<CharacterEquipmentItem[]>(
     [],
   );
@@ -52,18 +56,25 @@ export default function CharacterInventory({
     [filteredItems],
   );
 
-  const isAllTab = selectedTab === "all";
-  const selectedContainerId = selectedTab.startsWith("container-")
-    ? selectedTab.slice("container-".length)
-    : undefined;
+  const tabs: SummaryTab<InventoryTab>[] = [
+    ...containerGroups.map(
+      ({ id, equipment }): SummaryTab<InventoryTab> => ({
+        key: `container-${id}`,
+        label: equipment
+          ? getEquipmentName(equipment, lang, text.equipmentNames)
+          : text.equipment,
+      }),
+    ),
+    { key: "attunement", label: text.tabs.attunement },
+    { key: "possessions", label: text.tabs.possessions },
+  ];
 
-  const showEquipmentSection = isAllTab || selectedContainerId !== undefined;
-  const showAttunementSection = isAllTab || selectedTab === "attunement";
-  const showPossessionsSection = isAllTab || selectedTab === "possessions";
+  const showEquipmentSection =
+    selectedTab === "all" || selectedTab.startsWith("container-");
 
-  const visibleContainerGroups = selectedContainerId
-    ? containerGroups.filter(({ id }) => id === selectedContainerId)
-    : containerGroups;
+  const visibleContainerGroups = containerGroups.filter(({ id }) =>
+    isTabVisible(`container-${id}`),
+  );
 
   const openEncumbranceSlideover = useSlideoverManager(
     {
@@ -144,16 +155,11 @@ export default function CharacterInventory({
           />
           <div>
             <div className="flex min-h-0 flex-col p-0">
-              <CharacterInventoryTabs
-                containers={containerGroups.map(({ id, equipment }) => ({
-                  name: !equipment
-                    ? text.equipment
-                    : getEquipmentName(equipment, lang, text.equipmentNames),
-                  id,
-                }))}
-                otherFiltersButtonText={text.tabs}
+              <SummaryTabs
+                tabs={tabs}
+                allLabel={text.tabs.all}
                 selectedTab={selectedTab}
-                setSelectedTab={setSelectedTab}
+                onTabSelected={setSelectedTab}
               />
               <SummarySubSectionContainer>
                 {showEquipmentSection && (
@@ -166,7 +172,7 @@ export default function CharacterInventory({
                     lang={lang}
                   />
                 )}
-                {showAttunementSection && (
+                {isTabVisible("attunement") && (
                   <AttunementSection
                     character={character}
                     allInventoryItems={allInventoryItems}
@@ -175,7 +181,7 @@ export default function CharacterInventory({
                     inventoryId={inventory.id}
                   />
                 )}
-                {showPossessionsSection && (
+                {isTabVisible("possessions") && (
                   <PossessionsSection inventory={inventory} text={text} />
                 )}
               </SummarySubSectionContainer>

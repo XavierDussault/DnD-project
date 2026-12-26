@@ -1,14 +1,15 @@
-import { useState } from "react";
 import { Character } from "~dtos/dto/character-dto";
 import { Inventory } from "~dtos/dto/inventory";
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
-import CharacterFeaturesText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterFeaturesText";
 import SummarySection from "../summary/SummarySection";
 import SummarySubSectionContainer from "../summary/SummarySubSectionContainer";
+import SummaryTabs from "../summary/SummaryTabs";
+import useSummaryTabs from "../summary/useSummaryTabs";
 import CharacterClassFeatures from "./CharacterClassFeatures";
 import CharacterFeats from "./CharacterFeats";
 import CharacterSpeciesFeatures from "./CharacterSpeciesFeatures";
-import CharacterFeaturesTabs from "./CharacterFeaturesTabs";
+
+const FEATURE_TABS = ["classFeatures", "speciesFeatures", "feats"] as const;
 
 interface Props {
   readonly character: Character;
@@ -25,21 +26,20 @@ export default function CharacterFeatures({
   actionsText,
   lang,
 }: Props) {
-  const [selectedTab, setSelectedTab] = useState<string>("all");
-  const isSelected = (tab: keyof CharacterFeaturesText["sections"]) =>
-    selectedTab === "all" || selectedTab === tab;
+  const { selectedTab, setSelectedTab, isTabVisible } =
+    useSummaryTabs<(typeof FEATURE_TABS)[number]>();
 
   return (
     <SummarySection title={text.featuresAndTraits}>
-      <CharacterFeaturesTabs
-        tabs={Object.keys(text.sections)}
-        tabsText={text}
+      <SummaryTabs
+        tabs={FEATURE_TABS.map((key) => ({ key, label: text.sections[key] }))}
+        allLabel={text.all}
         selectedTab={selectedTab}
-        setSelectedTab={setSelectedTab}
+        onTabSelected={setSelectedTab}
       />
       <SummarySubSectionContainer>
         <>
-          {isSelected("classFeatures") && (
+          {isTabVisible("classFeatures") && (
             <CharacterClassFeatures
               character={character}
               equippedItems={equippedItems}
@@ -48,7 +48,7 @@ export default function CharacterFeatures({
               lang={lang}
             />
           )}
-          {isSelected("speciesFeatures") && (
+          {isTabVisible("speciesFeatures") && (
             <CharacterSpeciesFeatures
               character={character}
               equippedItems={equippedItems}
@@ -57,7 +57,7 @@ export default function CharacterFeatures({
               lang={lang}
             />
           )}
-          {isSelected("feats") && (
+          {isTabVisible("feats") && (
             <CharacterFeats
               character={character}
               text={text}
