@@ -16,6 +16,7 @@ import {
   Feature,
   SubClass,
 } from "~dtos/types/character-class.type";
+import { getGrantedClassProficiencies } from "~dtos/utils/classProficiencyUtils";
 
 interface ClassContext {
   readonly classLevel: ClassLevel;
@@ -94,7 +95,13 @@ export default function useCharacterClassFeatures(
       const proficiencyFeature = buildProficiencyFeature(
         proficienciesText,
         i18n.language,
-        characterClass,
+        {
+          ...characterClass,
+          proficiencies: getGrantedClassProficiencies(
+            hasOverrideContext ? [] : character?.classes ?? [],
+            characterClass,
+          ),
+        },
       );
       const features = [
         hpFeature,

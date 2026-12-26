@@ -313,6 +313,39 @@ export function buildProficiencyFeature(
     toolsOptions = [choice];
   }
 
+  const savingThrows = formatOrNone(
+    formatSavingThrows(
+      proficienciesText.ability,
+      characterClass.proficiencies.savingThrows,
+    ),
+    notProficient,
+  );
+  const hasSkillChoices = characterClass.proficiencies.skills.maxOptions > 0;
+  const skills = hasSkillChoices
+    ? formatSkills(
+        proficienciesText.skills,
+        lang,
+        characterClass.proficiencies.skills,
+      )
+    : notProficient;
+  const skillsOptions: OptionGroup[] = hasSkillChoices
+    ? [
+        {
+          section: "classSelection",
+          type: "skills",
+          isInfinite: false,
+          options: characterClass.proficiencies.skills.types.map((option) => ({
+            text: proficienciesText.skills[option.name],
+            value: option.name,
+          })),
+          upgrades: {
+            level: 1,
+            times: characterClass.proficiencies.skills.maxOptions,
+          },
+        },
+      ]
+    : [];
+
   const feature: Feature = {
     name: ClassFeatureName.PROFICIENCIES,
     level: 1,
@@ -344,15 +377,8 @@ export function buildProficiencyFeature(
               ),
               notProficient,
             )}`,
-            `<strong>Saving Throws:</strong> ${formatSavingThrows(
-              proficienciesText.ability,
-              characterClass.proficiencies.savingThrows,
-            )}`,
-            `<strong>Skills:</strong> ${formatSkills(
-              proficienciesText.skills,
-              lang,
-              characterClass.proficiencies.skills,
-            )}`,
+            `<strong>Saving Throws:</strong> ${savingThrows}`,
+            `<strong>Skills:</strong> ${skills}`,
           ],
         },
       ],
@@ -385,35 +411,13 @@ export function buildProficiencyFeature(
               ),
               notProficient,
             )}`,
-            `<strong>Jets de sauvegarde:</strong> ${formatSavingThrows(
-              proficienciesText.ability,
-              characterClass.proficiencies.savingThrows,
-            )}`,
-            `<strong>Habiletés:</strong> ${formatSkills(
-              proficienciesText.skills,
-              lang,
-              characterClass.proficiencies.skills,
-            )}`,
+            `<strong>Jets de sauvegarde:</strong> ${savingThrows}`,
+            `<strong>Habiletés:</strong> ${skills}`,
           ],
         },
       ],
     },
-    options: [
-      ...toolsOptions,
-      {
-        section: "classSelection",
-        type: "skills",
-        isInfinite: false,
-        options: characterClass.proficiencies.skills.types.map((option) => ({
-          text: proficienciesText.skills[option.name],
-          value: option.name,
-        })),
-        upgrades: {
-          level: 1,
-          times: characterClass.proficiencies.skills.maxOptions,
-        },
-      },
-    ],
+    options: [...toolsOptions, ...skillsOptions],
     isSubclassFeature: false,
   };
 

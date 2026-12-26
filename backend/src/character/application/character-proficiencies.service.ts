@@ -23,12 +23,18 @@ import {
   findReferenceClass,
   findReferenceSubClass,
 } from '~dtos/utils/classNameUtils';
+import { getGrantedClassProficiencies } from '~dtos/utils/classProficiencyUtils';
 import {
   findGlobalSpecies,
   getReferenceFeat,
   mergeSpeciesFeatures,
 } from '~dtos/utils/speciesUtils';
-import { Character, Choices, Proficiencies } from '../domain/character';
+import {
+  Character,
+  Choice,
+  Choices,
+  Proficiencies,
+} from '../domain/character';
 
 type ProficiencyKey = keyof Proficiencies;
 type ProficiencyTypes =
@@ -107,10 +113,13 @@ export class CharacterProficiencyService {
   }
 
   addClassProficiencies(character: Character, referenceClass: CharacterClass) {
-    // TODO comprendre la logique de multiclass
+    const grantedProficiencies = getGrantedClassProficiencies(
+      character.classes,
+      referenceClass,
+    );
 
     this.PROFICIENCY_KEYS.forEach((key) => {
-      const classProficiencies = referenceClass.proficiencies[key];
+      const classProficiencies = grantedProficiencies[key];
 
       if (Array.isArray(classProficiencies)) {
         classProficiencies.forEach((item) => {
@@ -123,9 +132,10 @@ export class CharacterProficiencyService {
   clearClassProficiencies(
     character: Character,
     referenceClass: CharacterClass,
+    removedChoices: Choice[],
   ) {
-    const subclassChoice = character.choices.classSelection.find((choice) =>
-      choice.id.includes('subclass'),
+    const subclassChoice = removedChoices.find(({ id }) =>
+      id.includes('subclass'),
     );
 
     if (subclassChoice) {
@@ -135,13 +145,8 @@ export class CharacterProficiencyService {
       );
       this.removeSubclassProficiencies(character, previousSubclass);
     }
-    this.removeProficienciesFromSource(
-      referenceClass?.proficiencies,
-      character,
-      'classSelection',
-    );
-
-    this.removeSectionChoices(character, 'classSelection');
+    this.removeProficienciesFromSource(referenceClass.proficiencies, character);
+    this.removeChoicesProficiencies(character, removedChoices);
   }
 
   addClassLevelProficiencies(
@@ -393,13 +398,14 @@ export class CharacterProficiencyService {
         this.getProficiencyValue(this.getSourceProficiency(key, choice.value)),
       );
 
-    // TODO MULTICLASS
     const fromClasses = includeSection('classSelection')
-      ? referenceClasses.flatMap((characterClass) =>
-          Array.isArray(characterClass.proficiencies[key])
-            ? characterClass.proficiencies[key]
-            : [],
-        )
+      ? referenceClasses.flatMap<ProficiencyTypes>((characterClass) => {
+          const granted = getGrantedClassProficiencies(
+            character.classes,
+            characterClass,
+          )[key];
+          return Array.isArray(granted) ? granted : [];
+        })
       : [];
 
     const fromBackground = includeSection('background')
@@ -469,14 +475,26 @@ export class CharacterProficiencyService {
   }
 
   private removeSectionChoices(character: Character, section: keyof Choices) {
-    character.choices[section].forEach((choice) => {
+    this.removeChoicesProficiencies(
+      character,
+      character.choices[section],
+      section,
+    );
+  }
+
+  private removeChoicesProficiencies(
+    character: Character,
+    choices: Choice[],
+    excludedSection?: keyof Choices,
+  ) {
+    choices.forEach((choice) => {
       const key = this.findProficiencyKey(choice.id);
 
       if (key) {
         const preservedValues = this.getPreservedProficiencies(
           character,
           key,
-          section,
+          excludedSection,
         );
         if (!preservedValues.has(choice.value)) {
           this.updateProficiencies(character, key, choice.value);

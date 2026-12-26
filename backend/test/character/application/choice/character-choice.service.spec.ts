@@ -12,6 +12,7 @@ import { ClassName } from '~dtos/enums/class-name';
 import { EldritchInvocationName } from '~dtos/enums/eldritch-invocation/eldritch-invocation-name';
 import { FightingStyleName } from '~dtos/enums/fighting-style-name';
 import { CharacterClass } from '~dtos/types/character-class.type';
+import { SubClassName } from '~dtos/enums/subclass-name';
 import { findReferenceClass } from '~dtos/utils/classNameUtils';
 import { findReferenceSpell } from '~dtos/utils/spellsUtils';
 
@@ -401,7 +402,7 @@ describe('CharacterChoiceService', () => {
 
       choiceService.removeHigherLevelChoices(
         character,
-        {} as CharacterClass,
+        findReferenceClass(ClassName.WIZARD),
         3,
       );
 
@@ -412,6 +413,69 @@ describe('CharacterChoiceService', () => {
       );
       expect(character.choices.classSelection).toHaveLength(1);
       expect(character.spells).toHaveLength(0);
+    });
+  });
+  describe('multiclass choices', () => {
+    const FIGHTER_CHOICE = {
+      id: 'skills.Fighter.Proficiencies.lv1.0.0',
+      value: 'Athletics',
+      level: 1,
+    };
+    const WIZARD_CHOICES = [
+      {
+        id: 'skills.Wizard.Proficiencies.lv1.0.0',
+        value: 'Arcana',
+        level: 1,
+      },
+      {
+        id: 'subclass.Wizard.Arcane Tradition.lv2.0.0',
+        value: SubClassName.SCHOOL_OF_EVOCATION,
+        level: 2,
+      },
+    ];
+    let character: Character;
+
+    beforeEach(() => {
+      character = createCharacterFixture({
+        classes: [
+          { name: ClassName.FIGHTER, level: 1, edition: 2014 },
+          { name: ClassName.WIZARD, level: 5, edition: 2014 },
+        ],
+        choices: {
+          classSelection: [FIGHTER_CHOICE, ...WIZARD_CHOICES],
+          background: [],
+          species: [],
+          abilityScores: [],
+          equipment: [],
+        },
+        spells: [
+          {
+            spell: findReferenceSpell(SpellName.FIREBALL, 2014),
+            className: ClassName.WIZARD,
+          },
+        ],
+      });
+    });
+
+    it('should keep the choices and spells of the other classes when a class loses levels', () => {
+      choiceService.removeHigherLevelChoices(
+        character,
+        findReferenceClass(ClassName.FIGHTER),
+        0,
+      );
+
+      expect(character.choices.classSelection).toEqual(WIZARD_CHOICES);
+      expect(character.spells).toHaveLength(1);
+    });
+
+    it('should remove and return only the choices of the removed class', () => {
+      const removedChoices = choiceService.removeClassChoices(
+        character,
+        ClassName.WIZARD,
+      );
+
+      expect(removedChoices).toEqual(WIZARD_CHOICES);
+      expect(character.choices.classSelection).toEqual([FIGHTER_CHOICE]);
     });
   });
   describe('clearAllSectionChoices', () => {

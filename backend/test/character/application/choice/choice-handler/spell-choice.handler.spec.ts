@@ -299,7 +299,7 @@ describe('SpellChoiceHandler', () => {
 
       it('should not resolve a class from a feature the character does not yet have the level for', () => {
         const newChoice = {
-          id: 'spell.Arcane Recovery.0.0',
+          id: 'spell.Spell Mastery.0.0',
           value: 'Magic Missile',
           level: 1,
         };

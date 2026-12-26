@@ -264,7 +264,58 @@ describe('CharacterActionUsageService', () => {
     });
   });
 
+  describe('missing spell slot usages', () => {
+    it('should track the spell slots that the character gained since the last update', () => {
+      const character = createCharacterFixture({
+        classes: [{ name: ClassName.WIZARD, level: 3, edition: 2014 }],
+        spellSlotUsages: [
+          {
+            poolType: SpellSlotPoolType.SPELLCASTING,
+            spellLevel: 1,
+            slotsUsed: 2,
+            recharge: SlotRecharge.LONG_REST,
+          },
+        ],
+      });
+
+      service.updateSpellSlotsUsage(character, {
+        poolType: SpellSlotPoolType.SPELLCASTING,
+        spellLevel: 2,
+        usedSlots: 1,
+      });
+
+      expect(
+        character.spellSlotUsages.map(({ spellLevel, slotsUsed }) => ({
+          spellLevel,
+          slotsUsed,
+        })),
+      ).toEqual([
+        { spellLevel: 1, slotsUsed: 2 },
+        { spellLevel: 2, slotsUsed: 1 },
+      ]);
+    });
+  });
+
   describe('reconcileResourceUsages', () => {
+    it('should refresh the recharge of an existing usage', () => {
+      const character = createCharacterFixture({
+        classes: [{ name: ClassName.FIGHTER, level: 2, edition: 2014 }],
+      });
+      service.reconcileCharacterActionUsages(character);
+      const expectedUsages = character.actionUsages.map((usage) => ({
+        ...usage,
+        chargeUsed: 1,
+      }));
+      character.actionUsages = expectedUsages.map((usage) => ({
+        ...usage,
+        recharge: SlotRecharge.DAY,
+      }));
+
+      service.reconcileCharacterActionUsages(character);
+
+      expect(character.actionUsages).toEqual(expectedUsages);
+    });
+
     it('should create resource usages from character features', () => {
       const character = createCharacterFixture({
         classes: [
@@ -590,6 +641,12 @@ describe('CharacterActionUsageService', () => {
         {
           poolType: SpellSlotPoolType.SPELLCASTING,
           spellLevel: 1,
+          slotsUsed: 0,
+          recharge: SlotRecharge.LONG_REST,
+        },
+        {
+          poolType: SpellSlotPoolType.SPELLCASTING,
+          spellLevel: 2,
           slotsUsed: 0,
           recharge: SlotRecharge.LONG_REST,
         },

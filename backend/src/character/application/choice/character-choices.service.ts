@@ -8,7 +8,9 @@ import { ClassName } from '~dtos/enums/class-name';
 import { EldritchInvocationName } from '~dtos/enums/eldritch-invocation/eldritch-invocation-name';
 import { FightingStyleName } from '~dtos/enums/fighting-style-name';
 import { SubClassFeatureName } from '~dtos/enums/subclass-feature-name';
-import { CharacterClass } from '~dtos/types/character-class.type';
+import { CharacterClass, SubClass } from '~dtos/types/character-class.type';
+import Spell from '~dtos/types/spell.type';
+import { findChosenSubclass } from '~dtos/utils/classNameUtils';
 import {
   getFightingStyleCantripClass,
   isFightingStyleCantripChoice,
@@ -21,6 +23,8 @@ import { CharacterProficiencyService } from '../character-proficiencies.service'
 import { CharacterSpellService } from '../classSelection/spells/character-spells.service';
 import { ChoiceHandler } from './choice-handlers/choice.handler';
 import { ChoiceValidationService } from './choice-validation.service';
+
+const SUBCLASS_SPELLCASTING_LEVEL = 3;
 
 @Injectable()
 export class CharacterChoiceService {
@@ -84,8 +88,13 @@ export class CharacterChoiceService {
     referenceClass: CharacterClass,
     newLevel: number,
   ) {
+    const isLostChoice = (choice: Choice) =>
+      choice.level > newLevel &&
+      !this.belongsToAnotherClass(character, choice, referenceClass.type);
+    const subclass = findChosenSubclass(character.choices, referenceClass);
+
     character.choices.classSelection.forEach((choice) => {
-      if (newLevel < choice.level) {
+      if (isLostChoice(choice)) {
         const proficiencyKey = this.proficiencyService.findProficiencyKey(
           choice.id,
         );
@@ -99,24 +108,28 @@ export class CharacterChoiceService {
       }
     });
 
-    this.removeFightingStyleCantrips(
-      character,
-      ({ level }) => level > newLevel,
-    );
+    this.removeFightingStyleCantrips(character, isLostChoice);
     character.choices.classSelection = character.choices.classSelection.filter(
-      (choice) => choice.level <= newLevel,
+      (choice) => !isLostChoice(choice),
     );
 
     this.removeInvalidChoices(character);
 
-    character.spells = character.spells.filter(({ spell }) =>
-      this.findHigherLevelSpells(
-        referenceClass,
-        newLevel,
-        spell.name,
-        spell.edition,
-      ),
+    character.spells = character.spells.filter(
+      ({ spell, className }) =>
+        !this.isSpellFromClass(character, className, referenceClass, subclass) ||
+        this.canStillCastSpell(spell, newLevel, referenceClass, subclass),
     );
+  }
+
+  removeClassChoices(character: Character, className: ClassName): Choice[] {
+    const { classSelection } = character.choices;
+    const keptChoices = classSelection.filter((choice) =>
+      this.belongsToAnotherClass(character, choice, className),
+    );
+    character.choices = { ...character.choices, classSelection: keptChoices };
+
+    return classSelection.filter((choice) => !keptChoices.includes(choice));
   }
 
   removeInvalidChoices(character: Character) {
@@ -215,15 +228,46 @@ export class CharacterChoiceService {
     );
   }
 
-  private findHigherLevelSpells(
-    referenceClass: CharacterClass,
-    newLevel: number,
-    name: SpellName,
-    edition?: number,
+  private belongsToAnotherClass(
+    { classes }: Character,
+    { id }: Choice,
+    className: ClassName,
   ) {
-    const matchingSpell = findReferenceSpell(name, edition);
+    const idSegments = id.split('.');
+    return classes.some(
+      ({ name }) => name !== className && idSegments.includes(name),
+    );
+  }
 
-    const maxSpellLevel = findMaxSpellLevel(referenceClass, newLevel);
-    return matchingSpell?.level <= maxSpellLevel;
+  private isSpellFromClass(
+    { classes }: Character,
+    spellClassName: ClassName,
+    { type }: CharacterClass,
+    subclass?: SubClass,
+  ) {
+    const belongsToAnotherClass = classes.some(
+      ({ name }) => name !== type && name === spellClassName,
+    );
+    return (
+      !belongsToAnotherClass &&
+      [type, subclass?.spellCastingClass].includes(spellClassName)
+    );
+  }
+
+  private canStillCastSpell(
+    { name, edition }: Spell,
+    newLevel: number,
+    referenceClass: CharacterClass,
+    subclass?: SubClass,
+  ) {
+    const isSubclassCaster = Boolean(subclass?.spellCastingClass);
+    if (isSubclassCaster && newLevel < SUBCLASS_SPELLCASTING_LEVEL) {
+      return false;
+    }
+
+    const maxSpellLevel = isSubclassCaster
+      ? findMaxSpellLevel(subclass, newLevel, true)
+      : findMaxSpellLevel(referenceClass, newLevel);
+    return findReferenceSpell(name, edition)?.level <= maxSpellLevel;
   }
 }

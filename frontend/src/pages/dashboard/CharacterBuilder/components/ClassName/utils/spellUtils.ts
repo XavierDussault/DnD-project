@@ -28,6 +28,17 @@ const SPELLCASTING_ABILITIES = new Set([
   Ability.WISDOM,
 ]);
 
+function countGrantedCantrips(characterClass?: CharacterClass | SubClass) {
+  if (!characterClass || !("spellsUpgrades" in characterClass)) {
+    return 0;
+  }
+
+  return (characterClass.spellsUpgrades ?? [])
+    .filter(({ action }) => action === "learn")
+    .flatMap(({ spells }) => spells)
+    .filter((spellName) => findReferenceSpell(spellName)?.level === 0).length;
+}
+
 function getMaxCantrips(
   level: number,
   characterClass?: CharacterClass | SubClass,
@@ -37,9 +48,13 @@ function getMaxCantrips(
     characterClass?.table?.columns?.find(
       (column) => column.key === "cantrips",
     ) ?? undefined;
-  return cantripsColumn
-    ? (cantripsColumn.values[level - (isSubclassCaster ? 3 : 1)] as number) ?? 0
-    : 0;
+  if (!cantripsColumn) {
+    return 0;
+  }
+
+  const cantripsKnown =
+    (cantripsColumn.values[level - (isSubclassCaster ? 3 : 1)] as number) ?? 0;
+  return Math.max(cantripsKnown - countGrantedCantrips(characterClass), 0);
 }
 
 function toAbilityArray(

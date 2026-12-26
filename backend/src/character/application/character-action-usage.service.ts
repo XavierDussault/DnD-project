@@ -28,7 +28,11 @@ export class CharacterActionUsageService {
 
     for (const [trackingId, { recharge }] of this.getTrackedUses(character)) {
       const existing = existingByKey.get(trackingId);
-      reconciled.push(existing ?? { trackingId, recharge, chargeUsed: 0 });
+      reconciled.push({
+        trackingId,
+        chargeUsed: existing?.chargeUsed ?? 0,
+        recharge,
+      });
     }
 
     character.actionUsages = reconciled;
@@ -51,6 +55,15 @@ export class CharacterActionUsageService {
     character: Character,
     updateRequest: UpdateSpellSlotsRequest,
   ) {
+    const isTracked = character.spellSlotUsages.some(
+      ({ poolType, spellLevel }) =>
+        poolType === updateRequest.poolType &&
+        spellLevel === updateRequest.spellLevel,
+    );
+    if (!isTracked) {
+      this.addMissingSpellSlotUsages(character);
+    }
+
     character.spellSlotUsages = character.spellSlotUsages.map((usage) =>
       usage.poolType === updateRequest.poolType &&
       usage.spellLevel === updateRequest.spellLevel
@@ -87,6 +100,20 @@ export class CharacterActionUsageService {
         { trackingId, recharge: limitedUse.recharge, chargeUsed: 0 },
       ];
     }
+  }
+
+  private addMissingSpellSlotUsages(character: Character) {
+    const trackedUsages = character.spellSlotUsages;
+    this.reconcileSpellSlotUsages(character);
+
+    const missingUsages = character.spellSlotUsages.filter(
+      ({ poolType, spellLevel }) =>
+        !trackedUsages.some(
+          (usage) =>
+            usage.poolType === poolType && usage.spellLevel === spellLevel,
+        ),
+    );
+    character.spellSlotUsages = [...trackedUsages, ...missingUsages];
   }
 
   private reconcileSpellSlotUsages(character: Character) {
