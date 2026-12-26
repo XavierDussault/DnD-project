@@ -341,6 +341,8 @@ export const BARBARIAN_2014: CharacterClass = {
     {
       name: ClassFeatureName.FAST_MOVEMENT,
       levels: [5],
+      speedBoost: 10,
+      isLostInHeavyArmor: true,
       descriptionEn: {
         paragraphs: [
           {

@@ -49,6 +49,7 @@ import {
   NATURALLY_STEALTHY,
   RELENTLESS_ENDURANCE,
   SAVAGE_ATTACKS,
+  SKILL_VERSATILITY,
   SKILLS,
   SPEAK_WITH_SMALL_BEASTS,
   STONECUNNING,
@@ -720,6 +721,7 @@ const HALF_ELF: Specie = {
       "Grâce à votre héritage elfique, vous avez une vision supérieure dans l'obscurité et la pénombre.",
     ),
     FEY_ANCESTRY,
+    SKILL_VERSATILITY,
     createLanguagesFeature(
       "You can read, speak, and write Common, Elven, and one language of your choice.",
       "Vous pouvez lire, parler et écrire le commun, l'elfique et une langue de votre choix.",

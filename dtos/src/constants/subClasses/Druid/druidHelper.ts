@@ -97,7 +97,7 @@ const circleSpellsDescriptionEn = {
           [
             ["3rd", "Spider Climb, Spike Growth"],
             ["5th", "Lightning Bolt, Meld into Stone"],
-            ["7th", "Freedom of Movement, Locate Creature"],
+            ["7th", "Stone Shape, Stoneskin"],
             ["9th", "Passwall, Wall of Stone"],
           ],
         ),
@@ -111,7 +111,7 @@ const circleSpellsDescriptionEn = {
           [
             ["3rd", "Darkness, Melf's Acid Arrow"],
             ["5th", "Water Walk, Stinking Cloud"],
-            ["7th", "Stone Shape, Stoneskin"],
+            ["7th", "Freedom of Movement, Locate Creature"],
             ["9th", "Insect Plague, Scrying"],
           ],
         ),
@@ -159,7 +159,7 @@ const circleSpellsDescriptionFr = {
       title: "Désert",
       content: [
         createDescriptionTable(
-          ["Druid Level", "Circle Spells"],
+          ["Niveau Druide", "Sorts de cercle"],
           [
             ["3", "Flou, Silence"],
             [
@@ -208,7 +208,7 @@ const circleSpellsDescriptionFr = {
           [
             ["3", "Ténèbres, Flèche acide de Melf"],
             ["5", "Marche sur l'eau, Nuage puant"],
-            ["7", "Façonner la pierre, Peau de pierre"],
+            ["7", "Liberté de mouvement, Localiser une créature"],
             ["9", "Fléau d'insectes, Scrutation"],
           ],
         ),
@@ -222,7 +222,7 @@ const circleSpellsDescriptionFr = {
           [
             ["3", "Pattes d'araignée, Croissance d'épines"],
             ["5", "Éclair, Fusion dans la pierre"],
-            ["7", "Liberté de mouvement, Localiser une créature"],
+            ["7", "Façonner la pierre, Peau de pierre"],
             ["9", "Passe-muraille, Mur de pierre"],
           ],
         ),

@@ -7,6 +7,7 @@ import {
 import { Inventory } from "~dtos/dto/inventory";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
+import { SharedResourceId } from "~dtos/enums/shared-resource-id";
 import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
 import { SpeciesName } from "~dtos/enums/species/species-name";
 import { ActionGrant } from "~dtos/types/action-grant";
@@ -21,6 +22,10 @@ import {
 import { resolve } from "./commonUtils";
 import DescriptionText from "./DescriptionText";
 import { findGlobalSpecies, getReferenceFeat } from "./speciesUtils";
+
+const NON_STACKING_RESOURCE_IDS = new Set<string>([
+  SharedResourceId.CHANNEL_DIVINITY,
+]);
 
 export type FeatureOwner =
   | {
@@ -381,7 +386,9 @@ function getCombinedUsesByTrackingId(
   return new Map(
     [...usesByTrackingId].map(([key, usesList]) => [
       key,
-      usesList.length === 1 ? usesList[0] : combineLimitedUses(usesList),
+      usesList.length === 1
+        ? usesList[0]
+        : combineLimitedUses(usesList, !NON_STACKING_RESOURCE_IDS.has(key)),
     ]),
   );
 }
@@ -393,16 +400,21 @@ function getFeatureTrackingKey(owner: BackendFeatureOwner): string {
     : feature.name;
 }
 
-function combineLimitedUses(usesList: LimitedUse[]): LimitedUse {
+function combineLimitedUses(
+  usesList: LimitedUse[],
+  canStack: boolean,
+): LimitedUse {
   return {
-    amount: (character: Character, equippedItems: Inventory["items"]) =>
-      usesList.reduce((sum, u) => {
-        const value =
-          typeof u.amount === "function"
-            ? u.amount(character, equippedItems)
-            : u.amount;
-        return sum + value;
-      }, 0),
+    amount: (character: Character, equippedItems: Inventory["items"]) => {
+      const amounts = usesList.map(({ amount }) =>
+        typeof amount === "function"
+          ? amount(character, equippedItems)
+          : amount,
+      );
+      return canStack
+        ? amounts.reduce((sum, amount) => sum + amount, 0)
+        : Math.max(...amounts);
+    },
     recharge: usesList[0].recharge,
     rechargeAmount: "all",
   };

@@ -58,7 +58,7 @@ export const OATH_OF_DEVOTION: SubClass = {
           shortDescriptionFr:
             "Comme action, vous pouvez imprégner d'énergie positive une arme que vous tenez grâce à votre Canalisation divine. Pendant 1 minute, vous ajoutez votre modificateur de Charisme aux jets d'attaque effectués avec cette arme (avec un bonus minimum de +1). L'arme émet également une lumière vive dans un rayon de 20 pieds et une faible lumière au-delà. Si l'arme n'est pas déjà magique, elle le devient pour la durée de l'effet.",
           isGranted: true,
-          sharedResourceId: SharedResourceId.PALADIN_CHANNEL_DIVINITY,
+          sharedResourceId: SharedResourceId.CHANNEL_DIVINITY,
         },
         {
           kind: "action",
@@ -71,12 +71,12 @@ export const OATH_OF_DEVOTION: SubClass = {
             "Vous pouvez dépenser une action pour utiliser l'aptitude Canalisation d'énergie divine et, en brandissant votre symbole sacré, prononcer une prière contre les fiélons et les morts-vivants. Dans un rayon de 30 pieds, chaque fiélon et mort-vivant qui peut vous voir ou vous entendre doit faire un jet de sauvegarde de Sagesse. Si une créature échoue à son jet de sauvegarde, elle est sous l'effet du renvoi pendant 1 minute ou jusqu'à ce qu'elle subisse des dégâts",
           isGranted: true,
           range: 30,
-          sharedResourceId: SharedResourceId.PALADIN_CHANNEL_DIVINITY,
+          sharedResourceId: SharedResourceId.CHANNEL_DIVINITY,
         },
       ],
       uses: {
         amount: 1,
-        recharge: SlotRecharge.LONG_REST,
+        recharge: SlotRecharge.SHORT_REST,
         rechargeAmount: "all",
       },
       descriptionEn: {

@@ -19,6 +19,7 @@ import {
   ATHLETICS,
   HISTORY,
   INSIGHT,
+  INTIMIDATION,
   PERCEPTION,
   SURVIVAL,
 } from "../skills";
@@ -57,7 +58,7 @@ export const FIGHTER_2014: CharacterClass = {
         ATHLETICS,
         HISTORY,
         INSIGHT,
-        INSIGHT,
+        INTIMIDATION,
         PERCEPTION,
         SURVIVAL,
       ],
@@ -298,7 +299,7 @@ export const FIGHTER_2014: CharacterClass = {
       levels: [9, 13, 17],
       uses: {
         amount: getIndomitaleCharges,
-        recharge: SlotRecharge.SHORT_REST,
+        recharge: SlotRecharge.LONG_REST,
         rechargeAmount: "all",
       },
       descriptionEn: {

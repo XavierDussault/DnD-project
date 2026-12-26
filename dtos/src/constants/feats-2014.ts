@@ -101,11 +101,11 @@ const ACTOR: Feat = {
   },
 };
 
-// TODO initiative +5
 const ALERT: Feat = {
   name: FeatName.ALERT,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  initiativeBonus: 5,
   descriptionEn: {
     paragraphs: [
       {
@@ -1233,6 +1233,10 @@ const OBSERVANT: Feat = {
   name: FeatName.OBSERVANT,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
+  passiveSkillBonus: {
+    skills: [SkillName.PERCEPTION, SkillName.INVESTIGATION],
+    bonus: 5,
+  },
   options: [
     {
       isInfinite: true,

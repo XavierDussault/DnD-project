@@ -1,5 +1,6 @@
 import { ARCANA, HISTORY, NATURE, RELIGION } from "~dtos/constants/skills";
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
+import { getLanguagesChoices } from "~dtos/enums/languages/languages.options";
 import { SharedResourceId } from "~dtos/enums/shared-resource-id";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
@@ -56,6 +57,7 @@ export const KNOWLEDGE_DOMAIN: SubClass = {
           })),
           upgrades: { level: 0, times: 2 },
         },
+        getLanguagesChoices("classSelection", 2),
       ],
       descriptionEn: {
         paragraphs: [
@@ -92,7 +94,7 @@ export const KNOWLEDGE_DOMAIN: SubClass = {
           shortDescriptionFr:
             "Comme action, vous choisissez une habileté ou un outil. Pendant 10 minutes, vous maîtrisez l'habileté ou l'outil choisi.",
           isGranted: true,
-          sharedResourceId: SharedResourceId.CLERIC_CHANNEL_DIVINITY,
+          sharedResourceId: SharedResourceId.CHANNEL_DIVINITY,
         },
       ],
       descriptionEn: {
@@ -129,7 +131,7 @@ export const KNOWLEDGE_DOMAIN: SubClass = {
             "Comme action, choisissez une créature visible à 60 pieds ou moins de vous. Si elle échoue à son jet de sauvegarde, vous pouvez lire ses pensées superficielles pendant 1 minute.",
           isGranted: true,
           range: 60,
-          sharedResourceId: SharedResourceId.CLERIC_CHANNEL_DIVINITY,
+          sharedResourceId: SharedResourceId.CHANNEL_DIVINITY,
         },
       ],
       descriptionEn: {

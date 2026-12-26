@@ -1,3 +1,4 @@
+import { Character } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
@@ -15,6 +16,7 @@ import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import { CharacterClass } from "~dtos/types/character-class.type";
+import { LimitedUse } from "~dtos/types/limited-use.type";
 import { getWeaponsChoices } from "../equipment/2014_rules/weapons.options";
 import { getToolsByCategory, getToolsChoices } from "../equipment/tool";
 import { SKILLS } from "../skills";
@@ -27,6 +29,19 @@ import {
   getExpertiseChoices,
 } from "../utils/classes-utils";
 import { FULLCASTER_SPELL_SLOTS } from "./spellSlots";
+
+const FONT_OF_INSPIRATION_LEVEL = 5;
+
+const getBardicInspirationUses = (character: Character): LimitedUse => ({
+  amount: (currentCharacter, equippedItems) =>
+    getChargesFromModifier(currentCharacter, Ability.CHARISMA, equippedItems),
+  recharge:
+    getClassLevel(character, ClassName.BARD) >= FONT_OF_INSPIRATION_LEVEL
+      ? SlotRecharge.SHORT_REST
+      : SlotRecharge.LONG_REST,
+  rechargeAmount: "all",
+});
+
 export const BARD_2014: CharacterClass = {
   type: ClassName.BARD,
   descriptionEn:
@@ -293,12 +308,7 @@ export const BARD_2014: CharacterClass = {
           sharedResourceId: SharedResourceId.BARD_BARDIC_INSPIRATION,
         },
       ],
-      uses: {
-        amount: (character, equippedItems) =>
-          getChargesFromModifier(character, Ability.CHARISMA, equippedItems),
-        recharge: SlotRecharge.LONG_REST,
-        rechargeAmount: "all",
-      },
+      uses: getBardicInspirationUses,
 
       descriptionEn: {
         paragraphs: [
@@ -424,15 +434,14 @@ export const BARD_2014: CharacterClass = {
       ...getAbilityScoresImprovementBaseOptions(),
       levels: [4, 8, 12, 16, 19],
     },
-    // TODO implement this during short rest
     {
       name: ClassFeatureName.FONT_OF_INSPIRATION,
-      levels: [6],
+      levels: [FONT_OF_INSPIRATION_LEVEL],
       descriptionEn: {
         paragraphs: [
           {
             content: [
-              "Beginning when you reach 6th level, you regain all of your expended uses of Bardic Inspiration when you finish a short or long rest.",
+              "Beginning when you reach 5th level, you regain all of your expended uses of Bardic Inspiration when you finish a short or long rest.",
             ],
           },
         ],
@@ -441,7 +450,7 @@ export const BARD_2014: CharacterClass = {
         paragraphs: [
           {
             content: [
-              "À partir du niveau 6, vous récupérez toutes vos utilisations de l'Inspiration bardique lorsque vous terminez un court ou long repos.",
+              "À partir du niveau 5, vous récupérez toutes vos utilisations de l'Inspiration bardique lorsque vous terminez un court ou long repos.",
             ],
           },
         ],

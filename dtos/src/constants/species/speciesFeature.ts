@@ -65,8 +65,9 @@ const getDraconicAncestryActionGrants = (): ActionGrant[] =>
     shortDescriptionFr: `Vous exhalez une énergie destructrice dans un(e) ${ancestry.breathWeapon.shapeNameFr} de ${ancestry.breathWeapon.distance} pieds. Chaque créature dans la zone effectue un jet de sauvegarde de ${ancestry.breathWeapon.saveFr}, subissant des dégâts ${ancestry.damageTypeFr} en cas d'échec, ou la moitié en cas de réussite.`,
     saveEffect: {
       saveAbility: ancestry.breathWeapon.save,
-      damageDice: (level: number) =>
-        getDamageDiceByLevel(level, ancestry.damageType),
+      dcAbility: Ability.CONSTITUTION,
+      damageDice: (character: Character) =>
+        getDamageDiceByLevel(character.maxLevel, ancestry.damageType),
       areaShape: ancestry.breathWeapon.type,
       areaSize: ancestry.breathWeapon.distance,
       halfDamageOnSave: true,
@@ -1056,6 +1057,11 @@ export const MENACING: SpeciesFeature = {
 
 export const RELENTLESS_ENDURANCE: SpeciesFeature = {
   name: SpeciesFeatureName.RELENTLESS_ENDURANCE,
+  uses: {
+    amount: 1,
+    recharge: SlotRecharge.LONG_REST,
+    rechargeAmount: "all",
+  },
   descriptionEn: {
     paragraphs: [
       {
@@ -1121,8 +1127,24 @@ export const INFERNAL_LEGACY: SpeciesFeature = {
   name: SpeciesFeatureName.INFERNAL_LEGACY,
   spells: [
     { level: 0, spellName: SpellName.THAUMATURGY },
-    { level: 3, spellName: SpellName.HELLISH_REBUKE },
-    { level: 5, spellName: SpellName.DARKNESS },
+    {
+      level: 3,
+      spellName: SpellName.HELLISH_REBUKE,
+      uses: {
+        amount: 1,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
+    },
+    {
+      level: 5,
+      spellName: SpellName.DARKNESS,
+      uses: {
+        amount: 1,
+        recharge: SlotRecharge.LONG_REST,
+        rechargeAmount: "all",
+      },
+    },
   ],
   descriptionEn: {
     paragraphs: [

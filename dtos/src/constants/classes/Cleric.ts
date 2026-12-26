@@ -311,7 +311,7 @@ export const CLERIC_2014: CharacterClass = {
             "Vous présentez votre symbole sacré et prononcez une prière dénonçant les morts-vivants. Chaque mort-vivant qui peut vous voir ou vous entendre dans un rayon de 30 pieds doit effectuer un jet de sauvegarde de Sagesse. Si la créature rate son jet de sauvegarde, elle est retournée pendant 1 minute ou jusqu'à ce qu'elle subisse des dégâts.",
           isGranted: true,
           range: 30,
-          sharedResourceId: SharedResourceId.CLERIC_CHANNEL_DIVINITY,
+          sharedResourceId: SharedResourceId.CHANNEL_DIVINITY,
         },
       ],
       uses: {
@@ -377,7 +377,7 @@ export const CLERIC_2014: CharacterClass = {
             "Lorsqu'un mort-vivant rate son jet de sauvegarde contre votre aptitude Repousser les morts-vivants, la créature est instantanément détruite si son niveau de défi est au ou en dessous d'un certain seuil.",
           isGranted: true,
           range: 30,
-          sharedResourceId: SharedResourceId.CLERIC_CHANNEL_DIVINITY,
+          sharedResourceId: SharedResourceId.CHANNEL_DIVINITY,
         },
       ],
       descriptionEn: {

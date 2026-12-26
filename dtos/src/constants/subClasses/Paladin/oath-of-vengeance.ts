@@ -60,7 +60,7 @@ export const OATH_OF_VENGEANCE: SubClass = {
             "Comme action, vous présentez votre symbole sacré et récitez une prière de dénonciation à l'aide de votre Canalisation de Divinité. Choisissez une créature visible à 60 pieds ou moins de vous. Cette créature doit effectuer un jet de sauvegarde de Sagesse, sauf si elle est immunisée contre la peur. Les démons et les morts-vivants subissent un désavantage sur ce jet de sauvegarde.",
           isGranted: true,
           range: 60,
-          sharedResourceId: SharedResourceId.PALADIN_CHANNEL_DIVINITY,
+          sharedResourceId: SharedResourceId.CHANNEL_DIVINITY,
         },
         {
           kind: "action",
@@ -73,12 +73,12 @@ export const OATH_OF_VENGEANCE: SubClass = {
             "Comme action bonus, vous pouvez prononcer un vœu d'inimitié contre une créature visible à moins de 10 pieds de vous, en utilisant votre Canalisation de Divinité. Vous bénéficiez d'un avantage sur vos jets d'attaque contre la créature pendant 1 minute ou jusqu'à ce qu'elle tombe à 0 point de vie ou perde connaissance.",
           isGranted: true,
           range: 10,
-          sharedResourceId: SharedResourceId.PALADIN_CHANNEL_DIVINITY,
+          sharedResourceId: SharedResourceId.CHANNEL_DIVINITY,
         },
       ],
       uses: {
         amount: 1,
-        recharge: SlotRecharge.LONG_REST,
+        recharge: SlotRecharge.SHORT_REST,
         rechargeAmount: "all",
       },
       descriptionEn: {

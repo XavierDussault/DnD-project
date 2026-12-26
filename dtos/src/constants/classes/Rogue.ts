@@ -1,4 +1,5 @@
 import { THIEVES_TOOLS } from "~dtos/constants/equipment/tool";
+import { Character } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
@@ -229,9 +230,9 @@ export const ROGUE_2014: CharacterClass = {
           nameEn: "Sneak Attack",
           nameFr: "Attaque sournoise",
           actionTime: TimeUnit.SPECIAL,
-          bonusDamage: (level) =>
+          bonusDamage: (character: Character) =>
             getDamageDiceByTable(
-              level,
+              getClassLevel(character, ClassName.ROGUE),
               "sneakAttack",
               DamageType.NONE,
               ROGUE_2014.table,
@@ -368,7 +369,7 @@ export const ROGUE_2014: CharacterClass = {
     },
     {
       ...getAbilityScoresImprovementBaseOptions(),
-      levels: [4, 8, 12, 16, 19],
+      levels: [4, 8, 10, 12, 16, 19],
     },
     {
       name: ClassFeatureName.UNCANNY_DODGE,

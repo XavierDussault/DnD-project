@@ -130,7 +130,7 @@ export const TEMPEST_DOMAIN: SubClass = {
           shortDescriptionFr:
             "À partir du niveau 2, vous pouvez utiliser votre Canalisation d'énergie divine pour exercer la puissance de la tempête avec une férocité incontrôlée. Lorsque vous obtenez des dégâts de foudre ou de tonnerre, vous pouvez utiliser votre Canalisation d'énergie divine pour infliger un maximum de dégâts, au lieu de lancer les dés.",
           isGranted: true,
-          sharedResourceId: SharedResourceId.CLERIC_CHANNEL_DIVINITY,
+          sharedResourceId: SharedResourceId.CHANNEL_DIVINITY,
         },
       ],
       descriptionEn: {

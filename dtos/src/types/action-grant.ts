@@ -5,20 +5,20 @@ import { Ability } from "~dtos/enums/ability";
 import { ShapeName } from "~dtos/enums/shape-name";
 import { TimeUnit } from "~dtos/enums/time-unit";
 
-export type LevelOrCharacterResolvable<T> =
+export type CharacterResolvable<T> =
   | T
-  | ((characterLevel: number) => T)
   | ((character: Character, equippedItems: Inventory["items"]) => T);
 interface AttackProfile {
-  attackAbility: LevelOrCharacterResolvable<Ability>;
-  damageDice: LevelOrCharacterResolvable<Damage | number>;
+  attackAbility: CharacterResolvable<Ability>;
+  damageDice: CharacterResolvable<Damage | number>;
   reach?: number;
   range?: { normal: number; long?: number };
 }
 
 interface SaveEffectProfile {
-  saveAbility: LevelOrCharacterResolvable<Ability>;
-  damageDice: LevelOrCharacterResolvable<Damage | number>;
+  saveAbility: CharacterResolvable<Ability>;
+  dcAbility: CharacterResolvable<Ability>;
+  damageDice: CharacterResolvable<Damage | number>;
   areaShape: ShapeName;
   areaSize: number;
 }
@@ -43,7 +43,7 @@ export type ActionGrant =
   | (BaseActionGrant & {
       kind: "attack-modifier";
       appliesToAttackKind?: "melee" | "ranged" | "any";
-      bonusDamage: Damage | ((characterLevel: number) => Damage);
+      bonusDamage: CharacterResolvable<Damage>;
       oncePerTurn?: boolean;
     })
   | (BaseActionGrant & {
