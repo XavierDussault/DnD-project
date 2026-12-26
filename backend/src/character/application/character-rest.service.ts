@@ -3,9 +3,11 @@ import { CharacterSheetService } from 'src/characterSheet/application/characterS
 import { CharacterSheet } from 'src/characterSheet/domain/characterSheet';
 import { HitDiceUsage } from '~dtos/dto/character-dto';
 import { TakeRestResponse } from '~dtos/dto/take-rest-response';
+import { ClassName } from '~dtos/enums/class-name';
 import { RestType } from '~dtos/enums/rest-type';
 import { SlotRecharge } from '~dtos/enums/slot-recharge';
 import { TakeRestRequest } from '~dtos/requests/character/take-rest-request';
+import { findReferenceClass } from '~dtos/utils/classNameUtils';
 import { Character } from '../domain/character';
 import { CharacterRepository } from '../domain/character-repository';
 import { CharacterAssembler } from './assemblers/character.assembler';
@@ -29,10 +31,10 @@ export class CharacterRestService {
         character.characterSheetId,
       );
 
-    if (
-      request.restType === RestType.LONG &&
-      characterSheet.hitPoints.currentHP < 1
-    ) {
+    const currentHP =
+      characterSheet.hitPoints.currentHP ?? request.maxHitPoints;
+
+    if (request.restType === RestType.LONG && currentHP < 1) {
       throw new BadRequestException(
         'A character must have at least 1 hit point to start a long rest.',
       );
@@ -41,7 +43,7 @@ export class CharacterRestService {
     const hitDiceUsed =
       request.restType === RestType.SHORT
         ? this.addSpentHitDice(character, request.hitDiceUsed)
-        : [];
+        : this.recoverHitDice(character);
 
     character.hitDiceUsed = hitDiceUsed;
     character.actionUsages = character.actionUsages.map((usage) =>
@@ -99,6 +101,30 @@ export class CharacterRestService {
       .map(([className, count]) => ({ className, count }));
   }
 
+  private recoverHitDice({
+    classes,
+    hitDiceUsed,
+  }: Character): HitDiceUsage[] {
+    const totalLevel = classes.reduce((total, { level }) => total + level, 0);
+    let recoverableDice = Math.max(1, Math.floor(totalLevel / 2));
+
+    return [...hitDiceUsed]
+      .sort(
+        (first, second) =>
+          this.getHitDie(second.className) - this.getHitDie(first.className),
+      )
+      .map(({ className, count }) => {
+        const recoveredDice = Math.min(count, recoverableDice);
+        recoverableDice -= recoveredDice;
+        return { className, count: count - recoveredDice };
+      })
+      .filter(({ count }) => count > 0);
+  }
+
+  private getHitDie(className: ClassName): number {
+    return findReferenceClass(className)?.hitDie ?? 0;
+  }
+
   private shouldRecharge(recharge: SlotRecharge, restType: RestType): boolean {
     return (
       recharge === SlotRecharge.SHORT_REST ||
@@ -110,7 +136,8 @@ export class CharacterRestService {
     characterSheet: CharacterSheet,
     request: TakeRestRequest,
   ) {
-    const currentHP = characterSheet.hitPoints.currentHP;
+    const currentHP =
+      characterSheet.hitPoints.currentHP ?? request.maxHitPoints;
     const hitPoints = {
       currentHP:
         request.restType === RestType.LONG
@@ -123,6 +150,7 @@ export class CharacterRestService {
 
     if (request.restType === RestType.LONG) {
       Object.assign(hitPoints, {
+        temporaryHP: 0,
         maxHpModifier: 0,
         deathSaves: { success: 0, failure: 0 },
       });

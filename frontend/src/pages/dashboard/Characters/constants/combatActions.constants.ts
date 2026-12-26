@@ -15,6 +15,7 @@ import { FeatName } from "~dtos/enums/feat-name";
 import { FightingStyleName } from "~dtos/enums/fighting-style-name";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import { ActionGrant } from "~dtos/types/action-grant";
+import { characterHasFeat } from "~dtos/utils/featUtils";
 import { getChosenFightingStyles } from "~dtos/utils/fightingStyleUtils";
 import { SupportedResolvedAction } from "../partials/actions/attackTable/AttackTable";
 import { isShieldEquipped } from "../utils/armorClassUtils";
@@ -63,13 +64,6 @@ function resolveUnarmedStrikeAbility(
   return dexMod > strMod ? Ability.DEXTERITY : Ability.STRENGTH;
 }
 
-function hasFeat(character: Character, featName: FeatName): boolean {
-  return [
-    ...character.choices.classSelection,
-    ...character.choices.species,
-  ].some((choice) => choice.value === featName);
-}
-
 function getUnarmedFightingDie(
   character: Character,
   equippedItems: Inventory["items"],
@@ -92,7 +86,7 @@ function resolveUnarmedStrikeDamage(
   equippedItems: Inventory["items"],
 ): Damage {
   const monkLevel = getClassLevel(character, ClassName.MONK);
-  const hasTavernBrawler = hasFeat(character, FeatName.TAVERN_BRAWLER);
+  const hasTavernBrawler = characterHasFeat(character, FeatName.TAVERN_BRAWLER);
 
   let dieValue = 0;
   if (monkLevel > 0) {
@@ -130,9 +124,9 @@ const UNARMED_STRIKE_ACTION: Extract<ActionGrant, { kind: "attack" }> = {
     reach: 5,
   },
   shortDescriptionEn:
-    "You make a melee attack using your body to deal one of the following effects:<br/><strong>Damage.</strong> You make an attack roll against the creature, and on a hit, you deal 1 + STR Bludgeoning damage.<br/><strong>Grapple.</strong> The target must succeed on a STR/DEX (it chooses which) saving throw (DC = 8 + PB + STR) or it has the Grappled condition.<br/><strong>Shove.</strong> The target must succeed on a STR/DEX (it chooses which) saving throw (DC = 8 + PB + STR) or you can either push it 5 ft. away or cause it to have the Prone condition.",
+    "You make a melee attack using your body to deal one of the following effects:<br/><strong>Damage.</strong> You make an attack roll against the creature, and on a hit, you deal 1 + STR bludgeoning damage.<br/><strong>Grapple.</strong> You make a Strength (Athletics) check contested by the target's Strength (Athletics) or Dexterity (Acrobatics) check. If you succeed, the target is grappled.<br/><strong>Shove.</strong> You make a Strength (Athletics) check contested by the target's Strength (Athletics) or Dexterity (Acrobatics) check. If you succeed, you either push the target 5 ft. away or knock it prone.",
   shortDescriptionFr:
-    "Vous effectuez une attaque de mêlée qui implique votre corps pour infliger l'un des effets suivants :<br/><strong>Dégâts.</strong> Vous effectuez un jet d'attaque contre la créature, et en cas de réussite, vous infligez 1 + MOD. FOR dégâts contondants.<br/><strong>Aggriper.</strong> La cible doit réussir un jet de sauvegarde de FOR/DEX (elle choisit laquelle) (DC = 8 + Bonus de maîtrise + FOR) ou elle subit la condition Aggripé.<br/><strong>Pousser.</strong> La cible doit réussir un jet de sauvegarde de FOR/DEX (elle choisit laquelle) (DC = 8 + Bonus de maîtrise + FOR) ou vous pouvez soit la pousser de 5 pieds, soit l'envoyé à terre.",
+    "Vous effectuez une attaque de mêlée qui implique votre corps pour infliger l'un des effets suivants :<br/><strong>Dégâts.</strong> Vous effectuez un jet d'attaque contre la créature, et en cas de réussite, vous infligez 1 + MOD. FOR dégâts contondants.<br/><strong>Agripper.</strong> Vous effectuez un test de Force (Athlétisme) opposé au test de Force (Athlétisme) ou de Dextérité (Acrobaties) de la cible. En cas de réussite, la cible est agrippée.<br/><strong>Bousculer.</strong> Vous effectuez un test de Force (Athlétisme) opposé au test de Force (Athlétisme) ou de Dextérité (Acrobaties) de la cible. En cas de réussite, vous repoussez la cible de 5 pieds ou vous la jetez à terre.",
 };
 
 export const UNARMED_STRIKE_RESOLVED_ACTION: SupportedResolvedAction = {
@@ -146,11 +140,10 @@ export const UNARMED_STRIKE_RESOLVED_ACTION: SupportedResolvedAction = {
       paragraphs: [
         {
           content: [
-            "Instead of using a weapon to make a melee attack, you can use a punch, kick, head-butt, or similar forceful blow. In game terms, this is an Unarmed Strike—a melee attack that involves you using your body to damage, grapple, or shove a target within 5 feet of you.",
-            "Whenever you use your Unarmed Strike, choose one of the following options for its effect.",
-            "<strong>Damage.</strong> You make an attack roll against the target. Your bonus to the roll equals your Strength modifier plus your Proficiency Bonus. On a hit, the target takes Bludgeoning damage equal to 1 plus your Strength modifier.",
-            "<strong>Grapple.</strong> The target must succeed on a Strength or Dexterity saving throw (it chooses which), or it has the Grappled condition. The DC for the saving throw and any escape attempts equals 8 plus your Strength modifier and Proficiency Bonus. This grapple is possible only if the target is no more than one size larger than you and if you have a hand free to grab it.",
-            "<strong>Shove.</strong> The target must succeed on a Strength or Dexterity saving throw (it chooses which), or you either push it 5 feet away or cause it to have the Prone condition. The DC for the saving throw equals 8 plus your Strength modifier and Proficiency Bonus. This shove is possible only if the target is no more than one size larger than you.",
+            "Instead of using a weapon to make a melee weapon attack, you can use a punch, kick, head-butt, or similar forceful blow (none of which count as weapons). You are proficient with your unarmed strikes.",
+            "<strong>Damage.</strong> You make an attack roll against the target. Your bonus to the roll equals your Strength modifier plus your proficiency bonus. On a hit, the target takes bludgeoning damage equal to 1 plus your Strength modifier.",
+            "<strong>Grapple.</strong> When you take the Attack action, you can replace one of your attacks with a grapple. Using at least one free hand, you make a Strength (Athletics) check contested by the target's Strength (Athletics) or Dexterity (Acrobatics) check (the target chooses). If you succeed, the target has the grappled condition. The target must be no more than one size larger than you.",
+            "<strong>Shove.</strong> When you take the Attack action, you can replace one of your attacks with a shove. You make a Strength (Athletics) check contested by the target's Strength (Athletics) or Dexterity (Acrobatics) check (the target chooses). If you succeed, you either knock the target prone or push it 5 feet away from you. The target must be no more than one size larger than you.",
           ],
         },
       ],
@@ -159,11 +152,10 @@ export const UNARMED_STRIKE_RESOLVED_ACTION: SupportedResolvedAction = {
       paragraphs: [
         {
           content: [
-            "Au lieu d'utiliser une arme pour effectuer une attaque de mêlée, vous pouvez donner un coup de poing, de pied, de tête ou un coup de force similaire. En termes de jeu, il s'agit d'une Frappe à mains nues — une attaque de mêlée qui implique l'utilisation de votre corps pour infliger des dégâts, agripper ou pousser une cible à 5 pieds ou moins de vous.",
-            "Chaque fois que vous utilisez votre Frappe à mains nues, choisissez l'un des effets suivants.",
+            "Au lieu d'utiliser une arme pour effectuer une attaque de mêlée, vous pouvez donner un coup de poing, de pied, de tête ou un coup de force similaire (aucun ne compte comme une arme). Vous maîtrisez vos frappes à mains nues.",
             "<strong>Dégâts.</strong> Vous effectuez un jet d'attaque contre la cible. Votre bonus au jet est égal à votre modificateur de Force plus votre bonus de maîtrise. En cas de réussite, la cible subit des dégâts contondants égaux à 1 plus votre modificateur de Force.",
-            "<strong>Agripper.</strong> La cible doit réussir un jet de sauvegarde de Force ou de Dextérité (elle choisit lequel), sinon elle subit la condition Agrippée. Le DC du jet de sauvegarde et de toute tentative d'évasion est égal à 8 plus votre modificateur de Force et votre bonus de maîtrise. Cette prise n'est possible que si la cible n'est pas plus d'une catégorie de taille plus grande que vous et que vous avez une main libre pour la saisir.",
-            "<strong>Pousser.</strong> La cible doit réussir un jet de sauvegarde de Force ou de Dextérité (elle choisit lequel), sinon vous la repoussez de 5 pieds ou lui infligez la condition Prostrée. Le DC du jet de sauvegarde est égal à 8 plus votre modificateur de Force et votre bonus de maîtrise. Cette poussée n'est possible que si la cible n'est pas plus d'une catégorie de taille plus grande que vous.",
+            "<strong>Agripper.</strong> Lorsque vous prenez l'action Attaque, vous pouvez remplacer l'une de vos attaques par une prise. En utilisant au moins une main libre, vous effectuez un test de Force (Athlétisme) opposé au test de Force (Athlétisme) ou de Dextérité (Acrobaties) de la cible, à son choix. En cas de réussite, la cible subit la condition Agrippé. La cible ne doit pas dépasser votre taille de plus d'une catégorie.",
+            "<strong>Bousculer.</strong> Lorsque vous prenez l'action Attaque, vous pouvez remplacer l'une de vos attaques par une bousculade. Vous effectuez un test de Force (Athlétisme) opposé au test de Force (Athlétisme) ou de Dextérité (Acrobaties) de la cible, à son choix. En cas de réussite, vous jetez la cible à terre ou vous la repoussez de 5 pieds. La cible ne doit pas dépasser votre taille de plus d'une catégorie.",
           ],
         },
       ],
@@ -194,7 +186,7 @@ export const COMBAT_ACTIONS = [
   createCombatAction(
     CombatActionsKey.GRAPPLE,
     "Grapple",
-    "Empoigner",
+    "Agripper",
     TimeUnit.ACTION,
   ),
   createCombatAction(CombatActionsKey.HELP, "Help", "Aider", TimeUnit.ACTION),
@@ -211,12 +203,11 @@ export const COMBAT_ACTIONS = [
     TimeUnit.ACTION,
   ),
   createCombatAction(
-    CombatActionsKey.INFLUENCE,
-    "Influence",
-    "Influencer",
+    CombatActionsKey.CAST_A_SPELL,
+    "Cast a Spell",
+    "Lancer un sort",
     TimeUnit.ACTION,
   ),
-  createCombatAction(CombatActionsKey.MAGIC, "Magic", "Magie", TimeUnit.ACTION),
   createCombatAction(
     CombatActionsKey.READY,
     "Ready",
@@ -236,15 +227,9 @@ export const COMBAT_ACTIONS = [
     TimeUnit.ACTION,
   ),
   createCombatAction(
-    CombatActionsKey.STUDY,
-    "Study",
-    "Étudier",
-    TimeUnit.ACTION,
-  ),
-  createCombatAction(
-    CombatActionsKey.UTILIZE,
-    "Utilize",
-    "Utiliser",
+    CombatActionsKey.USE_AN_OBJECT,
+    "Use an Object",
+    "Utiliser un objet",
     TimeUnit.ACTION,
   ),
   createCombatAction(

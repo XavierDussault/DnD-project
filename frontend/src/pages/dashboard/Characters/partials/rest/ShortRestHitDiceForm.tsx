@@ -148,6 +148,7 @@ export default function ShortRestHitDiceForm({
               index - spent < selectedCount ? index - spent : index - spent + 1;
             updateSelection(className, {
               count: nextCount,
+              healing: undefined,
             });
           };
           const rollHealing = () => {
@@ -164,7 +165,7 @@ export default function ShortRestHitDiceForm({
           };
           const setHealingValue = (value: string) => {
             if (value === "") {
-              updateSelection(className, {});
+              updateSelection(className, { healing: undefined });
               return;
             }
             const parsedValue = Number(value);

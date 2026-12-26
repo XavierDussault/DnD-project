@@ -22,25 +22,26 @@ export const RestTextEn: RestText = {
   long: {
     title: "Long Rest",
     description: [
-      "A Long Rest is at least 8 hours of extended downtime. You sleep for at least 6 hours and perform no more than 2 hours of light activity, such as reading, talking, eating, or standing watch.",
-      "While asleep, you have the Unconscious condition. After you finish a Long Rest, you must wait at least 16 hours before starting another one.",
+      "A long rest is a period of extended downtime, at least 8 hours long, during which you sleep for at least 6 hours and perform no more than 2 hours of light activity, such as reading, talking, eating, or standing watch.",
+      "You can't benefit from more than one long rest in a 24-hour period.",
     ],
     hitPoints: "All Hit Points",
-    hitDice: "All spent Hit Dice",
+    hitDice: "Up to half your total Hit Dice",
     spellSlots: "Spell Slots",
     pactMagicSlots: "Pact Magic Slots",
     takeRest: "Take Long Rest",
-    cannotStart: "You must have at least 1 hit point to start a Long Rest.",
+    cannotStart: "You must have at least 1 hit point to start a long rest.",
     benefitsDescription: {
       paragraphs: [
         {
           content: [
-            "<strong>Benefits of the Rest.</strong> To start a Long Rest, you must have at least 1 HP. When you finish the rest, you gain the following benefits:",
+            "<strong>Benefits of the Rest.</strong> You must have at least 1 hit point at the start of the rest to gain its benefits. At the end of a long rest:",
             createUnorderedListDescription([
-              "You regain all lost HP and all spent Hit Point Dice. If your HP maximum was reduced, it returns to normal.",
-              "If any of your ability scores were reduced, they return to normal.",
-              "If you have the Exhaustion condition, its level decreases by 1.",
-              "If you have a feature that is recharged by a Long Rest, it recharges in the way specified in its description.",
+              "You regain all lost hit points.",
+              "You regain spent Hit Dice, up to a number of dice equal to half of your total number of them (minimum of one die).",
+              "Your exhaustion level is reduced by 1, provided that you have also ingested some food and drink.",
+              "You lose any temporary hit points you have.",
+              "You regain your expended spell slots and the features that recharge after a long rest.",
             ]),
           ],
         },
@@ -50,15 +51,7 @@ export const RestTextEn: RestText = {
       paragraphs: [
         {
           content: [
-            "<strong>Interrupting the Rest.</strong> A Long Rest is stopped by the following interruptions:",
-            createUnorderedListDescription([
-              "Rolling Initiative",
-              "Casting a spell other than a cantrip",
-              "Taking any damage",
-              "1 hour of walking or other physical exertion",
-            ]),
-            "If you rested for at least 1 hour before the interruption, you gain the benefits of a Short Rest.",
-            "You can resume a Long Rest immediately after an interruption. If you do, the rest requires 1 additional hour per interruption to finish.",
+            "<strong>Interrupting the Rest.</strong> If the rest is interrupted by a period of strenuous activity (at least 1 hour of walking, fighting, casting spells, or similar adventuring activity), you must begin the rest again to gain any benefit from it.",
           ],
         },
       ],
