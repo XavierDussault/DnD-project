@@ -337,14 +337,17 @@ export function getResolvedFeatureUses(
   }));
 }
 
+export function getFeatureUsesByTrackingId(
+  character: Character,
+): Map<string, LimitedUse> {
+  return getCombinedUsesByTrackingId(character, getAllFeatureOwners(character));
+}
+
 export function getLimitedUseByTrackingId(
   character: Character,
   trackingId: string,
 ): LimitedUse | undefined {
-  return getCombinedUsesByTrackingId(
-    character,
-    getAllFeatureOwners(character),
-  ).get(trackingId);
+  return getFeatureUsesByTrackingId(character).get(trackingId);
 }
 
 function getCombinedUsesByTrackingId(

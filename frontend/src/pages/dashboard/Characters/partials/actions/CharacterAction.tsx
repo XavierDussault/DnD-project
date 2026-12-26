@@ -70,7 +70,7 @@ export default function CharacterAction({
         {limitedUse && (
           <div className="gap-1.25 flex items-center">
             <div className="aligh-center flex items-center font-bold">
-              {numberOfUses <= 10 ? (
+              {numberOfUses >= 10 ? (
                 numberOfUses
               ) : (
                 <ChargesCheckboxCounter
@@ -89,7 +89,7 @@ export default function CharacterAction({
             )}
           </div>
         )}
-        {numberOfUses > 10 && (
+        {numberOfUses >= 10 && (
           <>
             <span className="mr-1.25">{text.current}:</span>
             <ChargesInputCounter

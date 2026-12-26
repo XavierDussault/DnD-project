@@ -1,4 +1,5 @@
 import { CharacterActionUsageService } from 'src/character/application/character-action-usage.service';
+import { ClassFeatureName } from '~dtos/enums/class-feature-name';
 import { ClassName } from '~dtos/enums/class-name';
 import { EldritchInvocationName } from '~dtos/enums/eldritch-invocation/eldritch-invocation-name';
 import { SlotRecharge } from '~dtos/enums/slot-recharge';
@@ -70,6 +71,39 @@ describe('CharacterActionUsageService', () => {
 
       expect(character.actionUsages).toEqual([
         { ...bewitchingWhispersUsage, chargeUsed: 1 },
+      ]);
+    });
+  });
+
+  describe('feature usages', () => {
+    const createPaladin = () =>
+      createCharacterFixture({
+        classes: [{ name: ClassName.PALADIN, level: 1, edition: 2014 }],
+      });
+    const layOnHandsUsage = {
+      trackingId: ClassFeatureName.LAY_ON_HANDS,
+      recharge: SlotRecharge.LONG_REST,
+      chargeUsed: 0,
+    };
+
+    it('should track a feature whose action has no shared resource', () => {
+      const character = createPaladin();
+
+      service.reconcileResourceUsages(character);
+
+      expect(character.actionUsages).toContainEqual(layOnHandsUsage);
+    });
+
+    it('should create the missing usage when a feature is used', () => {
+      const character = createPaladin();
+
+      service.updateResourceUsage(character, {
+        trackingId: ClassFeatureName.LAY_ON_HANDS,
+        usedCharges: 3,
+      });
+
+      expect(character.actionUsages).toEqual([
+        { ...layOnHandsUsage, chargeUsed: 3 },
       ]);
     });
   });
