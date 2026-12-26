@@ -4,7 +4,7 @@ import { Character } from "~dtos/dto/character-dto";
 import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { EquipmentItem, Inventory } from "~dtos/dto/inventory";
 import { Condition } from "~dtos/enums/conditions";
-import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
+import { getActiveEquipment } from "~dtos/utils/equipmentUtils";
 import { getReferenceFeat } from "~dtos/utils/speciesUtils";
 import { hasEquipmentDisadvantage } from "../../Equipment/utils/equipment-utils";
 import useCharacterClasses from "./useCharacterClasses";
@@ -22,14 +22,14 @@ export default function useSkillAdvantageDisadvantage(
 
   return useMemo(() => {
     const hasItemAdvantage = (item: EquipmentItem) => {
-      const equipment = getReferenceEquipment(item);
+      const equipment = getActiveEquipment(item);
       return (
         equipment?.skillAdvantage?.some((s) => s.name === skill.name) ?? false
       );
     };
 
     const hasItemDisadvantage = (item: EquipmentItem) => {
-      const equipment = getReferenceEquipment(item);
+      const equipment = getActiveEquipment(item);
       return (
         (equipment?.skillDisadvantage?.some((s) => s.name === skill.name) ||
           hasEquipmentDisadvantage(
@@ -44,12 +44,12 @@ export default function useSkillAdvantageDisadvantage(
 
     const advantageItems = equippedItems
       .filter(hasItemAdvantage)
-      .map(getReferenceEquipment)
+      .map(getActiveEquipment)
       .filter((e) => e !== null);
 
     const disadvantageItems = equippedItems
       .filter(hasItemDisadvantage)
-      .map(getReferenceEquipment)
+      .map(getActiveEquipment)
       .filter((e) => e !== null);
 
     const classFeatures = characterClasses.flatMap((c) => c.unlockedFeatures);
@@ -66,10 +66,7 @@ export default function useSkillAdvantageDisadvantage(
       .filter((choice) => choice.id.includes("feats."))
       .map((choice) => choice.value);
 
-    const resolvedFeats = [
-      ...character.additionalFeats,
-      ...featChoices,
-    ]
+    const resolvedFeats = [...character.additionalFeats, ...featChoices]
       .map((featName) => getReferenceFeat(featName))
       .filter((feat) => feat !== undefined);
 

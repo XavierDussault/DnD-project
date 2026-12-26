@@ -1,7 +1,7 @@
 import { AbilityScores } from "~dtos/dto/character-dto";
 import { Inventory } from "~dtos/dto/inventory";
 import { Ability } from "~dtos/enums/ability";
-import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
+import { getActiveEquipment } from "~dtos/utils/equipmentUtils";
 import Equipment from "../equipment/equipment";
 
 export function getTotalAbilityScore(
@@ -57,7 +57,7 @@ export function getAbilitySetScore(
   equippedItems: Inventory["items"],
 ) {
   const setItems= equippedItems
-    .map((item) => getReferenceEquipment(item))
+    .map((item) => getActiveEquipment(item))
     .filter((equipment): equipment is Equipment => !!equipment)
     .filter(
       (equipment) =>
@@ -77,7 +77,7 @@ export function getAbilityStackingBonus(
   equippedItems: Inventory["items"],
 ) {
   const stackingItems = equippedItems
-    .map((item) => getReferenceEquipment(item))
+    .map((item) => getActiveEquipment(item))
     .filter((equipment): equipment is Equipment => !!equipment)
     .filter(
       (equipment) =>

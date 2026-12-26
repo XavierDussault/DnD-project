@@ -14,7 +14,7 @@ import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
 import { SpeedType } from "~dtos/enums/speed-type";
 import { SpeedModifier } from "~dtos/types/speed-modifier.type";
 import { CharacterSpeeds, Speeds } from "~dtos/types/speeds.type";
-import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
+import { getActiveEquipment } from "~dtos/utils/equipmentUtils";
 import { EncumbranceState } from "../utils/encumbranceUtils";
 import useCharacterClasses from "./useCharacterClasses";
 import useCharacterConditions from "./useCharacterConditions";
@@ -283,7 +283,7 @@ export default function useCharacterSpeed(
   const referenceEquippedItems = useMemo(
     () =>
       equippedItems
-        .map((item) => getReferenceEquipment(item))
+        .map((item) => getActiveEquipment(item))
         .filter((equipment) => equipment !== null),
     [equippedItems],
   );

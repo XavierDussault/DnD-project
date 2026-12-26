@@ -3,6 +3,7 @@ import { Character } from "~dtos/dto/character-dto";
 import { resolveClassSpellCastingModifier } from "../../CharacterBuilder/components/ClassName/utils/spellUtils";
 import { SpellAttackSource } from "../partials/actions/attackTable/SpellAttack";
 import { getEquipmentSpellSources } from "../utils/attackFormatUtils";
+import { getSpellAttackBonus, getSpellSaveDc } from "../utils/spellsUtils";
 import useCharacterClasses from "./useCharacterClasses";
 import useCharacterEquippedItems from "./useCharacterEquippedItems";
 import { useSubClassSpells } from "./useSubClassSpells";
@@ -34,21 +35,19 @@ export default function useCharacterSpells(character: Character) {
           className,
           fixedAttack: {
             dc: spell.save
-              ? 8 + character.proficiencyBonus + spellCastingModifier
+              ? getSpellSaveDc(character, equippedItems, spellCastingModifier)
               : undefined,
             toHitBonus: spell.attackRoll
-              ? character.proficiencyBonus + spellCastingModifier
+              ? getSpellAttackBonus(
+                  character,
+                  equippedItems,
+                  spellCastingModifier,
+                )
               : undefined,
           },
         } as SpellAttackSource;
       }),
-    [
-      character.abilityScores,
-      character.choices,
-      character.proficiencyBonus,
-      character.spells,
-      equippedItems,
-    ],
+    [character, equippedItems],
   );
 
   const equipmentSpellSources: SpellAttackSource[] = useMemo(

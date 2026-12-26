@@ -4,6 +4,7 @@ import { Character } from "~dtos/dto/character-dto";
 import { Inventory } from "~dtos/dto/inventory";
 import { DamageType } from "~dtos/enums/damage-type";
 import { ActionGrant } from "~dtos/types/action-grant";
+import { getTotalProficiencyBonus } from "~dtos/utils/equipmentUtils";
 import {
   formatDamage,
   getDamageType,
@@ -59,7 +60,7 @@ export default function ActionGrantDetails({
   const dc =
     grant.kind === "save-effect" && ability !== undefined
       ? 8 +
-        character.proficiencyBonus +
+        getTotalProficiencyBonus(character, equippedItems) +
         getAbilityScoreModifier(ability, character.abilityScores, equippedItems)
       : undefined;
 

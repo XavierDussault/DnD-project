@@ -9,8 +9,10 @@ import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassName } from "~dtos/enums/class-name";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
-import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
+import { getActiveEquipment } from "~dtos/utils/equipmentUtils";
 import { getEquipmentName } from "../../CharacterBuilder/components/Equipment/utils/equipmentUtils";
+
+const BASE_UNARMORED_AC = 10;
 
 export type ArmorClassFactorKey =
   | "baseArmor"
@@ -51,7 +53,7 @@ export type ArmorClassBreakdown = {
 
 function getEquippedArmorItems(equippedItems: Inventory["items"]) {
   return equippedItems
-    .map((item) => getReferenceEquipment(item))
+    .map((item) => getActiveEquipment(item))
     .filter(
       (equipment): equipment is Armor =>
         equipment !== null && equipment.equipmentType === EquipmentType.ARMOR,
@@ -68,6 +70,39 @@ function getArmorSourceItems(
     rarity: item.rarity,
     requiresAttunement: item.requireAttunement.needsAttunement,
   }));
+}
+
+function getUnarmoredDefenseBonus(
+  character: Character,
+  hasShieldEquipped: boolean,
+  constitutionModifier: number,
+  wisdomModifier: number,
+) {
+  const hasClass = (className: ClassName) =>
+    character.classes.some(
+      ({ name, level }) => name === className && level > 0,
+    );
+
+  const bonuses: number[] = [];
+  if (hasClass(ClassName.BARBARIAN)) {
+    bonuses.push(constitutionModifier);
+  }
+  if (hasClass(ClassName.MONK) && !hasShieldEquipped) {
+    bonuses.push(wisdomModifier);
+  }
+
+  return bonuses.length > 0 ? Math.max(...bonuses) : 0;
+}
+
+function getBestUnarmoredItem(items: Equipment[], minimumArmorClass: number) {
+  return items.reduce<Equipment | undefined>(
+    (best, item) =>
+      (item.unarmoredArmorClass ?? 0) >
+      (best?.unarmoredArmorClass ?? minimumArmorClass)
+        ? item
+        : best,
+    undefined,
+  );
 }
 
 export function getArmorClassBreakdown(
@@ -97,7 +132,7 @@ export function getArmorClassBreakdown(
   );
 
   const otherMagicItems = equippedItems
-    .map((item) => getReferenceEquipment(item))
+    .map((item) => getActiveEquipment(item))
     .filter(
       (equipment): equipment is Equipment =>
         equipment !== null && equipment.equipmentType !== EquipmentType.ARMOR,
@@ -123,22 +158,16 @@ export function getArmorClassBreakdown(
   }, 0);
 
   const hasArmorEquipped = armorItems.length > 0;
-  const hasShieldEquipped = shieldItems.length > 0;
-  const hasBarbarianUnarmoredDefense = character.classes.some(
-    (classLevel) =>
-      classLevel.name === ClassName.BARBARIAN && classLevel.level > 0,
+  const unarmoredDefenseBonus = getUnarmoredDefenseBonus(
+    character,
+    shieldItems.length > 0,
+    constitutionModifier,
+    wisdomModifier,
   );
-  const hasMonkUnarmoredDefense = character.classes.some(
-    (classLevel) =>
-      classLevel.name === ClassName.MONK &&
-      classLevel.level > 0 &&
-      shieldBonus === 0,
+  const unarmoredItem = getBestUnarmoredItem(
+    otherMagicItems,
+    BASE_UNARMORED_AC + unarmoredDefenseBonus,
   );
-
-  const canUseBarbarianUnarmoredDefense =
-    hasBarbarianUnarmoredDefense && !hasArmorEquipped;
-  const canUseMonkUnarmoredDefense =
-    hasMonkUnarmoredDefense && !hasArmorEquipped && !hasShieldEquipped;
 
   let dexterityBonus = hasArmorEquipped
     ? armorItems.reduce((total, equipment) => {
@@ -155,17 +184,12 @@ export function getArmorClassBreakdown(
       }, 0)
     : dexterityModifier;
 
-  const unarmoredBonus = hasArmorEquipped
-    ? 0
-    : canUseBarbarianUnarmoredDefense && canUseMonkUnarmoredDefense
-    ? Math.max(constitutionModifier, wisdomModifier)
-    : canUseBarbarianUnarmoredDefense
-    ? constitutionModifier
-    : canUseMonkUnarmoredDefense
-    ? wisdomModifier
-    : 0;
+  const unarmoredBonus =
+    hasArmorEquipped || unarmoredItem ? 0 : unarmoredDefenseBonus;
 
-  let baseArmorClass = armorBonus > 0 ? 0 : 10;
+  let baseArmorClass = hasArmorEquipped
+    ? 0
+    : unarmoredItem?.unarmoredArmorClass ?? BASE_UNARMORED_AC;
 
   let totalArmorClass: number;
   let armorAndDexBonus = 0;
@@ -174,16 +198,10 @@ export function getArmorClassBreakdown(
   const additionnalMiscBonus =
     characterSheet.armorClass.additionalBonus.score ?? 0;
 
-  if (
-    characterSheet.armorClass.currentAC.score &&
-    characterSheet.armorClass.currentAC.score !== null
-  ) {
+  if (characterSheet.armorClass.currentAC.score) {
     totalArmorClass = characterSheet.armorClass.currentAC.score;
   } else {
-    if (
-      characterSheet.armorClass.baseAC.score &&
-      characterSheet.armorClass.baseAC.score !== null
-    ) {
+    if (characterSheet.armorClass.baseAC.score) {
       armorAndDexBonus = characterSheet.armorClass.baseAC.score;
       baseArmorClass = 0;
       armorBonus = 0;
@@ -214,7 +232,15 @@ export function getArmorClassBreakdown(
       {
         key: "baseArmor",
         value: baseArmorClass,
-        sourceKey: "none",
+        ...(unarmoredItem
+          ? {
+              sources: getArmorSourceItems(
+                [unarmoredItem],
+                lang,
+                equipmentNames,
+              ),
+            }
+          : { sourceKey: "none" }),
       },
       {
         key: "armor",
@@ -251,7 +277,11 @@ export function getArmorClassBreakdown(
       {
         key: "magicBonus",
         value: magicBonus,
-        sources: getArmorSourceItems(otherMagicItems, lang, equipmentNames),
+        sources: getArmorSourceItems(
+          otherMagicItems.filter((item) => item.armorClassBonus),
+          lang,
+          equipmentNames,
+        ),
       },
       {
         key: "magicBonus",

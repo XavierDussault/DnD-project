@@ -14,7 +14,7 @@ import { ArmorCategoryName } from "~dtos/enums/equipment/armor-category-name";
 import { ToolName } from "~dtos/enums/equipment/tools/tool-name";
 import { WeaponGroupName } from "~dtos/enums/equipment/weapon-classification";
 import { LanguageName } from "~dtos/enums/languages/language-name";
-import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
+import { getActiveEquipment } from "~dtos/utils/equipmentUtils";
 
 interface Props {
   readonly character: Character;
@@ -34,7 +34,7 @@ export default function ProficiencyGroups({
   className,
 }: Props) {
   const equipmentLanguages = equippedItems.flatMap((item) => {
-    const equipment = getReferenceEquipment(item);
+    const equipment = getActiveEquipment(item);
     return equipment?.languages || [];
   });
 

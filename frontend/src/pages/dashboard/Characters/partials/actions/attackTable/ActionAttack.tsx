@@ -9,6 +9,7 @@ import { Inventory } from "~dtos/dto/inventory";
 import { Ability } from "~dtos/enums/ability";
 
 import { DamageType } from "~dtos/enums/damage-type";
+import { getTotalProficiencyBonus } from "~dtos/utils/equipmentUtils";
 import useCharacterAbilityScore from "../../../hooks/useCharacterAbilityScore";
 import {
   formatDamage,
@@ -84,16 +85,17 @@ export default function ActionAttack({
   }, [limitedUse, text.slotRecharge]);
 
   const bonus = useMemo(() => {
+    const proficiencyBonus = getTotalProficiencyBonus(character, equippedItems);
     if (action.kind === "attack") {
       return {
         mode: "attack" as const,
-        value: abilityModifier + character.proficiencyBonus,
+        value: abilityModifier + proficiencyBonus,
       };
     }
     if (action.kind === "save-effect") {
       return {
         mode: "dc" as const,
-        value: 8 + character.proficiencyBonus + abilityModifier,
+        value: 8 + proficiencyBonus + abilityModifier,
         ability: resolveAttackValue(
           action.saveEffect.saveAbility,
           character,

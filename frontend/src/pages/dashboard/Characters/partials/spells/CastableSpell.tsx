@@ -10,6 +10,7 @@ import { formatDamage } from "../../utils/attackFormatUtils";
 import {
   getDisplayedCharges,
   getNextPoolUsage,
+  getSpellSaveDc,
   resolveSpellDamageBonus,
   SpellAvailability,
 } from "../../utils/spellsUtils";
@@ -123,15 +124,10 @@ export default function CastableSpell({
         ...fixedAttack,
         dc:
           fixedAttack?.dc ??
-          8 + character.proficiencyBonus + spellCastingModifier,
+          getSpellSaveDc(character, equippedItems, spellCastingModifier),
       },
     }),
-    [
-      spellSource,
-      fixedAttack,
-      character.proficiencyBonus,
-      spellCastingModifier,
-    ],
+    [spellSource, fixedAttack, character, equippedItems, spellCastingModifier],
   );
 
   const openSlideover = useSpellSlideover(

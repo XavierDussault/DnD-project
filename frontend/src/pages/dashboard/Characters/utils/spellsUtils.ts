@@ -6,6 +6,10 @@ import { Damage } from "~dtos/dto/damage";
 import { Inventory } from "~dtos/dto/inventory";
 import { SpellSlotPoolType } from "~dtos/enums/spell-slot-pool-type";
 import Spell, { SpellScaling } from "~dtos/types/spell.type";
+import {
+  getTotalEquipmentBonus,
+  getTotalProficiencyBonus,
+} from "~dtos/utils/equipmentUtils";
 import { getPactMagicSlots } from "~dtos/utils/spellcastingUtils";
 import { SpellAttackSource } from "../partials/actions/attackTable/SpellAttack";
 import { resolveAttackValue } from "./attackFormatUtils";
@@ -334,4 +338,29 @@ export function getAvailableSpellLevelRange(
   }
 
   return { min: spell.level, max: maxSpellLevel };
+}
+
+export function getSpellAttackBonus(
+  character: Character,
+  equippedItems: Inventory["items"],
+  spellCastingModifier: number,
+): number {
+  return (
+    getTotalProficiencyBonus(character, equippedItems) +
+    spellCastingModifier +
+    getTotalEquipmentBonus(equippedItems, "spellAttackBonus")
+  );
+}
+
+export function getSpellSaveDc(
+  character: Character,
+  equippedItems: Inventory["items"],
+  spellCastingModifier: number,
+): number {
+  return (
+    8 +
+    getTotalProficiencyBonus(character, equippedItems) +
+    spellCastingModifier +
+    getTotalEquipmentBonus(equippedItems, "spellSaveDCBonus")
+  );
 }

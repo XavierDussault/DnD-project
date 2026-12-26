@@ -32,22 +32,7 @@ export type AllEquipmentNames =
   | WeaponGroupName
   | ToolName;
 
-export default interface Equipment
-  extends DescriptionText,
-    RuleReference,
-    SpeedModifier,
-    Sighted {
-  name: AllEquipmentNames;
-  equipmentType: EquipmentType;
-  image: string;
-  weight: number;
-  cost?: Money;
-  rarity: Rarity;
-  isContainer: boolean;
-  capacity?: number;
-  isMagical: boolean;
-  canStack: boolean;
-  buff?: BuffName;
+export interface EquipmentEffects extends SpeedModifier, Sighted {
   uses?: LimitedUse;
   stackingBonus?: { ability: Ability; score: number };
   setScore?: { ability: Ability; score: number };
@@ -63,7 +48,6 @@ export default interface Equipment
     castingTime?: SpellDuration;
   }[];
   skillAdvantage?: SkillAdvantage[];
-  skillDisadvantage?: SkillAdvantage[];
   spellSavingThrowAdvantage?: boolean;
   spellAndMagicAdvantage?: boolean;
   damageResistance?: DamageTypeDefense[];
@@ -82,13 +66,33 @@ export default interface Equipment
   unarmoredArmorClass?: number;
   proficiencyBonus?: number;
   languages?: Language[];
+}
+
+export default interface Equipment
+  extends DescriptionText,
+    RuleReference,
+    EquipmentEffects {
+  name: AllEquipmentNames;
+  equipmentType: EquipmentType;
+  image: string;
+  weight: number;
+  cost?: Money;
+  rarity: Rarity;
+  isContainer: boolean;
+  capacity?: number;
+  isMagical: boolean;
+  canStack: boolean;
+  buff?: BuffName;
+  skillDisadvantage?: SkillAdvantage[];
   requireAttunement: {
     needsAttunement: boolean;
     condition?: (character: Character) => boolean;
     en?: string;
     fr?: string;
+    effectsWithoutAttunement?: (keyof EquipmentEffects)[];
   };
 }
+
 export interface Armor extends Equipment {
   armorCategory: ArmorCategory;
   alwaysProficient: boolean;

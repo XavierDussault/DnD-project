@@ -6,7 +6,7 @@ import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { Inventory } from "~dtos/dto/inventory";
 import { Ability } from "~dtos/enums/ability";
 import { Condition } from "~dtos/enums/conditions";
-import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
+import { getActiveEquipment } from "~dtos/utils/equipmentUtils";
 import { getReferenceFeat } from "~dtos/utils/speciesUtils";
 import { isAbilityWithEquipmentDisadvantage } from "../../Equipment/utils/equipment-utils";
 import { groupSavingThrowModifiers } from "../utils/skillsUtils";
@@ -58,7 +58,7 @@ export default function useSavingThrowsAdvantageDisadvantage(
     };
 
     const resolvedEquipment = equippedItems
-      .map(getReferenceEquipment)
+      .map(getActiveEquipment)
       .filter((e) => e !== null);
 
     const advantageItems = resolvedEquipment.filter(hasItemAdvantage);
@@ -87,10 +87,7 @@ export default function useSavingThrowsAdvantageDisadvantage(
       .filter((choice) => choice.id.includes("feats."))
       .map((choice) => choice.value);
 
-    const resolvedFeats = [
-      ...character.additionalFeats,
-      ...featChoices,
-    ]
+    const resolvedFeats = [...character.additionalFeats, ...featChoices]
       .map((featName) => getReferenceFeat(featName))
       .filter((feat) => feat !== undefined);
 

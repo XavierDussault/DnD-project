@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import type { Character } from "~dtos/dto/character-dto";
 import type { CharacterSheet } from "~dtos/dto/character-sheet";
 import { Inventory } from "~dtos/dto/inventory";
+import { getTotalProficiencyBonus } from "~dtos/utils/equipmentUtils";
 import CharacterSheetFormProvider from "../FormProviders/CharacterSheetFormProvider";
 import useCharacter from "./hooks/useCharacter";
 import useCharacterEquippedItems from "./hooks/useCharacterEquippedItems";
@@ -109,7 +110,7 @@ function CharacterSheetContent({
                   text={CHARACTER_SHEET_TEXT.abilities}
                 />
                 <CharacterProficiencyBonus
-                  bonus={character.proficiencyBonus}
+                  bonus={getTotalProficiencyBonus(character, equippedItems)}
                   text={CHARACTER_SHEET_TEXT.proficiencyBonus}
                 />
                 <CharacterSpeed

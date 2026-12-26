@@ -11,7 +11,7 @@ import {
   getAllResolvedActions,
   ResolvedAction,
 } from "~dtos/utils/actionsUtils";
-import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
+import { getActiveEquipment } from "~dtos/utils/equipmentUtils";
 import {
   COMBAT_ACTIONS,
   UNARMED_STRIKE_RESOLVED_ACTION,
@@ -94,7 +94,7 @@ export default function CharacterActions({
   const equippedWeapons = useMemo(
     () =>
       equippedItems
-        .map((item) => getReferenceEquipment(item))
+        .map((item) => getActiveEquipment(item))
         .filter(
           (item) =>
             item !== null && item.equipmentType === EquipmentType.WEAPON,
