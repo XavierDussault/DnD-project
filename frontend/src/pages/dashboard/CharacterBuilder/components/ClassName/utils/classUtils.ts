@@ -110,6 +110,12 @@ export function mapAndSortClassFeatures(
   return sortClassFeatures(features);
 }
 
+export function getDistinctFeatures(features: Feature[]): Feature[] {
+  return [
+    ...new Map(features.map((feature) => [feature.name, feature])).values(),
+  ];
+}
+
 export function buildHpFeature(
   classNames: CharacterClassText,
   characterClass?: CharacterClass,
