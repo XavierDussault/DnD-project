@@ -31,10 +31,7 @@ export class CharacterAssembler {
       this.characterStatsService.getProficiencies(character),
       character.spells,
       character.spellbook,
-      this.characterStatsService.calculateAbilityScores(
-        character.choices,
-        character.abilityScores,
-      ),
+      this.characterStatsService.calculateAbilityScores(character),
       character.sight,
       character.conditionAdvantage,
       this.characterStatsService.getClassConditionModifiers(character),

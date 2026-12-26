@@ -29,7 +29,7 @@ describe('ChoiceValidationService', () => {
     service = moduleRef.get(ChoiceValidationService);
 
     statsService.calculateAbilityScores.mockImplementation(
-      (_choices, abilityScores) => abilityScores,
+      ({ abilityScores }: Character) => abilityScores,
     );
   });
 
@@ -58,10 +58,7 @@ describe('ChoiceValidationService', () => {
 
     service.removeInvalidChoices(character);
 
-    expect(statsService.calculateAbilityScores).toHaveBeenCalledWith(
-      character.choices,
-      character.abilityScores,
-    );
+    expect(statsService.calculateAbilityScores).toHaveBeenCalledWith(character);
   });
 
   it('should keep a choice unrelated to feats, invocations or disciplines', () => {

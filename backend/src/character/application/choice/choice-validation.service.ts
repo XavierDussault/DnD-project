@@ -24,10 +24,7 @@ export class ChoiceValidationService {
   removeInvalidChoices(character: Character) {
     const validationCharacter: Character = {
       ...character,
-      abilityScores: this.statsService.calculateAbilityScores(
-        character.choices,
-        character.abilityScores,
-      ),
+      abilityScores: this.statsService.calculateAbilityScores(character),
     };
 
     this.clearFeatChoices(validationCharacter, 'classSelection');

@@ -73,8 +73,7 @@ describe('CharacterAssembler', () => {
         character.classes,
       );
       expect(characterStatsService.calculateAbilityScores).toHaveBeenCalledWith(
-        character.choices,
-        character.abilityScores,
+        character,
       );
     });
   });

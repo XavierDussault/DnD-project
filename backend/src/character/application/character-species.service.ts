@@ -73,29 +73,5 @@ export class CharacterSpeciesService {
     character.damageResistance = newSpeciesFeatures.flatMap(
       (feat) => feat.damageResistance?.map((dr) => dr.type) ?? [],
     );
-
-    const { parentSpecies: oldParent, referenceSpecies: oldReference } =
-      findGlobalSpecies(character.species);
-
-    const oldSpeciesFeatures = mergeSpeciesFeatures(
-      oldParent,
-      oldReference?.name,
-    );
-
-    oldSpeciesFeatures
-      .flatMap((feat) => feat.abilityIncrease ?? [])
-      .forEach((inc) => {
-        inc.abilities.forEach((ability) => {
-          character.abilityScores[ability].bonus -= inc.score;
-        });
-      });
-
-    newSpeciesFeatures
-      .flatMap((feat) => feat.abilityIncrease ?? [])
-      .forEach((inc) => {
-        inc.abilities.forEach((ability) => {
-          character.abilityScores[ability].bonus += inc.score;
-        });
-      });
   }
 }

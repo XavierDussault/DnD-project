@@ -8,6 +8,8 @@ import { createCharacterFixture } from 'test/character/domain/character-fixture'
 import { Ability } from '~dtos/enums/ability';
 import { FeatName } from '~dtos/enums/feat-name';
 import { UpdateChoiceRequest } from 'src/character/api/requests/update-choice-request';
+import { CharacterStatsService } from 'src/character/application/character-stats.service';
+import { getAbilityBonuses } from '~dtos/utils/abilityBonusUtils';
 
 describe('CharacterFeatService', () => {
   let service: CharacterFeatService;
@@ -29,6 +31,7 @@ describe('CharacterFeatService', () => {
         { provide: CharacterProficiencyService, useValue: proficiencyService },
         { provide: CharacterActionUsageService, useValue: actionUsageService },
         { provide: CharacterChoiceService, useValue: choiceService },
+        CharacterStatsService,
       ],
     }).compile();
 
@@ -52,7 +55,7 @@ describe('CharacterFeatService', () => {
     });
 
     expect(character.additionalFeats).toContain(FeatName.ACTOR);
-    expect(character.abilityScores[Ability.CHARISMA].bonus).toBe(1);
+    expect(getAbilityBonuses(character)[Ability.CHARISMA]).toBe(1);
     expect(actionUsageService.reconcileResourceUsages).toHaveBeenCalledWith(
       character,
     );
@@ -63,7 +66,7 @@ describe('CharacterFeatService', () => {
     });
 
     expect(character.additionalFeats).not.toContain(FeatName.ACTOR);
-    expect(character.abilityScores[Ability.CHARISMA].bonus).toBe(0);
+    expect(getAbilityBonuses(character)[Ability.CHARISMA]).toBe(0);
     expect(proficiencyService.clearFeatArmorProficiencies).toHaveBeenCalledWith(
       character,
       undefined,
@@ -95,7 +98,7 @@ describe('CharacterFeatService', () => {
         featName: FeatName.ACTOR,
       }),
     ).toThrow('Feat is already owned');
-    expect(character.abilityScores[Ability.CHARISMA].bonus).toBe(0);
+    expect(getAbilityBonuses(character)[Ability.CHARISMA]).toBe(1);
   });
 
   it('does not allow a creation feat to be removed', () => {
