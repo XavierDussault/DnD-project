@@ -1,5 +1,6 @@
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import { Character } from "~dtos/dto/character-dto";
+import { SkillName } from "~dtos/enums/skill-name";
 import { Source } from "~dtos/enums/source";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { SubClassName } from "~dtos/enums/subclass-name";
@@ -7,7 +8,22 @@ import { TimeUnit } from "~dtos/enums/time-unit";
 import { TotemAnimal } from "~dtos/enums/totem-animals";
 import { ActionGrant } from "~dtos/types/action-grant";
 import { SubClass } from "~dtos/types/character-class.type";
+import { OptionEffects } from "~dtos/types/feature-effects.type";
 import { OptionGroup } from "~dtos/types/options.type";
+
+const ASPECT_OF_THE_BEAST_EFFECTS: OptionEffects[] = [
+  {
+    name: TotemAnimal.BEAR,
+    carryingCapacityMultiplier: 2,
+    skillAdvantage: [
+      {
+        name: SkillName.ATHLETICS,
+        en: "on Strength checks made to push, pull, lift, or break objects",
+        fr: "aux tests de Force effectués pour pousser, tirer, soulever ou briser des objets",
+      },
+    ],
+  },
+];
 
 function getTotemAnimalOptions(): OptionGroup[] {
   return [
@@ -175,6 +191,7 @@ export const PATH_OF_THE_TOTEM_WARRIOR: SubClass = {
       name: SubClassFeatureName.ASPECT_OF_THE_BEAST,
       levels: [6],
       options: getTotemAnimalOptions(),
+      optionEffects: ASPECT_OF_THE_BEAST_EFFECTS,
       descriptionEn: {
         paragraphs: [
           {

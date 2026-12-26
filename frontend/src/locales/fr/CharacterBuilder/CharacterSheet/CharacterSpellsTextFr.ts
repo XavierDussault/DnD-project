@@ -24,6 +24,8 @@ export const CharacterSpellsTextFr: CharacterSpellsText = {
   searchLabel: "Recherche",
   searchPlaceholder: "Rechercher...",
   atWill: "À volonté",
+  ritual: "Rituel",
+  ki: "Ki",
   cast: "Lancer",
   count: "Nombre",
   targets: "Cibles",

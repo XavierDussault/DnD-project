@@ -1,20 +1,32 @@
 import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import { Character } from "~dtos/dto/character-dto";
 import { ActionGrant } from "~dtos/types/action-grant";
-import { LimitedUse } from "~dtos/types/limited-use.type";
+import { OptionEffects, SpellGrant } from "~dtos/types/feature-effects.type";
 import DescriptionText from "~dtos/utils/DescriptionText";
+import { Ability } from "../ability";
 import { ClassName } from "../class-name";
 import { PactBoon } from "../pact-boon";
+import { SightType } from "../sight-type";
+import { SkillName } from "../skill-name";
 import { SlotRecharge } from "../slot-recharge";
 import { TimeUnit } from "../time-unit";
 import { EldritchInvocationName } from "./eldritch-invocation-name";
 
-export interface EldritchInvocation extends DescriptionText {
+export interface EldritchInvocation extends DescriptionText, OptionEffects {
   name: EldritchInvocationName;
   prerequisities?: (character: Character) => boolean;
   actionGrants?: ActionGrant[];
-  uses?: LimitedUse;
 }
+
+const atWill = (spellName: SpellName): SpellGrant => ({
+  spellName,
+  casting: { kind: "atWill" },
+});
+
+const withPactSlot = (spellName: SpellName): SpellGrant => ({
+  spellName,
+  casting: { kind: "pactSlot" },
+});
 
 const meetsEldritchBlastCondition = (character: Character) =>
   character.spells.some(
@@ -41,6 +53,9 @@ const meetsPactCondition = (character: Character, pact: PactBoon) => {
 export const AGONIZING_BLAST: EldritchInvocation = {
   name: EldritchInvocationName.AGONIZING_BLAST,
   prerequisities: meetsEldritchBlastCondition,
+  spellModifiers: [
+    { spellName: SpellName.ELDRITCH_BLAST, damageAbility: Ability.CHARISMA },
+  ],
   descriptionEn: {
     paragraphs: [
       {
@@ -63,6 +78,7 @@ export const AGONIZING_BLAST: EldritchInvocation = {
 
 export const ARMOR_OF_SHADOWS: EldritchInvocation = {
   name: EldritchInvocationName.ARMOR_OF_SHADOWS,
+  spellGrants: [atWill(SpellName.MAGE_ARMOR)],
   descriptionEn: {
     paragraphs: [
       {
@@ -86,6 +102,7 @@ export const ARMOR_OF_SHADOWS: EldritchInvocation = {
 export const ASCENDANT_STEP: EldritchInvocation = {
   name: EldritchInvocationName.ASCENDANT_STEP,
   prerequisities: (character) => meetsLevelCondition(character, 9),
+  spellGrants: [atWill(SpellName.LEVITATE)],
   descriptionEn: {
     paragraphs: [
       {
@@ -108,6 +125,7 @@ export const ASCENDANT_STEP: EldritchInvocation = {
 
 export const BEAST_SPEECH: EldritchInvocation = {
   name: EldritchInvocationName.BEAST_SPEECH,
+  spellGrants: [atWill(SpellName.SPEAK_WITH_ANIMALS)],
   descriptionEn: {
     paragraphs: [
       {
@@ -130,6 +148,7 @@ export const BEAST_SPEECH: EldritchInvocation = {
 
 export const BEGUILING_INFLUENCE: EldritchInvocation = {
   name: EldritchInvocationName.BEGUILING_INFLUENCE,
+  skills: [SkillName.DECEPTION, SkillName.PERSUASION],
   descriptionEn: {
     paragraphs: [
       {
@@ -154,6 +173,7 @@ export const BEWITCHING_WHISPERS: EldritchInvocation = {
   name: EldritchInvocationName.BEWITCHING_WHISPERS,
   prerequisities: (character) => meetsLevelCondition(character, 7),
   uses: { amount: 1, recharge: SlotRecharge.LONG_REST, rechargeAmount: "all" },
+  spellGrants: [withPactSlot(SpellName.COMPULSION)],
   descriptionEn: {
     paragraphs: [
       {
@@ -204,7 +224,7 @@ export const CHAINS_OF_CARCERI: EldritchInvocation = {
   prerequisities: (character) =>
     meetsLevelCondition(character, 15) &&
     meetsPactCondition(character, PactBoon.CHAIN),
-  uses: { amount: 1, recharge: SlotRecharge.LONG_REST, rechargeAmount: "all" },
+  spellGrants: [atWill(SpellName.HOLD_MONSTER)],
   descriptionEn: {
     paragraphs: [
       {
@@ -227,6 +247,12 @@ export const CHAINS_OF_CARCERI: EldritchInvocation = {
 
 export const DEVILS_SIGHT: EldritchInvocation = {
   name: EldritchInvocationName.DEVILS_SIGHT,
+  sight: {
+    [SightType.BLINDSIGHT]: 0,
+    [SightType.DARKVISION]: 120,
+    [SightType.TREMORSENSE]: 0,
+    [SightType.TRUESIGHT]: 0,
+  },
   descriptionEn: {
     paragraphs: [
       {
@@ -251,6 +277,7 @@ export const DREADFUL_WORD: EldritchInvocation = {
   name: EldritchInvocationName.DREADFUL_WORD,
   prerequisities: (character) => meetsLevelCondition(character, 7),
   uses: { amount: 1, recharge: SlotRecharge.LONG_REST, rechargeAmount: "all" },
+  spellGrants: [withPactSlot(SpellName.CONFUSION)],
   descriptionEn: {
     paragraphs: [
       {
@@ -273,6 +300,7 @@ export const DREADFUL_WORD: EldritchInvocation = {
 
 export const ELDRITCH_SIGHT: EldritchInvocation = {
   name: EldritchInvocationName.ELDRITCH_SIGHT,
+  spellGrants: [atWill(SpellName.DETECT_MAGIC)],
   descriptionEn: {
     paragraphs: [
       {
@@ -296,6 +324,7 @@ export const ELDRITCH_SIGHT: EldritchInvocation = {
 export const ELDRITCH_SPEAR: EldritchInvocation = {
   name: EldritchInvocationName.ELDRITCH_SPEAR,
   prerequisities: meetsEldritchBlastCondition,
+  spellModifiers: [{ spellName: SpellName.ELDRITCH_BLAST, range: 300 }],
   descriptionEn: {
     paragraphs: [
       {
@@ -334,6 +363,7 @@ export const EYE_OF_THE_RUNE_KEEPER: EldritchInvocation = {
 
 export const FIENDISH_VIGOR: EldritchInvocation = {
   name: EldritchInvocationName.FIENDISH_VIGOR,
+  spellGrants: [atWill(SpellName.FALSE_LIFE)],
   descriptionEn: {
     paragraphs: [
       {
@@ -416,6 +446,7 @@ export const LIFEDRINKER: EldritchInvocation = {
 
 export const MASK_OF_MANY_FACES: EldritchInvocation = {
   name: EldritchInvocationName.MASK_OF_MANY_FACES,
+  spellGrants: [atWill(SpellName.DISGUISE_SELF)],
   descriptionEn: {
     paragraphs: [
       {
@@ -439,6 +470,7 @@ export const MASK_OF_MANY_FACES: EldritchInvocation = {
 export const MASTER_OF_MYRIAD_FORMS: EldritchInvocation = {
   name: EldritchInvocationName.MASTER_OF_MYRIAD_FORMS,
   prerequisities: (character) => meetsLevelCondition(character, 15),
+  spellGrants: [atWill(SpellName.ALTER_SELF)],
   descriptionEn: {
     paragraphs: [
       {
@@ -463,6 +495,7 @@ export const MINIONS_OF_CHAOS: EldritchInvocation = {
   name: EldritchInvocationName.MINIONS_OF_CHAOS,
   prerequisities: (character) => meetsLevelCondition(character, 9),
   uses: { amount: 1, recharge: SlotRecharge.LONG_REST, rechargeAmount: "all" },
+  spellGrants: [withPactSlot(SpellName.CONJURE_ELEMENTAL)],
   descriptionEn: {
     paragraphs: [
       {
@@ -487,6 +520,7 @@ export const MIRE_THE_MIND: EldritchInvocation = {
   name: EldritchInvocationName.MIRE_THE_MIND,
   prerequisities: (character) => meetsLevelCondition(character, 5),
   uses: { amount: 1, recharge: SlotRecharge.LONG_REST, rechargeAmount: "all" },
+  spellGrants: [withPactSlot(SpellName.SLOW)],
   descriptionEn: {
     paragraphs: [
       {
@@ -509,6 +543,7 @@ export const MIRE_THE_MIND: EldritchInvocation = {
 
 export const MISTY_VISION: EldritchInvocation = {
   name: EldritchInvocationName.MISTY_VISION,
+  spellGrants: [atWill(SpellName.SILENT_IMAGE)],
   descriptionEn: {
     paragraphs: [
       {
@@ -568,6 +603,7 @@ export const ONE_WITH_SHADOWS: EldritchInvocation = {
 export const OTHERWORDLY_LEAP: EldritchInvocation = {
   name: EldritchInvocationName.OTHERWORDLY_LEAP,
   prerequisities: (character) => meetsLevelCondition(character, 9),
+  spellGrants: [atWill(SpellName.JUMP)],
   descriptionEn: {
     paragraphs: [
       {
@@ -615,6 +651,7 @@ export const SCULPTOR_OF_FLESH: EldritchInvocation = {
   name: EldritchInvocationName.SCULPTOR_OF_FLESH,
   prerequisities: (character) => meetsLevelCondition(character, 7),
   uses: { amount: 1, recharge: SlotRecharge.LONG_REST, rechargeAmount: "all" },
+  spellGrants: [withPactSlot(SpellName.POLYMORPH)],
   descriptionEn: {
     paragraphs: [
       {
@@ -639,6 +676,7 @@ export const SIGN_OF_ILL_OMEN: EldritchInvocation = {
   name: EldritchInvocationName.SIGN_OF_ILL_OMEN,
   prerequisities: (character) => meetsLevelCondition(character, 5),
   uses: { amount: 1, recharge: SlotRecharge.LONG_REST, rechargeAmount: "all" },
+  spellGrants: [withPactSlot(SpellName.BESTOW_CURSE)],
   descriptionEn: {
     paragraphs: [
       {
@@ -662,6 +700,7 @@ export const SIGN_OF_ILL_OMEN: EldritchInvocation = {
 export const THIEF_OF_FIVE_FATES: EldritchInvocation = {
   name: EldritchInvocationName.THIEF_OF_FIVE_FATES,
   uses: { amount: 1, recharge: SlotRecharge.LONG_REST, rechargeAmount: "all" },
+  spellGrants: [withPactSlot(SpellName.BANE)],
   descriptionEn: {
     paragraphs: [
       {
@@ -694,9 +733,9 @@ export const THIRSTING_BLADE: EldritchInvocation = {
       nameFr: "Lame de soif",
       actionTime: TimeUnit.SPECIAL,
       shortDescriptionEn:
-        "When you are in an area of dim light or darkness, you can use your action to become invisible until you move or take an action or a reaction.",
+        "You can attack with your pact weapon twice, instead of once, whenever you take the Attack action on your turn.",
       shortDescriptionFr:
-        "Lorsque vous vous trouvez dans une zone de faible luminosité ou d'obscurité, vous pouvez utiliser votre action pour devenir invisible jusqu'à ce que vous bougiez ou que vous effectuiez une action ou une réaction.",
+        "Vous pouvez attaquer avec votre arme de pacte deux fois, au lieu d'une, à chaque fois que vous effectuez l'action Attaquer pendant votre tour.",
       isGranted: true,
     },
   ],
@@ -723,6 +762,7 @@ export const THIRSTING_BLADE: EldritchInvocation = {
 export const VISIONS_OF_DISTANT_REALMS: EldritchInvocation = {
   name: EldritchInvocationName.VISIONS_OF_DISTANT_REALMS,
   prerequisities: (character) => meetsLevelCondition(character, 15),
+  spellGrants: [atWill(SpellName.ARCANE_EYE)],
   descriptionEn: {
     paragraphs: [
       {
@@ -769,6 +809,7 @@ export const VOICE_OF_THE_CHAIN_MASTER: EldritchInvocation = {
 export const WHISPERS_OF_THE_GRAVE: EldritchInvocation = {
   name: EldritchInvocationName.WHISPERS_OF_THE_GRAVE,
   prerequisities: (character) => meetsLevelCondition(character, 9),
+  spellGrants: [atWill(SpellName.SPEAK_WITH_DEAD)],
   descriptionEn: {
     paragraphs: [
       {

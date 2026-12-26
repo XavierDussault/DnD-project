@@ -2,6 +2,7 @@ import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
+import { ELDRITCH_INVOCATIONS } from "~dtos/enums/eldritch-invocation/eldritch-invocation";
 import { ArmorCategoryName } from "~dtos/enums/equipment/armor-category-name";
 import { EquipmentName } from "~dtos/enums/equipment/equipment-name";
 import {
@@ -317,6 +318,7 @@ export const WARLOCK_2014: CharacterClass = {
       name: ClassFeatureName.ELDRITCH_INVOCATIONS,
       levels: [2],
       actionGrants: getEldritchInvocationsActionGrants(),
+      optionEffects: ELDRITCH_INVOCATIONS,
       descriptionEn: {
         paragraphs: [
           {

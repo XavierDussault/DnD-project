@@ -112,6 +112,7 @@ export function getFightingStyleInformations(
       availbleStyles,
       ClassFeatureName.FIGHTING_STYLE,
     ),
+    optionEffects: availbleStyles.map(({ name, sight }) => ({ name, sight })),
     uses: (character: Character) => {
       const chosenStyleNames = getChosenOptions(
         character,

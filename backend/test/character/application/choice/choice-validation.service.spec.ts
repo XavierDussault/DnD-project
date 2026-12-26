@@ -4,10 +4,12 @@ import { FeatChoiceHandler } from 'src/character/application/choice/choice-handl
 import { ChoiceValidationService } from 'src/character/application/choice/choice-validation.service';
 import { Character, Choice } from 'src/character/domain/character';
 import { createCharacterFixture } from 'test/character/domain/character-fixture';
+import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
 import { ClassFeatureName } from '~dtos/enums/class-feature-name';
 import { ClassName } from '~dtos/enums/class-name';
 import { EldritchInvocationName } from '~dtos/enums/eldritch-invocation/eldritch-invocation-name';
 import { FeatName } from '~dtos/enums/feat-name';
+import { PactBoon } from '~dtos/enums/pact-boon';
 import { SubClassFeatureName } from '~dtos/enums/subclass-feature-name';
 
 describe('ChoiceValidationService', () => {
@@ -69,6 +71,37 @@ describe('ChoiceValidationService', () => {
     service.removeInvalidChoices(character);
 
     expect(character.choices.classSelection).toEqual([unrelatedChoice]);
+  });
+
+  describe('Book of Ancient Secrets rituals', () => {
+    const bookChoice = {
+      id: `eldritchInvocation.Warlock.${ClassFeatureName.ELDRITCH_INVOCATIONS}.lv2.0.0`,
+      value: EldritchInvocationName.BOOK_OF_ANCIENT_SECRETS,
+      level: 2,
+    };
+    const pactChoice = { id: 'pactBoon.0', value: PactBoon.TOME, level: 3 };
+    const ritualChoice = {
+      id: `ritualSpells.Warlock.${ClassFeatureName.ELDRITCH_INVOCATIONS}.lv2.7.0`,
+      value: SpellName.FIND_FAMILIAR,
+      level: 2,
+    };
+
+    it('should keep the rituals while the invocation is valid', () => {
+      const choices = [pactChoice, bookChoice, ritualChoice];
+      const character = characterWith(choices);
+
+      service.removeInvalidChoices(character);
+
+      expect(character.choices.classSelection).toEqual(choices);
+    });
+
+    it('should remove the rituals when the invocation is no longer valid', () => {
+      const character = characterWith([bookChoice, ritualChoice]);
+
+      service.removeInvalidChoices(character);
+
+      expect(character.choices.classSelection).toEqual([]);
+    });
   });
 
   describe('eldritch invocations', () => {

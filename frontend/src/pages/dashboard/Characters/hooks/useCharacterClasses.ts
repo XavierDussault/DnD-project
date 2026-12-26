@@ -2,12 +2,13 @@ import { useMemo } from "react";
 import { Character } from "~dtos/dto/character-dto";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { findReferenceClass } from "~dtos/utils/classNameUtils";
+import { applyChosenOptionEffects } from "~dtos/utils/optionEffectsUtils";
 import { mapAndSortClassFeatures } from "../../CharacterBuilder/components/ClassName/utils/classUtils";
 
 export default function useCharacterClasses(character: Character) {
-  return useMemo(() =>
-    character.classes.map(
-      (classLevel) => {
+  return useMemo(
+    () =>
+      character.classes.map((classLevel) => {
         const characterClass = findReferenceClass(
           classLevel.name,
           classLevel.edition,
@@ -31,9 +32,9 @@ export default function useCharacterClasses(character: Character) {
             )
           : [];
 
-        const unlockedFeatures = sortedFeatures.filter(
-          (feature) => feature.level <= classLevel.level,
-        );
+        const unlockedFeatures = sortedFeatures
+          .filter((feature) => feature.level <= classLevel.level)
+          .map((feature) => applyChosenOptionEffects(feature, character));
 
         const hasSpellCasting =
           unlockedFeatures.some(
@@ -50,7 +51,7 @@ export default function useCharacterClasses(character: Character) {
           unlockedFeatures,
           hasSpellCasting,
         };
-      },
-    ),[character.classes, character.choices.classSelection, character.spells],
+      }),
+    [character],
   );
 }

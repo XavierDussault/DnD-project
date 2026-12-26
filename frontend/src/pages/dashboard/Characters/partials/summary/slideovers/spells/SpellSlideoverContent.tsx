@@ -24,6 +24,8 @@ export default function SpellSlideoverContent({
   extraInfo,
   spellLevel,
 }: Props) {
+  const levelConfig = spell.equipmentSpellConfig ?? spell.featureSpellConfig;
+
   return (
     <div className="mt-2">
       <SpellDescription
@@ -36,7 +38,9 @@ export default function SpellSlideoverContent({
             spellSource={spell}
             character={character}
             equippedItems={equippedItems}
-            baseSpellLevel={spellLevel ?? spell.spell.level}
+            baseSpellLevel={
+              spellLevel ?? levelConfig?.targetLevel ?? spell.spell.level
+            }
             text={text.spellCasting}
           />
         }

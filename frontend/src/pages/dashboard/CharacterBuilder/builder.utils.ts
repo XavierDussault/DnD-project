@@ -25,6 +25,7 @@ import {
   SectionedOptions,
 } from "~dtos/types/options.type";
 import { Tool } from "~dtos/types/tool.type";
+import { getAbilityMaxScore } from "~dtos/utils/optionEffectsUtils";
 import { equalsSpell } from "~dtos/utils/spellsUtils";
 import { mapSourceToSourceCategory } from "../Characters/utils/sourceUtils";
 
@@ -103,7 +104,7 @@ function getAvailableAbilityScores(
         option.value as Ability,
         equippedItems,
         character?.abilityScores,
-      ) < 20,
+      ) < getAbilityMaxScore(character, option.value as Ability),
   );
 }
 

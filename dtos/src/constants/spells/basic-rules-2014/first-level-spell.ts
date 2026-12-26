@@ -507,7 +507,7 @@ export const DETECT_MAGIC: Spell = {
   name: SpellName.DETECT_MAGIC,
   level: 1,
   castingTime: { value: 1, unit: TimeUnit.ACTION },
-  ritual: false,
+  ritual: true,
   range: -1,
   area: { distance: 30, type: ShapeName.SPHERE },
   components: {
@@ -1348,7 +1348,7 @@ export const RAY_OF_SICKNESS: Spell = {
   name: SpellName.RAY_OF_SICKNESS,
   level: 1,
   castingTime: { value: 1, unit: TimeUnit.ACTION },
-  ritual: true,
+  ritual: false,
   range: 60,
   components: {
     values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],

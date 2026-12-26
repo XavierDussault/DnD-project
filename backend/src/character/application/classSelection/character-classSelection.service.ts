@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { XP_TABLE } from '~dtos/constants/xp-table';
 import { ClassName } from '~dtos/enums/class-name';
-import { CharacterClass } from '~dtos/types/character-class.type';
+import { CharacterClass, ClassFeature } from '~dtos/types/character-class.type';
 import { getReferenceClass } from '~dtos/utils/classNameUtils';
 import { findReferenceSpell } from '~dtos/utils/spellsUtils';
 import { SpellRequest } from '../../api/requests/spell-request';
@@ -90,9 +90,10 @@ export class CharacterClassSelectionService {
         referenceClass,
         newLevel,
       );
-      this.removeHigherLevelAbilityScoreIncreases(
+      this.removeAbilityScoreIncreases(
         character,
         referenceClass,
+        matchingClass.level,
         newLevel,
       );
     } else {
@@ -101,9 +102,10 @@ export class CharacterClassSelectionService {
         referenceClass,
         newLevel,
       );
-      this.addHigherLevelAbilityScoreIncreases(
+      this.addAbilityScoreIncreases(
         character,
         referenceClass,
+        matchingClass.level,
         newLevel,
       );
     }
@@ -119,38 +121,58 @@ export class CharacterClassSelectionService {
     }
   }
 
-  addHigherLevelAbilityScoreIncreases(
+  private addAbilityScoreIncreases(
     character: Character,
     referenceClass: CharacterClass,
+    previousLevel: number,
     newLevel: number,
   ) {
-    referenceClass.features
-      .filter((feat) => feat.levels.some((lvl) => lvl <= newLevel))
-      .flatMap((feat) => feat.abilityIncrease ?? [])
-      .forEach((inc) => {
-        inc.abilities.forEach((ability) => {
-          character.abilityScores[ability].bonus += inc.score;
-        });
-      });
+    this.applyAbilityScoreIncreases(
+      character,
+      this.getAbilityScoreIncreases(referenceClass, previousLevel, newLevel),
+      1,
+    );
   }
 
-  removeHigherLevelAbilityScoreIncreases(
+  private removeAbilityScoreIncreases(
     character: Character,
     referenceClass: CharacterClass,
+    previousLevel: number,
     newLevel: number,
   ) {
-    referenceClass.features
-      .filter((feat) => feat.levels.some((lvl) => lvl > newLevel))
-      .flatMap((feat) => feat.abilityIncrease ?? [])
-      .forEach((inc) => {
-        inc.abilities.forEach((ability) => {
-          character.abilityScores[ability].bonus -= inc.score;
-        });
+    this.applyAbilityScoreIncreases(
+      character,
+      this.getAbilityScoreIncreases(referenceClass, newLevel, previousLevel),
+      -1,
+    );
+  }
+
+  private getAbilityScoreIncreases(
+    referenceClass: CharacterClass,
+    lowerLevel: number,
+    higherLevel: number,
+  ) {
+    return referenceClass.features
+      .filter(({ levels }) =>
+        levels.some((level) => level > lowerLevel && level <= higherLevel),
+      )
+      .flatMap(({ abilityIncrease }) => abilityIncrease ?? []);
+  }
+
+  private applyAbilityScoreIncreases(
+    character: Character,
+    increases: NonNullable<ClassFeature['abilityIncrease']>,
+    direction: 1 | -1,
+  ) {
+    increases.forEach(({ abilities, score }) => {
+      abilities.forEach((ability) => {
+        character.abilityScores[ability].bonus += direction * score;
       });
+    });
   }
 
   async removeCharacterClass(character: Character, className: ClassName) {
-    const { referenceClass } = getReferenceClass(
+    const { matchingClass, referenceClass } = getReferenceClass(
       { ...character, hitDice: [], name: '' },
       className,
     );
@@ -165,7 +187,12 @@ export class CharacterClassSelectionService {
       referenceClass,
       0,
     );
-    this.removeHigherLevelAbilityScoreIncreases(character, referenceClass, 0);
+    this.removeAbilityScoreIncreases(
+      character,
+      referenceClass,
+      matchingClass.level,
+      0,
+    );
 
     this.choiceService.clearAllSectionChoices(character, 'classSelection');
 

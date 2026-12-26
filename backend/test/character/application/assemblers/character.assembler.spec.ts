@@ -14,6 +14,7 @@ describe('CharacterAssembler', () => {
   beforeEach(() => {
     characterStatsService = {
       getHitDice: jest.fn(),
+      getProficiencies: jest.fn(),
       calculateAbilityScores: jest.fn(),
       calculateSpeed: jest.fn(),
       getClassConditionModifiers: jest.fn(),

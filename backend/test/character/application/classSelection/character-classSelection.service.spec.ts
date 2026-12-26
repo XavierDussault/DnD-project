@@ -180,6 +180,54 @@ describe('CharacterClassSelectionService', () => {
       expect(updateXpSpy).toHaveBeenCalledWith(character, XP_TABLE[10]);
     });
   });
+  describe('Primal Champion ability score increase', () => {
+    const createBarbarian = (level: number, bonus: number) =>
+      createCharacterFixture({
+        classes: [{ name: ClassName.BARBARIAN, level, edition: 2014 }],
+        maxLevel: 20,
+        abilityScores: {
+          ...createCharacterFixture().abilityScores,
+          Strength: { baseScore: 15, bonus },
+          Constitution: { baseScore: 14, bonus },
+        },
+      });
+
+    it.each([
+      { from: 19, to: 20, initialBonus: 0, expectedBonus: 4 },
+      { from: 20, to: 20, initialBonus: 4, expectedBonus: 4 },
+      { from: 20, to: 19, initialBonus: 4, expectedBonus: 0 },
+      { from: 10, to: 9, initialBonus: 0, expectedBonus: 0 },
+    ])(
+      'should set the bonus to $expectedBonus from level $from to $to',
+      async ({ from, to, initialBonus, expectedBonus }) => {
+        const character = createBarbarian(from, initialBonus);
+
+        await classService.updateCharacterClassLevel(
+          character,
+          ClassName.BARBARIAN,
+          to,
+        );
+
+        expect(character.abilityScores.Strength.bonus).toBe(expectedBonus);
+        expect(character.abilityScores.Constitution.bonus).toBe(expectedBonus);
+      },
+    );
+
+    it.each([
+      { level: 20, initialBonus: 4 },
+      { level: 5, initialBonus: 0 },
+    ])(
+      'should leave no bonus when removing a level $level barbarian',
+      async ({ level, initialBonus }) => {
+        const character = createBarbarian(level, initialBonus);
+
+        await classService.removeCharacterClass(character, ClassName.BARBARIAN);
+
+        expect(character.abilityScores.Strength.bonus).toBe(0);
+        expect(character.abilityScores.Constitution.bonus).toBe(0);
+      },
+    );
+  });
   describe('removeCharacterClass', () => {
     it('should remove a class, clear proficiencies, choices and spells', async () => {
       const character = createCharacterFixture({

@@ -9,6 +9,7 @@ import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
 import { Class } from '~dtos/types/character-class.type';
 import DamageTypeDefense from '~dtos/types/damage-type-defense.type';
 import { getClassesAndSubclasses } from '~dtos/utils/classNameUtils';
+import { getChosenOptionSkills } from '~dtos/utils/optionEffectsUtils';
 import {
   findGlobalSpecies,
   mergeSpeciesFeatures,
@@ -19,6 +20,7 @@ import {
   Choice,
   Choices,
   ClassLevel,
+  Proficiencies,
 } from '../domain/character';
 
 @Injectable()
@@ -70,12 +72,10 @@ export class CharacterStatsService {
     );
     let baseSpeed = fleetOfFootFeature?.speed ?? parentSpecies?.speed;
 
-    const hasMobileFeat = [
-      character.choices.classSelection,
-      character.choices.species,
-    ]
-      .flat()
-      .some((choice) => choice.value.includes(FeatName.MOBILE)) ||
+    const hasMobileFeat =
+      [character.choices.classSelection, character.choices.species]
+        .flat()
+        .some((choice) => choice.value.includes(FeatName.MOBILE)) ||
       character.additionalFeats.includes(FeatName.MOBILE);
 
     if (hasMobileFeat) {
@@ -134,6 +134,15 @@ export class CharacterStatsService {
           .map((dr) => dr.type),
       ),
     ) as DamageType[];
+  }
+
+  getProficiencies(character: Character): Proficiencies {
+    const { skills } = character.proficiencies;
+    const optionSkills = getChosenOptionSkills(character).filter(
+      ({ name }) => !skills.some((skill) => skill.name === name),
+    );
+
+    return { ...character.proficiencies, skills: [...skills, ...optionSkills] };
   }
 
   private findAbilityImprovement(choices: Choice[], ability: Ability) {

@@ -11,6 +11,7 @@ import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
 import { getActiveEquipment } from "~dtos/utils/equipmentUtils";
 import { getEquipmentName } from "../../CharacterBuilder/components/Equipment/utils/equipmentUtils";
+import { getFightingStyleArmorClassBonus } from "./fightingStyleUtils";
 
 const BASE_UNARMORED_AC = 10;
 
@@ -21,10 +22,11 @@ export type ArmorClassFactorKey =
   | "dexterityBonus"
   | "armorAndDexBonus"
   | "unarmoredBonus"
+  | "fightingStyle"
   | "magicBonus"
   | "miscBonus";
 
-export type ArmorClassSourceKey = "none" | "unarmoredDefense";
+export type ArmorClassSourceKey = "none" | "unarmoredDefense" | "defense";
 
 export type ArmorClassSourceItem = {
   readonly name: string;
@@ -46,6 +48,7 @@ export type ArmorClassBreakdown = {
   readonly shieldBonus: number;
   readonly dexterityBonus: number;
   readonly unarmoredBonus: number;
+  readonly fightingStyleBonus: number;
   readonly magicBonus: number;
   readonly miscBonus: number;
   readonly factors: ArmorClassFactor[];
@@ -58,6 +61,12 @@ function getEquippedArmorItems(equippedItems: Inventory["items"]) {
       (equipment): equipment is Armor =>
         equipment !== null && equipment.equipmentType === EquipmentType.ARMOR,
     );
+}
+
+export function isShieldEquipped(equippedItems: Inventory["items"]) {
+  return getEquippedArmorItems(equippedItems).some(
+    ({ armorCategory }) => armorCategory.armorType === ArmorType.SHIELDS,
+  );
 }
 
 function getArmorSourceItems(
@@ -187,6 +196,10 @@ export function getArmorClassBreakdown(
   const unarmoredBonus =
     hasArmorEquipped || unarmoredItem ? 0 : unarmoredDefenseBonus;
 
+  const fightingStyleBonus = hasArmorEquipped
+    ? getFightingStyleArmorClassBonus(character)
+    : 0;
+
   let baseArmorClass = hasArmorEquipped
     ? 0
     : unarmoredItem?.unarmoredArmorClass ?? BASE_UNARMORED_AC;
@@ -214,6 +227,7 @@ export function getArmorClassBreakdown(
     totalArmorClass +=
       shieldBonus +
       unarmoredBonus +
+      fightingStyleBonus +
       magicBonus +
       additionnalMagicBonus +
       additionnalMiscBonus;
@@ -226,6 +240,7 @@ export function getArmorClassBreakdown(
     shieldBonus,
     dexterityBonus,
     unarmoredBonus,
+    fightingStyleBonus,
     magicBonus,
     miscBonus: additionnalMiscBonus,
     factors: [
@@ -273,6 +288,11 @@ export function getArmorClassBreakdown(
         key: "unarmoredBonus",
         value: unarmoredBonus,
         sourceKey: "unarmoredDefense",
+      },
+      {
+        key: "fightingStyle",
+        value: fightingStyleBonus,
+        sourceKey: "defense",
       },
       {
         key: "magicBonus",

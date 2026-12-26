@@ -93,8 +93,12 @@ export function groupSavingThrowModifiers(
 
   // Class features
   for (const feature of advantageClassFeatures) {
-    for (const abilityAdvantage of feature.savingThrowAdvantage ?? []) {
-      const label = lang === "en" ? abilityAdvantage?.en : abilityAdvantage?.fr;
+    const advantages = [
+      ...(feature.savingThrowAdvantage ?? []),
+      ...(feature.conditionAdvantage ?? []),
+    ];
+    for (const advantage of advantages) {
+      const label = lang === "en" ? advantage.en : advantage.fr;
       if (label) {
         upsert(label, "advantage", {
           name: text.classFeaturesNames[feature.name] ?? feature.name,

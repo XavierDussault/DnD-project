@@ -1,12 +1,15 @@
 import EmptyDataComponent from "@/components/EmptyDataComponent";
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
+import { filterWithLanguageQueryText } from "@/pages/dashboard/CharacterBuilder/builder.utils";
 import { sortSpellSourcesByName } from "@/pages/dashboard/CharacterBuilder/components/ClassName/utils/spellUtils";
 import { useCallback, useMemo, useState } from "react";
 import { Character } from "~dtos/dto/character-dto";
 import { Inventory } from "~dtos/dto/inventory";
-import useCharacterClasses from "../../hooks/useCharacterClasses";
 import useCharacterSpells from "../../hooks/useCharacterSpells";
-import { useSubClassSpells } from "../../hooks/useSubClassSpells";
+import {
+  getConfiguredSpellLevels,
+  isSpellVisibleAtLevel,
+} from "../../utils/spellsUtils";
 import { SpellAttackSource } from "../actions/attackTable/SpellAttack";
 import SummarySection from "../summary/SummarySection";
 import SummarySubSectionContainer from "../summary/SummarySubSectionContainer";
@@ -21,26 +24,6 @@ interface Props {
   readonly equippedItems: Inventory["items"];
   readonly text: CharacterSheetText["spells"];
   readonly lang: string;
-}
-
-function isSpellVisibleAtLevel(
-  source: SpellAttackSource,
-  sectionLevel: number,
-): boolean {
-  const { spell, equipmentSpellConfig } = source;
-
-  if (equipmentSpellConfig?.targetLevel !== undefined) {
-    return sectionLevel === equipmentSpellConfig.targetLevel;
-  }
-
-  if (
-    equipmentSpellConfig?.maxLevel !== undefined &&
-    sectionLevel > equipmentSpellConfig.maxLevel
-  ) {
-    return false;
-  }
-
-  return spell.level === 0 ? sectionLevel === 0 : spell.level <= sectionLevel;
 }
 
 const extraPredicates: Record<
@@ -59,74 +42,44 @@ export default function CharacterSpells({
   lang,
 }: Props) {
   const [selectedTab, setSelectedTab] = useState<string>("all");
-  const [filteredSpells, setFilteredSpells] = useState<SpellAttackSource[]>([]);
+  const [queryFilter, setQueryFilter] = useState<string>("");
 
-  const { spellSlots, pactSlots, maxSpellLevel } =
-    useSpellcastingSlots(character);
+  const { pactSlots, maxSpellLevel } = useSpellcastingSlots(character);
 
-  const { allSpellSources, equipmentSpellSources } =
+  const { allSpellSources, featureSpellSources, learnedSpells } =
     useCharacterSpells(character);
-
-  const classesInfos = useCharacterClasses(character);
-  const { learnedSpells } = useSubClassSpells(
-    classesInfos.map(({ classLevel, subClass }) => ({ classLevel, subClass })),
-    character,
-  );
 
   const spellNames = text.spellCard.header.names;
 
-  const hasRegularSlots = Object.keys(spellSlots).length > 0;
-
-  const equipmentSpellLevels = useMemo(() => {
+  const slotLevels = useMemo(() => {
     const levels = new Set<number>();
-
-    equipmentSpellSources.forEach(({ spell, equipmentSpellConfig }) => {
-      if (equipmentSpellConfig?.targetLevel !== undefined) {
-        levels.add(equipmentSpellConfig.targetLevel);
-      } else if (equipmentSpellConfig?.maxLevel !== undefined) {
-        for (
-          let lvl = spell.level;
-          lvl <= equipmentSpellConfig.maxLevel;
-          lvl++
-        ) {
-          levels.add(lvl);
-        }
-      } else {
-        levels.add(spell.level);
-      }
-    });
-
-    return levels;
-  }, [equipmentSpellSources]);
-
-  const visibleSpellLevels = useMemo(() => {
-    const levels = new Set<number>(equipmentSpellLevels);
-    levels.add(0);
-
-    if (hasRegularSlots) {
-      for (let lvl = 0; lvl <= maxSpellLevel; lvl++) {
-        levels.add(lvl);
-      }
+    for (let level = 1; level <= maxSpellLevel; level++) {
+      levels.add(level);
     }
-
     if (pactSlots) {
       levels.add(pactSlots.slotLevel);
     }
+    return levels;
+  }, [maxSpellLevel, pactSlots]);
 
-    if (learnedSpells) {
-      for (const spell of learnedSpells) {
-        levels.add(spell.spell.level);
-      }
-    }
+  const filteredSpells = useMemo(
+    () =>
+      allSpellSources.filter(({ spell }) =>
+        filterWithLanguageQueryText(spellNames[spell.name], queryFilter),
+      ),
+    [allSpellSources, queryFilter, spellNames],
+  );
+
+  const visibleSpellLevels = useMemo(() => {
+    const levels = new Set([
+      0,
+      ...slotLevels,
+      ...allSpellSources.flatMap(getConfiguredSpellLevels),
+      ...learnedSpells.map(({ spell }) => spell.level),
+    ]);
 
     return Array.from(levels).sort((a, b) => a - b);
-  }, [
-    equipmentSpellLevels,
-    hasRegularSlots,
-    learnedSpells,
-    maxSpellLevel,
-    pactSlots,
-  ]);
+  }, [allSpellSources, learnedSpells, slotLevels]);
 
   const buildSections = useCallback(
     (
@@ -137,14 +90,14 @@ export default function CharacterSpells({
         data: sortSpellSourcesByName(
           filteredSpells.filter(
             (source) =>
-              isSpellVisibleAtLevel(source, spellLevel) &&
+              isSpellVisibleAtLevel(source, spellLevel, slotLevels) &&
               extraPredicate(source),
           ),
           spellNames,
         ),
         spellLevel,
       })),
-    [filteredSpells, spellNames],
+    [filteredSpells, slotLevels, spellNames],
   );
 
   const sections: {
@@ -164,7 +117,9 @@ export default function CharacterSpells({
   }, [selectedTab, buildSections, visibleSpellLevels]);
 
   const canCastSpells =
-    (hasRegularSlots && visibleSpellLevels.length) || learnedSpells.length > 0;
+    slotLevels.size > 0 ||
+    learnedSpells.length > 0 ||
+    featureSpellSources.length > 0;
 
   return (
     <SummarySection title={text.spells}>
@@ -178,8 +133,7 @@ export default function CharacterSpells({
           <CharacterSpellsFilters
             character={character}
             text={text}
-            allSpellSources={allSpellSources}
-            setFilteredSpells={setFilteredSpells}
+            onQueryChange={setQueryFilter}
           />
           <div>
             <div className="flex min-h-0 flex-col p-0">

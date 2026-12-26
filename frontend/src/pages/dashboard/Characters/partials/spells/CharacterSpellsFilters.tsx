@@ -1,41 +1,21 @@
 import { InputField } from "@/components/Base/Form/InputField";
 import Lucide from "@/components/Base/Lucide";
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
-import { filterWithLanguageQueryText } from "@/pages/dashboard/CharacterBuilder/builder.utils";
-import { useEffect, useState } from "react";
 import { Character } from "~dtos/dto/character-dto";
-import { SpellAttackSource } from "../actions/attackTable/SpellAttack";
 import useManageSpellSlideover from "../summary/slideovers/spells/useManageSpellSlideover";
 
 interface Props {
   readonly character: Character;
-  readonly allSpellSources: SpellAttackSource[];
-  readonly setFilteredSpells: (spells: SpellAttackSource[]) => void;
+  readonly onQueryChange: (query: string) => void;
   readonly text: CharacterSheetText["spells"];
 }
 
 export default function CharacterSpellsFilters({
   character,
-  allSpellSources,
-  setFilteredSpells,
+  onQueryChange,
   text,
 }: Props) {
   const openManageSpells = useManageSpellSlideover(character, text);
-
-  const [queryFilter, setQueryFilter] = useState<string>("");
-
-  useEffect(() => {
-    let filteredSpells = allSpellSources;
-
-    filteredSpells = filteredSpells.filter((spellSource) =>
-      filterWithLanguageQueryText(
-        text.spellCard.header.names[spellSource.spell.name],
-        queryFilter,
-      ),
-    );
-
-    setFilteredSpells(filteredSpells);
-  }, [queryFilter]);
 
   return (
     <div>
@@ -44,7 +24,7 @@ export default function CharacterSpellsFilters({
           name="spellFilter"
           startContent={<Lucide icon="Search" />}
           placeholder={text.searchPlaceholder}
-          onChange={(e) => setQueryFilter(e.target.value.trim())}
+          onChange={(e) => onQueryChange(e.target.value.trim())}
           containerClassName="order-2 md:order-1 flex-1 md:w-[unset] mt-0"
           className="px-1.5 py-1"
         />

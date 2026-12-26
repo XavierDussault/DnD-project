@@ -18,6 +18,7 @@ export const FormsTextEn: FormsText = {
     expertise: "an Expertise",
     metamagic: "a Metamagic Option",
     spell: "a Spell",
+    ritualSpells: "a Ritual Spell",
     defaultOption: "an Option",
   },
   details: "See Details",

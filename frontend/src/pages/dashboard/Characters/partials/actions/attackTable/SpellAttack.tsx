@@ -9,6 +9,7 @@ import { Inventory } from "~dtos/dto/inventory";
 import { ClassName } from "~dtos/enums/class-name";
 import Spell, { SpellDuration } from "~dtos/types/spell.type";
 import { formatDamage } from "../../../utils/attackFormatUtils";
+import { FeatureSpellConfig } from "../../../utils/featureSpellUtils";
 import {
   getDisplayedCharges,
   getSpellAttackBonus,
@@ -39,6 +40,8 @@ export interface SpellAttackSource {
     targetLevel?: number;
     castingTime?: SpellDuration;
   };
+  featureSpellConfig?: FeatureSpellConfig;
+  damageModifier?: number;
 }
 
 interface Props {
@@ -62,6 +65,7 @@ export default function SpellAttack({
     fixedAttack,
     sourceEquipment,
     equipmentSpellConfig,
+    featureSpellConfig,
   } = spellAttack;
 
   const spellAvailability = useSpellEquipmentAvailability(
@@ -116,7 +120,10 @@ export default function SpellAttack({
     };
   }, [fixedAttack, spellCastingModifier, character, equippedItems]);
 
-  const spellDamageBonus = resolveSpellDamageBonus(spell, spellCastingModifier);
+  const spellDamageBonus = resolveSpellDamageBonus(
+    spellAttack,
+    spellCastingModifier,
+  );
 
   const damage = spell.damage
     ? {
@@ -129,7 +136,7 @@ export default function SpellAttack({
     : undefined;
 
   const { remainingCharges, maxCharges } = getDisplayedCharges(
-    equipmentSpellConfig,
+    spellAttack,
     spellAvailability,
   );
 
@@ -177,7 +184,10 @@ export default function SpellAttack({
       notes={
         <SpellNotes
           spell={spell}
-          spellLevel={equipmentSpellConfig?.targetLevel ?? spell.level}
+          spellLevel={
+            (equipmentSpellConfig ?? featureSpellConfig)?.targetLevel ??
+            spell.level
+          }
           characterLevel={character.maxLevel}
           remainingCharges={remainingCharges}
           maxCharges={maxCharges}

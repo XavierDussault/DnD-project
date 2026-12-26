@@ -49,6 +49,7 @@ export const ActionsTextEn: ActionsText = {
   damageType: "Damage Type",
   rangeOrArea: "Range/Area",
   meleeWeapon: "Melee Weapon",
+  thrownWeapon: "Thrown Weapon",
   rangedWeapon: "Ranged Weapon",
   reach: "Reach",
   feet: "ft.",

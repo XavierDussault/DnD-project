@@ -13,10 +13,19 @@ import {
   getEncumbranceLevel,
   getEncumbranceThresholds,
 } from "../utils/encumbranceUtils";
+import useCharacterClasses from "./useCharacterClasses";
 import useCharacterEquippedItems from "./useCharacterEquippedItems";
 
 export default function useCharacterEncumbrance(character: Character) {
   const { inventory, equippedItems } = useCharacterEquippedItems(character);
+
+  const characterClasses = useCharacterClasses(character);
+  const capacityMultiplier = characterClasses
+    .flatMap(({ unlockedFeatures }) => unlockedFeatures)
+    .reduce(
+      (total, feature) => total * (feature.carryingCapacityMultiplier ?? 1),
+      1,
+    );
 
   const strengthScore = getTotalAbilityScore(
     Ability.STRENGTH,
@@ -43,6 +52,7 @@ export default function useCharacterEncumbrance(character: Character) {
         strengthScore,
         character.preferences.encumbranceType,
         character.size,
+        capacityMultiplier,
       ),
       encumbranceType: character.preferences.encumbranceType,
     };
@@ -55,5 +65,6 @@ export default function useCharacterEncumbrance(character: Character) {
     character.preferences.encumbranceType,
     character.size,
     strengthScore,
+    capacityMultiplier,
   ]);
 }

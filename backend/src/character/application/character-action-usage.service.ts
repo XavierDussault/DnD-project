@@ -7,6 +7,7 @@ import {
   getTrackingKey,
 } from '~dtos/utils/actionsUtils';
 import { resolve } from '~dtos/utils/commonUtils';
+import { getChosenOptionUses } from '~dtos/utils/optionEffectsUtils';
 import {
   getPactMagicSlots,
   getPactMagicWarlockLevel,
@@ -47,6 +48,10 @@ export class CharacterActionUsageService {
       }
     }
 
+    for (const { trackingId, limitedUse } of getChosenOptionUses(character)) {
+      validEntries.set(trackingId, limitedUse.recharge);
+    }
+
     const existingByKey = new Map(
       character.actionUsages.map((u) => [u.trackingId, u]),
     );
@@ -65,6 +70,8 @@ export class CharacterActionUsageService {
     character: Character,
     updateRequest: UpdateChargeRequest,
   ) {
+    this.addMissingOptionUsage(character, updateRequest.trackingId);
+
     character.actionUsages = character.actionUsages.map((usage) =>
       usage.trackingId === updateRequest.trackingId
         ? { ...usage, chargeUsed: updateRequest.usedCharges }
@@ -82,6 +89,29 @@ export class CharacterActionUsageService {
         ? { ...usage, slotsUsed: updateRequest.usedSlots }
         : usage,
     );
+  }
+
+  private addMissingOptionUsage(character: Character, trackingId: string) {
+    const isTracked = character.actionUsages.some(
+      (usage) => usage.trackingId === trackingId,
+    );
+    if (isTracked) {
+      return;
+    }
+
+    const optionUse = getChosenOptionUses(character).find(
+      (use) => use.trackingId === trackingId,
+    );
+    if (optionUse) {
+      character.actionUsages = [
+        ...character.actionUsages,
+        {
+          trackingId,
+          recharge: optionUse.limitedUse.recharge,
+          chargeUsed: 0,
+        },
+      ];
+    }
   }
 
   private reconcileSpellSlotUsages(character: Character) {

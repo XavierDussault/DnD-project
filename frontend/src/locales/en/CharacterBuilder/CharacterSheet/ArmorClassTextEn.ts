@@ -26,12 +26,14 @@ export const ArmorClassTextEn: ArmorClassText = {
       dexterityBonus: "Dexterity Bonus",
       armorAndDexBonus: "Base Armor + DEX (Override)",
       unarmoredBonus: "Unarmored Bonus",
+      fightingStyle: "Fighting Style",
       magicBonus: "Magic Bonus",
       miscBonus: "Misc Bonus",
     },
     sourceLabels: {
       none: "None",
       unarmoredDefense: "Unarmored Defense",
+      defense: "Defense",
     },
     form: {
       sourcePlaceholder: "Enter Source Notes...",

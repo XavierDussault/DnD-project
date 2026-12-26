@@ -49,6 +49,7 @@ export const ActionsTextFr: ActionsText = {
   damageType: "Type de dégâts",
   rangeOrArea: "Portée/Zone",
   meleeWeapon: "Arme de mêlée",
+  thrownWeapon: "Arme lancée",
   rangedWeapon: "Arme à distance",
   reach: "Portée",
   feet: "pi.",

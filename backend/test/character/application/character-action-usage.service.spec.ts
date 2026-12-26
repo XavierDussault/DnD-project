@@ -1,5 +1,6 @@
 import { CharacterActionUsageService } from 'src/character/application/character-action-usage.service';
 import { ClassName } from '~dtos/enums/class-name';
+import { EldritchInvocationName } from '~dtos/enums/eldritch-invocation/eldritch-invocation-name';
 import { SlotRecharge } from '~dtos/enums/slot-recharge';
 import { SpellSlotPoolType } from '~dtos/enums/spell-slot-pool-type';
 import { SubClassName } from '~dtos/enums/subclass-name';
@@ -10,6 +11,67 @@ describe('CharacterActionUsageService', () => {
 
   beforeEach(() => {
     service = new CharacterActionUsageService();
+  });
+
+  const createWarlockWithInvocation = (invocation: EldritchInvocationName) =>
+    createCharacterFixture({
+      classes: [{ name: ClassName.WARLOCK, level: 7, edition: 2014 }],
+      choices: {
+        classSelection: [
+          {
+            id: 'eldritchInvocation.Warlock.Eldritch Invocations.lv2.0.0',
+            value: invocation,
+            level: 2,
+          },
+        ],
+        background: [],
+        species: [],
+        abilityScores: [],
+        equipment: [],
+      },
+    });
+
+  describe('eldritch invocation usages', () => {
+    const bewitchingWhispersUsage = {
+      trackingId: EldritchInvocationName.BEWITCHING_WHISPERS,
+      recharge: SlotRecharge.LONG_REST,
+      chargeUsed: 0,
+    };
+
+    it('should track a chosen invocation with limited uses', () => {
+      const character = createWarlockWithInvocation(
+        EldritchInvocationName.BEWITCHING_WHISPERS,
+      );
+
+      service.reconcileResourceUsages(character);
+
+      expect(character.actionUsages).toEqual([bewitchingWhispersUsage]);
+    });
+
+    it('should not track an invocation without limited uses', () => {
+      const character = createWarlockWithInvocation(
+        EldritchInvocationName.CHAINS_OF_CARCERI,
+      );
+
+      service.reconcileResourceUsages(character);
+
+      expect(character.actionUsages).toEqual([]);
+    });
+
+    it('should create the missing usage when a chosen invocation is used', () => {
+      const character = createWarlockWithInvocation(
+        EldritchInvocationName.BEWITCHING_WHISPERS,
+      );
+
+      service.updateResourceUsage(character, {
+        trackingId: EldritchInvocationName.BEWITCHING_WHISPERS,
+        usedCharges: 1,
+      });
+
+      expect(character.actionUsages).toEqual([
+        { ...bewitchingWhispersUsage, chargeUsed: 1 },
+      ]);
+    });
   });
 
   describe('updateResourceUsage', () => {

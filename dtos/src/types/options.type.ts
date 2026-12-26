@@ -11,6 +11,7 @@ export interface OptionGroup {
   options: (Option | DescribedOption | SpellOption)[];
   upgrades: { level?: number; times: number };
   uses?: LimitedUse;
+  fixedIndex?: number;
 }
 
 export interface Option {

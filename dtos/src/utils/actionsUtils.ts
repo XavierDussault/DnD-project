@@ -337,6 +337,16 @@ export function getResolvedFeatureUses(
   }));
 }
 
+export function getLimitedUseByTrackingId(
+  character: Character,
+  trackingId: string,
+): LimitedUse | undefined {
+  return getCombinedUsesByTrackingId(
+    character,
+    getAllFeatureOwners(character),
+  ).get(trackingId);
+}
+
 function getCombinedUsesByTrackingId(
   character: Character,
   owners: BackendFeatureOwner[],

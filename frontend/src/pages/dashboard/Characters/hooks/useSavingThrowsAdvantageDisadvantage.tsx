@@ -70,7 +70,9 @@ export default function useSavingThrowsAdvantageDisadvantage(
     const classFeatures = characterClasses.flatMap((c) => c.unlockedFeatures);
 
     const advantageClassFeatures = classFeatures.filter(
-      (feature) => feature.savingThrowAdvantage?.length,
+      (feature) =>
+        feature.conditionAdvantage?.length ||
+        feature.savingThrowAdvantage?.length,
     );
 
     const advantageSpeciesFeatures = speciesFeatures.filter(

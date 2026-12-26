@@ -12,10 +12,14 @@ import { Ability } from "~dtos/enums/ability";
 import { ClassName } from "~dtos/enums/class-name";
 import { DamageType } from "~dtos/enums/damage-type";
 import { FeatName } from "~dtos/enums/feat-name";
+import { FightingStyleName } from "~dtos/enums/fighting-style-name";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import { ActionGrant } from "~dtos/types/action-grant";
+import { getChosenFightingStyles } from "~dtos/utils/fightingStyleUtils";
 import { SupportedResolvedAction } from "../partials/actions/attackTable/AttackTable";
+import { isShieldEquipped } from "../utils/armorClassUtils";
 import { CombatActionsKey } from "../utils/enum/combat-actions-keys";
+import { countEquippedWeapons } from "../utils/fightingStyleUtils";
 
 function createCombatAction(
   key: CombatActionsKey,
@@ -66,9 +70,26 @@ function hasFeat(character: Character, featName: FeatName): boolean {
   ].some((choice) => choice.value === featName);
 }
 
+function getUnarmedFightingDie(
+  character: Character,
+  equippedItems: Inventory["items"],
+): number {
+  const hasUnarmedFighting = getChosenFightingStyles(character).some(
+    ({ name }) => name === FightingStyleName.UNARMED_FIGHTING,
+  );
+  if (!hasUnarmedFighting) {
+    return 0;
+  }
+
+  const hasFreeHands =
+    countEquippedWeapons(equippedItems) === 0 &&
+    !isShieldEquipped(equippedItems);
+  return hasFreeHands ? 8 : 6;
+}
+
 function resolveUnarmedStrikeDamage(
   character: Character,
-  _equippedItems: Inventory["items"],
+  equippedItems: Inventory["items"],
 ): Damage {
   const monkLevel = getClassLevel(character, ClassName.MONK);
   const hasTavernBrawler = hasFeat(character, FeatName.TAVERN_BRAWLER);
@@ -85,6 +106,10 @@ function resolveUnarmedStrikeDamage(
   if (hasTavernBrawler) {
     dieValue = Math.max(dieValue, 4);
   }
+  dieValue = Math.max(
+    dieValue,
+    getUnarmedFightingDie(character, equippedItems),
+  );
 
   if (dieValue > 0) {
     return { type: DamageType.BLUDGEONING, value: { amount: 1, dieValue } };

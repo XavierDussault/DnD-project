@@ -1,8 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { Character, Choice, Choices } from 'src/character/domain/character';
+import { RITUAL_SPELLS_OPTION_TYPE } from '~dtos/constants/spells/spell.options';
 import { ClassFeatureName } from '~dtos/enums/class-feature-name';
 import { ClassName } from '~dtos/enums/class-name';
 import { ELDRITCH_INVOCATIONS } from '~dtos/enums/eldritch-invocation/eldritch-invocation';
+import { EldritchInvocationName } from '~dtos/enums/eldritch-invocation/eldritch-invocation-name';
 import { ELEMENT_DISCIPLINES } from '~dtos/enums/four-elements-disciplines/four-elements-disciplines';
 import { SubClassFeatureName } from '~dtos/enums/subclass-feature-name';
 import { getReferenceClass } from '~dtos/utils/classNameUtils';
@@ -49,9 +51,23 @@ export class ChoiceValidationService {
         );
       },
     );
+    this.removeOrphanedRitualSpells(character);
     character.choices.species = character.choices.species.filter((choice) => {
       return this.meetsFeatConditions(validationCharacter, choice);
     });
+  }
+
+  removeOrphanedRitualSpells(character: Character) {
+    const hasRitualBook = character.choices.classSelection.some(
+      ({ value }) => value === EldritchInvocationName.BOOK_OF_ANCIENT_SECRETS,
+    );
+
+    if (!hasRitualBook) {
+      character.choices.classSelection =
+        character.choices.classSelection.filter(
+          ({ id }) => !id.startsWith(`${RITUAL_SPELLS_OPTION_TYPE}.`),
+        );
+    }
   }
 
   private meetsEldritchInvocationConditions(

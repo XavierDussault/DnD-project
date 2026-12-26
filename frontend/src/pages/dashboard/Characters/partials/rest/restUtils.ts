@@ -1,5 +1,6 @@
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
 import RestText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/RestText";
+import { translateOptionText } from "@/pages/dashboard/CharacterBuilder/builder.utils";
 import { Character } from "~dtos/dto/character-dto";
 import { RestType } from "~dtos/enums/rest-type";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
@@ -8,6 +9,7 @@ import {
   getAllFeatureOwners,
   getResolvedFeatureUses,
 } from "~dtos/utils/actionsUtils";
+import { getChosenOptionUses } from "~dtos/utils/optionEffectsUtils";
 
 export function getRestRecoverySources(
   character: Character,
@@ -56,6 +58,11 @@ export function getRestRecoverySources(
       ? recharge === SlotRecharge.SHORT_REST
       : recharge === SlotRecharge.SHORT_REST ||
         recharge === SlotRecharge.LONG_REST;
+  const invocations = getChosenOptionUses(character)
+    .filter(({ limitedUse }) => canRecharge(limitedUse.recharge))
+    .map(({ trackingId }) =>
+      translateOptionText("eldritchInvocation", trackingId, "className"),
+    );
   const slots = character.spellSlotUsages.some(
     ({ recharge, poolType }) =>
       poolType === SpellSlotPoolType.SPELLCASTING && canRecharge(recharge),
@@ -69,5 +76,5 @@ export function getRestRecoverySources(
     ? [restText.long.pactMagicSlots]
     : [];
 
-  return [...new Set([...actions, ...slots, ...pactMagic])];
+  return [...new Set([...actions, ...invocations, ...slots, ...pactMagic])];
 }

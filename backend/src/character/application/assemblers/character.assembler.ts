@@ -28,7 +28,7 @@ export class CharacterAssembler {
       this.characterStatsService.getHitDice(character.classes),
       character.hitDiceUsed,
       character.choices,
-      character.proficiencies,
+      this.characterStatsService.getProficiencies(character),
       character.spells,
       character.spellbook,
       this.characterStatsService.calculateAbilityScores(

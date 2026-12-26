@@ -6,6 +6,7 @@ import { SpellSlotPoolType } from "~dtos/enums/spell-slot-pool-type";
 import { SpellAttackSource } from "../actions/attackTable/SpellAttack";
 import SummarySubSection from "../summary/SummarySubSection";
 import SpellTable from "./SpellTable";
+import { useCastFeatureSpell } from "./hooks/useCastFeatureSpell";
 import { useCastFromPool } from "./hooks/useCastFromPool";
 import { useSpellSlotAvailability } from "./hooks/useSpellAvailability";
 import useSpellcastingSlots from "./hooks/useSpellcastingSlots";
@@ -35,6 +36,11 @@ export default function SpellCastingSection({
     spellLevel,
   );
   const castFromPool = useCastFromPool(character, spellLevel);
+  const castFeatureSpell = useCastFeatureSpell(
+    character,
+    spellLevel,
+    pactMagic,
+  );
 
   const spellSlotsAtLevel = spellSlots?.[spellLevel] ?? 0;
   const slotsUsed =
@@ -88,6 +94,7 @@ export default function SpellCastingSection({
         spellcasting={spellcasting}
         pactMagic={pactMagic}
         onCastFromPool={castFromPool}
+        onCastFeatureSpell={castFeatureSpell}
         text={text}
         lang={lang}
       />
