@@ -10,16 +10,10 @@ import {
 import { getReferenceEquipment } from "~dtos/utils/equipmentUtils";
 import { getChosenFightingStyles } from "~dtos/utils/fightingStyleUtils";
 
-export type WeaponHandling = "oneHanded" | "twoHanded" | "thrown";
+export type WeaponHandling = "oneHanded" | "twoHanded";
 
 function isRangedWeapon(weapon: Weapon) {
   return weapon.weaponGroup.type === WeaponType.RANGED;
-}
-
-export function isThrownMeleeWeapon(weapon: Weapon) {
-  return (
-    !isRangedWeapon(weapon) && weapon.properties.includes(WeaponProperty.THROWN)
-  );
 }
 
 export function countEquippedWeapons(equippedItems: Inventory["items"]) {
@@ -47,8 +41,8 @@ function isWeaponUsageMatching(
       );
     case "thrown":
       return (
-        weapon.properties.includes(WeaponProperty.THROWN) &&
-        (handling === "thrown" || isRangedWeapon(weapon))
+        handling !== "twoHanded" &&
+        weapon.properties.includes(WeaponProperty.THROWN)
       );
   }
 }

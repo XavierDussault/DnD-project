@@ -39,7 +39,6 @@ export default interface ActionsText {
   rangeOrArea: string;
   damageType: string;
   meleeWeapon: string;
-  thrownWeapon: string;
   rangedWeapon: string;
   reach: string;
   feet: string;

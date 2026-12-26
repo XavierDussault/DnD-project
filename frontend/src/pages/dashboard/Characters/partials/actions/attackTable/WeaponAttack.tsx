@@ -30,7 +30,6 @@ import {
 } from "../../../utils/attackFormatUtils";
 import {
   getFightingStyleWeaponBonus,
-  isThrownMeleeWeapon,
   WeaponHandling,
 } from "../../../utils/fightingStyleUtils";
 import { DamageEntry } from "../../summary/DamageButton";
@@ -136,15 +135,12 @@ export default function WeaponAttack({
       <RangedWeapon className="inline-block size-4 align-top" />
     );
 
-  const weaponRange = range ? (
+  const rangeDisplay = reach ? (
+    <DistanceValue value={reach} unit={text.feet} />
+  ) : range ? (
     <MinMaxRangeValue min={range.min} max={range.max} />
   ) : (
     <EmptyRangeValue />
-  );
-  const rangeDisplay = reach ? (
-    <DistanceValue value={reach} unit={text.feet} />
-  ) : (
-    weaponRange
   );
 
   const versatileDamage = weapon.properties.includes(WeaponProperty.VERSATILE)
@@ -156,72 +152,48 @@ export default function WeaponAttack({
     secondary: versatileDamage && getDamageEntry(versatileDamage, "twoHanded"),
   };
 
-  const hasThrownBonus =
-    isThrownMeleeWeapon(weapon) &&
-    getStyleBonus("thrown").damageBonus >
-      getStyleBonus("oneHanded").damageBonus;
-
-  const weaponName = (
-    <span
-      className={
-        weapon.rarity === Rarity.COMMON
-          ? "text-[#242528]"
-          : `${getRarityClassName(weapon.rarity)} pr-0.75 italic`
-      }
-    >
-      {text.equipmentNames[name]}
-      {requireAttunement.needsAttunement && (
-        <AttunementIcon className="ml-0.75 inline-block size-3 align-top" />
-      )}
-    </span>
-  );
-  const notes = (
-    <WeaponNotes
-      weapon={weapon}
-      character={character}
-      equippedItems={equippedItems}
-      text={text}
-      lang={lang}
-    />
-  );
-  const bonus = {
-    mode: "attack" as const,
-    value: weaponAttackBonus + getStyleBonus("oneHanded").attackBonus,
-  };
-
   return (
-    <>
-      <AttackRow
-        icon={icon}
-        name={weaponName}
-        subtitle={
-          <span>
-            {weaponGroup.type === WeaponType.MELEE
-              ? text.meleeWeapon
-              : text.rangedWeapon}
-          </span>
-        }
-        range={rangeDisplay}
-        rangeCaption={reach ? text.reach : undefined}
-        bonus={bonus}
-        damage={damage}
-        notes={notes}
-        text={text}
-        onClick={openSlideover}
-      />
-      {hasThrownBonus && (
-        <AttackRow
-          icon={icon}
-          name={weaponName}
-          subtitle={<span>{text.thrownWeapon}</span>}
-          range={weaponRange}
-          bonus={bonus}
-          damage={{ primary: getDamageEntry(weaponGroup.damage, "thrown") }}
-          notes={notes}
+    <AttackRow
+      icon={icon}
+      name={
+        <span
+          className={
+            weapon.rarity === Rarity.COMMON
+              ? "text-[#242528]"
+              : `${getRarityClassName(weapon.rarity)} pr-0.75 italic`
+          }
+        >
+          {text.equipmentNames[name]}
+          {requireAttunement.needsAttunement && (
+            <AttunementIcon className="ml-0.75 inline-block size-3 align-top" />
+          )}
+        </span>
+      }
+      subtitle={
+        <span>
+          {weaponGroup.type === WeaponType.MELEE
+            ? text.meleeWeapon
+            : text.rangedWeapon}
+        </span>
+      }
+      range={rangeDisplay}
+      rangeCaption={reach ? text.reach : undefined}
+      bonus={{
+        mode: "attack",
+        value: weaponAttackBonus + getStyleBonus("oneHanded").attackBonus,
+      }}
+      damage={damage}
+      notes={
+        <WeaponNotes
+          weapon={weapon}
+          character={character}
+          equippedItems={equippedItems}
           text={text}
-          onClick={openSlideover}
+          lang={lang}
         />
-      )}
-    </>
+      }
+      text={text}
+      onClick={openSlideover}
+    />
   );
 }
