@@ -51,6 +51,7 @@ export const BLADE_BARRIER: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.CLERIC],
+  damage: { type: DamageType.SLASHING, value: { amount: 6, dieValue: 10 } },
 };
 
 export const CHAIN_LIGHTNING: Spell = {
@@ -185,7 +186,7 @@ export const CREATE_UNDEAD: Spell = {
   school: NECROMANCY,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [ClassName.WIZARD],
+  available: [ClassName.CLERIC, ClassName.WARLOCK, ClassName.WIZARD],
   baseCount: 3,
   scaling: [
     { by: "spellSlot", kind: "targets", startAt: 7, every: 1, increaseBy: 1 },
@@ -607,7 +608,7 @@ export const OTTOS_IRRESTIBLE_DANCE: Spell = {
     values: [SpellComponent.VERBAL],
   },
   duration: { value: 1, unit: TimeUnit.MINUTE },
-  concentration: false,
+  concentration: true,
   school: ENCHANTMENT,
   save: Ability.WISDOM,
   source: Source.PLAYER_HANDBOOK,
@@ -852,7 +853,7 @@ export const WORD_OF_RECALL: Spell = {
   level: 6,
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
-  range: 30,
+  range: 5,
   components: {
     values: [SpellComponent.VERBAL],
   },

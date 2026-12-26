@@ -133,7 +133,7 @@ export const ARCANE_LOCK: Spell = {
 export const AUGURY: Spell = {
   name: SpellName.AUGURY,
   level: 2,
-  castingTime: { value: 1, unit: TimeUnit.ACTION },
+  castingTime: { value: 1, unit: TimeUnit.MINUTE },
   ritual: true,
   range: -1,
   components: {
@@ -173,7 +173,7 @@ export const BARKSKIN: Spell = {
     },
   },
   duration: { value: 1, unit: TimeUnit.HOUR },
-  concentration: false,
+  concentration: true,
   school: TRANSMUTATION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
@@ -316,7 +316,6 @@ export const CLOUD_OF_DAGGERS: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: true,
   school: CONJURATION,
-  save: Ability.WISDOM,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -386,6 +385,7 @@ export const CORDON_OF_ARROWS: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.RANGER],
+  damage: { type: DamageType.PIERCING, value: { amount: 1, dieValue: 6 } },
 };
 
 export const CROWN_OF_MADNESS: Spell = {
@@ -400,6 +400,7 @@ export const CROWN_OF_MADNESS: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: true,
   school: ENCHANTMENT,
+  save: Ability.WISDOM,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -555,7 +556,7 @@ export const ENLARGE_REDUCE: Spell = {
       fr: "Une pincée de poudre de fer",
     },
   },
-  duration: { value: 1, unit: TimeUnit.HOUR },
+  duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: true,
   school: TRANSMUTATION,
   save: Ability.CONSTITUTION,
@@ -807,6 +808,7 @@ export const HOLD_PERSON: Spell = {
     ClassName.DRUID,
     ClassName.SORCERER,
     ClassName.WARLOCK,
+    ClassName.WIZARD,
   ],
   baseCount: 1,
   scaling: [
@@ -1032,7 +1034,7 @@ export const MELFS_ACID_ARROW: Spell = {
   level: 2,
   castingTime: { value: 1, unit: TimeUnit.ACTION },
   ritual: false,
-  range: 0,
+  range: 90,
   components: {
     values: [
       SpellComponent.VERBAL,
@@ -1045,8 +1047,8 @@ export const MELFS_ACID_ARROW: Spell = {
     },
   },
   duration: { value: 0 },
-  concentration: true,
-  school: TRANSMUTATION,
+  concentration: false,
+  school: EVOCATION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   attackRoll: true,
@@ -1215,6 +1217,7 @@ export const PHANTASMAL_FORCE: Spell = {
   duration: { value: 1, unit: TimeUnit.MINUTE },
   concentration: true,
   school: ILLUSION,
+  save: Ability.INTELLIGENCE,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.BARD, ClassName.SORCERER, ClassName.WIZARD],
@@ -1232,7 +1235,7 @@ export const PRAYER_OF_HEALING: Spell = {
   },
   duration: { value: 0 },
   concentration: false,
-  school: ABJURATION,
+  school: EVOCATION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.CLERIC],
@@ -1287,7 +1290,7 @@ export const RAY_OF_ENFEEBLEMENT: Spell = {
   save: Ability.CONSTITUTION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [ClassName.WARLOCK, ClassName.ARTIFICER],
+  available: [ClassName.ARTIFICER, ClassName.WARLOCK, ClassName.WIZARD],
   attackRoll: true,
 };
 
@@ -1469,7 +1472,7 @@ export const SPIKE_GROWTH: Spell = {
   name: SpellName.SPIKE_GROWTH,
   level: 2,
   castingTime: { value: 1, unit: TimeUnit.ACTION },
-  ritual: true,
+  ritual: false,
   range: 150,
   area: { distance: 20, type: ShapeName.SPHERE },
   components: {
@@ -1496,7 +1499,7 @@ export const SPIRITUAL_WEAPON: Spell = {
   name: SpellName.SPIRITUAL_WEAPON,
   level: 2,
   castingTime: { value: 1, unit: TimeUnit.BONUS_ACTION },
-  ritual: true,
+  ritual: false,
   range: 60,
   components: {
     values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
@@ -1566,7 +1569,7 @@ export const WARDING_BOND: Spell = {
     },
   },
   duration: { value: 1, unit: TimeUnit.HOUR },
-  concentration: true,
+  concentration: false,
   school: ABJURATION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,

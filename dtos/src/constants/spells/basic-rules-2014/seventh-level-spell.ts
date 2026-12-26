@@ -112,7 +112,7 @@ export const ETHEREALNESS: Spell = {
   ],
   baseCount: 1,
   scaling: [
-    { by: "spellSlot", kind: "targets", startAt: 5, every: 1, increaseBy: 2 },
+    { by: "spellSlot", kind: "targets", startAt: 8, every: 1, increaseBy: 3 },
   ],
 };
 
@@ -179,7 +179,7 @@ export const FORCECAGE: Spell = {
   save: Ability.CHARISMA,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [ClassName.SORCERER, ClassName.WARLOCK, ClassName.WIZARD],
+  available: [ClassName.BARD, ClassName.WARLOCK, ClassName.WIZARD],
 };
 
 export const MIRAGE_ARCANE: Spell = {
@@ -250,6 +250,7 @@ export const MORDENKAINENS_SWORD: Spell = {
   edition: 2014,
   attackRoll: true,
   available: [ClassName.BARD, ClassName.WIZARD],
+  damage: { type: DamageType.FORCE, value: { amount: 3, dieValue: 10 } },
 };
 
 export const PLANE_SHIFT: Spell = {
@@ -351,6 +352,8 @@ export const REGENERATE: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.BARD, ClassName.CLERIC, ClassName.DRUID],
+  damage: { type: DamageType.HEALING, value: { amount: 4, dieValue: 8 } },
+  damageBonus: 15,
 };
 
 export const RESURRECTION: Spell = {

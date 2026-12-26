@@ -59,7 +59,12 @@ export const BLADE_WARD: Spell = {
   },
   duration: { value: 1, unit: TimeUnit.ROUND },
   school: ABJURATION,
-  available: [ClassName.BARD, ClassName.SORCERER, ClassName.WARLOCK],
+  available: [
+    ClassName.BARD,
+    ClassName.SORCERER,
+    ClassName.WARLOCK,
+    ClassName.WIZARD,
+  ],
 };
 
 export const CHILL_TOUCH: Spell = {

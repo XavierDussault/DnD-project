@@ -243,9 +243,11 @@ export const CONJURE_BARRAGE: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: CONJURATION,
+  save: Ability.DEXTERITY,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.RANGER],
+  damage: { type: DamageType.NONE, value: { amount: 3, dieValue: 8 } },
 };
 
 export const COUNTERSPELL: Spell = {
@@ -275,7 +277,7 @@ export const CREATE_FOOD_AND_WATER: Spell = {
     values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
   },
   duration: { value: 0 },
-  concentration: true,
+  concentration: false,
   school: CONJURATION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
@@ -339,10 +341,14 @@ export const DISPEL_MAGIC: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
+    ClassName.ARTIFICER,
+    ClassName.BARD,
+    ClassName.CLERIC,
     ClassName.DRUID,
     ClassName.PALADIN,
-    ClassName.RANGER,
-    ClassName.ARTIFICER,
+    ClassName.SORCERER,
+    ClassName.WARLOCK,
+    ClassName.WIZARD,
   ],
 };
 
@@ -1072,7 +1078,7 @@ export const SLOW: Spell = {
   name: SpellName.SLOW,
   level: 3,
   castingTime: { value: 1, unit: TimeUnit.ACTION },
-  ritual: true,
+  ritual: false,
   range: 120,
   area: { distance: 40, type: ShapeName.CUBE },
   components: {
@@ -1134,7 +1140,7 @@ export const SPEAK_WITH_PLANTS: Spell = {
   school: TRANSMUTATION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [ClassName.BARD, ClassName.CLERIC, ClassName.RANGER],
+  available: [ClassName.BARD, ClassName.DRUID, ClassName.RANGER],
 };
 
 export const SPIRIT_GUARDIANS: Spell = {

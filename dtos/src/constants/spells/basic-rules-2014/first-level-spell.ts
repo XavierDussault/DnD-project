@@ -209,7 +209,7 @@ export const BLESS: Spell = {
   school: ENCHANTMENT,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
-  available: [ClassName.BARD, ClassName.CLERIC, ClassName.PALADIN],
+  available: [ClassName.CLERIC, ClassName.PALADIN],
   baseCount: 3,
   scaling: [
     {
@@ -305,7 +305,6 @@ export const CHROMATIC_ORB: Spell = {
   duration: { value: 0 },
   concentration: false,
   school: EVOCATION,
-  save: Ability.WISDOM,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   attackRoll: true,
@@ -495,7 +494,7 @@ export const DETECT_EVIL_AND_GOOD: Spell = {
   components: {
     values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
   },
-  duration: { value: 0 },
+  duration: { value: 10, unit: TimeUnit.MINUTE },
   concentration: true,
   school: DIVINATION,
   source: Source.PLAYER_HANDBOOK,
@@ -513,19 +512,20 @@ export const DETECT_MAGIC: Spell = {
   components: {
     values: [SpellComponent.VERBAL, SpellComponent.SOMMATIC],
   },
-  duration: { value: 0 },
+  duration: { value: 10, unit: TimeUnit.MINUTE },
   concentration: true,
   school: DIVINATION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
+    ClassName.ARTIFICER,
     ClassName.BARD,
     ClassName.CLERIC,
     ClassName.DRUID,
     ClassName.PALADIN,
+    ClassName.RANGER,
     ClassName.SORCERER,
     ClassName.WIZARD,
-    ClassName.ARTIFICER,
   ],
 };
 
@@ -547,7 +547,7 @@ export const DETECT_POISON_AND_DISEASE: Spell = {
       fr: "Une feuille d'if",
     },
   },
-  duration: { value: 0 },
+  duration: { value: 10, unit: TimeUnit.MINUTE },
   concentration: true,
   school: DIVINATION,
   source: Source.PLAYER_HANDBOOK,
@@ -645,6 +645,15 @@ export const ENSNARING_STRIKE: Spell = {
   edition: 2014,
   available: [ClassName.RANGER],
   damage: { type: DamageType.PIERCING, value: { amount: 1, dieValue: 6 } },
+  scaling: [
+    {
+      by: "spellSlot",
+      kind: "damage",
+      startAt: 2,
+      every: 1,
+      increaseBy: { amount: 1, dieValue: 6 },
+    },
+  ],
 };
 
 export const ENTANGLE: Spell = {
@@ -677,7 +686,7 @@ export const EXPEDITIOUS_RETREAT: Spell = {
   },
   duration: { value: 10, unit: TimeUnit.MINUTE },
   concentration: true,
-  school: CONJURATION,
+  school: TRANSMUTATION,
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [
@@ -750,11 +759,7 @@ export const FEATHER_FALL: Spell = {
   ritual: false,
   range: 60,
   components: {
-    values: [
-      SpellComponent.VERBAL,
-      SpellComponent.SOMMATIC,
-      SpellComponent.MATERIAL,
-    ],
+    values: [SpellComponent.VERBAL, SpellComponent.MATERIAL],
     material: {
       en: "A small feather or piece of down",
       fr: "Une petite plume ou un morceau de duvet",
@@ -1119,11 +1124,7 @@ export const ILLUSORY_SCRIPT: Spell = {
   ritual: true,
   range: 0,
   components: {
-    values: [
-      SpellComponent.VERBAL,
-      SpellComponent.SOMMATIC,
-      SpellComponent.MATERIAL,
-    ],
+    values: [SpellComponent.SOMMATIC, SpellComponent.MATERIAL],
     material: {
       en: "A lead-based ink worth at least 10 gp, which the spell consumes",
       fr: "Une encre à base de plomb d'une valeur d'au moins 10gp, que le sort consomme",
@@ -1719,6 +1720,7 @@ export const WRATHFUL_SMITE: Spell = {
   source: Source.PLAYER_HANDBOOK,
   edition: 2014,
   available: [ClassName.PALADIN],
+  damage: { type: DamageType.PSYCHIC, value: { amount: 1, dieValue: 6 } },
 };
 
 export const FIRST_LEVEL_SPELLS_2014: Spell[] = [
