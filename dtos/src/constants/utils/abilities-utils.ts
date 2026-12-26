@@ -1,8 +1,17 @@
-import { AbilityScores } from "~dtos/dto/character-dto";
+import { AbilityScore, AbilityScores } from "~dtos/dto/character-dto";
 import { Inventory } from "~dtos/dto/inventory";
 import { Ability } from "~dtos/enums/ability";
 import { getActiveEquipment } from "~dtos/utils/equipmentUtils";
 import Equipment from "../equipment/equipment";
+
+export const DEFAULT_ABILITY_MAX_SCORE = 20;
+
+function getCappedAbilityScore(
+  baseScore: number,
+  { bonus, maxScore = DEFAULT_ABILITY_MAX_SCORE }: AbilityScore,
+) {
+  return Math.min(baseScore + bonus, Math.max(baseScore, maxScore));
+}
 
 export function getTotalAbilityScore(
   ability: Ability,
@@ -32,7 +41,12 @@ export function getTotalAbilityScore(
 
   return Math.min(
     baseScore
-      ? Math.max(baseScore + bonus + (scoreModifier ?? 0) + stackingBonus, 1)
+      ? Math.max(
+          getCappedAbilityScore(baseScore, abilityScores[ability]) +
+            (scoreModifier ?? 0) +
+            stackingBonus,
+          1,
+        )
       : 0,
     30,
   );
@@ -56,7 +70,7 @@ export function getAbilitySetScore(
   ability: Ability,
   equippedItems: Inventory["items"],
 ) {
-  const setItems= equippedItems
+  const setItems = equippedItems
     .map((item) => getActiveEquipment(item))
     .filter((equipment): equipment is Equipment => !!equipment)
     .filter(

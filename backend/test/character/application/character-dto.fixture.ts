@@ -1,14 +1,20 @@
 import { CharacterDto } from 'src/character/application/dtos/character.dto';
-import { AbilityScores, Character } from 'src/character/domain/character';
+import { Character } from 'src/character/domain/character';
+import { AbilityScores } from '~dtos/dto/character-dto';
 import { Ability } from '~dtos/enums/ability';
 import { getAbilityBonuses } from '~dtos/utils/abilityBonusUtils';
+import { getAbilityMaxScore } from '~dtos/utils/optionEffectsUtils';
 
 function createAbilityScores(character: Character): AbilityScores {
   const bonuses = getAbilityBonuses(character);
   return Object.fromEntries(
     Object.values(Ability).map((ability) => [
       ability,
-      { ...character.abilityScores[ability], bonus: bonuses[ability] },
+      {
+        ...character.abilityScores[ability],
+        bonus: bonuses[ability],
+        maxScore: getAbilityMaxScore(character, ability),
+      },
     ]),
   ) as AbilityScores;
 }

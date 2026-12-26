@@ -10,7 +10,10 @@ import { Class } from '~dtos/types/character-class.type';
 import DamageTypeDefense from '~dtos/types/damage-type-defense.type';
 import { getAbilityBonuses } from '~dtos/utils/abilityBonusUtils';
 import { getClassesAndSubclasses } from '~dtos/utils/classNameUtils';
-import { getChosenOptionSkills } from '~dtos/utils/optionEffectsUtils';
+import {
+  getAbilityMaxScore,
+  getChosenOptionSkills,
+} from '~dtos/utils/optionEffectsUtils';
 import {
   findGlobalSpecies,
   mergeSpeciesFeatures,
@@ -36,7 +39,11 @@ export class CharacterStatsService {
     return Object.fromEntries(
       Object.values(Ability).map((ability) => [
         ability,
-        { ...character.abilityScores[ability], bonus: bonuses[ability] },
+        {
+          ...character.abilityScores[ability],
+          bonus: bonuses[ability],
+          maxScore: getAbilityMaxScore(character, ability),
+        },
       ]),
     ) as Record<Ability, AbilityScore>;
   }

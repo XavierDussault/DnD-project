@@ -1,4 +1,5 @@
 import { Skill, SKILLS } from "~dtos/constants/skills";
+import { DEFAULT_ABILITY_MAX_SCORE } from "~dtos/constants/utils/abilities-utils";
 import { Character } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
 import { BaseFeature } from "~dtos/types/character-class.type";
@@ -9,8 +10,6 @@ import {
 import { LimitedUse } from "~dtos/types/limited-use.type";
 import { getAllFeatureOwners } from "./actionsUtils";
 import { getChosenOptions } from "./commonUtils";
-
-const DEFAULT_ABILITY_MAX_SCORE = 20;
 
 type FeatureOwnerSource = Parameters<typeof getAllFeatureOwners>[0];
 
