@@ -416,7 +416,7 @@ export const WANDS_2014: Equipment[] = [
             ["16-20", "Vous lancez Bourrasque."],
             [
               "21-25",
-              "Vous lancez Détection des pensées sur la cible que vous avez choisie. Si vous n’avez pas pris une créature pour cible, vous subissez ld6 dégâts psychiques à la place.",
+              "Vous lancez Détection des pensées sur la cible que vous avez choisie. Si vous n’avez pas pris une créature pour cible, vous subissez 1d6 dégâts psychiques à la place.",
             ],
             ["26-30", "Vous lancez Nuage puant."],
             [
