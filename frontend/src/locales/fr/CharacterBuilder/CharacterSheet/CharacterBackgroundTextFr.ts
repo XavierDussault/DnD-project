@@ -23,6 +23,7 @@ export const CharacterBackgroundTextFr: CharacterBackgroundText = {
     names: BackgroundNameTextFr,
     feature: "Aptitude",
     featureNames: BackgroundFeatureNameTextFr,
+    suggestedCharacteristics: "Personnalités suggérées",
     noBackgroundFeature:
       "Votre aptitude d'historique de personnage s'affichera dans cette section une fois choisie.",
     skills: SkillNameTextFr,

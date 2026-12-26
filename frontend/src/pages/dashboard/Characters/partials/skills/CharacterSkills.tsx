@@ -23,7 +23,7 @@ export default function CharacterSkills({
 }: Props) {
   return (
     <div className="px-6.5 py-2.5 max-md:relative max-md:h-full md:relative md:p-0 lg:absolute lg:-top-px lg:left-56">
-      <section className="md:-mr-1.25 md:w-90.25 md:h-191.25 md:py-3.25 lg:w-67 flex flex-col max-md:relative max-md:h-full max-md:overflow-hidden md:px-5 lg:py-0">
+      <section className="md:-mr-1.25 md:w-90.25 md:h-191.25 md:py-3.25 lg:w-67 flex flex-col max-md:relative max-md:h-full max-md:overflow-hidden md:px-5">
         <div className="absolute inset-0 overflow-hidden">
           <LongFrame className="size-full" />
         </div>
@@ -35,7 +35,7 @@ export default function CharacterSkills({
             <div className="w-7.5" role="columnheader">
               <abbr
                 aria-hidden="true"
-                title="Proficiency"
+                title={text.proficiency}
                 className="font-roboto-condensed text-[10px] font-bold uppercase text-[#75838b]"
               >
                 {text.proficiencyAbbreviation}
@@ -44,7 +44,7 @@ export default function CharacterSkills({
             <div className="px-1.25 w-10 py-0" role="columnheader">
               <abbr
                 aria-hidden="true"
-                title="Modifier"
+                title={text.modifier}
                 className="font-roboto-condensed text-[10px] font-bold uppercase text-[#75838b]"
               >
                 {text.modifierAbbreviation}
@@ -62,7 +62,7 @@ export default function CharacterSkills({
             </div>
           </div>
           <div
-            className="max-h-175 overflow-y-auto max-md:max-h-full max-md:min-h-0 max-md:flex-1"
+            className="max-h-172 overflow-y-auto max-md:max-h-full max-md:min-h-0 max-md:flex-1"
             role="rowgroup"
           >
             {SKILLS.sort((a, b) =>

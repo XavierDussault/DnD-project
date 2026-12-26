@@ -39,7 +39,7 @@ export const WeaponsTextFr: WeaponsText = {
   [WeaponGroupName.WHIP]: "Fouet",
   [WeaponGroupName.LONGBOW]: "Arc long",
   [WeaponGroupName.RAPIER]: "Rapière",
-  [WeaponGroupName.SHORTBOW]: "Arc cout",
+  [WeaponGroupName.SHORTBOW]: "Arc court",
   [WeaponGroupName.SLING]: "Fronde",
   [WeaponGroupName.LIGHT_CROSSBOW]: "Arbalète légère",
   [WeaponGroupName.HAND_CROSSBOW]: "Arbalète de poing",

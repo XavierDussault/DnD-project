@@ -41,37 +41,18 @@ export default function BackgroundSlideoverContent({
         background={featureReferenceBackground}
         text={text}
       />
+      <h2>{featureTitle}</h2>
+      <div>
+        {description?.paragraphs.map((paragraph, index) => {
+          const key = `backgroundFeature-slideover-paragraph-${lang}${index}`;
+          return <Paragraph key={key} paragraph={paragraph} />;
+        })}
+      </div>
       {featureReferenceBackground.name ===
-      characteristicsReferenceBackground?.name ? (
+        characteristicsReferenceBackground?.name && (
         <div>
-          <div>
-            {description?.paragraphs.map((paragraph, index) => {
-              const key = `backgroundDescription-slideover-paragraph-${lang}${index}`;
-              return <Paragraph key={key} paragraph={paragraph} />;
-            })}
-          </div>
           <div className="my-4 h-px bg-[#eaeaea]"></div>
-          <blockquote>
-            <p className="uppercase">
-              <strong>{featureTitle}</strong>
-            </p>
-            <p>
-              Since you come from the ranks of the common folk, you fit in among
-              them with ease. You can find a place to hide, rest, or recuperate
-              among other commoners, unless you have shown yourself to be a
-              danger to them. They will shield you from the law or anyone else
-              searching for you, though they will not risk their lives for you.
-            </p>
-          </blockquote>
-          <div className="my-4 h-px bg-[#eaeaea]"></div>
-
-          <h5>Suggested Characteristics</h5>
-          <p>
-            A folk hero is one of the common people, for better or for worse.
-            Most folk heroes look on their humble origins as a virtue, not a
-            shortcoming, and their home communities remain very important to
-            them.
-          </p>
+          <h5>{text.suggestedCharacteristics}</h5>
           {Object.keys(text.traits).map((trait) => (
             <CharacteristicTable
               key={trait}
@@ -90,16 +71,6 @@ export default function BackgroundSlideoverContent({
               mode={DisplayMode.COMPACT}
             />
           ))}
-        </div>
-      ) : (
-        <div>
-          <h2>{featureTitle}</h2>
-          <div>
-            {description?.paragraphs.map((paragraph, index) => {
-              const key = `backgroundFeature-slideover-paragraph-${lang}${index}`;
-              return <Paragraph key={key} paragraph={paragraph} />;
-            })}
-          </div>
         </div>
       )}
     </>

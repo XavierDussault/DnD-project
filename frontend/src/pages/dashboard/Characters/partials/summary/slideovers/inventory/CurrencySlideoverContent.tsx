@@ -44,7 +44,7 @@ export default function CurrencySlideoverContent({
             mode={DisplayMode.COMPACT}
           />
           <div className="ct-currency-pane__editor ct-currency-pane__editor--lifestyleid ct-currency-pane__editor--select">
-            <h2 className="ct-sidebar__subheading">Lifestyle Expenses</h2>
+            <h2 className="ct-sidebar__subheading">{text.lifestyleExpenses}</h2>
             <div>
               <BackgroundCharacteristicSelect
                 type="lifestyle"

@@ -89,10 +89,11 @@ export const CharacterInventoryTextFr: CharacterInventoryText = {
   hideContents: "Masquer le contenu",
   manageCoins: "Gérer les pièces",
   myCoins: "Mes pièces",
+  lifestyleExpenses: "Dépenses liées au style de vie",
   attunedItems: "Objets harmonisés",
   itemsRequiringAttunement: "Objets nécessitant une harmonisation",
   noItemsToAttune:
-    "Les objets auxquels vous pouvez vous harmoniser s'afficheront ici lorsque vous les activerrez.",
+    "Les objets auxquels vous pouvez vous harmoniser s'afficheront ici lorsque vous les activerez.",
   chooseItem: "Choisissez un item de la liste à droite",
   equipmentCard: EquipmentCardTextFr,
   otherPossessions: "Autres possessions",

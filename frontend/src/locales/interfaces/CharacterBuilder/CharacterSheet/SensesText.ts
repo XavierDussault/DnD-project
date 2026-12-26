@@ -1,6 +1,7 @@
 import SightTypeText from "./SightTypeText";
 
 export default interface SensesText {
+  manage: string;
   senses: string;
   additionalSenses: string;
   passivePerception: string;

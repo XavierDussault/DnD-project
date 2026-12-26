@@ -23,6 +23,7 @@ export default interface ArmorClassText {
     sourceLabels: {
       none: string;
       unarmoredDefense: string;
+      draconicResilience: string;
       defense: string;
     };
     form: {

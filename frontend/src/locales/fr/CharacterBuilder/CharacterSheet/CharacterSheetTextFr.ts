@@ -1,4 +1,6 @@
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
+import { CharacterClassTextFr } from "../../Character/CharacterClassTextFr";
+import { SpeciesNameTextFr } from "../Species/SpeciesNameTextFr";
 import { AbilitiesTextFr } from "./AbilitiesTextFr";
 import { ActionsTextFr } from "./ActionsTextFr";
 import { ArmorClassTextFr } from "./ArmorClassTextFr";
@@ -22,6 +24,12 @@ import { SkillsTextFr } from "./SkillsTextFr";
 import { SpeedTextFr } from "./SpeedTextFr";
 
 export const CharacterSheetTextFr: CharacterSheetText = {
+  baseInfos: {
+    dead: HitPointsTextFr.dead,
+    levelAbbreviation: "NIV",
+    speciesNames: SpeciesNameTextFr,
+    classNames: CharacterClassTextFr,
+  },
   hitPoints: HitPointsTextFr,
   proficiencyBonus: ProficiencyBonusTextFr,
   heroicInspiration: HeroicInspirationTextFr,

@@ -16,6 +16,12 @@ type UpdateFieldMap = {
   Truesight: "range" | "notes";
 };
 
+const PASSIVE_SENSES = [
+  "passivePerception",
+  "passiveInvestigation",
+  "passiveInsight",
+] as const;
+
 interface Props {
   readonly passiveSkills: {
     passivePerception: number;
@@ -71,6 +77,14 @@ export default function SensesSlideoverContent({
       characterSight[sightType] > 0,
   );
 
+  const customizableSenses = [
+    ...PASSIVE_SENSES.map((sense) => ({ sense, valueField: "score" as const })),
+    ...Object.values(SightType).map((sense) => ({
+      sense,
+      valueField: "range" as const,
+    })),
+  ];
+
   return (
     <>
       <div className="mt-2.5 border-t border-theme-1/60 pt-2.5">
@@ -85,10 +99,7 @@ export default function SensesSlideoverContent({
               <span className="mr-1.25">{`${text[passiveSkill]}:`}</span>
               <span className="font-roboto-condensed text-sm font-bold">
                 <span className="text-[#12181c]">
-                  <span>
-                    {characterSheet.senses[passiveSkill]?.score ??
-                      passiveSkillData}
-                  </span>
+                  <span>{passiveSkillData}</span>
                 </span>
               </span>
               {characterSheet.senses[passiveSkill]?.notes && (
@@ -130,7 +141,7 @@ export default function SensesSlideoverContent({
       <CustomizableSection title={text.form.customizationTitle}>
         <div className="mt-1.25 mb-2.5 border border-[#eaeaea] bg-[#f9f9f9] p-2.5">
           <div className="flex flex-col gap-2">
-            {Object.entries(characterSheet.senses).map(([sense, senseData]) => (
+            {customizableSenses.map(({ sense, valueField }) => (
               <div className="flex flex-wrap" key={sense}>
                 <div className="mb-0.5 w-full text-[11px] font-bold">
                   {text.sightsTypes[sense as SightType] ??
@@ -138,22 +149,22 @@ export default function SensesSlideoverContent({
                 </div>
                 <div className="flex-1">
                   <InputField
-                    name={`senses.${sense}.range`}
+                    name={`senses.${sense}.${valueField}`}
                     type="number"
                     className="px-2.5 py-1.5"
                     containerClassName="m-0"
                     onBlur={(e) =>
                       updateCharacterSheet(
-                        sense as keyof CharacterSheet["senses"],
-                        "range",
+                        sense,
+                        valueField,
                         e.currentTarget.value,
                       )
                     }
                     min={0}
-                    max={"range" in senseData ? 10000 : 50}
+                    max={valueField === "range" ? 10000 : 50}
                     step={1}
                     placeholder={
-                      "range" in senseData
+                      valueField === "range"
                         ? text.form.distance
                         : text.form.scorePlaceholder
                     }
@@ -167,7 +178,7 @@ export default function SensesSlideoverContent({
                     containerClassName="m-0"
                     onBlur={(e) =>
                       updateCharacterSheet(
-                        sense as keyof CharacterSheet["senses"],
+                        sense,
                         "notes",
                         e.currentTarget.value,
                       )

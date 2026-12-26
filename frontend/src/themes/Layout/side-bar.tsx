@@ -2,7 +2,7 @@ import "@/assets/css/vendors/simplebar.css";
 import Icon from "@/assets/images/favicon.svg?react";
 import Lucide from "@/components/Base/Lucide";
 import clsx from "clsx";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
 import SimpleBar from "simplebar-react";
@@ -180,7 +180,7 @@ function SideBar({
       >
         <ul className="scrollable relative">
           {formattedMenuGroups.map((menuGroup, menuKey) => (
-            <>
+            <Fragment key={`group-menu-${menuKey as unknown as string}`}>
               {menuGroup.title && (
                 <li
                   className={clsx([
@@ -190,7 +190,6 @@ function SideBar({
                     "group-[.side-menu--collapsed]:xl:before:text-slate-500/80 group-[.side-menu--collapsed]:xl:before:transition-opacity group-[.side-menu--collapsed]:xl:before:duration-100 group-[.side-menu--collapsed]:xl:before:content-['...']",
                     "group-[.side-menu--collapsed.side-menu--on-hover]:xl:text-slate-500/80 group-[.side-menu--collapsed.side-menu--on-hover]:xl:before:opacity-0",
                   ])}
-                  key={`group-menu-${menuKey as unknown as string}`}
                 >
                   {menuGroup.title}
                 </li>
@@ -203,7 +202,7 @@ function SideBar({
                   setFormattedMenuGroups={setFormattedMenuGroups}
                 />
               ))}
-            </>
+            </Fragment>
           ))}
         </ul>
 

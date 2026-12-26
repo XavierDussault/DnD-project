@@ -8,6 +8,7 @@ import { Character } from "~dtos/dto/character-dto";
 import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { Inventory } from "~dtos/dto/inventory";
 import { SightType } from "~dtos/enums/sight-type";
+import { getFeatPassiveSkillBonus } from "~dtos/utils/featUtils";
 import useCharacterSights from "../../hooks/useCharacterSights";
 import useSkillModifier from "../../hooks/useSkillModifier";
 import { useSlideoverManager } from "../slideover/useSlideoverManager";
@@ -54,21 +55,31 @@ export default function CharacterSenses({
     return modifier;
   };
 
-  const passivePerception = addPassiveAdvantageDisadvantage(
-    10 + perceptionModifier,
-    hasPerceptionAdvantage,
-    hasPerceptionDisadvantage,
-  );
-  const passiveInsight = addPassiveAdvantageDisadvantage(
-    10 + insightModifier,
-    hasInsightAdvantage,
-    hasInsightDisadvantage,
-  );
-  const passiveInvestigation = addPassiveAdvantageDisadvantage(
-    10 + investigationModifier,
-    hasInvestigationAdvantage,
-    hasInvestigationDisadvantage,
-  );
+  const passivePerception =
+    characterSheet.senses.passivePerception.score ??
+    addPassiveAdvantageDisadvantage(
+      10 +
+        perceptionModifier +
+        getFeatPassiveSkillBonus(character, PERCEPTION.name),
+      hasPerceptionAdvantage,
+      hasPerceptionDisadvantage,
+    );
+  const passiveInsight =
+    characterSheet.senses.passiveInsight.score ??
+    addPassiveAdvantageDisadvantage(
+      10 + insightModifier + getFeatPassiveSkillBonus(character, INSIGHT.name),
+      hasInsightAdvantage,
+      hasInsightDisadvantage,
+    );
+  const passiveInvestigation =
+    characterSheet.senses.passiveInvestigation.score ??
+    addPassiveAdvantageDisadvantage(
+      10 +
+        investigationModifier +
+        getFeatPassiveSkillBonus(character, INVESTIGATION.name),
+      hasInvestigationAdvantage,
+      hasInvestigationDisadvantage,
+    );
 
   const sensesDisplay = () => {
     const senses: string[] = [];
@@ -78,7 +89,7 @@ export default function CharacterSenses({
         const range =
           characterSheet.senses[sight].range || characterSight[sight];
         if (range) {
-          senses.push(`${text.sightsTypes[sight]} ${range} ft.`);
+          senses.push(`${text.sightsTypes[sight]} ${range} ${text.feet}`);
         }
       });
     }
@@ -173,7 +184,7 @@ export default function CharacterSenses({
           )}
         </div>
         <div className="md:bottom-1.25 mt-auto text-center font-roboto-condensed text-sm font-bold uppercase md:absolute md:inset-x-0 md:flex md:justify-center md:bg-none md:p-0 md:text-[13px]">
-          <Tippy content="Manage" className="inline-flex items-center">
+          <Tippy content={text.manage} className="inline-flex items-center">
             <span className="align-middlen relative inline-flex cursor-pointer">
               {text.senses}
             </span>

@@ -7,6 +7,7 @@ import { ToolsTextEn } from "../Equipment/ToolsTextEn";
 import { WeaponsTextEn } from "../Equipment/WeaponsTextEn";
 
 export const ProficienciesTextEn: ProficienciesText = {
+  manage: "Manage",
   proficienciesAndTraining: "Proficiencies & Training",
   none: "None",
   armor: "Armor",

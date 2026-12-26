@@ -21,7 +21,7 @@ export default function TabletSizeSheet({
       content: (
         <div>
           <CharacterAbilities character={character} text={text.abilities} />
-          <div className="mt-5 flex justify-between">
+          <div className="mt-5 flex justify-evenly">
             <div>
               <CharacterSavingThrows
                 character={character}
