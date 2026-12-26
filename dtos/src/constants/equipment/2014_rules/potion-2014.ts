@@ -11,7 +11,7 @@ const base = (
   descriptionFr: string[],
 ) => ({
   rarity,
-  image:"https://www.dndbeyond.com/attachments/2/667/potion.jpg",
+  image: 'https://www.dndbeyond.com/attachments/2/667/potion.jpg',
   canStack: true,
   weight: 0,
   equipmentType: EquipmentType.POTION,
@@ -444,7 +444,7 @@ export const POTIONS_2014: Equipment[] = [
   },
   {
     ...base(
-      Rarity.VERY_RARE,
+      Rarity.UNCOMMON,
       [
         'You can breathe underwater for 1 hour after drinking this potion. Its cloudy green fluid smells of the sea and has a jellyfish-like bubble floating in it.',
       ],

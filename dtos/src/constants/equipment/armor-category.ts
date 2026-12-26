@@ -4,7 +4,11 @@ import { MoneyType } from "~dtos/enums/money-type";
 import { SkillName } from "~dtos/enums/skill-name";
 import ArmorCategory from "~dtos/types/armor-category.type";
 
-const STEALTH_DISADVANTAGE = { name: SkillName.STEALTH, en:"with armor worn", fr:"avec l'armure portée" };
+const STEALTH_DISADVANTAGE = {
+  name: SkillName.STEALTH,
+  en: "with armor worn",
+  fr: "avec l'armure portée",
+};
 
 export const BREASTPLATE: ArmorCategory = {
   name: ArmorCategoryName.BREASTPLATE,
@@ -271,7 +275,7 @@ export const SPIKED_ARMOR: ArmorCategory = {
   armorClass: 14,
   weight: 45,
   cost: { value: 75, currency: MoneyType.GOLD },
-  skillDisadvantage: [],
+  skillDisadvantage: [STEALTH_DISADVANTAGE],
   descriptionEn: {
     paragraphs: [
       {

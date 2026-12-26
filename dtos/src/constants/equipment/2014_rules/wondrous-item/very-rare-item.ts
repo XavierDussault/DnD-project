@@ -294,12 +294,24 @@ export const VERY_RARE_ITEMS: Equipment[] = [
   {
     ...base(
       [
+        "The typical crystal ball, a very rare item, is about 6 inches in diameter. While touching it, you can cast the Scrying spell (save DC 17) with it.",
+      ],
+      [
+        "La boule de cristal classique, objet très rare, mesure environ 6 pouces de diamètre. En la touchant, vous pouvez lancer le sort Scrutation (jet de sauvegarde DC 17).",
+      ],
+      true,
+    ),
+    name: EquipmentName.CRYSTAL_BALL,
+    spells: [{ name: SpellName.SCRYING, cost: 1, dc: 17 }],
+  },
+  {
+    ...base(
+      [
         "These iron horseshoes come in a set of four. While all four shoes are affixed to the hooves of a horse or similar creature, they allow the creature to move normally while floating 4 inches above the ground. This effect means the creature can cross or stand above non-solid or unstable surfaces, such as water or lava. The creature leaves no tracks and ignores difficult terrain. In addition, the creature can move at normal speed for up to 12 hours a day without suffering exhaustion from a forced march.",
       ],
       [
         "Ces fers à cheval en fer sont vendus par lot de quatre. Fixés aux sabots d'un cheval ou d'une créature similaire, ils lui permettent de se déplacer normalement tout en flottant à une dizaine de centimètres du sol. Ainsi, la créature peut traverser ou se tenir au-dessus de surfaces instables ou non solides, comme l'eau ou la lave. Elle ne laisse aucune trace et ignore les terrains difficiles. De plus, elle peut se déplacer à vitesse normale jusqu'à 12 heures par jour sans ressentir de fatigue due à une marche forcée.",
       ],
-      true,
     ),
     name: EquipmentName.HORSESHOES_OF_A_ZEPHYR,
   },

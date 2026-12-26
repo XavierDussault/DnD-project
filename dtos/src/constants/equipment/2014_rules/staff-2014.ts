@@ -308,7 +308,7 @@ export const STAFFS_2014: Equipment[] = [
   },
   {
     ...base(
-      Rarity.RARE,
+      Rarity.VERY_RARE,
       [
         "This staff can be wielded as a magic Quarterstaff that grants a +3 bonus to attack rolls and damage rolls made with it.",
         "The staff has 10 charges. When you hit with a melee attack using it, you can expend up to 3 charges. For each charge you expend, the target takes an extra 1d6 Force damage.",

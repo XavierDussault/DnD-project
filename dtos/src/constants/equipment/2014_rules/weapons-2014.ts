@@ -343,7 +343,7 @@ export const WEAPONS_2014: Weapon[] = [
   },
   {
     ...base(
-      Rarity.LEGENDARY,
+      Rarity.RARE,
       [
         "You gain a +1 bonus to attack rolls and damage rolls made with this magic weapon. The bonus increases to +3 when you use the weapon to attack a Construct.",
         "When you roll a 20 on an attack roll made with this weapon, the target takes an extra 7 Bludgeoning damage, or 14 Bludgeoning damage if it’s a Construct. If a Construct has 25 Hit Points or fewer after taking this damage, it is destroyed.",
@@ -378,20 +378,6 @@ export const WEAPONS_2014: Weapon[] = [
       recharge: SlotRecharge.DAY,
       rechargeAmount: rechargeChargesBasedOnDiceRoll(3),
     },
-  },
-  {
-    ...base(
-      Rarity.LEGENDARY,
-      [
-        "While wearing this armor, you gain a +1 bonus to Armor Class. You can also take a Bonus Action to cause the armor to assume the appearance of a normal set of clothing or some other kind of armor. You decide what it looks like—including color, style, and accessories—but the armor retains its normal bulk and weight. The illusory appearance lasts until you use this property again or doff the armor.",
-      ],
-      [
-        "Lorsque vous portez cette armure, vous gagnez un bonus de +1 à la Classe d'Armure. Vous pouvez également utiliser une action bonus pour faire en sorte que l'armure prenne l'apparence d'un ensemble normal de vêtements ou d'un autre type d'armure. Vous décidez de son apparence, y compris la couleur, le style et les accessoires, mais l'armure conserve son volume et son poids normaux. L'apparence illusoire dure jusqu'à ce que vous utilisiez à nouveau cette propriété ou que vous enleviez l'armure.",
-      ],
-      LONGSWORD,
-    ),
-    name: EquipmentName.GLAMOURED_STUDDED_LEATHER,
-    armorClassBonus: 1,
   },
   {
     ...base(

@@ -300,7 +300,7 @@ export const ADVENTURING_GEARS_2014: Equipment[] = [
       ],
     ),
     name: EquipmentName.BLANKET,
-    weight: 0,
+    weight: 3,
     cost: { value: 5, currency: MoneyType.SILVER },
   },
   {
@@ -1013,7 +1013,7 @@ export const ADVENTURING_GEARS_2014: Equipment[] = [
       ],
     ),
     name: EquipmentName.PITON,
-    weight: 0.025,
+    weight: 0.25,
     cost: { value: 5, currency: MoneyType.COPPER },
   },
   {

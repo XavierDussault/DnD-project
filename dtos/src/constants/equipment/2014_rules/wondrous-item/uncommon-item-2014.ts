@@ -322,7 +322,6 @@ export const UNCOMMON_ITEMS: Equipment[] = [
         "Ce balai en bois, qui pèse 3 livres, fonctionne comme un balai ordinaire jusqu'à ce que vous vous teniez à califourchon dessus et prononciez son mot de commande. Il se met alors à léviter sous vous et vous pouvez vous en servir pour voler. Sa vitesse de vol est de 50 pieds. Il peut transporter jusqu'à 400 livres, mais sa vitesse de vol est réduite à 30 pieds lorsqu'il transporte plus de 90 kg. Le balai cesse de léviter lorsque vous atterrissez.",
         "Vous pouvez envoyer le balai se déplacer seul vers une destination située à moins de 1 mile de vous si vous prononcez le mot de commande, nommez le lieu et connaissez cet endroit. Le balai revient vers vous lorsque vous prononcez un autre mot de commande, à condition qu'il se trouve toujours à moins de 1,6 km de vous.",
       ],
-      true,
     ),
     name: EquipmentName.BROOM_OF_FLYING,
     weight: 3,
@@ -395,18 +394,6 @@ export const UNCOMMON_ITEMS: Equipment[] = [
     ),
     name: EquipmentName.CLOAK_OF_THE_MANTA_RAY,
     grantsSpeedType: { speed: 60, type: SpeedType.SWIMMING },
-  },
-  {
-    ...base(
-      [
-        "The typical crystal ball, a very rare item, is about 6 inches in diameter. While touching it, you can cast the Scrying spell (save DC 17) with it.",
-      ],
-      [
-        "La boule de cristal classique, objet très rare, mesure environ 6 pouces de diamètre. En la touchant, vous pouvez lancer le sort Scrutation (jet de sauvegarde DC 17).",
-      ],
-    ),
-    name: EquipmentName.CRYSTAL_BALL,
-    spells: [{ name: SpellName.SCRYING, cost: 1, dc: 17 }],
   },
   {
     ...base(
@@ -1180,12 +1167,11 @@ export const UNCOMMON_ITEMS: Equipment[] = [
   {
     ...base(
       [
-        "While you wear this pendant, you stabilize whenever you are dying at the start of your turn. In addition, whenever you roll a Hit Die to regain hit points, double the number of hit points it restores.",
+        "You must be proficient with wind instruments to use these pipes. They have 3 charges. You can use an action to play them and expend 1 charge to create an eerie, spellbinding tune. Each creature within 30 feet of you that hears you play must succeed on a DC 15 Wisdom saving throw or become frightened of you for 1 minute. If you wish, all creatures in the area that aren't hostile toward you automatically succeed on the saving throw. A creature that fails the saving throw can repeat it at the end of each of its turns, ending the effect on itself on a success. A creature that succeeds on its saving throw is immune to the effect of these pipes for 24 hours. The pipes regain 1d3 expended charges daily at dawn.",
       ],
       [
-        "Lorsque vous portez ce pendentif, vous êtes stabilisé lorsque vous êtes sur le point de mourir au début de votre tour. De plus, chaque fois que vous lancez un dé de vie pour récupérer des points de vie, doublez le nombre de points de vie restaurés.",
+        "Vous devez maîtriser les instruments à vent pour utiliser cette flûte. Elle possède 3 charges. Vous pouvez utiliser une action pour en jouer et dépenser 1 charge afin de créer une mélodie étrange et envoûtante. Chaque créature située à 30 pieds ou moins de vous et qui vous entend jouer doit réussir un jet de sauvegarde de Sagesse DD 15 ou être effrayée par vous pendant 1 minute. Si vous le souhaitez, toutes les créatures de la zone qui ne vous sont pas hostiles réussissent automatiquement le jet de sauvegarde. Une créature qui échoue peut recommencer le jet de sauvegarde à la fin de chacun de ses tours et met fin à l'effet en cas de réussite. Une créature qui réussit son jet de sauvegarde est immunisée contre l'effet de cette flûte pendant 24 heures. La flûte récupère 1d3 charges dépensées chaque jour à l'aube.",
       ],
-      true,
     ),
     name: EquipmentName.PIPES_OF_HAUNTING,
     uses: {
@@ -1424,6 +1410,7 @@ export const UNCOMMON_ITEMS: Equipment[] = [
         "Lorsque vous portez ces bottes, votre vitesse de vol est égale à votre vitesse de marche. Vous pouvez voler jusqu'à 4 heures d'affilée ou en plusieurs vols plus courts, chaque vol durant au minimum 1 minute. Si vous êtes en vol lorsque la durée maximale est atteinte, vous descendez à une vitesse de 30 pieds par tour jusqu'à l'atterrissage.",
         "Les bottes récupèrent 2 heures de capacité de vol pour chaque période de 12 heures où elles ne sont pas utilisées.",
       ],
+      true,
     ),
     name: EquipmentName.WINGED_BOOTS,
     mirrorWalkSpeed: SpeedType.FLYING,

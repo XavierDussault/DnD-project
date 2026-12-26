@@ -232,6 +232,7 @@ export const LEGENDARY_ITEMS: Equipment[] = [
       [
         "En touchant cet orbe de cristal, vous pouvez lancer le sort Scrutation (jet de sauvegarde DC 17). De plus, vous pouvez lancer le sort Détection de la pensée (jet de sauvegarde DC 17) en ciblant les créatures visibles à moins de 30 pieds du capteur du sort. Vous n'avez pas besoin de vous concentrer sur ce sort Détection de la pensée pour le maintenir actif, mais il prend fin si le sort Scrutation prend fin.",
       ],
+      true,
     ),
     name: EquipmentName.CRYSTAL_BALL_OF_MIND_READING,
     spells: [
@@ -247,6 +248,7 @@ export const LEGENDARY_ITEMS: Equipment[] = [
       [
         "En touchant cet orbe de cristal, vous pouvez lancer le sort Scrutation (jet de sauvegarde DC 17). De plus, vous pouvez communiquer télépathiquement avec les créatures visibles à moins de 30 pieds du capteur du sort. Vous pouvez également lancer le sort Suggestion (jet de sauvegarde DC 17) à travers ce capteur sur l'une de ces créatures. Vous n'avez pas besoin de vous concentrer sur Suggestion pour la maintenir, mais elle prend fin si Scrutation se termine. Vous ne pouvez pas relancer Suggestion de cette manière avant l'aube suivante.",
       ],
+      true,
     ),
     name: EquipmentName.CRYSTAL_BALL_OF_TELEPATHY,
     uses: { amount: 1, recharge: SlotRecharge.DAY, rechargeAmount: "all" },
@@ -263,6 +265,7 @@ export const LEGENDARY_ITEMS: Equipment[] = [
       [
         "En touchant cet orbe de cristal, vous pouvez lancer le sort Divination (jet de sauvegarde DC 17). De plus, vous disposez de Truesight avec une portée de 120 pieds centrée sur le capteur du sort.",
       ],
+      true,
     ),
     name: EquipmentName.CRYSTAL_BALL_OF_TRUE_SEEING,
     spells: [{ name: SpellName.SCRYING, cost: 0, dc: 17 }],
@@ -527,7 +530,6 @@ export const LEGENDARY_ITEMS: Equipment[] = [
         "Cette substance visqueuse, d'un blanc laiteux, peut former une liaison adhésive permanente entre deux objets quelconques. Elle doit être conservée dans un bocal ou un flacon dont l'intérieur a été enduit d'une huile lubrifiante. Lorsqu'on en trouve, un récipient contient 1d6 + 1 once.",
         "Une once de colle suffit pour couvrir une surface de 30 cm de côté. La colle prend en une minute. Une fois sèche, la liaison ne peut être rompue qu'à l'aide d'un solvant universel, d'huile d'éther ou d'un sortilège.",
       ],
-      true,
     ),
     name: EquipmentName.SOVEREIGN_GLUE,
   },
@@ -575,7 +577,6 @@ export const LEGENDARY_ITEMS: Equipment[] = [
           ],
         ),
       ],
-      true,
     ),
     name: EquipmentName.SPHERE_OF_ANNIHILATION,
   },

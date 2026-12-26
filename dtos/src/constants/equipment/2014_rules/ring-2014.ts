@@ -583,12 +583,12 @@ export const RINGS_2014: Equipment[] = [
   },
   {
     ...base(
-      Rarity.RARE,
+      Rarity.LEGENDARY,
       [
         "While wearing this ring, you can expend 1 of its 3 charges to cast Wish from it. The ring becomes nonmagical when you use the last charge.",
       ],
       [
-        "While wearing this ring, you can expend 1 of its 3 charges to cast Wish from it. The ring becomes nonmagical when you use the last charge.",
+        "Lorsque vous portez cet anneau, vous pouvez dépenser 1 de ses 3 charges pour lancer le sort Souhait. L'anneau perd sa magie lorsque vous utilisez la dernière charge.",
       ],
       false,
     ),
