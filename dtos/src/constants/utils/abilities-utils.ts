@@ -32,22 +32,17 @@ export function getTotalAbilityScore(
     return Math.min(overrideScore + bonus + stackingBonus, 30);
   }
 
-  if (setScore > 0) {
-    return Math.min(
-      setScore + bonus + (scoreModifier ?? 0) + stackingBonus,
-      30,
-    );
+  const naturalScore = baseScore
+    ? getCappedAbilityScore(baseScore, abilityScores[ability])
+    : 0;
+  const score = Math.max(naturalScore, setScore);
+
+  if (!score) {
+    return 0;
   }
 
   return Math.min(
-    baseScore
-      ? Math.max(
-          getCappedAbilityScore(baseScore, abilityScores[ability]) +
-            (scoreModifier ?? 0) +
-            stackingBonus,
-          1,
-        )
-      : 0,
+    Math.max(score + (scoreModifier ?? 0) + stackingBonus, 1),
     30,
   );
 }

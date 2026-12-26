@@ -128,10 +128,34 @@ describe('equipment bonuses', () => {
       expected: 24,
     },
     {
-      score: { baseScore: 10, bonus: 0 },
+      score: { baseScore: 18, bonus: 2 },
       items: [EquipmentName.BELT_OF_HILL_GIANT_STRENGTH],
       expected: 21,
     },
+    {
+      score: { baseScore: 18, bonus: 8, maxScore: 24 },
+      items: [EquipmentName.BELT_OF_HILL_GIANT_STRENGTH],
+      expected: 24,
+    },
+    {
+      score: { baseScore: 18, bonus: 2, scoreModifier: 1 },
+      items: [EquipmentName.BELT_OF_HILL_GIANT_STRENGTH],
+      expected: 22,
+    },
+    {
+      score: { baseScore: 18, bonus: 2 },
+      items: [
+        EquipmentName.BELT_OF_HILL_GIANT_STRENGTH,
+        EquipmentName.HAMMER_OF_THUNDERBOLTS,
+      ],
+      expected: 25,
+    },
+    {
+      score: { bonus: 2 },
+      items: [EquipmentName.BELT_OF_HILL_GIANT_STRENGTH],
+      expected: 21,
+    },
+    { score: { bonus: 2 }, items: [], expected: 0 },
   ])(
     'should return a strength of $expected with $score and $items',
     ({ score, items, expected }) => {
