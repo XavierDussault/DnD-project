@@ -117,7 +117,7 @@ export default function SensesSlideoverContent({
 
           {visibleVisionTypes.map((sightType) => {
             const displayValue =
-              characterSheet.senses[sightType]?.range ??
+              characterSheet.senses[sightType]?.range ||
               characterSight[sightType];
 
             return (
