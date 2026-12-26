@@ -94,6 +94,15 @@ function getUnarmoredDefenseBonus(
   return bonuses.length > 0 ? Math.max(...bonuses) : 0;
 }
 
+function getMagicItemArmorClassBonus(
+  { armorClassBonus = 0, armorClassBonusWithoutArmorOrShield = 0 }: Equipment,
+  hasArmorOrShield: boolean,
+) {
+  return hasArmorOrShield
+    ? armorClassBonus
+    : armorClassBonus + armorClassBonusWithoutArmorOrShield;
+}
+
 function getBestUnarmoredItem(items: Equipment[], minimumArmorClass: number) {
   return items.reduce<Equipment | undefined>(
     (best, item) =>
@@ -153,11 +162,14 @@ export function getArmorClassBreakdown(
     0,
   );
 
-  const magicBonus = otherMagicItems.reduce((total, item) => {
-    return total + (item?.armorClassBonus ?? 0);
-  }, 0);
-
   const hasArmorEquipped = armorItems.length > 0;
+  const hasArmorOrShield = hasArmorEquipped || shieldItems.length > 0;
+  const magicBonus = otherMagicItems.reduce(
+    (total, item) =>
+      total + getMagicItemArmorClassBonus(item, hasArmorOrShield),
+    0,
+  );
+
   const unarmoredDefenseBonus = getUnarmoredDefenseBonus(
     character,
     shieldItems.length > 0,
@@ -278,7 +290,9 @@ export function getArmorClassBreakdown(
         key: "magicBonus",
         value: magicBonus,
         sources: getArmorSourceItems(
-          otherMagicItems.filter((item) => item.armorClassBonus),
+          otherMagicItems.filter((item) =>
+            getMagicItemArmorClassBonus(item, hasArmorOrShield),
+          ),
           lang,
           equipmentNames,
         ),

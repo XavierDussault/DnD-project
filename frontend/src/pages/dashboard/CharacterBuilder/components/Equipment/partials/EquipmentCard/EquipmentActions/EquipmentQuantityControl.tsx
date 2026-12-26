@@ -24,15 +24,22 @@ export default function EquipmentQuantityControl({
   mode = DisplayMode.REGULAR,
 }: Props) {
   return (
-    <div className="min-w-75 mb-2.5 flex w-full flex-col items-center justify-center xs:flex-row">
+    <div
+      className={`mb-2.5 flex w-full items-center justify-center ${
+        mode === DisplayMode.REGULAR
+          ? "min-w-75 flex-col xs:flex-row"
+          : "min-w-59 flex-row"
+      }`}
+    >
       <div
         className={clsx([
-          "flex w-full flex-col items-center justify-center xs:flex-row",
-          mode === DisplayMode.REGULAR ? "max-w-62.5" : "max-w-55.5",
+          "flex w-full items-center justify-center",
+          mode === DisplayMode.REGULAR
+            ? "max-w-62.5 flex-col xs:flex-row"
+            : "max-w-47.5 flex-row",
         ])}
       >
-        <div className="mr-1.25 font-bold">{label}</div>
-
+        <div className="mr-1.25 max-w-16 text-center font-bold">{label}</div>
         <div className="flex items-center">
           <button
             type="button"
@@ -87,10 +94,10 @@ export default function EquipmentQuantityControl({
         type="button"
         onClick={onSubmit}
         className={clsx([
-          "max-h-8.5 duration-50 inline-block rounded-sm border  text-[10px] uppercase text-white transition-all",
+          "max-h-8.5 duration-50 inline-block rounded-sm border uppercase text-white transition-all",
           mode === DisplayMode.REGULAR
-            ? "py-2.25 px-3.75 border-[#96bf6b] bg-[#96bf6b]"
-            : "bg-theme-1 px-2.5 py-1 *:border-theme-1",
+            ? "py-2.25 px-3.75 border-[#96bf6b] bg-[#96bf6b] text-[10px] "
+            : "duration-50 min-h-5.5 p-1.25 ml-1.25 inline-block cursor-pointer rounded-sm border border-theme-1 font-roboto text-[8px] uppercase text-theme-1 transition-all hover:bg-white hover:shadow-[0_0_2px_#e6e6e6]",
         ])}
       >
         {submitLabel}

@@ -32,7 +32,7 @@ export default function EquipmentActionsCompactSection({
   const { canAttuneMoreItems } = useCharacterEquippedItems(character);
 
   return (
-    <div className="relative mt-2.5 flex flex-wrap items-center justify-center gap-2 border-t border-[#eaeaea] pt-2.5">
+    <div className="relative mt-2.5 flex flex-wrap items-center justify-center gap-2 overflow-hidden border-t border-[#eaeaea] pt-2.5">
       <EquipmentQuantityField
         item={item}
         isReadonly={isReadonly}
@@ -40,7 +40,9 @@ export default function EquipmentActionsCompactSection({
         actions={actions}
         mode={DisplayMode.COMPACT}
       />
-      <EquipmentEquipAction item={item} labels={text} actions={actions} />
+      {!isReadonly && (
+        <EquipmentEquipAction item={item} labels={text} actions={actions} />
+      )}
       <EquipmentAttuneAction
         item={item}
         canAttuneMoreItems={canAttuneMoreItems}
