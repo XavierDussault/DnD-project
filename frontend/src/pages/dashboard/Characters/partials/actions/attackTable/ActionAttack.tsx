@@ -22,6 +22,8 @@ import { useFeatureAndTraitsSlideover } from "../../summary/slideovers/featuresA
 import AttackRow from "./AttackRow";
 import { SupportedResolvedAction } from "./AttackTable";
 
+const UNARMED_ACTION_NAMES = new Set(["Unarmed Strike", "Grapple Damage"]);
+
 interface Props {
   readonly character: Character;
   readonly equippedItems: Inventory["items"];
@@ -131,7 +133,7 @@ export default function ActionAttack({
     action.kind === "attack" && action.attack.reach ? "Reach" : undefined;
 
   const icon = useMemo(() => {
-    if (nameEn === "Unarmed Strike") {
+    if (UNARMED_ACTION_NAMES.has(nameEn)) {
       return <UnarmedStrike className="inline-block size-4 align-top" />;
     }
 
