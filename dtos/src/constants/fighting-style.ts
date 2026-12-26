@@ -1,18 +1,29 @@
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
+import { DamageType } from "~dtos/enums/damage-type";
 import { FightingStyleName } from "~dtos/enums/fighting-style-name";
+import { SightType } from "~dtos/enums/sight-type";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
 import { Source } from "~dtos/enums/source";
 import { TimeUnit } from "~dtos/enums/time-unit";
 import { ActionGrant } from "~dtos/types/action-grant";
 import { LimitedUse } from "~dtos/types/limited-use.type";
 import { OptionGroup } from "~dtos/types/options.type";
+import { Sighted } from "~dtos/types/sighted.type";
 import {
   getManeuversActionGrants,
   mapManeuver,
 } from "./subClasses/Fighter/fighterHelper";
 
-export interface FightingStyle {
+export type WeaponUsage = "ranged" | "singleOneHanded" | "thrown";
+
+export interface WeaponUsageBonus {
+  usage: WeaponUsage;
+  attackBonus?: number;
+  damageBonus?: number;
+}
+
+export interface FightingStyle extends Sighted {
   name: FightingStyleName;
   classes: ClassName[];
   source: Source;
@@ -21,12 +32,16 @@ export interface FightingStyle {
   actionGrants?: ActionGrant[];
   uses?: LimitedUse;
   options?: OptionGroup[];
+  weaponBonus?: WeaponUsageBonus;
+  armoredArmorClassBonus?: number;
+  cantripClass?: ClassName;
 }
 
 export const ARCHERY: FightingStyle = {
   name: FightingStyleName.ARCHERY,
   classes: [ClassName.FIGHTER, ClassName.RANGER],
   source: Source.PLAYER_HANDBOOK,
+  weaponBonus: { usage: "ranged", attackBonus: 2 },
   descriptionEn: {
     title: "Archery",
     content: [
@@ -45,6 +60,7 @@ export const BLESSED_WARRIOR: FightingStyle = {
   name: FightingStyleName.BLESSED_WARRIOR,
   classes: [ClassName.PALADIN],
   source: Source.TASHAS_CAULDRON_OF_EVERYTHING,
+  cantripClass: ClassName.CLERIC,
   descriptionEn: {
     title: "Blessed Warrior",
     content: [
@@ -63,6 +79,12 @@ export const BLIND_FIGHTING: FightingStyle = {
   name: FightingStyleName.BLIND_FIGHTING,
   classes: [ClassName.FIGHTER, ClassName.PALADIN, ClassName.RANGER],
   source: Source.TASHAS_CAULDRON_OF_EVERYTHING,
+  sight: {
+    [SightType.BLINDSIGHT]: 10,
+    [SightType.DARKVISION]: 0,
+    [SightType.TREMORSENSE]: 0,
+    [SightType.TRUESIGHT]: 0,
+  },
   descriptionEn: {
     title: "Blind Fighting",
     content: [
@@ -81,6 +103,7 @@ export const DEFENSE: FightingStyle = {
   name: FightingStyleName.DEFENSE,
   classes: [ClassName.FIGHTER, ClassName.PALADIN, ClassName.RANGER],
   source: Source.PLAYER_HANDBOOK,
+  armoredArmorClassBonus: 1,
   descriptionEn: {
     title: "Defense",
     content: ["While you are wearing armor, you gain a +1 bonus to AC."],
@@ -97,6 +120,7 @@ export const DRUIDIC_WARRIOR: FightingStyle = {
   name: FightingStyleName.DRUIDIC_WARRIOR,
   classes: [ClassName.RANGER],
   source: Source.TASHAS_CAULDRON_OF_EVERYTHING,
+  cantripClass: ClassName.DRUID,
   descriptionEn: {
     title: "Druidic Warrior",
     content: [
@@ -120,6 +144,7 @@ export const DUELING: FightingStyle = {
     ClassName.RANGER,
   ],
   source: Source.PLAYER_HANDBOOK,
+  weaponBonus: { usage: "singleOneHanded", damageBonus: 2 },
   descriptionEn: {
     title: "Dueling",
     content: [
@@ -253,6 +278,7 @@ export const THROWN_WEAPON_FIGHTING: FightingStyle = {
   name: FightingStyleName.THROWN_WEAPON_FIGHTING,
   classes: [ClassName.BARD, ClassName.FIGHTER, ClassName.RANGER],
   source: Source.PLAYER_HANDBOOK,
+  weaponBonus: { usage: "thrown", damageBonus: 2 },
   descriptionEn: {
     title: "Thrown Weapon Fighting",
     content: [
@@ -289,10 +315,28 @@ export const UNARMED_FIGHTING: FightingStyle = {
   name: FightingStyleName.UNARMED_FIGHTING,
   classes: [ClassName.FIGHTER],
   source: Source.TASHAS_CAULDRON_OF_EVERYTHING,
+  actionGrants: [
+    {
+      kind: "damage",
+      nameEn: "Grapple Damage",
+      nameFr: "Dégâts de lutte",
+      actionTime: TimeUnit.ACTION,
+      range: 5,
+      damage: {
+        type: DamageType.BLUDGEONING,
+        value: { amount: 1, dieValue: 4 },
+      },
+      shortDescriptionEn:
+        "At the start of each of your turns, one creature you are grappling can take 1d4 bludgeoning damage.",
+      shortDescriptionFr:
+        "Au début de chacun de vos tours, une créature que vous agrippez peut subir 1d4 dégâts contondants.",
+      isGranted: true,
+    },
+  ],
   descriptionEn: {
     title: "Unarmed Fighting",
     content: [
-      "Your unarmed strikes can deal bludgeoning damage equal to ld6 + your Strength modifier on a hit. If you aren't wielding any weapons or a shield when you make the attack roll, the d6 becomes a d8. At the start of each of your turns, you can deal ld4 bludgeoning damage to one creature grapled by you.",
+      "Your unarmed strikes can deal bludgeoning damage equal to 1d6 + your Strength modifier on a hit. If you aren't wielding any weapons or a shield when you make the attack roll, the d6 becomes a d8. At the start of each of your turns, you can deal 1d4 bludgeoning damage to one creature grapled by you.",
     ],
   },
   descriptionFr: {

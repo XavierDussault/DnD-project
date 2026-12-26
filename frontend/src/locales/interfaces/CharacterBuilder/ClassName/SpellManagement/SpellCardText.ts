@@ -44,6 +44,8 @@ export default interface SpellCardText {
       spells: string;
       pact: string;
       atWill: string;
+      ritual: string;
+      ki: string;
       charges: string;
       charge: string;
       recharge: string;

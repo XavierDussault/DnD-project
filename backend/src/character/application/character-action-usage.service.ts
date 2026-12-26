@@ -1,12 +1,9 @@
 import { SlotRecharge } from '~dtos/enums/slot-recharge';
 import { SpellSlotPoolType } from '~dtos/enums/spell-slot-pool-type';
 import { UpdateSpellSlotsRequest } from '~dtos/requests/character/update-spell-slots-request';
-import {
-  getAllFeatureOwners,
-  getOwnerFeature,
-  getTrackingKey,
-} from '~dtos/utils/actionsUtils';
-import { resolve } from '~dtos/utils/commonUtils';
+import { LimitedUse } from '~dtos/types/limited-use.type';
+import { getFeatureUsesByTrackingId } from '~dtos/utils/actionsUtils';
+import { getChosenOptionUses } from '~dtos/utils/optionEffectsUtils';
 import {
   getPactMagicSlots,
   getPactMagicWarlockLevel,
@@ -23,37 +20,13 @@ export class CharacterActionUsageService {
   }
 
   reconcileResourceUsages(character: Character) {
-    const characterDto = { ...character, hitDice: [], name: '' };
-    const owners = getAllFeatureOwners(character);
-
-    const validEntries = new Map<string, SlotRecharge>();
-
-    for (const owner of owners) {
-      const feature = getOwnerFeature(owner);
-      const resolvedUses = resolve(feature.uses, characterDto);
-      if (resolvedUses) {
-        const grants = feature.actionGrants ?? [];
-
-        const keys =
-          grants.length > 0
-            ? grants
-                .filter((g) => g.sharedResourceId)
-                .map((g) => getTrackingKey(owner, g))
-            : [getTrackingKey(owner)];
-
-        for (const key of keys) {
-          validEntries.set(key, resolvedUses.recharge);
-        }
-      }
-    }
-
     const existingByKey = new Map(
       character.actionUsages.map((u) => [u.trackingId, u]),
     );
 
     const reconciled: ResourceUsage[] = [];
 
-    for (const [trackingId, recharge] of validEntries) {
+    for (const [trackingId, { recharge }] of this.getTrackedUses(character)) {
       const existing = existingByKey.get(trackingId);
       reconciled.push(existing ?? { trackingId, recharge, chargeUsed: 0 });
     }
@@ -65,6 +38,8 @@ export class CharacterActionUsageService {
     character: Character,
     updateRequest: UpdateChargeRequest,
   ) {
+    this.addMissingUsage(character, updateRequest.trackingId);
+
     character.actionUsages = character.actionUsages.map((usage) =>
       usage.trackingId === updateRequest.trackingId
         ? { ...usage, chargeUsed: updateRequest.usedCharges }
@@ -82,6 +57,36 @@ export class CharacterActionUsageService {
         ? { ...usage, slotsUsed: updateRequest.usedSlots }
         : usage,
     );
+  }
+
+  private getTrackedUses(character: Character): Map<string, LimitedUse> {
+    const featureUses = getFeatureUsesByTrackingId({
+      ...character,
+      hitDice: [],
+      name: '',
+    });
+    const optionUses = getChosenOptionUses(character).map(
+      ({ trackingId, limitedUse }) => [trackingId, limitedUse] as const,
+    );
+
+    return new Map([...featureUses, ...optionUses]);
+  }
+
+  private addMissingUsage(character: Character, trackingId: string) {
+    const isTracked = character.actionUsages.some(
+      (usage) => usage.trackingId === trackingId,
+    );
+    if (isTracked) {
+      return;
+    }
+
+    const limitedUse = this.getTrackedUses(character).get(trackingId);
+    if (limitedUse) {
+      character.actionUsages = [
+        ...character.actionUsages,
+        { trackingId, recharge: limitedUse.recharge, chargeUsed: 0 },
+      ];
+    }
   }
 
   private reconcileSpellSlotUsages(character: Character) {

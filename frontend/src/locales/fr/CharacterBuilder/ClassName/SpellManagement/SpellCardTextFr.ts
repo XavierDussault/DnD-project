@@ -114,6 +114,8 @@ export const SpellCardTextFr: SpellCardText = {
       spells: "Sorts",
       pact: "Pact",
       atWill: "À volonté",
+      ritual: "Rituel",
+      ki: "Ki",
       charges: "Charges",
       charge: "Charge",
       recharge: "Recharge",

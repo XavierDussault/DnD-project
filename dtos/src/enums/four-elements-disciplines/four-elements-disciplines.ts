@@ -1,18 +1,45 @@
+import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
+import { Character } from "~dtos/dto/character-dto";
 import { ActionGrant } from "~dtos/types/action-grant";
+import { OptionEffects, SpellGrant } from "~dtos/types/feature-effects.type";
 import { createUnorderedListDescription } from "~dtos/utils/descriptionsUtils";
 import DescriptionText from "~dtos/utils/DescriptionText";
+import { ClassName } from "../class-name";
+import { SharedResourceId } from "../shared-resource-id";
 import { TimeUnit } from "../time-unit";
 import { FourElementsDisciplineName } from "./four-elements-disciplines-name";
 
-export interface FourElementsDiscipline extends DescriptionText {
+export interface FourElementsDiscipline extends DescriptionText, OptionEffects {
   name: FourElementsDisciplineName;
   level?: number;
   actionGrants?: ActionGrant[];
 }
 
+const KI_UPCAST_MIN_LEVEL = 5;
+
+const getMaxKiPerSpell = (character: Character) => {
+  const monkLevel =
+    character.classes.find(({ name }) => name === ClassName.MONK)?.level ?? 0;
+
+  return monkLevel < KI_UPCAST_MIN_LEVEL
+    ? undefined
+    : Math.floor((monkLevel - 1) / 4) + 2;
+};
+
+const getKiSpellGrant = (spellName: SpellName, cost: number): SpellGrant => ({
+  spellName,
+  casting: {
+    kind: "resource",
+    resourceId: SharedResourceId.MONK_KI_POINTS,
+    cost,
+    getMaxCost: getMaxKiPerSpell,
+  },
+});
+
 export const BREATH_OF_WINTER: FourElementsDiscipline = {
   name: FourElementsDisciplineName.BREATH_OF_WINTER,
   level: 17,
+  spellGrants: [getKiSpellGrant(SpellName.CONE_OF_COLD, 6)],
   descriptionEn: {
     paragraphs: [
       {
@@ -34,6 +61,7 @@ export const BREATH_OF_WINTER: FourElementsDiscipline = {
 export const CLENCH_OF_THE_NORTH_WIND: FourElementsDiscipline = {
   name: FourElementsDisciplineName.CLENCH_OF_THE_NORTH_WIND,
   level: 6,
+  spellGrants: [getKiSpellGrant(SpellName.HOLD_PERSON, 3)],
   descriptionEn: {
     paragraphs: [
       {
@@ -103,6 +131,7 @@ export const ELEMENTAL_ATTUNEMENT: FourElementsDiscipline = {
 export const ETERNAL_MOUNTAIN_DEFENSE: FourElementsDiscipline = {
   name: FourElementsDisciplineName.ETERNAL_MOUNTAIN_DEFENSE,
   level: 17,
+  spellGrants: [getKiSpellGrant(SpellName.STONESKIN, 5)],
   descriptionEn: {
     paragraphs: [
       {
@@ -160,6 +189,7 @@ export const FANGS_OF_THE_FIRE_SNAKE: FourElementsDiscipline = {
 
 export const FIST_OF_FOUR_THUNDERS: FourElementsDiscipline = {
   name: FourElementsDisciplineName.FIST_OF_FOUR_THUNDERS,
+  spellGrants: [getKiSpellGrant(SpellName.THUNDERWAVE, 2)],
   descriptionEn: {
     paragraphs: [
       {
@@ -216,6 +246,7 @@ export const FIST_OF_UNBROKEN_AIR: FourElementsDiscipline = {
 export const FLAMES_OF_THE_PHOENIX: FourElementsDiscipline = {
   name: FourElementsDisciplineName.FLAMES_OF_THE_PHOENIX,
   level: 11,
+  spellGrants: [getKiSpellGrant(SpellName.FIREBALL, 4)],
   descriptionEn: {
     paragraphs: [
       {
@@ -237,6 +268,7 @@ export const FLAMES_OF_THE_PHOENIX: FourElementsDiscipline = {
 export const GONG_OF_THE_SUMMIT: FourElementsDiscipline = {
   name: FourElementsDisciplineName.GONG_OF_THE_SUMMIT,
   level: 6,
+  spellGrants: [getKiSpellGrant(SpellName.SHATTER, 3)],
   descriptionEn: {
     paragraphs: [
       {
@@ -258,6 +290,7 @@ export const GONG_OF_THE_SUMMIT: FourElementsDiscipline = {
 export const MIST_STANCE: FourElementsDiscipline = {
   name: FourElementsDisciplineName.MIST_STANCE,
   level: 11,
+  spellGrants: [getKiSpellGrant(SpellName.GASEOUS_FORM, 4)],
   descriptionEn: {
     paragraphs: [
       {
@@ -281,6 +314,7 @@ export const MIST_STANCE: FourElementsDiscipline = {
 export const RIDE_THE_WIND: FourElementsDiscipline = {
   name: FourElementsDisciplineName.RIDE_THE_WIND,
   level: 11,
+  spellGrants: [getKiSpellGrant(SpellName.FLY, 4)],
   descriptionEn: {
     paragraphs: [
       {
@@ -302,6 +336,7 @@ export const RIDE_THE_WIND: FourElementsDiscipline = {
 export const RIVER_OF_HUNGRY_FLAMES: FourElementsDiscipline = {
   name: FourElementsDisciplineName.RIVER_OF_HUNGRY_FLAMES,
   level: 17,
+  spellGrants: [getKiSpellGrant(SpellName.WALL_OF_FIRE, 5)],
   descriptionEn: {
     paragraphs: [
       {
@@ -322,6 +357,7 @@ export const RIVER_OF_HUNGRY_FLAMES: FourElementsDiscipline = {
 
 export const RUSH_OF_THE_GALE_SPIRITS: FourElementsDiscipline = {
   name: FourElementsDisciplineName.RUSH_OF_THE_GALE_SPIRITS,
+  spellGrants: [getKiSpellGrant(SpellName.GUST_OF_WIND, 2)],
   descriptionEn: {
     paragraphs: [
       {
@@ -377,6 +413,7 @@ export const SHAPE_THE_FLOWING_RIVER: FourElementsDiscipline = {
 
 export const SWEEPING_CINDER_STRIKE: FourElementsDiscipline = {
   name: FourElementsDisciplineName.SWEEPING_CINDER_STRIKE,
+  spellGrants: [getKiSpellGrant(SpellName.BURNING_HANDS, 2)],
   descriptionEn: {
     paragraphs: [
       {
@@ -434,6 +471,7 @@ export const WATER_WHIP: FourElementsDiscipline = {
 export const WAVE_OF_ROLLING_EARTH: FourElementsDiscipline = {
   name: FourElementsDisciplineName.WAVE_OF_ROLLING_EARTH,
   level: 17,
+  spellGrants: [getKiSpellGrant(SpellName.WALL_OF_STONE, 6)],
   descriptionEn: {
     paragraphs: [
       {

@@ -99,7 +99,7 @@ const MOUNTAIN_DWARF: SpecieCore = {
   source: Source.PLAYER_HANDBOOK,
   features: [
     createAbilityScoreIncreaseFeature([
-      { abilities: [Ability.STRENGTH], score: 1 },
+      { abilities: [Ability.STRENGTH], score: 2 },
     ]),
     DWARVEN_ARMOR_TRAINING,
   ],

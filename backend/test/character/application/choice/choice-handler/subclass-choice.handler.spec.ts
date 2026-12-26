@@ -20,6 +20,8 @@ describe('SubclassChoiceHandler', () => {
   const proficiencyService = {
     addSubclassProficiencies: jest.fn(),
     removeSubclassProficiencies: jest.fn(),
+    findProficiencyKey: jest.fn(),
+    updateProficiencies: jest.fn(),
   };
 
   beforeEach(async () => {
@@ -91,7 +93,7 @@ describe('SubclassChoiceHandler', () => {
           background: [],
           species: [],
           abilityScores: [],
-          equipment:[],
+          equipment: [],
         },
       });
 
@@ -138,6 +140,29 @@ describe('SubclassChoiceHandler', () => {
         level: 3,
         value: 'other',
       });
+    });
+
+    it('should remove the proficiencies granted by the previous subclass choices', () => {
+      const skillChoice = {
+        id: `skills.cls.${ClassFeatureName.EXPERTISE}`,
+        level: 6,
+        value: 'Athletics',
+      };
+      character.choices.classSelection = [skillChoice];
+      proficiencyService.findProficiencyKey.mockReturnValue('skills');
+
+      handler.handle(
+        character,
+        'classSelection',
+        { id: 'subclass.mychoice', level: 0, value: '' },
+        { id: 'subclass.mychoice', level: 0, value: SubClassName.LIFE_DOMAIN },
+      );
+
+      expect(proficiencyService.updateProficiencies).toHaveBeenCalledWith(
+        character,
+        'skills',
+        'Athletics',
+      );
     });
 
     it('should add new subclass proficiencies', () => {

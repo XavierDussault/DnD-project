@@ -35,13 +35,18 @@ export class SubclassChoiceHandler extends ChoiceHandler {
         previousSubclass,
       );
 
+      const isPreviousSubclassChoice = ({ id }: Choice) =>
+        previousSubclass.features.some(({ name }) => id.includes(name));
+      const removedChoices = character.choices.classSelection.filter(
+        isPreviousSubclassChoice,
+      );
+
       character.choices.classSelection =
         character.choices.classSelection.filter(
-          (choice) =>
-            !previousSubclass.features.some((feature) =>
-              choice.id.includes(feature.name),
-            ),
+          (choice) => !isPreviousSubclassChoice(choice),
         );
+
+      this.removeChoicesProficiencies(character, removedChoices);
     }
 
     if (newChoice.value) {
@@ -51,5 +56,18 @@ export class SubclassChoiceHandler extends ChoiceHandler {
 
       this.proficiencyService.addSubclassProficiencies(character, newSubclass);
     }
+  }
+
+  private removeChoicesProficiencies(character: Character, choices: Choice[]) {
+    choices.forEach(({ id, value }) => {
+      const proficiencyKey = this.proficiencyService.findProficiencyKey(id);
+      if (proficiencyKey) {
+        this.proficiencyService.updateProficiencies(
+          character,
+          proficiencyKey,
+          value,
+        );
+      }
+    });
   }
 }

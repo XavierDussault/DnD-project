@@ -10,6 +10,7 @@ import { SpellName } from '~dtos/constants/spells/basic-rules-2014/spell-name';
 import { XP_TABLE } from '~dtos/constants/xp-table';
 import { ClassName } from '~dtos/enums/class-name';
 import { findReferenceSpell } from '~dtos/utils/spellsUtils';
+import { getAbilityBonuses } from '~dtos/utils/abilityBonusUtils';
 
 describe('CharacterClassSelectionService', () => {
   let classService: CharacterClassSelectionService;
@@ -179,6 +180,46 @@ describe('CharacterClassSelectionService', () => {
 
       expect(updateXpSpy).toHaveBeenCalledWith(character, XP_TABLE[10]);
     });
+  });
+  describe('Primal Champion ability score increase', () => {
+    const createBarbarian = (level: number) =>
+      createCharacterFixture({
+        classes: [{ name: ClassName.BARBARIAN, level, edition: 2014 }],
+        maxLevel: 20,
+      });
+
+    it.each([
+      { from: 19, to: 20, expectedBonus: 4 },
+      { from: 20, to: 20, expectedBonus: 4 },
+      { from: 20, to: 19, expectedBonus: 0 },
+      { from: 10, to: 9, expectedBonus: 0 },
+    ])(
+      'should set the bonus to $expectedBonus from level $from to $to',
+      async ({ from, to, expectedBonus }) => {
+        const character = createBarbarian(from);
+
+        await classService.updateCharacterClassLevel(
+          character,
+          ClassName.BARBARIAN,
+          to,
+        );
+
+        expect(getAbilityBonuses(character).Strength).toBe(expectedBonus);
+        expect(getAbilityBonuses(character).Constitution).toBe(expectedBonus);
+      },
+    );
+
+    it.each([20, 5])(
+      'should leave no bonus when removing a level %i barbarian',
+      async (level) => {
+        const character = createBarbarian(level);
+
+        await classService.removeCharacterClass(character, ClassName.BARBARIAN);
+
+        expect(getAbilityBonuses(character).Strength).toBe(0);
+        expect(getAbilityBonuses(character).Constitution).toBe(0);
+      },
+    );
   });
   describe('removeCharacterClass', () => {
     it('should remove a class, clear proficiencies, choices and spells', async () => {

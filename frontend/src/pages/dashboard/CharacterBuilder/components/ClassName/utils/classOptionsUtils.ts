@@ -10,12 +10,14 @@ import { SpellName } from "~dtos/constants/spells/basic-rules-2014/spell-name";
 import {
   getFilteredSpells,
   getSpellsChoices,
+  RITUAL_SPELLS_OPTION_TYPE,
 } from "~dtos/constants/spells/spell.options";
 import { Character, ClassLevel } from "~dtos/dto/character-dto";
 import { Ability } from "~dtos/enums/ability";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
 import { ELDRITCH_INVOCATIONS } from "~dtos/enums/eldritch-invocation/eldritch-invocation";
+import { EldritchInvocationName } from "~dtos/enums/eldritch-invocation/eldritch-invocation-name";
 import { HumanoidRace } from "~dtos/enums/enemies/humanoid-race";
 import { ELEMENT_DISCIPLINES } from "~dtos/enums/four-elements-disciplines/four-elements-disciplines";
 import { FourElementsDisciplineName } from "~dtos/enums/four-elements-disciplines/four-elements-disciplines-name";
@@ -23,6 +25,10 @@ import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { OptionGroup } from "~dtos/types/options.type";
 import { findReferenceClass } from "~dtos/utils/classNameUtils";
+import {
+  getFightingStyleCantripClass,
+  getFightingStyleChoice,
+} from "~dtos/utils/fightingStyleUtils";
 import {
   filterPreciseLevelsSpells,
   findMaxSpellLevel,
@@ -41,7 +47,11 @@ export function buildClassOptionId(
   choiceIndex: number,
 ) {
   const upgradeLevel = optionGroup.upgrades.level ?? 0;
-  return `${optionGroup.type}.${characterClassName}.${featurePath}.lv${upgradeLevel}.${groupIndex}.${choiceIndex}`;
+  return `${
+    optionGroup.type
+  }.${characterClassName}.${featurePath}.lv${upgradeLevel}.${
+    optionGroup.fixedIndex ?? groupIndex
+  }.${choiceIndex}`;
 }
 
 export function isClassGroupActive(
@@ -51,8 +61,41 @@ export function isClassGroupActive(
   return (optionGroup.upgrades.level ?? 0) <= (classLevel ?? 0);
 }
 
+const FIGHTING_STYLE_CANTRIP_COUNT = 2;
+
+function getFightingStyleCantripOptions(
+  character: Character,
+  className: ClassName,
+  featureLevel?: number,
+): OptionGroup[] {
+  const styleChoice = getFightingStyleChoice(character, className);
+  const cantripClass = getFightingStyleCantripClass(styleChoice?.value);
+
+  if (!styleChoice || !cantripClass || styleChoice.level !== featureLevel) {
+    return [];
+  }
+
+  const cantripGroup = getSpellsChoices(
+    "classSelection",
+    FIGHTING_STYLE_CANTRIP_COUNT,
+    { className: cantripClass, levels: [0] },
+  );
+
+  return [
+    {
+      ...cantripGroup,
+      options: cantripGroup.options.map((option) => ({
+        ...option,
+        text: translateOptionText("spell", option.value, "className"),
+      })),
+      upgrades: { ...cantripGroup.upgrades, level: styleChoice.level },
+    },
+  ];
+}
+
 function recalculateFightingStyleOptions(
   character: Character,
+  className: ClassName,
   options?: OptionGroup[],
 ): OptionGroup[] | undefined {
   const allSelectedValues = getSelectedChoices(character);
@@ -67,7 +110,13 @@ function recalculateFightingStyleOptions(
   ) {
     return [...options].concat(...(SUPERIOR_TECHNIQUE.options ?? []));
   }
-  return options;
+  return options?.concat(
+    getFightingStyleCantripOptions(
+      character,
+      className,
+      options[0]?.upgrades.level,
+    ),
+  );
 }
 
 function recalculateFavoredEnemyOptions(
@@ -104,6 +153,36 @@ function recalculateFavoredEnemyOptions(
   return options;
 }
 
+const INVOCATION_UPGRADE_LEVELS = [5, 7, 9, 12, 15, 18];
+
+function getRitualBookOptions(character: Character): OptionGroup[] {
+  const ritualBookChoice = character.choices.classSelection.find(
+    ({ value }) => value === EldritchInvocationName.BOOK_OF_ANCIENT_SECRETS,
+  );
+
+  if (!ritualBookChoice) {
+    return [];
+  }
+
+  const { options, ...ritualGroup } = getSpellsChoices("classSelection", 2, {
+    levels: [1],
+    otherFilters: ({ ritual }) => ritual,
+  });
+
+  return [
+    {
+      ...ritualGroup,
+      type: RITUAL_SPELLS_OPTION_TYPE,
+      fixedIndex: INVOCATION_UPGRADE_LEVELS.length + 1,
+      options: options.map((option) => ({
+        ...option,
+        text: translateOptionText("spell", option.value, "className"),
+      })),
+      upgrades: { ...ritualGroup.upgrades, level: ritualBookChoice.level },
+    },
+  ];
+}
+
 function recalculateEldritchInvocationsOptions(character: Character) {
   const warlockClass = character.classes.find(
     (chosenClass) => chosenClass.name === ClassName.WARLOCK,
@@ -130,9 +209,10 @@ function recalculateEldritchInvocationsOptions(character: Character) {
     });
     return [
       baseChoices(2, 2),
-      ...[5, 7, 9, 12, 15, 18]
-        .filter((level) => level <= warlockClass.level)
-        .map((level) => baseChoices(level, 1)),
+      ...INVOCATION_UPGRADE_LEVELS.filter(
+        (level) => level <= warlockClass.level,
+      ).map((level) => baseChoices(level, 1)),
+      ...getRitualBookOptions(character),
     ];
   }
   return [];
@@ -342,7 +422,11 @@ export function recalculateClassOptions(
         options,
       );
     case ClassFeatureName.FIGHTING_STYLE:
-      return recalculateFightingStyleOptions(character, options);
+      return recalculateFightingStyleOptions(
+        character,
+        classLevel.name,
+        options,
+      );
     case ClassFeatureName.FAVORED_ENEMY:
       return recalculateFavoredEnemyOptions(character, options);
     case ClassFeatureName.ELDRITCH_INVOCATIONS:

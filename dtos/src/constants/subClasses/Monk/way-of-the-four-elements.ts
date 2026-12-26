@@ -28,6 +28,7 @@ export const WAY_OF_THE_FOUR_ELEMENTS: SubClass = {
         ),
       ],
       options: [],
+      optionEffects: ELEMENT_DISCIPLINES,
       descriptionEn: {
         paragraphs: [
           {

@@ -1,4 +1,6 @@
+import { OptionEffects } from "~dtos/types/feature-effects.type";
 import DescriptionText from "~dtos/utils/DescriptionText";
+import { Condition } from "./conditions";
 
 export enum DefensiveTacticsName {
   ESCAPE_THE_HORDE = "Escape the Horde",
@@ -6,11 +8,11 @@ export enum DefensiveTacticsName {
   STEEL_WILL = "Steel Will",
 }
 
-export interface HuntersPrey extends DescriptionText {
+export interface DefensiveTactic extends DescriptionText, OptionEffects {
   name: DefensiveTacticsName;
 }
 
-export const DEFENSE_TACTICS: HuntersPrey[] = [
+export const DEFENSE_TACTICS: DefensiveTactic[] = [
   {
     name: DefensiveTacticsName.ESCAPE_THE_HORDE,
     descriptionEn: {
@@ -55,6 +57,13 @@ export const DEFENSE_TACTICS: HuntersPrey[] = [
   },
   {
     name: DefensiveTacticsName.STEEL_WILL,
+    conditionAdvantage: [
+      {
+        name: Condition.FRIGHTENED,
+        en: "against being frightened",
+        fr: "contre la terreur",
+      },
+    ],
     descriptionEn: {
       paragraphs: [
         {

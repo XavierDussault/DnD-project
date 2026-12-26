@@ -1,3 +1,5 @@
+import { Ability } from "~dtos/enums/ability";
+import { ClassName } from "~dtos/enums/class-name";
 import { DamageType } from "~dtos/enums/damage-type";
 import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { TimeUnit } from "~dtos/enums/time-unit";
@@ -57,10 +59,17 @@ export function getDivineStrikeFeature(
   };
 }
 
-export function getPotentSpellCastingFeature() {
+export function getPotentSpellCastingFeature(): ClassFeature {
   return {
     name: SubClassFeatureName.POTENT_SPELLCASTING,
     levels: [8],
+    spellModifiers: [
+      {
+        className: ClassName.CLERIC,
+        spellLevel: 0,
+        damageAbility: Ability.WISDOM,
+      },
+    ],
     descriptionEn: {
       paragraphs: [
         {

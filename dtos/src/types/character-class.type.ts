@@ -18,11 +18,10 @@ import DescriptionText, { ShortDescription } from "~dtos/utils/DescriptionText";
 import AbilityAdvantage from "./ability-advantage.type";
 import { ActionGrant } from "./action-grant";
 import DamageTypeDefense from "./damage-type-defense.type";
+import { FeatureEffects, OptionEffects } from "./feature-effects.type";
 import { LimitedUse } from "./limited-use.type";
 import { OptionGroup } from "./options.type";
 import RuleReference from "./rule-reference.type";
-import { Sighted } from "./sighted.type";
-import SkillAdvantage from "./skill-advantage.type";
 import { SpeedModifier } from "./speed-modifier.type";
 import { Tool } from "./tool.type";
 
@@ -69,12 +68,17 @@ export interface SubClass extends Class, DescriptionText {
   spellCastingClass?: ClassName;
 }
 
-export interface BaseFeature extends DescriptionText, SpeedModifier, Sighted {
+export interface BaseFeature
+  extends DescriptionText,
+    SpeedModifier,
+    FeatureEffects {
   name: ClassFeatureName | SubClassFeatureName;
   options?: OptionGroup[];
+  optionEffects?: OptionEffects[];
   abilityIncrease?: {
     abilities: Ability[];
     score: number;
+    maxScore?: number;
     options?: OptionGroup;
   }[];
   isRepeatableChoice?: boolean;
@@ -83,7 +87,6 @@ export interface BaseFeature extends DescriptionText, SpeedModifier, Sighted {
   uses?: LimitedUse | ((character: Character) => LimitedUse | undefined);
   spellSavingThrowAdvantage?: boolean;
   initiativeAdvantage?: boolean;
-  skillAdvantage?: SkillAdvantage[];
   savingThrowAdvantage?: AbilityAdvantage[];
   diseaseImmunity?: boolean;
 }

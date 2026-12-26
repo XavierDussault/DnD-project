@@ -771,6 +771,8 @@ describe('CharacterController (e2e)', () => {
         .expect(HttpStatus.OK);
 
       expect(res.body).toEqual(createCharacterDtoFixture(character));
+      expect(res.body.abilityScores.Constitution.bonus).toBe(2);
+      expect(res.body.abilityScores.Wisdom.bonus).toBe(1);
     });
 
     it('should return 400 if request is invalid', async () => {

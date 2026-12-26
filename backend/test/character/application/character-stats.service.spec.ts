@@ -1,6 +1,7 @@
 import { CharacterStatsService } from 'src/character/application/character-stats.service';
 import { AbilityScores } from 'src/character/domain/character';
 import { CLASSES } from '~dtos/constants/classes/character-class';
+import { getTotalAbilityScore } from '~dtos/constants/utils/abilities-utils';
 import { Ability } from '~dtos/enums/ability';
 import { ClassName } from '~dtos/enums/class-name';
 import { Condition } from '~dtos/enums/conditions';
@@ -11,6 +12,7 @@ import { getClassesAndSubclasses } from '~dtos/utils/classNameUtils';
 import { createCharacterFixture } from '../domain/character-fixture';
 
 jest.mock('~dtos/utils/classNameUtils', () => ({
+  ...jest.requireActual('~dtos/utils/classNameUtils'),
   getClassesAndSubclasses: jest.fn(),
 }));
 
@@ -83,9 +85,16 @@ describe('CharacterStatsService', () => {
         equipment: [],
       };
 
-      const result = service.calculateAbilityScores(choices, abilityScores);
+      const result = service.calculateAbilityScores(
+        createCharacterFixture({
+          choices,
+          abilityScores,
+          classes: [],
+          species: undefined,
+        }),
+      );
 
-      expect(result).toEqual(abilityScores);
+      expect(result).toMatchObject(abilityScores);
     });
 
     it('should add +1 to bonus for each matching abilityScore choice', () => {
@@ -111,15 +120,22 @@ describe('CharacterStatsService', () => {
         equipment: [],
       };
 
-      const result = service.calculateAbilityScores(choices, abilityScores);
+      const result = service.calculateAbilityScores(
+        createCharacterFixture({
+          choices,
+          abilityScores,
+          classes: [],
+          species: undefined,
+        }),
+      );
 
       expect(result).toEqual({
-        Strength: { baseScore: 10, bonus: 2 },
-        Dexterity: { baseScore: 10, bonus: 0 },
-        Constitution: { baseScore: 10, bonus: 0 },
-        Intelligence: { baseScore: 10, bonus: 0 },
-        Wisdom: { baseScore: 10, bonus: 1 },
-        Charisma: { baseScore: 10, bonus: 0 },
+        Strength: { baseScore: 10, bonus: 2, maxScore: 20 },
+        Dexterity: { baseScore: 10, bonus: 0, maxScore: 20 },
+        Constitution: { baseScore: 10, bonus: 0, maxScore: 20 },
+        Intelligence: { baseScore: 10, bonus: 0, maxScore: 20 },
+        Wisdom: { baseScore: 10, bonus: 1, maxScore: 20 },
+        Charisma: { baseScore: 10, bonus: 0, maxScore: 20 },
       });
     });
 
@@ -144,8 +160,85 @@ describe('CharacterStatsService', () => {
         equipment: [],
       };
 
-      const result = service.calculateAbilityScores(choices, abilityScores);
-      expect(result).toEqual(abilityScores);
+      const result = service.calculateAbilityScores(
+        createCharacterFixture({
+          choices,
+          abilityScores,
+          classes: [],
+          species: undefined,
+        }),
+      );
+      expect(result).toMatchObject(abilityScores);
+    });
+
+    it.each([
+      { level: 20, expected: 24 },
+      { level: 19, expected: 20 },
+    ])(
+      'should cap the strength to $expected at barbarian level $level',
+      ({ level, expected }) => {
+        mockedGetClassesAndSubclasses.mockImplementation(
+          jest.requireActual('~dtos/utils/classNameUtils')
+            .getClassesAndSubclasses,
+        );
+        const { abilityScores, choices } = createCharacterFixture();
+        const character = createCharacterFixture({
+          classes: [{ name: ClassName.BARBARIAN, level, edition: 2014 }],
+          species: { name: SpeciesName.DRAGONORN, edition: 2014 },
+          abilityScores: {
+            ...abilityScores,
+            Strength: { baseScore: 18, bonus: 0 },
+          },
+          choices: {
+            ...choices,
+            classSelection: [
+              {
+                id: 'abilityScores.Strength',
+                value: Ability.STRENGTH,
+                level: 4,
+              },
+              {
+                id: 'abilityScores.Strength',
+                value: Ability.STRENGTH,
+                level: 4,
+              },
+            ],
+          },
+        });
+
+        const result = service.calculateAbilityScores(character);
+
+        expect(getTotalAbilityScore(Ability.STRENGTH, [], result)).toBe(
+          expected,
+        );
+      },
+    );
+  });
+
+  describe('calculateAbilityScores with a wrong stored bonus', () => {
+    it('should replace the stored bonus with the one of the current sources', () => {
+      const { abilityScores } = createCharacterFixture();
+      const character = createCharacterFixture({
+        species: { name: SpeciesName.DRAGONORN, edition: 2014 },
+        abilityScores: {
+          ...abilityScores,
+          Strength: { baseScore: 15, bonus: -2 },
+          Constitution: { baseScore: 14, bonus: -8 },
+        },
+      });
+
+      const result = service.calculateAbilityScores(character);
+
+      expect(result.Strength).toEqual({
+        baseScore: 15,
+        bonus: 2,
+        maxScore: 20,
+      });
+      expect(result.Constitution).toEqual({
+        baseScore: 14,
+        bonus: 0,
+        maxScore: 20,
+      });
     });
   });
 

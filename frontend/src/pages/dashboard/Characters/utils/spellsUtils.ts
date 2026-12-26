@@ -285,18 +285,58 @@ export function getNextPoolUsage(pool: SpellAvailability): number {
   return used + 1;
 }
 
+export function addDamageModifier(
+  damageBonus: number | undefined,
+  damageModifier: number | undefined,
+): number | undefined {
+  return damageModifier === undefined
+    ? damageBonus
+    : (damageBonus ?? 0) + damageModifier;
+}
+
 export function resolveSpellDamageBonus(
-  spell: Spell,
+  { spell, damageModifier }: SpellAttackSource,
   spellCastingModifier: number,
+  scaledDamageBonus?: number,
 ): Spell["damageBonus"] {
-  return spell.addModifier ? spellCastingModifier : spell.damageBonus;
+  const baseBonus = spell.addModifier
+    ? spellCastingModifier
+    : spell.damageBonus;
+  return addDamageModifier(scaledDamageBonus ?? baseBonus, damageModifier);
+}
+
+export function getSpellSourceKey({
+  spell,
+  className,
+  sourceEquipment,
+  featureSpellConfig,
+}: SpellAttackSource): string {
+  return [
+    spell.name,
+    className ?? sourceEquipment?.name,
+    featureSpellConfig?.optionName,
+  ]
+    .filter(Boolean)
+    .join("-");
+}
+
+export function isSpellCastAtWill({
+  spell,
+  equipmentSpellConfig,
+  featureSpellConfig,
+}: SpellAttackSource): boolean {
+  return (
+    spell.level === 0 ||
+    equipmentSpellConfig?.cost === 0 ||
+    featureSpellConfig?.kind === "atWill"
+  );
 }
 
 export function getDisplayedCharges(
-  equipmentSpellConfig: SpellAttackSource["equipmentSpellConfig"],
+  { equipmentSpellConfig, featureSpellConfig }: SpellAttackSource,
   spellAvailability: SpellAvailability,
 ): { remainingCharges?: number; maxCharges?: number } {
-  if (!equipmentSpellConfig) {
+  if (!equipmentSpellConfig && featureSpellConfig?.kind !== "pactSlot") {
     return {};
   }
   return {
@@ -305,36 +345,69 @@ export function getDisplayedCharges(
   };
 }
 
-export function getEquipmentSpellLevelRange(
+export function getConfiguredSpellLevelRange(
   spell: Spell,
-  equipmentSpellConfig: NonNullable<SpellAttackSource["equipmentSpellConfig"]>,
+  { targetLevel, maxLevel }: { targetLevel?: number; maxLevel?: number },
 ): { min: number; max: number } {
-  if (equipmentSpellConfig.targetLevel !== undefined) {
-    return {
-      min: equipmentSpellConfig.targetLevel,
-      max: equipmentSpellConfig.targetLevel,
-    };
+  if (targetLevel !== undefined) {
+    return { min: targetLevel, max: targetLevel };
   }
 
-  if (equipmentSpellConfig.maxLevel !== undefined) {
-    return { min: spell.level, max: equipmentSpellConfig.maxLevel };
+  if (maxLevel !== undefined) {
+    return { min: spell.level, max: maxLevel };
   }
 
   return { min: spell.level, max: spell.level };
+}
+
+export function getConfiguredSpellLevels({
+  spell,
+  equipmentSpellConfig,
+  featureSpellConfig,
+}: SpellAttackSource): number[] {
+  const levelConfig = equipmentSpellConfig ?? featureSpellConfig;
+  if (!levelConfig) {
+    return [];
+  }
+
+  const { min, max } = getConfiguredSpellLevelRange(spell, levelConfig);
+  return Array.from({ length: max - min + 1 }, (_, index) => min + index);
+}
+
+export function isSpellVisibleAtLevel(
+  source: SpellAttackSource,
+  sectionLevel: number,
+  slotLevels: Set<number>,
+): boolean {
+  const { spell, equipmentSpellConfig, featureSpellConfig } = source;
+
+  if (equipmentSpellConfig ?? featureSpellConfig) {
+    return getConfiguredSpellLevels(source).includes(sectionLevel);
+  }
+
+  const castableLevels =
+    spell.level === 0
+      ? []
+      : [...slotLevels].filter((level) => level >= spell.level);
+
+  return castableLevels.length > 0
+    ? castableLevels.includes(sectionLevel)
+    : sectionLevel === spell.level;
 }
 
 export function getAvailableSpellLevelRange(
   spellSource: SpellAttackSource,
   maxSpellLevel: number,
 ): { min: number; max: number } {
-  const { spell, equipmentSpellConfig } = spellSource;
+  const { spell, equipmentSpellConfig, featureSpellConfig } = spellSource;
+  const levelConfig = equipmentSpellConfig ?? featureSpellConfig;
 
   if (spell.level === 0) {
     return { min: 0, max: 0 };
   }
 
-  if (equipmentSpellConfig) {
-    return getEquipmentSpellLevelRange(spell, equipmentSpellConfig);
+  if (levelConfig) {
+    return getConfiguredSpellLevelRange(spell, levelConfig);
   }
 
   return { min: spell.level, max: maxSpellLevel };

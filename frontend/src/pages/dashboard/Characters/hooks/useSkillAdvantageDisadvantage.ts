@@ -6,6 +6,7 @@ import { EquipmentItem, Inventory } from "~dtos/dto/inventory";
 import { Condition } from "~dtos/enums/conditions";
 import { getActiveEquipment } from "~dtos/utils/equipmentUtils";
 import { getReferenceFeat } from "~dtos/utils/speciesUtils";
+import { getDistinctFeatures } from "../../CharacterBuilder/components/ClassName/utils/classUtils";
 import { hasEquipmentDisadvantage } from "../../Equipment/utils/equipment-utils";
 import useCharacterClasses from "./useCharacterClasses";
 import useCharacterConditions from "./useCharacterConditions";
@@ -52,7 +53,9 @@ export default function useSkillAdvantageDisadvantage(
       .map(getActiveEquipment)
       .filter((e) => e !== null);
 
-    const classFeatures = characterClasses.flatMap((c) => c.unlockedFeatures);
+    const classFeatures = getDistinctFeatures(
+      characterClasses.flatMap((c) => c.unlockedFeatures),
+    );
 
     const advantageClassFeatures = classFeatures.filter(
       (feature) => feature.skillAdvantage?.some((s) => s.name === skill.name),

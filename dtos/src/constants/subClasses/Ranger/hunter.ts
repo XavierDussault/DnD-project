@@ -55,6 +55,7 @@ export const HUNTER: SubClass = {
     {
       name: SubClassFeatureName.DEFENSIVE_TACTICS,
       levels: [7],
+      optionEffects: DEFENSE_TACTICS,
       options: [
         {
           isInfinite: false,

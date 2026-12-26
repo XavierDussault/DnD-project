@@ -133,6 +133,8 @@ export function getGrantDamage(
   equippedItems: Inventory["items"],
 ) {
   switch (grant.kind) {
+    case "damage":
+      return grant.damage;
     case "attack-modifier":
       return resolveAttackValue(grant.bonusDamage, character, equippedItems);
     case "attack":

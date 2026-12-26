@@ -3,7 +3,7 @@ import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterS
 import { Character } from "~dtos/dto/character-dto";
 import { Inventory } from "~dtos/dto/inventory";
 import { SpellSlotPoolType } from "~dtos/enums/spell-slot-pool-type";
-import { SpellAvailability } from "../../utils/spellsUtils";
+import { getSpellSourceKey, SpellAvailability } from "../../utils/spellsUtils";
 import { SpellAttackSource } from "../actions/attackTable/SpellAttack";
 import CastableSpell from "./CastableSpell";
 
@@ -18,6 +18,10 @@ interface Props {
     poolType: SpellSlotPoolType,
     usedSlots: number,
   ) => void;
+  readonly onCastFeatureSpell: (
+    spellSource: SpellAttackSource,
+    availability: SpellAvailability,
+  ) => void;
   readonly text: CharacterSheetText["spells"];
   readonly lang: string;
 }
@@ -30,6 +34,7 @@ export default function SpellTable({
   spellcasting,
   pactMagic,
   onCastFromPool,
+  onCastFeatureSpell,
   text,
   lang,
 }: Props) {
@@ -63,24 +68,22 @@ export default function SpellTable({
         </div>
         <div className="pb-1.25 pt-2">
           {spells.length > 0 ? (
-            spells.map((spell) => {
-              const sourceName = spell.className ?? spell.sourceEquipment?.name;
-              return (
-                <CastableSpell
-                  key={`${spell.spell.name}-${spellLevel}-${sourceName}`}
-                  character={character}
-                  equippedItems={equippedItems}
-                  spellSource={spell}
-                  spellLevel={spellLevel}
-                  characterLevel={character.maxLevel}
-                  spellcasting={spellcasting}
-                  pactMagic={pactMagic}
-                  onCastFromPool={onCastFromPool}
-                  text={text}
-                  lang={lang}
-                />
-              );
-            })
+            spells.map((spell) => (
+              <CastableSpell
+                key={`${spellLevel}-${getSpellSourceKey(spell)}`}
+                character={character}
+                equippedItems={equippedItems}
+                spellSource={spell}
+                spellLevel={spellLevel}
+                characterLevel={character.maxLevel}
+                spellcasting={spellcasting}
+                pactMagic={pactMagic}
+                onCastFromPool={onCastFromPool}
+                onCastFeatureSpell={onCastFeatureSpell}
+                text={text}
+                lang={lang}
+              />
+            ))
           ) : (
             <div className="flex size-full items-center justify-center text-[#75838b]">
               {text.table.noSpellsForLevel}

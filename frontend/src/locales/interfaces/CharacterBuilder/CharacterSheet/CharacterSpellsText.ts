@@ -20,6 +20,8 @@ export default interface CharacterSpellsText {
   searchLabel: string;
   searchPlaceholder: string;
   atWill: string;
+  ritual: string;
+  ki: string;
   cast: string;
   count: string;
   targets: string;

@@ -1,21 +1,25 @@
 import SpellCardText from "@/locales/interfaces/CharacterBuilder/ClassName/SpellManagement/SpellCardText";
+import { getFeatureSpellCost } from "@/pages/dashboard/Characters/utils/featureSpellUtils";
 import {
   SpellAvailability,
   getNextPoolUsage,
+  isSpellCastAtWill,
 } from "@/pages/dashboard/Characters/utils/spellsUtils";
 import { SpellSlotPoolType } from "~dtos/enums/spell-slot-pool-type";
 import { SpellAttackSource } from "../../../actions/attackTable/SpellAttack";
 
 interface Props {
   readonly spellSource: SpellAttackSource;
+  readonly spellLevel: number;
   readonly spellcasting: SpellAvailability;
   readonly pactMagic: SpellAvailability;
-  readonly equipmentAvailability: SpellAvailability;
+  readonly sourceAvailability: SpellAvailability;
   readonly onCastFromPool: (
     poolType: SpellSlotPoolType,
     usedSlots: number,
   ) => void;
   readonly onCastFromItem: () => void;
+  readonly onCastFeatureSpell: () => void;
   readonly text: SpellCardText["description"]["spellCasting"];
 }
 
@@ -27,26 +31,54 @@ export const CHARGE_BADGE_CLASS =
 
 export default function SpellCastButtons({
   spellSource,
+  spellLevel,
   spellcasting,
   pactMagic,
-  equipmentAvailability,
+  sourceAvailability,
   onCastFromPool,
   onCastFromItem,
+  onCastFeatureSpell,
   text,
 }: Props) {
-  const { equipmentSpellConfig, spell } = spellSource;
-  const isAtWill = equipmentSpellConfig?.cost === 0 || spell.level === 0;
+  const { equipmentSpellConfig, featureSpellConfig, spell } = spellSource;
 
-  if (isAtWill) {
+  if (isSpellCastAtWill(spellSource)) {
     return <span>{text.atWill}</span>;
+  }
+
+  if (featureSpellConfig?.kind === "ritual") {
+    return <span>{text.ritual}</span>;
+  }
+
+  if (featureSpellConfig) {
+    const label =
+      featureSpellConfig.kind === "pactSlot"
+        ? text.pact
+        : `${getFeatureSpellCost(featureSpellConfig, spell, spellLevel)} ${
+            text.ki
+          }`;
+
+    return (
+      <button
+        type="button"
+        disabled={!sourceAvailability.canCast}
+        className={CAST_BUTTON_CLASS}
+        onClick={onCastFeatureSpell}
+      >
+        <span>{label}</span>
+        <span className={CHARGE_BADGE_CLASS}>
+          {sourceAvailability.remainingCharges}
+        </span>
+      </button>
+    );
   }
 
   if (equipmentSpellConfig) {
     return (
-      equipmentAvailability.applicable && (
+      sourceAvailability.applicable && (
         <button
           type="button"
-          disabled={!equipmentAvailability.canCast}
+          disabled={!sourceAvailability.canCast}
           className={CAST_BUTTON_CLASS}
           onClick={onCastFromItem}
         >
@@ -56,7 +88,7 @@ export default function SpellCastButtons({
             }`}
           </span>
           <span className={CHARGE_BADGE_CLASS}>
-            {equipmentAvailability.remainingCharges}
+            {sourceAvailability.remainingCharges}
           </span>
         </button>
       )

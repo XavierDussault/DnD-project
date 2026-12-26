@@ -23,7 +23,7 @@ import { useSpellSlideover } from "../summary/slideovers/spells/useSpellSlideove
 import SpellCastControl from "./SpellCastControl";
 import SpellIdentity from "./SpellIdentity";
 import { useCastFromItem } from "./hooks/useCastFromItem";
-import { useSpellEquipmentAvailability } from "./hooks/useSpellAvailability";
+import { useSpellSourceAvailability } from "./hooks/useSpellAvailability";
 import { useSpellCastingModifier } from "./hooks/useSpellCastingModifier";
 import { useSpellScaling } from "./hooks/useSpellScaling";
 
@@ -39,6 +39,10 @@ interface Props {
     poolType: SpellSlotPoolType,
     usedSlots: number,
   ) => void;
+  readonly onCastFeatureSpell: (
+    spellSource: SpellAttackSource,
+    availability: SpellAvailability,
+  ) => void;
   readonly text: CharacterSheetText["spells"];
   readonly lang: string;
 }
@@ -52,16 +56,25 @@ export default function CastableSpell({
   spellcasting,
   pactMagic,
   onCastFromPool,
+  onCastFeatureSpell,
   text,
   lang,
 }: Props) {
   const { isSmallSize } = useScreenSize();
-  const { spell, className, fixedAttack, equipmentSpellConfig } = spellSource;
+  const {
+    spell,
+    className,
+    fixedAttack,
+    equipmentSpellConfig,
+    featureSpellConfig,
+  } = spellSource;
 
-  const spellAvailability = useSpellEquipmentAvailability(
+  const spellAvailability = useSpellSourceAvailability(
     spellSource,
     character,
     equippedItems,
+    spellLevel,
+    pactMagic,
   );
 
   const castFromItem = useCastFromItem(
@@ -75,6 +88,10 @@ export default function CastableSpell({
       castFromItem();
       return;
     }
+    if (featureSpellConfig) {
+      onCastFeatureSpell(spellSource, spellAvailability);
+      return;
+    }
     const poolType = spellcasting.canCast
       ? SpellSlotPoolType.SPELLCASTING
       : SpellSlotPoolType.PACT_MAGIC;
@@ -83,7 +100,11 @@ export default function CastableSpell({
     onCastFromPool(poolType, getNextPoolUsage(pool));
   }, [
     equipmentSpellConfig,
+    featureSpellConfig,
+    spellSource,
+    spellAvailability,
     castFromItem,
+    onCastFeatureSpell,
     onCastFromPool,
     spellcasting,
     pactMagic,
@@ -139,24 +160,28 @@ export default function CastableSpell({
     spellLevel,
   );
 
-  const spellDamageBonus = resolveSpellDamageBonus(spell, spellCastingModifier);
+  const spellDamageBonus = resolveSpellDamageBonus(
+    spellSource,
+    spellCastingModifier,
+    scaledDamageBonus,
+  );
 
   const effectiveDamage = useMemo(() => {
     if (!spell.damage) {
       return undefined;
     }
     return {
-      label: formatDamage(scaledDamage, scaledDamageBonus ?? spellDamageBonus),
+      label: formatDamage(scaledDamage, spellDamageBonus),
       damageType: scaledDamage?.type,
     } as DamageEntry;
-  }, [spell.damage, scaledDamage, scaledDamageBonus, spellDamageBonus]);
+  }, [spell.damage, scaledDamage, spellDamageBonus]);
 
   const castingTime = text.spellCard.description.values.castingTime(
     equipmentSpellConfig?.castingTime ?? spell.castingTime,
   );
 
   const { remainingCharges, maxCharges } = getDisplayedCharges(
-    equipmentSpellConfig,
+    spellSource,
     spellAvailability,
   );
 
@@ -170,9 +195,8 @@ export default function CastableSpell({
     >
       <div className="w-8.75 relative">
         <SpellCastControl
-          spell={spell}
+          spellSource={spellSource}
           spellLevel={spellLevel}
-          equipmentSpellConfig={equipmentSpellConfig}
           spellAvailability={spellAvailability}
           spellcasting={spellcasting}
           pactMagic={pactMagic}
@@ -185,7 +209,7 @@ export default function CastableSpell({
       <div className="w-8.75">
         {castingTime ? (
           <Tippy content={castingTime}>
-            {castingTime.match(/\b(\w)/g)?.join("") ?? ""}
+            {castingTime.match(/\b(\d+|\w)/g)?.join("") ?? ""}
           </Tippy>
         ) : (
           <EmptyRangeValue />

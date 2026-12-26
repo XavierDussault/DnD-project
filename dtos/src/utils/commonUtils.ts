@@ -16,7 +16,10 @@ export const rechargeChargesBasedOnDiceRoll = (
   return total + modifier;
 };
 
-export const getChosenOptions = (character: Character, choiceKey: string) =>
+export const getChosenOptions = (
+  character: Pick<Character, "choices">,
+  choiceKey: string,
+) =>
   new Set(
     [...character.choices.classSelection, ...character.choices.species]
       .filter((choice) => choice.id.includes(`${choiceKey}.`))

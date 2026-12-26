@@ -185,7 +185,7 @@ export const PALADIN_2014: CharacterClass = {
     },
     {
       name: ClassFeatureName.LAY_ON_HANDS,
-      levels: [2],
+      levels: [1],
       actionGrants: [
         {
           kind: "action",

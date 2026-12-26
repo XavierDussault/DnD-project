@@ -33,8 +33,10 @@ export function getEncumbranceThresholds(
   strengthScore: number,
   encumbranceType: EncumbraceType,
   size?: Size,
+  capacityMultiplier = 1,
 ) {
-  const multiplier = getSizeMultiplier(encumbranceType, size);
+  const multiplier =
+    getSizeMultiplier(encumbranceType, size) * capacityMultiplier;
 
   return {
     encumberedThreshold: 5 * strengthScore * multiplier,

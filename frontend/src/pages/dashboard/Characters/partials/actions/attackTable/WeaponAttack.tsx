@@ -12,6 +12,7 @@ import { useMemo } from "react";
 import { Weapon } from "~dtos/constants/equipment/equipment";
 import { Character } from "~dtos/dto/character-dto";
 import { CharacterSheet } from "~dtos/dto/character-sheet";
+import { Damage } from "~dtos/dto/damage";
 import { Inventory } from "~dtos/dto/inventory";
 import { Rarity } from "~dtos/enums/equipment/rarity";
 import {
@@ -27,6 +28,10 @@ import {
   formatDamage,
   getVersatileDamage,
 } from "../../../utils/attackFormatUtils";
+import {
+  getFightingStyleWeaponBonus,
+  WeaponHandling,
+} from "../../../utils/fightingStyleUtils";
 import { DamageEntry } from "../../summary/DamageButton";
 import { DistanceValue, EmptyRangeValue } from "../../summary/DistanceValue";
 import { useEquipmentSlideover } from "../../summary/slideovers/inventory/useEquipmentSlideover";
@@ -109,6 +114,20 @@ export default function WeaponAttack({
     (damageBonus ?? 0) +
     getEquipmentWeaponDamageBonus(weapon, equippedItems);
 
+  const getStyleBonus = (handling: WeaponHandling) =>
+    getFightingStyleWeaponBonus(character, weapon, handling, equippedItems);
+  const getDamageEntry = (
+    weaponDamage: Damage,
+    handling: WeaponHandling,
+  ): DamageEntry => ({
+    label:
+      formatDamage(
+        weaponDamage,
+        weaponDamageBonus + getStyleBonus(handling).damageBonus,
+      ) ?? "--",
+    damageType: weaponDamage.type,
+  });
+
   const icon =
     weaponGroup.type === WeaponType.MELEE ? (
       <MeleeWeapon className="inline-block size-4 align-top" />
@@ -124,23 +143,13 @@ export default function WeaponAttack({
     <EmptyRangeValue />
   );
 
-  const isVersatile = weapon.properties.includes(WeaponProperty.VERSATILE);
-  const versatileDamage = isVersatile
+  const versatileDamage = weapon.properties.includes(WeaponProperty.VERSATILE)
     ? getVersatileDamage(weaponGroup.damage)
     : undefined;
-  const damageType = versatileDamage?.type ?? weaponGroup.damage.type;
 
-  const damage: { primary: DamageEntry; secondary?: DamageEntry } = {
-    primary: {
-      label: formatDamage(weaponGroup.damage, weaponDamageBonus) ?? "--",
-      damageType,
-    },
-    secondary: versatileDamage
-      ? {
-          label: formatDamage(versatileDamage, weaponDamageBonus) ?? "--",
-          damageType,
-        }
-      : undefined,
+  const damage = {
+    primary: getDamageEntry(weaponGroup.damage, "oneHanded"),
+    secondary: versatileDamage && getDamageEntry(versatileDamage, "twoHanded"),
   };
 
   return (
@@ -169,7 +178,10 @@ export default function WeaponAttack({
       }
       range={rangeDisplay}
       rangeCaption={reach ? text.reach : undefined}
-      bonus={{ mode: "attack", value: weaponAttackBonus }}
+      bonus={{
+        mode: "attack",
+        value: weaponAttackBonus + getStyleBonus("oneHanded").attackBonus,
+      }}
       damage={damage}
       notes={
         <WeaponNotes

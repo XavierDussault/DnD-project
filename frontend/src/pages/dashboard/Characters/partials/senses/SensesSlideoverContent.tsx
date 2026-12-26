@@ -98,26 +98,10 @@ export default function SensesSlideoverContent({
               )}
             </div>
           ))}
-          <div className="flex items-center">
-            <span className="mr-1.25">{`${text.passiveInsight}:`}</span>
-            <span className="font-roboto-condensed text-sm font-bold">
-              <span className="text-[#12181c]">
-                <span>
-                  {characterSheet.senses.passiveInsight?.score ??
-                    passiveSkills.passiveInsight}
-                </span>
-              </span>
-            </span>
-            {characterSheet.senses.passiveInsight?.notes && (
-              <span className="ml-2.5 flex-1 text-[#75838b]">
-                {`(${characterSheet.senses.passiveInsight?.notes})`}
-              </span>
-            )}
-          </div>
 
           {visibleVisionTypes.map((sightType) => {
             const displayValue =
-              characterSheet.senses[sightType]?.range ??
+              characterSheet.senses[sightType]?.range ||
               characterSight[sightType];
 
             return (

@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { Character } from "~dtos/dto/character-dto";
 import { Inventory } from "~dtos/dto/inventory";
+import { getFeatureSpellAvailability } from "../../../utils/featureSpellUtils";
 import {
   SpellAvailability,
   SpellSlotAvailability,
@@ -24,6 +25,41 @@ export function useSpellEquipmentAvailability(
         spellSource.sourceEquipment,
       ),
     [spellSource, character, equippedItems],
+  );
+}
+
+export function useSpellSourceAvailability(
+  spellSource: SpellAttackSource,
+  character: Character,
+  equippedItems: Inventory["items"],
+  spellLevel: number,
+  pactMagic: SpellAvailability,
+): SpellAvailability {
+  const equipmentAvailability = useSpellEquipmentAvailability(
+    spellSource,
+    character,
+    equippedItems,
+  );
+
+  return useMemo(
+    () =>
+      spellSource.featureSpellConfig
+        ? getFeatureSpellAvailability(
+            spellSource,
+            character,
+            equippedItems,
+            spellLevel,
+            pactMagic,
+          )
+        : equipmentAvailability,
+    [
+      character,
+      equipmentAvailability,
+      equippedItems,
+      pactMagic,
+      spellLevel,
+      spellSource,
+    ],
   );
 }
 

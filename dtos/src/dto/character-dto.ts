@@ -118,6 +118,7 @@ export type AbilityScores = {
 export type AbilityScore = {
   baseScore?: number;
   bonus: number;
+  maxScore?: number;
   scoreModifier?: number;
   overrideScore?: number;
 };

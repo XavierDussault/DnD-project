@@ -16,12 +16,14 @@ export default interface ArmorClassText {
       dexterityBonus: string;
       armorAndDexBonus: string;
       unarmoredBonus: string;
+      fightingStyle: string;
       magicBonus: string;
       miscBonus: string;
     };
     sourceLabels: {
       none: string;
       unarmoredDefense: string;
+      defense: string;
     };
     form: {
       currentAC: string;

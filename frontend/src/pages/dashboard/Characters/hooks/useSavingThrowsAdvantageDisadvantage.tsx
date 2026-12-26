@@ -8,6 +8,7 @@ import { Ability } from "~dtos/enums/ability";
 import { Condition } from "~dtos/enums/conditions";
 import { getActiveEquipment } from "~dtos/utils/equipmentUtils";
 import { getReferenceFeat } from "~dtos/utils/speciesUtils";
+import { getDistinctFeatures } from "../../CharacterBuilder/components/ClassName/utils/classUtils";
 import { isAbilityWithEquipmentDisadvantage } from "../../Equipment/utils/equipment-utils";
 import { groupSavingThrowModifiers } from "../utils/skillsUtils";
 import useCharacterClasses from "./useCharacterClasses";
@@ -67,10 +68,14 @@ export default function useSavingThrowsAdvantageDisadvantage(
 
     const bonusItems = resolvedEquipment.filter(hasItemBonus);
 
-    const classFeatures = characterClasses.flatMap((c) => c.unlockedFeatures);
+    const classFeatures = getDistinctFeatures(
+      characterClasses.flatMap((c) => c.unlockedFeatures),
+    );
 
     const advantageClassFeatures = classFeatures.filter(
-      (feature) => feature.savingThrowAdvantage?.length,
+      (feature) =>
+        feature.conditionAdvantage?.length ||
+        feature.savingThrowAdvantage?.length,
     );
 
     const advantageSpeciesFeatures = speciesFeatures.filter(

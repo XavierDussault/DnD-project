@@ -5,6 +5,7 @@ import ConcentrationIcon from "@/pages/dashboard/CharacterBuilder/components/Cla
 import RitualIcon from "@/pages/dashboard/CharacterBuilder/components/ClassName/partials/SpellsManagement/RitualIcon";
 import { Character } from "~dtos/dto/character-dto";
 import { Inventory } from "~dtos/dto/inventory";
+import { getSpellSourceKey } from "../../../../utils/spellsUtils";
 import { SpellAttackSource } from "../../../actions/attackTable/SpellAttack";
 import { useSlideoverManager } from "../../../slideover/useSlideoverManager";
 import SpellSlideoverContent from "./SpellSlideoverContent";
@@ -72,6 +73,6 @@ export function useSpellSlideover(
       content: slideoverContent,
       deps: [slideoverContent],
     },
-    spell.name,
+    getSpellSourceKey(spellSource),
   );
 }

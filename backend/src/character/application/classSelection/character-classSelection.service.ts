@@ -90,18 +90,8 @@ export class CharacterClassSelectionService {
         referenceClass,
         newLevel,
       );
-      this.removeHigherLevelAbilityScoreIncreases(
-        character,
-        referenceClass,
-        newLevel,
-      );
     } else {
       this.proficiencyService.addClassLevelProficiencies(
-        character,
-        referenceClass,
-        newLevel,
-      );
-      this.addHigherLevelAbilityScoreIncreases(
         character,
         referenceClass,
         newLevel,
@@ -117,36 +107,6 @@ export class CharacterClassSelectionService {
     if (totalClassLevel > character.maxLevel) {
       this.updateCharacterXp(character, XP_TABLE[totalClassLevel - 1]);
     }
-  }
-
-  addHigherLevelAbilityScoreIncreases(
-    character: Character,
-    referenceClass: CharacterClass,
-    newLevel: number,
-  ) {
-    referenceClass.features
-      .filter((feat) => feat.levels.some((lvl) => lvl <= newLevel))
-      .flatMap((feat) => feat.abilityIncrease ?? [])
-      .forEach((inc) => {
-        inc.abilities.forEach((ability) => {
-          character.abilityScores[ability].bonus += inc.score;
-        });
-      });
-  }
-
-  removeHigherLevelAbilityScoreIncreases(
-    character: Character,
-    referenceClass: CharacterClass,
-    newLevel: number,
-  ) {
-    referenceClass.features
-      .filter((feat) => feat.levels.some((lvl) => lvl > newLevel))
-      .flatMap((feat) => feat.abilityIncrease ?? [])
-      .forEach((inc) => {
-        inc.abilities.forEach((ability) => {
-          character.abilityScores[ability].bonus -= inc.score;
-        });
-      });
   }
 
   async removeCharacterClass(character: Character, className: ClassName) {
@@ -165,7 +125,6 @@ export class CharacterClassSelectionService {
       referenceClass,
       0,
     );
-    this.removeHigherLevelAbilityScoreIncreases(character, referenceClass, 0);
 
     this.choiceService.clearAllSectionChoices(character, 'classSelection');
 

@@ -1,5 +1,8 @@
 import { Weapon } from '~dtos/constants/equipment/equipment';
-import { getAbilityScoreModifier } from '~dtos/constants/utils/abilities-utils';
+import {
+  getAbilityScoreModifier,
+  getTotalAbilityScore,
+} from '~dtos/constants/utils/abilities-utils';
 import { AbilityScores } from '~dtos/dto/character-dto';
 import { EquipmentItem } from '~dtos/dto/inventory';
 import { Ability } from '~dtos/enums/ability';
@@ -103,6 +106,66 @@ describe('equipment bonuses', () => {
 
       expect(
         getAbilityScoreModifier(Ability.STRENGTH, abilityScores, [belt]),
+      ).toBe(expected);
+    },
+  );
+
+  it.each([
+    { score: { baseScore: 18, bonus: 4 }, items: [], expected: 20 },
+    {
+      score: { baseScore: 18, bonus: 8, maxScore: 24 },
+      items: [],
+      expected: 24,
+    },
+    {
+      score: { baseScore: 18, bonus: 4, scoreModifier: 2 },
+      items: [],
+      expected: 22,
+    },
+    {
+      score: { baseScore: 18, bonus: 4 },
+      items: [EquipmentName.HAMMER_OF_THUNDERBOLTS],
+      expected: 24,
+    },
+    {
+      score: { baseScore: 18, bonus: 2 },
+      items: [EquipmentName.BELT_OF_HILL_GIANT_STRENGTH],
+      expected: 21,
+    },
+    {
+      score: { baseScore: 18, bonus: 8, maxScore: 24 },
+      items: [EquipmentName.BELT_OF_HILL_GIANT_STRENGTH],
+      expected: 24,
+    },
+    {
+      score: { baseScore: 18, bonus: 2, scoreModifier: 1 },
+      items: [EquipmentName.BELT_OF_HILL_GIANT_STRENGTH],
+      expected: 22,
+    },
+    {
+      score: { baseScore: 18, bonus: 2 },
+      items: [
+        EquipmentName.BELT_OF_HILL_GIANT_STRENGTH,
+        EquipmentName.HAMMER_OF_THUNDERBOLTS,
+      ],
+      expected: 25,
+    },
+    {
+      score: { bonus: 2 },
+      items: [EquipmentName.BELT_OF_HILL_GIANT_STRENGTH],
+      expected: 21,
+    },
+    { score: { bonus: 2 }, items: [], expected: 0 },
+  ])(
+    'should return a strength of $expected with $score and $items',
+    ({ score, items, expected }) => {
+      const equippedItems = items.map((name) => createItem(name, true));
+
+      expect(
+        getTotalAbilityScore(Ability.STRENGTH, equippedItems, {
+          ...abilityScores,
+          [Ability.STRENGTH]: score,
+        }),
       ).toBe(expected);
     },
   );

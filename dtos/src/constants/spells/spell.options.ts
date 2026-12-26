@@ -9,6 +9,8 @@ import {
 } from "~dtos/utils/spellsUtils";
 import { ALL_SPELLS } from "./spell";
 
+export const RITUAL_SPELLS_OPTION_TYPE = "ritualSpells";
+
 export function getFilteredSpells(filters?: {
   className?: ClassName;
   levels?: number[];

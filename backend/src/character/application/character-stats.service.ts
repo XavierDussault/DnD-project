@@ -8,18 +8,17 @@ import { FeatName } from '~dtos/enums/feat-name';
 import { SpeciesFeatureName } from '~dtos/enums/species/species-feature-name';
 import { Class } from '~dtos/types/character-class.type';
 import DamageTypeDefense from '~dtos/types/damage-type-defense.type';
+import { getAbilityBonuses } from '~dtos/utils/abilityBonusUtils';
 import { getClassesAndSubclasses } from '~dtos/utils/classNameUtils';
+import {
+  getAbilityMaxScore,
+  getChosenOptionSkills,
+} from '~dtos/utils/optionEffectsUtils';
 import {
   findGlobalSpecies,
   mergeSpeciesFeatures,
 } from '~dtos/utils/speciesUtils';
-import {
-  AbilityScores,
-  Character,
-  Choice,
-  Choices,
-  ClassLevel,
-} from '../domain/character';
+import { Character, ClassLevel, Proficiencies } from '../domain/character';
 
 @Injectable()
 export class CharacterStatsService {
@@ -34,26 +33,19 @@ export class CharacterStatsService {
       .filter((hitDie) => hitDie !== undefined);
   }
 
-  calculateAbilityScores(choices: Choices, abilityScores: AbilityScores) {
-    const allChoices = [
-      choices.background,
-      choices.classSelection,
-      choices.species,
-    ].flat();
+  calculateAbilityScores(character: Character): Record<Ability, AbilityScore> {
+    const bonuses = getAbilityBonuses(character);
 
-    return Object.values(Ability).reduce(
-      (acc, ability) => {
-        acc[ability] = {
-          ...abilityScores[ability],
-          bonus:
-            abilityScores[ability].bonus +
-            this.findAbilityImprovement(allChoices, ability),
-        };
-
-        return acc;
-      },
-      {} as Record<Ability, AbilityScore>,
-    );
+    return Object.fromEntries(
+      Object.values(Ability).map((ability) => [
+        ability,
+        {
+          ...character.abilityScores[ability],
+          bonus: bonuses[ability],
+          maxScore: getAbilityMaxScore(character, ability),
+        },
+      ]),
+    ) as Record<Ability, AbilityScore>;
   }
 
   calculateSpeed(character: Character) {
@@ -70,12 +62,10 @@ export class CharacterStatsService {
     );
     let baseSpeed = fleetOfFootFeature?.speed ?? parentSpecies?.speed;
 
-    const hasMobileFeat = [
-      character.choices.classSelection,
-      character.choices.species,
-    ]
-      .flat()
-      .some((choice) => choice.value.includes(FeatName.MOBILE)) ||
+    const hasMobileFeat =
+      [character.choices.classSelection, character.choices.species]
+        .flat()
+        .some((choice) => choice.value.includes(FeatName.MOBILE)) ||
       character.additionalFeats.includes(FeatName.MOBILE);
 
     if (hasMobileFeat) {
@@ -136,14 +126,13 @@ export class CharacterStatsService {
     ) as DamageType[];
   }
 
-  private findAbilityImprovement(choices: Choice[], ability: Ability) {
-    return choices.reduce(
-      (counter, choice) =>
-        choice.id.includes('abilityScores.') && ability === choice.value
-          ? counter + 1
-          : counter,
-      0,
+  getProficiencies(character: Character): Proficiencies {
+    const { skills } = character.proficiencies;
+    const optionSkills = getChosenOptionSkills(character).filter(
+      ({ name }) => !skills.some((skill) => skill.name === name),
     );
+
+    return { ...character.proficiencies, skills: [...skills, ...optionSkills] };
   }
 
   private findMatchingClass(classLevel: ClassLevel) {

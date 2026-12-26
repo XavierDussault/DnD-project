@@ -478,6 +478,7 @@ export const BARBARIAN_2014: CharacterClass = {
         {
           abilities: [Ability.STRENGTH, Ability.CONSTITUTION],
           score: 4,
+          maxScore: 24,
         },
       ],
       descriptionEn: {

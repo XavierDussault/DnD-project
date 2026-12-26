@@ -1,14 +1,17 @@
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
 import { useEffect, useRef, useState } from "react";
 import { SpellSlotPoolType } from "~dtos/enums/spell-slot-pool-type";
-import Spell from "~dtos/types/spell.type";
-import { getNextPoolUsage, SpellAvailability } from "../../utils/spellsUtils";
+import { getFeatureSpellCost } from "../../utils/featureSpellUtils";
+import {
+  getNextPoolUsage,
+  isSpellCastAtWill,
+  SpellAvailability,
+} from "../../utils/spellsUtils";
 import { SpellAttackSource } from "../actions/attackTable/SpellAttack";
 
 interface Props {
-  readonly spell: Spell;
+  readonly spellSource: SpellAttackSource;
   readonly spellLevel: number;
-  readonly equipmentSpellConfig: SpellAttackSource["equipmentSpellConfig"];
   readonly spellAvailability: SpellAvailability;
   readonly spellcasting: SpellAvailability;
   readonly pactMagic: SpellAvailability;
@@ -20,10 +23,24 @@ interface Props {
   readonly text: CharacterSheetText["spells"];
 }
 
+function getCastLabel(
+  { spell, equipmentSpellConfig, featureSpellConfig }: SpellAttackSource,
+  spellLevel: number,
+  text: CharacterSheetText["spells"],
+): string {
+  if (equipmentSpellConfig?.cost) {
+    return `${equipmentSpellConfig.cost} C`;
+  }
+  if (featureSpellConfig?.kind === "resource") {
+    const cost = getFeatureSpellCost(featureSpellConfig, spell, spellLevel);
+    return `${cost} ${text.ki}`;
+  }
+  return text.cast;
+}
+
 export default function SpellCastControl({
-  spell,
+  spellSource,
   spellLevel,
-  equipmentSpellConfig,
   spellAvailability,
   spellcasting,
   pactMagic,
@@ -31,6 +48,7 @@ export default function SpellCastControl({
   onCastFromPool,
   text,
 }: Props) {
+  const { spell, equipmentSpellConfig, featureSpellConfig } = spellSource;
   const [showPoolsOptions, setShowPoolsOptions] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -54,23 +72,27 @@ export default function SpellCastControl({
     };
   }, [showPoolsOptions]);
 
-  if (spellLevel === 0 || equipmentSpellConfig?.cost === 0) {
+  const isAtWill = isSpellCastAtWill(spellSource);
+
+  if (isAtWill || featureSpellConfig?.kind === "ritual") {
     return (
       <span className="mx-0.5 block rounded-sm text-center text-[8px] uppercase text-[#75838b]">
-        {text.atWill}
+        {isAtWill ? text.atWill : text.ritual}
       </span>
     );
   }
 
+  const usesSpellSlots = !equipmentSpellConfig && !featureSpellConfig;
   const showBothPools =
-    !equipmentSpellConfig && spellcasting.applicable && pactMagic.applicable;
+    usesSpellSlots && spellcasting.applicable && pactMagic.applicable;
   const showUpcastBadge =
     !equipmentSpellConfig?.targetLevel && spell.level < spellLevel;
 
   const handleCastButtonClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
     e.preventDefault();
-    const canCastBoth = spellcasting.canCast && pactMagic.canCast;
+    const canCastBoth =
+      usesSpellSlots && spellcasting.canCast && pactMagic.canCast;
     setShowPoolsOptions(canCastBoth);
     if (!canCastBoth) {
       onCast();
@@ -90,8 +112,9 @@ export default function SpellCastControl({
 
   const canCast =
     (spellAvailability.applicable && spellAvailability.canCast) ||
-    (spellcasting.applicable && spellcasting.canCast) ||
-    (pactMagic.applicable && pactMagic.canCast);
+    (!featureSpellConfig &&
+      ((spellcasting.applicable && spellcasting.canCast) ||
+        (pactMagic.applicable && pactMagic.canCast)));
 
   return (
     <div ref={containerRef} className="contents">
@@ -101,11 +124,7 @@ export default function SpellCastControl({
         className="min-h-5.5 duration-50 inline-block w-full rounded-sm border border-transparent bg-theme-1 text-[8px] font-normal uppercase text-white transition-all hover:shadow-[inset_0_0_4px_2px_#e6e6e6] disabled:border-[#eaeaea] disabled:bg-[#f9f9f9] disabled:text-[#aaaaaa]"
         onClick={handleCastButtonClick}
       >
-        <span>
-          {equipmentSpellConfig?.cost
-            ? `${equipmentSpellConfig.cost} C`
-            : text.cast}
-        </span>
+        <span>{getCastLabel(spellSource, spellLevel, text)}</span>
         {showUpcastBadge && (
           <span className="absolute -top-2 left-px right-0 flex">
             <span className="rounded-xs px-0.75 flex items-start border border-[hsla(0,0%,100%,0.5)] bg-[#1c9aef] py-px text-[8px] leading-none text-white">
