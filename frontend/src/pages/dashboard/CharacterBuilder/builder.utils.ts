@@ -5,7 +5,6 @@ import { ALL_FIGHTING_STYLES } from "~dtos/constants/fighting-style";
 import { Skill } from "~dtos/constants/skills";
 import { getTotalAbilityScore } from "~dtos/constants/utils/abilities-utils";
 import { Character } from "~dtos/dto/character-dto";
-import { Inventory } from "~dtos/dto/inventory";
 import Money from "~dtos/dto/money";
 import { Ability } from "~dtos/enums/ability";
 import { ArmorType } from "~dtos/enums/armor-type";
@@ -95,14 +94,13 @@ function getAvailableAbilityScores(
   character: Character,
   optionGroup: OptionGroup,
   currentValue: string,
-  equippedItems: Inventory["items"],
 ) {
   return optionGroup.options.filter(
     (option) =>
       keepCurrent(option, currentValue) ||
       getTotalAbilityScore(
         option.value as Ability,
-        equippedItems,
+        [],
         character?.abilityScores,
       ) < getAbilityMaxScore(character, option.value as Ability),
   );
@@ -287,16 +285,10 @@ export function getAvailableOptions(
   optionGroup: OptionGroup,
   character: Character,
   fieldId: string,
-  equippedItems: Inventory["items"],
   currentValue = "",
 ) {
   if (optionGroup.type === "abilityScores") {
-    return getAvailableAbilityScores(
-      character,
-      optionGroup,
-      currentValue,
-      equippedItems,
-    );
+    return getAvailableAbilityScores(character, optionGroup, currentValue);
   }
 
   if (optionGroup.isInfinite) {
