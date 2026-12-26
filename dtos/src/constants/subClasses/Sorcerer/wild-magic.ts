@@ -409,7 +409,7 @@ export const WILD_MAGIC: SubClass = {
                 "23-24",
                 "Votre peau prend une vive couleur bleue. Il faut recourir au sort lever une malédiction pour dissiper cet effet.",
                 "73-74",
-                "Une créature aléatoire située dans un rayon de 60 pieds autour de vous est empoisonnée pendant ld4 heures",
+                "Une créature aléatoire située dans un rayon de 60 pieds autour de vous est empoisonnée pendant 1d4 heures",
               ],
               [
                 "25-26",
@@ -449,7 +449,7 @@ export const WILD_MAGIC: SubClass = {
               ],
               [
                 "37-38",
-                "ld6 flumphs contrôlés par le MD apparaissent dans un emplacement inoccupé situé dans un rayon de 60 pieds autour de vous. Ils sont terrorisés à votre vue et disparaissent au bout d'une minute.",
+                "1d6 flumphs contrôlés par le MD apparaissent dans un emplacement inoccupé situé dans un rayon de 60 pieds autour de vous. Ils sont terrorisés à votre vue et disparaissent au bout d'une minute.",
                 "87-88",
                 "Vous lancez Vol sur une créature aléatoire située dans les 60 pieds.",
               ],
