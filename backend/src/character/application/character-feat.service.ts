@@ -6,6 +6,7 @@ import { getReferenceFeat } from '~dtos/utils/speciesUtils';
 import { CharacterActionUsageService } from './character-action-usage.service';
 import { CharacterChoiceService } from './choice/character-choices.service';
 import { CharacterProficiencyService } from './character-proficiencies.service';
+import { CharacterStatsService } from './character-stats.service';
 
 @Injectable()
 export class CharacterFeatService {
@@ -16,6 +17,8 @@ export class CharacterFeatService {
     private readonly actionUsageService: CharacterActionUsageService,
     @Inject(CharacterChoiceService)
     private readonly choiceService: CharacterChoiceService,
+    @Inject(CharacterStatsService)
+    private readonly statsService: CharacterStatsService,
   ) {}
 
   updateCharacterFeat(character: Character, request: UpdateFeatRequest) {
@@ -35,6 +38,7 @@ export class CharacterFeatService {
 
       const prerequisiteCharacter = {
         ...character,
+        abilityScores: this.statsService.calculateAbilityScores(character),
         name: character.name ?? '',
         hitDice: [],
       };
@@ -47,11 +51,6 @@ export class CharacterFeatService {
 
       this.clearFeatOptionChoices(character, feat);
       character.additionalFeats.push(feat.name);
-      feat.abilityIncrease?.forEach((increase) => {
-        increase.abilities.forEach((ability) => {
-          character.abilityScores[ability].bonus += increase.score;
-        });
-      });
       feat.armor?.forEach((armor) =>
         this.proficiencyService.addProficiency(character, 'armor', armor),
       );
@@ -65,11 +64,6 @@ export class CharacterFeatService {
 
       this.clearFeatOptionChoices(character, feat);
       character.additionalFeats.splice(featIndex, 1);
-      feat.abilityIncrease?.forEach((increase) => {
-        increase.abilities.forEach((ability) => {
-          character.abilityScores[ability].bonus -= increase.score;
-        });
-      });
       this.proficiencyService.clearFeatArmorProficiencies(
         character,
         undefined,

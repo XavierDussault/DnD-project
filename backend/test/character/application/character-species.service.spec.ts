@@ -12,6 +12,7 @@ import { SpeciesName } from '~dtos/enums/species/species-name';
 import { SpecieCore } from '~dtos/types/species.type';
 import { createCharacterFixture } from '../domain/character-fixture';
 import { createSpeciesCoreFixture } from '../domain/species-fixture';
+import { getAbilityBonuses } from '~dtos/utils/abilityBonusUtils';
 
 describe('CharacterSpeciesService', () => {
   let speciesService: CharacterSpeciesService;
@@ -141,13 +142,13 @@ describe('CharacterSpeciesService', () => {
         referenceSpecies.edition,
       );
 
-      expect(character.abilityScores).toEqual({
-        [Ability.STRENGTH]: { bonus: 0 },
-        [Ability.DEXTERITY]: { bonus: 2 },
-        [Ability.CONSTITUTION]: { bonus: 0 },
-        [Ability.INTELLIGENCE]: { bonus: 0 },
-        [Ability.WISDOM]: { bonus: 0 },
-        [Ability.CHARISMA]: { bonus: 1 },
+      expect(getAbilityBonuses(character)).toEqual({
+        [Ability.STRENGTH]: 0,
+        [Ability.DEXTERITY]: 2,
+        [Ability.CONSTITUTION]: 0,
+        [Ability.INTELLIGENCE]: 0,
+        [Ability.WISDOM]: 0,
+        [Ability.CHARISMA]: 1,
       });
     });
   });

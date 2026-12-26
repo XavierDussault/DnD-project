@@ -83,7 +83,14 @@ describe('CharacterStatsService', () => {
         equipment: [],
       };
 
-      const result = service.calculateAbilityScores(choices, abilityScores);
+      const result = service.calculateAbilityScores(
+        createCharacterFixture({
+          choices,
+          abilityScores,
+          classes: [],
+          species: undefined,
+        }),
+      );
 
       expect(result).toEqual(abilityScores);
     });
@@ -111,7 +118,14 @@ describe('CharacterStatsService', () => {
         equipment: [],
       };
 
-      const result = service.calculateAbilityScores(choices, abilityScores);
+      const result = service.calculateAbilityScores(
+        createCharacterFixture({
+          choices,
+          abilityScores,
+          classes: [],
+          species: undefined,
+        }),
+      );
 
       expect(result).toEqual({
         Strength: { baseScore: 10, bonus: 2 },
@@ -144,8 +158,34 @@ describe('CharacterStatsService', () => {
         equipment: [],
       };
 
-      const result = service.calculateAbilityScores(choices, abilityScores);
+      const result = service.calculateAbilityScores(
+        createCharacterFixture({
+          choices,
+          abilityScores,
+          classes: [],
+          species: undefined,
+        }),
+      );
       expect(result).toEqual(abilityScores);
+    });
+  });
+
+  describe('calculateAbilityScores with a wrong stored bonus', () => {
+    it('should replace the stored bonus with the one of the current sources', () => {
+      const { abilityScores } = createCharacterFixture();
+      const character = createCharacterFixture({
+        species: { name: SpeciesName.DRAGONORN, edition: 2014 },
+        abilityScores: {
+          ...abilityScores,
+          Strength: { baseScore: 15, bonus: -2 },
+          Constitution: { baseScore: 14, bonus: -8 },
+        },
+      });
+
+      const result = service.calculateAbilityScores(character);
+
+      expect(result.Strength).toEqual({ baseScore: 15, bonus: 2 });
+      expect(result.Constitution).toEqual({ baseScore: 14, bonus: 0 });
     });
   });
 

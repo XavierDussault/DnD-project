@@ -156,8 +156,6 @@ describe('FeatChoiceHandler', () => {
         },
       );
 
-      expect(character.abilityScores[Ability.CONSTITUTION].bonus).toBe(0);
-      expect(character.abilityScores[Ability.DEXTERITY].bonus).toBe(2);
       expect(proficiencyService.updateProficiencies).toHaveBeenCalledWith(
         character,
         'savingThrows',
@@ -358,7 +356,7 @@ describe('FeatChoiceHandler', () => {
         Ability.DEXTERITY,
       );
     });
-    it('adds armor and ability score bonuses when adding a new main feat', () => {
+    it('adds armor proficiencies when adding a new main feat', () => {
       const character = createCharacterFixture({});
 
       handler.handle(character, 'classSelection', {
@@ -373,10 +371,9 @@ describe('FeatChoiceHandler', () => {
         'armor',
         ArmorType.HEAVY,
       );
-      expect(character.abilityScores[Ability.STRENGTH].bonus).toBe(1);
     });
 
-    it('removes old armor proficiencies and ability bonuses when changing main feat', () => {
+    it('removes old armor proficiencies when changing main feat', () => {
       const character = createCharacterFixture({
         abilityScores: { ...defaultAbilityScores },
       });
