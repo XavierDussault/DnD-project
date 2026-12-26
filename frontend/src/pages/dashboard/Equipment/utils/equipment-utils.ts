@@ -8,6 +8,7 @@ import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
 import { FeatName } from "~dtos/enums/feat-name";
 import { SkillName } from "~dtos/enums/skill-name";
+import { characterHasFeat } from "~dtos/utils/featUtils";
 
 export const getRarityClassName = (rarity: Rarity): string => {
   if (rarity === Rarity.LEGENDARY) {
@@ -59,28 +60,30 @@ export const hasEquipmentDisadvantage = (
   characterSheet: CharacterSheet,
   skill: Skill,
   equipment: Equipment | null,
-) => {
-  const givesEquipmentDisadvantage = isAbilityWithEquipmentDisadvantage(
+) =>
+  isAbilityWithEquipmentDisadvantage(
     character,
     characterSheet,
     skill.modifier,
     equipment,
   );
 
-  const isArmorEquipment = equipment?.equipmentType === EquipmentType.ARMOR;
+export const isMediumArmor = (equipment: Equipment | null) =>
+  equipment?.equipmentType === EquipmentType.ARMOR &&
+  (equipment as Armor).armorCategory.armorType === ArmorType.MEDIUM;
 
-  const hasMediumArmorMasterFeat = [
-    character.choices.classSelection,
-    character.choices.species,
-  ]
-    .flat()
-    .find((choice) => choice.value === FeatName.MEDIUM_ARMOR_MASTER);
-
-  const cancelledByMediumArmorMaster =
-    isArmorEquipment &&
-    (equipment as Armor).armorCategory.armorType === ArmorType.MEDIUM &&
+export const hasEquipmentSkillDisadvantage = (
+  character: Character,
+  skill: Skill,
+  equipment: Equipment | null,
+) => {
+  const givesDisadvantage =
+    equipment?.skillDisadvantage?.some(({ name }) => name === skill.name) ??
+    false;
+  const isCancelledByMediumArmorMaster =
     skill.name === SkillName.STEALTH &&
-    hasMediumArmorMasterFeat;
+    isMediumArmor(equipment) &&
+    characterHasFeat(character, FeatName.MEDIUM_ARMOR_MASTER);
 
-  return givesEquipmentDisadvantage && !cancelledByMediumArmorMaster;
+  return givesDisadvantage && !isCancelledByMediumArmorMaster;
 };

@@ -7,7 +7,10 @@ import { Condition } from "~dtos/enums/conditions";
 import { getActiveEquipment } from "~dtos/utils/equipmentUtils";
 import { getReferenceFeat } from "~dtos/utils/speciesUtils";
 import { getDistinctFeatures } from "../../CharacterBuilder/components/ClassName/utils/classUtils";
-import { hasEquipmentDisadvantage } from "../../Equipment/utils/equipment-utils";
+import {
+  hasEquipmentDisadvantage,
+  hasEquipmentSkillDisadvantage,
+} from "../../Equipment/utils/equipment-utils";
 import useCharacterClasses from "./useCharacterClasses";
 import useCharacterConditions from "./useCharacterConditions";
 
@@ -32,14 +35,8 @@ export default function useSkillAdvantageDisadvantage(
     const hasItemDisadvantage = (item: EquipmentItem) => {
       const equipment = getActiveEquipment(item);
       return (
-        (equipment?.skillDisadvantage?.some((s) => s.name === skill.name) ||
-          hasEquipmentDisadvantage(
-            character,
-            characterSheet,
-            skill,
-            equipment,
-          )) ??
-        false
+        hasEquipmentSkillDisadvantage(character, skill, equipment) ||
+        hasEquipmentDisadvantage(character, characterSheet, skill, equipment)
       );
     };
 

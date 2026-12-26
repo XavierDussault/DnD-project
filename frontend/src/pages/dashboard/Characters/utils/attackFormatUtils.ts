@@ -3,10 +3,7 @@ import { Character } from "~dtos/dto/character-dto";
 import { Damage } from "~dtos/dto/damage";
 import { Inventory } from "~dtos/dto/inventory";
 import { Ability } from "~dtos/enums/ability";
-import {
-  ActionGrant,
-  LevelOrCharacterResolvable,
-} from "~dtos/types/action-grant";
+import { ActionGrant, CharacterResolvable } from "~dtos/types/action-grant";
 import { displayModifier } from "~dtos/utils/commonUtils";
 import { getActiveEquipment } from "~dtos/utils/equipmentUtils";
 import { findReferenceSpell } from "~dtos/utils/spellsUtils";
@@ -49,17 +46,16 @@ export function getDamageType(damage: Damage | number | undefined) {
 }
 
 export function resolveAttackValue<T>(
-  value: LevelOrCharacterResolvable<T>,
+  value: CharacterResolvable<T>,
   character: Character,
   equippedItems: Inventory["items"],
 ): T {
-  if (typeof value !== "function") {
-    return value;
-  }
-
-  const fn = value as (...args: unknown[]) => T;
-
-  return fn.length <= 1 ? fn(character.maxLevel) : fn(character, equippedItems);
+  return typeof value === "function"
+    ? (value as (character: Character, items: Inventory["items"]) => T)(
+        character,
+        equippedItems,
+      )
+    : value;
 }
 
 export function getEquipmentSpellSources(
@@ -118,7 +114,7 @@ export function getGrantAbility(
       );
     case "save-effect":
       return resolveAttackValue(
-        grant.saveEffect.saveAbility,
+        grant.saveEffect.dcAbility,
         character,
         equippedItems,
       );

@@ -18,6 +18,7 @@ import {
 } from "../../../utils/spellsUtils";
 import { useSpellEquipmentAvailability } from "../../spells/hooks/useSpellAvailability";
 import { useSpellCastingModifier } from "../../spells/hooks/useSpellCastingModifier";
+import { useSpellScaling } from "../../spells/hooks/useSpellScaling";
 import { DistanceValue } from "../../summary/DistanceValue";
 import SpellNotes from "../../summary/SpellNotes";
 import SpellSourceLabel from "../../summary/SpellSourceLabel";
@@ -120,17 +121,23 @@ export default function SpellAttack({
     };
   }, [fixedAttack, spellCastingModifier, character, equippedItems]);
 
+  const spellLevel =
+    (equipmentSpellConfig ?? featureSpellConfig)?.targetLevel ?? spell.level;
+
+  const { damage: scaledDamage, damageBonus: scaledDamageBonus } =
+    useSpellScaling(spell, character.maxLevel, spellLevel);
+
   const spellDamageBonus = resolveSpellDamageBonus(
     spellAttack,
     spellCastingModifier,
+    scaledDamageBonus,
   );
 
-  const damage = spell.damage
+  const damage = scaledDamage
     ? {
         primary: {
-          label: formatDamage(spell.damage, spellDamageBonus) ?? "--",
-          damageType:
-            typeof spell.damage === "object" ? spell.damage.type : undefined,
+          label: formatDamage(scaledDamage, spellDamageBonus) ?? "--",
+          damageType: scaledDamage.type,
         },
       }
     : undefined;
@@ -184,10 +191,7 @@ export default function SpellAttack({
       notes={
         <SpellNotes
           spell={spell}
-          spellLevel={
-            (equipmentSpellConfig ?? featureSpellConfig)?.targetLevel ??
-            spell.level
-          }
+          spellLevel={spellLevel}
           characterLevel={character.maxLevel}
           remainingCharges={remainingCharges}
           maxCharges={maxCharges}

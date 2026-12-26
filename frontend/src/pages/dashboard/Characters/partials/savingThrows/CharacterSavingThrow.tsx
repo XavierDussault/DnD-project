@@ -106,8 +106,8 @@ export default function CharacterSavingThrow({
         />
       </div>
       <div className="flex-1 text-center font-roboto-condensed text-xs font-bold uppercase">
-        <abbr title={ability} aria-hidden="true">
-          {ability.toLowerCase().substring(0, 3)}
+        <abbr title={text.abilities[ability]} aria-hidden="true">
+          {text.abilities[ability].slice(0, 3)}
         </abbr>
       </div>
       <div className="z-1 lg:w-7.5 w-10 text-center text-sm font-bold">

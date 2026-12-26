@@ -9,11 +9,18 @@ import { ArmorType } from "~dtos/enums/armor-type";
 import { ClassName } from "~dtos/enums/class-name";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { Rarity } from "~dtos/enums/equipment/rarity";
+import { FeatName } from "~dtos/enums/feat-name";
+import { SubClassName } from "~dtos/enums/subclass-name";
+import { getClassesAndSubclasses } from "~dtos/utils/classNameUtils";
 import { getActiveEquipment } from "~dtos/utils/equipmentUtils";
+import { characterHasFeat } from "~dtos/utils/featUtils";
 import { getEquipmentName } from "../../CharacterBuilder/components/Equipment/utils/equipmentUtils";
 import { getFightingStyleArmorClassBonus } from "./fightingStyleUtils";
 
 const BASE_UNARMORED_AC = 10;
+const DRACONIC_RESILIENCE_BONUS = 3;
+const MEDIUM_ARMOR_MAX_DEXTERITY_BONUS = 2;
+const MEDIUM_ARMOR_MASTER_MAX_DEXTERITY_BONUS = 3;
 
 export type ArmorClassFactorKey =
   | "baseArmor"
@@ -26,7 +33,11 @@ export type ArmorClassFactorKey =
   | "magicBonus"
   | "miscBonus";
 
-export type ArmorClassSourceKey = "none" | "unarmoredDefense" | "defense";
+export type ArmorClassSourceKey =
+  | "none"
+  | "unarmoredDefense"
+  | "draconicResilience"
+  | "defense";
 
 export type ArmorClassSourceItem = {
   readonly name: string;
@@ -86,7 +97,7 @@ function getUnarmoredDefenseBonus(
   hasShieldEquipped: boolean,
   constitutionModifier: number,
   wisdomModifier: number,
-) {
+): { bonus: number; sourceKey: ArmorClassSourceKey } {
   const hasClass = (className: ClassName) =>
     character.classes.some(
       ({ name, level }) => name === className && level > 0,
@@ -100,7 +111,17 @@ function getUnarmoredDefenseBonus(
     bonuses.push(wisdomModifier);
   }
 
-  return bonuses.length > 0 ? Math.max(...bonuses) : 0;
+  const classBonus = Math.max(0, ...bonuses);
+  const hasDraconicResilience = getClassesAndSubclasses(
+    character,
+  ).subClasses.some(
+    ({ characterClass }) =>
+      characterClass.name === SubClassName.DRACONIC_BLOODLINE,
+  );
+
+  return hasDraconicResilience && classBonus < DRACONIC_RESILIENCE_BONUS
+    ? { bonus: DRACONIC_RESILIENCE_BONUS, sourceKey: "draconicResilience" }
+    : { bonus: classBonus, sourceKey: "unarmoredDefense" };
 }
 
 function getMagicItemArmorClassBonus(
@@ -179,16 +200,24 @@ export function getArmorClassBreakdown(
     0,
   );
 
-  const unarmoredDefenseBonus = getUnarmoredDefenseBonus(
-    character,
-    shieldItems.length > 0,
-    constitutionModifier,
-    wisdomModifier,
-  );
+  const { bonus: unarmoredDefenseBonus, sourceKey: unarmoredDefenseSourceKey } =
+    getUnarmoredDefenseBonus(
+      character,
+      shieldItems.length > 0,
+      constitutionModifier,
+      wisdomModifier,
+    );
   const unarmoredItem = getBestUnarmoredItem(
     otherMagicItems,
     BASE_UNARMORED_AC + unarmoredDefenseBonus,
   );
+
+  const mediumArmorDexterityLimit = characterHasFeat(
+    character,
+    FeatName.MEDIUM_ARMOR_MASTER,
+  )
+    ? MEDIUM_ARMOR_MASTER_MAX_DEXTERITY_BONUS
+    : MEDIUM_ARMOR_MAX_DEXTERITY_BONUS;
 
   let dexterityBonus = hasArmorEquipped
     ? armorItems.reduce((total, equipment) => {
@@ -198,7 +227,7 @@ export function getArmorClassBreakdown(
         }
 
         if (armorType === ArmorType.MEDIUM) {
-          return total + Math.min(dexterityModifier, 2);
+          return total + Math.min(dexterityModifier, mediumArmorDexterityLimit);
         }
 
         return total;
@@ -299,7 +328,7 @@ export function getArmorClassBreakdown(
       {
         key: "unarmoredBonus",
         value: unarmoredBonus,
-        sourceKey: "unarmoredDefense",
+        sourceKey: unarmoredDefenseSourceKey,
       },
       {
         key: "fightingStyle",

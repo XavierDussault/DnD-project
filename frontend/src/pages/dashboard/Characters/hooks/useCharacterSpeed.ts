@@ -11,10 +11,12 @@ import { EncumbraceType } from "~dtos/enums/encumbrance-type";
 import { EquipmentType } from "~dtos/enums/equipment/equipment-type";
 import { FeatName } from "~dtos/enums/feat-name";
 import { SpeciesFeatureName } from "~dtos/enums/species/species-feature-name";
+import { SpeciesName } from "~dtos/enums/species/species-name";
 import { SpeedType } from "~dtos/enums/speed-type";
 import { SpeedModifier } from "~dtos/types/speed-modifier.type";
 import { CharacterSpeeds, Speeds } from "~dtos/types/speeds.type";
 import { getActiveEquipment } from "~dtos/utils/equipmentUtils";
+import { characterHasFeat } from "~dtos/utils/featUtils";
 import { EncumbranceState } from "../utils/encumbranceUtils";
 import useCharacterClasses from "./useCharacterClasses";
 import useCharacterConditions from "./useCharacterConditions";
@@ -24,11 +26,8 @@ import useCharacterSpecies from "./useCharacterSpecies";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
-type SpeedContext = {
-  hasFeat: (n: FeatName) => boolean;
-};
-
 type ArmorState = {
+  ignoresHeavyArmorPenalty: boolean;
   wearingHeavy: Armor | undefined;
   wearingArmour: boolean;
 };
@@ -52,6 +51,15 @@ function addSpeeds(a: Speeds, b: Partial<Speeds>): Speeds {
     [SpeedType.BURROWING]:
       a[SpeedType.BURROWING] + (b[SpeedType.BURROWING] ?? 0),
   };
+}
+
+function boostExistingSpeeds(speeds: Speeds, bonus: number): Speeds {
+  return Object.fromEntries(
+    Object.entries(speeds).map(([key, value]) => [
+      key,
+      value > 0 ? value + bonus : value,
+    ]),
+  ) as Speeds;
 }
 
 function clampSpeeds(speeds: Speeds, min = 0): Speeds {
@@ -100,13 +108,7 @@ function applySpeedBoosts(speeds: Speeds, modifiers: SpeedModifier[]): Speeds {
   for (const mod of modifiers) {
     if (mod.speedBoost != null) {
       if (mod.speedBoostType == null) {
-        speeds = addSpeeds(speeds, {
-          [SpeedType.WALKING]: mod.speedBoost,
-          [SpeedType.CLIMBING]: mod.speedBoost,
-          [SpeedType.SWIMMING]: mod.speedBoost,
-          [SpeedType.FLYING]: mod.speedBoost,
-          [SpeedType.BURROWING]: mod.speedBoost,
-        });
+        speeds = boostExistingSpeeds(speeds, mod.speedBoost);
       } else {
         speeds = {
           ...speeds,
@@ -153,20 +155,14 @@ function getBaseSpeed(
 
 function applyArmorAndEncumbrancePenalties(
   speeds: Speeds,
-  ctx: SpeedContext,
+  isMobile: boolean,
   armor: ArmorState,
   encumbrance: EncumbranceState,
   monkSpeedBonus: number,
   strengthScore: number,
 ): Speeds {
-  if (ctx.hasFeat(FeatName.MOBILE)) {
-    speeds = addSpeeds(speeds, {
-      [SpeedType.WALKING]: 10,
-      [SpeedType.CLIMBING]: 10,
-      [SpeedType.SWIMMING]: 10,
-      [SpeedType.FLYING]: 10,
-      [SpeedType.BURROWING]: 10,
-    });
+  if (isMobile) {
+    speeds = boostExistingSpeeds(speeds, 10);
   }
 
   if (armor.wearingArmour === false) {
@@ -178,7 +174,10 @@ function applyArmorAndEncumbrancePenalties(
 
   const armorStrengthRequirement =
     (armor.wearingHeavy as Armor)?.armorCategory.strengthRequirement ?? 0;
-  if (armorStrengthRequirement > strengthScore) {
+  if (
+    !armor.ignoresHeavyArmorPenalty &&
+    armorStrengthRequirement > strengthScore
+  ) {
     speeds = addSpeeds(speeds, {
       [SpeedType.WALKING]: -10,
       [SpeedType.CLIMBING]: -10,
@@ -226,9 +225,13 @@ function applyConditionsAndExhaustion(
     Condition.UNCONSCIOUS,
   ]);
 
+  const isOverloaded =
+    encumbrance.encumbranceType !== EncumbraceType.IGNORE &&
+    encumbrance.carriedWeight > encumbrance.immobileThreshold;
+
   if (
     activeConditions.some((c) => immobilisingConditions.has(c)) ||
-    encumbrance.carriedWeight > encumbrance.immobileThreshold ||
+    isOverloaded ||
     exhaustionLevel >= 5
   ) {
     return null;
@@ -299,15 +302,9 @@ export default function useCharacterSpeed(
     character.abilityScores,
   );
 
-  return useMemo(() => {
-    const ctx: SpeedContext = {
-      hasFeat: (n) =>
-        character.additionalFeats.includes(n) ||
-        [character.choices.classSelection, character.choices.species]
-          .flat()
-          .some((c) => c.value.includes(n)),
-    };
+  const isMobile = characterHasFeat(character, FeatName.MOBILE);
 
+  return useMemo(() => {
     const itemModifiers: SpeedModifier[] = referenceEquippedItems.filter(
       (eq): eq is typeof eq & Required<SpeedModifier> =>
         eq.speedBoost != null ||
@@ -324,12 +321,11 @@ export default function useCharacterSpeed(
         f.minWalkSpeed != null,
     );
 
-    const modifiers: SpeedModifier[] = [...itemModifiers, ...featureModifiers];
-
     const equippedArmor = referenceEquippedItems.filter(
       (eq) => eq?.equipmentType === EquipmentType.ARMOR,
     );
     const armor: ArmorState = {
+      ignoresHeavyArmorPenalty: parentSpecies?.name === SpeciesName.DWARF,
       wearingHeavy: equippedArmor.find(
         (eq) => (eq as Armor).armorCategory.armorType === ArmorType.HEAVY,
       ) as Armor,
@@ -339,6 +335,10 @@ export default function useCharacterSpeed(
         ) || equippedArmor.length > 0,
     };
 
+    const modifiers = [...itemModifiers, ...featureModifiers].filter(
+      ({ isLostInHeavyArmor }) => !isLostInHeavyArmor || !armor.wearingHeavy,
+    );
+
     let speeds = getBaseSpeed(speciesFeatures, parentSpecies);
 
     speeds = applyGrantedSpeeds(speeds, modifiers);
@@ -347,7 +347,7 @@ export default function useCharacterSpeed(
     speeds = applySpeedBoosts(speeds, modifiers);
     speeds = applyArmorAndEncumbrancePenalties(
       speeds,
-      ctx,
+      isMobile,
       armor,
       encumbrance,
       monkSpeedBonus,
@@ -385,8 +385,6 @@ export default function useCharacterSpeed(
     strengthScore,
     activeConditions,
     exhaustionLevel,
-    character.additionalFeats,
-    character.choices.classSelection,
-    character.choices.species,
+    isMobile,
   ]);
 }

@@ -6,10 +6,16 @@ import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { Inventory } from "~dtos/dto/inventory";
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ProficiencyLevel } from "~dtos/enums/Proficiency-level";
+import { SubClassFeatureName } from "~dtos/enums/subclass-feature-name";
 import { getActiveEquipment } from "~dtos/utils/equipmentUtils";
 import useCharacterClasses from "./useCharacterClasses";
 import useProficiencyLevelModifier from "./useProficiencyLevelModifier";
 import useSkillAdvantageDisadvantage from "./useSkillAdvantageDisadvantage";
+
+const EXPERTISE_CHOICES = [
+  "expertise",
+  SubClassFeatureName.BLESSINGS_OF_KNOWLEDGE,
+];
 
 export default function useSkillModifier(
   character: Character,
@@ -53,7 +59,9 @@ export default function useSkillModifier(
   );
 
   const hasExpertise = character.choices.classSelection.some(
-    (choice) => choice.id.includes("expertise") && choice.value === skill.name,
+    ({ id, value }) =>
+      value === skill.name &&
+      EXPERTISE_CHOICES.some((expertiseChoice) => id.includes(expertiseChoice)),
   );
 
   const proficiencyLevel = useMemo(() => {

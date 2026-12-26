@@ -2,9 +2,9 @@ import InitiativeFrame from "@/assets/frame/InitiativeFrame.svg?react";
 import useScreenSize from "@/hooks/useScreenSize";
 import CharacterSheetText from "@/locales/interfaces/CharacterBuilder/CharacterSheet/CharacterSheetText";
 import { isAbilityWithEquipmentDisadvantage } from "@/pages/dashboard/Equipment/utils/equipment-utils";
+import { handleKeyboardEvent } from "@/utils/eventHelper";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { getAbilityScoreModifier } from "~dtos/constants/utils/abilities-utils";
 import { Character } from "~dtos/dto/character-dto";
 import { CharacterSheet } from "~dtos/dto/character-sheet";
 import { Inventory } from "~dtos/dto/inventory";
@@ -12,6 +12,7 @@ import { Ability } from "~dtos/enums/ability";
 import { displayModifier } from "~dtos/utils/commonUtils";
 import { getActiveEquipment } from "~dtos/utils/equipmentUtils";
 import useCharacterClasses from "../../hooks/useCharacterClasses";
+import useInitiativeModifier from "../../hooks/useInitiativeModifier";
 import RollModifier from "../skillStatus/RollModifier";
 import { useSlideoverManager } from "../slideover/useSlideoverManager";
 import InitiativeSlideoverContent from "./InitiativeSlideoverContent";
@@ -64,12 +65,8 @@ export default function CharacterInitiative({
   const lang = i18n.language;
   const { isSmallSize } = useScreenSize();
   const characterClasses = useCharacterClasses(character);
-  const dexterityModifier = getAbilityScoreModifier(
-    Ability.DEXTERITY,
-    character.abilityScores,
-    equippedItems,
-  );
-  const modifierSign = displayModifier(dexterityModifier);
+  const initiativeModifier = useInitiativeModifier(character, equippedItems);
+  const modifierSign = displayModifier(initiativeModifier);
 
   const { hasAdvantage, hasDisadvantage } = computeAdvantageDisadvantage(
     character,
@@ -94,14 +91,14 @@ export default function CharacterInitiative({
             <span className="mr-px text-xs text-[color-mix(in_srgb,#12181c_60%,transparent)]">
               {modifierSign}
             </span>
-            <span>{Math.abs(dexterityModifier)}</span>
+            <span>{Math.abs(initiativeModifier)}</span>
           </span>
           {")"}
         </span>
       </>
     );
   }, [
-    dexterityModifier,
+    initiativeModifier,
     hasAdvantage,
     hasDisadvantage,
     lang,
@@ -113,12 +110,12 @@ export default function CharacterInitiative({
     return (
       <InitiativeSlideoverContent
         text={text}
-        dexterityModifier={dexterityModifier}
+        initiativeModifier={initiativeModifier}
         hasAdvantage={hasAdvantage}
         hasDisadvantage={hasDisadvantage}
       />
     );
-  }, [dexterityModifier, hasAdvantage, hasDisadvantage, text]);
+  }, [initiativeModifier, hasAdvantage, hasDisadvantage, text]);
 
   const openInitiativeDetails = useSlideoverManager(
     {
@@ -140,7 +137,7 @@ export default function CharacterInitiative({
           <span className="mr-px text-[1.25rem] text-[#75838b]">
             {modifierSign}
           </span>
-          <span>{Math.abs(dexterityModifier)}</span>
+          <span>{Math.abs(initiativeModifier)}</span>
         </span>
       </button>
     );
@@ -152,7 +149,7 @@ export default function CharacterInitiative({
       onClick={openInitiativeDetails}
       role="button"
       tabIndex={0}
-      onKeyDown={openInitiativeDetails}
+      onKeyDown={(event) => handleKeyboardEvent(event, openInitiativeDetails)}
     >
       <div className="leading-6.75 text-[26px] font-medium">
         {renderInitiativeButton()}
@@ -175,7 +172,7 @@ export default function CharacterInitiative({
         onClick={openInitiativeDetails}
         role="button"
         tabIndex={0}
-        onKeyDown={openInitiativeDetails}
+        onKeyDown={(event) => handleKeyboardEvent(event, openInitiativeDetails)}
       >
         <div className="mb-0.75 text-shadow-[0.0625rem_0.0625rem_0_#ecedee,-0.0625rem_-0.0625rem_0_#ecedee,-0.0625rem_0.0625rem_0_#ecedee,0.0625rem_-0.0625rem_0_#ecedee] text-center font-roboto-condensed text-[13px] font-bold uppercase text-black">
           {text.label}

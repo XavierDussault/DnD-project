@@ -266,8 +266,10 @@ export function getTotalWeight(
       equippedContainerIds.has(item.parentId) ||
       (!item.hasParentContainer && !item.isContainer);
 
+    const quantity = item.equipment.canStack ? item.item.quantity : 1;
+
     return isWeightIncluded
-      ? totalWeight + item.equipment.weight * item.item.quantity
+      ? totalWeight + item.equipment.weight * quantity
       : totalWeight;
   }, currencyWeight);
 }
