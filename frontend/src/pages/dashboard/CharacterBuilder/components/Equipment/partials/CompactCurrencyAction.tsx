@@ -16,33 +16,34 @@ export default function CompactCurrencyAction({
   sectionText,
 }: Props) {
   const { updateCurrencies } = useInventory(inventory.id);
-  const { getValues, reset } = useFormContext();
+  const { getValues, setValue } = useFormContext();
 
-  const resetFormValues = () => {
-    reset({
-      "update-currency": {
-        CP: null,
-        SP: null,
-        EP: null,
-        GP: null,
-        PP: null,
-      },
+  const clearAdjustments = () => {
+    setValue("update-currency", {
+      CP: null,
+      SP: null,
+      EP: null,
+      GP: null,
+      PP: null,
     });
   };
 
   const handleCurrencyChange = (multiplier: number) => {
-    const formValues = getValues("update-currency");
+    const adjustments = getValues("update-currency");
+    const adjust = (moneyType: MoneyType) =>
+      inventory.currency[moneyType] +
+      (adjustments[moneyType] ?? 0) * multiplier;
 
     updateCurrencies(
       {
-        CP: inventory.currency.CP + formValues.CP * multiplier,
-        SP: inventory.currency.SP + formValues.SP * multiplier,
-        EP: inventory.currency.EP + formValues.EP * multiplier,
-        GP: inventory.currency.GP + formValues.GP * multiplier,
-        PP: inventory.currency.PP + formValues.PP * multiplier,
+        CP: adjust(MoneyType.COPPER),
+        SP: adjust(MoneyType.SILVER),
+        EP: adjust(MoneyType.ELECTRUM),
+        GP: adjust(MoneyType.GOLD),
+        PP: adjust(MoneyType.PLATINUM),
       },
       {
-        onSuccess: resetFormValues,
+        onSuccess: clearAdjustments,
       },
     );
   };
@@ -104,7 +105,7 @@ export default function CompactCurrencyAction({
           <button
             type="button"
             className="min-w-15 inline-block rounded-sm border border-theme-1 bg-white px-2.5 py-1.5 font-roboto-condensed text-[10px] uppercase text-theme-1 transition-all duration-200 hover:shadow-[0_0_2px_#e6e6e6]"
-            onClick={resetFormValues}
+            onClick={clearAdjustments}
           >
             <span className="flex items-center">
               <span>

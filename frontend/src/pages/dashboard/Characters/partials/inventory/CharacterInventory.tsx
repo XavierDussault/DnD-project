@@ -90,7 +90,7 @@ export default function CharacterInventory({
           lang={lang}
         />
       ),
-      deps: [character, text.encumbrance],
+      deps: [character, inventory, text, lang],
     },
     "currency",
   );
