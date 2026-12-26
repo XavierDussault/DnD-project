@@ -1,5 +1,6 @@
 import { ClassFeatureName } from "~dtos/enums/class-feature-name";
 import { ClassName } from "~dtos/enums/class-name";
+import { DamageType } from "~dtos/enums/damage-type";
 import { FightingStyleName } from "~dtos/enums/fighting-style-name";
 import { SightType } from "~dtos/enums/sight-type";
 import { SlotRecharge } from "~dtos/enums/slot-recharge";
@@ -316,10 +317,15 @@ export const UNARMED_FIGHTING: FightingStyle = {
   source: Source.TASHAS_CAULDRON_OF_EVERYTHING,
   actionGrants: [
     {
-      kind: "action",
-      nameEn: "Unarmed Fighting: Grapple Damage",
-      nameFr: "Combat à mains nues : dégâts de lutte",
-      actionTime: TimeUnit.SPECIAL,
+      kind: "damage",
+      nameEn: "Grapple Damage",
+      nameFr: "Dégâts de lutte",
+      actionTime: TimeUnit.ACTION,
+      range: 5,
+      damage: {
+        type: DamageType.BLUDGEONING,
+        value: { amount: 1, dieValue: 4 },
+      },
       shortDescriptionEn:
         "At the start of each of your turns, one creature you are grappling can take 1d4 bludgeoning damage.",
       shortDescriptionFr:

@@ -47,6 +47,10 @@ export type ActionGrant =
       oncePerTurn?: boolean;
     })
   | (BaseActionGrant & {
+      kind: "damage";
+      damage: Damage;
+    })
+  | (BaseActionGrant & {
       kind: "save-effect";
       saveEffect: SaveEffectProfile;
     });

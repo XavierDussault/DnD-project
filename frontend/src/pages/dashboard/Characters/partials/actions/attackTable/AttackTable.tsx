@@ -13,7 +13,7 @@ import WeaponAttack from "./WeaponAttack";
 
 export type SupportedActionGrant = Extract<
   ActionGrant,
-  { kind: "attack" | "save-effect" | "attack-modifier" }
+  { kind: "attack" | "save-effect" | "attack-modifier" | "damage" }
 >;
 
 export type SupportedResolvedAction = ResolvedAction<SupportedActionGrant>;
