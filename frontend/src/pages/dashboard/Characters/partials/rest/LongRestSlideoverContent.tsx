@@ -68,7 +68,7 @@ export default function LongRestSlideoverContent({
         {canStart ? (
           <DelayedActionButton
             text={{
-              baseText: text.short.takeRest,
+              baseText: text.long.takeRest,
               confirm: text.confirm,
             }}
             onConfirm={submitRest}
